@@ -1,0 +1,42 @@
+name: Release v2.3-E1
+
+on:
+  push:
+    tags:
+      - v2.3-E1
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download release assets
+        env:
+          PDF_URL: https://aka.doubaocdn.com/s/1fAoFsl610
+          ZIP_URL: https://aka.doubaocdn.com/s/kQTPM2Y0N5
+          SHA_URL: https://aka.doubaocdn.com/s/HR00QLtcbk
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets
+          curl -fL --retry 3 "$PDF_URL" -o "release-assets/大模型教科书_v2.3-E1_电子教学版_A4.pdf"
+          curl -fL --retry 3 "$ZIP_URL" -o "release-assets/大模型教科书_v2.3-E1_电子教学版_20261227.zip"
+          curl -fL --retry 3 "$SHA_URL" -o "release-assets/大模型教科书_v2.3-E1_电子教学版_SHA256SUMS.txt"
+          cd release-assets
+          sha256sum -c "大模型教科书_v2.3-E1_电子教学版_SHA256SUMS.txt"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "v2.3-E1" release-assets/* \
+            --title "大模型教科书 v2.3-E1 电子教学版" \
+            --notes-file docs/RELEASE_v2.3-E1.md \
+            --verify-tag
