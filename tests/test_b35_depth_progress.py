@@ -33,7 +33,7 @@ def test_b35_six_chapters_are_deep_enough():
         assert re.search(r"^1\. ★", t, re.M), rel
         assert re.search(r"^10\. ★", t, re.M), rel
         assert t.count("**详解**：") == 10, rel
-        assert "B35 扩写" in t, rel
+        assert "v2.3 正式正文" in t or "v2.3 修订正文" in t or "v2.3 正文样章" in t, rel
 
 
 def test_b35_outputs_and_specific_metrics_match_handwritten_claims():

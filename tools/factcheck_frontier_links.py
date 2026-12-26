@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""B72 round_18 事实核验：重查 frontier/anchors.yaml 的 arXiv 锚点与非 arXiv 链接。
+"""前沿锚点事实核验：重查 frontier/anchors.yaml 的 arXiv 锚点与非 arXiv 链接。
 
 - arXiv：按 id_list 批量请求 export.arxiv.org API，核对题名 token 重合（>=0.75）与发表年月。
 - 非 arXiv：请求官方 URL，记录 HTTP 状态（仅证明链接可达，不等于内容逐字核验）。

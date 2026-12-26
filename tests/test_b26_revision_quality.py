@@ -55,7 +55,7 @@ def test_learning_goals_exercises_and_pitfalls_have_no_duplicates():
 
 
 def test_revised_chapters_have_full_teaching_parts_and_measured_numbers():
-    revised = [p for p in VOL_FILES if any(tag in p.read_text(encoding="utf-8") for tag in ("修订正文（B26）", "修订正文（B27）", "修订正文（B29）", "修订正文（B30）"))]
+    revised = [p for p in VOL_FILES if "v2.3 修订正文" in p.read_text(encoding="utf-8")]
     assert len(revised) == 42, len(revised)
     for p in revised:
         t = p.read_text(encoding="utf-8")

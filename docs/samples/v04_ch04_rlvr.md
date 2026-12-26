@@ -1,6 +1,6 @@
 # 4.4 可验证奖励强化学习（RLVR）
 
-> v2.3 修订正文（B27）｜B 类 required｜FAST｜建议学时 10h｜对应 `llmbook/posttrain/grpo.py`、`labs/v04/ch04_bandit.py`、`labs/v04/ch04_rlvr.py`
+> v2.3 修订正文｜B 类 required｜FAST｜建议学时 10h｜对应 `llmbook/posttrain/grpo.py`、`labs/v04/ch04_bandit.py`、`labs/v04/ch04_rlvr.py`
 
 ## 定位与先修
 
@@ -223,7 +223,7 @@ L_{\text{CLIP}}=-\mathbb E\left[\sum_t\min\left(\rho_t\hat A,\ \operatorname{cli
 
 ## Lab 规格
 
-本章两个 Lab 均只依赖 CPU：numpy、torch(CPU)、matplotlib；单 Lab 预算 ≤10 分钟。**B1.0 收口**：v2.3 规划的两位数加减已在 B1.0 恢复为正式 Lab B（B0 的模 4 缩微已移除）；它仍只用于验证训练闭环、监控字段和断言逻辑，不外推到真实 LLM 的通用推理能力。
+本章两个 Lab 均只依赖 CPU：numpy、torch(CPU)、matplotlib；单 Lab 预算 ≤10 分钟。**说明**：两位数加减为正式 Lab B（早期的模 4 缩微版本已移除）；它仍只用于验证训练闭环、监控字段和断言逻辑，不外推到真实 LLM 的通用推理能力。
 
 ### Lab A：Bandit 序列级优势
 

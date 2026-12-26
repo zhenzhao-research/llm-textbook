@@ -1,6 +1,6 @@
 # 附录 B 全库论文地图去重索引
 
-> v2.3 附录（B26 修订）｜数据源 `frontier/anchors.yaml`、`papers/bibliography.bib`、各章“论文地图（v2.3）”｜索引日期 2026-12-25。
+> v2.3 附录｜数据源 `frontier/anchors.yaml`、`papers/bibliography.bib`、各章“论文地图（v2.3）”｜索引日期 2026-12-25。
 
 ## B.1 去重规则
 

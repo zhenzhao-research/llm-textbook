@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""生成 book/大模型教科书_v2.3_全本阅读版.md（B72，B71 全本的语言与排版修订版）。
+"""生成 book/大模型教科书_v2.3_全本阅读版.md（v2.3-E1）。
 
-包含：前置阅读指南、67 章正文、B64 薄弱章自测详解、B65 扩面自测详解、B66 错题回炉自测详解、B67 薄弱章错题回炉自测详解、B68 薄弱章错题回炉自测详解、B69 薄弱章错题回炉自测详解、B70 薄弱章错题回炉自测详解、B71 薄弱章错题回炉自测详解、附录 A–J、教师用书、章节契约。
-图片路径从章内相对路径改写为上级目录可打开的 `大模型教科书_B0/plots/...`。
+包含：前置阅读指南、67 章正文、8 册补充练习册、附录 A–J、教师用书、章节契约。
+图片路径从章内相对路径改写为上级目录可打开的 `../plots/...`。
 运行：python tools/build_full_reading.py
 """
 from __future__ import annotations
@@ -49,9 +49,9 @@ def rewrite_images(s: str) -> str:
 def main() -> None:
     chapters = ba.chapter_docs()
     lines = [
-        "# 大模型教科书（v2.3-B72）全本阅读版",
+        "# 大模型教科书（v2.3-E1）全本阅读版",
         "",
-        "> 合并自仓库 `docs/`：前言与阅读指南、67 章正文（62 章正式稿 + 5 份样章）、B64 薄弱章自测详解、B65 扩面自测详解、B66 错题回炉自测详解、B67 薄弱章错题回炉自测详解、B68 薄弱章错题回炉自测详解、B69 薄弱章错题回炉自测详解、B70 薄弱章错题回炉自测详解、B71 薄弱章错题回炉自测详解、附录 A–J、教师用书、章节契约。生成时间：2026-12-26（B72）。",
+        "> 合并自仓库 `docs/`：前言与阅读指南、67 章正文（62 章正式稿 + 5 份样章）、8 册补充练习册、附录 A–J、教师用书、章节契约。生成时间：2026-12-27（v2.3-E1）。",
         "> 代码、Lab、JSON 与门禁在仓库根目录；本文件按顺序连续阅读；图片位于 `plots/`（链接写作 `../plots/`）。",
         "",
         "## 总目录",
@@ -68,14 +68,14 @@ def main() -> None:
             lines.append(f"{idx}. {title}")
         lines.append("")
     for label, rel in [
-        ("**B64 补充练习册**", "docs/B64_weak_chapter_workbook.md"),
-        ("**B65 扩面练习册**", "docs/B65_weak_chapter_workbook_2.md"),
-        ("**B66 错题回炉练习册**", "docs/B66_weak_chapter_workbook_3.md"),
-        ("**B67 薄弱章错题回炉练习册**", "docs/B67_weak_chapter_workbook_4.md"),
-        ("**B68 薄弱章错题回炉练习册**", "docs/B68_weak_chapter_workbook_5.md"),
-        ("**B69 薄弱章错题回炉练习册**", "docs/B69_weak_chapter_workbook_6.md"),
-        ("**B70 薄弱章错题回炉练习册**", "docs/B70_weak_chapter_workbook_7.md"),
-        ("**B71 薄弱章错题回炉练习册**", "docs/B71_weak_chapter_workbook_8.md"),
+        ("**补充练习册 1：薄弱章自测**", "docs/补充练习册1_薄弱章自测.md"),
+        ("**补充练习册 2：扩面自测**", "docs/补充练习册2_扩面自测.md"),
+        ("**补充练习册 3：错题回炉**", "docs/补充练习册3_错题回炉.md"),
+        ("**补充练习册 4：薄弱章错题回炉**", "docs/补充练习册4_薄弱章错题回炉.md"),
+        ("**补充练习册 5：薄弱章错题回炉**", "docs/补充练习册5_薄弱章错题回炉.md"),
+        ("**补充练习册 6：薄弱章错题回炉**", "docs/补充练习册6_薄弱章错题回炉.md"),
+        ("**补充练习册 7：薄弱章错题回炉**", "docs/补充练习册7_薄弱章错题回炉.md"),
+        ("**补充练习册 8：薄弱章错题回炉**", "docs/补充练习册8_薄弱章错题回炉.md"),
     ]:
         wb = ROOT / rel
         wb_h = re.search(r"^#\s+(.+)$", wb.read_text(encoding="utf-8"), flags=re.M).group(1)
@@ -102,14 +102,17 @@ def main() -> None:
     add_doc(ROOT / "docs/00_front_matter.md")
     for cid, path in chapters.items():
         add_doc(path)
-    add_doc(ROOT / "docs/B64_weak_chapter_workbook.md")
-    add_doc(ROOT / "docs/B65_weak_chapter_workbook_2.md")
-    add_doc(ROOT / "docs/B66_weak_chapter_workbook_3.md")
-    add_doc(ROOT / "docs/B67_weak_chapter_workbook_4.md")
-    add_doc(ROOT / "docs/B68_weak_chapter_workbook_5.md")
-    add_doc(ROOT / "docs/B69_weak_chapter_workbook_6.md")
-    add_doc(ROOT / "docs/B70_weak_chapter_workbook_7.md")
-    add_doc(ROOT / "docs/B71_weak_chapter_workbook_8.md")
+    for rel in [
+        "docs/补充练习册1_薄弱章自测.md",
+        "docs/补充练习册2_扩面自测.md",
+        "docs/补充练习册3_错题回炉.md",
+        "docs/补充练习册4_薄弱章错题回炉.md",
+        "docs/补充练习册5_薄弱章错题回炉.md",
+        "docs/补充练习册6_薄弱章错题回炉.md",
+        "docs/补充练习册7_薄弱章错题回炉.md",
+        "docs/补充练习册8_薄弱章错题回炉.md",
+    ]:
+        add_doc(ROOT / rel)
     for name in APPENDICES:
         add_doc(ROOT / "docs/appendices" / name)
     add_doc(ROOT / "docs/teacher_guide.md")

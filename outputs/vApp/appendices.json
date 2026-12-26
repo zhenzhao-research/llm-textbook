@@ -14,52 +14,52 @@
   "files": [
     {
       "path": "docs/appendices/A_symbols_glossary.md",
-      "chars": 6237,
+      "chars": 6229,
       "lines": 132,
       "contains_tbd": false
     },
     {
       "path": "docs/appendices/B_paper_map.md",
-      "chars": 26305,
+      "chars": 26297,
       "lines": 218,
       "contains_tbd": false
     },
     {
       "path": "docs/appendices/C_diagnostic_test.md",
-      "chars": 2674,
+      "chars": 2666,
       "lines": 69,
       "contains_tbd": false
     },
     {
       "path": "docs/appendices/D_exercise_answers.md",
-      "chars": 163663,
+      "chars": 156857,
       "lines": 1046,
       "contains_tbd": false
     },
     {
       "path": "docs/appendices/E_troubleshooting.md",
-      "chars": 2676,
+      "chars": 2668,
       "lines": 58,
       "contains_tbd": false
     },
     {
       "path": "docs/appendices/F_templates.md",
-      "chars": 2960,
+      "chars": 2952,
       "lines": 72,
       "contains_tbd": false
     },
     {
       "path": "docs/appendices/G_engineering_schedule.md",
-      "chars": 2589,
-      "lines": 53,
+      "chars": 2422,
+      "lines": 54,
       "contains_tbd": false
     }
   ],
   "static_appendices": [
     {
       "path": "docs/appendices/I_cross_chapter_problems.md",
-      "chars": 51941,
-      "lines": 703,
+      "chars": 52196,
+      "lines": 796,
       "static": true,
       "questions": 22
     }

@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKBOOK = ROOT / "docs/B64_weak_chapter_workbook.md"
+WORKBOOK = ROOT / "docs/补充练习册1_薄弱章自测.md"
 SIM = ROOT / "docs/validation/simulated"
 
 
@@ -33,9 +33,9 @@ def test_b64_workbook_has_four_sections_and_32_questions():
 
 def test_b64_full_book_includes_workbook():
     book = (ROOT / "book" / "大模型教科书_v2.3_全本阅读版.md").read_text(encoding="utf-8")
-    assert "# 大模型教科书（v2.3-B72）全本阅读版" in book
-    assert "**B64 补充练习册**" in book
-    assert "# B64 薄弱章自测详解：3.5 / 4.4 / 5.1 / 6.7" in book
+    assert "# 大模型教科书（v2.3-E1）全本阅读版" in book
+    assert "**补充练习册 1：薄弱章自测**" in book
+    assert "# 补充练习册 1：薄弱章自测详解（3.5 / 4.4 / 5.1 / 6.7）" in book
     assert "## 6.7 应用安全与护栏（8 题）" in book
 
 

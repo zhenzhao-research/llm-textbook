@@ -1,6 +1,6 @@
 # 8.1 评测科学（前沿门禁小样）
 
-> v2.3 正文样章（B1.0 补 Lab；B35 扩写）｜C 类 required｜FAST｜建议学时 8h｜对应 `llmbook/eval/audit.py`、`labs/v08/ch01_audit.py`、`tests/test_linalg_audit.py`、`tests/test_b1_labs.py`
+> v2.3 正文样章｜C 类 required｜FAST｜建议学时 8h｜对应 `llmbook/eval/audit.py`、`labs/v08/ch01_audit.py`、`tests/test_linalg_audit.py`、`tests/test_b1_labs.py`
 
 ## 定位与先修
 
@@ -263,7 +263,7 @@ python -m labs.v08.ch01_audit
 3. **`aiindex2026` · The AI Index 2026 Annual Report（Chapter 2: Technical Performance）**（Stanford HAI，2026-04-13，C 级/官方报告，状态：共识，阅读层级：`instructor`）
    - 把基准有效性、无效题目率与排行榜可靠性写入主报告；满足 C 类章至少 1 条 C 级官方报告来源的门禁要求，说明评测可靠性是行业持续关注的问题。
 
-> B46 公开数据试点：`outputs/vApp/b46_domain_data_pilots.json` 的 `schaeffer2026contamination` 用 WikiText-2 节选做字面污染与 8-gram 检测；只是 bigram 代理，不是真实 LLM 评测，边界见附录 J.1。
+> 8.1 公开数据实验：`outputs/vApp/b46_domain_data_pilots.json` 的 `schaeffer2026contamination` 用 WikiText-2 节选做字面污染与 8-gram 检测；只是 bigram 代理，不是真实 LLM 评测，边界见附录 J.1。
 
 ### 状态与争议
 

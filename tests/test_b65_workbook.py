@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKBOOK = ROOT / "docs/B65_weak_chapter_workbook_2.md"
+WORKBOOK = ROOT / "docs/补充练习册2_扩面自测.md"
 SIM = ROOT / "docs/validation/simulated"
 
 
@@ -28,17 +28,17 @@ def test_b65_workbook_has_four_sections_and_32_questions():
     assert all(sec.count("**详解**") == 8 for sec in found.values())
     assert sum(sec.count("**详解**") for sec in found.values()) == 32
     assert {k: cjk(v) for k, v in found.items()} == {
-        "0.4": 1243, "5.1": 1124, "8.2": 1502, "9.2": 1771,
+        "0.4": 1243, "5.1": 1124, "8.2": 1502, "9.2": 1791,
     }
 
 
 def test_b65_full_book_includes_both_workbooks():
     book = (ROOT / "book" / "大模型教科书_v2.3_全本阅读版.md").read_text(encoding="utf-8")
-    assert "# 大模型教科书（v2.3-B72）全本阅读版" in book
-    assert "**B64 补充练习册**" in book
-    assert "**B65 扩面练习册**" in book
-    assert "# B64 薄弱章自测详解：3.5 / 4.4 / 5.1 / 6.7" in book
-    assert "# B65 扩面自测详解：0.4 / 5.1（续）/ 8.2 / 9.2" in book
+    assert "# 大模型教科书（v2.3-E1）全本阅读版" in book
+    assert "**补充练习册 1：薄弱章自测**" in book
+    assert "**补充练习册 2：扩面自测**" in book
+    assert "# 补充练习册 1：薄弱章自测详解（3.5 / 4.4 / 5.1 / 6.7）" in book
+    assert "# 补充练习册 2：扩面自测详解（0.4 / 5.1（续）/ 8.2 / 9.2）" in book
     assert "## 0.4 数值计算与资源核算（8 题）" in book
     assert "## 5.1 推理数学与瓶颈（续，8 题）" in book
 

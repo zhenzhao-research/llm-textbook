@@ -1,11 +1,11 @@
-# 写作规范（v2.3-B72）
+# 写作规范（v2.3-E1）
 
-本规范约束 `docs/` 下正文、附录、教师用书与章节契约。旧版（B1.3–B1.6）中“3–5 条目标 / 3–5 条误区 / 未写嵌图与用时”的规定已废止，以本文件为准。
+本规范约束 `docs/` 下正文、附录、教师用书与章节契约。早期版本中“3–5 条目标 / 3–5 条误区 / 未写嵌图与用时”的规定已废止，以本文件为准。
 
 ## 1. 文件与元信息
 
 - 正式章：`docs/volumes/vNN/chMM.md`；样章：`docs/samples/vNN_chMM_slug.md`；附录：`docs/appendices/`。
-- 章首 H1 写“章号 + 标题”，下一行引用块写明版本/批次、A/B 类、FAST/STABLE、建议学时、对应代码；对应代码必须与仓库实际文件/符号一致（禁止写不存在的模块或类）。
+- 章首 H1 写“章号 + 标题”，下一行引用块写明版本、A/B 类、FAST/STABLE、建议学时、对应代码；对应代码必须与仓库实际文件/符号一致（禁止写不存在的模块或类）。
 - 每章固定 **10 个二级标题（H2）且顺序不变**：
   1. `## 定位与先修`
   2. `## 学习目标`
@@ -54,6 +54,6 @@
 ## 6. 文档体系与修订闭环
 
 - 前言/阅读指南：`docs/00_front_matter.md`；章节契约：`docs/chapter_contracts.md`（`python tools/build_chapter_contracts.py`）；教师用书：`docs/teacher_guide.md`（`python tools/build_teacher_guide.py`）；包地图：`docs/PACKAGE_MAP.md`（`python tools/build_package_map.py`）；附录 D：`python tools/build_appendices.py`。
-- 勘误：追加到 `docs/V2.3.1_ERRATA.md`（历史文件名保留；现行版本 v2.3-B72 对应 E34–E55），并同步 `CHANGELOG.md`；不静默改历史报告旧读数。
+- 勘误：追加到 `docs/V2.3.1_ERRATA.md`（历史文件名保留；当前版本以 `docs/V2.3.1_ERRATA.md` 顶部说明为准），并同步 `CHANGELOG.md`；不静默改历史报告旧读数。
 - 审稿包：每轮新建 `review/round_NN/`，不得复用上一轮“已修复”结论；模拟角色必须标 `is_simulated=true`，不得冒充真人读者、教师试讲或第三方机构。
 - 许可：正文/插图/附录/审稿文档 CC BY-NC-SA 4.0；代码 MIT；第三方数据/模型各自许可（见 `LICENSE`、`NOTICE`、`data/open/README.md`）。

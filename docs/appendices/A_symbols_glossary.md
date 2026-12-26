@@ -1,6 +1,6 @@
 # 附录 A 符号表、术语表、统一指标口径与轨迹日志 Schema
 
-> v2.3 附录（B25 收口）｜全书的单一事实源入口是 `docs/SYMBOLS.md`、`docs/API_CONTRACT.md`、`docs/OUTPUT_SCHEMA.md`；本附录给出可查的一页式总表。
+> v2.3 附录｜全书的单一事实源入口是 `docs/SYMBOLS.md`、`docs/API_CONTRACT.md`、`docs/OUTPUT_SCHEMA.md`；本附录给出可查的一页式总表。
 
 ## A.1 统一符号表（核心 40 条）
 
@@ -98,14 +98,7 @@
 | TTFT / TPOT | 首 token 延迟 / 每输出 token 延迟 | 推理服务 SLA | 5.1 |
 | 效应量 CI | 配对均值差 bootstrap 百分位区间 | 差异是否跨 0；报告 seed | 9.6 |
 
-口径规则：
-
-- 任何比例指标必须同时报告样本数 `n` 与区间（小样本用 Wilson 或 bootstrap）。
-- 分类报告同时给 ROC-AUC 与 PR-AUC 并说明正例基率。
-- pass@k 必须写明 `n`、`k`、`c` 与估计公式。
-- 成本/延迟必须写清硬件、批大小与单位。
-- 实验间比较用配对区间或效应量 CI，不只报 p 值。
-
+口径规则：① 任何比例指标必须同时报告样本数 `n` 与区间（小样本用 Wilson 或 bootstrap）；② 分类报告同时给 ROC-AUC 与 PR-AUC 并说明正例基率；③ pass@k 必须写明 `n`、`k`、`c` 与估计公式；④ 成本/延迟必须写清硬件、批大小与单位；⑤ 实验间比较用配对区间或效应量 CI，不只报 p 值。
 
 ## A.4 轨迹日志 JSONL Schema（统一 `TrajectoryEvent`）
 

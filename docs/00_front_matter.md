@@ -1,6 +1,6 @@
 # 前言与阅读指南
 
-> 大模型教科书 v2.3-B72｜2026-12-26｜配套仓库 `大模型教科书_B0`
+> 大模型教科书 v2.3-E1｜2026-12-27｜配套仓库 `zhenzhao-research/llm-textbook`
 
 ## 这本书是什么
 
@@ -57,6 +57,7 @@
 - 章节正文：`docs/volumes/v00–v09/` 与 `docs/samples/`（5 个前沿门禁样章）
 - 章节契约：`docs/chapter_contracts.md`（360 条学习目标映射）
 - 教师用书：`docs/teacher_guide.md`（45/90 分钟切分、PPT 骨架、课堂提问、作业、组卷、模拟试讲记录）
+- 补充练习册：`docs/补充练习册1_薄弱章自测.md` 至 `docs/补充练习册8_薄弱章错题回炉.md`（256 题，带详解）
 - 附录 A–J：`docs/appendices/`
 - 习题答案要点：`docs/appendices/D_exercise_answers.md`（619 题，无占位）
 - 勘误与反馈：`docs/V2.3.1_ERRATA.md`、`CONTRIBUTING.md`、`.github/ISSUE_TEMPLATE/errata.md`
@@ -74,8 +75,8 @@
 
 ## 当前版本与外部验证边界
 
-- **版本**：v2.3-B72（2026-12-26）。逐版修订记录见 `CHANGELOG.md`、`B72_REVISION_REPORT.md` 与仓库根目录 `B58_REVISION_REPORT.md` 至 `B71_REVISION_REPORT.md`。本版在 B71 全本基础上做源文件级语言与排版修订：把圈号长段、第一/第二/第三式枚举与标签式模板段改为项目列表，统一题解列表与段落间距，并把列表空行、行内代码 LaTeX 字面量与列表重排同步回 `docs/` 源；不改章节编号、习题编号、Lab、公式、答案要点与验证数据。
-- **模拟读者**：1000 名合成读者，B71 基线结果见 `docs/validation/simulated/B71_1000读者试读_模拟报告.md` 与同目录摘要 JSON；总体理解为 0.8953，推荐度为 8.5470，`is_simulated=true`。B72 只做语言与排版修订，不新增题、不重跑模拟读者，故沿用 B71 模拟值。
-- **模拟第三方复算**：B71 版 90/90 项检查通过，见 `docs/validation/simulated/B71_第三方独立复算_模拟报告.md`；B72 版全本哈希复算见 `docs/validation/simulated/B72_第三方独立复算_模拟报告.md`（模拟复算，不是真实第三方认证）。
+- **版本**：v2.3-E1（2026-12-27）。正文与附录统一使用公开版本号 v2.3-E1；章节编号、习题编号、Lab、公式、数据与验证读数不变。逐版维护记录见 `CHANGELOG.md`。
+- **模拟读者**：1000 名合成读者，报告见 `docs/validation/simulated/README.md` 与同目录摘要 JSON；总体理解为 0.8953，推荐度为 8.5470，`is_simulated=true`。
+- **模拟第三方复算**：90/90 项检查通过，见 `docs/validation/simulated/README.md`（模拟复算，不是真实第三方认证）。
 - **真实外部状态**：真实读者 0/1000，真实第三方机构 0 家；本书不把模拟结果当作真实学习效果或出版评审证据。
 - **复现口径**：同一台云主机、同一 Python 与依赖版本、固定随机种子下可稳定复现。跨机器、跨 torch/CPU 版本的确定性差异不纳入指标；无 GPU、集群或通信实测的项目同样不计入证据指标。

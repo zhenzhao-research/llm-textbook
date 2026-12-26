@@ -1,6 +1,6 @@
 # H.1 RL 最小前置：策略梯度、baseline 与 GAE
 
-> v2.3 附录样章（B0）｜供 4.2、4.4、6.6 回查｜建议学时 3h｜对应 `labs/vH/h01_rl_prelim.py`
+> v2.3 附录样章｜供 4.2、4.4、6.6 回查｜建议学时 3h｜对应 `labs/vH/h01_rl_prelim.py`
 
 ## 定位与先修
 

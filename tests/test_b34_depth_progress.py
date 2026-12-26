@@ -34,11 +34,11 @@ def test_volume0_expanded_chapters_are_deep_enough():
         assert re.search(r"^10\. ★", t, re.M), rel
         assert t.count("**详解**：") == 10, rel
         if i == 1:
-            assert "v2.3 正文样章（B1.0 补 Lab；B34 扩写）" in t, rel
+            assert "v2.3 正文样章" in t, rel
             assert "**前沿锚点**：0 条。本卷无强近作章：0.1" in t, rel
             assert "### 前沿锚点（2 条" not in t, rel
         else:
-            assert "v2.3 修订正文（B30）" in t, rel
+            assert "v2.3 修订正文" in t, rel
             assert "### 实测读数与断言" in t, rel
             assert "### 前沿锚点（2 条" in t, rel
 

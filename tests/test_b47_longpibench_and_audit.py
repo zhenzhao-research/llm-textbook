@@ -273,7 +273,7 @@ def test_b47_depth_red_lines_appendix_j_and_chapter_links():
         cwd=ROOT, capture_output=True, text=True, check=True,
     ).stdout
     assert "SPECIAL: PASS" in out
-    assert "[PASS] docs/volumes/v03/ch05.md <= 9000: 8994 (margin 6)" in out
+    assert "[PASS] docs/volumes/v03/ch05.md <= 9000: 8983 (margin 17)" in out
     assert re.search(r"\[PASS\] docs/volumes/v04/ch07\.md >= 8000: \d+ \(margin \d+\)", out)
     assert "below_target=0" in out
     # 正文新增引用句没把 3.5/4.7 推过红线
@@ -281,7 +281,7 @@ def test_b47_depth_red_lines_appendix_j_and_chapter_links():
     import audit_depth  # noqa: E402
     c35 = audit_depth.cjk((ROOT / "docs/volumes/v03/ch05.md").read_text(encoding="utf-8"))
     c47 = audit_depth.cjk((ROOT / "docs/volumes/v04/ch07.md").read_text(encoding="utf-8"))
-    assert c35 == 8994 and c47 >= 8000
+    assert c35 == 8983 and c47 >= 8000
 
     j = (ROOT / "docs/appendices/J_lab_boundary_questions.md").read_text(encoding="utf-8")
     for n in ("J.1", "J.2", "J.3", "J.4", "J.5", "0.0975", "0.0013", "0.0076", "0.6541", "145.53",

@@ -1,6 +1,6 @@
 # 1.3 注意力机制：缩放点积、多头与梯度
 
-> v2.3 正文样章（B0；B35 扩写）｜A 类 required｜STABLE｜建议学时 9h｜对应代码 `llmbook/nn/attention.py`、`labs/v01/ch03_attention.py`
+> v2.3 正文样章｜A 类 required｜STABLE｜建议学时 9h｜对应代码 `llmbook/nn/attention.py`、`labs/v01/ch03_attention.py`
 
 ## 定位与先修
 

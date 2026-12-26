@@ -1,6 +1,6 @@
-# 附录 J 看 Lab 输出回答边界（B52 新增 9 道 5 分钟小题）
+# 附录 J 看 Lab 输出回答边界（9 道 5 分钟小题）
 
-> 新增：2026-12-25（B47 四道；B48 加 J.5；B49 加 J.6；B50 加 J.7；B51 加 J.8；B52 加 J.9）｜定位：配合 B46–B52 的公开数据/开源小模型试点，训练“读懂输出、说清边界”的能力。每题先看指定 JSON，用 1 段话回答，再对照参考答案；建议 5–8 分钟，作者自评用时，**尚无外部试做数据**。不替代各章习题与附录 I 的跨章综合题。
+> 更新：2026-12-25｜定位：配合各卷的公开数据与开源小模型实验（8.1、8.6、9.1、6.7、6.6、3.5、8.4、9.2），训练“读懂输出、说清边界”的能力。每题先看指定 JSON，用 1 段话回答，再对照参考答案；建议 5–8 分钟，作者自评用时，**尚无外部试做数据**。不替代各章习题与附录 I 的跨章综合题。
 
 ## 使用说明
 
@@ -41,7 +41,7 @@
 - always-retrain 对相同审计 prevalence 复用拟合结果是等价缓存，不表示线上调度器/存储层已经实现。
 
 
-## J.4 6.7 长上下文提示注入检测的边界（B47，对应 `outputs/vApp/b47_longpibench_pilot.json`）
+## J.4 6.7 长上下文提示注入检测的边界（对应 `outputs/vApp/b47_longpibench_pilot.json`）
 
 **题目**：打开 `outputs/vApp/b47_longpibench_pilot.json`，看 `longpibench.whole_context` 与 `chunked_primary.suites`。论文场景整段检测的 AUROC 只有 0.6423，50% 共享 500/250 分块后 combine 召回从 0.24 升到 0.48 但 clean FPR 从 0.06 升到 0.12；能否说“500 字符分块能修好长上下文提示注入检测”？
 
@@ -52,7 +52,7 @@
 - 不能从 4 个套件、单个代理检测器外推到其他模型、其他分块或线上文档流。
 
 
-## J.5 6.6 榜单预测效度的边界（B48，对应 `outputs/vApp/b48_leaderboards_pilot.json`）
+## J.5 6.6 榜单预测效度的边界（对应 `outputs/vApp/b48_leaderboards_pilot.json`）
 
 **题目**：打开 `outputs/vApp/b48_leaderboards_pilot.json`，看 `final_ranking`、`weight_sensitivity` 与 `top8_alignment`。11 队终榜按 `F=0.4*C_plan+0.6*C_exec` 复算的最大误差只有 0.0004，但两轨等权后 top-1 从 Smart Maint. Crew 换成 WaterLevel；top-8 图示切片里 Planning 的公开-隐藏 Spearman 是 −0.1307，Execution 是 −0.7518，而论文 Table 3 写 Planning 0.69、Execution −0.13。能否说“公开榜对隐藏榜没有预测力”或“论文算错了”？
 
@@ -63,7 +63,7 @@
 - 结论只适用于 CODS 2025 这份公开切片。
 
 
-## J.6 3.5 小模型压缩交互的边界（B49，对应 `outputs/vApp/b49_compression_pilot.json`）
+## J.6 3.5 小模型压缩交互的边界（对应 `outputs/vApp/b49_compression_pilot.json`）
 
 **题目**：打开 `outputs/vApp/b49_compression_pilot.json`，看 `configs` 下的 `nf4_b64`、`prune25_l1`、`nf4_then_prune25`、`int8_per_channel`、`lora_only_fp32` 与 `nf4_then_prune25_then_lora`。在 SmolLM2-135M 上，NF4 的 PPL 是 32.42、25% L1 剪枝是 40.44，两者叠加后升到 54.25/55.54；LoRA 把叠加配置拉回 46.22/47.16，而只加 LoRA（不压缩）就从 24.07 降到 23.29。能否说“已经复现论文的 NF4+L1 崩溃与 LoRA 恢复结论”？
 
@@ -74,31 +74,31 @@
 - 非结构化剪枝在稠密张量中不节省存储/计算，未测真实显存/时延，未跑 benchmark 准确率，也不能外推到其他模型规模。
 
 
-## J.7 3.5 稳定性与 CPU 系统观测的边界（B50，对应 `outputs/vApp/b50_compression_stability.json`）
+## J.7 3.5 稳定性与 CPU 系统观测的边界（对应 `outputs/vApp/b50_compression_stability.json`）
 
-**题目**：打开 `outputs/vApp/b50_compression_stability.json`，看 `block_stability`、`lora_seed_sweep` 与 `system`。B50 把 16 个评测块分成 4 折，折间排序 Spearman 最低 0.9868；LoRA 配置在 seed 49/50/51 下只加 LoRA 的 PPL 为 23.2850/23.2868/23.3042；系统观测里动态 INT8 的模型张量内存为 113.387 MB，而基线与 dense fake quant 为 538.06 MB。能否说“压缩配置的系统成本已经补齐，动态 INT8 可在生产更快，剪枝/NF4 省内存”？
+**题目**：打开 `outputs/vApp/b50_compression_stability.json`，看 `block_stability`、`lora_seed_sweep` 与 `system`。该实验把 16 个评测块分成 4 折，折间排序 Spearman 最低 0.9868；LoRA 配置在 seed 49/50/51 下只加 LoRA 的 PPL 为 23.2850/23.2868/23.3042；系统观测里动态 INT8 的模型张量内存为 113.387 MB，而基线与 dense fake quant 为 538.06 MB。能否说“压缩配置的系统成本已经补齐，动态 INT8 可在生产更快，剪枝/NF4 省内存”？
 
-**参考答案**：不能。能说的是：在 B49 同一 135M 模型、2,048 token PPL 切面上，16 个块的 4 折排序与全量排序一致性较高（Spearman 0.9868–0.9956）；只加 LoRA 在 3 个 seed 下均低于 FP32 基线（增益 3.268%/3.261%/3.189%），4 个压缩+LoRA 配置在 3 个 seed 下都低于对应压缩基线、仍高于 FP32 基线和只加 LoRA。系统观测只在同机 CPU、4 线程、独立子进程顺序采样：动态 INT8 的张量内存降到 113.387 MB，128-token prefill 中位 119.334 ms、16-token 生成中位 366.876 ms，而基线张量内存 538.06 MB、prefill 158.251 ms、生成 402.267 ms；INT8 按通道、NF4、剪枝等 dense fake quant 的张量内存仍是 538.06 MB，非结构化剪枝没有改变稠密张量形状。不能声称：
+**参考答案**：不能。能说的是：在 J.6 同一 135M 模型、2,048 token PPL 切面上，16 个块的 4 折排序与全量排序一致性较高（Spearman 0.9868–0.9956）；只加 LoRA 在 3 个 seed 下均低于 FP32 基线（增益 3.268%/3.261%/3.189%），4 个压缩+LoRA 配置在 3 个 seed 下都低于对应压缩基线、仍高于 FP32 基线和只加 LoRA。系统观测只在同机 CPU、4 线程、独立子进程顺序采样：动态 INT8 的张量内存降到 113.387 MB，128-token prefill 中位 119.334 ms、16-token 生成中位 366.876 ms，而基线张量内存 538.06 MB、prefill 158.251 ms、生成 402.267 ms；INT8 按通道、NF4、剪枝等 dense fake quant 的张量内存仍是 538.06 MB，非结构化剪枝没有改变稠密张量形状。不能声称：
 
 - 这是短样本、同机、非生产观测，不是吞吐、QPS、KV cache、能耗、真实显存上限或跨机器结论。
 - 剪枝/fake quant 的峰值 RSS 受临时副本、掩码与分配器影响，剪枝配置峰值 RSS 可到 3,327/3,329 MB，但模型张量内存未变，不能据此说剪枝或 NF4 省内存。
 - 动态 INT8 在本 CPU 实现上较快，但与论文量化粒度/激活量化配方不同，不能外推为“动态 INT8 在生产更快”。
-- B50 是 B49 的补强审计，不新增锚点，也不是论文全量复现。
+- J.7 是 J.6 的补强审计，不新增锚点，也不是论文全量复现。
 
 
-## J.8 8.4 tiny-SAE steering 的边界（B51，对应 `outputs/vApp/b51_sae_steering_pilot.json`）
+## J.8 8.4 tiny-SAE steering 的边界（对应 `outputs/vApp/b51_sae_steering_pilot.json`）
 
 **题目**：打开 `outputs/vApp/b51_sae_steering_pilot.json`，看 `steering.curve.k8.per_alpha["1.0"]`、`steering.random_summary`、`steering.curve.mean_diff.per_alpha["1.0"]` 与 `ppl_side_effect`。在 SmolLM2-135M layer-15 上，k=8 选中 SAE 特征的留出 shift 为 +0.0102（95% CI [+0.0092,+0.0112]），k=32 为 +0.0268，均值差基线 +0.0180，3 个随机 SAE 方向均值 +0.0163，控制概念 shift +0.0286；PPL 从 24.0717 变成 24.0456–24.0876。能否说“有监督选出的 SAE 特征具有概念特异性、优于简单基线，复现了论文的 SAE steering 结论”？
 
-**参考答案**：不能。能说的是：在 135M 单模型、layer-15 MLP、自训 4× 字典 top-k SAE（k=8/32，d_dict=2,304）、WikiText-2 派生的“是否含数字”概念、200 条留出 prompt 上，所有方向先在 80 条训练 prompt 上做 alpha=+1 的因果方向校准，再做留出评估；k=8 的 alpha=+1 shift 为 +0.0102（CI 排除 0），alpha=-1 为 -0.0109，alpha=0.5/2.0 为 +0.0052/+0.0198，方向与剂量关系可测；k=32 的 shift 为 +0.0268（大于 k=8，但只能说明该 toy 设置下更大 k 的效应更强）。但同一留出集上均值差基线 +0.0180 大于 k=8，3 个随机 SAE 方向均值 +0.0163（最大 0.0335）也不低于 k=8，控制概念上的 shift +0.0286 反而大于目标概念 +0.0102，选择性为负；PPL 在 B49 同 16×128 块上 24.05–24.09（基线 24.0717，变化约 -0.11% 到 +0.07%）。不能声称：
+**参考答案**：不能。能说的是：在 135M 单模型、layer-15 MLP、自训 4× 字典 top-k SAE（k=8/32，d_dict=2,304）、WikiText-2 派生的“是否含数字”概念、200 条留出 prompt 上，所有方向先在 80 条训练 prompt 上做 alpha=+1 的因果方向校准，再做留出评估；k=8 的 alpha=+1 shift 为 +0.0102（CI 排除 0），alpha=-1 为 -0.0109，alpha=0.5/2.0 为 +0.0052/+0.0198，方向与剂量关系可测；k=32 的 shift 为 +0.0268（大于 k=8，但只能说明该 toy 设置下更大 k 的效应更强）。但同一留出集上均值差基线 +0.0180 大于 k=8，3 个随机 SAE 方向均值 +0.0163（最大 0.0335）也不低于 k=8，控制概念上的 shift +0.0286 反而大于目标概念 +0.0102，选择性为负；PPL 在与 J.6 相同的 16×128 块上 24.05–24.09（基线 24.0717，变化约 -0.11% 到 +0.07%）。不能声称：
 
 - 选中 SAE 特征唯一因果、有概念选择性或优于均值差/随机方向。
 - 已复现论文 AxBench 的 SAE 对 LoRA/简单基线排名，或高稀疏/低 L0 是否关键的结论。
 - 这是生产 steering、生成质量或安全对齐评测（无 LoRA 对照、无多概念/多模型、无外部试做）。
-- 公开 SAE 仓库 `EleutherAI/sae-SmolLM2-135M-64x` 的权重被使用过——其模型卡没有 license 字段，B51 只记录审计结果，未加载其 170,019,400 字节/层的权重，而是自训 tiny SAE。
+- 公开 SAE 仓库 `EleutherAI/sae-SmolLM2-135M-64x` 的权重被使用过——其模型卡没有 license 字段，J.8 只记录审计结果，未加载其 170,019,400 字节/层的权重，而是自训 tiny SAE。
 
 
-## J.9 9.2 改写攻击鲁棒性的边界（B52，对应 `outputs/vApp/b52_paraphrase_robustness.json`）
+## J.9 9.2 改写攻击鲁棒性的边界（对应 `outputs/vApp/b52_paraphrase_robustness.json`）
 
 **题目**：打开 `outputs/vApp/b52_paraphrase_robustness.json`，看 `provenance.data`、`clean_metrics`、`attacked_metrics`、`gaps` 与 `tradeoff`。HC3 `open_qa` 同题人工/首条 ChatGPT 答案按共同长度截断（964 对、测试 200 条）后，集成检测器干净 AUROC 0.9791、acc 0.94，改写后降到 0.8871、acc 0.795；DistilBERT 干净 0.9721、改写后 0.8991 反超集成。能否说“复现了论文 RoBERTa/Binoculars 的性能-鲁棒性两难并证明集成不抗改写”？
 
@@ -108,9 +108,9 @@
 - 单一 1.5B 改写器、单次攻击、开放问答域、200 条测试的机制切面，不能外推所有改写器、所有域或生产鲁棒性。
 - 没有人工语义保持/自然度评估和 ASR 评测，词 Jaccard 0.71 只证明实质改写，不证明语义完全保持。
 - 同题人工/AI 答案共享问题语境，长度匹配削弱长度线索但未消除主题与风格分布差。
-- 不改正文 101 条读数，也不声称 SOTA 检测器排名。
+- 正文 101 条读数不变，也不声称 SOTA 检测器排名。
 
 
 ---
 
-**批次说明**：J.1–J.3 对应 B46 三条公开数据试点（8.1/8.6/9.1），J.4 对应 B47 新增的 6.7 LongPIBench 试点，J.5 对应 B48 新增的 6.6 榜单预测效度试点，J.6 对应 B49 新增的 3.5 SmolLM2-135M 压缩交互试点，J.7 对应 B50 的 3.5 稳定性与 CPU 系统观测补强，J.8 对应 B51 新增的 8.4 tiny-SAE steering 试点，J.9 对应 B52 新增的 9.2 改写攻击鲁棒性试点（累计 **9 道**，覆盖 8.1/8.6/9.1/6.7/6.6/3.5/8.4/9.2；作者自评每道约 5 分钟，无外部读者试做，不得写成实测结论）。所有数字均可在对应 JSON 回查；题目为作者编写，**未做外部读者试做，难度与用时仅为作者自评**，不得写成实测结论。
+**题目与章节对应**：J.1–J.3 对应 8.1/8.6/9.1 的公开数据实验，J.4 对应 6.7 LongPIBench 长上下文提示注入实验，J.5 对应 6.6 榜单预测效度实验，J.6 对应 3.5 SmolLM2-135M 压缩交互实验，J.7 对应 3.5 稳定性与 CPU 系统观测实验，J.8 对应 8.4 tiny-SAE steering 实验，J.9 对应 9.2 改写攻击鲁棒性实验（累计 **9 道**，覆盖 8.1/8.6/9.1/6.7/6.6/3.5/8.4/9.2；作者自评每道约 5 分钟，无外部读者试做，不得写成实测结论）。所有数字均可在对应 JSON 回查；题目为作者编写，**未做外部读者试做，难度与用时仅为作者自评**，不得写成实测结论。

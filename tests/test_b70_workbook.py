@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKBOOK = ROOT / "docs/B70_weak_chapter_workbook_7.md"
+WORKBOOK = ROOT / "docs/补充练习册7_薄弱章错题回炉.md"
 SIM = ROOT / "docs/validation/simulated"
 
 
@@ -28,27 +28,27 @@ def test_b70_workbook_has_four_sections_and_32_questions():
     assert all(sec.count("**详解**") == 8 for sec in found.values())
     assert sum(sec.count("**详解**") for sec in found.values()) == 32
     assert {k: cjk(v) for k, v in found.items()} == {
-        "8.2": 1569, "0.4": 1317, "6.7": 1993, "5.1": 1271,
+        "8.2": 1569, "0.4": 1317, "6.7": 1993, "5.1": 1262,
     }
 
 
 def test_b70_full_book_includes_seven_workbooks():
     book = (ROOT / "book" / "大模型教科书_v2.3_全本阅读版.md").read_text(encoding="utf-8")
-    assert "# 大模型教科书（v2.3-B72）全本阅读版" in book
-    assert "**B64 补充练习册**" in book
-    assert "**B65 扩面练习册**" in book
-    assert "**B66 错题回炉练习册**" in book
-    assert "**B67 薄弱章错题回炉练习册**" in book
-    assert "**B68 薄弱章错题回炉练习册**" in book
-    assert "**B69 薄弱章错题回炉练习册**" in book
-    assert "**B70 薄弱章错题回炉练习册**" in book
-    assert "# B64 薄弱章自测详解：3.5 / 4.4 / 5.1 / 6.7" in book
-    assert "# B65 扩面自测详解：0.4 / 5.1（续）/ 8.2 / 9.2" in book
-    assert "# B66 错题回炉自测详解：3.5 / 5.1 / 6.7 / 7.2" in book
-    assert "# B67 薄弱章错题回炉自测详解：0.4 / 1.4 / 3.5 / 8.2" in book
-    assert "# B68 薄弱章错题回炉自测详解：4.4 / 5.1 / 6.7 / 9.2" in book
-    assert "# B69 薄弱章错题回炉自测详解：7.2 / 1.4 / 2.1 / 3.5" in book
-    assert "# B70 薄弱章错题回炉自测详解：8.2 / 0.4 / 6.7 / 5.1" in book
+    assert "# 大模型教科书（v2.3-E1）全本阅读版" in book
+    assert "**补充练习册 1：薄弱章自测**" in book
+    assert "**补充练习册 2：扩面自测**" in book
+    assert "**补充练习册 3：错题回炉**" in book
+    assert "**补充练习册 4：薄弱章错题回炉**" in book
+    assert "**补充练习册 5：薄弱章错题回炉**" in book
+    assert "**补充练习册 6：薄弱章错题回炉**" in book
+    assert "**补充练习册 7：薄弱章错题回炉**" in book
+    assert "# 补充练习册 1：薄弱章自测详解（3.5 / 4.4 / 5.1 / 6.7）" in book
+    assert "# 补充练习册 2：扩面自测详解（0.4 / 5.1（续）/ 8.2 / 9.2）" in book
+    assert "# 补充练习册 3：错题回炉自测详解（3.5 / 5.1 / 6.7 / 7.2）" in book
+    assert "# 补充练习册 4：薄弱章错题回炉自测详解（0.4 / 1.4 / 3.5 / 8.2）" in book
+    assert "# 补充练习册 5：薄弱章错题回炉自测详解（4.4 / 5.1 / 6.7 / 9.2）" in book
+    assert "# 补充练习册 6：薄弱章错题回炉自测详解（7.2 / 1.4 / 2.1 / 3.5）" in book
+    assert "# 补充练习册 7：薄弱章错题回炉自测详解（8.2 / 0.4 / 6.7 / 5.1）" in book
     assert "## 5.1 推理数学与瓶颈：错题回炉（8 题）" in book
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""B72 源文件语言与排版修订（一次性、可复现）。
+"""源文件语言与排版修订（一次性、可复现）。
 
-作用范围：docs 正文、样章、B64–B71 练习册、附录、教师用书、章节契约、前言。
+作用范围：docs 正文、样章、补充练习册、附录、教师用书、章节契约、前言。
 只改排版与句读，不改题目编号、答案要点、数学、代码或验证数据：
 1) 把冒号引出的圈号长段（①②③…）改为项目列表；
 2) 把「N. … **详解**：①…；②…」改为该题下的嵌套项目列表；
@@ -10,7 +10,7 @@
 5) 给紧贴段落的列表补空行；
 6) 把行内代码中的 LaTeX 字面量改成直观字符。
 
-用法：python tools/b72_copyedit.py [--dry-run]
+用法：python tools/source_copyedit.py [--dry-run]
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-REPORT = ROOT.parent / "work_publish" / "b72_copyedit_report.json"
+REPORT = ROOT.parent / "work_publish" / "source_copyedit_report.json"
 CIRC = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 

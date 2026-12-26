@@ -23,7 +23,7 @@ def test_volume9_expanded_chapters_are_deep_enough():
     for i, rel in enumerate(EXPANDED, start=1):
         t = (ROOT / rel).read_text(encoding="utf-8")
         assert cjk(t) >= 8000, (rel, cjk(t))
-        assert "v2.3 修订正文（B30）" in t, rel
+        assert "v2.3 修订正文" in t, rel
         assert "## 核心公式与推导" in t and "## 习题" in t
         assert "### 实测读数与断言" in t
         assert "### 前沿锚点（2 条" in t

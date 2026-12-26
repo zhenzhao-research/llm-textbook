@@ -36,7 +36,7 @@ def test_b37_seven_chapters_deep_and_well_formed():
         assert t.count("\n## ") == 10, (rel, t.count("\n## "))
         for h in H2:
             assert f"\n## {h}\n" in t, (rel, h)
-        assert "B37 扩写" in t, rel
+        assert "v2.3 正式正文" in t, rel
         assert "**输出文件**：" in t and "**图表**：" in t
         assert f"`{out}`" in t, (rel, out)
         assert f"python -m {lab}" in t, (rel, lab)

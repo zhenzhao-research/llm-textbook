@@ -185,7 +185,7 @@ def test_b54_cold_system_observation_recorded():
 
 def test_b54_docs_and_counts_synced():
     ch = (ROOT / "docs/volumes/v09/ch02.md").read_text(encoding="utf-8")
-    assert "B54 稳定性与冷启动复核" in ch and "0.2070" in ch and "903.57" in ch
+    assert "T5 三 seed 稳定性与冷启动复核" in ch and "0.2070" in ch and "903.57" in ch
     schema = (ROOT / "docs/OUTPUT_SCHEMA.md").read_text(encoding="utf-8")
     assert "## 25. B54" in schema
     readme = (ROOT / "docs/README_DETAILED.md").read_text(encoding="utf-8")
@@ -194,4 +194,4 @@ def test_b54_docs_and_counts_synced():
     card = (ROOT / "data/open/hc3/DATA_CARD.md").read_text(encoding="utf-8")
     assert "B54" in dopen and "B54" in card
     ai = (ROOT / "docs/appendices/I_cross_chapter_problems.md").read_text(encoding="utf-8")
-    assert "B54" in ai
+    assert "T5" in ai

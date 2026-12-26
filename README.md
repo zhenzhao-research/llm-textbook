@@ -1,7 +1,7 @@
 # 大模型教科书（Large Model Textbook）
 
-**v2.3-B72-E1 电子教学版（非正式出版）**  
-从数学基础、语言模型与训练，到推理系统、RAG/Agent、多模态与评测安全的一本开源教材：**67 章正文 + 10 个卷末项目 + 68 个 CPU Lab + 附录 A–J + 教师用书 + 256 道薄弱章练习册**。
+**v2.3-E1 电子教学版（非正式出版）**  
+从数学基础、语言模型与训练，到推理系统、RAG/Agent、多模态与评测安全的一本开源教材：**67 章正文 + 10 个卷末项目 + 68 个 CPU Lab + 附录 A–J + 教师用书 + 8 册 256 道补充练习册**。
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![License: CC BY-NC-SA 4.0 + MIT](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0%20%2B%20MIT-lightgrey.svg)](LICENSE)
@@ -9,18 +9,18 @@
 
 > **项目性质与边界**
 > - 本仓库为 **电子教学版（非正式出版）**，未经出版社三审三校，无 ISBN。
-> - 审稿、读者调研与法务材料采用 **内部模拟流程**：非真实同行评审，亦非真实律师意见；真实外部验证为 0。
+> - 审稿、读者调研与法务材料采用 **模拟流程**：非真实同行评审，亦非真实律师意见；真实外部验证为 0。
 > - 正文、代码、图表与文档使用过 AI 辅助生成与修订；不构成第三方独立认证。
 >
-> 详细审稿记录见 `review/README.md`，模拟法务记录见 `legal/README.md`，AI 使用说明见 `AI_GENERATION_DISCLOSURE.md`。
+> 审计与过程材料见 `review/README.md`、`legal/README.md`、`reports/README.md` 与 `docs/validation/simulated/README.md`；AI 使用说明见 `AI_GENERATION_DISCLOSURE.md`。
 
 ## 这本书是什么
 
 - **67 章**：卷 0–9 共 62 章正式稿 + 5 份样章，覆盖线性代数/概率/优化基础、语言模型与训练、数据/缩放、架构与效率、后训练与对齐、推理系统、RAG 与 Agent、多模态、评测与安全、领域方法与前沿。
 - **68 个 CPU Lab**：全部可在无 GPU 的 Linux 环境运行；固定 seed、离线数据、不需要付费 API。
-- **完整的教学闭环**：360 条学习目标、619 道原习题、256 道 B64–B71 错题回炉练习册、10 个卷末项目、章节契约与验收映射。
+- **完整的教学闭环**：360 条学习目标、619 道原习题、8 册 256 道补充练习册、10 个卷末项目、章节契约与验收映射。
 - **可核验的证据链**：122 个输出 JSON、76 张 SVG、134 条前沿锚点（132 条 arXiv 链接 + 2 条非 arXiv 链接）、源码/LaTeX/PDF 构建脚本。
-- **公开的审稿记录**：22 轮模拟审稿、4 轮模拟法务与 1000 名合成读者记录均保留在 `review/`、`legal/`、`docs/validation/simulated/`；均为模拟流程，非真实外部评审。
+- **公开的模拟审稿记录**：22 轮模拟审稿、4 轮模拟法务与 1000 名合成读者记录保留在 `review/`、`legal/`、`docs/validation/simulated/`；均为模拟流程，非真实外部评审。
 
 ## 快速开始
 
@@ -36,7 +36,7 @@ python -m labs.v00.ch01_lowrank
 # 期望：退出码 0，生成 outputs/v00/ch01.json 与两张 SVG
 ```
 
-运行测试（B72 基线 415 项；按 `requirements-lock.txt` 安装后无需额外装包）：
+运行测试（基线 415 项；按 `requirements-lock.txt` 安装后无需额外装包）：
 
 ```bash
 python -m pytest -q
@@ -44,27 +44,27 @@ python -m pytest -q
 
 阅读入口：
 
-1. 想先读全书：`book/大模型教科书_v2.3_全本阅读版.md`（26,095 行，GitHub 版 SHA-256 `bdeb1641dbe3689b0188e1bc4e8c64ec8e3fe89c4df06306f513cfd093fa97cb`；交付包/审稿记录的规范版为 `063adc7b6bc08b0b952d0d4f0fa6fda1f2a4d45f8ba4252ead5aa9422aef99b7`，仅差 2 行合并说明与 76 张图相对路径，正文一致，见 `book/README.md`）
-2. 想看电子教学版 PDF：见 GitHub Releases 的 `v2.3-B72-E1` 资产（不放进 git 历史；SHA-256 `0530a0f6d409b18d2bd5ae423155fd92f0c1a5844b60535bb067a649a54bb4f8`）
+1. 想先读全书：`book/大模型教科书_v2.3_全本阅读版.md`（26,090 行、3,930,879 字节，SHA-256 `28ec64006e084868bb3b8b88a15a10f64f5e5b323de3d5cf0df33e66bb1b794c`）
+2. 想看电子教学版 PDF：见 GitHub Releases 的 `v2.3-E1` 资产（不放进 git 历史；A4、1,502 页、20,325,354 字节，SHA-256 `55a3de3bffbcc65b09b965f419b2b7d92bf4c58f1840c769a508074220f4e1ce`）
 3. 想按章读 + 跑代码：`docs/PACKAGE_MAP.md` 有 67 章的正文 → 模块 → Lab → 输出 → 图 对照表
 4. 想备课/教学：`docs/teacher_guide.md`、`docs/chapter_contracts.md`、`docs/appendices/`
-5. 想了解版本与边界：`docs/README_DETAILED.md`、`CHANGELOG.md`、`docs/EDITION_E1_20261227.md`
+5. 想了解版本与边界：`docs/EDITION_E1_20261227.md`、`docs/RELEASE_v2.3-E1.md`、`docs/README_DETAILED.md`
 
 ## 仓库结构
 
 ```text
 .
 ├── README.md                     本文件（GitHub 首页）
-├── book/                         全本阅读版 Markdown（与 E1 PDF 正文一致）
+├── book/                         全本阅读版 Markdown（与 v2.3-E1 PDF 正文一致）
 ├── docs/                         章节源文件、附录、教师用书、契约、规范、模拟验证
-├── reports/                      历史批次报告（B0–B72）与修订记录
+├── reports/                      历史项目报告（审计材料，含内部批次编号，不是教材正文）
 ├── publication/                  E1 排版构建脚本、模板、图 PNG 与生成的 LaTeX
-├── review/                       22 轮模拟审稿包（round_01–round_22）
-├── legal/                        模拟外部顶级法务审阅（round_01–round_04；非真实律师、非法律意见）
+├── review/                       模拟审稿包（审计材料，含内部轮次编号）
+├── legal/                        模拟法务审阅（审计材料，非真实律师、非法律意见）
 ├── llmbook/                      16 个子包的可复用 CPU 参考实现
 ├── labs/                         68 个章节 Lab + 前沿/公开数据试点
 ├── projects/                     10 个卷末项目（v01–v09 + 卷 0）
-├── tests/                        63 个测试文件（B72 基线 415 项）
+├── tests/                        63 个测试文件（基线 415 项）
 ├── tools/                        lint / 审计 / 事实核验 / 文档构建工具
 ├── data/open/                    公开数据与数据卡（许可各自独立，见 data/open/README.md）
 ├── outputs/                      122 个 JSON 证据（含 1.6 MiniGPT checkpoint）
@@ -83,10 +83,10 @@ python -m pytest -q
 
 | 项目 | 当前状态 |
 |---|---|
-| 底稿版本 | `v2.3-B72`（2026-12-26） |
-| 电子教学版 | `v2.3-B72-E1`（2026-12-27，仅改封面/版本页/页眉/封底/元数据/文件名；正文不改） |
-| 规模 | 67 章、68 个 CPU Lab、10 个卷末项目、619 道原习题、256 道练习册题、76 张 SVG、134 条前沿锚点 |
-| 测试 | B72 基线 415 项通过（见 `reports/B72_REVISION_REPORT.md`） |
+| 公开版本 | `v2.3-E1`（2026-12-27，电子教学版） |
+| 正文 | 67 章、68 个 CPU Lab、10 个卷末项目、619 道原习题、8 册 256 道补充练习册、76 张 SVG、134 条前沿锚点 |
+| 本版说明 | 统一公开版本号 v2.3-E1，并清理正文与附录中的内部工作编号；章节结构、公式、题号与实验读数不变 |
+| 测试 | 415 项通过（`python -m pytest -q`） |
 | 审稿与法务 | `review/` 22 轮模拟审稿；`legal/` 4 轮模拟法务（8 角色 32 席）；均为模拟流程，非真实同行评审或律师意见，详见 `review/README.md` 与 `legal/README.md` |
 | 模拟读者 | 1000 名合成读者；理解 0.8953 / 五点 4.1159 / 推荐 8.5470（**模拟，非实测**） |
 | 真实外部验证 | **0/1000 读者、0 家机构** |
@@ -105,9 +105,9 @@ python -m pytest -q
 
 当前引用信息见 `CITATION.cff`。建议格式：
 
-> 赵震.《大模型教科书》v2.3-B72-E1 电子教学版（模拟审稿，非正式审稿结论）[EB/OL]. 2026-12-27.
+> 赵震.《大模型教科书》v2.3-E1 电子教学版（模拟审稿，非正式审稿结论）[EB/OL]. 2026-12-27.
 
-引用具体章节或数据时，请同时注明底稿版本 `v2.3-B72` 与对应 SHA-256；正式出版后以出版社版本为准。
+引用具体章节或数据时，请同时注明公开版本号 `v2.3-E1` 与对应 SHA-256；正式出版后以出版社版本为准。
 
 ## 贡献与反馈
 
@@ -118,14 +118,14 @@ python -m pytest -q
 
 ## 详细材料
 
-- 详细项目记录（含 B0–B72 演进、数据、验证口径）：`docs/README_DETAILED.md`
-- 版本记录：`CHANGELOG.md`
+- 版本说明：`docs/EDITION_E1_20261227.md`
+- 发布说明（资产与哈希）：`docs/RELEASE_v2.3-E1.md`
 - 包与文件地图：`docs/PACKAGE_MAP.md`
+- 详细项目记录（历史过程材料，含内部编号，仅审计参考）：`docs/README_DETAILED.md`
+- 版本记录（历史过程材料，含内部编号，仅审计参考）：`CHANGELOG.md`
 - 已知勘误：`docs/V2.3.1_ERRATA.md`
-- E1 电子教学版说明：`docs/EDITION_E1_20261227.md`
-- E1 发布说明（资产与哈希）：`docs/RELEASE_v2.3-B72-E1.md`
 - 模拟审稿说明：`review/README.md`
-- 模拟法务审阅：`legal/round_01/legal_review_report.md`、`legal/round_02/legal_review_report.md`、`legal/round_03/legal_review_report.md`、`legal/round_04/legal_review_report.md`（**非真实律师、不构成法律意见**）
+- 模拟法务审阅：`legal/README.md`（**非真实律师、不构成法律意见**）
 - AI 辅助生成与审阅披露：`AI_GENERATION_DISCLOSURE.md`
 - 数据许可说明：`data/README.md`、`data/open/README.md`
 

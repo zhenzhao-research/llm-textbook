@@ -1,6 +1,6 @@
 # H.2 概率统计最小补充：二项/超几何、区间与样本量
 
-> v2.3 附录（B25 收口）｜供 0.2、8.2、9.6 回查｜建议学时 3h｜对应 `labs/vH/h02_stats_prelim.py` → `outputs/vH/h02_stats_prelim.json`
+> v2.3 附录｜供 0.2、8.2、9.6 回查｜建议学时 3h｜对应 `labs/vH/h02_stats_prelim.py` → `outputs/vH/h02_stats_prelim.json`
 
 ## 定位与先修
 

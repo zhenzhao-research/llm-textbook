@@ -1,6 +1,6 @@
 # 0.1 线性代数与低秩结构（前沿门禁小样）
 
-> v2.3 正文样章（B1.0 补 Lab；B34 扩写）｜A 类 exempt｜建议学时 8h｜建议字数 9,000｜对应 `llmbook/foundations/linalg.py`、`labs/v00/ch01_lowrank.py`、`tests/test_linalg_audit.py`、`tests/test_b1_labs.py`
+> v2.3 正文样章｜A 类 exempt｜建议学时 8h｜建议字数 9,000｜对应 `llmbook/foundations/linalg.py`、`labs/v00/ch01_lowrank.py`、`tests/test_linalg_audit.py`、`tests/test_b1_labs.py`
 
 ## 定位与先修
 

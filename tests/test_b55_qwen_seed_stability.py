@@ -178,7 +178,7 @@ def test_b55_cold_system_observation_recorded():
 
 def test_b55_docs_and_counts_synced():
     ch = (ROOT / "docs/volumes/v09/ch02.md").read_text(encoding="utf-8")
-    assert "B55 Qwen 多 seed 稳定性" in ch and "0.1144" in ch and "1044.81" in ch
+    assert "Qwen 多 seed 稳定性复核" in ch and "0.1144" in ch and "1044.81" in ch
     schema = (ROOT / "docs/OUTPUT_SCHEMA.md").read_text(encoding="utf-8")
     assert "## 26. B55" in schema
     readme = (ROOT / "docs/README_DETAILED.md").read_text(encoding="utf-8")
@@ -187,6 +187,6 @@ def test_b55_docs_and_counts_synced():
     card = (ROOT / "data/open/hc3/DATA_CARD.md").read_text(encoding="utf-8")
     assert "B55" in dopen and "B55" in card
     ai = (ROOT / "docs/appendices/I_cross_chapter_problems.md").read_text(encoding="utf-8")
-    assert "B55" in ai
+    assert "实验 B" in ai
     val = (ROOT / "docs/validation/README.md").read_text(encoding="utf-8")
     assert "B55" in val and "0/1000" in val and "0 家联系" in val

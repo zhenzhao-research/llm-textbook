@@ -1,12 +1,12 @@
 # 5.1 推理数学与瓶颈：KV cache、prefill/decode 与 Roofline
 
-> v2.3 修订正文（B29）｜C 类 required｜STABLE｜建议学时 9h｜对应 `llmbook/inference/kvcache.py`、`llmbook/perf/roofline.py`、`labs/v05/ch01_inference.py`
+> v2.3 修订正文｜C 类 required｜STABLE｜建议学时 9h｜对应 `llmbook/inference/kvcache.py`、`llmbook/perf/roofline.py`、`labs/v05/ch01_inference.py`
 
 ## 定位与先修
 
 本卷定标样章：把推理侧最常用的几张账（KV cache 容量、FLOPs、访存量、算术强度、TTFT/TPOT/吞吐）一次算清。先修 1.5 的模型配置与参数量、1.7 的自回归生成、3.6 的 roofline 概念。估算器是卷 5 后续调度、KV 传输与成本模型的公共底座。
 
-### 先修自测与阅读路线（B57 教学补丁）
+### 先修自测与阅读路线
 
 **5 分钟自测**：
 
@@ -17,7 +17,7 @@
 - 说出估算器的至少两条外推边界。卡 2 题以上先回看 1.5 参数量、1.7 解码、3.6 roofline 或附录 C；30 分钟读 1–4 节并跑 Lab 基本情形，60 分钟加 5–7 节与扫描，120 分钟做 8–12 节与 I.5.1。Lab 复核：`python -c "import json; d=json.load(open('outputs/v05/ch01.json')); assert len(d['assertions'])==8 and all(a['passed'] for a in d['assertions']); print('8/8 passed')"`。
 
 
-### 读前 60 秒：三本账与一条判据（B61 教学补丁）
+### 读前 60 秒：三本账与一条判据
 
 本章只算三本账：**容量**（KV cache）、**计算**（FLOPs）、**带宽/时间**（访存与 TTFT/TPOT）。一条判据贯穿全章：算术强度 \(\mathrm{AI}=\mathrm{FLOPs}/\text{访存字节}\)，低于脊点 \(F_{\text{peak}}/\mathrm{bw}\) 就是 memory-bound（decode），高于则是 compute-bound（prefill）。开工前先统一单位：\(1\text{ GiB}=2^{30}\) 字节、\(1\text{ GB}=10^9\) 字节，二者差约 7.4%；代入后逐项消单位（字节、FLOPs、秒），对不上先停。最后记住：**TTFT 含排队，TPOT 不含排队**，吞吐的分母是“总耗时”。合上书能说出 KV 公式的因子 2 和三本账的对应关系，再往下读。
 
@@ -36,7 +36,7 @@
 
 ## 核心公式与推导
 
-### 0. 先看三张账：本章 Lab 的一组数（B57 教学补丁）
+### 0. 先看三张账：本章 Lab 的一组数
 
 | 账 | 本章实测读数（`outputs/v05/ch01.json`） | 读法 |
 |---|---|---|
@@ -210,7 +210,7 @@ CPU 标定与合成小模型对比的误差为 68.07%，为什么仍认为公式
 
 设某服务使用 40 层、64 头、\(d_h=128\)、\(d_{\text{model}}=4096\) 的 GQA 模型，KV 头数为 8，FP16 权重约 13B 参数，输入长度 8k、输出 1k，单卡权重占 26 GB，卡上余 40 GB 可用于 KV。先算每 token KV：\(2\times40\times8\times128\times2=163{,}840\) 字节，即 0.15625 MiB；9k token 的请求占约 1.4 GB，因此容量上并发约 28 条。再算 decode 访存：每步权重 26 GB 加 KV 1.4 GB，若有效带宽 1.5 TB/s，则 TPOT 下界约 18.3 ms；prefill 的模型 FLOPs 约 \(2\times13\text{B}\times8\text{k}=2.08\times10^{14}\)，若有效算力为 150 TFLOP/s，TTFT 下界约 1.39 s。结论是：输出 1k token 的总时间约 \(1.39+1000\times0.0183\approx19.7\) 秒，该系统在长输入场景更像“prefill 一次很贵、decode 每步受权重带宽拖累”；若把并发提到 28，权重读取被摊薄，但 KV 总读取与显存带宽竞争会迅速加剧，必须靠调度器限制并发或采用更激进的权重量化。这个自测不涉及新公式，却把容量、时间与批处理三条线连在一起，是进入 5.2 的最低门槛。
 
-### 检查清单：自测后的六项核对（B63 教学补丁）
+### 检查清单：自测后的六项核对
 
 完成上述计算后，逐项检查：
 
@@ -281,7 +281,7 @@ CPU 标定与合成小模型对比的误差为 68.07%，为什么仍认为公式
 7. **忽略 prefill 与 decode 的资源竞争。**同一 GPU 上长 prefill 会挤占 decode 的算力与带宽，造成 TPOT 长尾；估算器把两阶段分开算，不等于线上可以无限并发。
 
 
-### 一页速查：5.1 口径检查清单（B62 教学补丁）
+### 一页速查：5.1 口径检查清单
 
 - **容量账**：\(\mathrm{KV}=2BLnh d_h b_w=2BLn d_{\text{model}}b_w\)，确认 K/V 因子 2、层数、batch、输入+输出长度和字节宽，缺一项就会差 2 倍或数量级。
 - **计算账**：prefill 包含 \(4Ln^2d_{\text{model}}\) 的注意力二次项，decode 每步约 \(2PB\)；不要把 batch 重复乘进每一层。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成逐章章节契约：学习目标 → 习题 → 章末验收 → Lab 证据（B67 更新）。
+"""生成逐章章节契约：学习目标 → 习题 → 章末验收 → Lab 证据（v2.3-E1）。
 
 运行：python tools/build_chapter_contracts.py
 输出：docs/chapter_contracts.md、outputs/vApp/chapter_contracts.json
@@ -58,7 +58,7 @@ def main() -> None:
     md = [
         "# 章节契约与目标—习题—验收映射",
         "",
-        "> v2.3-B68 文档｜覆盖 67 章、全部学习目标、习题与章末验收。",
+        "> v2.3-E1 文档｜覆盖 67 章、全部学习目标、习题与章末验收。",
         "",
         "## 使用规则",
         "",

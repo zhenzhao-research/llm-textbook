@@ -24,10 +24,11 @@ def test_b39_appendix_i_cross_chapter_problems_complete():
     assert cjk(text) >= 12000
     for vol in range(10):
         assert f"## I.{vol} 卷 {vol}" in text, vol
-        assert len(re.findall(rf"^### I\.{vol}\.\d", text, flags=re.M)) == 2, vol
-    assert len(re.findall(r"^### I\.\d\.\d", text, flags=re.M)) == 20
-    assert len(re.findall(r"^### I\.B53\.\d", text, flags=re.M)) == 2
-    assert "B53 跨章加练 2 题" in text
+        expected_n = 4 if vol == 9 else 2
+        assert len(re.findall(rf"^### I\.{vol}\.\d", text, flags=re.M)) == expected_n, vol
+    assert len(re.findall(r"^### I\.\d\.\d", text, flags=re.M)) == 22
+    assert len(re.findall(r"^### I\.9\.[34]", text, flags=re.M)) == 2
+    assert "跨章加练 2 题" in text
     assert text.count("**详解**") == 22
     assert text.count("**涉及章节**") == 22
     cues = re.findall(r"^\*\*30 秒题眼\*\*：(.+)$", text, flags=re.M)
@@ -71,7 +72,7 @@ def test_b39_open_wikitext_lab_and_text():
 
     for rel in ("docs/volumes/v02/ch04.md", "docs/volumes/v02/ch05.md", "docs/volumes/v02/ch08.md"):
         t = (ROOT / rel).read_text(encoding="utf-8")
-        assert "### B39 补充 Lab" in t and "labs.v02.open_wikitext" in t and "outputs/v02/open_wikitext.json" in t
+        assert "### 补充 Lab" in t and "labs.v02.open_wikitext" in t and "outputs/v02/open_wikitext.json" in t
     body4 = (ROOT / "docs/volumes/v02/ch04.md").read_text(encoding="utf-8")
     assert "2,354,946" in body4 and "3.9474" in body4 and "1.04\\times10^{-7}" in body4
     body5 = (ROOT / "docs/volumes/v02/ch05.md").read_text(encoding="utf-8")
@@ -111,7 +112,7 @@ def test_b39_frontier_anchor_probes_all_fourteen():
     }
     for chapter, ids in expected.items():
         t = (ROOT / files[chapter]).read_text(encoding="utf-8")
-        assert "### B39 补充 Lab" in t and "labs.frontier.b37_anchor_probes" in t
+        assert "### 补充 Lab" in t and "labs.frontier.b37_anchor_probes" in t
         for pid in ids:
             assert pid in t, (chapter, pid)
     body6 = (ROOT / "docs/volumes/v03/ch06.md").read_text(encoding="utf-8")

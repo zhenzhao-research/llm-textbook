@@ -1,5 +1,5 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%  《大模型教科书》v2.3-B72-E1 电子教学版（A4，双面，XeLaTeX + ctexbook；非正式出版）
+%  《大模型教科书》v2.3-E1 电子教学版（A4，双面，XeLaTeX + ctexbook；非正式出版）
 %  由 build_publication.py 自动生成 book.tex；请不要手工改 book.tex。
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \documentclass[a4paper,twoside,openany,zihao=5,fontset=none]{ctexbook}
@@ -85,7 +85,7 @@
   bookmarksopenlevel=0,
   pdfpagemode=UseOutlines,
   pdfdisplaydoctitle=true,
-  pdftitle={大模型教科书（v2.3-B72-E1）电子教学版（模拟审稿，非正式审稿结论）},
+  pdftitle={大模型教科书（v2.3-E1）电子教学版（模拟审稿，非正式审稿结论）},
   pdfauthor={赵震},
   pdfsubject={从数学基础、语言模型、训练与对齐、推理系统，到 RAG/Agent、多模态、评测与领域风险},
   pdfkeywords={大语言模型, 教材, Transformer, 预训练, 对齐, 推理系统, RAG, Agent, 多模态, 评测, 安全}
@@ -168,14 +168,14 @@
   \vspace{12pt}
   {\sffamily\bfseries\fontsize{30}{38}\selectfont\color{booknavy} #2\par}
   \vfill
-  {\sffamily\small\color{bookgray} 大模型教科书\enspace·\enspace v2.3-B72\par}
+  {\sffamily\small\color{bookgray} 大模型教科书\enspace·\enspace v2.3-E1\par}
   \clearpage
 }
 
 % ---------- 页眉页脚 ----------
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[LE]{\small\sffamily\color{bookgray} 大模型教科书\enspace·\enspace v2.3-B72-E1}
+\fancyhead[LE]{\small\sffamily\color{bookgray} 大模型教科书\enspace·\enspace v2.3-E1}
 \fancyhead[RO]{\small\sffamily\color{bookgray} \nouppercase{\leftmark}}
 \fancyfoot[C]{\small\sffamily\color{bookgray} \thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -297,7 +297,7 @@
   \node[anchor=north west,text=white!78!booknavy,font=\sffamily\fontsize{10}{17}\selectfont,text width=148mm,align=left]
     at ([xshift=27mm,yshift=-168mm]current page.north west)
     {67 章正文\enspace·\enspace 68 个 CPU Lab\enspace·\enspace 10 个卷末项目\\[3pt]
-     前言与阅读指南、B64--B71 薄弱章练习册、附录 A--J、教师用书与章节契约、全书图索引};
+     前言与阅读指南、8 册补充练习册、附录 A--J、教师用书与章节契约、全书图索引};
   % 电子教学版声明
   \node[anchor=north west,text=bookgold,font=\sffamily\bfseries\fontsize{11}{15}\selectfont]
     at ([xshift=27mm,yshift=-198mm]current page.north west) {电子教学版（非正式出版）};
@@ -307,7 +307,7 @@
   \draw[bookgold,line width=0.8pt,rounded corners=1mm]
     ([xshift=27mm,yshift=-232mm]current page.north west) rectangle ++(38mm,13mm);
   \node[text=bookgold,font=\sffamily\bfseries\fontsize{10.5}{12}\selectfont]
-    at ([xshift=46mm,yshift=-225.5mm]current page.north west) {v2.3-B72-E1};
+    at ([xshift=46mm,yshift=-225.5mm]current page.north west) {v2.3-E1};
   % 底部作者与时间
   \node[anchor=south west,text=white,font=\sffamily\bfseries\fontsize{13}{16}\selectfont]
     at ([xshift=27mm,yshift=25mm]current page.south west) {赵震};
@@ -323,7 +323,7 @@
 \vspace*{16mm}
 {\sffamily\small\color{bookgray} 版本与电子教学版信息\par}
 \vspace{4mm}
-{\sffamily\bfseries\fontsize{20}{26}\selectfont\color{booknavy} 大模型教科书（v2.3-B72-E1）\par}
+{\sffamily\bfseries\fontsize{20}{26}\selectfont\color{booknavy} 大模型教科书（v2.3-E1）\par}
 \vspace{2mm}
 {\sffamily\fontsize{12}{17}\selectfont\color{bookgray} 全本阅读版\enspace·\enspace A4 电子教学版（非正式出版）\par}
 \vspace{5mm}
@@ -332,10 +332,10 @@
 {\fontsize{9.5}{16.2}\selectfont
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}p{22mm}p{123mm}@{}}
-\textbf{\sffamily 版\qquad 本} & v2.3-B72-E1（2026-12-27；电子教学版，底稿 v2.3-B72）\\
+\textbf{\sffamily 版\qquad 本} & v2.3-E1（2026-12-27；电子教学版）\\
 \textbf{\sffamily 审稿性质} & \textbf{模拟审稿、非正式审稿结论}：100 个模拟专家席位 + 1000 名模拟读者；未经过真人三审三校或真实第三方认证 \\
-\textbf{\sffamily 内\qquad 容} & 前言与阅读指南；67 章正文（卷 0--9）；B64--B71 薄弱章自测与错题回炉；附录 A--J；教师用书；章节契约；全书图索引 \\
-\textbf{\sffamily 规\qquad 模} & 约 3.95 MB 原始 Markdown；67 章、68 个 CPU Lab、10 个卷末项目；正文与图表共 \pageref{LastPage} 页（另含封面、版本页与目录）\\
+\textbf{\sffamily 内\qquad 容} & 前言与阅读指南；67 章正文（卷 0--9）；8 册补充练习册；附录 A--J；教师用书；章节契约；全书图索引 \\
+\textbf{\sffamily 规\qquad 模} & 约 3.9 MB 原始 Markdown；67 章、68 个 CPU Lab、10 个卷末项目；正文与图表共 \pageref{LastPage} 页（另含封面、版本页与目录）\\
 \textbf{\sffamily 著作权人} & 赵震（2026）\\
 \textbf{\sffamily 许\qquad 可} & 正文、插图、习题、附录与教师用书采用 CC BY-NC-SA 4.0；代码采用 MIT License。第三方数据与模型逐项遵循原数据卡与许可 \\
 \textbf{\sffamily 排版说明} & XeLaTeX + Pandoc 自动排版；开本 A4（210\,mm $\times$ 297\,mm），正文思源宋体 / Noto Serif CJK SC，标题思源黑体 / Noto Sans CJK SC，西文与数学 TeX Gyre Pagella \\
@@ -344,7 +344,7 @@
 \textbf{\sffamily 反馈渠道} & 仓库根目录 \texttt{CONTRIBUTING.md}、\texttt{docs/V2.3.1\_ERRATA.md} 与 errata issue 模板 \\
 \end{tabular}\par}
 \vfill
-{\sffamily\footnotesize\color{bookgray} 本页为版本记录页；电子教学版仅改封面、版本页、页眉、封底与 PDF 元数据，正文与 v2.3-B72 相同；模拟审稿不等于正式出版审稿。\par}
+{\sffamily\footnotesize\color{bookgray} 本页为版本记录页；电子教学版统一公开版本号 v2.3-E1，并清理正文与附录中的内部工作编号；章节结构、公式、题号与实验读数不变；模拟审稿不等于正式出版审稿。\par}
 
 % ======================= 目录 =======================
 \clearpage
@@ -381,7 +381,7 @@
   \node[anchor=south west,text=white,font=\sffamily\bfseries\fontsize{13}{16}\selectfont]
     at ([xshift=24mm,yshift=30mm]current page.south west) {大模型教科书};
   \node[anchor=south west,text=white!65!booknavy,font=\sffamily\fontsize{9}{12}\selectfont]
-    at ([xshift=24mm,yshift=21mm]current page.south west) {v2.3-B72-E1\enspace·\enspace 电子教学版\enspace·\enspace 2026 年 12 月\enspace·\enspace 赵震};
+    at ([xshift=24mm,yshift=21mm]current page.south west) {v2.3-E1\enspace·\enspace 电子教学版\enspace·\enspace 2026 年 12 月\enspace·\enspace 赵震};
 \end{tikzpicture}
 \null
 \end{document}

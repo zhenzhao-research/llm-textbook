@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""《大模型教科书》v2.3-B72-E1 电子教学版构建脚本。
+"""《大模型教科书》v2.3-E1 电子教学版构建脚本。
 
 流程：
 1. 从全本 Markdown 抽取正文（跳过封面/手工总目录，保留前言与全部正文）；
@@ -41,7 +41,7 @@ VOLUMES = [
     ("7.1 ", "第 7 卷", "多模态"),
     ("8.1 ", "第 8 卷", "评测、可解释与安全"),
     ("9.1 ", "第 9 卷", "领域方法与前沿"),
-    ("B64 ", "练习册", "薄弱章自测与错题回炉（B64–B71）"),
+    ("补充练习册 1", "练习册", "补充练习册：薄弱章自测与错题回炉（8 册）"),
     ("附录 A", "附\u3000录", "A–J：符号、论文地图、答案与综合题"),
     ("教师用书", "教学资源", "教师用书与章节契约"),
     ("全书图索引", "图索引", "全书 76 张图总览"),
@@ -323,17 +323,17 @@ RAW_MATH_FIXES = [
 
 
 def publication_copyedit(md: str) -> str:
-    """B72 起语言修订已回写 docs 源与全本；出版层只做存在性检查，不再二次改写。"""
+    """语言修订已回写 docs 源与全本；出版层只做存在性检查，不再二次改写。"""
     required = [
         "约 10 分钟",
         "约 30 分钟",
         "## 当前版本与外部验证边界",
-        "v2.3-B72",
+        "v2.3-E1",
         "勘误条目（errata issue）",
     ]
     missing = [x for x in required if x not in md]
     if missing:
-        raise SystemExit(f"publication_copyedit: expected B72 source text missing: {missing}")
+        raise SystemExit(f"publication_copyedit: expected source text missing: {missing}")
     return md
 
 

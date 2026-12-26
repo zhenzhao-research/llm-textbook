@@ -194,4 +194,4 @@ def test_b52_ledger_and_docs_synced():
     readme = (ROOT / "docs/README_DETAILED.md").read_text(encoding="utf-8")
     assert "B52 9.2 HC3 改写攻击鲁棒性试点" in readme and "120 个 JSON" in readme
     ch = (ROOT / "docs/volumes/v09/ch02.md").read_text(encoding="utf-8")
-    assert "B52" in ch and "shportko2026paraphrase" in ch
+    assert "改写实验 A" in ch and "shportko2026paraphrase" in ch

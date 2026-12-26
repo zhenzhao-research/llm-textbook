@@ -139,8 +139,8 @@ def test_b53_protocol_comparison_and_docs_synced():
     assert comp["b53_qwen_ai_only"]["ensemble_avg"]["auroc_gap"] == pytest.approx(0.1134, abs=1e-4)
     assert comp["b53_t5_ai_only"]["ensemble_avg"]["auroc_gap"] == pytest.approx(0.2033, abs=1e-4)
     ch = (ROOT / "docs/volumes/v09/ch02.md").read_text(encoding="utf-8")
-    assert "B53 协议纠正与扩展" in ch and "0.8657" in ch and "0.194725" in ch
+    assert "实验 B" in ch and "0.8657" in ch and "0.194725" in ch
     ai = (ROOT / "docs/appendices/I_cross_chapter_problems.md").read_text(encoding="utf-8")
-    assert "I.B53.1" in ai and "I.B53.2" in ai and "B53 跨章加练 2 题" in ai
+    assert "I.9.3" in ai and "I.9.4" in ai and "跨章加练 2 题" in ai
     schema = (ROOT / "docs/OUTPUT_SCHEMA.md").read_text(encoding="utf-8")
     assert "## 24. B53" in schema

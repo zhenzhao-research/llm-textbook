@@ -49,4 +49,4 @@ python tools/embed_figures.py
 ## 格式范围
 
 - 唯一源格式是 Markdown；全本阅读版由 `tools/build_full_reading.py` 自动合并，不手改两份。
-- 当前版本提供 Markdown 阅读版与 `v2.3-B72-E1` 电子教学版 A4 PDF（非正式出版；见 `docs/EDITION_E1_20261227.md`）；HTML 抽章烟测见 `docs/format_smoke.md`。EPUB、正式出版级书签/分页与资源打包在正式出版阶段执行，不作为本版交付承诺。
+- 当前版本提供 Markdown 阅读版与 `v2.3-E1` 电子教学版 A4 PDF（非正式出版；见 `docs/EDITION_E1_20261227.md`）；HTML 抽章烟测见 `docs/format_smoke.md`。EPUB、正式出版级书签/分页与资源打包在正式出版阶段执行，不作为本版交付承诺。

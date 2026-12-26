@@ -1,6 +1,6 @@
 # 附录 F 模板：论文地图、阅读卡片、复现清单与审稿式自评
 
-> v2.3 附录（B25 收口）｜所有模板与 `llmbook/domain/frontier.py`、`llmbook/domain/repro.py` 的字段对齐；复制到章或实验 README 后填空，不保留尖括号占位符。
+> v2.3 附录｜所有模板与 `llmbook/domain/frontier.py`、`llmbook/domain/repro.py` 的字段对齐；复制到章或实验 README 后填空，不保留尖括号占位符。
 
 ## F.1 章末“论文地图（v2.3）”模板
 
