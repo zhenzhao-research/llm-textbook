@@ -1,0 +1,140 @@
+[
+  {
+    "chapter": "4.1",
+    "doc": "docs/volumes/v04/ch01.md",
+    "chapter_class": "B",
+    "freshness": "FAST",
+    "anchors": [
+      {
+        "bibkey": "huang2026tessy",
+        "title": "How to Fine-Tune a Reasoning Model? A Teacher-Student Cooperation Framework to Synthesize Student-Consistent SFT Data",
+        "authors": "Zixian Huang, Kaichen Yang, Xu Huang, Feiyang Hao, Qiming Ge, Bowen Li, He Du, Kai Chen, Qipeng Guo",
+        "author_list": ["Huang, Zixian", "Yang, Kaichen", "Huang, Xu", "Hao, Feiyang", "Ge, Qiming", "Li, Bowen", "Du, He", "Chen, Kai", "Guo, Qipeng"],
+        "published": "2026-03-23",
+        "venue": "arXiv:2604.14164",
+        "url": "https://arxiv.org/abs/2604.14164",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "instructor",
+        "relation": "TESSY 指出教师生成 SFT 数据与学生分布的风格错位会让推理模型越训越差，提出师生交替生成以兼顾能力与风格一致性；支撑 4.1 对“SFT 数据质量与分布对齐”的讨论，说明合成数据不是越多越好。本章 Lab 只验证响应段 mask 与格式遵循，不复现其代码基准。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 4 责任人（B10 由主笔执行）",
+        "primary_class": "cs.CL",
+        "keywords": ["frontier", "instruction-tuning", "sft", "synthetic-data"]
+      },
+      {
+        "bibkey": "necula2026quality",
+        "title": "\"High-Quality\" Data for Early-Stage Instruction Tuning: An Empirical Study of Data Quality Metrics",
+        "authors": "Vladimir Necula, David Gvadzabia, Sofia Serrano",
+        "author_list": ["Necula, Vladimir", "Gvadzabia, David", "Serrano, Sofia"],
+        "published": "2026-10-25",
+        "venue": "arXiv:2610.33969",
+        "url": "https://arxiv.org/abs/2610.33969",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "extension",
+        "relation": "按固定微调预算比较多种样例级数据质量指标，把指令-回答样例分桶训练，检验“高质量”究竟是哪种可操作属性；支撑 4.1 关于数据质量、去重与配比的讨论，也提醒不能只看损失或数据量。本章 Lab 使用内置合成数据，不直接检验这些外部指标。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 4 责任人（B10 由主笔执行）",
+        "primary_class": "cs.CL",
+        "keywords": ["frontier", "instruction-tuning", "data-quality", "sft"]
+      }
+    ]
+  },
+  {
+    "chapter": "4.2",
+    "doc": "docs/volumes/v04/ch02.md",
+    "chapter_class": "B",
+    "freshness": "FAST",
+    "anchors": [
+      {
+        "bibkey": "viswanathan2026discretizing",
+        "title": "Discretizing Reward Models",
+        "authors": "Vijay Viswanathan, Shiqi Wang, Devamanyu Hazarika, Chirag Nagpal, Tongshuang Wu, Graham Neubig, Yuning Mao",
+        "author_list": ["Viswanathan, Vijay", "Wang, Shiqi", "Hazarika, Devamanyu", "Nagpal, Chirag", "Wu, Tongshuang", "Neubig, Graham", "Mao, Yuning"],
+        "published": "2026-06-19",
+        "venue": "arXiv:2606.21795",
+        "url": "https://arxiv.org/abs/2606.21795",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "instructor",
+        "relation": "论文挑战“连续标量 RM 天然优于二值验证器”的直觉，指出连续分数对细微差异敏感反而可能是弱点，并考察离散化奖励如何改变策略优化；支撑 4.2 对 BT 奖励尺度、排序一致性与 RM 误差放大的讨论，也为 4.4 的可验证奖励作对照。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 4 责任人（B10 由主笔执行）",
+        "primary_class": "cs.LG",
+        "keywords": ["frontier", "reward-model", "rlhf", "discretization"]
+      },
+      {
+        "bibkey": "jin2026drto",
+        "title": "Distributionally Robust Token Optimization in RLHF",
+        "authors": "Yeping Jin, Jiaming Hu, Ioannis Ch. Paschalidis",
+        "author_list": ["Jin, Yeping", "Hu, Jiaming", "Paschalidis, Ioannis Ch."],
+        "published": "2026-03-27",
+        "venue": "arXiv:2604.08577",
+        "url": "https://arxiv.org/abs/2604.08577",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "extension",
+        "relation": "把 token 级 RLHF 与分布鲁棒优化结合，针对提示措辞、格式或语言的小偏移导致多步推理大幅失效的问题；支撑 4.2 关于偏好数据覆盖、RM 泛化与 KL 约束边界的讨论。本章 Lab 的 bandit 只演示 KL 对策略漂移的约束，不复现其鲁棒优化。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 4 责任人（B10 由主笔执行）",
+        "primary_class": "cs.LG",
+        "keywords": ["frontier", "rlhf", "robust-optimization", "token-level"]
+      }
+    ]
+  },
+  {
+    "chapter": "4.3",
+    "doc": "docs/volumes/v04/ch03.md",
+    "chapter_class": "B",
+    "freshness": "FAST",
+    "anchors": [
+      {
+        "bibkey": "wang2026unbiaseddpo",
+        "title": "Unbiased Alignment for Large Language Models with Noisy Preferences",
+        "authors": "Jialiang Wang, Xianming Liu, Xiong Zhou, Hui Liu, Haoliang Li",
+        "author_list": ["Wang, Jialiang", "Liu, Xianming", "Zhou, Xiong", "Liu, Hui", "Li, Haoliang"],
+        "published": "2026-07-03",
+        "venue": "arXiv:2607.03248",
+        "url": "https://arxiv.org/abs/2607.03248",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "instructor",
+        "relation": "针对真实偏好数据中的标注噪声，提出无偏奖励模型损失与无偏 DPO 损失（UDPO），从理论上校正噪声导致的偏好估计偏差；直接支撑 4.3 对 DPO 离线假设、偏好噪声与参考模型约束的讨论。本章 Lab 的合成偏好对无标签噪声复现。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 4 责任人（B10 由主笔执行）",
+        "primary_class": "cs.LG",
+        "keywords": ["frontier", "dpo", "noisy-preferences", "alignment"]
+      },
+      {
+        "bibkey": "ji2026tlrsdpo",
+        "title": "TLRS-DPO: Token-Level Risk Scoring for Better Direct Preference Optimization",
+        "authors": "Suxin Ji, Hungtao Wan",
+        "author_list": ["Ji, Suxin", "Wan, Hungtao"],
+        "published": "2026-11-08",
+        "venue": "arXiv:2611.11232",
+        "url": "https://arxiv.org/abs/2611.11232",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "extension",
+        "relation": "针对序列级 DPO 无法定位响应中局部风险 token 的问题，加入 token 级风险评分同时保持离线与 reference-based；支撑 4.3 关于 DPO 序列级目标的粒度局限与后续扩展的讨论。本章 Lab 只实现序列级 DPO 并扫描 β，不实现 token 级风险加权。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 4 责任人（B10 由主笔执行）",
+        "primary_class": "cs.LG",
+        "keywords": ["frontier", "dpo", "token-level", "preference-optimization"]
+      }
+    ]
+  }
+]

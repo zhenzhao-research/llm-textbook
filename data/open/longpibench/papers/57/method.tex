@@ -1,0 +1,72 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+Our proposed framework, \textit{AI-Augmented Scientific Hypothesis Ranking Using Citation Graph Dynamics}, aims to predict the future scientific impact of hypotheses by modeling the temporal evolution of citation networks with graph neural networks (GNNs), integrated with textual representations of scientific findings. The core idea is to dynamically rank hypotheses and research directions according to their projected influence, leveraging both structural properties of citation graphs and semantic content of hypothesis statements. This section details our methodology, including data collection, preprocessing, feature extraction, model architecture, training procedures, and evaluation metrics.
+
+\subsection{Dynamic Citation Dataset Construction}
+
+To facilitate robust modeling and measurement, we construct a dynamic citation dataset that encapsulates temporal snapshots of the evolving citation network. Each snapshot represents the state of the citation graph at a particular time $t$, capturing nodes (papers or hypotheses), edges (citations), and associated metadata.
+
+\begin{itemize}
+    \item \textbf{Data Sources:} We aggregate data from established scholarly repositories such as Semantic Scholar, arXiv, and PubMed. For each paper, we extract its publication date, title, abstract, full text (when available), and reference list.
+    \item \textbf{Hypothesis Extraction:} We employ natural language processing techniques to automatically extract explicit scientific hypotheses or key findings from abstracts and main texts. Rule-based filters and pretrained transformers (e.g., SciBERT) are used to identify statements expressing claims or predictions.
+    \item \textbf{Temporal Graph Generation:} The citation network is represented as a series of directed graphs $\mathcal{G}_t = (\mathcal{V}_t, \mathcal{E}_t)$ for discrete time points $t$. Nodes $\mathcal{V}_t$ correspond to papers/hypotheses active at time $t$, while edges $\mathcal{E}_t$ denote citations made up to $t$.
+\end{itemize}
+
+\subsection{Feature Representation}
+
+Each hypothesis is characterized by two complementary sets of features:
+
+\begin{enumerate}
+    \item \textbf{Textual Embeddings:} To encode semantic information, we utilize transformer-based models such as SciBERT or RoBERTa trained on scientific corpora. For each hypothesis statement $h_i$, we generate contextualized embeddings $\mathbf{x}_i^{text}$ by passing its textual content through the encoder.
+    \item \textbf{Graph Structural Features:} At each time step $t$, we compute node-level features reflecting citation dynamics---including in-degree (citation count), out-degree (reference count), PageRank score, local clustering coefficient, and temporal growth rate in citations. These features form the vector $\mathbf{x}_i^{graph}(t)$.
+\end{enumerate}
+
+The final input representation for each hypothesis at time $t$ is given by concatenating textual and graph features:
+\[
+\mathbf{x}_i(t) = [\mathbf{x}_i^{text}; \mathbf{x}_i^{graph}(t)]
+\]
+
+\subsection{Temporal Graph Neural Network Architecture}
+
+To capture both static and dynamic aspects of citation influence, we propose a temporal GNN architecture that operates over the sequence of evolving citation graphs. Specifically:
+
+\begin{itemize}
+    \item \textbf{Graph Encoder:} For each snapshot $\mathcal{G}_t$, we apply a message-passing GNN (e.g., GraphSAGE or GAT) that aggregates neighborhood information for each node. The encoder outputs node embeddings $\mathbf{z}_i(t)$ encoding local graph structure and feature context.
+    \item \textbf{Temporal Modeling:} To model evolution across time steps, we stack a recurrent neural network (RNN) layer---such as GRU or LSTM---on top of the GNN outputs. This allows the model to capture temporal dependencies in citation patterns:
+    \[
+    \mathbf{h}_i(t) = \mathrm{RNN}\left(\mathbf{z}_i(1), ..., \mathbf{z}_i(t)\right)
+    \]
+    where $\mathbf{h}_i(t)$ denotes the temporal embedding for hypothesis $i$ up to time $t$.
+    \item \textbf{Prediction Head:} A fully connected feed-forward layer maps the temporal embedding $\mathbf{h}_i(t)$ to a scalar impact score $\hat{s}_i(t+\Delta)$ predicting future influence over a forecast window $\Delta$.
+\end{itemize}
+
+\subsection{Training Procedure}
+
+We formulate hypothesis ranking as a regression problem where the target is the future scientific impact measured by citation accrual or alternative bibliometric indicators. Given ground-truth future impact scores $s_i(t+\Delta)$ collected from subsequent citation counts or normalized influence measures (e.g., field-normalized citation rates), we minimize mean squared error loss:
+\[
+\mathcal{L} = \frac{1}{N}\sum_{i=1}^{N}\left(\hat{s}_i(t+\Delta) - s_i(t+\Delta)\right)^2
+\]
+where $N$ is the number of hypotheses in the training set.
+
+To mitigate data imbalance and account for domain-specific variations in citation practices, we experiment with stratified sampling and regularization strategies. Hyperparameters are optimized using grid search on validation subsets.
+
+\subsection{Evaluation Metrics}
+
+We evaluate predictive performance using several metrics:
+
+\begin{itemize}
+    \item \textbf{Ranking Quality:} Normalized Discounted Cumulative Gain (nDCG) at various cutoff positions assesses how well the model ranks hypotheses by predicted future impact.
+    \item \textbf{Correlation Analysis:} Pearson/Spearman correlation coefficients between predicted and actual impact scores quantify overall predictive accuracy.
+    \item \textbf{Calibration Metrics:} Brier score and reliability diagrams measure calibration of predicted probabilities when forecasting categorical outcomes (e.g., ``top 10\% impactful'').
+    \item \textbf{Temporal Robustness:} We assess performance across varying forecast windows ($\Delta = 1, 3, 5$ years) to gauge stability over time.
+\end{itemize}
+
+Additionally, ablation studies are conducted to quantify contributions from textual versus graph features.
+
+\subsection{Implementation Details}
+
+All models are implemented in PyTorch Geometric. Pretrained transformer weights are fine-tuned on our corpus for optimal domain adaptation. Experiments are conducted on NVIDIA V100 GPUs. Source code and processed datasets will be made publicly available upon acceptance.
+

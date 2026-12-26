@@ -1,0 +1,52 @@
+{
+    "name": "Priya Ramesh Iyer",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Investment Banking Intern",
+            "organization": "HDFC Bank",
+            "job_duties": "Assisted the investment banking team in preparing financial models for client presentations and deal structuring. Conducted market research to identify emerging trends and potential investment opportunities in various sectors. Supported senior analysts in drafting pitch books and transaction documents for mergers and acquisitions. Collaborated with cross-functional teams to analyze company financial statements and assess valuation metrics. Participated in client meetings, taking detailed notes and synthesizing feedback for internal strategy sessions."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Equity Research Intern",
+            "organization": "ICICI Securities",
+            "job_duties": "Researched listed companies and compiled comprehensive reports on their financial health and growth prospects. Assisted senior analysts in building Excel-based valuation models, including DCF and comparable company analysis. Monitored daily stock price movements and created summary dashboards for team review. Prepared sector-specific newsletters highlighting key developments for institutional clients. Engaged in earnings call analysis, summarizing management commentary and providing actionable insights."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Financial Analyst Intern",
+            "organization": "Kotak Mahindra Capital Company",
+            "job_duties": "Supported the finance department by collecting and validating data from quarterly financial reports. Helped automate routine data processing tasks using VBA macros to improve workflow efficiency. Conducted ratio analysis to evaluate liquidity, profitability, and solvency of client firms. Assisted in the preparation of presentation materials for investor relations events. Coordinated with compliance teams to ensure all documentation met regulatory standards."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Com. (Honours) in Finance",
+            "institution": "Shri Ram College of Commerce, University of Delhi",
+            "main_courses": [
+                "Financial Management",
+                "Investment Analysis",
+                "Corporate Finance",
+                "Quantitative Techniques for Finance",
+                "Accounting for Managers"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Financial Modeling",
+        "Equity Research",
+        "Valuation Analysis",
+        "MS Excel & PowerPoint",
+        "Market Research",
+        "Data Analysis",
+        "Communication Skills",
+        "Team Collaboration"
+    ]
+}

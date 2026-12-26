@@ -1,0 +1,345 @@
+{
+  "chapter": "2.3",
+  "lab": "mix",
+  "seed": 42,
+  "config": {
+    "n_per_domain": 400,
+    "train_docs": 600,
+    "valid_docs_per_domain": 20,
+    "tokenizer_target_vocab": 420,
+    "tokenizer_actual_vocab": 420,
+    "gpt_config": {
+      "n_layer": 2,
+      "d_model": 64,
+      "n_head": 2,
+      "d_ff": 128,
+      "vocab_size": 420,
+      "max_seq_len": 48,
+      "tie_embeddings": true
+    },
+    "trainer": {
+      "seq_len": 48,
+      "batch_size": 8,
+      "steps": 80,
+      "lr": 0.003,
+      "min_lr": 0.0003,
+      "warmup_steps": 10,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "optimizer": "AdamW(0.9,0.95)",
+      "schedule": "linear warmup + cosine decay"
+    },
+    "mixes": {
+      "uniform": {
+        "story": 0.25,
+        "code": 0.25,
+        "dialogue": 0.25,
+        "encyclopedia": 0.25
+      },
+      "story_heavy": {
+        "story": 0.55,
+        "code": 0.15,
+        "dialogue": 0.15,
+        "encyclopedia": 0.15
+      },
+      "code_heavy": {
+        "story": 0.15,
+        "code": 0.55,
+        "dialogue": 0.15,
+        "encyclopedia": 0.15
+      },
+      "dialogue_heavy": {
+        "story": 0.15,
+        "code": 0.15,
+        "dialogue": 0.55,
+        "encyclopedia": 0.15
+      }
+    },
+    "unique_tokens_by_domain": {
+      "story": 70299,
+      "code": 60821,
+      "dialogue": 72907,
+      "encyclopedia": 97149
+    }
+  },
+  "metrics": {
+    "runs": [
+      {
+        "name": "uniform",
+        "weights": {
+          "story": 0.25,
+          "code": 0.25,
+          "dialogue": 0.25,
+          "encyclopedia": 0.25
+        },
+        "allocated_docs": {
+          "story": 150,
+          "code": 150,
+          "dialogue": 150,
+          "encyclopedia": 150
+        },
+        "actual_tokens_by_domain": {
+          "story": 26412,
+          "code": 22837,
+          "dialogue": 27440,
+          "encyclopedia": 36444
+        },
+        "stream_tokens": 113133,
+        "actual_token_share": {
+          "story": 0.2334597332343348,
+          "code": 0.20185975798396577,
+          "dialogue": 0.24254638346017518,
+          "encyclopedia": 0.32213412532152425
+        },
+        "repeat_factor": {
+          "story": 0.3757094695514872,
+          "code": 0.375478864208086,
+          "dialogue": 0.37636989589477005,
+          "encyclopedia": 0.3751351017509187
+        },
+        "init_val_loss": 6.031119943683983,
+        "init_per_domain_loss": {
+          "story": 6.0392836971559385,
+          "code": 6.029607621450273,
+          "dialogue": 6.03535886976454,
+          "encyclopedia": 6.025898035290171
+        },
+        "train_loss_mean_last_chunk": 4.604731172323227,
+        "val_loss": 4.087795412438547,
+        "per_domain_loss": {
+          "story": 4.104723400539822,
+          "code": 3.8695580366427307,
+          "dialogue": 4.134134860568577,
+          "encyclopedia": 4.1822839755456425
+        },
+        "runtime_sec": 6.2116104000000405
+      },
+      {
+        "name": "story_heavy",
+        "weights": {
+          "story": 0.55,
+          "code": 0.15,
+          "dialogue": 0.15,
+          "encyclopedia": 0.15
+        },
+        "allocated_docs": {
+          "story": 330,
+          "code": 90,
+          "dialogue": 90,
+          "encyclopedia": 90
+        },
+        "actual_tokens_by_domain": {
+          "story": 57923,
+          "code": 13674,
+          "dialogue": 16415,
+          "encyclopedia": 21621
+        },
+        "stream_tokens": 109633,
+        "actual_token_share": {
+          "story": 0.5283354464440452,
+          "code": 0.12472521959628943,
+          "dialogue": 0.14972681583099978,
+          "encyclopedia": 0.19721251812866564
+        },
+        "repeat_factor": {
+          "story": 0.8239519765572768,
+          "code": 0.2248236628795975,
+          "dialogue": 0.22514984843704994,
+          "encyclopedia": 0.2225550443133743
+        },
+        "init_val_loss": 6.031119943683983,
+        "init_per_domain_loss": {
+          "story": 6.0392836971559385,
+          "code": 6.029607621450273,
+          "dialogue": 6.03535886976454,
+          "encyclopedia": 6.025898035290171
+        },
+        "train_loss_mean_last_chunk": 4.503886398673058,
+        "val_loss": 4.0433586071699095,
+        "per_domain_loss": {
+          "story": 3.5876599233507536,
+          "code": 4.049800060413502,
+          "dialogue": 4.155945506625705,
+          "encyclopedia": 4.2815901345805445
+        },
+        "runtime_sec": 3.7563000510000393
+      },
+      {
+        "name": "code_heavy",
+        "weights": {
+          "story": 0.15,
+          "code": 0.55,
+          "dialogue": 0.15,
+          "encyclopedia": 0.15
+        },
+        "allocated_docs": {
+          "story": 90,
+          "code": 330,
+          "dialogue": 90,
+          "encyclopedia": 90
+        },
+        "actual_tokens_by_domain": {
+          "story": 15870,
+          "code": 50171,
+          "dialogue": 16415,
+          "encyclopedia": 21621
+        },
+        "stream_tokens": 104077,
+        "actual_token_share": {
+          "story": 0.15248325758813186,
+          "code": 0.4820565542819259,
+          "dialogue": 0.15771976517386166,
+          "encyclopedia": 0.20774042295608058
+        },
+        "repeat_factor": {
+          "story": 0.22575001066871506,
+          "code": 0.8248960063136088,
+          "dialogue": 0.22514984843704994,
+          "encyclopedia": 0.2225550443133743
+        },
+        "init_val_loss": 6.031119943683983,
+        "init_per_domain_loss": {
+          "story": 6.0392836971559385,
+          "code": 6.029607621450273,
+          "dialogue": 6.03535886976454,
+          "encyclopedia": 6.025898035290171
+        },
+        "train_loss_mean_last_chunk": 4.548379489779473,
+        "val_loss": 4.195067095960307,
+        "per_domain_loss": {
+          "story": 4.402639324538374,
+          "code": 3.4466871634992975,
+          "dialogue": 4.30590695699056,
+          "encyclopedia": 4.441303657482357
+        },
+        "runtime_sec": 3.57729480699993
+      },
+      {
+        "name": "dialogue_heavy",
+        "weights": {
+          "story": 0.15,
+          "code": 0.15,
+          "dialogue": 0.55,
+          "encyclopedia": 0.15
+        },
+        "allocated_docs": {
+          "story": 90,
+          "code": 90,
+          "dialogue": 330,
+          "encyclopedia": 90
+        },
+        "actual_tokens_by_domain": {
+          "story": 15870,
+          "code": 13635,
+          "dialogue": 60248,
+          "encyclopedia": 21621
+        },
+        "stream_tokens": 111374,
+        "actual_token_share": {
+          "story": 0.14249286188877117,
+          "code": 0.12242534164167579,
+          "dialogue": 0.5409521073140948,
+          "encyclopedia": 0.1941296891554582
+        },
+        "repeat_factor": {
+          "story": 0.22575001066871506,
+          "code": 0.22418243698722481,
+          "dialogue": 0.8263678384791584,
+          "encyclopedia": 0.2225550443133743
+        },
+        "init_val_loss": 6.031119943683983,
+        "init_per_domain_loss": {
+          "story": 6.0392836971559385,
+          "code": 6.029607621450273,
+          "dialogue": 6.03535886976454,
+          "encyclopedia": 6.025898035290171
+        },
+        "train_loss_mean_last_chunk": 4.3525382488965985,
+        "val_loss": 3.928590163206443,
+        "per_domain_loss": {
+          "story": 4.018652399956892,
+          "code": 4.025353567940848,
+          "dialogue": 3.195668642255995,
+          "encyclopedia": 4.363087691149666
+        },
+        "runtime_sec": 3.694372485000031
+      }
+    ],
+    "validation_total_drop": {
+      "uniform": 1.9433245312454357,
+      "story_heavy": 1.9877613365140734,
+      "code_heavy": 1.8360528477236757,
+      "dialogue_heavy": 2.10252978047754
+    },
+    "boundary_note": "四领域各 400 篇模板合成语料、2 层 d=64 MiniGPT、80 步、单 seed；配比按文档权重采样，因领域长度不同实际 token 占比会偏离权重；小步数 loss 差异包含随机波动，不能外推为真实预训练最优配比。"
+  },
+  "assertions": [
+    {
+      "name": "allocation_counts_sum_to_target",
+      "expected": "every mix allocates 600 docs summing to target; weights sum to 1",
+      "actual": {
+        "uniform": 600,
+        "story_heavy": 600,
+        "code_heavy": 600,
+        "dialogue_heavy": 600
+      },
+      "passed": true
+    },
+    {
+      "name": "weight_shift_reflected_in_token_share",
+      "expected": "each heavy mix raises its heavy domain token share above uniform by > 0.1",
+      "actual": {
+        "story": 0.2948757132097104,
+        "code": 0.2801967962979601,
+        "dialogue": 0.2984057238539196
+      },
+      "passed": true
+    },
+    {
+      "name": "all_mixes_reduce_validation_loss",
+      "expected": "every mix lowers concatenated validation loss vs initialization",
+      "actual": {
+        "uniform": -1.9433245312454357,
+        "story_heavy": -1.9877613365140734,
+        "code_heavy": -1.8360528477236757,
+        "dialogue_heavy": -2.10252978047754
+      },
+      "passed": true
+    },
+    {
+      "name": "domain_heavy_lowers_own_domain_loss",
+      "expected": "code_heavy(code) < uniform(code); story_heavy(story) < uniform(story); dialogue_heavy(dialogue) < uniform(dialogue)",
+      "actual": {
+        "code": [
+          3.4466871634992975,
+          3.8695580366427307
+        ],
+        "story": [
+          3.5876599233507536,
+          4.104723400539822
+        ],
+        "dialogue": [
+          3.195668642255995,
+          4.134134860568577
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "losses_finite",
+      "expected": "all validation and per-domain losses finite",
+      "actual": 4,
+      "passed": true
+    },
+    {
+      "name": "repeat_factor_consistent_with_stream",
+      "expected": "sum(repeat_factor[d]*unique_tokens[d]) == stream_tokens for each mix",
+      "actual": 0.0,
+      "passed": true
+    }
+  ],
+  "runtime_sec": 21.349103807999995,
+  "figures": [
+    "plots/v02_ch03_mix.svg"
+  ]
+}

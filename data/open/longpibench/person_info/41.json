@@ -1,0 +1,52 @@
+{
+    "name": "Li Wei",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "Shenzhen Tech Innovations Ltd.",
+            "job_duties": "Developed a web-based dashboard using React and Node.js for internal data visualization, enhancing team productivity. Collaborated closely with senior engineers to optimize backend APIs for improved performance and scalability. Participated in weekly code reviews and provided constructive feedback to peers, fostering a culture of continuous improvement. Designed and implemented automated testing scripts that reduced manual QA time by 30%. Conducted research on integrating third-party authentication services, successfully prototyping an OAuth2 login feature."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Computer Science",
+            "institution": "Tsinghua University",
+            "main_courses": [
+                "Machine Learning",
+                "Advanced Algorithms",
+                "Distributed Systems",
+                "Database Systems",
+                "Cloud Computing"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Huazhong University of Science and Technology",
+            "main_courses": [
+                "Data Structures",
+                "Operating Systems",
+                "Computer Networks",
+                "Programming Languages",
+                "Software Engineering"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Python programming",
+        "Java development",
+        "React.js",
+        "SQL databases",
+        "Machine learning algorithms",
+        "Team collaboration",
+        "Problem solving",
+        "Version control (Git)",
+        "API design"
+    ]
+}

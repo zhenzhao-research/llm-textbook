@@ -1,0 +1,55 @@
+
+\section{Methodology}
+
+In this section, we present the methodology underlying our AI-based multimodal surveillance system for public safety with privacy preservation. Our approach integrates computer vision and natural language reasoning to detect anomalies or hazards in public environments while enforcing strong privacy guarantees through differential privacy and edge processing. We also introduce a benchmark framework to systematically evaluate the privacy–utility trade-offs and propose ethical guidelines for responsible deployment.
+
+\subsection{System Overview}
+
+Our proposed system is designed as a distributed architecture that ingests multimodal data streams—primarily video, audio, and textual reports—from various surveillance endpoints deployed in public spaces. The core components of our system are: (1) a privacy-preserving data acquisition module, (2) multimodal feature extraction and fusion, (3) anomaly detection via deep learning and reasoning modules, and (4) an evaluation framework for privacy–utility assessment.
+
+The overall workflow is as follows. Raw sensor data are first processed locally at the edge using lightweight neural networks to extract high-level features, minimizing transmission of sensitive raw data. These features are then aggregated and further analyzed by centralized models that leverage both visual content and contextual information from other modalities. Throughout this pipeline, differential privacy mechanisms are employed to protect individual identities and sensitive attributes. Finally, the system outputs alerts or reports potential hazards while logging all decisions for auditability.
+
+\subsection{Privacy-Preserving Data Acquisition}
+
+To ensure privacy at the earliest stage, our system employs on-device preprocessing using edge computing resources. For video streams, we utilize real-time object detection models (e.g., MobileNet-SSD) optimized for edge devices to identify objects and persons without transmitting raw images to the cloud. Detected bounding boxes are immediately obfuscated by applying randomized transformations (blurring, pixelation), followed by feature extraction (e.g., embeddings from intermediate CNN layers).
+
+Audio data are similarly processed using lightweight speech and event recognition models that convert audio into anonymized event labels or acoustic feature vectors. Textual inputs, such as incident reports submitted by users or operators, are tokenized and sanitized on-device to remove personally identifiable information (PII) before further processing.
+
+Differential privacy is enforced by injecting calibrated noise into extracted features prior to aggregation or storage. We adopt the Gaussian mechanism for continuous-valued features and Laplace mechanism for categorical outputs, ensuring that individual contributions remain indistinguishable within a defined privacy budget $(\epsilon, \delta)$.
+
+\subsection{Multimodal Feature Fusion}
+
+After local feature extraction and anonymization, the system aggregates features from multiple modalities at a central server for joint analysis. We employ a transformer-based architecture \cite{vaswani2017attention} tailored for multimodal fusion. Visual features (e.g., person trajectories, object interactions), audio event embeddings, and textual tokens are concatenated along a shared latent space. Cross-modal attention layers learn contextual dependencies between modalities, enabling robust reasoning over complex scenarios such as crowd gatherings accompanied by abnormal sounds or suspicious textual reports.
+
+To further mitigate re-identification risks during fusion, we implement secure multi-party computation protocols when aggregating features from different sources (e.g., cameras operated by separate entities), ensuring that no single party has access to the complete data footprint of any individual.
+
+\subsection{Anomaly Detection and Natural Language Reasoning}
+
+For anomaly detection, we adopt a hybrid model combining unsupervised deep learning with symbolic reasoning. The backbone is a variational autoencoder (VAE) trained on normal activity patterns across modalities; deviations from learned distributions trigger anomaly scores. To enhance interpretability and reduce false positives, we integrate rule-based modules informed by domain knowledge (e.g., ``loitering after hours'' or ``unattended object in restricted area'').
+
+Natural language reasoning is incorporated through large language models (LLMs) fine-tuned on surveillance-specific corpora. These models parse structured outputs from visual/audio analysis alongside free-form text inputs to generate coherent explanations for detected anomalies. For example, if an unattended bag is detected visually while an operator submits a related report via text, the LLM synthesizes both signals to produce an actionable alert with supporting rationale.
+
+\subsection{Benchmarking Privacy–Utility Trade-Offs}
+
+A key contribution of this work is the introduction of a benchmark suite that systematically quantifies the trade-offs between privacy guarantees and utility in surveillance contexts. The benchmark comprises:
+
+\begin{itemize}
+    \item \textbf{Datasets}: We curate a multimodal dataset combining public surveillance videos (e.g., UCF-Crime \cite{sultani2018real}), ambient audio recordings from urban sound datasets (e.g., UrbanSound8K \cite{salamon2014dataset}), and synthetic user-generated incident reports.
+    \item \textbf{Metrics}: Utility is measured via standard anomaly detection metrics (precision, recall, F1-score), while privacy loss is quantified using empirical estimates of $(\epsilon, \delta)$ under varying noise levels.
+    \item \textbf{Protocols}: We define standardized evaluation protocols comparing baseline systems without privacy mechanisms against our proposed methods under controlled settings.
+\end{itemize}
+
+We additionally conduct ablation studies to isolate the impact of each privacy-preserving component on overall performance.
+
+\subsection{Ethical Framework and Human-in-the-Loop Evaluation}
+
+Recognizing the societal implications of surveillance technologies, we incorporate an ethical framework grounded in principles of transparency, accountability, and fairness. All system actions—including data processing steps and decision rationales—are logged for auditability. A human-in-the-loop interface allows authorized personnel to review flagged events and override automated decisions where appropriate.
+
+To assess real-world usability and ethical acceptability, we conduct user studies with stakeholders including public safety officers and community representatives. Participants interact with the system in simulated scenarios; their feedback informs iterative improvements to both technical safeguards and user experience.
+
+\subsection{Implementation Details}
+
+All edge modules are implemented using TensorFlow Lite optimized for ARM-based devices commonly used in surveillance hardware. Centralized models run on NVIDIA GPUs with PyTorch; secure aggregation protocols utilize PySyft libraries for federated learning support. Differential privacy parameters are configurable per deployment context based on legal requirements and stakeholder input.
+
+The complete codebase along with pre-trained models and benchmarking scripts will be released publicly upon publication to facilitate reproducibility and further research.
+

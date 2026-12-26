@@ -1,0 +1,20 @@
+
+\section{Introduction}
+
+The rapid proliferation of online information has transformed the way individuals access news, share opinions, and participate in public discourse. Social media platforms, in particular, have become primary channels for information dissemination, enabling real-time communication across the globe. However, this democratization of content creation and distribution has also facilitated the widespread circulation of misinformation—false or misleading information that can distort public understanding, incite social unrest, and undermine trust in institutions. The societal impact of misinformation is profound: from influencing election outcomes to shaping public health responses during global crises such as the COVID-19 pandemic~\cite{vosoughi2018spread}, the challenge of ensuring information integrity has never been more urgent.
+
+Existing approaches to combating online misinformation typically involve manual fact-checking by experts or crowd-sourced efforts, which are inherently limited in scale and responsiveness. Automated methods have emerged to address these limitations, leveraging machine learning and natural language processing (NLP) techniques to identify potentially misleading content~\cite{zhou2020survey}. Early systems focused on detecting misinformation based on linguistic features, propagation patterns, or source credibility~\cite{shu2017fake}. More recent advances employ deep neural networks and large language models (LLMs) to capture nuanced semantic relationships and context~\cite{thorne2018automated}. Despite these advances, significant gaps remain: most automated systems struggle to adapt to rapidly evolving misinformation narratives, lack robust mechanisms for contextual verification across diverse topics and sources, and rarely provide interpretable explanations that facilitate user trust and effective debunking.
+
+A key limitation in current research is the reliance on static datasets and evaluation metrics that do not reflect the dynamic nature of misinformation as it evolves in response to real-world events. Furthermore, while LLMs have demonstrated impressive capabilities in various NLP tasks, their potential for adaptive reasoning and explanation generation in misinformation detection remains underexplored. There is a pressing need for AI systems that not only detect misinformation with high accuracy but also adapt to new narratives as they emerge, verify claims using contextual knowledge, and communicate fact-checking rationales transparently.
+
+In this work, we propose a novel AI system designed for real-time detection and mitigation of online misinformation. Our approach leverages LLM-based reasoning for contextual claim verification and generates human-readable explanations to support effective debunking. Central to our methodology is a curated dataset capturing evolving misinformation narratives from multiple social media platforms, enabling continuous model adaptation. To rigorously assess system performance in dynamic environments, we introduce an evaluation metric tailored for adaptive truth verification.
+
+Specifically, our contributions are as follows:
+\begin{itemize}
+    \item We design an end-to-end AI system capable of monitoring social media streams in real time to detect and debunk emerging misinformation using LLM-based contextual reasoning.
+    \item We curate and release a novel dataset comprising temporally evolving misinformation narratives collected from diverse online sources.
+    \item We develop an evaluation metric that quantifies adaptive truth verification performance under changing informational landscapes.
+    \item We demonstrate the effectiveness of our system through comprehensive experiments on both static benchmarks and dynamically updated data streams.
+\end{itemize}
+
+By addressing critical gaps in scalability, adaptability, and interpretability within misinformation detection research, our work lays the foundation for robust AI-driven solutions that can safeguard information integrity in increasingly complex online ecosystems.

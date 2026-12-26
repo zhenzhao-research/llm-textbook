@@ -1,0 +1,27 @@
+
+\section{Related Work}
+
+\subsection{Knowledge Graph Construction from Scientific Literature}
+
+Knowledge graph construction from textual corpora has been a longstanding research area in natural language processing (NLP) and information extraction. Early approaches to scientific knowledge graph construction relied on rule-based systems and pattern matching~\cite{swanson1986undiscovered,liu2016automatic}, often leveraging domain-specific ontologies and manually curated dictionaries. These methods, while interpretable, suffered from limited scalability and coverage due to their dependence on expert input.
+
+Recent advancements have shifted towards machine learning and neural models for relation extraction, entity linking, and schema induction~\cite{yao2019kg}. In the biomedical domain, efforts such as SemMedDB~\cite{kilicoglu2012semmeddb} and BioGRID~\cite{stark2006biogrid} have produced large-scale knowledge graphs by combining automated extraction with manual curation. More broadly, scientific document repositories like AMiner~\cite{tang2008arnetminer} and Open Research Knowledge Graph (ORKG)~\cite{jaradeh2019open} use automated pipelines to build dynamic graphs representing scholarly communication. However, these systems often face challenges in extracting complex or implicit relationships and struggle with interpretability and transparency of extracted facts.
+
+\subsection{Large Language Models for Information Extraction}
+
+The advent of large language models (LLMs) such as BERT~\cite{devlin2019bert}, GPT-3~\cite{brown2020language}, and their domain-specific variants has transformed information extraction tasks. LLMs excel at capturing contextual semantics and have shown strong performance in named entity recognition (NER), relation extraction, and event detection~\cite{zhao2022knowledge}. Several works have investigated prompting strategies for LLMs to improve zero-shot or few-shot extraction capabilities from scientific texts~\cite{wang2023gpt4}. Despite their promise, LLMs can suffer from hallucinations and lack explicit interpretability regarding how relationships are inferred from text~\cite{ji2023survey}.
+
+Hybrid approaches that combine rule-based logic with neural architectures have emerged to address these limitations~\cite{safavi2021hybrid}. For instance, systems may use LLMs for candidate generation followed by symbolic reasoning or constraint satisfaction to enforce consistency and explainability. In the context of scientific literature, hybrid systems are particularly attractive given the need for high precision and traceability of extracted knowledge.
+
+\subsection{Evaluation of Knowledge Graph Completeness and Accuracy}
+
+Assessing the quality of constructed knowledge graphs is critical, especially in scientific domains where incomplete or inaccurate information can impede discovery. Traditional evaluation metrics include precision, recall, F1-score on held-out annotated datasets~\cite{zhang2018variational}, but these may not capture graph-level properties such as connectivity, coverage, or support for downstream tasks like link prediction.
+
+Recent work has proposed more comprehensive benchmarks for evaluating scientific knowledge graphs. The ORKG platform introduced datasets measuring factual correctness and completeness against manually curated gold standards~\cite{jaradeh2019open}. Link prediction tasks are increasingly used to evaluate the utility of knowledge graphs for hypothesis generation, with embedding-based models such as TransE~\cite{bordes2013translating} and RotatE~\cite{sun2019rotate} providing quantitative measures of predictive power. However, there remains a lack of standardized evaluation datasets tailored specifically for scientific discovery contexts, motivating the need for new frameworks that measure both accuracy and completeness across evolving corpora.
+
+\subsection{Applications in Scientific Discovery}
+
+Knowledge graphs have become pivotal tools in accelerating scientific discovery by enabling hypothesis generation, literature-based discovery (LBD), and cross-domain synthesis~\cite{henry2020literature}. Pioneering works such as Swanson's classic LBD studies~\cite{swanson1986undiscovered} demonstrated how connecting disparate findings via structured representations could reveal novel insights. More recent applications leverage knowledge graphs to predict drug-target interactions~\cite{zeng2020drug}, identify emerging research trends~\cite{chen2022neural}, and support intelligent search over vast literature repositories.
+
+The integration of LLMs into scientific knowledge graph construction opens new avenues for dynamic updating and enrichment of graphs as new publications appear. Nevertheless, challenges remain in maintaining data quality, provenance tracking, and ensuring interpretability—issues that our proposed framework directly addresses through its hybrid methodology and targeted evaluation dataset.
+

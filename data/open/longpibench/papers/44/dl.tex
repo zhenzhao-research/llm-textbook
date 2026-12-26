@@ -1,0 +1,35 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Takeaways}
+
+Our work introduces an AI-guided experimental planning framework for chemical synthesis, leveraging large language models (LLMs) to recommend experiment sequences and reagent combinations. By integrating textual synthesis reports with structured reaction databases, our approach aims to bridge the gap between unstructured scientific literature and machine-interpretable chemical knowledge. The evaluation benchmark we propose provides a systematic methodology for assessing the effectiveness of AI-generated experimental plans, focusing on metrics such as plausibility, chemical feasibility, and alignment with expert strategies.
+
+The results demonstrate that LLMs, when appropriately grounded in physical chemistry constraints, can generate plausible and innovative reaction routes. The grounding strategies—such as the incorporation of reaction thermodynamics, reagent compatibility checks, and synthetic accessibility scores—significantly improve the reliability of model recommendations compared to baseline LLM outputs. Furthermore, our benchmark reveals that while LLMs excel at proposing novel experiment sequences, their performance is sensitive to the quality and coverage of the integrated databases and the specificity of grounding mechanisms.
+
+\subsection{Limitations}
+
+Despite these promising outcomes, several limitations must be acknowledged. First, the accuracy and utility of LLM-generated plans are fundamentally constrained by the underlying data sources. Our system relies on both textual synthesis reports and structured reaction databases; any gaps or biases in these resources can propagate into the model’s recommendations. For example, uncommon or recently developed reactions may be underrepresented, limiting the assistant’s ability to propose cutting-edge synthetic routes.
+
+Second, while our grounding strategies enforce basic physical chemistry constraints, they cannot fully capture the complexity of laboratory environments. Factors such as reaction kinetics, solvent effects, equipment limitations, and operator expertise are difficult to encode within current LLM architectures. As a result, some recommended experiments may be theoretically feasible but practically challenging or even impossible under standard laboratory conditions.
+
+Third, our evaluation benchmark—though comprehensive in terms of chemical plausibility and feasibility—does not account for downstream considerations such as cost-effectiveness, scalability, or environmental impact. Integrating these dimensions would require additional data sources and multi-objective optimization techniques that are beyond the scope of this study.
+
+Fourth, our assessment relies partially on expert review to judge experiment success and plausibility. While necessary given the current state of automatic evaluation tools in chemistry, this introduces subjectivity and potential inter-annotator variability. Developing more automated and standardized evaluation protocols remains an open challenge.
+
+Finally, generalizability is an important concern: although our framework demonstrates strong performance on selected synthesis tasks and domains, its transferability to other areas of chemistry (e.g., inorganic synthesis or materials discovery) has not been systematically validated. The modularity of our system should facilitate adaptation to new domains, but further work is required to confirm this in practice.
+
+\subsection{Future Directions}
+
+Building on these findings, several avenues for future research emerge:
+
+\begin{itemize}
+    \item \textbf{Enhanced Data Integration:} Incorporating richer sources of experimental data—including high-throughput screening results, negative outcomes from failed syntheses, and real-time laboratory logs—could improve both model coverage and recommendation robustness.
+    \item \textbf{Advanced Grounding Mechanisms:} Future systems could leverage symbolic reasoning engines or graph-based representations to more deeply embed physical laws and chemical heuristics within LLM outputs.
+    \item \textbf{Automated Evaluation:} Developing more sophisticated automatic scoring functions for experiment success—potentially based on simulated reaction outcomes or surrogate models trained on historical data—would reduce reliance on expert review.
+    \item \textbf{Human-AI Collaboration:} Exploring interactive workflows where chemists iteratively refine AI-generated plans could reveal new patterns of collaboration and knowledge transfer.
+    \item \textbf{Domain Adaptation:} Systematic studies into adapting this framework for other branches of chemistry (e.g., biocatalysis or polymer synthesis) will be critical for broadening its impact.
+    \item \textbf{Ethical and Societal Implications:} As AI systems increasingly guide laboratory decision-making, addressing issues related to safety, reproducibility, intellectual property, and responsible innovation will become increasingly important.
+\end{itemize}
+
+In summary, our work demonstrates that LLM-based assistants have significant potential for augmenting experimental planning in synthetic chemistry. Addressing the outlined limitations through continued methodological innovation will be crucial for realizing robust AI-driven scientific discovery.

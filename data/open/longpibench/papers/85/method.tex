@@ -1,0 +1,53 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+The central goal of this study is to develop and evaluate an AI-driven framework for automated correlation and summarization of cyber threat intelligence (CTI) using large language models (LLMs). Our methodology is designed to address three core tasks: (1) entity extraction from heterogeneous CTI sources, (2) correlation reasoning across incidents and malware reports, and (3) threat attribution and mitigation recommendation synthesis. To rigorously assess model performance, we introduce a novel benchmark dataset that captures the complexity and diversity of real-world CTI feeds. Our approach combines both quantitative measurement and qualitative analysis, with a focus on reproducibility and transparency in evaluation.
+
+\subsection{Dataset Construction}
+
+To facilitate comprehensive benchmarking, we curated a multi-source dataset comprising incident reports, malware analyses, vulnerability disclosures, and open-source threat intelligence feeds. Sources include public repositories such as MISP\footnote{\url{https://www.misp-project.org/}}, VirusTotal, MITRE ATT\&CK, and selected CERT advisories. Each document was pre-processed to normalize format, redact sensitive information, and annotate key entities (e.g., indicators of compromise (IoCs), actor names, TTPs).
+
+For evaluation purposes, a subset of documents was manually annotated by domain experts to serve as gold standards for entity extraction and threat attribution. Additionally, we constructed synthetic cases that require multi-document reasoning to assess the correlation capabilities of LLMs. The final dataset contains 4,200 annotated reports spanning diverse attack vectors, timeframes, and adversary profiles.
+
+\subsection{Model Architecture}
+
+We adopt state-of-the-art transformer-based LLMs---specifically GPT-4~\cite{openai2023gpt4}, Llama-2~\cite{touvron2023llama}, and PaLM~\cite{chowdhery2022palm}---as the core engines for information extraction and synthesis. Models are fine-tuned using supervised contrastive learning on our annotated CTI corpus to improve domain adaptation. For each task:
+
+\begin{itemize}
+    \item \textbf{Entity Extraction}: We employ prompt engineering strategies to elicit structured outputs containing IoCs, malware families, attack techniques, victim sectors, and timeline information. Output consistency is enforced via constrained decoding.
+    \item \textbf{Correlation Reasoning}: To identify links between incidents and attribute threats, we design chain-of-thought prompts that guide the model through hypothesis generation and evidence aggregation across multiple documents.
+    \item \textbf{Summarization \& Mitigation Recommendation}: We implement multi-task training to enable simultaneous summarization of threat events and generation of actionable mitigation steps tailored to organizational contexts.
+\end{itemize}
+
+All models are evaluated in both zero-shot and few-shot settings to assess generalization beyond training data.
+
+\subsection{Evaluation Metrics}
+
+We conduct extensive measurements along three axes:
+
+\begin{enumerate}
+    \item \textbf{Entity Extraction Accuracy}: Precision, recall, and F1-score are computed against expert-annotated ground truth for extracted entities.
+    \item \textbf{Correlation Reasoning Quality}: We measure the correctness of inferred relationships between incidents using graph-based metrics (edge accuracy, node coverage), as well as human judgment on reasoning plausibility.
+    \item \textbf{Threat Attribution \& Recommendation Quality}: Attribution accuracy is assessed via comparison with known adversary profiles; recommendation quality is rated using a rubric adapted from NIST SP 800-61~\cite{nist_sp80061}. Summarization coherence is evaluated using ROUGE-L~\cite{lin2004rouge} and BERTScore~\cite{zhang2019bertscore}.
+\end{enumerate}
+
+Inter-annotator agreement is computed for all manual evaluations to ensure reliability.
+
+\subsection{Experimental Setup}
+
+Models are trained on NVIDIA A100 GPUs with mixed precision. Hyperparameters are tuned via grid search over learning rates ($10^{-5}$--$10^{-3}$), batch sizes (8--64), and prompt templates. All experiments are repeated five times with random seeds for statistical significance. Baseline comparisons include existing rule-based CTI parsers (such as IOC Extractor) and prior neural approaches~\cite{saxe2015deep}. Ablation studies investigate the impact of prompt design, fine-tuning strategies, and input document context length.
+
+For user studies on recommendation usefulness, we recruited 15 cybersecurity practitioners who rated AI-generated outputs for relevance and actionability in simulated incident response scenarios.
+
+\subsection{Reproducibility}
+
+To facilitate reproducibility, all codebases, annotated datasets, prompt templates, and evaluation scripts will be released upon publication under an open-source license. Model checkpoints trained on non-sensitive data are also made available. Detailed instructions for replicating experiments are provided in supplementary materials.
+
+\subsection{Limitations}
+
+While our methodology aims for broad coverage of CTI types and tasks, certain limitations persist: (1) annotation bottlenecks may limit dataset scale; (2) LLMs' ability to handle highly technical or obfuscated threat artifacts remains imperfect; (3) ethical considerations constrain use of proprietary or sensitive threat intelligence sources.
+
+In summary, our methodological framework provides a robust basis for measuring the capabilities of LLMs in automated threat intelligence correlation and synthesis, setting new benchmarks for future research in AI-assisted cybersecurity operations.
+

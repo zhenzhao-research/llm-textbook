@@ -1,0 +1,5 @@
+﻿errata_id,edition,location,original,correction,reported_by,reported_at,status,fixed_in
+ERR-001,v2.3-B57,"docs/volumes/v01/ch04.md:3,147,149",对应代码 llmbook/model/position.py；列出 SinusoidalPositionalEncoding/LearnedPositionalEncoding/RotaryPositionalEncoding/rope_relative_dot,改为实际模块 llmbook/nn/rope.py 与 apply_rope/sinusoidal_encoding，或补齐实现,T9 配套代码工程审稿人（模拟）,2026-12-26,open,
+ERR-002,v2.3-B57,"docs/volumes/v01/ch04.md:149,160；docs/volumes/v02/ch08.md:159",plots/v01/ch04_extrapolation.svg；plots/v02_ch08_rope.svg,plots/v01_ch04_extrapolation.svg；plots/v02_ch08_longctx.svg,T12 图表与无障碍审稿人（模拟）,2026-12-26,open,
+ERR-003,v2.3-B57,"docs/appendices/D_exercise_answers.md:98,451,688,764,792,901",范数定界符转义为 \/,改为 \|,T6 中文技术编辑（模拟）,2026-12-26,open,
+ERR-004,v2.3-B57,docs/appendices/D_exercise_answers.md 274 行,答案栏为“见对应章 Lab 与正文推导”,补 1–3 行答案要点/rubric，或降级为纯题号索引,T8 习题与测评专家（模拟）,2026-12-26,open,

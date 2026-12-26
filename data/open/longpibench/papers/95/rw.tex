@@ -1,0 +1,37 @@
+
+\section{Related Work}
+
+In this section, we review prior research in three key areas relevant to our work: phishing email detection, interpretable machine learning for cybersecurity, and explanation generation using large language models (LLMs). Each subsection contextualizes our contributions within the existing literature.
+
+\subsection{Phishing Email Detection}
+
+Phishing detection has been an active area of research in cybersecurity, with approaches spanning rule-based systems, classical machine learning, and deep learning methods. Early works relied on hand-crafted features such as URL structure, sender information, and lexical cues \cite{bergholz2010real, chandrasekaran2006phishing}. These feature-based classifiers achieved reasonable accuracy but often struggled to generalize to novel attack strategies.
+
+With the advent of deep learning, researchers have proposed neural architectures that leverage word embeddings and recurrent networks to capture semantic patterns in email content \cite{ramanathan2020phishing, saha2021phishbilstm}. More recently, transformer-based models such as BERT have demonstrated superior performance in phishing detection by encoding contextual relationships within messages \cite{lin2022bertphish}. However, most state-of-the-art models remain opaque, offering limited insight into their decision-making processes.
+
+Despite significant advances in detection accuracy, there remains a gap in integrating these models into user-facing tools that promote awareness and understanding of phishing tactics. Our work builds on this foundation by combining high-accuracy detection with transparent explanations designed for end-users.
+
+\subsection{Interpretable Machine Learning for Cybersecurity}
+
+Interpretability is crucial for building trust and facilitating adoption of AI-driven security solutions. Recent efforts have focused on developing interpretable models or post-hoc explanation techniques tailored to cybersecurity applications. Notable examples include the use of attention mechanisms to highlight suspicious tokens in emails \cite{zhang2019interpretable}, as well as feature attribution methods like LIME and SHAP applied to phishing detection tasks \cite{kumar2020limephish}.
+
+Other works have explored rule extraction from neural networks or hybrid systems that combine symbolic reasoning with data-driven inference \cite{sharma2022symboliccyber}. While these approaches improve transparency, they often yield explanations that are either too technical or lack actionable insights for non-expert users.
+
+There is a growing recognition that interpretability must be evaluated not only through technical metrics but also via human-centered studies assessing user comprehension and trust \cite{doshi2017towards}. Our study contributes to this line of research by benchmarking both the accuracy and the educational value of AI-generated explanations in the context of phishing detection.
+
+\subsection{Explanation Generation Using Large Language Models}
+
+Large language models have recently emerged as powerful tools for generating natural-language explanations across various domains. In NLP tasks such as sentiment analysis and question answering, LLMs can produce coherent rationales for their predictions \cite{rajani2019explain}. Efforts to apply LLMs for explainable AI (XAI) in security contexts are nascent but promising; preliminary studies indicate that LLMs can articulate reasoning behind threat classifications in accessible language \cite{li2023llmxai}.
+
+However, most existing work focuses either on generating generic justifications or on summarizing input features without tailoring explanations to specific deceptive cues present in phishing emails. The challenge remains to design explanation systems that are both accurate and pedagogically effective---helping users recognize manipulation strategies employed by attackers.
+
+Our approach leverages recent advances in prompt engineering and fine-tuning of LLMs to generate context-sensitive explanations that pinpoint deceptive elements in emails. Furthermore, we systematically evaluate the impact of these explanations on user understanding, bridging the gap between technical interpretability and practical cybersecurity education.
+
+\subsection{Benchmarking Explanation Quality and User Comprehension}
+
+Evaluating explanation quality is a multi-faceted problem involving objective measures (e.g., fidelity to model decisions) and subjective assessments (e.g., user comprehension). Prior work has proposed various frameworks for quantifying explanation effectiveness in classification tasks \cite{nguyen2018quantitative}. In cybersecurity settings, user studies have examined how different forms of feedback influence detection rates and risk awareness \cite{schaub2017design}.
+
+Recent benchmarks combine automated metrics with controlled experiments involving end-users to assess whether AI-generated explanations genuinely enhance understanding and support informed decision-making \cite{hase2020evaluating}. Nonetheless, few studies specifically address phishing scenarios or compare multiple explanation modalities within realistic email environments.
+
+By benchmarking both detection accuracy and user comprehension of generated explanations, our work addresses this gap and offers actionable insights for designing transparent, educational tools for end-user security.
+

@@ -1,0 +1,191 @@
+{
+  "chapter": "2.4",
+  "lab": "objectives",
+  "seed": 42,
+  "config": {
+    "tokenizer_vocab": 300,
+    "model_vocab": 304,
+    "special_ids": {
+      "mask": 300,
+      "fim_prefix": 301,
+      "fim_suffix": 302,
+      "fim_middle": 303
+    },
+    "seq_len": 32,
+    "batch_size": 8,
+    "steps": 12,
+    "lr": 0.003,
+    "model": {
+      "n_layer": 2,
+      "d_model": 48,
+      "n_head": 2,
+      "d_ff": 96,
+      "max_seq_len": 40,
+      "tie_embeddings": true
+    },
+    "mlm_mask_prob": 0.2,
+    "fim_mode": "psm",
+    "fim_prefix_frac": 0.5,
+    "fim_suffix_frac": 0.25
+  },
+  "metrics": {
+    "runs": {
+      "clm": {
+        "name": "clm",
+        "loss_start": 5.730422496795654,
+        "loss_end": 3.971118688583374,
+        "loss_curve": [
+          5.730422496795654,
+          5.521358966827393,
+          5.334037780761719,
+          5.164422035217285,
+          5.0028533935546875,
+          4.839522838592529,
+          4.674614429473877,
+          4.521245002746582,
+          4.376684188842773,
+          4.23230504989624,
+          4.0944085121154785,
+          3.971118688583374
+        ],
+        "n_targets": 256,
+        "n_positions": 256,
+        "valid_target_fraction": 1.0,
+        "batch_size": 8,
+        "seq_len": 32,
+        "steps": 12,
+        "attention": "causal",
+        "vocab_size": 304
+      },
+      "mlm": {
+        "name": "mlm",
+        "loss_start": 5.7345290184021,
+        "loss_end": 3.7036163806915283,
+        "loss_curve": [
+          5.7345290184021,
+          5.405601501464844,
+          5.213709354400635,
+          5.027642726898193,
+          4.810038089752197,
+          4.632640838623047,
+          4.462411880493164,
+          4.287001132965088,
+          4.125662803649902,
+          3.9749934673309326,
+          3.8341715335845947,
+          3.7036163806915283
+        ],
+        "n_targets": 48,
+        "n_positions": 256,
+        "valid_target_fraction": 0.1875,
+        "batch_size": 8,
+        "seq_len": 32,
+        "steps": 12,
+        "attention": "bidirectional",
+        "vocab_size": 304
+      },
+      "fim": {
+        "name": "fim",
+        "loss_start": 5.75459623336792,
+        "loss_end": 3.585756540298462,
+        "loss_curve": [
+          5.75459623336792,
+          5.4558234214782715,
+          5.212799072265625,
+          5.011823654174805,
+          4.813218116760254,
+          4.625313758850098,
+          4.449453830718994,
+          4.2748847007751465,
+          4.099832534790039,
+          3.9260263442993164,
+          3.7543742656707764,
+          3.585756540298462
+        ],
+        "n_targets": 72,
+        "n_positions": 264,
+        "valid_target_fraction": 0.2727272727272727,
+        "batch_size": 8,
+        "seq_len": 33,
+        "steps": 12,
+        "attention": "causal",
+        "vocab_size": 304
+      }
+    },
+    "clm_loss": 3.971118688583374,
+    "mlm_loss": 3.7036163806915283,
+    "fim_loss": 3.585756540298462,
+    "n_targets": {
+      "clm": 256,
+      "mlm": 48,
+      "fim": 72
+    },
+    "pack_mask_check": {
+      "doc_lengths": [
+        12,
+        16,
+        10
+      ],
+      "max_len": 40,
+      "n_rows": 1,
+      "n_docs": 3,
+      "n_targets": 35,
+      "cross_visible_pairs": 0,
+      "cross_segment_labels": 0,
+      "leakage_free": true,
+      "logits_max_abs_diff_vs_unpacked": 8.940696716308594e-08,
+      "unmasked_max_abs_diff_vs_unpacked": 0.4612172245979309,
+      "detects_unmasked_leakage": true
+    },
+    "boundary_note": "三种目标的有效位置集合不同，损失绝对值不可直接比较；本实验只验证掩码计数、训练可下降与 packing 阻断跨文档注意力。MLM 采用双向可见的 mask-only 替换；FIM 采用标准 PSM 重排，后缀作为条件可见、待生成中间段不可见。"
+  },
+  "assertions": [
+    {
+      "name": "clm_n_targets_equals_batch_times_len",
+      "passed": true,
+      "detail": "clm=256 expected 256"
+    },
+    {
+      "name": "mlm_and_fim_target_counts_match_masks",
+      "passed": true,
+      "detail": "mlm=48 (expected 48), fim=72 (expected 72), clm=256"
+    },
+    {
+      "name": "all_losses_finite_and_decreased",
+      "passed": true,
+      "detail": {
+        "clm": [
+          5.7304,
+          3.9711
+        ],
+        "mlm": [
+          5.7345,
+          3.7036
+        ],
+        "fim": [
+          5.7546,
+          3.5858
+        ]
+      }
+    },
+    {
+      "name": "packing_mask_leakage_free",
+      "passed": true,
+      "detail": "cross_visible=0, cross_labels=0"
+    },
+    {
+      "name": "packed_logits_match_unpacked_and_sensitive_to_leakage",
+      "passed": true,
+      "detail": "blocked_diff=8.941e-08, unmasked_diff=4.612e-01"
+    },
+    {
+      "name": "fim_suffix_visible_but_middle_targets_masked",
+      "passed": true,
+      "detail": "PSM 重排下 suffix 位于 <MID> 前可见；input 中不包含完整待生成 middle 的末尾 token，且计损位置均在 middle。"
+    }
+  ],
+  "figures": [
+    "plots/v02_ch04_objectives.svg"
+  ],
+  "runtime_sec": 4.138299431000178
+}

@@ -1,0 +1,32 @@
+
+\section{Discussion and Limitations}
+
+Our study investigates the privacy and data retention risks associated with the storage of prompt histories in large language model (LLM) systems. Through the introduction of an auditing framework, classification schema for privacy risk levels, and automated sanitization techniques, we provide a comprehensive approach to identifying and mitigating potential exposures of user-sensitive information. In this section, we discuss the main implications of our findings, reflect on their significance within the broader context of LLM deployment, address limitations inherent to our approach, and outline avenues for future research.
+
+\subsection{Main Takeaways}
+
+The central contribution of this work is the establishment of a systematic framework for auditing prompt logs in LLMs. Our benchmark demonstrates that existing logging practices can inadvertently retain sensitive data, ranging from personally identifiable information (PII) to proprietary business content. By categorizing prompts according to their privacy risk level, our framework enables both researchers and practitioners to assess exposure with greater granularity. Moreover, our proposed automated sanitization techniques reduce sensitive information leakage without substantially degrading downstream utility or model performance.
+
+Empirical results on real-world prompt datasets reveal that privacy risks are not uniformly distributed; rather, they are highly context-dependent and often exacerbated by lack of awareness or insufficient data governance policies. The adoption of our auditing methodology provides actionable insights for organizations aiming to comply with regulatory requirements such as GDPR and HIPAA, while also fostering responsible AI development practices.
+
+\subsection{Limitations}
+
+While our framework advances the state-of-the-art in prompt log auditing, several limitations merit discussion. First, our classification schema relies on predefined categories of sensitive information. This taxonomy may not capture emergent forms of risk arising from novel prompt formats or evolving social norms around privacy. Future iterations should incorporate adaptive mechanisms that can learn new categories dynamically.
+
+Second, the effectiveness of our automated sanitization techniques is bounded by the accuracy of entity recognition and contextual understanding algorithms. False positives can lead to unnecessary redaction, potentially impairing system functionality, while false negatives may leave residual sensitive information exposed. Although we employ state-of-the-art models for detection and masking, adversarial prompts or ambiguous phrasing remain challenging cases.
+
+Third, our benchmark datasets are derived from synthetic and anonymized real-world logs. While this design mitigates ethical concerns regarding user privacy during evaluation, it may not fully represent the diversity or complexity encountered in production environments. Additionally, there is a risk that publicly available datasets underrepresent certain high-risk scenarios found in proprietary or specialized domains.
+
+Fourth, our analysis focuses primarily on text-based prompts. Many LLM platforms increasingly support multimodal inputs (e.g., images, audio), which present additional vectors for privacy leakage that are outside the scope of this work. Extending our framework to handle such modalities would require fundamentally different techniques for both auditing and sanitization.
+
+Finally, we acknowledge that privacy risks cannot be entirely eliminated through technical means alone. Organizational policies, user education, and regulatory oversight play critical roles in ensuring responsible data retention practices. Our framework should therefore be viewed as a component within a broader ecosystem of privacy management strategies.
+
+\subsection{Future Directions}
+
+Building on these findings, future research could explore several promising directions. One avenue involves integrating differential privacy guarantees directly into prompt logging systems to offer formal protection against information leakage. Another involves developing active learning approaches whereby models continually refine their understanding of sensitive entities based on user feedback or external audits.
+
+Expanding the benchmark to encompass multimodal prompts and logs is an important next step given the proliferation of non-textual interactions with LLMs. Further investigation into cross-lingual privacy risks is warranted as LLMs are increasingly deployed in multilingual contexts where entity recognition and cultural sensitivities may differ.
+
+Collaboration with industry partners to evaluate the framework in production environments would yield valuable insights into operational challenges and efficacy at scale. Finally, ongoing dialogue between technologists, policymakers, and affected communities will be essential for defining robust standards for prompt history management that balance innovation with fundamental rights to privacy.
+
+In summary, while our proposed framework represents significant progress toward mitigating privacy risks in LLM prompt histories, continued research is needed to address its current limitations and adapt to the evolving landscape of AI-driven communication.

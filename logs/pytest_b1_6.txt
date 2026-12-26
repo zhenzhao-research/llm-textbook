@@ -1,0 +1,11 @@
+........................................................................ [ 44%]
+........................................................................ [ 89%]
+.................                                                        [100%]
+=============================== warnings summary ===============================
+tests/test_b13_components.py::test_ddp_demo_checks_against_single_process
+tests/test_b13_components.py::test_ddp_demo_checks_against_single_process
+  /opt/python3.12/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=23944) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+161 passed, 2 warnings in 15.52s

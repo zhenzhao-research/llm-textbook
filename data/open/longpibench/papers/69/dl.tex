@@ -1,0 +1,32 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Findings and Contributions}
+
+This work introduces an AI-Driven Financial Risk Analysis and Decision Explanation Framework, leveraging a hybrid approach that integrates Large Language Models (LLMs) with graph learning techniques. Our framework demonstrates promising capabilities in analyzing complex financial transaction data, identifying anomalous or risky patterns, and providing transparent, interpretable explanations for its decisions. The empirical results suggest that the hybrid model outperforms traditional black-box models not only in detection accuracy but also in producing human-understandable rationales, thereby facilitating auditability and regulatory compliance.
+
+A key contribution of this research is the development of an interpretable reasoning dataset tailored to financial risk analysis. This dataset serves as a benchmark for evaluating explainability in financial AI systems and supports further research into interpretable machine learning methods within high-stakes domains. Additionally, our methodology advances the state-of-the-art by demonstrating how graph-based relational reasoning can be effectively combined with LLM-driven natural language explanations, bridging the gap between technical risk assessment and stakeholder comprehension.
+
+\subsection{Limitations}
+
+Despite these advances, several limitations warrant discussion. First, the framework's reliance on high-quality annotated data for training the explanation component may limit its applicability in settings where such resources are scarce or expensive to obtain. Although we introduce an interpretable reasoning dataset, its coverage and diversity are inherently constrained by the available transaction records and annotation processes. As a result, the generalizability of the explanations across different financial contexts or geographies remains uncertain.
+
+Second, while our hybrid model shows improved interpretability over purely black-box approaches, it is not immune to issues of spurious correlations or biased reasoning inherited from pre-trained LLMs or graph models. Financial transaction data can be highly imbalanced and noisy, potentially leading to incorrect anomaly detections or misleading explanations if not properly addressed during model development and evaluation.
+
+Third, our current evaluation protocol focuses primarily on retrospective analysis of historical transaction datasets. In real-world deployments, financial systems encounter evolving patterns of fraud and risk, necessitating robust mechanisms for continual learning and adaptation. The presented framework does not yet address online learning or real-time updating capabilities, which are critical for maintaining performance in dynamic environments.
+
+Fourth, the computational complexity associated with integrating large-scale LLMs and graph neural networks poses practical challenges for deployment in resource-constrained settings. Training and inference times may be prohibitive for organizations without significant infrastructure investments. Additionally, privacy concerns arise when sensitive financial data must be processed by external or cloud-based AI services.
+
+\subsection{Future Directions}
+
+Several avenues exist for future research to address these limitations. One direction involves developing semi-supervised or active learning strategies to reduce annotation costs and improve explanation quality in low-resource scenarios. Enhancing domain adaptation techniques could increase the robustness of explanations across diverse financial sectors and regulatory regimes.
+
+Further work is needed to mitigate bias propagation from pre-trained components. Techniques such as adversarial debiasing or fairness-aware regularization could be explored to ensure equitable decision-making and explanations. Expanding the reasoning dataset with multilingual annotations and cross-market examples would help assess global applicability.
+
+To address evolving risks in live systems, integrating online learning modules capable of adapting to new fraud patterns or regulatory requirements is essential. Research into efficient model distillation or compression methods may enable deployment on edge devices or within secure organizational boundaries, alleviating some computational and privacy concerns.
+
+Lastly, broader collaboration with financial experts and auditors could facilitate more rigorous validation of explanation quality from end-user perspectives. User studies assessing comprehensibility, trustworthiness, and actionable value of generated explanations would provide deeper insights into practical impact.
+
+\subsection{Conclusion}
+
+In summary, this research marks a significant step toward explainable AI in financial risk analysis by combining graph-based relational modeling with LLM-powered explanations. While notable limitations remain regarding data requirements, bias mitigation, adaptability, and scalability, the proposed framework lays a foundation for further advancements in transparent decision-making for critical financial applications.

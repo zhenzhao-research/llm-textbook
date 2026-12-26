@@ -1,0 +1,81 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This work introduces a novel simulation environment powered by Large Language Models (LLMs) for modeling social media interactions, specifically to study the dynamics of information spread, misinformation propagation, echo chamber formation, and the efficacy of intervention strategies. Our methodology is designed to enable controlled experimentation on synthetic yet realistic representations of social media platforms, leveraging LLMs to emulate user behavior, content generation, and network effects. The simulation framework facilitates systematic manipulation of message framing and user susceptibility, providing a flexible testbed for analyzing information diffusion processes and evaluating moderation or literacy interventions.
+
+\subsection{Simulation Environment}
+
+At the core of our approach is an agent-based simulation where each agent represents a synthetic social media user. Agents are instantiated as parameterized LLM prompts, allowing for diverse behavioral patterns reflective of real-world heterogeneity in beliefs, susceptibility to misinformation, and interaction styles. The simulated platform supports typical social media functionalities: posting messages, sharing content, replying to others, and forming connections (followers/friends).
+
+\paragraph{Agent Modeling}
+Each agent is defined by a set of parameters:
+\begin{itemize}
+    \item \textbf{Susceptibility Score}: Quantifies the agent's likelihood to believe and propagate misinformation based on cognitive biases, prior beliefs, and trust in sources.
+    \item \textbf{Echo Chamber Affinity}: Controls the probability that an agent interacts primarily within ideologically similar clusters.
+    \item \textbf{Message Framing Sensitivity}: Determines how variations in message framing (e.g., emotional appeal, factual tone) affect agent responses.
+    \item \textbf{Activity Level}: Specifies posting frequency and engagement propensity.
+\end{itemize}
+These parameters are sampled from distributions informed by empirical studies of social media behavior~\cite{vosoughi2018spread}, allowing for population-level realism.
+
+Agent decision-making is operationalized via LLM-in-the-loop reasoning: given an incoming message and its context, we prompt the LLM with the agent's profile and relevant history to generate probable actions (e.g., share, ignore, reply). This enables nuanced simulation of belief updates and message propagation.
+
+\paragraph{Network Topology}
+The underlying social graph is generated using configurable models (e.g., scale-free networks or stochastic block models) to reflect structural properties observed in online platforms. Community detection algorithms are used to initialize echo chambers and facilitate targeted interventions.
+
+\subsection{Synthetic Dataset Generation}
+
+To support measurement and reproducibility, we generate a large-scale synthetic dataset comprising all agent interactions over multiple simulation runs. Each entry records:
+\begin{itemize}
+    \item Timestamped actions (post/share/reply)
+    \item Message content and framing attributes
+    \item Agent profiles (parameters at time of action)
+    \item Network state (local neighborhood)
+    \item Misinformation label (if applicable)
+\end{itemize}
+The dataset allows detailed analysis of information cascades, exposure histories, echo chamber dynamics, and intervention outcomes.
+
+For initial seeding of misinformation events, we select prototypical false claims from public datasets such as CREDBANK~\cite{mitra2015credbank} or PHEME~\cite{zubiaga2016pheme}, adapted into synthetic messages with varied framing. Control messages are also generated to represent verified factual content.
+
+\subsection{Measurement Protocols}
+
+We conduct systematic measurements across several axes:
+
+\paragraph{Misinformation Spread Metrics}
+To quantify misinformation dynamics, we define metrics including:
+\begin{itemize}
+    \item \textbf{Cascade Size}: Number of agents exposed to or propagating a given piece of misinformation.
+    \item \textbf{Propagation Depth}: Maximum path length from source to final sharers.
+    \item \textbf{Exposure Diversity}: Distribution of exposures across different community clusters.
+    \item \textbf{Persistence}: Duration for which misinformation remains active in the network.
+\end{itemize}
+
+\paragraph{Echo Chamber Analysis}
+We measure cluster purity and inter-cluster communication rates before and after interventions. Modularity scores~\cite{newman2006modularity} are computed to assess echo chamber strength.
+
+\paragraph{Intervention Evaluation}
+Several interventions are modeled:
+\begin{enumerate}
+    \item \textbf{Content Moderation}: Automated flagging/removal using LLM-based classifiers.
+    \item \textbf{Media Literacy Nudges}: Injecting educational prompts or warnings into agents' feeds.
+    \item \textbf{Framing Manipulation}: Systematic alteration of message presentation styles.
+\end{enumerate}
+Effectiveness is evaluated by changes in spread metrics and agent belief states.
+
+All experiments are repeated under varying population compositions (e.g., differing susceptibility distributions), network structures, and intervention intensities to ensure robustness.
+
+\subsection{LLM Configuration and Validation}
+
+We employ state-of-the-art open-source LLMs fine-tuned for social media dialogue tasks. Prompt templates are carefully crafted to elicit realistic user-like responses conditioned on agent profiles. To mitigate deterministic behavior due to repeated prompts, temperature sampling is utilized during generation.
+
+Model outputs are validated via manual inspection and automated metrics against real-world Twitter conversation datasets~\cite{saito2020twitter}. Calibration experiments confirm that agent responses exhibit plausible diversity in opinion shifts and sharing behavior.
+
+\subsection{Implementation Details}
+
+The simulation environment is implemented using Python with integration to HuggingFace Transformers for LLM access. Network generation leverages NetworkX~\cite{hagberg2008networkx}, while data logging is performed using scalable database backends. Experiments run on high-performance compute clusters; full codebase and synthetic datasets will be released upon publication.
+
+\subsection{Ethical Considerations}
+
+All simulations operate exclusively on synthetic data with no real user involvement. Misinformation examples are adapted from public datasets solely for research purposes. We adhere strictly to responsible AI guidelines regarding model usage and reporting.
+

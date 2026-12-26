@@ -1,0 +1,23 @@
+
+\section{Introduction}
+
+Large language models (LLMs) have demonstrated remarkable capabilities across a wide spectrum of natural language understanding and generation tasks, ranging from question answering to creative writing. As these models increasingly permeate sensitive domains such as healthcare, law, and education, their ability to reason about ethical dilemmas and make morally sound decisions has attracted substantial attention from both academia and industry. The capacity for ethical reasoning is critical not only for the safe deployment of AI systems but also for fostering public trust in their decision-making processes.
+
+Despite advances in LLMs’ linguistic proficiency, recent studies have highlighted significant limitations in their moral reasoning abilities~\cite{li2023moral, arora2023societal}. Existing benchmarks often focus on narrow sets of moral dilemmas, predominantly rooted in Western philosophical traditions and cultural contexts. This leads to an incomplete assessment of LLMs' ethical reasoning, particularly in cross-cultural scenarios where moral intuitions and justifications can diverge significantly~\cite{awad2018moral}. Furthermore, while prior work has investigated LLMs’ alignment with particular moral theories (e.g., utilitarianism or deontology), there remains a lack of systematic categorization and quantification of these alignment styles across diverse dilemmas. Another underexplored dimension is the consistency and diversity of LLMs' moral judgments: whether they maintain coherent ethical stances across cases or exhibit bias towards certain moral frameworks.
+
+The gap in current research is twofold. First, there is a paucity of comprehensive datasets that capture a wide range of moral dilemmas spanning multiple cultures, which is essential for robustly evaluating the ethical reasoning capabilities of LLMs. Second, methodologies for detecting biases and assessing the diversity of moral reasoning within these models remain nascent. Addressing these gaps is vital for ensuring that LLMs do not inadvertently reinforce cultural biases or propagate ethically problematic decisions when deployed globally.
+
+To bridge these challenges, we introduce a novel research framework for evaluating ethical reasoning in LLMs through the lens of culturally diverse moral dilemma scenarios. Our approach involves constructing a benchmark dataset that systematically samples dilemmas from various cultural backgrounds and philosophical traditions. We then analyze LLMs’ responses along two key axes: (1) the style of moral alignment exhibited (e.g., utilitarian, deontological, virtue-ethical), and (2) the consistency and diversity of these alignments across different cases. To facilitate quantitative analysis, we propose a set of metrics for measuring alignment style frequency, inter-case consistency, and cross-cultural bias.
+
+Our work contributes to the growing literature on responsible AI by providing tools and data necessary for rigorous evaluation of ethical reasoning in large language models. Specifically, our research addresses the following objectives:
+
+\begin{itemize}
+    \item \textbf{Cross-Cultural Moral Dilemma Dataset:} We introduce a comprehensive benchmark dataset comprising moral dilemmas sampled from a variety of cultural contexts and philosophical traditions, enabling robust evaluation of LLMs’ ethical reasoning beyond Western-centric scenarios.
+    \item \textbf{Alignment Style Categorization Framework:} We develop a systematic method for categorizing LLM-generated justifications according to major moral theories (utilitarianism, deontology, virtue ethics), facilitating analysis of predominant reasoning styles.
+    \item \textbf{Consistency and Diversity Quantification:} We propose novel metrics to quantify the consistency and diversity of LLMs’ moral judgments across different cases and cultures.
+    \item \textbf{Bias Detection Methodology:} We present a framework for detecting cross-cultural biases in ethical reasoning exhibited by LLMs, with empirical evaluation across model families.
+    \item \textbf{Empirical Analysis of State-of-the-Art Models:} We apply our benchmark and framework to leading LLMs (e.g., GPT-4, PaLM-2), revealing strengths and limitations in current approaches to ethical decision-making.
+\end{itemize}
+
+By making our dataset and evaluation framework publicly available, we aim to catalyze further research into the development of morally robust AI systems that are sensitive to global diversity in ethical perspectives. Our findings provide actionable insights for model developers seeking to enhance the fairness, reliability, and inclusivity of future generations of language models.
+

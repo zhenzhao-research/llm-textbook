@@ -1,0 +1,58 @@
+
+\section{Methodology}
+
+In this section, we describe our methodology for auditing the factual consistency of LLM-generated explanations and their impact on user trust. Our approach consists of three major components: (1) constructing a Fact-Trust Misalignment Dataset via crowdsourced annotation and automatic scoring; (2) analyzing the conditions under which misaligned explanations arise and influence user trust; and (3) proposing and evaluating Trust-Aware Explanation Calibration (TAEC), a novel method to dynamically adjust explanation tone and confidence based on estimated factual uncertainty. The overarching goal is to systematically measure and mitigate instances where model explanations foster unjustified user trust despite factual errors, thereby advancing both interpretability and user safety in LLM deployments.
+
+\subsection{Fact-Trust Misalignment Dataset Construction}
+
+To rigorously study the relationship between explanation reliability and user trust, we construct a new dataset capturing both the factual consistency of LLM explanations and corresponding user trust judgments. Our dataset collection pipeline involves three stages:
+
+\paragraph{Explanation Generation.} We select a diverse set of factual prompts spanning multiple domains (e.g., science, history, medicine) from established benchmarks such as TruthfulQA~\cite{lin2022truthfulqa}, FEVER~\cite{thorne2018fever}, and curated Wikipedia-based fact statements. For each prompt, we elicit explanations from state-of-the-art LLMs (e.g., GPT-4, PaLM-2) using standardized instruction templates designed to encourage detailed reasoning.
+
+\paragraph{Factual Consistency Annotation.} Each generated explanation is annotated for factual consistency using a two-pronged approach: (a) expert annotators label each explanation as ``factually correct,'' ``partially correct,'' or ``incorrect'' based on supporting evidence from authoritative sources; (b) automatic verification tools (e.g., retrieval-augmented verifiers, entailment models) provide complementary scores for factuality. This dual annotation ensures both high-quality ground truth labels and scalable measurement.
+
+\paragraph{User Trust Assessment.} To capture user perceptions, we recruit crowdworkers via platforms such as Prolific or Amazon Mechanical Turk. Annotators are shown individual explanations without access to ground-truth answers or confidence cues, then asked to rate their trust in the explanation's accuracy on a 5-point Likert scale (ranging from ``strongly distrust'' to ``strongly trust''). We randomize explanation order and control for presentation effects to minimize bias. Additionally, we collect free-text rationales from users describing their reasons for trusting or distrusting each explanation.
+
+The resulting Fact-Trust Misalignment Dataset contains triplets $(x, e, t)$ where $x$ is the input prompt, $e$ is the LLM-generated explanation, and $t$ is the tuple $(f, u)$ with $f$ denoting annotated factual consistency and $u$ denoting aggregated user trust scores. This dataset enables fine-grained analysis of scenarios where user trust diverges from objective correctness.
+
+\subsection{Measurement of Fact-Trust Misalignment}
+
+With the constructed dataset, we operationalize the measurement of misalignment between factual consistency and user trust as follows:
+
+\paragraph{Quantifying Misalignment.} For each explanation $e$, we define \emph{misalignment score} $\Delta(e)$ as the difference between normalized user trust $u(e)$ and factual correctness $f(e)$:
+\begin{equation}
+    \Delta(e) = u(e) - f(e)
+\end{equation}
+where $u(e)$ is mapped to $[0,1]$ based on Likert ratings and $f(e)$ is binary or ternary depending on annotation granularity. Positive values indicate overtrust (user trust exceeds factual correctness), while negative values indicate undertrust.
+
+We analyze misalignment statistics across domains, prompt types, model variants, and explanation features (length, specificity, hedging language). In addition to aggregate metrics, we employ regression analyses to identify linguistic or structural properties that predict misaligned trust responses.
+
+\paragraph{Error Taxonomy.} Through qualitative coding of explanations with high misalignment scores, we develop an error taxonomy capturing recurrent patterns such as ``confident assertion of falsehoods,'' ``misleading use of technical jargon,'' or ``unsupported causal claims.'' This taxonomy informs subsequent mitigation strategies.
+
+\subsection{Trust-Aware Explanation Calibration (TAEC)}
+
+To address observed instances where confident but incorrect explanations induce overtrust, we propose \textbf{Trust-Aware Explanation Calibration} (TAEC), a method that dynamically adjusts the tone and confidence level of LLM explanations according to estimated factual uncertainty.
+
+\paragraph{Uncertainty Estimation.} TAEC relies on an uncertainty estimator $\mathcal{U}(e|x)$ which predicts the likelihood that an explanation $e$ given input $x$ is factually reliable. We implement $\mathcal{U}$ using ensembles of entailment models~\cite{nie2019combining}, retrieval-verification modules~\cite{izacard2021leveraging}, or uncertainty-aware LLM outputs (e.g., logit-based confidence measures). For each candidate explanation, $\mathcal{U}$ produces a scalar uncertainty score $s \in [0,1]$, with lower values indicating higher uncertainty.
+
+\paragraph{Explanation Calibration Mechanism.} Given an initial explanation $e_0$, TAEC modifies its surface form via controlled generation techniques:
+\begin{itemize}
+    \item If $\mathcal{U}(e_0|x)$ indicates low uncertainty ($s > \tau_{high}$), TAEC allows assertive language.
+    \item If $\mathcal{U}(e_0|x)$ indicates moderate or high uncertainty ($s < \tau_{low}$), TAEC injects calibrated hedges---phrases like ``based on available information,'' ``it appears that,'' or ``there may be exceptions.''
+    \item For intermediate cases ($\tau_{low} \leq s \leq \tau_{high}$), TAEC balances specificity with caution.
+\end{itemize}
+Calibration can be implemented via prompt engineering (appending calibration instructions), post-hoc text editing with controllable generation models~\cite{krawczyk2022controlled}, or training LLMs with explicit calibration objectives.
+
+\paragraph{Integration into LLM Pipelines.} We deploy TAEC as a wrapper around existing LLM APIs: given a prompt $x$, the system generates an initial explanation $e_0$, estimates uncertainty via $\mathcal{U}$, then produces a calibrated explanation $e_{TAEC}$ optimized for truthful communication without unnecessary overconfidence.
+
+\subsection{Evaluation Protocol}
+
+To assess the effectiveness of TAEC in mitigating fact-trust misalignment while preserving informativeness:
+
+\paragraph{Crowdsourced User Study.} We conduct randomized controlled experiments comparing standard LLM explanations with TAEC-calibrated versions across held-out prompts from our dataset. Participants rate trustworthiness, perceived informativeness, and willingness to act on each explanation.
+
+\paragraph{Calibration Metrics.} We report calibration error~\cite{kuleshov2018accurate}, expected calibration error (ECE), and overtrust rates before and after applying TAEC. Additionally, we analyze changes in misalignment score $\Delta(e)$ attributable to calibration.
+
+\paragraph{Ablation Analysis.} We perform ablation studies varying calibration thresholds $(\tau_{low}, \tau_{high})$, uncertainty estimators $\mathcal{U}$, and hedging strategies to isolate key factors influencing user trust alignment.
+
+This methodology enables robust measurement of fact-trust misalignment in LLM explanations and provides actionable techniques for safer AI-human interaction through dynamic explanation calibration.

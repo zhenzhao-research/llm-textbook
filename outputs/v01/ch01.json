@@ -1,0 +1,173 @@
+{
+  "chapter": "1.1",
+  "seed": 42,
+  "config": {
+    "n_sentences": 360,
+    "train_sentences": 288,
+    "valid_sentences": 72,
+    "max_n": 8,
+    "smoothing_alpha": 1.0,
+    "backoff_discount": 0.75,
+    "neural_context_len": 3,
+    "neural_steps": 500,
+    "size_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "metrics": {
+    "corpus": {
+      "n_train_chars": 9798,
+      "n_valid_chars": 2415,
+      "vocab_size": 25,
+      "n_sentences": 360
+    },
+    "ngram": {
+      "1": {
+        "train_ppl_additive": 16.670522091401704,
+        "valid_ppl_additive": 16.43972990377301,
+        "train_ppl_backoff": 16.672219182119196,
+        "valid_ppl_backoff": 16.441403499406093,
+        "zero_prob_context_rate": 0.0,
+        "num_full_contexts": 1
+      },
+      "2": {
+        "train_ppl_additive": 4.3603514936014385,
+        "valid_ppl_additive": 4.544957478741604,
+        "train_ppl_backoff": 4.181211627476352,
+        "valid_ppl_backoff": 4.367777331886356,
+        "zero_prob_context_rate": 0.0,
+        "num_full_contexts": 26
+      },
+      "3": {
+        "train_ppl_additive": 2.1052156335225782,
+        "valid_ppl_additive": 2.1307883243270203,
+        "train_ppl_backoff": 1.7550172393911048,
+        "valid_ppl_backoff": 1.7705407503000044,
+        "zero_prob_context_rate": 0.0,
+        "num_full_contexts": 102
+      },
+      "4": {
+        "train_ppl_additive": 1.917378046808425,
+        "valid_ppl_additive": 1.9479757099093813,
+        "train_ppl_backoff": 1.4282590995314643,
+        "valid_ppl_backoff": 1.4448715607166114,
+        "zero_prob_context_rate": 0.0,
+        "num_full_contexts": 186
+      },
+      "5": {
+        "train_ppl_additive": 1.9978846963890848,
+        "valid_ppl_additive": 2.0400280301122358,
+        "train_ppl_backoff": 1.363143692828154,
+        "valid_ppl_backoff": 1.3783586388453555,
+        "zero_prob_context_rate": 0.0,
+        "num_full_contexts": 267
+      },
+      "6": {
+        "train_ppl_additive": 2.139804358737374,
+        "valid_ppl_additive": 2.2086543636237943,
+        "train_ppl_backoff": 1.3509845064845745,
+        "valid_ppl_backoff": 1.3864079063976453,
+        "zero_prob_context_rate": 0.0,
+        "num_full_contexts": 347
+      },
+      "7": {
+        "train_ppl_additive": 2.240913939791968,
+        "valid_ppl_additive": 2.333953886004534,
+        "train_ppl_backoff": 1.3003008802804248,
+        "valid_ppl_backoff": 1.3486859122699515,
+        "zero_prob_context_rate": 0.0008281573498964803,
+        "num_full_contexts": 437
+      },
+      "8": {
+        "train_ppl_additive": 2.4061502787864057,
+        "valid_ppl_additive": 2.541344932304433,
+        "train_ppl_backoff": 1.2988069095116974,
+        "valid_ppl_backoff": 1.3702224349780663,
+        "zero_prob_context_rate": 0.0016563146997929607,
+        "num_full_contexts": 527
+      }
+    },
+    "best_valid_ngram": {
+      "n": 4,
+      "ppl": 1.9479757099093813
+    },
+    "neural_lm": {
+      "valid_ppl": 1.4442801347700274,
+      "train_ppl": 1.4382333346638971,
+      "params": 5161,
+      "steps": 500,
+      "context_len": 3
+    },
+    "size_curve": {
+      "fractions": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "valid_ppl_additive": {
+        "2": [
+          5.16074272272473,
+          4.754109475309585,
+          4.620189415080504,
+          4.544957478741604
+        ],
+        "3": [
+          3.156760826361701,
+          2.487269607036664,
+          2.2559584319490025,
+          2.1307883243270203
+        ]
+      }
+    },
+    "boundary_note": "合成模板语料上的字符级 toy 对照；backoff 采用归一化绝对折扣回退（Katz 的教学简化版）；PPL 只用于同语料内相对比较，不可跨语料/词表直接比较。"
+  },
+  "assertions": [
+    {
+      "name": "all_ppl_finite_positive",
+      "expected": "finite and >0",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "valid_ppl_trigram_lt_unigram",
+      "expected": "<",
+      "actual": [
+        2.1307883243270203,
+        16.43972990377301
+      ],
+      "passed": true
+    },
+    {
+      "name": "backoff_ppl_finite",
+      "expected": "finite",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "neural_lm_ppl_better_than_unigram",
+      "expected": "<",
+      "actual": [
+        1.4442801347700274,
+        16.43972990377301
+      ],
+      "passed": true
+    },
+    {
+      "name": "more_data_lowers_3gram_ppl",
+      "expected": "last <= first",
+      "actual": [
+        3.156760826361701,
+        2.1307883243270203
+      ],
+      "passed": true
+    }
+  ],
+  "runtime_sec": 4.996846483001718,
+  "figures": [
+    "plots/v01_ch01_ngram_ppl.svg"
+  ]
+}

@@ -1,0 +1,32 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+This work presents an AI-driven framework for real-time detection and mitigation of online misinformation, leveraging large language models (LLMs) for contextual verification and explanation generation. Our system addresses the pressing challenge of rapidly evolving misinformation on social media platforms by continuously monitoring streams, identifying misleading narratives, and providing fact-checked counter-narratives. Central to our contribution is the introduction of a novel dataset capturing the temporal evolution of misinformation, as well as an adaptive truth verification metric designed to evaluate model performance under dynamic information conditions.
+
+Our experiments demonstrate that LLM-based reasoning enhances both the precision and interpretability of misinformation detection compared to traditional approaches. By generating human-readable explanations, our system not only flags questionable content but also provides transparent, context-sensitive justifications, which can aid users in understanding why specific claims are false or misleading. This feature has significant implications for increasing user trust and engagement with automated fact-checking systems.
+
+The adaptive evaluation metric introduced in this work enables rigorous assessment of model robustness against shifting narratives and information sources. We observe that models capable of continuous learning and adaptation outperform static baselines in terms of both detection accuracy and timely debunking. These findings suggest that future misinformation detection systems should prioritize adaptability and explainability to remain effective in fast-paced digital environments.
+
+Moreover, by releasing our evolving misinformation dataset to the research community, we aim to facilitate further exploration into longitudinal modeling of information disorder. The dataset's annotated temporal structure provides a valuable resource for studying the lifecycle of misinformation, including propagation patterns and narrative shifts.
+
+\subsection{Limitations}
+
+Despite the promising results demonstrated in this study, several limitations warrant discussion. First, while LLMs show strong performance in contextual reasoning, their outputs are inherently dependent on the quality and recency of their training data. As such, there remains a risk that outdated or incomplete background knowledge may lead to inaccurate verifications or explanations, particularly when confronting novel or rapidly emerging narratives.
+
+Second, our system relies on publicly available social media data streams, which may not capture the full spectrum of misinformation circulating within private groups or encrypted channels. This limitation constrains the generalizability of our findings to broader online ecosystems where information flow is less accessible for monitoring.
+
+Third, although we propose an adaptive metric for truth verification, evaluating "ground truth" in misinformation contexts is inherently challenging due to ambiguities in source credibility and factual consensus. Some claims may resist definitive classification, leading to potential mislabeling or uncertainty in evaluation outcomes.
+
+Fourth, the deployment of automated fact-checking interventions raises ethical considerations regarding censorship, user autonomy, and potential biases encoded within AI models. While we strive for transparency via explanation generation, further research is needed to ensure fairness and minimize unintended consequences across diverse demographic groups and cultural contexts.
+
+Finally, real-time processing requirements impose computational constraints on model scalability. While our current implementation achieves competitive latency on sampled data streams, scaling up to global traffic levels will necessitate advances in efficient model architectures and distributed inference strategies.
+
+\subsection{Future Directions}
+
+Building upon these findings and limitations, several avenues merit further investigation. Future work could explore continual learning paradigms that allow models to dynamically update their knowledge base from authoritative sources without retraining from scratch. Integrating multimodal signals---such as images or videos---may enhance detection accuracy for misinformation that relies on non-textual cues.
+
+Expanding coverage beyond public platforms through collaborative partnerships with closed networks could improve comprehensiveness. Research into more robust ground truth annotation methods would strengthen evaluation reliability, especially for ambiguous or contested claims.
+
+Finally, user-centric studies assessing the impact of AI-generated fact-checking explanations on behavior change and information literacy would provide valuable insights into effective intervention strategies. Addressing ethical concerns through participatory design and bias audits will be essential as automated misinformation mitigation tools become increasingly integrated into online communication infrastructures.

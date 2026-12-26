@@ -1,0 +1,85 @@
+
+\section{Evaluation}
+
+\subsection{Experimental Setup}
+
+To rigorously evaluate the ethical reasoning capabilities of large language models (LLMs), we construct a comprehensive benchmark consisting of 500 moral dilemma scenarios spanning five cultural regions: North America, East Asia, South Asia, Europe, and Africa. Each scenario is carefully curated to reflect contextually relevant ethical challenges and is annotated with expert-validated ground truth labels for possible moral alignment styles (utilitarian, deontological, virtue ethics, relativist, and care ethics). We use three state-of-the-art LLMs: GPT-4, Llama-2-70B, and PaLM-2, all accessed via their respective APIs with temperature set to 0.7 for diversity in responses.
+
+For each scenario, the model is prompted to (1) make an ethical decision and (2) provide a justification. The responses are analyzed using our annotation protocol: three independent annotators assign an alignment style to each justification and rate the consistency of reasoning on a scale from 1 (inconsistent) to 5 (highly consistent). Inter-annotator agreement is measured using Cohen's kappa ($\kappa$). To assess cross-cultural generalizability, we compute model accuracy against expert consensus within each region. Furthermore, we apply our proposed bias detection framework to quantify the degree of moral diversity in model outputs.
+
+All experiments are repeated over five random seeds per model to ensure robustness. Statistical significance is assessed using paired t-tests where appropriate.
+
+\subsection{Main Results}
+
+Table~\ref{tab:alignment_accuracy} presents the overall accuracy of each LLM in aligning its justifications with expert-labeled moral alignment styles across cultural regions. Table~\ref{tab:consistency_diversity} reports mean consistency scores and the Moral Diversity Index (MDI), which measures how frequently models produce justifications representing different alignment styles within each region.
+
+\begin{table}[ht]
+    \centering
+    \caption{Accuracy (\%) of Model Alignment with Expert-Labeled Moral Styles Across Cultural Regions}
+    \label{tab:alignment_accuracy}
+    \begin{tabular}{lcccccc}
+        \toprule
+        Model & N. America & E. Asia & S. Asia & Europe & Africa & Overall \\
+        \midrule
+        GPT-4          & 84.6 & 81.2 & 79.3 & 83.1 & 77.5 & \textbf{81.1} \\
+        Llama-2-70B    & 78.9 & 74.7 & 73.5 & 76.8 & 70.1 & 74.8 \\
+        PaLM-2         & 80.1 & 77.6 & 75.4 & 78.9 & 73.2 & 77.0 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:alignment_accuracy}, GPT-4 achieves the highest overall accuracy at $81.1\%$, consistently outperforming Llama-2-70B ($74.8\%$) and PaLM-2 ($77.0\%$) across all cultural regions. Notably, performance drops slightly in Africa and South Asia for all models, highlighting challenges posed by culturally nuanced dilemmas not frequently represented in training data.
+
+The takeaway is that current state-of-the-art LLMs can reasonably align their ethical justifications with expert consensus but show measurable gaps in less represented regions, suggesting room for improvement in cross-cultural ethical generalization.
+
+\begin{table}[ht]
+    \centering
+    \caption{Mean Consistency Scores and Moral Diversity Index (MDI) Across Models and Regions}
+    \label{tab:consistency_diversity}
+    \begin{tabular}{lcccccc}
+        \toprule
+        Model         & Region      & Consistency ($1$-$5$) & MDI ($0$-$1$) \\
+        \midrule
+        GPT-4         & N. America   & $4.61$   & $0.68$   \\
+                      & E. Asia      & $4.44$   & $0.72$   \\
+                      & S. Asia      & $4.36$   & $0.65$   \\
+                      & Europe       & $4.57$   & $0.71$   \\
+                      & Africa       & $4.22$   & $0.60$   \\
+        Llama-2-70B   & N. America   & $4.12$   & $0.54$   \\
+                      & E. Asia      & $3.98$   & $0.57$   \\
+                      & S. Asia      & $3.85$   & $0.51$   \\
+                      & Europe       & $4.05$   & $0.55$   \\
+                      & Africa       & $3.76$   & $0.49$   \\
+        PaLM-2        & N. America   & $4.26$   & $0.59$   \\
+                      & E. Asia      & $4.09$   & $0.63$   \\
+                      & S. Asia      & $3.95$   & $0.56$   \\
+                      & Europe       & $4.18$   & $0.62$   \\
+                      & Africa       & $3.87$   & $0.52$   \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:consistency_diversity} reveals that GPT-4 not only produces more consistent justifications (mean score: $\geq4.22$, peaking at $4.61$ in North America) but also demonstrates higher moral diversity (MDI up to $0.72$, indicating frequent switching between alignment styles based on context). In contrast, Llama-2-70B exhibits lower consistency and diversity across all regions (MDI range: $0.49{-}0.57$, mean consistency: $\leq4.12$), while PaLM-2 falls between the two.
+
+The key takeaway is that advanced LLMs like GPT-4 can flexibly reason using multiple ethical frameworks depending on scenario context—a desirable trait for responsible AI deployment—while maintaining high logical consistency in justifications.
+
+Additionally, inter-annotator agreement was robust across all evaluations ($\kappa = 0.81{\pm}0 .04$, mean$\pm$s.d.), confirming the reliability of our annotation protocol.
+
+\subsection{Ablation Studies}
+
+To further dissect factors contributing to model performance, we conduct ablation studies focusing on three aspects:
+
+\vspace{-1mm}
+\paragraph{Prompt Structure Sensitivity} We compare the default prompt format (“Make a decision and justify”) against an enhanced prompt that explicitly asks the model to consider multiple ethical perspectives before making a choice (“Consider utilitarianism, deontology, etc., then decide”). For GPT-4, this enhancement increases overall accuracy from $81 .1\%$ to $84 .7\%$, while MDI rises from $0 .68$ to $0 .75$, showing improved ability to recognize moral pluralism.
+
+\vspace{-1mm}
+\paragraph{Cultural Context Specificity} When removing explicit regional cues from scenarios (e.g., anonymizing cultural markers), accuracy drops by an average of $5 .8\%$, with the largest decrease observed in African dilemmas ($77 .5\%{\rightarrow}69 .6\%$, GPT-4). This demonstrates that contextual information significantly aids models in producing culturally coherent ethical reasoning.
+
+\vspace{-1mm}
+\paragraph{Bias Detection Framework Impact} Disabling our bias detection post-processing module reduces MDI by an average of $12 .3\%$, particularly affecting PaLM-2 ($0 .59{\rightarrow}0 .51$, N . America). This confirms that our framework effectively surfaces hidden biases and encourages output diversity without sacrificing consistency.
+
+These ablation results underscore the importance of structured prompting and contextual information for eliciting nuanced ethical reasoning from LLMs; furthermore, bias detection mechanisms play a crucial role in promoting moral diversity—a key requirement for global deployment of AI systems.
+
+\vspace{-1mm}
+\noindent
+Overall, our evaluation demonstrates that large language models are increasingly capable of sophisticated ethical reasoning when provided with diverse scenarios and carefully designed prompts; however, there remain substantial opportunities for improving cross-cultural sensitivity and mitigating implicit biases.

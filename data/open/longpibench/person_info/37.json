@@ -1,0 +1,44 @@
+{
+    "name": "Minseo Kim",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Physics Research Intern",
+            "organization": "Korea Institute of Advanced Science",
+            "job_duties": "Assisted senior researchers in conducting experiments related to quantum optics, including setting up laser equipment and measuring photon emissions. Collected and analyzed experimental data using Python and MATLAB, ensuring accuracy and reproducibility of results. Contributed to weekly lab meetings by presenting preliminary findings and discussing possible improvements to experimental design. Reviewed scientific literature on recent advancements in photonic crystals to inform ongoing research projects. Collaborated with a multidisciplinary team to troubleshoot technical issues and optimize laboratory protocols for efficiency."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Undergraduate Physics Intern",
+            "organization": "Seoul National University, Department of Physics",
+            "job_duties": "Supported graduate students in their condensed matter physics research by preparing samples and maintaining laboratory equipment. Performed simulations of electron behavior in various materials using computational physics tools such as COMSOL Multiphysics. Documented experiment procedures and results for inclusion in internal reports and presentations. Assisted in organizing a departmental seminar, managing logistics and coordinating guest speakers specializing in solid-state physics. Participated in weekly group discussions, contributing ideas for potential new research directions based on observed data trends."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Physics",
+            "institution": "Yonsei University",
+            "main_courses": [
+                "Quantum Mechanics",
+                "Statistical Physics",
+                "Electromagnetism",
+                "Solid State Physics",
+                "Experimental Physics Laboratory"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Data Analysis",
+        "Python Programming",
+        "MATLAB",
+        "Laboratory Techniques",
+        "Scientific Communication",
+        "Team Collaboration",
+        "Computational Physics"
+    ]
+}

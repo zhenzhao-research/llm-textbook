@@ -1,0 +1,29 @@
+
+\section{Introduction}
+
+Advances in natural language processing (NLP) and, more recently, large language models (LLMs) have catalyzed the development of AI-powered assistants that can understand, generate, and translate human language with unprecedented fluency. These systems promise to transform how people interact with digital content and services, offering new possibilities for enhancing accessibility for individuals with disabilities. Accessibility in AI interfaces is not merely a matter of convenience; it is a fundamental aspect of inclusive technology design, ensuring equitable access to information and communication for all users~\cite{w3c_accessibility, harris2022aiaccess}.
+
+Despite progress in NLP and assistive technologies, many existing solutions remain limited in their ability to address the diverse needs of people with disabilities. Conventional screen readers, speech-to-text systems, and text simplification tools often rely on rigid rule-based approaches or shallow machine learning techniques that do not generalize well across contexts or user groups~\cite{guerreiro2019assistivetech}. Moreover, accessibility features are frequently considered as afterthoughts in mainstream AI system development rather than integral components~\cite{hendricks2021biasaccess}. This leads to persistent barriers: dyslexic users may struggle with complex text; motor-impaired individuals may find voice commands insufficiently robust or adaptable; and users with cognitive disabilities may encounter interfaces that are overwhelming or unintuitive.
+
+Recent research has begun to explore the potential of LLMs for accessibility tasks, such as automatic text simplification~\cite{hasan2023llmsimplify}, multimodal interaction~\cite{li2023llmvision}, and personalized dialogue systems~\cite{zhang2023personalizedai}. However, there remains a significant gap in systematically designing, evaluating, and deploying LLM-powered assistants specifically tailored to the needs of disabled populations. In particular:
+
+\begin{itemize}
+    \item There is a lack of standardized benchmarks for assessing the accessibility gains provided by LLM-based interfaces across different disability types.
+    \item Existing studies rarely examine fairness and usability from the perspective of multiple user groups, potentially leading to unintended biases or exclusion.
+    \item The design principles required to create truly inclusive AI systems---from interface adaptation to model training---are underexplored in both academic literature and real-world deployments.
+    \item Practical challenges encountered during deployment (e.g., privacy concerns, reliability under noisy conditions) are seldom documented or addressed holistically.
+\end{itemize}
+
+To bridge these gaps, we introduce \textbf{LLM-Powered Assistants for Accessibility}, a research project dedicated to leveraging state-of-the-art language models to support people with disabilities in overcoming communication barriers. Our approach centers on designing an extensible LLM system capable of adapting its outputs and interactions based on user profiles and accessibility needs. For example, the assistant can generate simplified text tailored for dyslexic readers, convert spoken commands into actionable requests for motor-impaired users, or adjust interface complexity for users with cognitive impairments. By systematically evaluating usability, accessibility improvements, and fairness across diverse user groups, we aim to provide actionable insights into both technical performance and real-world impact.
+
+Our work makes several key contributions:
+
+\begin{itemize}
+    \item \textbf{Accessibility Benchmark}: We introduce a comprehensive benchmark for evaluating LLM-powered assistants on tasks relevant to various disability categories. The benchmark includes annotated datasets and metrics designed to capture usability, fairness, and accessibility improvements.
+    \item \textbf{Inclusive Design Principles}: We propose a set of empirically grounded design principles for building accessible AI interfaces powered by LLMs. These principles cover adaptation strategies for text generation, multimodal input/output handling, and personalized interaction paradigms.
+    \item \textbf{Fairness Analysis}: We conduct an extensive analysis of fairness across different user groups by measuring model performance disparities and identifying sources of bias within LLM-driven accessibility tasks.
+    \item \textbf{Deployment Insights}: Drawing from real-world pilot studies, we document practical challenges faced during deployment---including reliability under noisy conditions, privacy considerations, and user feedback---and offer recommendations for future implementations.
+\end{itemize}
+
+By addressing the intersection of advanced NLP technology and inclusive design, our research advances the understanding of how LLMs can be harnessed to break down communication barriers faced by people with disabilities. We envision that our framework and findings will inform future efforts toward more equitable AI systems that serve all members of society.
+

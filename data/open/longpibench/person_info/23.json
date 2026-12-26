@@ -1,0 +1,44 @@
+{
+    "name": "Emily Carter",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Economic Research Intern",
+            "organization": "Federal Reserve Bank of Chicago",
+            "job_duties": "Assisted senior economists in analyzing labor market trends using large-scale datasets. Prepared weekly reports on regional economic indicators for internal briefings. Conducted literature reviews on wage dynamics and presented findings to the research team. Collaborated with other interns to automate data collection processes, improving efficiency by 15%. Supported the development of visualizations for public-facing presentations and contributed insights during team meetings."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Policy Analysis Intern",
+            "organization": "Illinois Department of Commerce and Economic Opportunity",
+            "job_duties": "Evaluated the impact of state-level economic policies on small business growth by compiling and interpreting relevant statistics. Drafted policy briefs summarizing key findings for use by department leadership. Assisted in organizing stakeholder interviews and synthesizing qualitative feedback into actionable recommendations. Developed Excel-based models to forecast regional employment rates under different scenarios. Presented research outcomes to a cross-functional team, receiving positive feedback for clarity and depth."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.A. in Economics",
+            "institution": "University of Illinois Urbana-Champaign",
+            "main_courses": [
+                "Microeconomic Theory",
+                "Macroeconomic Analysis",
+                "Econometrics",
+                "Public Policy Economics",
+                "Statistical Methods for Economists"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Statistical analysis (Stata, R)",
+        "Economic research",
+        "Data visualization (Tableau, Excel)",
+        "Policy analysis",
+        "Report writing",
+        "Team collaboration",
+        "Presentation skills"
+    ]
+}

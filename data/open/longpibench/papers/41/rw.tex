@@ -1,0 +1,24 @@
+
+\section{Related Work}
+
+In this section, we review the literature relevant to AI-driven simulation control for accelerated material discovery. We organize our discussion into four subsections: (1) Reinforcement Learning in Scientific Simulations, (2) Machine Learning for Materials Discovery, (3) Adaptive Sampling and Simulation Control, and (4) Benchmarking and Evaluation in AI-Augmented Material Science.
+
+\subsection{Reinforcement Learning in Scientific Simulations}
+
+Reinforcement learning (RL) has recently emerged as a promising paradigm for controlling and optimizing complex scientific simulations. Early works such as \cite{baker2019accelerating} demonstrated the feasibility of RL agents in tuning simulation parameters to accelerate convergence in quantum chemistry calculations. In the context of molecular dynamics (MD), \cite{wang2021deepmd} explored deep RL methods for guiding MD trajectories toward regions of interest, enhancing sampling efficiency and discovering rare events. More broadly, RL-based frameworks have been applied to automate experimental design \cite{zhu2020machine} and optimize synthesis routes in materials science \cite{zhou2022learning}. However, most prior studies focus on specific simulation tasks or static environments; there remains a gap in developing generalizable RL agents capable of adaptively controlling multi-physics simulations such as MD or density functional theory (DFT) across diverse materials domains.
+
+\subsection{Machine Learning for Materials Discovery}
+
+Machine learning (ML) has revolutionized computational materials science by enabling data-driven prediction of material properties and accelerating high-throughput screening \cite{butler2018machine}. Supervised learning models have achieved notable success in predicting thermal conductivity \cite{chen2021machine}, electronic band gaps \cite{xie2018crystal}, and other key properties from composition or structure descriptors. Beyond property prediction, generative models have been leveraged to design novel compounds with targeted functionalities \cite{sanchez2018inverse}. Despite these advances, most ML approaches rely on precomputed datasets or fixed simulation pipelines, limiting their ability to dynamically interact with ongoing simulations. The integration of RL agents that actively steer simulations based on intermediate outcomes represents a critical advancement over passive ML models, offering the potential for closed-loop optimization and real-time decision-making in material discovery workflows.
+
+\subsection{Adaptive Sampling and Simulation Control}
+
+Efficient exploration of vast material design spaces remains a central challenge in computational discovery. Adaptive sampling techniques, such as Bayesian optimization \cite{ju2017designing} and active learning \cite{lookman2019active}, have been employed to prioritize promising candidates while minimizing computational cost. In MD and DFT contexts, methods like on-the-fly machine learning potentials \cite{zhang2018deep} and meta-dynamics \cite{laio2002escaping} enable targeted exploration of configuration space. Recent works have proposed combining RL with adaptive sampling to further improve efficiency; for example, \cite{liu2022reinforcement} developed an RL-driven approach for selecting simulation parameters to accelerate phase diagram construction. Nonetheless, comprehensive frameworks that unify adaptive sampling with intelligent simulation control—especially those providing open benchmarks and systematic analyses of energy-efficiency trade-offs—are still underexplored.
+
+\subsection{Benchmarking and Evaluation in AI-Augmented Material Science}
+
+The reproducibility and comparability of AI-driven methodologies hinge upon robust benchmarking datasets and standardized evaluation protocols. While several benchmark datasets exist for property prediction tasks (e.g., Materials Project \cite{jain2013commentary}, Open Quantum Materials Database \cite{saal2013materials}), few resources address intelligent simulation control or adaptive parameter tuning in materials simulations. Recent efforts have begun to establish open challenges for active learning in materials science \cite{krenn2022artificial}, but there is a notable lack of benchmarks tailored to reinforcement learning or closed-loop control scenarios within MD or DFT environments. Furthermore, systematic studies analyzing trade-offs between energy consumption, computational accuracy, and discovery rate are sparse. Our work addresses these gaps by contributing open benchmark datasets specifically designed for intelligent simulation control and by providing rigorous analyses of energy-efficiency versus accuracy in AI-augmented material discovery workflows.
+
+
+
+

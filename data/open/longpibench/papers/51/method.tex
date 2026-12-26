@@ -1,0 +1,50 @@
+
+\section{Methods}
+
+\subsection{Overview}
+
+This work proposes an automated framework for literature-based validation of computational biology models, leveraging large language models (LLMs) to systematically cross-reference simulation outputs with published experimental findings. Our approach addresses the challenge of evaluating model fidelity against empirical evidence by integrating LLMs into the verification pipeline, thereby reducing manual effort and improving reproducibility. The methodology consists of three primary components: (1) extraction and formalization of model outputs, (2) retrieval and parsing of relevant literature, and (3) consistency assessment via text-based heuristics powered by LLMs. We also introduce a benchmark dataset to support quantitative evaluation of our approach.
+
+\subsection{Model Output Extraction and Formalization}
+
+The initial step involves extracting outputs from computational models in biology, such as metabolic flux distributions, cellular phenotype predictions, or gene regulatory network states. These outputs are typically numerical or categorical data produced by simulation platforms (e.g., COBRApy for metabolic models, CellML for cellular simulations). To facilitate automated validation, we define a standardized schema that maps model outputs to interpretable statements compatible with textual evidence from literature. For instance, a simulated increase in metabolite concentration is represented as ``In condition X, metabolite Y is upregulated,'' allowing direct comparison with experimental findings reported in scientific articles.
+
+\subsection{Literature Retrieval and Parsing}
+
+To validate these model-derived statements, our system retrieves relevant experimental studies from biomedical literature databases such as PubMed and PMC Open Access Subset. We employ a query generation module that constructs search queries based on entities and conditions present in the formalized model outputs. Retrieved articles are filtered using metadata (e.g., organism, tissue type, perturbation) to maximize relevance.
+
+Each selected article undergoes automated parsing using domain-adapted LLMs (e.g., BioGPT, PubMedBERT), which extract factual assertions about biological entities and processes. We implement a two-stage pipeline: first, section segmentation isolates methods and results; second, entity recognition and relation extraction modules identify statements suitable for validation (e.g., ``Metabolite Y was significantly increased under condition X''). Extracted evidence is normalized to align with the schema used for model outputs.
+
+\subsection{Text-Based Consistency Assessment}
+
+At the core of our methodology is an LLM-driven heuristic engine that assesses consistency between simulation outputs and empirical evidence. Given a pair of statements—one from the computational model and one from literature—the engine determines their semantic alignment using prompt-based reasoning and entailment classification.
+
+We fine-tune state-of-the-art LLMs on biomedical natural language inference tasks to enhance their capability for domain-specific consistency judgment. Prompts are constructed to elicit entailment decisions (``Does the experimental finding support the model prediction?'') with supporting rationales. Multiple candidate matches from literature are aggregated via majority voting or confidence-weighted scoring.
+
+Additionally, we design rule-based filters to address common sources of ambiguity, such as differences in experimental setup or terminology. When discrepancies arise (e.g., opposing trends), the system flags cases for further manual review or iterative model refinement.
+
+\subsection{Benchmark Dataset Construction}
+
+To enable systematic evaluation of literature-based validation methods, we curate a benchmark dataset comprising paired simulation outputs and corresponding experimental findings across several well-studied biological systems (e.g., E.~coli metabolism under nutrient perturbations; mammalian cell cycle regulation). Each entry includes: (1) raw model output; (2) formalized statement; (3) matched literature excerpt; (4) expert-annotated ground truth label indicating agreement or disagreement.
+
+Dataset construction follows these steps:
+\begin{enumerate}
+    \item Select representative computational models and generate simulation scenarios with diverse outcomes.
+    \item Manually identify relevant experimental studies through database searches.
+    \item Extract supporting or refuting evidence using our automated parsing pipeline.
+    \item Annotate each pair for consistency via expert review.
+\end{enumerate}
+This dataset serves both as training data for LLM fine-tuning and as an evaluation resource for measuring precision, recall, and robustness of validation heuristics.
+
+\subsection{Evaluation Protocol}
+
+We assess the performance of our method using standard metrics: accuracy of consistency assessment (agreement with expert labels), coverage (fraction of model outputs matched with literature evidence), and latency (time required per validation). Baseline comparisons include rule-based keyword matching and manual curation workflows.
+
+To evaluate generalizability, we conduct experiments across multiple biological domains and varying complexity levels of simulation outputs. Ablation studies measure the impact of different LLM architectures, prompt designs, and retrieval strategies on validation quality.
+
+Furthermore, we perform a user study involving domain experts who rate the usefulness and interpretability of automated validation reports generated by our system. This provides qualitative insights into potential integration pathways for LLM-driven verification in routine computational biology research.
+
+\subsection{Implementation Details}
+
+All components are implemented in Python using open-source libraries: HuggingFace Transformers for LLM interfacing; spaCy and scispaCy for entity recognition; Elasticsearch for literature retrieval; custom scripts for schema mapping and heuristic evaluation. Experiments are conducted on NVIDIA A100 GPUs with access to biomedical LLM checkpoints. The benchmark dataset will be released under an open license upon publication to facilitate community adoption.
+

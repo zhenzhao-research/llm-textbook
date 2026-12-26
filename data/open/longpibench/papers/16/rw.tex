@@ -1,0 +1,33 @@
+
+\section{Related Work}
+
+The intersection of large language models (LLMs) and scientific literature synthesis has garnered significant attention in recent years. Our work builds upon several strands of research, including automated literature review generation, evaluation benchmarks for LLM-generated scientific content, and the reliability of LLMs in interdisciplinary research contexts. In this section, we discuss related works across these domains.
+
+\subsection{Automated Literature Review Generation}
+
+Automating the synthesis of scientific literature has been a longstanding goal in natural language processing (NLP). Early approaches focused on extractive summarization methods \cite{nenkova2012survey}, which select salient sentences from a collection of documents. More recently, advances in neural abstractive summarization \cite{see2017get, lewis2020bart} have enabled models to generate more coherent and contextually aware summaries. Several studies have explored domain-specific summarization, such as biomedical literature reviews \cite{gu2021domain}, using fine-tuned transformer models.
+
+With the advent of large-scale pretrained LLMs like GPT-3 \cite{brown2020language} and PaLM \cite{chowdhery2022palm}, researchers have investigated their capabilities in synthesizing complex scientific information \cite{wang2023chatgpt}. Works such as SciSummNet \cite{yasunaga2019scisummnet} provide datasets for training and evaluating models on scientific summarization tasks. However, these efforts often focus on generating concise summaries rather than structured insights or knowledge gap identification. Our proposed system extends these approaches by targeting comprehensive synthesis and explicit gap analysis, aiming to support researchers beyond mere summarization.
+
+\subsection{Benchmarks for Evaluating Scientific Synthesis}
+
+Robust evaluation frameworks are essential for measuring the accuracy and usefulness of LLM-generated scientific syntheses. Existing benchmarks such as PubMedQA \cite{jin2019pubmedqa} and BioASQ \cite{tsatsaronis2015bioasq} assess question-answering over biomedical texts but do not directly address literature synthesis quality. Datasets like SciSummNet \cite{yasunaga2019scisummnet} and MultiDoc2Dial \cite{feng2021multidoc2dial} provide paired documents and human-written summaries, serving as testbeds for summarization algorithms.
+
+Recent works have highlighted limitations in current benchmarks regarding comprehensiveness, domain coverage, and alignment with real-world researcher needs \cite{zhang2023benchmarking}. Efforts to evaluate LLM performance in interdisciplinary domains remain nascent, with few open-source resources facilitating systematic comparison across domains such as bioinformatics and AI ethics. Our contribution, SciSynthBench, addresses this gap by providing paired abstracts and human-written syntheses specifically curated to benchmark LLM-driven literature synthesis across multiple disciplines. This enables more rigorous assessment of both summary fidelity and knowledge gap identification.
+
+\subsection{LLM Reliability in Scientific Reasoning}
+
+The reliability of LLMs when applied to scientific reasoning tasks is a critical concern. Studies have shown that while LLMs can produce fluent text, they often struggle with factual accuracy, logical coherence, and citation integrity in scientific contexts \cite{gao2022limitations}. Works such as TruthfulQA \cite{lin2022truthfulqa} investigate model robustness against hallucination and misinformation in technical domains.
+
+Efforts to improve reliability include prompt engineering \cite{reynolds2021prompt}, chain-of-thought reasoning \cite{wei2022chain}, and integrating external knowledge sources \cite{shuster2022language}. In interdisciplinary fields like bioinformatics or AI ethics, challenges are exacerbated by domain complexity and evolving terminology \cite{smiatek2023large}. Recent evaluations suggest that existing LLMs underperform when tasked with synthesizing literature spanning multiple domains or identifying nuanced research gaps \cite{suntwal2023domain}. Our work directly addresses these reliability issues by systematically evaluating synthesis outputs for accuracy, completeness, and gap detection using our newly introduced benchmark.
+
+\subsection{Human-AI Collaboration for Research Assistance}
+
+There is a growing body of research exploring how AI agents can assist researchers in navigating vast bodies of literature. Tools such as Semantic Scholar \cite{ammar2018construction}, Elicit\footnote{\url{https://elicit.org/}}, and Scite\footnote{\url{https://scite.ai/}} leverage NLP techniques to surface relevant papers, highlight citations, or answer research questions. More recently, interactive agents powered by LLMs have been deployed to facilitate literature exploration and hypothesis generation \cite{saparov2023automated}. However, most existing systems emphasize search or retrieval rather than structured synthesis or gap analysis.
+
+Studies investigating human-AI collaboration indicate that augmenting expert workflows with reliable AI-generated insights can accelerate discovery but also introduce risks related to over-reliance or propagation of errors \cite{kocielnik2019will}. Our approach focuses on improving the trustworthiness and utility of LLM-powered assistants by providing transparent evaluation metrics via SciSynthBench, enabling researchers to better assess the value added by automated synthesis tools.
+
+\smallskip
+
+In summary, our work situates itself at the intersection of automated scientific synthesis, benchmark development for LLM evaluation, reliability improvement in interdisciplinary contexts, and human-AI collaborative research assistance. By introducing SciSynthBench and systematically assessing LLM-driven literature synthesis capabilities across domains, we advance the state-of-the-art toward trustworthy AI support for scientific discovery.
+

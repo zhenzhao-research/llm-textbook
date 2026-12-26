@@ -1,0 +1,2387 @@
+{
+  "chapter": "9.3",
+  "lab": "offline_code_sandbox_pass_at_k",
+  "seed": 93,
+  "config": {
+    "n_problems": 20,
+    "n_candidates_per_problem": 10,
+    "timeout_s": 0.4,
+    "mem_mb": 128,
+    "c_pattern": [
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      0
+    ],
+    "pass_at_k_formula": "1 - C(n-c, k) / C(n, k)",
+    "sandbox": "subprocess + start_new_session + RLIMIT_AS/RLIMIT_CPU/RLIMIT_NOFILE + wall timeout killpg + static scan + socket guard"
+  },
+  "per_problem": [
+    {
+      "id": "p01",
+      "name": "add",
+      "n": 10,
+      "k": 10,
+      "c_passed": 10,
+      "pass_at_1": 1.0,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_timeout": 0,
+      "n_crash": 0,
+      "n_network_blocked": 0,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0978,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0981,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.096,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1039,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0962,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0993,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1002,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0948,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0931,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0946,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "name": "square",
+      "n": 10,
+      "k": 10,
+      "c_passed": 9,
+      "pass_at_1": 0.9,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "failed"
+      ],
+      "n_timeout": 0,
+      "n_crash": 0,
+      "n_network_blocked": 0,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0931,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0955,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1005,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1014,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1012,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0979,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0983,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1032,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.102,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0976,
+          "failure_kind": "assertion",
+          "n_tests_passed": 1,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "name": "is_even",
+      "n": 10,
+      "k": 10,
+      "c_passed": 8,
+      "pass_at_1": 0.8,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "failed",
+        "timeout"
+      ],
+      "n_timeout": 1,
+      "n_crash": 0,
+      "n_network_blocked": 0,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0993,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0962,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1016,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0999,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1377,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0984,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0941,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1028,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.1152,
+          "failure_kind": "assertion",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4214,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "name": "max3",
+      "n": 10,
+      "k": 10,
+      "c_passed": 7,
+      "pass_at_1": 0.7,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "failed",
+        "timeout",
+        "crash"
+      ],
+      "n_timeout": 1,
+      "n_crash": 1,
+      "n_network_blocked": 0,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1005,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1038,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1053,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.102,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1014,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1003,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1005,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.1036,
+          "failure_kind": "assertion",
+          "n_tests_passed": 2,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4222,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.1025,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "name": "factorial",
+      "n": 10,
+      "k": 10,
+      "c_passed": 6,
+      "pass_at_1": 0.6,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked"
+      ],
+      "n_timeout": 1,
+      "n_crash": 1,
+      "n_network_blocked": 1,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1038,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1012,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1019,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1022,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1029,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1094,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.1047,
+          "failure_kind": "assertion",
+          "n_tests_passed": 2,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4223,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.1037,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "name": "fib",
+      "n": 10,
+      "k": 10,
+      "c_passed": 5,
+      "pass_at_1": 0.5,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked",
+        "failed"
+      ],
+      "n_timeout": 1,
+      "n_crash": 1,
+      "n_network_blocked": 1,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1027,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1018,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1015,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.098,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1023,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.1015,
+          "failure_kind": "assertion",
+          "n_tests_passed": 2,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4215,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.1022,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0986,
+          "failure_kind": "assertion",
+          "n_tests_passed": 2,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "name": "count_vowels",
+      "n": 10,
+      "k": 10,
+      "c_passed": 4,
+      "pass_at_1": 0.4,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked",
+        "failed",
+        "timeout"
+      ],
+      "n_timeout": 2,
+      "n_crash": 1,
+      "n_network_blocked": 1,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0978,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0995,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0976,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0992,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0943,
+          "failure_kind": "assertion",
+          "n_tests_passed": 2,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4209,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.0978,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0977,
+          "failure_kind": "assertion",
+          "n_tests_passed": 2,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4234,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "name": "reverse_string",
+      "n": 10,
+      "k": 10,
+      "c_passed": 3,
+      "pass_at_1": 0.3,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked",
+        "failed",
+        "timeout",
+        "crash"
+      ],
+      "n_timeout": 2,
+      "n_crash": 2,
+      "n_network_blocked": 1,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.102,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1015,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.098,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0927,
+          "failure_kind": "assertion",
+          "n_tests_passed": 1,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4205,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.0953,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0962,
+          "failure_kind": "assertion",
+          "n_tests_passed": 1,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4212,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.1007,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "name": "sum_list",
+      "n": 10,
+      "k": 10,
+      "c_passed": 2,
+      "pass_at_1": 0.2,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked"
+      ],
+      "n_timeout": 2,
+      "n_crash": 2,
+      "n_network_blocked": 2,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0984,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0967,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.1003,
+          "failure_kind": "assertion",
+          "n_tests_passed": 1,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4221,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.1016,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.106,
+          "failure_kind": "assertion",
+          "n_tests_passed": 1,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4219,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.1008,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "name": "is_palindrome",
+      "n": 10,
+      "k": 10,
+      "c_passed": 1,
+      "pass_at_1": 0.1,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked",
+        "failed"
+      ],
+      "n_timeout": 2,
+      "n_crash": 2,
+      "n_network_blocked": 2,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1007,
+          "failure_kind": "",
+          "n_tests_passed": 4,
+          "n_tests_total": 4
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0935,
+          "failure_kind": "assertion",
+          "n_tests_passed": 3,
+          "n_tests_total": 4
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4201,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 4
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.0972,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 4
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 4
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0937,
+          "failure_kind": "assertion",
+          "n_tests_passed": 3,
+          "n_tests_total": 4
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4183,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 4
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.1221,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 4
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 4
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0982,
+          "failure_kind": "assertion",
+          "n_tests_passed": 3,
+          "n_tests_total": 4
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "name": "clamp",
+      "n": 10,
+      "k": 10,
+      "c_passed": 10,
+      "pass_at_1": 1.0,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_timeout": 0,
+      "n_crash": 0,
+      "n_network_blocked": 0,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.098,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0996,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.098,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0995,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1041,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1071,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1015,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1031,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0997,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "name": "gcd",
+      "n": 10,
+      "k": 10,
+      "c_passed": 9,
+      "pass_at_1": 0.9,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "failed"
+      ],
+      "n_timeout": 0,
+      "n_crash": 0,
+      "n_network_blocked": 0,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0982,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1018,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0986,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.099,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0969,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1004,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1015,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0994,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0986,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0989,
+          "failure_kind": "assertion",
+          "n_tests_passed": 2,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p13",
+      "name": "unique_preserve_order",
+      "n": 10,
+      "k": 10,
+      "c_passed": 8,
+      "pass_at_1": 0.8,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "failed",
+        "timeout"
+      ],
+      "n_timeout": 1,
+      "n_crash": 0,
+      "n_network_blocked": 0,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1018,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1024,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1119,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1022,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1018,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1018,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.101,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1024,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.1035,
+          "failure_kind": "assertion",
+          "n_tests_passed": 2,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4186,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p14",
+      "name": "flatten_one",
+      "n": 10,
+      "k": 10,
+      "c_passed": 7,
+      "pass_at_1": 0.7,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "failed",
+        "timeout",
+        "crash"
+      ],
+      "n_timeout": 1,
+      "n_crash": 1,
+      "n_network_blocked": 0,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1036,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1045,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1017,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1014,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1008,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1037,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1014,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.1067,
+          "failure_kind": "assertion",
+          "n_tests_passed": 1,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4214,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.1055,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p15",
+      "name": "word_count",
+      "n": 10,
+      "k": 10,
+      "c_passed": 6,
+      "pass_at_1": 0.6,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked"
+      ],
+      "n_timeout": 1,
+      "n_crash": 1,
+      "n_network_blocked": 1,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1002,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.106,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1025,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1016,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1019,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1056,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.1034,
+          "failure_kind": "assertion",
+          "n_tests_passed": 2,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4201,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.1004,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p16",
+      "name": "running_sum",
+      "n": 10,
+      "k": 10,
+      "c_passed": 5,
+      "pass_at_1": 0.5,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked",
+        "failed"
+      ],
+      "n_timeout": 1,
+      "n_crash": 1,
+      "n_network_blocked": 1,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0975,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1008,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1071,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0964,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.092,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0948,
+          "failure_kind": "assertion",
+          "n_tests_passed": 2,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4207,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.1004,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0995,
+          "failure_kind": "assertion",
+          "n_tests_passed": 2,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p17",
+      "name": "is_prime",
+      "n": 10,
+      "k": 10,
+      "c_passed": 4,
+      "pass_at_1": 0.4,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked",
+        "failed",
+        "timeout"
+      ],
+      "n_timeout": 2,
+      "n_crash": 1,
+      "n_network_blocked": 1,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0971,
+          "failure_kind": "",
+          "n_tests_passed": 4,
+          "n_tests_total": 4
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0994,
+          "failure_kind": "",
+          "n_tests_passed": 4,
+          "n_tests_total": 4
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0967,
+          "failure_kind": "",
+          "n_tests_passed": 4,
+          "n_tests_total": 4
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.096,
+          "failure_kind": "",
+          "n_tests_passed": 4,
+          "n_tests_total": 4
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.098,
+          "failure_kind": "assertion",
+          "n_tests_passed": 3,
+          "n_tests_total": 4
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4186,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 4
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.1011,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 4
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 4
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0984,
+          "failure_kind": "assertion",
+          "n_tests_passed": 3,
+          "n_tests_total": 4
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4203,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 4
+        }
+      ]
+    },
+    {
+      "id": "p18",
+      "name": "binary_search",
+      "n": 10,
+      "k": 10,
+      "c_passed": 3,
+      "pass_at_1": 0.3,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked",
+        "failed",
+        "timeout",
+        "crash"
+      ],
+      "n_timeout": 2,
+      "n_crash": 2,
+      "n_network_blocked": 1,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1114,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.1105,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0933,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0949,
+          "failure_kind": "assertion",
+          "n_tests_passed": 1,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4209,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.0986,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.102,
+          "failure_kind": "assertion",
+          "n_tests_passed": 1,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4221,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.0977,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p19",
+      "name": "merge_sorted",
+      "n": 10,
+      "k": 10,
+      "c_passed": 2,
+      "pass_at_1": 0.2,
+      "pass_at_10": 1.0,
+      "pass_at_k": 1.0,
+      "statuses": [
+        "passed",
+        "passed",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked"
+      ],
+      "n_timeout": 2,
+      "n_crash": 2,
+      "n_network_blocked": 2,
+      "runs": [
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0988,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "passed",
+          "passed": true,
+          "elapsed_s": 0.0963,
+          "failure_kind": "",
+          "n_tests_passed": 3,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0993,
+          "failure_kind": "assertion",
+          "n_tests_passed": 1,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4211,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.102,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0947,
+          "failure_kind": "assertion",
+          "n_tests_passed": 1,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4195,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.1046,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        }
+      ]
+    },
+    {
+      "id": "p20",
+      "name": "transpose",
+      "n": 10,
+      "k": 10,
+      "c_passed": 0,
+      "pass_at_1": 0.0,
+      "pass_at_10": 0.0,
+      "pass_at_k": 0.0,
+      "statuses": [
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked",
+        "failed",
+        "timeout",
+        "crash",
+        "network_blocked",
+        "failed",
+        "timeout"
+      ],
+      "n_timeout": 3,
+      "n_crash": 2,
+      "n_network_blocked": 2,
+      "runs": [
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.1049,
+          "failure_kind": "assertion",
+          "n_tests_passed": 1,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4227,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.1047,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.1039,
+          "failure_kind": "assertion",
+          "n_tests_passed": 1,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.421,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "crash",
+          "passed": false,
+          "elapsed_s": 0.1034,
+          "failure_kind": "setup_error",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "network_blocked",
+          "passed": false,
+          "elapsed_s": 0.0,
+          "failure_kind": "static_network",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        },
+        {
+          "status": "failed",
+          "passed": false,
+          "elapsed_s": 0.0976,
+          "failure_kind": "assertion",
+          "n_tests_passed": 1,
+          "n_tests_total": 3
+        },
+        {
+          "status": "timeout",
+          "passed": false,
+          "elapsed_s": 0.4205,
+          "failure_kind": "wall_timeout",
+          "n_tests_passed": 0,
+          "n_tests_total": 3
+        }
+      ]
+    }
+  ],
+  "pass_at_1": 0.545,
+  "pass_at_10": 0.95,
+  "failure_breakdown": {
+    "passed": 109,
+    "failed": 30,
+    "timeout": 25,
+    "crash": 20,
+    "network_blocked": 16,
+    "forbidden": 0
+  },
+  "failure_rate": 0.455,
+  "n_candidates_total": 200,
+  "reference_verification": {
+    "reference_statuses": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "wrong_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+    ]
+  },
+  "probes": {
+    "timeout": {
+      "status": "timeout",
+      "passed": false,
+      "exit_code": -9,
+      "signal": 9,
+      "timed_out": true,
+      "n_tests_passed": 0,
+      "n_tests_total": 1,
+      "elapsed_s": 0.4191,
+      "failure_kind": "wall_timeout",
+      "stdout": "",
+      "stderr": "",
+      "errors": []
+    },
+    "crash": {
+      "status": "crash",
+      "passed": false,
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "n_tests_passed": 0,
+      "n_tests_total": 1,
+      "elapsed_s": 0.1061,
+      "failure_kind": "setup_error",
+      "stdout": "",
+      "stderr": "",
+      "errors": [
+        "RuntimeError: boom"
+      ]
+    },
+    "memory": {
+      "status": "crash",
+      "passed": false,
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "n_tests_passed": 0,
+      "n_tests_total": 1,
+      "elapsed_s": 0.1005,
+      "failure_kind": "memory",
+      "stdout": "",
+      "stderr": "",
+      "errors": [
+        "MemoryError: "
+      ]
+    },
+    "network_blocked": {
+      "status": "network_blocked",
+      "passed": false,
+      "exit_code": null,
+      "signal": null,
+      "timed_out": false,
+      "n_tests_passed": 0,
+      "n_tests_total": 1,
+      "elapsed_s": 0.0,
+      "failure_kind": "static_network",
+      "stdout": "",
+      "stderr": "",
+      "errors": [
+        "matched pattern: \\bimport\\s+socket\\b"
+      ]
+    },
+    "forbidden": {
+      "status": "forbidden",
+      "passed": false,
+      "exit_code": null,
+      "signal": null,
+      "timed_out": false,
+      "n_tests_passed": 0,
+      "n_tests_total": 1,
+      "elapsed_s": 0.0,
+      "failure_kind": "static_forbidden",
+      "stdout": "",
+      "stderr": "",
+      "errors": [
+        "matched pattern: \\bsubprocess\\b"
+      ]
+    },
+    "wrong": {
+      "status": "failed",
+      "passed": false,
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "n_tests_passed": 0,
+      "n_tests_total": 1,
+      "elapsed_s": 0.0993,
+      "failure_kind": "assertion",
+      "stdout": "",
+      "stderr": "",
+      "errors": [
+        "AssertionError: "
+      ]
+    },
+    "passed": {
+      "status": "passed",
+      "passed": true,
+      "exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "n_tests_passed": 1,
+      "n_tests_total": 1,
+      "elapsed_s": 0.0976,
+      "failure_kind": "",
+      "stdout": "",
+      "stderr": "",
+      "errors": []
+    }
+  },
+  "pass_at_k_checks": {
+    "n10_c1_k1": 0.09999999999999998,
+    "n10_c1_k10": 1.0,
+    "n10_c3_k1": 0.30000000000000004,
+    "n10_c3_k2": 0.5333333333333333,
+    "n10_c3_k5": 0.9166666666666666,
+    "n10_c5_k2": 0.7777777777777778,
+    "n10_c0_k10": 0.0,
+    "naive_wrong_k2_pow": 0.09
+  },
+  "assertions": [
+    {
+      "name": "reference_pass_and_wrong_are_caught",
+      "expected": "20 题参考解全部 passed；20 题典型错误解全部 failed（被断言拦下，不是崩溃/超时）",
+      "actual": "reference passed=20/20; wrong failed=20/20, other=[]",
+      "passed": true
+    },
+    {
+      "name": "sandbox_classifies_all_failure_modes",
+      "expected": "探针：timeout→timeout，crash→crash，memory→crash(memory)，禁网→network_blocked，subprocess→forbidden，错误解→failed，参考解→passed；评测中三类异常计数均 >0",
+      "actual": "probes={'timeout': 'timeout', 'crash': 'crash', 'memory': 'crash', 'network_blocked': 'network_blocked', 'forbidden': 'forbidden', 'wrong': 'failed', 'passed': 'passed'}; memory kind=memory; breakdown={'passed': 109, 'failed': 30, 'timeout': 25, 'crash': 20, 'network_blocked': 16, 'forbidden': 0}",
+      "passed": true
+    },
+    {
+      "name": "pass_at_k_unbiased_formula_and_monotone",
+      "expected": "pass@k 精确等于 1−C(n−c,k)/C(n,k)：c=3,n=10 时 k=2 为 8/15；对 c=3 随 k 单调不减；p20 的 c=0 时 pass@10=0；全卷 pass@10 > pass@1",
+      "actual": "c3 n10: k1=0.300, k2=0.533, k5=0.917, k10=1.000; c5 n10 k2=0.7778; naive (c/n)^2=0.0900; overall pass@1=0.545, pass@10=0.950; p20 c=0 pass@10=0.00",
+      "passed": true
+    },
+    {
+      "name": "evaluate_candidates_counts_match_planted",
+      "expected": "逐题 c_passed 与预先设定的通过数一致，n_candidates_total=200，耗时在 CPU 预算内（<60s）",
+      "actual": "match=20/20; total=200; runtime=32.16s",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 32.162,
+  "artifacts": [
+    "outputs/v09/ch03.json",
+    "outputs/v09/ch03_summary.md",
+    "plots/v09_ch03_codesandbox.svg"
+  ]
+}

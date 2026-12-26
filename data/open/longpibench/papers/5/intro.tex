@@ -1,0 +1,53 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have rapidly become foundational tools in natural language processing, powering a wide range of applications from conversational agents to automated question answering systems. Their capacity to generate coherent, contextually relevant text has led to transformative advances in information retrieval, customer support, and decision-making processes. However, as LLMs permeate domains involving sensitive topics—such as gender, race, religion, and socioeconomic status—their outputs have come under increasing scrutiny for manifesting undesirable biases. These biases can perpetuate stereotypes, reinforce social inequities, and undermine trust in AI systems deployed in real-world settings~\cite{sheng2021bias, bommasani2021opportunities}.
+
+\subsection{Background and Motivation}
+
+The roots of bias in LLMs are multifaceted. At their core, these models are trained on vast corpora of internet text that inherently reflect historical and cultural prejudices present in society~\cite{bender2021dangers}. Consequently, without explicit intervention, LLMs may inadvertently echo or amplify such biases when responding to user queries or generating content~\cite{kurita2019measuring}. Numerous studies have demonstrated the persistence of gendered language, racial stereotypes, and religious partiality in model outputs—even when prompts appear neutral~\cite{nangia2020crows, blodgett2020language}. As these technologies are increasingly integrated into platforms with broad public impact, ensuring their fairness is both an ethical imperative and a practical necessity.
+
+Efforts to address bias in LLMs span several methodological paradigms. Post-hoc correction techniques modify model outputs after generation by filtering or re-ranking responses~\cite{solaiman2021process}. Alternatively, data-level interventions seek to balance training corpora or augment datasets with counterfactual examples~\cite{zhao2018gender}. Model-centric approaches incorporate regularization schemes or adversarial objectives during training to penalize biased behavior~\cite{liang2022holistic}. While these strategies have yielded measurable improvements along certain axes of fairness, they often require extensive retraining or introduce new complexities into deployment pipelines.
+
+Prompt engineering has recently emerged as a pragmatic alternative for influencing LLM behavior at inference time~\cite{liu2023pre}. By carefully crafting input prompts—either manually or through automated methods—researchers can steer models towards desired outputs without altering underlying parameters. This approach is particularly attractive for proprietary or black-box models where retraining is infeasible. However, the study of prompt-level fairness interventions remains nascent. Existing work largely focuses on mitigating toxicity or promoting inclusivity through generic template modifications~\cite{xu2023automatic}, leaving open questions about their efficacy on nuanced forms of bias encountered in open-domain question answering.
+
+\subsection{Gap and Challenges}
+
+Despite progress in bias mitigation for LLMs, several gaps persist:
+
+\begin{itemize}
+    \item \textbf{Contextual Sensitivity}: Bias manifestation is highly context-dependent; identical questions posed with subtle differences in narrative framing can elicit disparate responses from LLMs. Current benchmarks and mitigation strategies often overlook this granularity.
+    \item \textbf{Causal Intervention}: Most existing methods focus on measuring and correcting bias after generation (post-hoc), rather than proactively intervening at the prompt level before inference.
+    \item \textbf{Automated Detection}: There is limited research on scalable mechanisms that automatically identify biased input prompts and adaptively reframe them without human intervention.
+    \item \textbf{Evaluation Paradigms}: Traditional fairness metrics typically quantify statistical disparities across demographic groups but lack tools for assessing causal mitigation effects resulting from prompt reframing.
+    \item \textbf{Model Generalizability}: It remains unclear how prompt-level fairness interventions perform across diverse LLM architectures—including both proprietary and open-source models.
+\end{itemize}
+
+Addressing these challenges requires novel frameworks that combine automated detection of bias with dynamic reframing strategies—grounded in causal reasoning—to robustly mitigate harmful model behaviors at inference time.
+
+\subsection{Overview of Our Approach}
+
+In this work, we propose a systematic approach to reducing bias in LLM-based question answering via \emph{contextual reframing}. Rather than solely relying on post-hoc corrections or retraining procedures, our method intervenes at the prompt level: it detects potentially biased inputs prior to model inference and automatically reformulates them using context-sensitive reframing techniques. This process modifies the surrounding narrative or alters the phrasing of questions to neutralize sources of bias while preserving semantic intent.
+
+To operationalize this paradigm, we introduce the \textbf{ReFrame-QA} benchmark—a suite of challenging question-answering tasks specifically designed to probe context-driven bias manifestations across sensitive domains such as gender, race, and religion. The benchmark includes annotated examples with varied contextual framings and systematically measures both baseline and mitigated model responses.
+
+Our framework consists of three key components:
+(1) An automated detector that flags biased prompts based on linguistic cues and sensitivity analysis;
+(2) A contextual reframer module that generates unbiased variants using controlled paraphrasing techniques;
+(3) An evaluation protocol that assesses causal mitigation effects using tailored fairness metrics beyond traditional group disparity scores.
+
+We conduct comprehensive experiments across multiple state-of-the-art LLM architectures—including proprietary APIs (e.g., GPT-4) and open-source alternatives (e.g., LLaMA)—to validate the generalizability and effectiveness of our approach.
+
+\subsection{Contributions}
+
+The main contributions of this paper are summarized as follows:
+
+\begin{itemize}
+    \item We introduce a novel prompt-level fairness intervention framework that automatically detects and contextually reframes biased inputs prior to LLM inference.
+    \item We develop the ReFrame-QA benchmark—a challenging dataset designed to systematically evaluate context-driven bias manifestations in question answering across sensitive domains.
+    \item We propose new evaluation protocols emphasizing causal mitigation effects from reframing interventions rather than relying solely on post-hoc statistical corrections.
+    \item We demonstrate the effectiveness and generalizability of our approach through extensive experiments across multiple LLM architectures.
+    \item We provide actionable insights into the limitations of current bias mitigation practices and highlight future directions for prompt-level fairness research in large language models.
+\end{itemize}
+
+By shifting the focus from reactive correction to proactive causal intervention at the prompt level, our work offers a principled pathway toward more equitable AI systems capable of responsibly handling sensitive topics in open-domain question answering.

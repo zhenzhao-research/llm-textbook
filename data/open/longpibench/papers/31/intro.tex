@@ -1,0 +1,25 @@
+
+\section{Introduction}
+
+The proliferation of social media platforms has fundamentally transformed the landscape of information dissemination, enabling unprecedented connectivity and real-time communication among billions of users worldwide. While these platforms facilitate rapid sharing and access to information, they have also become fertile ground for the spread of misinformation, polarization, and the formation of echo chambers~\cite{vosoughi2018spread, del2016echo}. The virality of false or misleading content poses significant challenges to public discourse, democratic processes, and societal well-being~\cite{allcott2017social}. Consequently, understanding the dynamics of information spread and devising effective intervention strategies are critical areas of research in both artificial intelligence and computational social science.
+
+Traditional approaches to studying information diffusion on social media often rely on observational analyses of real-world datasets~\cite{shao2018spread}, agent-based modeling~\cite{weng2013virality}, or controlled field experiments~\cite{guess2020exposure}. However, these methodologies face several limitations. Real-world datasets are subject to privacy constraints, incomplete observability, and confounding factors that hinder causal inference. Agent-based models typically require handcrafted rules for user behavior, which may oversimplify complex cognitive and social phenomena. Field experiments, while informative, are logistically challenging to scale and ethically constrained when manipulating exposure to potentially harmful content.
+
+Recent advances in large language models (LLMs) offer a promising new direction for simulating human-like behaviors at scale. LLMs have demonstrated remarkable capabilities in natural language understanding, generation, and even reasoning tasks~\cite{brown2020language, openai2023gpt4}. Leveraging LLMs as proxies for social media users enables the creation of synthetic environments where interactions can be controlled, monitored, and manipulated with high fidelity. This approach opens avenues for systematic exploration of how message framing, user susceptibility, network topology, and moderation policies influence the spread of information---especially misinformation---across diverse populations.
+
+Despite this promise, there remains a notable gap in utilizing LLM-powered simulations to rigorously study social media phenomena. Existing simulation frameworks either lack linguistic sophistication or do not allow fine-grained control over user attributes such as susceptibility to misinformation or responsiveness to interventions. Moreover, there is a scarcity of synthetic datasets that capture realistic patterns of online interaction while preserving experimental tractability.
+
+In this work, we introduce \textbf{LLM-Powered Simulation of Social Media for Studying Information Spread}, a novel framework that harnesses the generative and interactive capabilities of LLMs to simulate large-scale social media environments. Our system models individual users as LLM agents endowed with configurable behavioral parameters. These agents interact within a synthetic network, exchanging messages whose framing and veracity can be precisely manipulated. The environment supports experimentation with various intervention strategies---including content moderation and media literacy campaigns---allowing researchers to observe their effects on misinformation propagation in a controlled setting.
+
+Our approach offers several key advantages: (1) it generates rich synthetic interaction data amenable to quantitative analysis; (2) it provides metrics for tracking the evolution and containment of misinformation; (3) it facilitates hypothesis-driven experimentation on moderation policies; and (4) it yields actionable insights into the design of more resilient online communities.
+
+Our main contributions are summarized as follows:
+\begin{itemize}
+    \item We propose an LLM-based simulation environment that models social media users as configurable agents capable of engaging in realistic interactions and responding dynamically to message framing.
+    \item We construct a synthetic dataset capturing detailed records of social interactions under varying conditions of message veracity, framing, and user susceptibility.
+    \item We introduce novel metrics for quantifying misinformation dynamics at both individual and network levels, enabling rigorous evaluation of intervention strategies.
+    \item We empirically investigate the impact of content moderation policies and media literacy interventions within our simulated environment, providing actionable insights for platform governance.
+    \item We demonstrate that our framework facilitates reproducible experimentation on information spread phenomena while addressing privacy concerns inherent in using real-world data.
+\end{itemize}
+
+By bridging advances in natural language modeling with computational social science methodologies, our work establishes a versatile foundation for future research into combating misinformation and fostering healthier online discourse.

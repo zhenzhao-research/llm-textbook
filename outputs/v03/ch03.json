@@ -1,0 +1,329 @@
+{
+  "chapter": "3.3",
+  "lab": "flash_attention",
+  "seed": 42,
+  "config": {
+    "batch": 2,
+    "n_heads": 4,
+    "seq_len": 64,
+    "d_head": 16,
+    "dtype": "float32",
+    "dtype_bytes": 4,
+    "causal": true,
+    "tile_sizes": [
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "headline_tile": 16,
+    "io_scope": "B*H heads, one layer; HBM virtual bytes",
+    "module": "llmbook.nn.attention.tiled_attention; llmbook.perf.memory.count_io"
+  },
+  "metrics": {
+    "max_abs_err": 4.76837158203125e-07,
+    "cosine": 1.0,
+    "io_bytes_naive": 655360,
+    "io_bytes_tiled": 327680,
+    "io_reduction_ratio": 2.0,
+    "tile_sizes": [
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "headline_tile": 16,
+    "online_vs_two_pass_max_abs_diff": 1.7881393432617188e-07,
+    "global_reference": {
+      "shape": [
+        2,
+        4,
+        64,
+        16
+      ],
+      "finite": true,
+      "attn_row_sum_max_abs_dev": 2.384185791015625e-07
+    },
+    "tile_scan": [
+      {
+        "tile": 4,
+        "n_tiles": 16,
+        "online": {
+          "max_abs_err": 5.960464477539062e-07,
+          "cosine": 1.0,
+          "mean_abs_err": 3.8030698590318934e-08,
+          "relative_l2_err": 1.6411585532590505e-07,
+          "finite": true,
+          "shape": [
+            2,
+            4,
+            64,
+            16
+          ]
+        },
+        "two_pass": {
+          "max_abs_err": 5.960464477539062e-07,
+          "cosine": 1.0,
+          "mean_abs_err": 3.797180880837914e-08,
+          "relative_l2_err": 1.642712247681262e-07,
+          "finite": true,
+          "shape": [
+            2,
+            4,
+            64,
+            16
+          ]
+        },
+        "online_vs_two_pass_max_abs_diff": 2.384185791015625e-07,
+        "io_bytes_naive": 655360,
+        "io_bytes_tiled": 1114112,
+        "io_reduction_ratio": 0.5882352941176471,
+        "naive_score_traffic_bytes": 524288,
+        "tiled_kv_read_bytes": 1048576,
+        "bytes_breakdown": {
+          "q": 32768,
+          "k": 32768,
+          "v": 32768,
+          "out": 32768
+        }
+      },
+      {
+        "tile": 8,
+        "n_tiles": 8,
+        "online": {
+          "max_abs_err": 4.76837158203125e-07,
+          "cosine": 1.0,
+          "mean_abs_err": 3.741918419564172e-08,
+          "relative_l2_err": 1.6109816550630759e-07,
+          "finite": true,
+          "shape": [
+            2,
+            4,
+            64,
+            16
+          ]
+        },
+        "two_pass": {
+          "max_abs_err": 4.76837158203125e-07,
+          "cosine": 1.0,
+          "mean_abs_err": 3.738161780120208e-08,
+          "relative_l2_err": 1.611906494000772e-07,
+          "finite": true,
+          "shape": [
+            2,
+            4,
+            64,
+            16
+          ]
+        },
+        "online_vs_two_pass_max_abs_diff": 2.384185791015625e-07,
+        "io_bytes_naive": 655360,
+        "io_bytes_tiled": 589824,
+        "io_reduction_ratio": 1.1111111111111112,
+        "naive_score_traffic_bytes": 524288,
+        "tiled_kv_read_bytes": 524288,
+        "bytes_breakdown": {
+          "q": 32768,
+          "k": 32768,
+          "v": 32768,
+          "out": 32768
+        }
+      },
+      {
+        "tile": 16,
+        "n_tiles": 4,
+        "online": {
+          "max_abs_err": 4.76837158203125e-07,
+          "cosine": 1.0,
+          "mean_abs_err": 2.701275825245375e-08,
+          "relative_l2_err": 1.2174808397531918e-07,
+          "finite": true,
+          "shape": [
+            2,
+            4,
+            64,
+            16
+          ]
+        },
+        "two_pass": {
+          "max_abs_err": 4.76837158203125e-07,
+          "cosine": 1.0,
+          "mean_abs_err": 2.663228038102261e-08,
+          "relative_l2_err": 1.2068628343331532e-07,
+          "finite": true,
+          "shape": [
+            2,
+            4,
+            64,
+            16
+          ]
+        },
+        "online_vs_two_pass_max_abs_diff": 1.7881393432617188e-07,
+        "io_bytes_naive": 655360,
+        "io_bytes_tiled": 327680,
+        "io_reduction_ratio": 2.0,
+        "naive_score_traffic_bytes": 524288,
+        "tiled_kv_read_bytes": 262144,
+        "bytes_breakdown": {
+          "q": 32768,
+          "k": 32768,
+          "v": 32768,
+          "out": 32768
+        }
+      },
+      {
+        "tile": 32,
+        "n_tiles": 2,
+        "online": {
+          "max_abs_err": 4.76837158203125e-07,
+          "cosine": 1.0000001192092896,
+          "mean_abs_err": 2.793498055098098e-08,
+          "relative_l2_err": 1.2599907706440982e-07,
+          "finite": true,
+          "shape": [
+            2,
+            4,
+            64,
+            16
+          ]
+        },
+        "two_pass": {
+          "max_abs_err": 4.76837158203125e-07,
+          "cosine": 1.0000001192092896,
+          "mean_abs_err": 2.7657854673179827e-08,
+          "relative_l2_err": 1.2535122323312105e-07,
+          "finite": true,
+          "shape": [
+            2,
+            4,
+            64,
+            16
+          ]
+        },
+        "online_vs_two_pass_max_abs_diff": 1.1920928955078125e-07,
+        "io_bytes_naive": 655360,
+        "io_bytes_tiled": 196608,
+        "io_reduction_ratio": 3.3333333333333335,
+        "naive_score_traffic_bytes": 524288,
+        "tiled_kv_read_bytes": 131072,
+        "bytes_breakdown": {
+          "q": 32768,
+          "k": 32768,
+          "v": 32768,
+          "out": 32768
+        }
+      },
+      {
+        "tile": 64,
+        "n_tiles": 1,
+        "online": {
+          "max_abs_err": 4.76837158203125e-07,
+          "cosine": 1.0,
+          "mean_abs_err": 2.854799596718749e-08,
+          "relative_l2_err": 1.2841135678829525e-07,
+          "finite": true,
+          "shape": [
+            2,
+            4,
+            64,
+            16
+          ]
+        },
+        "two_pass": {
+          "max_abs_err": 4.76837158203125e-07,
+          "cosine": 1.0,
+          "mean_abs_err": 2.854799596718749e-08,
+          "relative_l2_err": 1.2841135678829525e-07,
+          "finite": true,
+          "shape": [
+            2,
+            4,
+            64,
+            16
+          ]
+        },
+        "online_vs_two_pass_max_abs_diff": 0.0,
+        "io_bytes_naive": 655360,
+        "io_bytes_tiled": 131072,
+        "io_reduction_ratio": 5.0,
+        "naive_score_traffic_bytes": 524288,
+        "tiled_kv_read_bytes": 65536,
+        "bytes_breakdown": {
+          "q": 32768,
+          "k": 32768,
+          "v": 32768,
+          "out": 32768
+        }
+      }
+    ],
+    "boundary_note": "本 Lab 只验证数值等价与虚拟 HBM 字节模型，不运行 CUDA/Triton kernel，不测 GPU 时延；`count_io` 不折半因果三角、不计 SRAM 内读写与框架开销，tile 越大 K/V 重读次数越少但片上 score 块越大；本配置下 tile=4/8 的 K/V 重读已超过朴素实现的 score 往返，说明分块不是无条件省 IO，真实硬件需要按 SRAM 容量权衡。"
+  },
+  "assertions": [
+    {
+      "name": "tiled_matches_global_softmax",
+      "expected": "headline online max_abs_err < 1e-5 and cosine > 0.999999",
+      "actual": {
+        "max_abs_err": 4.76837158203125e-07,
+        "cosine": 1.0
+      },
+      "passed": true
+    },
+    {
+      "name": "online_and_two_pass_equivalent",
+      "expected": "max_abs_diff < 1e-6 for every tile",
+      "actual": {
+        "4": 2.384185791015625e-07,
+        "8": 2.384185791015625e-07,
+        "16": 1.7881393432617188e-07,
+        "32": 1.1920928955078125e-07,
+        "64": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "tiled_io_below_naive_for_tile_ge_16",
+      "expected": "io_bytes_tiled < io_bytes_naive for every tile >= 16; tiny tiles may pay K/V re-read",
+      "actual": {
+        "4": 0.5882352941176471,
+        "8": 1.1111111111111112,
+        "16": 2.0,
+        "32": 3.3333333333333335,
+        "64": 5.0
+      },
+      "passed": true
+    },
+    {
+      "name": "tiled_io_decreases_with_tile",
+      "expected": "io_bytes_tiled strictly decreasing from tile=4 to tile=64",
+      "actual": [
+        1114112,
+        589824,
+        327680,
+        196608,
+        131072
+      ],
+      "passed": true
+    },
+    {
+      "name": "full_tile_minimum_io_matches_formula",
+      "expected": "tile=64 tiled_bytes == Q+K+V+O = 4*B*H*T*d_h*4",
+      "actual": 131072,
+      "passed": true
+    },
+    {
+      "name": "all_outputs_finite_and_invalid_tile_rejected",
+      "expected": "every output finite; tile=0 raises ValueError",
+      "actual": {
+        "finite": true,
+        "invalid_tile_raised": true
+      },
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.805056938000007,
+  "figures": [
+    "plots/v03_ch03_flash_attention.svg"
+  ]
+}

@@ -1,0 +1,24 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have rapidly advanced the state-of-the-art in natural language understanding and generation, finding applications in diverse domains ranging from conversational agents to decision support systems. A critical aspect of their deployment is \emph{alignment}---the process by which model outputs are steered to conform to human values, ethical principles, and societal norms~\cite{askell2021general, ouyang2022training}. Recent alignment techniques typically involve Reinforcement Learning from Human Feedback (RLHF), preference modeling, and instruction tuning, aiming to ensure that LLMs behave in ways that are safe, useful, and respectful of human intent.
+
+However, real-world human values are far from monolithic. In practice, feedback given to LLMs can reflect conflicting moral perspectives due to differences in culture, legal frameworks, personal beliefs, and situational ethics~\cite{gabriel2020artificial}. For example, an ethical dilemma such as privacy versus security may elicit divergent preferences from individuals or groups. As LLMs become increasingly integrated into global and multicultural contexts, their ability to navigate and reconcile these value conflicts becomes crucial for responsible AI deployment. Existing alignment research has primarily focused on learning a single consensus or majority value system~\cite{bai2022training}, often overlooking the nuances inherent in situations where no clear consensus exists.
+
+This oversight exposes a significant gap: current benchmarks and evaluation protocols seldom address scenarios involving genuine value conflicts. Consequently, there is limited understanding of how LLMs reason about competing ethical imperatives or how transparent their decision-making processes are when confronted with such dilemmas. Without systematic measurement and analysis of alignment under conflicting human values, we risk deploying models that inadequately represent stakeholder diversity or fail to provide robust justifications for their choices.
+
+To bridge this gap, our work introduces a novel benchmark specifically designed to evaluate LLM alignment in the presence of conflicting human values. The benchmark simulates a spectrum of cultural, legal, and ethical contexts through curated scenarios where human feedback embodies opposing preferences. We propose metrics for measuring both the consistency of model alignment and the transparency of its reasoning when resolving value conflicts. Furthermore, we investigate strategies for multi-perspective alignment by leveraging structured preference aggregation methods that accommodate pluralistic viewpoints rather than enforcing uniformity.
+
+Our approach advances the field by moving beyond simplistic consensus-based evaluation toward a more nuanced framework capable of interrogating LLM behavior in ethically complex situations. By providing tools for systematic assessment and actionable methodologies for multi-value alignment, we aim to foster the development of language models that are not only technically proficient but also socially attuned.
+
+\vspace{0.5em}
+\noindent\textbf{Contributions}
+
+\begin{itemize}
+    \item We introduce a comprehensive benchmark designed to simulate diverse cultural, legal, and ethical contexts wherein human feedback reflects conflicting moral values.
+    \item We develop novel metrics to quantify LLM performance in value conflict resolution, including measures of alignment consistency across divergent perspectives and transparency in ethical reasoning.
+    \item We propose structured preference aggregation strategies for multi-perspective alignment, enabling LLMs to navigate and reconcile competing human values without defaulting to simplistic majority rules.
+    \item We provide empirical analysis of state-of-the-art LLMs using our benchmark, revealing strengths and limitations in current approaches to alignment under value conflict.
+    \item Our findings offer actionable insights for future research on designing AI systems that are sensitive to stakeholder diversity and capable of transparent ethical reasoning.
+\end{itemize}
+

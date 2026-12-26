@@ -1,0 +1,41 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Findings and Contributions}
+
+This work presents a novel AI-based multimodal surveillance system designed to balance public safety needs with individual privacy preservation. By integrating computer vision with natural-language reasoning, our approach enhances the detection of anomalies and hazards in diverse environments, supporting both visual and semantic interpretation of surveillance data. The incorporation of differential privacy mechanisms ensures that sensitive personal information is protected, while edge processing reduces data exposure risks by localizing analysis close to the data source.
+
+A key contribution of this study is the introduction of a comprehensive benchmark for evaluating the privacy–utility trade-off in multimodal surveillance settings. Through extensive experiments, we demonstrate that meaningful anomaly detection can be achieved without significantly compromising privacy. Furthermore, we propose an ethical framework for responsible deployment of AI surveillance technologies, emphasizing transparency, accountability, and compliance with regulatory standards.
+
+\subsection{Implications for Public Safety and Privacy Preservation}
+
+Our findings suggest that privacy-preserving techniques such as differential privacy can be effectively integrated into real-time surveillance systems without prohibitive loss in utility. Edge processing further reinforces privacy by minimizing centralized data aggregation and enabling context-aware decision-making at the point of capture. These advances offer practical pathways for municipalities and organizations seeking to deploy AI-enhanced surveillance solutions while respecting civil liberties and fostering public trust.
+
+The benchmark introduced herein provides a standardized basis for future research into the privacy–utility continuum, supporting comparative evaluation of algorithms under various operational constraints. Our ethical guidelines contribute to ongoing discourse on responsible AI use, providing actionable recommendations for system designers, policymakers, and stakeholders.
+
+\subsection{Limitations}
+
+Despite its contributions, this study has several limitations that warrant discussion. First, our evaluation primarily focuses on urban public spaces with relatively controlled environmental variables. The generalizability of the proposed system to more complex or dynamic scenarios—such as large-scale events, rural areas, or cross-cultural contexts—remains to be thoroughly investigated.
+
+Second, while differential privacy offers robust theoretical guarantees, its practical implementation in multimodal settings presents challenges. The parameterization of privacy budgets ($\epsilon$) involves trade-offs that may not align with all stakeholder preferences or legal requirements. Moreover, certain modalities (e.g., audio) may leak sensitive information even under differential privacy constraints due to inherent characteristics or adversarial attacks.
+
+Third, edge processing introduces resource limitations related to computational power, energy consumption, and hardware heterogeneity. These constraints can affect real-time performance and may necessitate adaptive strategies or hybrid architectures combining edge and cloud resources.
+
+Fourth, although our ethical framework addresses foundational concerns regarding fairness and accountability, it does not fully resolve complex issues such as bias amplification in model predictions or unintended consequences arising from automated decision-making. Further interdisciplinary research is needed to address these challenges comprehensively.
+
+Finally, the benchmark dataset assembled for privacy–utility evaluation may not capture the full spectrum of real-world variability in surveillance scenarios. Future efforts should aim to expand this dataset to include diverse environments, threat models, and demographic factors.
+
+\subsection{Future Research Directions}
+
+Building upon these findings, several avenues for future research emerge:
+
+\begin{itemize}
+    \item \textbf{Generalizability Studies:} Evaluating system performance across varied geographic regions, cultural contexts, and event types to enhance robustness.
+    \item \textbf{Advanced Privacy Mechanisms:} Exploring alternative or complementary privacy-preserving techniques such as federated learning or homomorphic encryption tailored for multimodal surveillance.
+    \item \textbf{Resource-Aware Architectures:} Designing adaptive frameworks that dynamically allocate tasks between edge devices and central servers based on workload and context.
+    \item \textbf{Bias Mitigation:} Developing methodologies for detecting and mitigating bias in both data collection and model inference stages within surveillance applications.
+    \item \textbf{Expanded Benchmarks:} Curating larger and more diverse datasets reflecting real-world conditions to facilitate reproducible research on privacy–utility trade-offs.
+    \item \textbf{Human-Centric Evaluation:} Incorporating user studies and participatory design approaches to better understand societal perceptions of AI-based surveillance systems.
+\end{itemize}
+
+In summary, while this work demonstrates promising results towards ethically aligned AI-based surveillance with strong privacy safeguards, continued investigation is required to address technical challenges and evolving societal expectations.

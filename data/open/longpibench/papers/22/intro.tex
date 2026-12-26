@@ -1,0 +1,22 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have emerged as a cornerstone of modern natural language processing, demonstrating remarkable proficiency across a wide range of tasks, from open-domain question answering to code generation and dialogue systems \cite{brown2020language, touvron2023llama}. Trained on massive corpora encompassing diverse sources and temporal spans, these models encode substantial world knowledge within their parameters. However, a critical yet under-explored challenge arises from the static nature of LLM training: as real-world facts evolve, the knowledge embedded in pre-trained models inevitably becomes outdated. This phenomenon—hereafter referred to as \emph{knowledge decay}—poses significant risks for applications that demand up-to-date information, such as news summarization, medical advice, and fact-checking.
+
+Despite recent advances in scaling and architectural innovations, most state-of-the-art LLMs are trained on data that is fixed at a certain cutoff date. Consequently, their factual accuracy degrades over time as new events unfold and previous facts become obsolete or revised. While some works have studied model robustness against adversarial attacks or domain shift \cite{hendrycks2021measuring}, systematic investigations into the temporal dimension of knowledge decay remain scarce. Existing benchmarks typically do not capture the dynamic nature of world knowledge nor provide fine-grained temporal annotations necessary for rigorous longitudinal evaluation.
+
+Recent research has explored mechanisms to mitigate staleness, including online fine-tuning \cite{dai2015continual}, retrieval-augmented generation (RAG) \cite{lewis2020retrieval}, and prompt-based updates \cite{meng2022locating}. However, empirical studies evaluating these methods with respect to temporally evolving knowledge are limited by the lack of suitable datasets and standardized evaluation frameworks. There is an urgent need for benchmarks that can track how LLM performance changes as their training data recedes further into the past relative to the current state of the world.
+
+\textbf{Our Work.} In this paper, we address this critical gap by introducing a comprehensive framework for benchmarking LLM knowledge decay over time. We construct a large-scale, time-stamped dataset of factual questions spanning multiple domains—including science, technology, politics, and popular culture—with precise temporal annotations. This allows us to systematically evaluate how LLMs' response correctness deteriorates as their training data becomes increasingly outdated. Furthermore, we investigate mitigation strategies such as continual online updating and retrieval-augmented generation to assess their effectiveness in counteracting knowledge staleness.
+
+By conducting longitudinal evaluations across models with varying training cutoffs and update strategies, our work provides actionable insights into the temporal robustness of LLMs. Our benchmark serves not only as a diagnostic tool for model developers but also as a foundation for future research on lifelong learning and adaptive NLP systems.
+
+\textbf{Contributions.} Our main contributions are summarized as follows:
+\begin{itemize}
+    \item We introduce a novel benchmark dataset comprising thousands of factual questions annotated with precise timestamps across multiple domains, enabling rigorous assessment of LLM knowledge decay.
+    \item We propose a standardized framework for evaluating temporal robustness in language models by measuring degradation in response correctness relative to question recency and model training age.
+    \item We conduct comprehensive experiments comparing baseline LLMs with various updating strategies—including online fine-tuning and retrieval-augmented approaches—to quantify their efficacy in mitigating knowledge staleness.
+    \item We release our benchmark dataset and evaluation tools to facilitate further research on temporal adaptation and continual learning in large language models.
+\end{itemize}
+
+Through these contributions, we aim to foster the development of temporally robust language models capable of maintaining factual accuracy amidst an ever-evolving world.

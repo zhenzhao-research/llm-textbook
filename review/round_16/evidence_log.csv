@@ -1,0 +1,8 @@
+﻿evidence_id,issue_id,stage,location,kind,excerpt,sha256,created_by_role,verified_by_role,created_at
+EV-0-001,TB-0-001,0,全本阅读版 前言“首个成功承诺”,text_quote,原句：- **30 分钟**：跑通 `python -m labs.v00.ch01_lowrank`，读懂 `outputs/v00/ch01.json` 的断言与两张图。,17d548f54afc80bd,T3/T5,T16（模拟）,2026-12-26
+EV-3-001,TB-3-001,3,正文冒号引出的 92 处圈号长段（遍及 0.1、0.2、9.2 等 62 个文档）,text_quote,例：0.1“常用的矩阵范数有三类：① Frobenius 范数…；② 谱范数…；③ 核范数…。”；9.2 单句 313 汉字含 ①–⑥。,1d91e3fab214cb46,T6/T5,T16（模拟）,2026-12-26
+EV-7-001,TB-7-001,7,全本阅读版 前言“当前版本与外部验证边界”,text_quote,原段：版本 bullet 含 B58_REVISION_REPORT.md 至 B71_REVISION_REPORT.md 十余个文件名；外部验证 bullet 含十余份报告路径并以“真实外部状态仍为 0/1000 读者、0 家第三方机构”结尾。,3c143387f8f50dc8,T6/T15,T16（模拟）,2026-12-26
+EV-7-002,TB-7-002,7,全本阅读版 前言“AI 生成内容披露与人工核验”,text_quote,原句：请按 `CONTRIBUTING.md` 提交 errata issue，不要静默修改正文。,c9b5c916f1ddd097,T6,T16（模拟）,2026-12-26
+EV-3-002,TB-3-002,3,全书剩余长句（Lab 步骤、详解与推导）,text_quote,统计口径：body_source.md 非表/列表/标题行按句号问号感叹号切分，CJK 字数≥95 得 247 句；例“步骤①用 make_synthetic_weight() 生成...”。,c8b83ad0b61e74eb,T5/T6,T16（模拟）,2026-12-26
+EV-6-001,TB-6-001,6,work_publish/book.passR2.log,text_quote,book.passR2.log: Overfull 73；最大 25.25742pt；Missing character 0；LaTeX Warning 0。,68f9365b402e7f20,T13,T16（模拟）,2026-12-26
+EV-9-001,TB-9-001,9,docs 源 vs work_publish/build_publication.py 出版预处理,text_quote,build log: inserted blank lines before 47 list blocks; fixed 3 inline-code LaTeX literals; converted 92 paragraphs. docs 源与 B71 全本 hash 保持 944b25ed...。,0b3da90e83f2c14a,T13/T15,T16（模拟）,2026-12-26

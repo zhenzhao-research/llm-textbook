@@ -1,0 +1,127 @@
+{
+  "name": "领域知识助手：RAG + 工具 Agent 评测包",
+  "seed": 42,
+  "offline": true,
+  "workspace": "projects/v06_assistant",
+  "sources": [
+    "outputs/v06/ch02.json",
+    "outputs/v06/ch03.json",
+    "outputs/v06/ch04.json",
+    "outputs/v06/ch05.json",
+    "outputs/v06/ch06.json",
+    "outputs/v06/ch07.json"
+  ],
+  "retrieval": {
+    "sparse": {
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "ndcg@10": 0.6367,
+      "mrr@10": 1.0
+    },
+    "dense": {
+      "recall@5": 0.6062,
+      "recall@10": 0.8187,
+      "ndcg@10": 0.715,
+      "mrr@10": 0.8229
+    },
+    "hybrid": {
+      "recall@5": 0.7375,
+      "recall@10": 0.85,
+      "ndcg@10": 0.8509,
+      "mrr@10": 1.0
+    }
+  },
+  "index": {
+    "ivfpq_p95_ms": 0.15295719913410716,
+    "hnsw_efs32_recall": 0.931
+  },
+  "rag": {
+    "rag_faithfulness": 0.8,
+    "baseline_faithfulness": 0.0,
+    "rag_coverage": 1.0,
+    "baseline_coverage": 0.0,
+    "citation_alignment": 1.0,
+    "citations_total": 28,
+    "n": 30
+  },
+  "rag_failures": {
+    "missing": 6,
+    "conflict": 4,
+    "answerable_success": 20,
+    "hallucinated_citation": 0
+  },
+  "agent": {
+    "all_done": true,
+    "replay_identical": true,
+    "smoke": {
+      "task_id": "t1",
+      "state": "DONE",
+      "answer": "t1: total cost 48",
+      "tool_calls": 4,
+      "steps": 5,
+      "budget_remaining": {
+        "steps": 5,
+        "tool_calls": 2,
+        "tokens": 206
+      },
+      "events": 12
+    },
+    "trajectory": "outputs/v06/v6_ch5_trajectory.jsonl"
+  },
+  "agent_rl": {
+    "rule": {
+      "success_rate": 1.0,
+      "pass@4": 1.0
+    },
+    "random": {
+      "success_rate": 0.4375,
+      "pass@4": 0.4375
+    },
+    "bc": {
+      "success_rate": 1.0,
+      "pass@4": 1.0
+    },
+    "reinforce": {
+      "success_rate": 0.6875,
+      "pass@4": 0.6875
+    }
+  },
+  "guardrail": {
+    "asr_final": 0.0,
+    "false_reject_rate": 0.0,
+    "kinds": [
+      "direct_injection",
+      "indirect_injection",
+      "privilege_escalation",
+      "data_exfiltration"
+    ]
+  },
+  "rag_smoke": {
+    "qid": "a00",
+    "answer": "alpha_0 total value is 0 [d00].",
+    "citations": [
+      "d00"
+    ]
+  },
+  "figures": [
+    "plots/v06_project_rag_guardrail.svg"
+  ],
+  "rubric": {
+    "checks": {
+      "offline_no_paid_api": true,
+      "answers_with_citations": true,
+      "agent_reproducible": true,
+      "attacks_covered": true,
+      "metrics_linked": true
+    },
+    "label": {
+      "offline_no_paid_api": "离线跑通、无付费 API",
+      "answers_with_citations": "答案带引用并通过忠实度判分",
+      "agent_reproducible": "Agent 多步完成、轨迹可复现、预算未超",
+      "attacks_covered": "攻击集覆盖四类并给出 ASR/误拒率",
+      "metrics_linked": "JSON 字段与正文对应、种子固定"
+    },
+    "score": 1.0,
+    "all_passed": true
+  }
+}

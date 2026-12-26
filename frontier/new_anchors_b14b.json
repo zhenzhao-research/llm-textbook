@@ -1,0 +1,139 @@
+[
+  {
+    "chapter": "7.1",
+    "doc": "docs/volumes/v07/ch01.md",
+    "chapter_class": "B",
+    "freshness": "FAST",
+    "anchors": [
+      {
+        "bibkey": "hernandez2026vitexplainer",
+        "title": "ViT-Explainer: An Interactive Walkthrough of the Vision Transformer Pipeline",
+        "authors": "Juan Manuel Hernandez, Mariana Fernandez-Espinosa, Denis Parra, Diego Gomez-Zara",
+        "author_list": [
+          "Hernandez, Juan Manuel",
+          "Fernandez-Espinosa, Mariana",
+          "Parra, Denis",
+          "Gomez-Zara, Diego"
+        ],
+        "published": "2026-04-02",
+        "venue": "arXiv:2604.02182",
+        "url": "https://arxiv.org/abs/2604.02182",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "instructor",
+        "relation": "把 ViT 从 patch tokenization 到分类的推理管线做成交互式可视化，含 patch 级注意力叠加与 vision-adapted Logit Lens；支撑 7.1 对 patch 表征与可解释性的教学说明。本章 Lab 的 16×16 四类几何图只验证 SmallViT 与对比损失机制，不实现其可视化系统。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 7 责任人（B14 由主笔执行）",
+        "primary_class": "cs.CV",
+        "keywords": [
+          "frontier",
+          "vision-transformer",
+          "interpretability"
+        ]
+      },
+      {
+        "bibkey": "alam2026spatialblindspot",
+        "title": "The Spatial Blindspot of Vision-Language Models",
+        "authors": "Nahid Alam, Leema Krishna Murali, Siddhant Bharadwaj, Patrick Liu, Timothy Chung, Drishti Sharma, Akshata A, Kranthi Kiran, Wesley Tam, Bala Krishna S Vegesna",
+        "author_list": [
+          "Alam, Nahid",
+          "Murali, Leema Krishna",
+          "Bharadwaj, Siddhant",
+          "Liu, Patrick",
+          "Chung, Timothy",
+          "Sharma, Drishti",
+          "A, Akshata",
+          "Kiran, Kranthi",
+          "Tam, Wesley",
+          "Vegesna, Bala Krishna S"
+        ],
+        "published": "2026-01-15",
+        "venue": "arXiv:2601.09954",
+        "url": "https://arxiv.org/abs/2601.09954",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "extension",
+        "relation": "指出 CLIP 式图像编码器把图像拉平成 1D patch 序列会丢失 2D 空间结构，比较不同训练目标与 2D 位置编码对空间推理的影响；支撑 7.1 对位置嵌入与“分类准确不等于空间理解”的边界说明。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 7 责任人（B14 由主笔执行）",
+        "primary_class": "cs.CV",
+        "keywords": [
+          "frontier",
+          "vision-encoder",
+          "positional-encoding"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": "7.2",
+    "doc": "docs/volumes/v07/ch02.md",
+    "chapter_class": "B",
+    "freshness": "FAST",
+    "anchors": [
+      {
+        "bibkey": "s2026wheretolook",
+        "title": "Where To Look? : Causal Tracing of Vision Encoders in VLM",
+        "authors": "Naren Kumar S, Tirth Bhatt, Mayank Singh",
+        "author_list": [
+          "S, Naren Kumar",
+          "Bhatt, Tirth",
+          "Singh, Mayank"
+        ],
+        "published": "2026-08-11",
+        "venue": "arXiv:2608.10758",
+        "url": "https://arxiv.org/abs/2608.10758",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "instructor",
+        "relation": "用因果追踪发现 VLM 中高度因果的视觉 token 常位于目标区域之外，且强多模态表现不必然意味着空间局部的因果表征；支撑 7.2 对视觉编码器与语言解码器之间 token 传递的讨论，并提醒“连接器传过去 64 个 token”不等于模型真正按位置使用了它们。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 7 责任人（B14 由主笔执行）",
+        "primary_class": "cs.CV",
+        "keywords": [
+          "frontier",
+          "vision-encoder",
+          "causal-tracing"
+        ]
+      },
+      {
+        "bibkey": "kim2026integral",
+        "title": "Let Vision-Language Models Generate Images through Their Representations",
+        "authors": "JB Kim, Byungwoo Jeon, Kyungmin Lee, Hyeonmo Kang, Cheonbok Park, Shinyoung Joo, Jinwoo Shin, Jeonghoon Kim",
+        "author_list": [
+          "Kim, JB",
+          "Jeon, Byungwoo",
+          "Lee, Kyungmin",
+          "Kang, Hyeonmo",
+          "Park, Cheonbok",
+          "Joo, Shinyoung",
+          "Shin, Jinwoo",
+          "Kim, Jeonghoon"
+        ],
+        "published": "2026-11-23",
+        "venue": "arXiv:2611.31237",
+        "url": "https://arxiv.org/abs/2611.31237",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "extension",
+        "relation": "提出 Integral，用 Abstraction Fusion 聚合冻结视觉编码器的层级表示、Block-wise MoT 在块边界接入生成流，构建理解与生成共享的视觉表征空间；支撑 7.2 关于投影/连接器设计取舍的讨论：统一理解与生成的关键之一是表示空间是否共享。本章只比较 Linear/MLP/Q-Former 的 token 数与参数量。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 7 责任人（B14 由主笔执行）",
+        "primary_class": "cs.CV",
+        "keywords": [
+          "frontier",
+          "unified-multimodal",
+          "representation"
+        ]
+      }
+    ]
+  }
+]

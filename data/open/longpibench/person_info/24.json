@@ -1,0 +1,54 @@
+{
+    "name": "Kwame Ndlovu",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Economic Research Intern",
+            "organization": "African Development Bank",
+            "job_duties": "Conducted data analysis on regional economic indicators using STATA and Excel to support policy briefs. Assisted senior economists in preparing presentations for stakeholder meetings, highlighting key trends in African economies. Participated in weekly team meetings, contributing insights from recent research papers and reports. Developed a summary report on the impact of digital finance adoption in West Africa, which was circulated among the research department. Collaborated with another intern to design survey instruments for a project studying youth employment dynamics."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Policy Analysis Intern",
+            "organization": "Ministry of Finance, Ghana",
+            "job_duties": "Supported the policy team in evaluating the effectiveness of tax incentive programs for small businesses. Compiled and cleaned datasets from national economic surveys, ensuring accuracy for further analysis. Drafted memos summarizing policy recommendations based on quantitative findings. Engaged with local business owners during field visits to gather qualitative feedback on financial regulations. Presented preliminary results to ministry officials, receiving positive feedback for clarity and depth of analysis."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Market Analyst Intern",
+            "organization": "Ecobank Ghana",
+            "job_duties": "Analyzed market trends affecting microfinance institutions and reported findings to the strategy team. Monitored competitor activities and prepared benchmarking reports on consumer banking products. Assisted in organizing focus groups to understand customer needs and preferences in rural communities. Produced weekly dashboards tracking key performance metrics across branches. Researched regulatory changes impacting the banking sector and summarized implications for internal stakeholders."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2018,
+            "end_year": 2022,
+            "degree": "B.Sc. in Economics",
+            "institution": "University of Ghana",
+            "main_courses": [
+                "Microeconomics",
+                "Macroeconomics",
+                "Econometrics",
+                "Development Economics",
+                "Public Finance",
+                "Statistics for Economists",
+                "International Trade"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Data Analysis (Excel, STATA)",
+        "Statistical Modeling",
+        "Economic Research",
+        "Report Writing",
+        "Survey Design",
+        "Policy Evaluation",
+        "Presentation Skills",
+        "Team Collaboration"
+    ]
+}

@@ -1,0 +1,40 @@
+=== ch07_scaling ===
+2.7 scaling: runtime=1.573s, assertions=6/6
+  PASS csv_points_have_source_fields_and_filter_is_disclosed
+  PASS fit_converged_with_positive_exponents_and_small_residual
+  PASS ratio_filtered_refit_recovers_published_hoffmann_exponents
+  PASS allocation_satisfies_compute_budget_identity
+  PASS allocation_is_local_minimum_with_finite_bootstrap_band
+  PASS extrapolation_boundary_is_flagged
+  fit: n=208 alpha=0.3394 beta=0.2844 A=409.0282 B=410.4390 rmse=0.0150 mape=0.4138%
+  sensitivity all244: alpha=0.2154 beta=0.5738
+  budget=1e+19: N=0.2680B D=6.2199B D/N=23.21 L=2.9271 extrap=False
+  budget=1e+21: N=2.1871B D=76.2052B D/N=34.84 L=2.2967 extrap=False
+  budget=1e+23: N=17.8510B D=933.6554B D/N=52.30 L=1.9875 extrap=True
+  budget=1e+25: N=145.7003B D=11439.0071B D/N=78.51 L=1.8359 extrap=True
+=== ch08_longctx ===
+2.8 long_context: runtime=27.952s, assertions=5/5
+  PASS rope_preserves_norm_and_relative_shift_invariance
+  PASS position_interpolation_maps_and_compresses_monotonically
+  PASS needle_positions_cover_head_mid_tail
+  PASS accuracy_grid_complete_and_bounded
+  PASS long_context_degradation_and_pi_recovery_observed
+  rope: norm_pi_diff=4.768e-07 shift_diff=1.431e-06 dot_f1=9.1886 dot_f2=3.5437
+  interp: compression=0.125 last=63.875 max_gap=0.125
+  mean_by_length: {'original': {'64': 1.0, '128': 1.0, '256': 0.96, '384': 0.44000000000000006, '512': 0.36}, 'interpolated': {'64': 1.0, '128': 1.0, '256': 1.0, '384': 1.0, '512': 1.0}}
+  original512=[0.5, 0.2, 0.2, 0.2, 0.7] pi512=[1.0, 1.0, 1.0, 1.0, 1.0]
+  training: params=84928 first=3.8058 final=2.043e-04
+=== ch01_moe ===
+3.1 moe: runtime=6.145s, assertions=6/6
+  PASS route_normalizes_on_selected_topk_and_mask_has_exactly_k
+  PASS capacity_mask_respects_per_expert_capacity
+  PASS load_balance_loss_uniform_is_one_and_collapsed_is_num_experts
+  PASS scan_covers_four_configs_with_required_metrics_and_param_formula
+  PASS stress_router_triggers_capacity_overflow_and_idle_experts
+  PASS aux_loss_reduces_utilization_spread_and_increases_entropy
+  E=4 k=1 used=2 entropy=0.5000 overflow=128 overflow_tokens=128 active=98816 total=393728 aux=1.1169
+  E=4 k=2 used=4 entropy=0.9979 overflow=36 overflow_tokens=18 active=197120 total=393728 aux=1.0080
+  E=8 k=1 used=2 entropy=0.3333 overflow=192 overflow_tokens=192 active=99328 total=787456 aux=1.2621
+  E=8 k=2 used=4 entropy=0.6667 overflow=256 overflow_tokens=128 active=197632 total=787456 aux=1.0921
+  aux=0.0: entropy=0.9604 util_std=0.0804 mse=6.18936e-05 L_aux=1.0309
+  aux=0.05: entropy=0.9999 util_std=0.0025 mse=0.000241949 L_aux=0.9958

@@ -1,0 +1,50 @@
+{
+    "name": "Kwame Adusei",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Research Intern",
+            "organization": "Noguchi Memorial Institute for Medical Research",
+            "job_duties": "Assisted in the design and execution of experiments related to malaria parasite detection using molecular biology techniques. Prepared and analyzed biological samples under the supervision of senior researchers. Maintained accurate laboratory records and contributed to weekly research meetings by presenting findings. Supported data collection and performed preliminary statistical analysis to identify trends in infection rates. Collaborated with a team of interns to draft a report summarizing the outcomes of the research project."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Laboratory Intern",
+            "organization": "University of Ghana Department of Biochemistry",
+            "job_duties": "Participated in ongoing research focused on genetic markers associated with plant resistance to disease. Conducted DNA extraction and PCR amplification as part of routine laboratory protocols. Assisted with sample cataloging and database entry to ensure proper tracking of specimens. Supported faculty members in preparing materials for undergraduate biology courses. Helped troubleshoot common equipment issues and ensured compliance with laboratory safety regulations."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Biological Sciences",
+            "institution": "University of Ghana",
+            "main_courses": [
+                "Molecular Biology",
+                "Genetics",
+                "Microbiology",
+                "Biostatistics",
+                "Plant Biology"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Genetic Variability in Maize Resistance to Fungal Pathogens: A Case Study from Ghana",
+            "venue": "African Journal of Plant Science"
+        }
+    ],
+    "skills": [
+        "PCR amplification",
+        "DNA extraction",
+        "Microscopy",
+        "Data analysis (R, Excel)",
+        "Scientific writing",
+        "Team collaboration",
+        "Laboratory safety"
+    ]
+}

@@ -1,0 +1,51 @@
+{
+  "target_lab": "9.3",
+  "pass_at_1": 0.545,
+  "pass_at_10": 0.95,
+  "abs_diff_pass_at_1": 0.0,
+  "abs_diff_pass_at_10": 0.0,
+  "per_problem_c": {
+    "p01": 10,
+    "p02": 9,
+    "p03": 8,
+    "p04": 7,
+    "p05": 6,
+    "p06": 5,
+    "p07": 4,
+    "p08": 3,
+    "p09": 2,
+    "p10": 1,
+    "p11": 10,
+    "p12": 9,
+    "p13": 8,
+    "p14": 7,
+    "p15": 6,
+    "p16": 5,
+    "p17": 4,
+    "p18": 3,
+    "p19": 2,
+    "p20": 0
+  },
+  "failure_breakdown": {
+    "passed": 109,
+    "failed": 30,
+    "timeout": 25,
+    "crash": 20,
+    "network_blocked": 16,
+    "forbidden": 0
+  },
+  "mean_ci": {
+    "n": 20,
+    "mean_a": 0.545,
+    "mean_b": 0.0,
+    "mean_diff": 0.545,
+    "ci_low": 0.41000000000000003,
+    "ci_high": 0.6799999999999999,
+    "alpha": 0.05,
+    "n_boot": 2000,
+    "seed": 96,
+    "cohen_d": 1.7960413425486736,
+    "ci_excludes_zero": true,
+    "prob_a_better": 0.95
+  }
+}

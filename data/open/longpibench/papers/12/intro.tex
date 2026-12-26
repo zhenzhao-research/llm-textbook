@@ -1,0 +1,33 @@
+
+\section{Introduction}
+
+Rapid and effective disaster response is critical to minimizing the impact of natural and man-made hazards on human life, infrastructure, and the environment. Over the past decade, advancements in artificial intelligence (AI) have begun to transform emergency management workflows, offering new tools for situational awareness, decision support, and resource coordination~\cite{disaster_ai_review}. However, despite significant progress in both large language models (LLMs) and multi-modal learning, current AI-driven systems for disaster response often fall short of integrating heterogeneous data sources and translating complex, dynamic scenarios into actionable recommendations that are both grounded and trustworthy.
+
+Traditional disaster response planning relies heavily on domain experts who synthesize information from diverse modalities---including satellite imagery, meteorological reports, geographic information systems (GIS), and unstructured textual descriptions from first responders or affected populations. The increasing availability of high-resolution remote sensing data and real-time social media streams has created unprecedented opportunities for automated analysis~\cite{satellite_disaster,social_media_disaster}. Yet, existing systems tend to treat these modalities in isolation or require extensive manual intervention to bridge the gap between raw data and operational plans~\cite{manual_gis_workflow}. This siloed approach limits both the scalability and adaptability of disaster response efforts, especially in rapidly evolving crises where timely decisions can save lives.
+
+Large language models such as GPT-4~\cite{gpt4} and Llama 2~\cite{llama2} have demonstrated remarkable capabilities in understanding and generating human-like text across a wide range of domains. Recent research has begun exploring their potential for specialized applications in healthcare~\cite{llm_healthcare}, law~\cite{llm_law}, and education~\cite{llm_education}. However, the application of LLMs to disaster response remains underexplored. Existing work primarily focuses on text-only scenarios or simple question-answering tasks over structured databases~\cite{text_only_disaster_qa}. Moreover, while recent advances in multimodal LLMs (e.g., GPT-4V~\cite{gpt4v}, Kosmos-2~\cite{kosmos2}) enable joint reasoning over images and text, their use in safety-critical contexts with real-world constraints---such as those encountered during disasters---has not been systematically studied.
+
+A fundamental challenge lies in grounding: the ability of an AI system to connect abstract language representations with concrete observations from the physical world~\cite{grounding_survey}. In disaster settings, this means linking natural-language crisis descriptions (e.g., ``floodwaters rising near hospital'') with spatially explicit data (e.g., satellite imagery showing inundation extent) and domain-specific knowledge (e.g., evacuation protocols). Achieving robust multimodal grounding is essential not only for accuracy but also for transparency and ethical risk mitigation---as errors or hallucinations can have severe consequences when deployed in high-stakes environments.
+
+To advance this frontier, we propose \textbf{LLM-Powered Disaster Response Planning with Multi-Modal Grounding}, a novel framework that integrates state-of-the-art LLMs with satellite imagery, weather data, and GIS layers to support comprehensive disaster response. Our system is designed to translate free-form natural-language crisis reports into actionable recommendations such as evacuation routes, resource allocation plans, or hazard area delineations. Importantly, our approach emphasizes rigorous grounding: every recommendation is explicitly linked to supporting evidence from the input modalities, enabling transparent audit trails for downstream users.
+
+Our research addresses several key gaps in the literature:
+
+\begin{itemize}
+    \item \textbf{Lack of Realistic Benchmarks:} Most prior studies either rely on synthetic datasets or narrowly scoped tasks that do not reflect the complexity of real-world emergency communications. We introduce a new benchmark dataset simulating authentic multi-modal crisis scenarios with detailed annotations for evaluation.
+    \item \textbf{Limited Multimodal Integration:} Existing approaches typically focus on unimodal reasoning or shallow fusion techniques. We develop a unified architecture capable of deep cross-modal reasoning between language, vision (satellite imagery), structured weather data, and geospatial information.
+    \item \textbf{Insufficient Evaluation of Grounding Quality:} There is limited work on measuring how well AI-generated outputs are grounded in external evidence---a critical requirement for trustworthiness in safety-critical domains. We propose novel metrics for assessing grounding quality alongside standard measures of accuracy.
+    \item \textbf{Ethical Risk Assessment:} Given the high stakes involved in disaster response, we systematically evaluate ethical risks such as bias propagation, misinformation generation, and misuse potential within our framework.
+    \item \textbf{Actionable Outputs:} Rather than generic summaries or classifications, our model produces directly actionable outputs---such as evacuation plans or resource allocation maps---that can be readily consumed by emergency responders.
+\end{itemize}
+
+In summary, our contributions are as follows:
+\begin{itemize}
+    \item We introduce a novel benchmark dataset for multi-modal disaster response planning that combines natural-language crisis reports with satellite imagery, weather data, and GIS layers.
+    \item We design a unified architecture that enables LLMs to perform end-to-end multimodal reasoning over heterogeneous inputs and generate grounded, actionable recommendations.
+    \item We develop new evaluation metrics for grounding quality tailored to safety-critical contexts.
+    \item We provide an extensive empirical study quantifying accuracy, grounding fidelity, and ethical risks using realistic disaster scenarios.
+    \item We release all code and datasets to facilitate future research at the intersection of multimodal AI and emergency management.
+\end{itemize}
+
+By bridging advances in large language modeling with robust multimodal integration and rigorous evaluation protocols, our work aims to set a new foundation for AI-powered disaster response systems that are accurate, transparent, and ethically responsible. We believe this research will catalyze further innovation at the intersection of machine learning, geospatial science, and public safety.

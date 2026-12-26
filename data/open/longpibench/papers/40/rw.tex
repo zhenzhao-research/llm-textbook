@@ -1,0 +1,29 @@
+
+\section{Related Work}
+
+\subsection{Automated Hypothesis Generation in Biomedical Research}
+
+Automated hypothesis generation has a long-standing history in biomedical informatics, dating back to the seminal work of Swanson~\cite{swanson1986fish}, who demonstrated literature-based discovery by identifying implicit connections between disparate domains. Early approaches primarily leveraged co-occurrence statistics and manually curated knowledge bases~\cite{smalheiser1999automatic, kostoff2008literature}. More recent systems employ graph-based representations to model relationships among biological entities, facilitating the identification of novel links~\cite{henry2017literature, singh2020biobert}. These methods typically rely on structured resources such as MeSH or UMLS for entity normalization and relationship extraction.
+
+However, traditional approaches are limited by their dependence on explicit patterns and predefined ontologies, often missing subtle or emerging hypotheses not yet well-represented in structured data. Furthermore, most prior work focuses on mining known associations rather than generating plausible but previously unreported hypotheses. Our work diverges from these paradigms by leveraging large language models (LLMs) capable of synthesizing information across heterogeneous sources and proposing biologically plausible hypotheses beyond direct text mining.
+
+\subsection{Large Language Models for Scientific Reasoning}
+
+The application of LLMs such as GPT-3~\cite{brown2020language} and its successors to scientific domains has received growing attention. Recent studies demonstrate that LLMs can summarize literature~\cite{singhal2023large}, answer domain-specific questions~\cite{zhang2023chatgpt}, and assist in biomedical text mining~\cite{nori2023capabilities}. In biology, LLMs have been used to extract gene-disease relationships~\cite{guo2023benchmarking} and annotate protein functions~\cite{chowdhury2022single}. Nevertheless, there remains skepticism regarding the reliability and grounding of LLM-generated outputs, particularly for hypothesis generation tasks where factual accuracy and biological plausibility are paramount.
+
+To address these concerns, recent works have explored integrating external databases with LLM reasoning via retrieval-augmented generation~\cite{izacard2022few}, hybrid neuro-symbolic architectures~\cite{santoro2021symbolic}, and prompt engineering for scientific rigor~\cite{madaan2023genaug}. Despite these advances, systematic evaluation frameworks for hypothesis generation quality in biology remain scarce. Our framework builds upon this line of research by not only utilizing LLMs for hypothesis synthesis but also introducing evidence-grounding mechanisms tailored to biomedical data.
+
+\subsection{Benchmarking and Evaluation of Hypothesis Generation}
+
+Evaluating the quality of generated scientific hypotheses poses significant challenges due to the open-ended nature of the task. Prior efforts have proposed metrics such as novelty, plausibility, and informativeness~\cite{kostoff2008literature, henry2017literature}, but comprehensive benchmarks are lacking. Existing datasets focus primarily on relation extraction or question answering rather than hypothesis assessment~\cite{peng2019transferbio, lee2020biobert}. Some works utilize expert annotation or crowdsourcing to judge hypothesis relevance~\cite{smalheiser2017research}, yet these methods are labor-intensive and difficult to scale.
+
+Recent initiatives aim to formalize evaluation protocols for generative scientific tasks~\cite{madaan2023genaug}, including automated scoring based on literature support and semantic coherence. In the biomedical context, efforts like BioCreative~\cite{biocreative2015overview} provide shared tasks for entity recognition and fact extraction but do not directly address hypothesis generation. Our contribution extends existing benchmarks by proposing a dedicated evaluation suite that assesses both the novelty and biological plausibility of LLM-generated hypotheses using a combination of automated metrics and expert review.
+
+\subsection{Grounding Machine Reasoning in Biological Evidence}
+
+Ensuring that machine-generated hypotheses are grounded in valid biological evidence is critical for real-world adoption. Prior research emphasizes incorporating structured knowledge graphs~\cite{chen2019knowledge} or linking outputs to curated databases such as UniProt or PubMed~\cite{santos2015uniprot}. Hybrid approaches combine symbolic reasoning with neural models to improve factual accuracy~\cite{santoro2021symbolic}. For example, retrieval-augmented generation methods fetch supporting documents during inference to contextualize outputs~\cite{izacard2022few}.
+
+Despite progress in grounding factual claims, specific strategies for verifying causal relationships (e.g., gene–disease interactions) remain underexplored. Most current systems focus on post-hoc validation rather than integrating evidence during hypothesis formulation. Our framework addresses this gap by designing mechanisms that explicitly reference experimental data and literature during LLM reasoning, enhancing both transparency and trustworthiness in generated hypotheses.
+
+
+

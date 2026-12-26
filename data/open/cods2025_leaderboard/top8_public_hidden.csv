@@ -1,0 +1,17 @@
+track,slot,public_score,hidden_score
+planning,A,72.73,54.55
+planning,B,72.73,54.55
+planning,C,71.43,45.45
+planning,D,63.64,54.55
+planning,E,63.64,54.55
+planning,F,63.64,45.45
+planning,G,54.55,54.55
+planning,H,54.55,54.55
+execution,A,63.64,54.55
+execution,B,45.45,63.64
+execution,C,72.73,45.45
+execution,D,45.45,63.64
+execution,E,45.45,54.55
+execution,F,54.55,63.64
+execution,G,63.64,45.45
+execution,H,54.55,54.55

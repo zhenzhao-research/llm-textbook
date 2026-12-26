@@ -1,0 +1,156 @@
+{
+  "chapter": "6.2",
+  "lab": "lab_retrieval_hybrid",
+  "seed": 42,
+  "config": {
+    "n_docs": 150,
+    "n_queries": 40,
+    "dim": 48,
+    "k1": 1.5,
+    "b": 0.75,
+    "rrf_k": 60,
+    "embedding": "char-trigram random projection (synthetic; not trained)"
+  },
+  "metrics": {
+    "summary": {
+      "sparse": {
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "ndcg@10": 0.6367,
+        "mrr@10": 1.0
+      },
+      "dense": {
+        "recall@5": 0.6062,
+        "recall@10": 0.8187,
+        "ndcg@10": 0.715,
+        "mrr@10": 0.8229
+      },
+      "hybrid": {
+        "recall@5": 0.7375,
+        "recall@10": 0.85,
+        "ndcg@10": 0.8509,
+        "mrr@10": 1.0
+      }
+    },
+    "k1_sweep": {
+      "0.2": 0.5,
+      "0.8": 0.5,
+      "1.5": 0.5,
+      "2.5": 0.5,
+      "4.0": 0.5
+    },
+    "rankings_sample": [
+      {
+        "qid": "q00",
+        "qrels": [
+          "d000",
+          "d030",
+          "d060",
+          "d090"
+        ],
+        "sparse_top5": [
+          "d000",
+          "d030"
+        ],
+        "dense_top5": [
+          "d000",
+          "d030",
+          "d087",
+          "d120",
+          "d060"
+        ],
+        "hybrid_top5": [
+          "d000",
+          "d030",
+          "d087",
+          "d120",
+          "d060"
+        ]
+      },
+      {
+        "qid": "q01",
+        "qrels": [
+          "d003",
+          "d033",
+          "d063",
+          "d093"
+        ],
+        "sparse_top5": [
+          "d003",
+          "d033"
+        ],
+        "dense_top5": [
+          "d033",
+          "d006",
+          "d021",
+          "d122",
+          "d051"
+        ],
+        "hybrid_top5": [
+          "d033",
+          "d003",
+          "d006",
+          "d021",
+          "d122"
+        ]
+      },
+      {
+        "qid": "q02",
+        "qrels": [
+          "d006",
+          "d036",
+          "d066",
+          "d096"
+        ],
+        "sparse_top5": [
+          "d006",
+          "d036"
+        ],
+        "dense_top5": [
+          "d006",
+          "d096",
+          "d036",
+          "d066",
+          "d021"
+        ],
+        "hybrid_top5": [
+          "d006",
+          "d036",
+          "d096",
+          "d066",
+          "d021"
+        ]
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "name": "hybrid_not_worse_than_sparse",
+      "expected": "hybrid recall@5 >= sparse recall@5",
+      "actual": "0.7375 >= 0.5000",
+      "passed": true
+    },
+    {
+      "name": "hybrid_not_worse_than_dense",
+      "expected": "hybrid recall@5 >= dense recall@5",
+      "actual": "0.7375 >= 0.6062",
+      "passed": true
+    },
+    {
+      "name": "sparse_only_covers_lexical_half",
+      "expected": "0.25 < sparse recall@5 < 0.7",
+      "actual": "0.5000",
+      "passed": true
+    },
+    {
+      "name": "ndcg_rrf_high",
+      "expected": "hybrid ndcg@10 > 0.85",
+      "actual": "0.8509",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.28,
+  "figures": [
+    "plots/v06_ch02_retrieval.svg"
+  ]
+}

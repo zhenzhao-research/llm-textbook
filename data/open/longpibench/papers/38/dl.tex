@@ -1,0 +1,28 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Takeaways}
+
+This work provides a comprehensive evaluation of Large Language Models (LLMs) on temporal reasoning tasks within the context of planning and scheduling. Through the construction of a structured benchmark dataset consisting of natural-language scheduling scenarios, we systematically assess LLMs' abilities to maintain temporal consistency and satisfy complex constraints. Our analysis reveals several notable findings. First, while state-of-the-art LLMs demonstrate promising capabilities in understanding basic temporal relationships (e.g., sequencing events, identifying conflicts), their performance degrades as problem complexity increases, particularly when multiple overlapping constraints or long-range dependencies are involved. Second, we identify recurrent failure modes, including hallucinated event times, overlooked constraints, and invalid schedule proposals, underscoring the need for more robust mechanisms in handling temporally intricate tasks.
+
+Furthermore, our experiments with structured decoding and hybrid planning modules highlight avenues for enhancing LLM performance. Structured decoding strategies help mitigate common errors by enforcing constraint satisfaction during generation, while hybrid approaches that combine symbolic planners with LLMs leverage the strengths of both paradigms. These results suggest that purely neural approaches may be insufficient for reliably solving complex temporal reasoning tasks, and that integration with domain-specific algorithms can substantially improve reliability.
+
+\subsection{Limitations}
+
+Despite the insights gained from this study, several limitations must be acknowledged. First, our benchmark dataset, while carefully constructed to capture a range of scheduling scenarios, may not fully represent the diversity and intricacy found in real-world applications. The scope of temporal constraints included is necessarily finite; certain edge cases or domain-specific requirements (such as probabilistic durations or resource-based constraints) remain unexplored. Additionally, our evaluation focuses on English-language prompts and responses; extending this work to multilingual settings would be essential for broader applicability.
+
+Second, model selection and configuration introduce further limitations. We primarily evaluate widely-used LLMs available at the time of experimentation. Rapid advances in model architectures and training techniques mean that our results may not generalize to future systems without additional benchmarking. Moreover, prompt engineering plays a significant role in LLM performance on reasoning tasks. While we strive for consistency across models, optimal prompting strategies may differ between architectures and have a substantial impact on outcomes.
+
+Third, the use of structured decoding and hybrid planning modules requires additional engineering effort and access to external tools or APIs, which may limit reproducibility or deployment in resource-constrained environments. Furthermore, integrating symbolic components raises questions about explainability and interpretability: while such approaches can enforce correctness, they may obscure the contribution of the underlying LLM or introduce new sources of error.
+
+Finally, our analysis centers primarily on constraint satisfaction and temporal consistency as evaluation metrics. Other important dimensions—such as user satisfaction, efficiency of generated schedules, robustness to ambiguous input, and adaptability to dynamic changes—are not addressed in depth. Future work should consider these aspects to provide a more holistic assessment of LLM utility in planning domains.
+
+\subsection{Future Directions}
+
+The findings from this study motivate several avenues for future research. Expanding the benchmark dataset to include richer scenarios—such as multi-agent scheduling problems, stochastic durations, or resource allocation—would enable deeper investigation into LLM capabilities and limitations. Developing multilingual benchmarks and evaluation protocols could further generalize our conclusions.
+
+Additionally, advancing methods for integrating symbolic reasoning with neural models remains an open challenge. Research into seamless interfaces between LLMs and external planners or solvers could yield more reliable systems for real-world deployment. Exploring alternative decoding strategies (e.g., constrained beam search) or training objectives that directly target temporal consistency may further improve model performance.
+
+Finally, investigating mechanisms for interpretability and error diagnosis will be crucial for building trust in LLM-driven planning systems. Understanding why models fail—and how they recover—will inform both theoretical progress and practical adoption in domains where temporal reasoning is critical.
+
+In summary, while significant progress has been made in evaluating and improving LLMs for planning and scheduling tasks involving temporal reasoning, substantial challenges remain. Addressing these limitations through expanded benchmarks, improved integration techniques, and deeper interpretability will be key to advancing both research and application in this area.

@@ -1,0 +1,60 @@
+
+\section{Method}
+
+\subsection{Overview}
+
+Our approach centers on the automatic extraction of mathematical equations from scientific literature and the subsequent linking of these equations to their semantic and physical contexts. The methodology comprises three primary stages: (1) multimodal parsing of scientific documents to identify equations and their surrounding narrative, (2) contextual association of extracted equations with relevant textual explanations, variables, and assumptions, and (3) construction and training of a language model-based framework for robust equation-context understanding. To facilitate reproducibility and further research, we also introduce a novel dataset curated for this task.
+
+\subsection{Multimodal Document Parsing}
+
+Scientific documents present information in both textual and visual formats, often embedding equations within running text or as standalone objects. To comprehensively extract equations, our system employs a multimodal parsing pipeline that processes both PDF and LaTeX sources.
+
+\paragraph{Equation Detection}
+We utilize a hybrid approach combining image-based object detection with text-based pattern recognition. For PDFs, we apply a fine-tuned version of the Faster R-CNN architecture to detect equation regions in document images. Simultaneously, regular expression matching and heuristic rules are used to identify inline and display-style equations from LaTeX sources. This dual strategy ensures high recall across varied formatting styles.
+
+\paragraph{Textual Segmentation}
+Following equation localization, we segment the document into discrete units comprising paragraphs, sentences, and figure/table captions. Each unit is annotated with positional metadata relative to detected equations. This segmentation enables precise mapping between equations and their narrative context.
+
+\subsection{Contextual Association}
+
+Linking equations to their semantic context is crucial for downstream symbolic reasoning tasks. We propose a two-stage context association mechanism:
+
+\paragraph{Variable Extraction and Linking}
+For each detected equation, we parse its constituent symbols using MathML representations derived from LaTeX source or OCR outputs. Variable mentions in surrounding text are identified using named entity recognition (NER) models fine-tuned on scientific corpora. We then employ a span-matching algorithm to associate variables in the equation with their definitions or descriptions in the text.
+
+\paragraph{Assumption and Explanation Mining}
+To capture underlying assumptions and narrative explanations, we design a transformer-based contextual encoder that processes segmented text units within a configurable window around each equation. The encoder is trained to classify sentences as either definitional, assumptive, explanatory, or unrelated based on supervision from our curated dataset. Cross-attention mechanisms are incorporated to enhance alignment between mathematical expressions and relevant textual fragments.
+
+\subsection{Language Model-Based Framework}
+
+At the core of our method lies a pretrained language model (LM) augmented for multimodal scientific understanding. The LM ingests tokenized representations of both text and extracted equations (converted to LaTeX or MathML format). We extend the input vocabulary with special tokens representing equation boundaries and variable references.
+
+\paragraph{Pretraining and Fine-Tuning}
+The LM is first pretrained on large-scale scientific corpora containing paired text-equation data. During fine-tuning, supervised objectives include: (1) equation-context matching (predicting which textual segments pertain to each equation), (2) variable-definition alignment (identifying correct mappings between symbols and their descriptions), and (3) assumption identification (classifying associated statements as explicit or implicit assumptions).
+
+\paragraph{Symbolic Reasoning Support}
+To enable downstream AI-based symbolic reasoning, our model outputs structured representations linking each equation to its context: \texttt{\{equation, [variables], [definitions], [assumptions]\}}. These representations can be directly consumed by symbolic solvers or knowledge graph construction pipelines.
+
+\subsection{Dataset Construction}
+
+To support training and evaluation, we introduce \textbf{SciEqContext}, a new dataset comprising 10,000 annotated instances drawn from diverse domains including physics, chemistry, biology, and engineering. Each instance contains:
+
+\begin{itemize}
+    \item Raw document excerpt
+    \item Extracted equation(s)
+    \item Linked narrative context (variable definitions, explanations)
+    \item Annotated assumptions
+    \item Ground-truth mappings for evaluation
+\end{itemize}
+
+Dataset annotation was performed by domain experts following a detailed protocol to ensure consistency. Inter-annotator agreement was measured using Cohen’s kappa ($\kappa = 0.84$), indicating high reliability.
+
+\subsection{Evaluation Protocol}
+
+We evaluate our method on SciEqContext using standard information extraction metrics: precision, recall, F$_1$ for equation detection; exact match accuracy for variable-definition linking; classification accuracy for assumption identification; and end-to-end context extraction quality via human assessment. Ablation studies compare multimodal versus unimodal approaches and assess the impact of pretraining data size.
+
+\subsection{Implementation Details}
+
+All models are implemented in PyTorch using HuggingFace Transformers as the backbone for language modeling. Equation detection uses Detectron2 for object detection components. Training is conducted on NVIDIA A100 GPUs with mixed precision enabled; hyperparameters are selected via grid search on a held-out validation set.
+
+This methodology provides a comprehensive framework for automated extraction of scientific equations together with their rich contextual information, supporting advanced applications in AI-driven symbolic reasoning.

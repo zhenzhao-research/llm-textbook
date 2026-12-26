@@ -1,0 +1,30 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Takeaways}
+
+This work presents a novel framework for forecasting the future scientific impact of hypotheses by leveraging both the textual semantics of scientific claims and the evolving structure of citation networks. By integrating graph neural networks (GNNs) with temporally dynamic citation graphs, our approach captures not only the static relationships among publications but also their evolution over time—a critical factor in understanding and predicting scientific influence. The introduction of a dedicated dynamic citation dataset enables systematic benchmarking and comparative evaluation, while our predictive metrics provide actionable insights into the potential trajectory of emerging research directions.
+
+Our results indicate that combining textual representations with temporal graph dynamics substantially improves the ability to rank hypotheses according to their prospective scientific influence. This suggests that impact prediction benefits from considering both the content of scientific ideas and the manner in which they propagate through scholarly communities. Furthermore, the framework offers utility for stakeholders such as funding agencies, journal editors, and researchers by providing an evidence-based tool for identifying promising avenues of inquiry at early stages.
+
+\subsection{Limitations}
+
+Despite its contributions, our approach has several limitations that warrant discussion. First, the predictive performance of the framework is inherently constrained by the quality and completeness of available citation data. Citation practices vary widely across disciplines, and certain impactful works may be under-cited due to factors such as publication venue, language barriers, or disciplinary silos. As a result, our model may inadvertently undervalue hypotheses originating from less-connected regions of the citation graph or from underrepresented fields.
+
+Second, while our method incorporates temporal dynamics, it does not fully account for exogenous shocks or paradigm shifts—such as technological breakthroughs or global events—that can abruptly alter citation trajectories. These phenomena are difficult to model using historical citation patterns alone, potentially limiting the generalizability of our predictions in rapidly changing scientific landscapes.
+
+Third, our reliance on textual representations assumes that hypothesis statements are well-formed and consistently articulated across papers. In practice, scientific ideas are often distributed over multiple documents or expressed implicitly, making it challenging to capture their full semantic scope. Additionally, natural language processing models may introduce biases related to domain-specific jargon or variations in writing style.
+
+Fourth, while GNNs offer powerful means for modeling relational data, they may struggle with very large-scale graphs due to computational constraints. Scalability remains a practical concern when applying this framework to comprehensive datasets spanning decades or encompassing millions of publications.
+
+Finally, our evaluation metrics focus on citation-based measures of influence. Although citations are a widely accepted proxy for scientific impact, they do not capture other dimensions such as societal relevance, translational success, or interdisciplinary adoption. Thus, our rankings may not fully reflect broader forms of scientific contribution.
+
+\subsection{Future Research Directions}
+
+Several avenues exist for extending this work. First, incorporating additional modalities—such as altmetrics (e.g., social media mentions), patent citations, or grant funding information—could enrich impact prediction beyond traditional citation counts. Second, developing models capable of detecting and adapting to paradigm shifts would improve robustness in non-stationary environments.
+
+Third, expanding textual analysis to include context-aware representations (e.g., document-level embeddings or discourse analysis) could better capture complex hypothesis structures dispersed across multiple sources. Fourth, exploring scalable GNN architectures or distributed training paradigms would facilitate application to even larger citation graphs.
+
+Moreover, investigating fairness-aware ranking algorithms could mitigate biases against underrepresented fields or authors. Finally, longitudinal studies evaluating real-world adoption and utility of hypothesis ranking systems would inform their integration into research management workflows.
+
+In summary, while our framework represents a significant step toward AI-augmented scientific decision-making, further research is necessary to address its current limitations and maximize its potential for advancing the discovery process.

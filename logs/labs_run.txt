@@ -1,0 +1,5 @@
+[H.1] wrote outputs/vH/h01_rl_prelim.json in 0.076s; all_passed=True
+[1.3] wrote outputs/v01/ch03.json in 2.121s; all_passed=True
+[4.4-A] wrote outputs/v04/ch04_bandit.json in 0.435s; all_passed=True
+[4.4-B] wrote outputs/v04/ch04_rlvr.json in 4.147s; all_passed=True; heldout 0.150->0.400
+[5.1] wrote outputs/v05/ch01.json in 0.370s; all_passed=True

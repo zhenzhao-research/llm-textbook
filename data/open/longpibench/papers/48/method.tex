@@ -1,0 +1,47 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+Our proposed methodology, \textit{AI-Assisted Protein Function Annotation through Multi-Modal Learning}, integrates heterogeneous data modalities—protein sequence embeddings, predicted three-dimensional structures, and literature-derived functional insights—to construct an automated and interpretable pipeline for protein function annotation. The core of our approach lies in fusing these complementary information sources via a multi-modal deep learning framework, augmented by large language models (LLMs) for literature understanding and a semi-supervised learning strategy that leverages both labeled and unlabeled data. We benchmark our system against experimentally validated annotations from curated databases to assess both accuracy and interpretability.
+
+\subsection{Sequence Embedding Generation}
+
+We begin by generating fixed-length representations of protein sequences using state-of-the-art transformer-based protein language models, such as ESM-2~\cite{esm2} and ProtT5~\cite{prottrans}. These models are pretrained on large-scale protein sequence databases (e.g., UniProt~\cite{uniprot}), capturing evolutionary and biochemical properties inherent in the primary amino acid sequence. Each input sequence $S$ is encoded into a dense vector $\mathbf{s} \in \mathbb{R}^{d_s}$, where $d_s$ denotes the dimensionality of the embedding space. These embeddings serve as the foundational modality for downstream integration.
+
+\subsection{Structure Prediction and Representation}
+
+To incorporate structural information, we employ AlphaFold2~\cite{alphafold2} or comparable structure prediction tools to generate high-confidence 3D models of proteins lacking experimentally determined structures. For each predicted or experimentally resolved structure, we extract geometric features such as residue-residue contact maps, secondary structure elements, solvent accessibility profiles, and graph-based topological descriptors. These features are encoded as graph representations $\mathcal{G} = (\mathcal{V}, \mathcal{E})$, with nodes $\mathcal{V}$ corresponding to residues and edges $\mathcal{E}$ representing spatial or physicochemical interactions. Graph neural networks (GNNs), specifically Graph Attention Networks (GATs)~\cite{gat}, are utilized to embed the structural graphs into vectors $\mathbf{g} \in \mathbb{R}^{d_g}$.
+
+\subsection{Literature-Derived Functional Context via LLMs}
+
+Functional annotation often relies on insights distributed across vast scientific literature. To harness this resource, we employ a domain-adapted large language model (LLM), such as BioGPT~\cite{biogpt} or PubMedBERT~\cite{pubmedbert}, fine-tuned on protein function-related abstracts and full-text articles. Given a protein identifier or sequence, we retrieve relevant literature using keyword-based search strategies (e.g., protein name, accession numbers). The retrieved texts are processed by the LLM to extract contextualized functional statements, Gene Ontology (GO) terms, and evidence sentences. We aggregate these outputs into textual embeddings $\mathbf{l} \in \mathbb{R}^{d_l}$ via mean pooling of LLM token representations or through supervised sentence classification heads.
+
+\subsection{Multi-Modal Fusion Architecture}
+
+The core of our system is a multi-modal fusion network that integrates sequence ($\mathbf{s}$), structure ($\mathbf{g}$), and literature ($\mathbf{l}$) embeddings. We concatenate these vectors into a unified representation:
+\[
+    \mathbf{x} = [\mathbf{s}; \mathbf{g}; \mathbf{l}] \in \mathbb{R}^{d_s + d_g + d_l}
+\]
+This concatenated vector is fed into a feedforward neural network with attention-based fusion layers to enable cross-modal interaction and feature selection. Optionally, we experiment with modality-specific gating mechanisms to dynamically weigh contributions based on data availability or confidence scores (e.g., when structural predictions are low-confidence).
+
+The final output layer predicts one or more protein function labels (e.g., GO terms) using either multi-class or multi-label classification paradigms. We use sigmoid activation for multi-label tasks and softmax for mutually exclusive categories.
+
+\subsection{Semi-Supervised Learning Strategy}
+
+Given the scarcity of experimentally annotated proteins relative to the volume of available unannotated sequences, we implement a semi-supervised learning approach based on pseudo-labeling and consistency regularization~\cite{xie2020self}. Unlabeled proteins are first passed through the trained multi-modal model to obtain high-confidence pseudo-labels. These samples are then incorporated into the training set with lower loss weights. Additionally, we apply data augmentation techniques—such as random masking in sequences, noise injection in structural graphs, or paraphrasing in text—to enforce consistency between perturbed inputs.
+
+Formally, the total loss function is:
+\[
+    \mathcal{L}_{total} = \mathcal{L}_{sup} + \lambda_{pl}\mathcal{L}_{pseudo} + \lambda_{cr}\mathcal{L}_{consistency}
+\]
+where $\mathcal{L}_{sup}$ is the supervised loss over labeled data, $\mathcal{L}_{pseudo}$ is the loss over pseudo-labeled samples weighted by $\lambda_{pl}$, and $\mathcal{L}_{consistency}$ enforces prediction invariance under augmentations with weight $\lambda_{cr}$.
+
+\subsection{Benchmarking and Evaluation Protocol}
+
+To rigorously evaluate our method, we benchmark performance against established datasets such as SwissProt~\cite{uniprot}, CAFA challenge datasets~\cite{cafa}, and manually curated experimental annotations from UniProtKB/Swiss-Prot. We partition datasets into training, validation, and held-out test sets following non-redundant splits at 30–40\% sequence identity to prevent homologous leakage.
+
+Performance metrics include precision, recall, F1-score at multiple levels of GO hierarchy, area under the precision-recall curve (AUPRC), and semantic similarity-based measures~\cite{sminfo}. Furthermore, we conduct ablation studies to quantify the contribution of each modality (sequence-only vs.\ structure-only vs.\ literature-only vs.\ all modalities). For interpretability assessment, attention maps and salient input attribution methods (e.g., integrated gradients~\cite{sundararajan2017axiomatic}) are used to highlight informative regions in sequences, structures, and text passages influencing predictions.
+
+All experiments are conducted using PyTorch-based implementations on NVIDIA A100 GPUs. Hyperparameters are selected via grid search on validation data.
+

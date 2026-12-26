@@ -1,0 +1,69 @@
+{
+    "name": "Lukas Schneider",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Electrical Engineer",
+            "organization": "Siemens AG",
+            "job_duties": "Lead the design and development of industrial automation systems for manufacturing plants. Coordinate with cross-functional teams to ensure project timelines and deliverables are met. Implement safety protocols and compliance checks according to industry standards. Conduct troubleshooting and root cause analysis on malfunctioning equipment, providing timely solutions. Mentor junior engineers and interns, facilitating knowledge transfer and professional growth."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "position": "Junior Electrical Engineer",
+            "organization": "Bosch GmbH",
+            "job_duties": "Assisted in the development of energy-efficient motor control systems for automotive applications. Prepared technical documentation and reports for ongoing projects. Participated in prototyping and testing phases, analyzing results to optimize designs. Collaborated with software engineers to integrate embedded systems into electrical components. Supported senior engineers in client meetings by presenting technical findings."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2020,
+            "position": "Intern - Electrical Systems",
+            "organization": "ABB Deutschland",
+            "job_duties": "Supported the installation of smart grid solutions in urban infrastructure projects. Assisted in drafting wiring diagrams and schematics under supervision. Conducted preliminary site inspections to identify potential hazards or inefficiencies. Attended weekly training sessions on electrical safety standards and regulatory requirements. Helped prepare presentations for internal stakeholders about project progress."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2019,
+            "position": "Intern - Power Electronics",
+            "organization": "Infineon Technologies AG",
+            "job_duties": "Worked alongside senior engineers to test semiconductor devices used in renewable energy converters. Collected data from lab experiments and compiled detailed reports for analysis. Participated in team brainstorming sessions to improve device efficiency. Learned about failure analysis techniques specific to power modules. Assisted with inventory management of laboratory equipment and supplies."
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2018,
+            "position": "Intern - Research & Development",
+            "organization": "Fraunhofer Institute for Integrated Circuits IIS",
+            "job_duties": "Supported R&D activities related to signal processing for electrical measurement systems. Performed literature reviews on state-of-the-art sensor technologies as part of ongoing projects. Helped set up experimental apparatus for lab-based research tasks. Documented results from experiments and contributed to group discussions regarding improvements. Participated in workshops focused on innovation in electrical engineering."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2016,
+            "end_year": 2020,
+            "degree": "B.Sc. in Electrical Engineering",
+            "institution": "Technische Universit\u00e4t M\u00fcnchen",
+            "main_courses": [
+                "Circuit Analysis",
+                "Power Electronics",
+                "Control Systems",
+                "Digital Signal Processing",
+                "Electromagnetic Fields",
+                "Microcontroller Programming"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Circuit Design",
+        "Power Electronics",
+        "Embedded Systems Programming (C/C++)",
+        "Signal Processing",
+        "Project Management",
+        "Troubleshooting Electrical Systems",
+        "Technical Documentation",
+        "Team Collaboration",
+        "German (native)",
+        "English (fluent)"
+    ]
+}

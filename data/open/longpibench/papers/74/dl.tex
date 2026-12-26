@@ -1,0 +1,32 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+This work introduces an LLM-based framework for legal document analysis and compliance checking, targeting the automatic extraction of obligations and identification of compliance risks within contractual texts. Our approach advances the state-of-the-art by not only leveraging large language models (LLMs) for information extraction, but also by establishing a benchmark dataset with annotated legal clauses and novel metrics for evaluating consistency and reasoning transparency.
+
+Empirical results demonstrate that our system achieves competitive accuracy in clause extraction and risk identification across multiple legal domains. Notably, the proposed interpretability metrics provide deeper insights into model decision-making processes, supporting the case for responsible AI deployment in law tech. The benchmark dataset—covering diverse contract types—enables rigorous evaluation of model generalizability, revealing that domain adaptation strategies can further enhance performance when transferring across jurisdictions or contract genres.
+
+A key takeaway is the significance of transparent reasoning in legal AI applications. Our analysis shows that while LLMs can achieve high precision in extracting obligations, their justifications are sometimes opaque or inconsistent, underscoring the need for explicit reasoning chains to support legal practitioners' trust. Furthermore, our experiments highlight the value of domain-specific fine-tuning: models adapted to particular legal subfields consistently outperform generic counterparts both in accuracy and interpretability.
+
+From a methodological perspective, our work underscores the importance of multi-faceted evaluation. Beyond conventional accuracy metrics, we introduce clause-level consistency scores and reasoning trace audits, which collectively offer a more holistic view of system reliability. These contributions set a precedent for future research on trustworthy legal AI systems.
+
+\subsection{Limitations}
+
+Despite promising results, several limitations warrant discussion. First, while our benchmark covers a broad spectrum of contract types, it remains limited in size compared to real-world legal corpora. Expanding the dataset to include more jurisdictions, languages, and specialized contracts would further strengthen model robustness and generalizability.
+
+Second, although our annotation process involved legal experts to ensure label quality, inter-annotator agreement revealed occasional ambiguities in clause interpretation. Legal language is inherently complex; subtle differences in phrasing or jurisdictional context may yield divergent readings even among experts. This limitation highlights the need for more granular annotation protocols or consensus-building mechanisms.
+
+Third, current LLMs exhibit sensitivity to prompt phrasing and contextual cues. Our ablation studies show that minor variations in input format can lead to significant changes in extracted obligations or risk assessments. While prompt engineering mitigates some variability, this fragility raises concerns about reproducibility and reliability—especially in high-stakes compliance scenarios.
+
+Fourth, reasoning transparency remains an open challenge. Although our metrics quantify some aspects of interpretability, there is no guarantee that model-generated rationales align with human legal reasoning or statutory requirements. Further research should explore hybrid approaches combining symbolic reasoning with neural architectures to bridge this gap.
+
+Finally, ethical considerations are paramount. Automated compliance checking may inadvertently overlook nuanced regulatory requirements or propagate biases present in training data. Continuous oversight by legal professionals is essential to ensure that such systems augment rather than replace human expertise.
+
+\subsection{Future Directions}
+
+Future research should focus on expanding the annotated benchmark to cover multilingual contracts and cross-border regulatory frameworks. Investigating transfer learning techniques for low-resource legal domains could further improve model adaptability. Additionally, integrating explainable AI methodologies—such as counterfactual reasoning or argument mining—may enhance transparency and user trust.
+
+Exploring collaborations between law practitioners and AI researchers will be crucial for developing standardized evaluation protocols that reflect real-world needs. Finally, longitudinal studies assessing the impact of AI-driven compliance tools on organizational outcomes would provide valuable evidence regarding efficacy and limitations in practical settings.
+
+In summary, while our work marks a significant step toward robust LLM-based legal document analysis, ongoing efforts are needed to address data limitations, interpretability challenges, and ethical considerations before widespread adoption in industry.

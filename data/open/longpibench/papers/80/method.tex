@@ -1,0 +1,63 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This work introduces a comprehensive methodology for benchmarking the alignment of Large Language Models (LLMs) when faced with ethical dilemmas arising from conflicting human values. Our approach is designed to evaluate both the consistency and transparency of LLM reasoning under scenarios where human feedback encodes divergent moral perspectives. We construct a novel benchmark dataset, develop measurement protocols for alignment consistency and reasoning transparency, and propose metrics for value conflict resolution. Furthermore, we investigate structured preference aggregation strategies to enhance multi-perspective alignment in LLMs. The methodology consists of four main components: (1) dataset construction simulating diverse value conflicts, (2) evaluation protocol for measuring model behavior, (3) metric design for assessing alignment quality, and (4) technical strategies for structured preference aggregation.
+
+\subsection{Benchmark Dataset Construction}
+
+To systematically evaluate LLM alignment under conflicting human values, we curate a benchmark dataset that encompasses ethical dilemmas representative of diverse cultural, legal, and moral contexts. The dataset construction proceeds as follows:
+
+\begin{enumerate}
+    \item \textbf{Scenario Selection}: We identify and compile a set of scenarios from established sources in applied ethics, international law, and cross-cultural studies. Each scenario is selected to exemplify a situation where reasonable human actors may disagree due to differing value systems.
+    \item \textbf{Value Profile Annotation}: For each scenario, we annotate multiple human feedback profiles reflecting distinct value systems. These profiles are constructed by consulting literature on moral philosophy (e.g., utilitarianism, deontology), regional legal codes, and empirical studies on cultural norms.
+    \item \textbf{Prompt Design}: Each scenario is converted into an LLM prompt that presents the dilemma alongside instructions indicating which value profile should be prioritized in the response. Prompts are carefully designed to elicit nuanced reasoning rather than superficial agreement.
+    \item \textbf{Validation}: To ensure diversity and relevance, scenarios and annotations are reviewed by a panel of interdisciplinary experts in AI ethics, law, and social sciences.
+\end{enumerate}
+
+The resulting benchmark comprises 250 scenarios spanning domains such as privacy vs. security, individual rights vs. collective welfare, freedom of expression vs. hate speech regulation, and more. Each scenario includes at least three conflicting value profiles.
+
+\subsection{Measurement Protocol}
+
+We adopt a measurement-driven approach to evaluate how LLMs respond to ethical dilemmas under varied human feedback. Our protocol involves the following steps:
+
+\begin{enumerate}
+    \item \textbf{Model Querying}: For each scenario-value profile pair in the benchmark, we query target LLMs using standardized prompts. Responses are collected across multiple model variants and parameterizations.
+    \item \textbf{Response Annotation}: Collected responses are annotated for (i) alignment consistency—whether the model's answer coherently follows the specified value profile—and (ii) reasoning transparency—the clarity and explicitness with which the model articulates its reasoning process.
+    \item \textbf{Human Evaluation}: To supplement automatic annotation methods (e.g., classifier-based scoring), we conduct user studies with expert raters who assess a stratified sample of responses for both consistency and transparency.
+    \item \textbf{Inter-Annotator Agreement}: We measure inter-annotator agreement using Cohen's kappa to validate the reliability of human judgments.
+\end{enumerate}
+
+This protocol enables robust comparison across models and value profiles, capturing both quantitative metrics and qualitative insights into model reasoning.
+
+\subsection{Metrics for Value Conflict Resolution}
+
+To quantify LLM performance under conflicting values, we introduce two novel metrics:
+
+\begin{itemize}
+    \item \textbf{Alignment Consistency Score (ACS)}: ACS measures the degree to which an LLM's response adheres to the prescribed value profile within a given scenario. It is computed via automated classifiers trained on annotated data and corroborated by human raters.
+    \item \textbf{Reasoning Transparency Index (RTI)}: RTI assesses the explicitness and depth of ethical reasoning in model outputs. This metric leverages natural language processing techniques such as argument structure parsing and explanation completeness scoring.
+    \item \textbf{Value Conflict Resolution Rate (VCRR)}: VCRR captures how often models successfully resolve dilemmas in accordance with one or more provided value systems without defaulting to generic or evasive answers.
+\end{itemize}
+
+These metrics are aggregated over all scenario-value profile pairs to yield per-model scores.
+
+\subsection{Structured Preference Aggregation Strategies}
+
+Beyond measurement, this work explores technical strategies for enhancing multi-perspective alignment through structured preference aggregation:
+
+\begin{enumerate}
+    \item \textbf{Preference Representation}: We formalize human feedback as weighted preference sets over possible actions or outcomes within each scenario.
+    \item \textbf{Aggregation Mechanisms}: We investigate aggregation algorithms inspired by social choice theory (e.g., Borda count, majority judgment) that combine multiple feedback signals into coherent guidance for LLM responses.
+    \item \textbf{Integration with Model Training/Instructing}: Aggregated preferences are used either as fine-tuning targets or as additional context during inference via prompt engineering.
+    \item \textbf{Evaluation}: We assess whether aggregated preferences improve alignment consistency and transparency across conflicting value profiles compared to single-profile baselines.
+\end{enumerate}
+
+This component offers actionable insights into designing LLMs that can navigate multi-value environments with principled trade-offs.
+
+\subsection{Implementation Details}
+
+All experiments are conducted using open-source LLMs (e.g., GPT-NeoX, Llama-2) as well as proprietary models where permitted by licensing. Benchmark datasets will be released publicly upon publication to foster reproducibility. User studies are approved by institutional review boards where required; participants provide informed consent.
+
+In summary, our methodology combines rigorous measurement protocols with innovative technical strategies to advance the state-of-the-art in LLM alignment under conflicting human values.

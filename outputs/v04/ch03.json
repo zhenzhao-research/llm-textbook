@@ -1,0 +1,268 @@
+{
+  "chapter": "4.3",
+  "lab": "lab_dpo_from_scratch",
+  "seed": 42,
+  "config": {
+    "n_contexts": 4,
+    "n_responses": 6,
+    "n_pairs": 44,
+    "betas": [
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "steps_per_beta": 260,
+    "lr": 0.25
+  },
+  "metrics": {
+    "beta_runs": [
+      {
+        "beta": 0.05,
+        "train_accuracy": 1.0,
+        "ood_accuracy": 0.5,
+        "mean_abs_log_ratio": 33.047847747802734,
+        "mean_signed_log_ratio": -32.52025604248047,
+        "sweep_on_fixed_logits": [
+          {
+            "beta": 0.05,
+            "loss": 0.10717453807592392,
+            "reward_diff": 2.4999523162841797,
+            "accuracy": 1.0,
+            "mean_log_ratio": 49.999046325683594
+          },
+          {
+            "beta": 0.1,
+            "loss": 0.02436588704586029,
+            "reward_diff": 4.999904632568359,
+            "accuracy": 1.0,
+            "mean_log_ratio": 49.999046325683594
+          },
+          {
+            "beta": 0.2,
+            "loss": 0.0023939074017107487,
+            "reward_diff": 9.999809265136719,
+            "accuracy": 1.0,
+            "mean_log_ratio": 49.999046325683594
+          },
+          {
+            "beta": 0.5,
+            "loss": 4.451583663467318e-06,
+            "reward_diff": 24.999523162841797,
+            "accuracy": 1.0,
+            "mean_log_ratio": 49.999046325683594
+          }
+        ]
+      },
+      {
+        "beta": 0.1,
+        "train_accuracy": 1.0,
+        "ood_accuracy": 0.5,
+        "mean_abs_log_ratio": 24.278968811035156,
+        "mean_signed_log_ratio": -23.707504272460938,
+        "sweep_on_fixed_logits": [
+          {
+            "beta": 0.05,
+            "loss": 0.17283156514167786,
+            "reward_diff": 1.810760259628296,
+            "accuracy": 1.0,
+            "mean_log_ratio": 36.215206146240234
+          },
+          {
+            "beta": 0.1,
+            "loss": 0.046768322587013245,
+            "reward_diff": 3.621520519256592,
+            "accuracy": 1.0,
+            "mean_log_ratio": 36.215206146240234
+          },
+          {
+            "beta": 0.2,
+            "loss": 0.004891639109700918,
+            "reward_diff": 7.243041038513184,
+            "accuracy": 1.0,
+            "mean_log_ratio": 36.215206146240234
+          },
+          {
+            "beta": 0.5,
+            "loss": 1.5140884897846263e-05,
+            "reward_diff": 18.107603073120117,
+            "accuracy": 1.0,
+            "mean_log_ratio": 36.215206146240234
+          }
+        ]
+      },
+      {
+        "beta": 0.2,
+        "train_accuracy": 1.0,
+        "ood_accuracy": 0.5,
+        "mean_abs_log_ratio": 16.617271423339844,
+        "mean_signed_log_ratio": -16.05538558959961,
+        "sweep_on_fixed_logits": [
+          {
+            "beta": 0.05,
+            "loss": 0.26992595195770264,
+            "reward_diff": 1.2333828210830688,
+            "accuracy": 1.0,
+            "mean_log_ratio": 24.66765785217285
+          },
+          {
+            "beta": 0.1,
+            "loss": 0.10467078536748886,
+            "reward_diff": 2.4667656421661377,
+            "accuracy": 1.0,
+            "mean_log_ratio": 24.66765785217285
+          },
+          {
+            "beta": 0.2,
+            "loss": 0.017971016466617584,
+            "reward_diff": 4.933531284332275,
+            "accuracy": 1.0,
+            "mean_log_ratio": 24.66765785217285
+          },
+          {
+            "beta": 0.5,
+            "loss": 0.0001700001157587394,
+            "reward_diff": 12.333828926086426,
+            "accuracy": 1.0,
+            "mean_log_ratio": 24.66765785217285
+          }
+        ]
+      },
+      {
+        "beta": 0.5,
+        "train_accuracy": 1.0,
+        "ood_accuracy": 0.5,
+        "mean_abs_log_ratio": 9.149418830871582,
+        "mean_signed_log_ratio": -8.61337661743164,
+        "sweep_on_fixed_logits": [
+          {
+            "beta": 0.05,
+            "loss": 0.4142429828643799,
+            "reward_diff": 0.6848763227462769,
+            "accuracy": 1.0,
+            "mean_log_ratio": 13.697525978088379
+          },
+          {
+            "beta": 0.1,
+            "loss": 0.24316012859344482,
+            "reward_diff": 1.3697526454925537,
+            "accuracy": 1.0,
+            "mean_log_ratio": 13.697525978088379
+          },
+          {
+            "beta": 0.2,
+            "loss": 0.08516579866409302,
+            "reward_diff": 2.7395052909851074,
+            "accuracy": 1.0,
+            "mean_log_ratio": 13.697525978088379
+          },
+          {
+            "beta": 0.5,
+            "loss": 0.004474838729947805,
+            "reward_diff": 6.8487629890441895,
+            "accuracy": 1.0,
+            "mean_log_ratio": 13.697525978088379
+          }
+        ]
+      }
+    ],
+    "headline_beta": 0.05,
+    "headline_train_accuracy": 1.0,
+    "headline_ood_accuracy": 0.5,
+    "headline_mean_log_ratio": 33.047847747802734,
+    "fixed_logits_beta_sweep": [
+      {
+        "beta": 0.05,
+        "loss": 0.10717453807592392,
+        "reward_diff": 2.4999523162841797,
+        "accuracy": 1.0,
+        "mean_log_ratio": 49.999046325683594
+      },
+      {
+        "beta": 0.1,
+        "loss": 0.02436588704586029,
+        "reward_diff": 4.999904632568359,
+        "accuracy": 1.0,
+        "mean_log_ratio": 49.999046325683594
+      },
+      {
+        "beta": 0.2,
+        "loss": 0.0023939074017107487,
+        "reward_diff": 9.999809265136719,
+        "accuracy": 1.0,
+        "mean_log_ratio": 49.999046325683594
+      },
+      {
+        "beta": 0.5,
+        "loss": 4.451583663467318e-06,
+        "reward_diff": 24.999523162841797,
+        "accuracy": 1.0,
+        "mean_log_ratio": 49.999046325683594
+      }
+    ],
+    "final_logits": [
+      [
+        33.665409088134766,
+        -37.84198760986328,
+        -14.386425018310547,
+        -14.298816680908203,
+        34.7196159362793,
+        31.0926570892334
+      ],
+      [
+        40.34817886352539,
+        -33.87540817260742,
+        17.41071128845215,
+        -38.80633544921875,
+        -20.071413040161133,
+        16.01641845703125
+      ],
+      [
+        -35.39921951293945,
+        -30.280513763427734,
+        31.330760955810547,
+        31.31497573852539,
+        -14.04161262512207,
+        32.214927673339844
+      ],
+      [
+        0.06865191459655762,
+        0.49118179082870483,
+        0.38304826617240906,
+        0.20993106067180634,
+        0.3899688720703125,
+        0.28709521889686584
+      ]
+    ]
+  },
+  "assertions": [
+    {
+      "name": "dpo_improves_in_distribution",
+      "expected": "accuracy > 0.80",
+      "actual": "1.000",
+      "passed": true
+    },
+    {
+      "name": "beta_controls_drift",
+      "expected": "beta 0.5 drift < beta 0.05 drift",
+      "actual": "9.149 < 33.048",
+      "passed": true
+    },
+    {
+      "name": "implicit_reward_order_matches",
+      "expected": "DPO margin sign",
+      "actual": "best beta=0.05 train_acc=1.000",
+      "passed": true
+    },
+    {
+      "name": "offline_ood_does_not_improve",
+      "expected": "OOD accuracy change <= 0.05",
+      "actual": "0.500",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 4.893,
+  "figures": [
+    "plots/v04_ch03_dpo_beta.svg"
+  ]
+}

@@ -1,0 +1,19 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+
+The findings of our study highlight the urgent need for robust safety mechanisms in large language model (LLM) chatbots, particularly when deployed in contexts involving youth users. Through a combination of user simulation and psycholinguistic analysis, we have demonstrated that state-of-the-art LLMs can inadvertently generate responses with harmful conversational patterns—ranging from unsafe advice to fostering emotional dependency. Our work contributes a novel benchmark dataset of harmful scenarios and introduces a risk classifier capable of real-time detection and redirection of potentially unsafe dialogues. Furthermore, we propose an evaluation metric for psychological safety, aiming to guide future development and assessment of AI-driven conversational agents.
+
+Despite these advances, several limitations warrant consideration. First, our user simulation framework, while extensive, may not fully capture the diversity and nuance of real-world interactions among youth users. Simulated conversations rely on predefined prompts and scenario structures, which may omit emergent behaviors present in organic human-chatbot exchanges. As such, further validation with actual user studies—including diverse demographic backgrounds and longer-term engagement—remains an important direction for future work.
+
+Second, the annotation process for harmful conversational patterns is inherently subjective, given the complex socio-emotional context in which harm may manifest. While we employed rigorous psycholinguistic criteria and multiple annotators to mitigate bias, there remains potential for disagreement or oversight in labeling nuanced forms of harm. Expanding annotation guidelines and incorporating perspectives from clinical psychology or child welfare experts could improve reliability and comprehensiveness.
+
+Third, our risk classifier is trained primarily on English-language data and may not generalize to other languages or cultural contexts where conversational norms differ significantly. Cross-lingual adaptation and culturally sensitive modeling represent crucial challenges in scaling safety interventions globally.
+
+Additionally, the proposed psychological safety metric, while grounded in established psycholinguistic theory, requires further empirical validation to ensure its robustness across varied chatbot architectures and deployment settings. Future research should examine its correlation with long-term well-being outcomes among youth users and explore its integration into broader AI governance frameworks.
+
+We also acknowledge potential trade-offs between safety interventions and user experience. Aggressive filtering or redirection may inadvertently disrupt legitimate emotional support or stifle nuanced conversation. Balancing safety with empathy and utility remains an open challenge requiring interdisciplinary collaboration.
+
+Lastly, as with any intervention system that monitors user-chatbot interactions, privacy concerns must be addressed transparently. Our approach is designed with minimal data retention; nonetheless, ongoing dialogue with stakeholders—including youth representatives—is essential to align technical safeguards with ethical expectations.
+
+In summary, our work takes an initial but significant step toward understanding and mitigating harmful conversational dynamics in LLM-based systems for youth users. By releasing our codebase at \url{https://github.com/anonymous/Detecting-and-Preventing-Harmful-Conversational-Patterns-in-LLMs}, we hope to foster open science and collaborative progress within the community. Future directions include expanding the benchmark dataset, refining risk detection algorithms through continual learning, validating interventions in real-world deployments, and engaging with interdisciplinary experts to advance both technological and ethical standards for psychologically safe AI communication.

@@ -1,0 +1,47 @@
+{
+    "name": "Dmitry Ivanovich Petrov",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "Yandex",
+            "job_duties": "Developed and optimized backend microservices for the Yandex.Maps platform using Python and Golang. Collaborated with senior engineers to improve API response times by implementing efficient caching strategies. Wrote comprehensive unit and integration tests to ensure code reliability and maintainability. Participated in daily stand-up meetings and contributed ideas during sprint planning sessions. Assisted in the migration of legacy systems to cloud-based infrastructure, documenting processes for future reference."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Data Science Intern",
+            "organization": "Sberbank",
+            "job_duties": "Analyzed large datasets related to customer transactions using Python and SQL, extracting actionable insights for business development. Built machine learning models to predict client churn, increasing retention rates through targeted interventions. Visualized data trends using tools like Tableau, presenting findings to cross-functional teams in clear and concise reports. Automated data preprocessing pipelines, reducing manual workload and improving efficiency. Engaged in weekly mentorship sessions with experienced data scientists, deepening understanding of advanced algorithms."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Moscow Institute of Physics and Technology",
+            "main_courses": [
+                "Algorithms and Data Structures",
+                "Operating Systems",
+                "Database Systems",
+                "Machine Learning",
+                "Computer Networks"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Python",
+        "Golang",
+        "SQL",
+        "Machine Learning",
+        "Data Analysis",
+        "API Development",
+        "Unit Testing",
+        "Cloud Computing",
+        "Team Collaboration",
+        "Problem Solving"
+    ]
+}

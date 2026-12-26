@@ -1,0 +1,80 @@
+{
+    "name": "Haruka Tanaka",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Electrical Engineer",
+            "organization": "Mitsubishi Electric Corporation",
+            "job_duties": "Lead the design and development of power electronics systems for industrial automation solutions. Collaborate with cross-functional teams to integrate new technologies into existing product lines. Conduct failure analysis and troubleshooting for field-deployed electrical equipment, ensuring reliability and safety standards are met. Prepare technical documentation and provide training for junior engineers on advanced circuit design techniques. Participate in customer meetings to gather requirements and deliver tailored engineering solutions."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "position": "Junior Electrical Engineer",
+            "organization": "Panasonic Corporation",
+            "job_duties": "Assisted in the design and testing of embedded systems used in smart home devices. Supported senior engineers in schematic capture, PCB layout, and prototyping processes. Contributed to firmware development and hardware-software integration tasks for new product releases. Coordinated with suppliers to ensure quality components were sourced for manufacturing. Presented findings from system validation tests to project stakeholders and recommended design improvements."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2021,
+            "position": "R&D Intern",
+            "organization": "Toshiba Research & Development Center",
+            "job_duties": "Worked alongside research engineers to develop high-efficiency power converters for renewable energy applications. Performed simulations using MATLAB and SPICE to optimize circuit performance under varying loads. Assisted in laboratory experiments, collecting data on thermal management techniques for semiconductor devices. Documented experimental procedures and results for internal reports. Engaged in weekly team meetings to discuss project milestones and propose innovative solutions."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2020,
+            "position": "Product Development Intern",
+            "organization": "Hitachi High-Tech Corporation",
+            "job_duties": "Participated in the prototyping of sensor modules for industrial automation systems. Supported testing procedures by calibrating instruments and recording measurement data accurately. Collaborated with software engineers to integrate sensor outputs into control algorithms. Prepared technical presentations summarizing test outcomes for the engineering team. Conducted literature reviews to identify emerging trends in sensor technology relevant to ongoing projects."
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2019,
+            "position": "Manufacturing Engineering Intern",
+            "organization": "Sony Semiconductor Manufacturing Corporation",
+            "job_duties": "Assisted process engineers in optimizing assembly line workflows for semiconductor fabrication. Analyzed production data to identify bottlenecks and suggested process improvements. Supported maintenance activities by inspecting equipment and performing routine diagnostics. Generated reports detailing yield rates and defect analysis for management review. Participated in training sessions focused on cleanroom protocols and safety compliance."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2021,
+            "degree": "M.Sc. in Electrical Engineering",
+            "institution": "University of Tokyo",
+            "main_courses": [
+                "Advanced Power Electronics",
+                "Embedded Systems Design",
+                "Digital Signal Processing",
+                "Control Systems Engineering",
+                "Renewable Energy Systems"
+            ]
+        },
+        {
+            "start_year": 2015,
+            "end_year": 2019,
+            "degree": "B.Sc. in Electrical Engineering",
+            "institution": "Osaka University",
+            "main_courses": [
+                "Circuit Theory",
+                "Microelectronics",
+                "Electromagnetics",
+                "Instrumentation & Measurement",
+                "Communication Systems"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Power Electronics Design",
+        "PCB Layout and Schematic Capture",
+        "Embedded Systems Programming (C/C++)",
+        "MATLAB Simulation",
+        "SPICE Circuit Analysis",
+        "Technical Documentation",
+        "Team Collaboration",
+        "Failure Analysis & Troubleshooting",
+        "Project Management"
+    ]
+}

@@ -1,0 +1,26 @@
+
+\section{Discussion and Limitations}
+
+This work introduces a novel framework leveraging large language models (LLMs) for automated hypothesis generation in biological research. By systematically parsing extensive biomedical literature and databases, our approach identifies and ranks potential causal relationships such as gene–disease or protein–pathway interactions. The experimental results demonstrate that LLMs, when appropriately grounded in biological evidence, can produce hypotheses with substantial novelty, plausibility, and literature support. Additionally, we contribute a benchmark for evaluating hypothesis generation quality, which facilitates systematic comparison across different methods.
+
+Our findings suggest that LLM-assisted approaches hold significant promise for accelerating the early stages of scientific discovery. The ability to synthesize knowledge from vast textual corpora enables researchers to uncover non-obvious connections that may otherwise remain hidden. This capability is particularly valuable given the exponential growth of biological data and literature. Moreover, our framework's ranking mechanism ensures that generated hypotheses are not only novel but also biologically plausible and supported by existing evidence, mitigating the risk of generating spurious or irrelevant suggestions.
+
+Despite these strengths, several limitations warrant discussion. First, the reliability of LLM-generated hypotheses fundamentally depends on the quality and coverage of input data. While our framework utilizes state-of-the-art biomedical databases and literature sources, gaps in data or biases in published research can propagate into the generated hypotheses. For instance, underrepresented diseases or pathways may be overlooked due to limited mentions in the literature, potentially skewing hypothesis generation towards well-studied areas.
+
+Second, while LLMs excel at pattern recognition and semantic synthesis, their reasoning capabilities are bounded by their training data and prompt engineering. Although our method incorporates grounding strategies to align LLM outputs with biological evidence, there remains a risk of overfitting to superficial correlations rather than underlying causal mechanisms. This challenge is compounded by the inherent complexity of biological systems, where context-dependent interactions may not be fully captured by text alone.
+
+Third, evaluation of hypothesis quality is intrinsically challenging. Our proposed benchmark addresses this by combining measures of novelty, plausibility, and literature support; however, comprehensive validation ultimately requires expert review or experimental follow-up. Automated metrics may fail to capture subtle scientific nuances or emerging concepts not yet represented in the literature. Furthermore, while our approach demonstrates strong performance on selected case studies, broader generalizability across diverse domains within biology warrants further investigation.
+
+Fourth, scalability remains an issue when processing ever-growing biomedical corpora. Although our framework employs efficient retrieval and ranking techniques, future deployments will need to address computational bottlenecks associated with real-time or large-scale applications. In addition, integration with structured knowledge graphs or ontologies could further enhance both efficiency and interpretability.
+
+Looking ahead, several avenues for future research emerge from this work:
+
+\begin{itemize}
+    \item \textbf{Improved Data Integration}: Expanding input sources beyond text—such as omics datasets or imaging repositories—could enrich hypothesis generation and enable multi-modal reasoning.
+    \item \textbf{Enhanced Grounding Mechanisms}: Developing more robust methods for grounding LLM outputs in experimental evidence or cross-referencing with curated knowledge bases could reduce false positives and improve trustworthiness.
+    \item \textbf{Human-in-the-Loop Systems}: Incorporating expert feedback during hypothesis generation and ranking would facilitate iterative refinement and help calibrate model outputs to domain-specific requirements.
+    \item \textbf{Longitudinal Evaluation}: Assessing the downstream impact of LLM-generated hypotheses on actual experimental discoveries would provide deeper insight into real-world utility.
+    \item \textbf{Ethical Considerations}: As automated systems increasingly influence research directions, careful attention must be paid to issues such as reproducibility, bias mitigation, and transparency.
+\end{itemize}
+
+In summary, our study highlights both the transformative potential and current limitations of LLM-assisted hypothesis generation in biological research. While significant challenges remain—including data bias, reasoning fidelity, evaluation rigor, and scalability—the proposed framework lays foundational groundwork for future advances at the intersection of artificial intelligence and scientific discovery.

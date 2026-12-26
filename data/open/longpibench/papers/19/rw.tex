@@ -1,0 +1,47 @@
+
+\section{Related Work}
+
+This section reviews the literature relevant to multi-user interaction with large language models (LLMs), focusing on three core aspects: (i) social dynamics and collective decision-making in AI-mediated platforms, (ii) group bias formation and fairness in algorithmic systems, and (iii) metrics and evaluation methods for consensus and information diffusion in collaborative environments.
+
+\subsection{Social Dynamics in AI-Mediated Group Interaction}
+
+Research on social dynamics within AI-mediated platforms has predominantly focused on single-user alignment or dyadic human-AI interactions. Recent work has begun to address the complexities arising when multiple users interact with shared AI agents. For instance, \citet{lee2023collaborative} explore how conversational agents can facilitate group collaboration, highlighting challenges such as turn-taking, conflict resolution, and goal alignment among participants. Similarly, \citet{zhang2022multiuser} investigate multi-user dialogue systems, examining coordination mechanisms when users possess divergent intentions.
+
+While these studies illuminate fundamental interaction patterns, they often assume cooperative settings or do not explicitly model adversarial behaviors. In contrast, multi-agent reinforcement learning research (\citealp{foerster2016learning}; \citealp{lowe2017multi}) provides insights into competitive and cooperative dynamics among agents but typically does not consider human-AI mixed groups or the mediation role of LLMs. Our work extends this line of inquiry by simulating both cooperative and adversarial user roles interacting through a common LLM interface, analyzing emergent social phenomena such as coalition formation and negotiation under conflicting objectives.
+
+\subsection{Group Bias Formation and Fairness in Algorithmic Systems}
+
+Algorithmic bias and fairness have received significant attention in the context of recommender systems (\citealp{ekstrand2022fairness}), automated decision-making (\citealp{mehrabi2021survey}), and conversational AI (\citealp{sheng2021societal}). Prior studies demonstrate that group-level interactions can amplify or mitigate individual biases depending on system design (\citealp{saha2020bias}; \citealp{kumar2019groupfair}). For example, \citet{jiang2021deliberation} show that group deliberation mediated by AI can lead to consensus but may also entrench majority opinions, marginalizing minority perspectives.
+
+Recent work has proposed fairness-aware algorithms for collaborative filtering (\citealp{patro2020fairrec}) and multi-party dialogue moderation (\citealp{wang2022fairmoderator}), but few studies directly address how LLMs mediate bias formation across diverse user populations. Our research contributes new metrics for assessing fairness at the group level and investigates how the design of multi-user LLM interfaces influences the propagation or attenuation of bias during collective decision-making processes.
+
+\subsection{Metrics for Consensus Stability and Information Diffusion}
+
+Evaluating collective outcomes in collaborative AI systems requires robust metrics for consensus stability, information diffusion, and group satisfaction. Traditional measures from social choice theory (\citealp{brandt2016handbook})—such as agreement rates, voting power indices, and polarization scores—have been adapted to digital platforms (\citealp{kittur2009crowdsourcing}; \citealp{tan2018crowdconsensus}). In the context of online collaboration tools, researchers have developed metrics for tracking information spread (\citealp{bakshy2012role}), measuring topic convergence (\citealp{kittur2007he}, \citealp{yin2019diffusion}), and detecting echo chambers.
+
+Within multi-agent systems, stability notions such as Nash equilibrium or coalition robustness are frequently employed (\citealp{shoham2008multiagent}). However, these approaches often neglect the linguistic mediation performed by advanced LLMs, which can reframe arguments or synthesize compromise solutions. Some recent works propose dialog-based consensus measures specific to AI-facilitated discussions (\citealp{chiang2023llmconsensus}), but comprehensive frameworks for multi-user LLM platforms remain underdeveloped.
+
+Our study introduces novel metrics tailored to the unique characteristics of LLM-mediated group interaction: consensus stability over iterative rounds, fairness quantified at both individual and subgroup levels, and information diffusion modeled via network analysis of conversational exchanges. These contributions build upon existing evaluation methodologies while addressing gaps in current practice regarding collaborative AI system design.
+
+% References (to be included in your .bib file)
+% lee2023collaborative
+% zhang2022multiuser
+% foerster2016learning
+% lowe2017multi
+% ekstrand2022fairness
+% mehrabi2021survey
+% sheng2021societal
+% saha2020bias
+% kumar2019groupfair
+% jiang2021deliberation
+% patro2020fairrec
+% wang2022fairmoderator
+% brandt2016handbook
+% kittur2009crowdsourcing
+% tan2018crowdconsensus
+% bakshy2012role
+% kittur2007he
+% yin2019diffusion
+% shoham2008multiagent
+% chiang2023llmconsensus
+

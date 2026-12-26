@@ -1,0 +1,32 @@
+
+\section{Related Work}
+
+Temporal reasoning and planning are longstanding challenges in artificial intelligence, with recent advances in large language models (LLMs) prompting renewed interest in their capabilities for such tasks. In this section, we review prior work in four relevant areas: (1) temporal reasoning and scheduling benchmarks, (2) LLMs for reasoning and planning, (3) structured decoding and constraint satisfaction, and (4) hybrid neuro-symbolic approaches.
+
+\subsection{Temporal Reasoning and Scheduling Benchmarks}
+
+Temporal reasoning has been extensively studied in the context of classical AI planning~\cite{ghallab1998representation, fox2003pddl2}. Early benchmarks focused on formal representations such as temporal logic and constraint satisfaction problems~\cite{dechter1991temporal}, often requiring explicit modeling of intervals, deadlines, and dependencies. More recently, datasets have emerged to evaluate systems' abilities to solve scheduling problems expressed in natural language~\cite{zhou2022evaluating}, though these are limited in scale or domain coverage.
+
+The most widely used datasets for temporal reasoning are typically designed for symbolic solvers or rule-based systems~\cite{allen1983maintaining}. For example, the Meeting Scheduling Problem~\cite{xu2016meeting} provides a set of constraints to be satisfied by an agent, but is not formulated in natural language. Datasets focusing on time-sensitive question answering, such as TempEval~\cite{uzzaman2013semeval}, assess extraction of temporal expressions rather than holistic scheduling or planning. Recent works have begun to explore more complex scheduling scenarios~\cite{min2023recent}, but a comprehensive benchmark that targets LLMs' ability to reason over natural-language temporal constraints remains lacking.
+
+\subsection{LLMs for Reasoning and Planning}
+
+Large language models have demonstrated impressive zero-shot and few-shot capabilities on a variety of reasoning tasks~\cite{brown2020language, wei2022chain}. Chain-of-thought prompting~\cite{kojima2022large} has been shown to improve performance on multi-step inference, including mathematical and commonsense reasoning. However, studies focusing specifically on temporal reasoning remain sparse. Some works investigate LLMs' abilities to answer questions about dates or event sequences~\cite{qin2023large}, but few address more complex scheduling or constraint satisfaction tasks.
+
+Recent research has evaluated LLMs on logical reasoning and planning tasks~\cite{huang2022large}, showing that while models can follow simple instructions, they often struggle with maintaining consistency across multiple constraints or steps. The limitations of LLMs in handling temporal dependencies have been highlighted in analyses of failure modes such as hallucinated events or inconsistent schedules~\cite{zhang2023temporal}. These findings motivate the need for targeted benchmarks and systematic evaluation of temporal consistency in LLM outputs.
+
+\subsection{Structured Decoding and Constraint Satisfaction}
+
+To address the limitations of LLMs in producing temporally consistent outputs, several approaches have incorporated structured decoding mechanisms or post-hoc constraint checking. Methods such as constrained beam search~\cite{hokamp2017lexically} and guided generation~\cite{lu2021neurologic} enable models to respect predefined rules during output generation. In the context of planning and scheduling, structured decoding has been applied to enforce validity of action sequences or schedules~\cite{xie2023constraint}.
+
+Constraint satisfaction techniques have also been integrated with neural models to improve reliability on tasks involving multiple requirements~\cite{kumar2019neural}. Hybrid approaches combine neural generation with symbolic verification modules that check for consistency with temporal constraints~\cite{li2022hybrid}. While these methods have shown promise in controlled settings, their application to open-ended natural-language scheduling problems is still emerging. Our work extends this line of research by evaluating both baseline LLMs and enhanced approaches using structured decoding within the domain of natural-language temporal reasoning.
+
+\subsection{Hybrid Neuro-Symbolic Approaches}
+
+Hybrid neuro-symbolic systems aim to combine the flexibility of neural networks with the rigor of symbolic reasoning engines~\cite{garcez2019neurosymbolic}. In the context of planning and scheduling, several works propose architectures where LLMs generate candidate solutions which are then refined or validated by external solvers~\cite{santoro2021symbolic}. Such frameworks have been applied to classical planning domains~\cite{silver2022hybrid}, as well as more recent efforts targeting natural-language interfaces for planners~\cite{kaza2024llmplan}.
+
+These hybrid models often outperform purely neural approaches on tasks requiring strict adherence to logical or temporal constraints. However, integration challenges remain, particularly regarding efficient communication between neural generators and symbolic modules. Recent advances have explored end-to-end training strategies~\cite{yang2022neural}, but most existing evaluations focus on synthetic data or restricted problem settings. Our work contributes a natural-language benchmark that enables robust evaluation of both standalone LLMs and hybrid approaches on realistic temporal reasoning tasks.
+
+\vspace{1em}
+In summary, while prior research has explored aspects of temporal reasoning, constraint satisfaction, and hybrid neuro-symbolic systems, there remains a gap in systematically benchmarking LLMs' abilities to handle natural-language scheduling problems with complex temporal dependencies. Our study addresses this gap by providing a structured evaluation framework, analysis of model failure modes, and investigation into improved decoding strategies for temporal consistency.
+

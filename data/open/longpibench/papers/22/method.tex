@@ -1,0 +1,73 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+Our study aims to systematically quantify and analyze the phenomenon of \emph{knowledge decay} in Large Language Models (LLMs), defined as the degradation of model accuracy on factual queries as real-world knowledge evolves after model training. To achieve this, we introduce a novel temporal benchmarking framework that: (1) constructs a diverse, time-stamped dataset of factual questions spanning multiple domains and time periods; (2) evaluates LLMs of varying training cut-off dates on these temporally anchored questions; (3) measures the rate and nature of knowledge decay as a function of temporal distance between model training and query timestamp; and (4) investigates mitigation strategies, including online fine-tuning and retrieval-augmented generation, to address knowledge staleness. This section details our data construction process, experimental design, evaluation metrics, and update mechanisms.
+
+\subsection{Temporal Benchmark Dataset Construction}
+
+To enable robust measurement of knowledge decay, we curate a longitudinal benchmark dataset comprising factual question-answer pairs annotated with precise timestamps reflecting when each fact became true or relevant. Our dataset construction proceeds as follows:
+
+\paragraph{Domain Selection.}
+We select a representative set of domains where factual information is subject to frequent updates, including but not limited to: current events, sports, science, technology, politics, entertainment, and economics. This diversity ensures comprehensive coverage of both rapidly changing and relatively stable knowledge areas.
+
+\paragraph{Data Sources and Extraction.}
+For each domain, we aggregate data from high-quality, time-stamped sources such as Wikipedia edit histories, Wikidata change logs, news archives (e.g., Reuters, The New York Times), official databases (e.g., sports results from governing bodies), and scientific publication repositories. We employ automated scripts to extract candidate facts along with their first appearance date or last verified update.
+
+\paragraph{Question Generation.}
+Using a combination of rule-based templates and human annotators, we convert extracted facts into natural language questions (e.g., ``Who won the Nobel Prize in Physics in 2022?''). Each question is paired with its corresponding answer(s) and an associated timestamp $t_q$ denoting when the fact became valid.
+
+\paragraph{Quality Control.}
+To ensure accuracy and temporal validity, we conduct manual verification on a stratified sample of the dataset. Annotators confirm that each question is unambiguous, grounded in a verifiable fact, and that the timestamp accurately reflects when the information became correct or widely known.
+
+\paragraph{Dataset Statistics.}
+The resulting benchmark comprises over 10,000 question-answer pairs spanning January 2018 to December 2023. Each entry includes metadata specifying domain, source provenance, timestamp $t_q$, and answer(s).
+
+\subsection{Model Selection and Evaluation Protocol}
+
+We evaluate multiple LLMs with varying training data cut-off dates ($t_m$), including both open-source models (e.g., Llama-2-Chat) and commercial APIs (e.g., GPT-3.5/4). For each model, we conduct the following procedure:
+
+\paragraph{Temporal Matching.}
+Given a model with training cut-off $t_m$, we partition test questions by their timestamps $t_q$ relative to $t_m$. We define three regimes:
+\begin{itemize}
+    \item \textbf{Pre-cutoff}: $t_q < t_m$ (fact known at train time)
+    \item \textbf{Near-cutoff}: $|t_q - t_m| < \delta$ for small $\delta$ (fact emerging around train time)
+    \item \textbf{Post-cutoff}: $t_q > t_m$ (fact unknown at train time)
+\end{itemize}
+This allows us to measure not only decay but also recency bias or extrapolation.
+
+\paragraph{Prompting Strategy.}
+Questions are posed to models using standardized prompts designed to minimize prompt-induced variance. For chat-based models, system messages instruct the model to provide concise factual answers without hedging.
+
+\paragraph{Response Collection and Scoring.}
+Model outputs are compared against ground-truth answers using both exact match and semantic similarity metrics (e.g., BLEU, ROUGE-L). For multi-answer or open-ended responses, we employ BERTScore~\cite{zhang2019bertscore} for nuanced evaluation. Ambiguous cases are adjudicated via human raters.
+
+\subsection{Measuring Knowledge Decay}
+
+We define \emph{knowledge decay} as the decrease in accuracy ($A$) as a function of $\Delta t = t_q - t_m$. For each bin of $\Delta t$, we compute aggregate accuracy across all questions:
+\[
+A(\Delta t) = \frac{\text{\# correct responses for } \Delta t}{\text{\# total questions for } \Delta t}
+\]
+We visualize $A(\Delta t)$ curves for each model to characterize temporal robustness. Additionally, we analyze decay rates by domain to identify areas most susceptible to staleness.
+
+\subsection{Mitigation Strategies}
+
+To investigate methods for reducing knowledge decay, we implement two intervention approaches:
+
+\paragraph{Online Fine-Tuning.}
+For selected models where weights are accessible, we perform continual fine-tuning on newly available facts post-$t_m$. We randomly sample recent QA pairs from our benchmark as additional training data and evaluate updated models using held-out test sets.
+
+\paragraph{Retrieval-Augmented Generation (RAG).}
+We augment base LLMs with external retrieval modules linked to up-to-date document stores containing relevant facts up to $t_q$. During inference, retrieved passages are provided as context alongside the original prompt.
+
+For both interventions, we measure improvements in post-cutoff accuracy ($A(\Delta t > 0)$) compared to unmodified baselines.
+
+\subsection{Statistical Analysis}
+
+We report mean accuracy and confidence intervals via bootstrapping across all temporal bins. Statistical significance between baseline and intervention models is assessed using paired permutation tests ($p < 0.05$). We further conduct ablation studies examining sensitivity to domain distribution and prompt phrasing.
+
+\subsection{Ethical Considerations}
+
+All data sources used are publicly available or licensed for research purposes. No personally identifiable information is included in our dataset. Human annotation was performed under institutional ethical guidelines.
+

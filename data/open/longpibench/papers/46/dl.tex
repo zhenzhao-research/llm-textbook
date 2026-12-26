@@ -1,0 +1,33 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+This work introduces a novel framework for exoplanet detection that synergistically combines deep learning architectures with large language model (LLM)-based reasoning pipelines, leveraging multimodal astronomical data. By integrating light curves, spectral data, and unstructured observation notes, our approach aims to enhance both the accuracy and interpretability of candidate exoplanet identification. The results presented demonstrate that multimodal fusion significantly reduces false positives compared to unimodal baselines and yields predictions accompanied by interpretable rationales.
+
+A key takeaway is the effectiveness of combining structured (numerical) and unstructured (textual) data streams in astronomical analysis. While previous methods have primarily focused on either photometric time series or spectroscopic features in isolation, our system capitalizes on contextual information contained within human-generated observation notes. The LLM component parses these notes, identifies relevant events (e.g., instrumental artifacts, weather conditions), and incorporates this knowledge into the candidate selection process. This hybrid AI-human workflow not only improves reliability but also supports transparent scientific discovery by providing annotated explanations for each decision.
+
+Another significant contribution is the release of an annotated benchmark dataset tailored for explainable exoplanet detection. This resource consists of curated examples with ground-truth labels and expert-verified explanations, enabling rigorous evaluation of future models on interpretability as well as classification performance. We anticipate that this benchmark will facilitate further research in explainable AI (XAI) for astronomy, fostering reproducibility and methodological transparency.
+
+The hybrid workflow proposed—where AI systems flag candidates and domain experts validate findings with rich context—demonstrates promising potential for accelerating astronomical discovery. Our user study indicates that astronomers can efficiently review AI-generated candidates when supplied with concise, LLM-generated rationales, suggesting a practical path toward collaborative science augmented by artificial intelligence.
+
+\subsection{Limitations}
+
+Despite its strengths, our approach has several limitations that warrant discussion. First, while multimodal integration improves detection performance in our experiments, generalization across diverse telescopes and observational campaigns remains an open challenge. The current models are trained and evaluated primarily on datasets from specific instruments; adaptation to new sources may require retraining or fine-tuning due to variations in noise characteristics and data formats.
+
+Second, the LLM-based reasoning pipeline relies heavily on the quality and completeness of observation notes. In practice, such documentation may be inconsistent or sparse, potentially limiting the system’s ability to disambiguate ambiguous signals or correct for confounding factors. Moreover, the interpretability of model outputs hinges on the capabilities of the underlying LLMs; while state-of-the-art models perform well on typical cases, they may struggle with domain-specific jargon or subtle contextual cues unique to astronomy.
+
+Third, our annotated benchmark dataset, while comprehensive within its scope, is limited in scale relative to the vast volume of astronomical observations available globally. Assembling larger and more diverse datasets with high-quality annotations will be crucial for robust evaluation and deployment in operational settings.
+
+Fourth, although our hybrid workflow streamlines candidate validation, it introduces dependencies on expert review that may not scale efficiently as data volumes grow. Automating aspects of expert feedback collection or developing active learning schemes could help address this bottleneck in future iterations.
+
+Finally, ethical considerations regarding human-AI collaboration in scientific discovery should be further explored. Ensuring accountability, mitigating biases introduced by both AI systems and human annotators, and maintaining transparency throughout the workflow remain important challenges.
+
+\subsection{Future Directions}
+
+Building upon these findings, several avenues for future research are apparent. Extending multimodal fusion techniques to incorporate additional data types—such as imaging or astrometric measurements—may yield further improvements in exoplanet characterization. Enhancing LLMs with domain-adaptive training or incorporating external knowledge bases could bolster their reasoning capabilities in specialized scientific contexts.
+
+Scaling up the benchmark dataset through community-driven annotation efforts will facilitate broader adoption and enable benchmarking against emerging models. Investigating methods for uncertainty quantification and bias mitigation within both deep learning architectures and LLMs will be critical for trustworthy deployment in high-stakes scientific applications.
+
+Lastly, exploring automated mechanisms for integrating expert feedback—such as interactive model refinement or continual learning paradigms—can help realize scalable hybrid workflows suitable for next-generation astronomical surveys.
+

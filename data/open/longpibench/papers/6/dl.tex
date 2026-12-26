@@ -1,0 +1,41 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Findings and Implications}
+
+This work presents a novel energy-aware framework for large language model (LLM) serving that adaptively selects compression levels, precision settings, and cloud-edge routing strategies based on user intent and latency constraints. Our results demonstrate that such adaptive mechanisms can substantially reduce energy consumption while maintaining competitive accuracy and user satisfaction compared to static deployment approaches. Specifically, our proposed Energy-Per-Response (EPR) metric enables systematic quantification of the trade-offs between inference quality and sustainability. The open workload trace dataset introduced in this paper further supports reproducible research and benchmarking for future studies in green AI.
+
+The experiments highlight several key takeaways. First, dynamic adaptation at inference time—rather than relying solely on offline model distillation or pruning—yields significant gains in energy efficiency without uniformly sacrificing accuracy across all queries. By leveraging user intent prediction and workload profiling, our framework can make context-sensitive decisions about model size, quantization, or offloading computations to edge devices versus cloud servers. This flexibility is crucial given the heterogeneous nature of real-world LLM applications, where latency tolerance and quality-of-service expectations vary widely across users and tasks.
+
+Second, our results indicate that EPR serves as a more actionable metric for sustainable AI deployment than aggregate power consumption or FLOPs alone. By normalizing energy use to individual responses and correlating it with user satisfaction scores, EPR provides a fine-grained view of operational efficiency that is directly relevant to service providers. This aligns with the emerging consensus that responsible AI requires holistic evaluation encompassing environmental impact as well as traditional performance metrics.
+
+Finally, the release of our open dataset comprising annotated workload traces enables the broader research community to explore new scheduling algorithms, optimization objectives, or hardware-software co-designs under realistic usage patterns. We anticipate that this resource will catalyze further advances in efficient LLM deployment.
+
+\subsection{Limitations}
+
+Despite these contributions, several limitations warrant discussion. 
+
+First, our adaptive framework assumes access to accurate predictions of user intent and latency constraints, which may not always be available in practice. While we employ state-of-the-art intent classifiers and simulate a range of user profiles in our experiments, real-world deployments could face noisy or adversarial inputs that degrade adaptation quality. Future work should investigate robust estimation techniques or online learning methods that dynamically recalibrate adaptation policies in response to feedback.
+
+Second, our experimental evaluation focuses primarily on transformer-based LLMs deployed across typical cloud and edge hardware configurations. The generalizability of our findings to other architectures (e.g., retrieval-augmented models), modalities (e.g., vision-language tasks), or emerging hardware accelerators remains an open question. Additionally, the selection of model compression techniques (quantization, pruning) is limited by current toolchain support; integrating more advanced compression methods or co-designing hardware-aware adaptation strategies could yield further improvements.
+
+Third, while the EPR metric captures energy use per response relative to accuracy and satisfaction, it does not account for upstream training costs or embodied carbon associated with infrastructure manufacture. As such, our analysis may underestimate the full lifecycle environmental impact of LLM services. Comprehensive sustainability assessments should incorporate end-to-end considerations spanning data collection, model training, deployment, and eventual decommissioning.
+
+Fourth, our user satisfaction measurements rely on simulated ratings based on response accuracy and latency rather than direct human feedback at scale. Although this approach allows controlled experimentation across diverse scenarios, it may overlook nuanced aspects of user experience such as trustworthiness or perceived responsiveness. Future studies should conduct large-scale user studies to validate whether EPR optimizations translate into tangible improvements in real-world satisfaction.
+
+Finally, while our dataset reflects realistic query distributions derived from public benchmarks and anonymized usage logs, it may not capture all forms of temporal variability or burstiness observed in production workloads. Further efforts are needed to curate larger and more diverse datasets representing different domains (e.g., healthcare, finance) and geographies.
+
+\subsection{Future Directions}
+
+Building on these findings, several promising research avenues emerge:
+
+\begin{itemize}
+    \item \textbf{Personalized Adaptation:} Extending the framework to support per-user or per-session adaptation could further improve efficiency by tailoring resource allocation to individual preferences or historical behaviors.
+    \item \textbf{Multi-Objective Optimization:} Incorporating additional objectives such as fairness, robustness to adversarial inputs, or privacy preservation within the adaptation policy design.
+    \item \textbf{Integration with Scheduling Systems:} Exploring joint optimization of LLM serving with broader cloud resource schedulers or edge orchestrators to maximize global energy savings.
+    \item \textbf{Cross-Modal Applications:} Adapting the proposed methods for multi-modal LLMs serving tasks involving text, images, audio, or structured data.
+    \item \textbf{Lifecycle Sustainability Analysis:} Developing comprehensive tools for assessing the cradle-to-grave environmental footprint of AI services beyond inference.
+    \item \textbf{Real-World Deployment Studies:} Partnering with industry stakeholders to evaluate system performance and sustainability impacts at scale under live traffic conditions.
+\end{itemize}
+
+In conclusion, this paper underscores the importance of energy-aware adaptation for sustainable AI deployment. By systematically quantifying trade-offs between efficiency and utility using EPR and providing open resources for benchmarking, we hope to inspire continued progress toward greener large-scale language model services.

@@ -1,0 +1,60 @@
+{
+    "name": "Liang Chen",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Mathematics Research Intern",
+            "organization": "Shanghai Institute of Mathematics",
+            "job_duties": "Conducted literature review on recent advances in algebraic topology, summarizing key findings for the research group. Assisted senior researchers in preparing mathematical models for ongoing projects related to homological algebra. Developed and implemented Python scripts to automate calculations for large datasets, increasing workflow efficiency. Presented preliminary results in weekly seminars, receiving constructive feedback from peers and supervisors. Collaborated with team members to write technical reports and documentation, ensuring clarity and accuracy for future reference."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2022,
+            "end_year": 2024,
+            "degree": "M.Sc. in Mathematics",
+            "institution": "Fudan University",
+            "main_courses": [
+                "Algebraic Topology",
+                "Advanced Linear Algebra",
+                "Numerical Analysis",
+                "Differential Geometry",
+                "Research Methods in Mathematics"
+            ]
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2022,
+            "degree": "B.Sc. in Mathematics",
+            "institution": "East China Normal University",
+            "main_courses": [
+                "Calculus I-IV",
+                "Abstract Algebra",
+                "Probability Theory",
+                "Mathematical Logic",
+                "Complex Analysis"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2024,
+            "paper_title": "Computational Approaches to Persistent Homology in Large Data Sets",
+            "venue": "Journal of Mathematical Data Science"
+        },
+        {
+            "year": 2023,
+            "paper_title": "Applications of Algebraic Topology in Network Analysis",
+            "venue": "Proceedings of the Chinese Mathematical Society"
+        }
+    ],
+    "skills": [
+        "Mathematical Modeling",
+        "Python Programming",
+        "LaTeX Typesetting",
+        "Data Analysis",
+        "Algebraic Topology",
+        "Scientific Communication"
+    ]
+}

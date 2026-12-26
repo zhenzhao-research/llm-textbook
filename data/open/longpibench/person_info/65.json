@@ -1,0 +1,78 @@
+{
+    "name": "Lukas Schneider",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "SAP SE",
+            "job_duties": "Developed and maintained microservices using Java and Spring Boot for internal cloud solutions. Collaborated with cross-functional teams to design RESTful APIs that improved data integration efficiency by 30%. Implemented automated testing frameworks, increasing code reliability and reducing manual QA time. Participated in daily agile stand-ups and contributed to sprint planning and retrospectives. Presented a demo of my internship project to senior engineers, receiving positive feedback for scalability and maintainability."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Machine Learning Intern",
+            "organization": "Bosch GmbH",
+            "job_duties": "Researched and developed machine learning models for predictive maintenance in industrial IoT applications. Preprocessed large datasets using Python libraries such as Pandas and Scikit-learn to enhance model accuracy. Assisted in hyperparameter tuning and feature selection, resulting in a 15% improvement in prediction performance. Documented findings and collaborated with data scientists on integrating models into production environments. Delivered a technical report summarizing the results and recommendations for further development."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Web Development Intern",
+            "organization": "Deutsche Telekom AG",
+            "job_duties": "Supported the front-end development team by building responsive UI components using React.js and TypeScript. Optimized website performance by implementing lazy loading and code splitting techniques, reducing initial load times by 40%. Worked closely with UX designers to improve accessibility features according to WCAG standards. Conducted user acceptance testing and resolved reported bugs before deployment. Contributed to documentation of the web application\u2019s architecture for future reference."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2020,
+            "end_year": 2023,
+            "degree": "M.Sc. in Computer Science",
+            "institution": "Technische Universit\u00e4t M\u00fcnchen",
+            "main_courses": [
+                "Machine Learning",
+                "Distributed Systems",
+                "Advanced Algorithms",
+                "Data Mining",
+                "Cloud Computing"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2020,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Universit\u00e4t Stuttgart",
+            "main_courses": [
+                "Programming Paradigms",
+                "Database Systems",
+                "Operating Systems",
+                "Software Engineering",
+                "Computer Networks"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Efficient Data Integration Using Microservices Architecture",
+            "venue": "International Conference on Software Engineering (ICSE)"
+        },
+        {
+            "year": 2022,
+            "paper_title": "Predictive Maintenance with Machine Learning: A Case Study in Industrial IoT",
+            "venue": "European Symposium on Artificial Intelligence (ESAI)"
+        }
+    ],
+    "skills": [
+        "Java",
+        "Python",
+        "React.js",
+        "Spring Boot",
+        "Machine Learning",
+        "Data Analysis",
+        "Agile Methodologies",
+        "RESTful API Design",
+        "Cloud Computing",
+        "Team Collaboration"
+    ]
+}

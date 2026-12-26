@@ -1,0 +1,50 @@
+
+\section{Methodology}
+
+In this section, we describe our proposed pipeline for automating climate model calibration using machine learning surrogates. Our methodology is designed to emulate computationally expensive Earth system model (ESM) simulations and facilitate efficient parameter calibration against observed climate data. The pipeline integrates deep neural surrogate modeling, uncertainty quantification, and automated optimization. We first provide an overview of the approach, followed by detailed descriptions of each component.
+
+\subsection{Overview}
+
+The core idea of our method is to replace repeated expensive ESM runs with a fast, accurate surrogate model that approximates the simulator's outputs given input parameters. This surrogate enables rapid exploration of the parameter space during calibration, while uncertainty quantification ensures reliability in the surrogate's predictions. The overall workflow consists of three main stages: (1) data generation via targeted ESM simulations; (2) training of deep learning surrogates with uncertainty estimation; and (3) automated calibration of model parameters to observed data using the surrogate in an optimization loop.
+
+\subsection{Data Generation}
+
+To construct a representative training dataset for the surrogate, we perform a series of controlled ESM runs across the parameter space of interest. Let $\mathbf{\theta} \in \mathbb{R}^d$ denote the set of $d$ tunable model parameters (e.g., aerosol forcing strength, ocean mixing coefficients). For each sampled $\mathbf{\theta}_i$, we execute the full ESM simulation to obtain output fields $\mathbf{y}_i$ corresponding to key climate variables (e.g., global mean surface temperature, precipitation patterns).
+
+We employ Latin Hypercube Sampling (LHS) or Sobol sequence sampling to efficiently cover the multidimensional parameter space and ensure diversity in the training set. The final dataset $\mathcal{D} = \{ (\mathbf{\theta}_i, \mathbf{y}_i) \}_{i=1}^N$ comprises $N$ pairs of input parameters and simulator outputs. To enhance generalizability, we include multiple initial condition ensembles and perturbed physics configurations where feasible.
+
+For observational targets, we collect relevant reanalysis datasets and instrumental records aligned with the ESM output variables, ensuring temporal and spatial consistency for calibration.
+
+\subsection{Deep Surrogate Modeling}
+
+We design a deep neural network-based surrogate $f_\phi: \mathbb{R}^d \rightarrow \mathbb{R}^m$, parameterized by weights $\phi$, which maps input model parameters $\mathbf{\theta}$ to predicted climate outputs $\hat{\mathbf{y}}$. The architecture selection is informed by the dimensionality and structure of the outputs; for scalar global metrics, fully connected networks suffice, while spatiotemporal fields motivate convolutional or recurrent architectures.
+
+The surrogate is trained on $\mathcal{D}$ to minimize a loss function that combines prediction error and uncertainty calibration:
+\begin{equation}
+    \mathcal{L}(\phi) = \frac{1}{N}\sum_{i=1}^N \left( || f_\phi(\mathbf{\theta}_i) - \mathbf{y}_i ||_2^2 + \lambda\,\text{KL}(q_\phi(\cdot|\mathbf{\theta}_i)\,\|\,p(\cdot|\mathbf{\theta}_i)) \right)
+\end{equation}
+where $q_\phi$ denotes the predictive distribution produced by the network (e.g., via Monte Carlo dropout or ensemble methods), $p$ is a target distribution based on empirical residuals, and $\lambda$ controls regularization strength.
+
+For uncertainty quantification, we implement Bayesian neural network techniques or deep ensembles to estimate predictive variance. This allows us to identify regions in parameter space where the surrogate is less confident and prioritize additional ESM runs if needed.
+
+\subsection{Automated Calibration via Optimization}
+
+With a trained surrogate $f_\phi$, we frame parameter calibration as an optimization problem: find $\mathbf{\theta}^*$ such that $f_\phi(\mathbf{\theta}^*)$ best matches observed climate data $\mathbf{y}_{obs}$. Formally,
+\begin{equation}
+    \mathbf{\theta}^* = \arg\min_{\mathbf{\theta}}\,\, || f_\phi(\mathbf{\theta}) - \mathbf{y}_{obs} ||_2^2 + \beta\,U_\phi(\mathbf{\theta})
+\end{equation}
+where $U_\phi(\mathbf{\theta})$ quantifies surrogate uncertainty at $\mathbf{\theta}$, and $\beta$ penalizes solutions in low-confidence regions.
+
+We use gradient-based optimizers when $f_\phi$ is differentiable with respect to inputs; otherwise, black-box methods such as Bayesian optimization are employed. During optimization, if candidate solutions fall outside well-sampled regions or yield high predictive uncertainty, adaptive retraining is triggered: new ESM runs are conducted at these locations to update $\mathcal{D}$ and refine $f_\phi$. This active learning loop ensures robust calibration even in initially underexplored areas.
+
+\subsection{Evaluation Protocol}
+
+To assess surrogate accuracy and calibration performance, we reserve a held-out test set from $\mathcal{D}$ and evaluate root mean square error (RMSE), bias metrics, and coverage probability for uncertainty intervals. Calibration quality is further evaluated by comparing optimized parameter sets against those obtained by traditional methods (e.g., Markov Chain Monte Carlo with direct ESM evaluation).
+
+For computational efficiency analysis, we report wall-clock time reduction relative to baseline grid search or MCMC approaches using full ESM simulations. Sensitivity analyses examine robustness to dataset size, surrogate architecture choices, and different observational constraints.
+
+\subsection{Implementation Details}
+
+All experiments utilize [specify ESM name/version] for simulation data generation. Surrogate models are implemented in PyTorch/TensorFlow [specify version], with hyperparameters tuned via grid search on validation loss. Optimization procedures employ Adam/Bayesian Optimization as appropriate. Observational datasets used include [list major sources], preprocessed for consistency with simulation outputs.
+
+Overall, our methodology provides a scalable framework for accelerating climate model calibration through AI-driven surrogates with principled uncertainty estimation.

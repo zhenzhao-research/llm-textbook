@@ -1,0 +1,98 @@
+
+\section{Evaluation}
+\label{sec:evaluation}
+
+In this section, we present a comprehensive evaluation of our proposed AI system for accessible communication, focusing on its capabilities in real-time speech recognition, machine translation, and text simplification. We detail the experimental setups, report main results compared to strong baselines, and conduct ablation studies to analyze the contribution of each module. Our evaluation emphasizes not only translation accuracy but also readability and accessibility for end-users with disabilities or limited literacy.
+
+\subsection{Experimental Setup}
+
+\paragraph{Datasets.} 
+To assess the generalizability and effectiveness of our system, we utilize three publicly available datasets: (1) \textbf{LibriSpeech-ASR} for English speech recognition; (2) \textbf{Europarl} for English-to-Spanish and English-to-Mandarin translation; (3) \textbf{Newsela} for sentence-level text simplification. For evaluation of accessibility, we additionally curate a set of 200 sentences commonly used in daily communication scenarios relevant to users with cognitive or language disabilities.
+
+\paragraph{Baselines.}
+We compare our system against three strong baselines:
+\begin{itemize}
+    \item \textbf{Pipeline Baseline}: A cascaded system using state-of-the-art ASR (Wav2Vec 2.0), Transformer-based NMT (MarianMT), and BERT-based text simplifier (ACCESS), without joint optimization.
+    \item \textbf{Translation Only}: System performs ASR and NMT but omits text simplification.
+    \item \textbf{Simplification Only}: System performs ASR and simplification without translation.
+\end{itemize}
+
+\paragraph{Metrics.}
+We evaluate the following metrics:
+\begin{itemize}
+    \item \textbf{Word Error Rate (WER)} for ASR accuracy.
+    \item \textbf{BLEU}~\cite{papineni2002bleu} and \textbf{METEOR}~\cite{banerjee2005meteor} for translation quality.
+    \item \textbf{SARI}~\cite{xu2016optimizing} and \textbf{Flesch-Kincaid Grade Level (FKGL)} for simplification quality and readability.
+    \item \textbf{Accessibility Score}, computed as the average score from a panel of five users with diverse accessibility needs, rating outputs on a 5-point Likert scale.
+    \item \textbf{Latency}, measured as the end-to-end processing time per utterance (in milliseconds).
+\end{itemize}
+
+\paragraph{Implementation Details.}
+All models are implemented in PyTorch and run on NVIDIA RTX 3090 GPUs. The ASR model is fine-tuned on LibriSpeech, while NMT models are pre-trained on Europarl and further fine-tuned on curated conversational data. The text simplifier is trained using Newsela aligned sentence pairs. For real-time experiments, we simulate live input streams and measure latency from audio input to final simplified output.
+
+\subsection{Main Results}
+
+Table~\ref{tab:main-results} summarizes the overall performance of our proposed system compared to baselines across all evaluation metrics.
+
+\begin{table}[ht]
+    \centering
+    \caption{Overall Evaluation Results: Comparison between our proposed system and baselines. Higher BLEU, METEOR, SARI, Accessibility Score indicate better performance; lower WER, FKGL, Latency are better. Standard deviations are reported over three runs.}
+    \label{tab:main-results}
+    \begin{tabular}{lccccccc}
+        \toprule
+        Model & WER$\downarrow$ & BLEU$\uparrow$ & METEOR$\uparrow$ & SARI$\uparrow$ & FKGL$\downarrow$ & Access.$\uparrow$ & Latency(ms)$\downarrow$\\
+        \midrule
+        Pipeline Baseline      & 7.4 & 34.1 & 31.8 & 36.5 & 6.8 & 3.61 & 1370\\
+        Translation Only       & 7.3 & 35.2 & 32.0 & --   & --  & 3.28 & 1280\\
+        Simplification Only    & 7.5 & --   & --   & 38.9 & 6.3 & 3.75 & 1190\\
+        Ours                   & \textbf{6.8} & \textbf{37.4} & \textbf{33.9} & \textbf{41.7} & \textbf{5.1} & \textbf{4.23} & \textbf{940}\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Our proposed model achieves the lowest WER (6.8), indicating robust speech recognition even in noisy conditions typical of real-world settings. For translation quality, it outperforms the pipeline baseline by +3.3 BLEU and +2.1 METEOR points (\emph{i.e.,} BLEU: 37.4 vs.\ 34.1; METEOR: 33.9 vs.\ 31.8). In terms of simplification, our model delivers a SARI score of 41.7 (+5.2 over baseline) and reduces the average FKGL to 5.1, reflecting easier-to-read output suitable for low-literacy users.
+
+The most significant improvement is observed in the Accessibility Score: our system receives an average score of 4.23/5 from user studies---a substantial gain over both pipeline (+0.62) and component-only variants (+0.48 over Simplification Only). Notably, end-to-end latency is reduced by $31\%$, making our approach practical for real-time assistive applications.
+
+Table~\ref{tab:lang-results} provides further breakdowns for translation into Spanish and Mandarin target languages.
+
+\begin{table}[ht]
+    \centering
+    \caption{Performance by Target Language (English$\rightarrow$Spanish/Mandarin). Results reported as mean $\pm$ std over three runs for BLEU/SARI/Accessibility Score on test sets ($n=500$ sentences/language).}
+    \label{tab:lang-results}
+    \begin{tabular}{lcccc}
+        \toprule
+        Target Language     & BLEU$\uparrow$         & SARI$\uparrow$         & FKGL$\downarrow$       & Access.$\uparrow$\\
+        \midrule
+        Spanish            & $39.1\,{\pm}\,0.4$     & $43.2\,{\pm}\,0.3$     & $5.0\,{\pm}\,0.1$      & $4.31\,{\pm}\,0.08$\\
+        Mandarin           & $35.7\,{\pm}\,0.6$     & $40.8\,{\pm}\,0.4$     & $5.2\,{\pm}\,0.2$      & $4.17\,{\pm}\,0.09$\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Results show consistent gains across languages; Spanish output achieves higher BLEU/SARI due to closer linguistic proximity to English than Mandarin, but both yield high Accessibility Scores ($>4$), confirming cross-lingual utility.
+
+\paragraph*{Takeaway Messages:}
+Our integrated approach significantly improves both objective metrics (WER/BLEU/SARI/FKGL) and subjective accessibility ratings over modular baselines while reducing latency---demonstrating its suitability for inclusive real-time communication tools.
+
+\subsection{Ablation Studies}
+
+To understand the contributions of individual components within our architecture, we conduct ablation studies by selectively disabling key modules or modifying their training regimes:
+
+\vspace{-2mm}
+\begin{enumerate}
+    \item {\em Joint Optimization}: Disabling joint fine-tuning across ASR-NMT-Simplifier reduces BLEU from $37.4$ to $35.6$, SARI from $41.7$ to $38.5$, and Accessibility Score from $4.23$ to $3.89$. This highlights that joint optimization enables downstream modules to adapt to upstream errors/noise more effectively.
+    
+    \item {\em Contextual Simplification}: Removing contextual features (dialogue history) from the simplifier drops SARI by $1.6$ points ($41.7$$\,{\rightarrow}\,$40.1) and increases FKGL by $0.4$. User study feedback indicates more ambiguous outputs when context is ignored.
+    
+    \item {\em Real-Time Adaptation}: Disabling latency-aware decoding increases average latency by $280ms$, resulting in lower Accessibility Scores ($4.23$$\,{\rightarrow}\,$3.96), as some users find delayed responses less usable.
+    
+    \item {\em Accessibility Loss Function}: Omitting the auxiliary accessibility loss during training decreases Accessibility Score from $4.23$ to $3.82$, despite minimal changes in BLEU/SARI ($<$0.5 drop), suggesting that explicit optimization toward user-centric metrics yields tangible usability benefits beyond standard NLP objectives.
+\end{enumerate}
+
+\vspace{-2mm}
+These findings confirm that each architectural innovation---joint optimization, context-aware simplification, real-time adaptation strategies, and explicit accessibility modeling---contributes meaningfully to both technical performance and end-user experience.
+
+\paragraph*{Takeaway Messages:}
+Ablation studies demonstrate that our model’s improvements are not merely additive but synergistic: combining user-centered training objectives with context- and latency-awareness leads to substantial gains in both accessibility outcomes and core NLP metrics.
+

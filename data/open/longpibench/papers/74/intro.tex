@@ -1,0 +1,24 @@
+
+\section{Introduction}
+
+The rapid advancement of large language models (LLMs) has ushered in a new era for artificial intelligence applications across numerous domains, including law. The legal industry, traditionally reliant on extensive manual review and expert analysis, is increasingly exploring AI-driven approaches to automate and augment complex tasks such as contract analysis, obligation extraction, and compliance checking. These processes are critical in ensuring that agreements adhere to regulatory standards, mitigate risks, and uphold the interests of stakeholders. Despite substantial progress in natural language processing (NLP), the application of LLMs to legal document analysis presents unique challenges due to the domain's intricate language, nuanced reasoning requirements, and high stakes associated with errors.
+
+Existing research on legal AI has made notable strides in areas such as clause classification \cite{chalkidis2019neural}, obligation extraction \cite{zheng2021obligation}, and risk identification \cite{hendrycks2021cuad}. However, several limitations persist. First, many systems struggle with generalization across diverse legal domains and jurisdictions, often requiring extensive retraining or domain-specific adaptation. Second, there is a lack of standardized benchmarks that evaluate not only accuracy but also interpretability and robustness—qualities essential for real-world adoption in high-stakes environments. Third, current models frequently operate as black boxes, offering limited transparency into their reasoning processes. This opacity raises concerns among legal practitioners who demand clear explanations for automated decisions to ensure accountability and trustworthiness.
+
+Moreover, while recent works have proposed datasets for contract understanding \cite{hendrycks2021cuad}, few provide fine-grained annotations that enable rigorous evaluation of consistency and reasoning transparency. The absence of comprehensive metrics further hampers progress towards trustworthy AI-driven legal tools. As a result, the deployment of such systems remains constrained by uncertainty regarding their reliability and explainability.
+
+To address these gaps, we introduce an LLM-based system designed for automatic legal document analysis and compliance checking. Our approach leverages state-of-the-art language models to review contracts, extract obligations, and identify compliance risks across multiple legal domains. Crucially, we emphasize not only predictive accuracy but also interpretability and robustness—providing mechanisms for transparent reasoning and consistent decision-making. We further contribute a novel benchmark comprising annotated legal clauses with detailed labels for obligations and risks, facilitating robust evaluation against newly proposed metrics tailored to law tech scenarios.
+
+Our system advances the field by integrating legal domain expertise with cutting-edge NLP techniques, focusing on both practical effectiveness and theoretical soundness. By systematically evaluating model performance under varied conditions—including adversarial perturbations and cross-domain generalization—we offer actionable insights into the strengths and limitations of LLMs in legal applications. In addition, our work establishes a foundation for future research in explainable and reliable AI for law by introducing rigorous standards for consistency and reasoning transparency.
+
+The main contributions of this work are summarized as follows:
+
+\begin{itemize}
+    \item We propose an end-to-end LLM-based framework for automated contract review, obligation extraction, and compliance risk identification across diverse legal domains.
+    \item We develop a comprehensive benchmark dataset consisting of annotated legal clauses with fine-grained labels for obligations and risks, enabling detailed evaluation of model capabilities.
+    \item We introduce novel metrics to assess consistency and reasoning transparency in AI-driven legal document analysis, addressing critical requirements for trustworthiness in law tech.
+    \item We conduct extensive experiments evaluating accuracy, interpretability, robustness to adversarial inputs, and cross-domain generalization, providing holistic insights into the deployment of LLMs in real-world legal scenarios.
+    \item We release all code, models, annotation guidelines, and benchmark resources to foster reproducibility and further research in AI-powered law technology.
+\end{itemize}
+
+Through these contributions, our work aims to bridge the gap between advanced NLP techniques and practical needs within the legal sector—paving the way toward more reliable, interpretable, and robust AI systems for legal document analysis and compliance checking.

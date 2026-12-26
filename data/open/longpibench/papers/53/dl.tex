@@ -1,0 +1,34 @@
+
+\section{Discussion and Limitations}
+
+This work introduces a novel framework for the extraction of mathematical equations and their associated semantic and physical contexts from scientific literature, leveraging multimodal text-image parsing techniques. Our approach bridges the gap between symbolic mathematical content and its narrative explanations, aiming to support AI-driven scientific reasoning by enabling machines to comprehend not only the equations themselves but also their contextual underpinnings, including variable definitions and underlying assumptions.
+
+\subsection{Main Findings and Contributions}
+
+The proposed model demonstrates substantial promise in automating the extraction of equations and linking them with relevant textual context. Through comprehensive experiments on our newly curated dataset, we show that our approach significantly outperforms baseline methods in both equation identification and contextual linking tasks. The multimodal fusion strategy effectively captures relationships between visual (equation layout) and textual (narrative explanation) modalities, facilitating more accurate mapping of variables and interpretation of physical meanings.
+
+Furthermore, by releasing our annotated dataset, we provide a valuable resource for future research in equation understanding, symbolic reasoning, and automated scientific knowledge extraction. The dataset encompasses a diverse range of scientific domains, supporting broad generalization and benchmarking for subsequent studies.
+
+\subsection{Limitations}
+
+Despite these advances, several limitations remain. First, the current model is primarily tailored to papers formatted according to standard LaTeX conventions commonly found in physics, mathematics, and engineering. As such, it may struggle with documents containing non-standard equation representations, poor-quality scans, or highly domain-specific notation not present in the training data. Extending coverage to less structured or historical documents remains an open challenge.
+
+Second, while our multimodal parsing approach leverages both visual and textual cues, it is limited by the quality of OCR (Optical Character Recognition) and equation rendering tools. Errors in OCR can propagate through the pipeline, leading to misidentification or incomplete extraction of equations and variables. Moreover, complex multi-line or nested equations pose additional difficulties for current parsing algorithms.
+
+Third, semantic linking between equations and context relies on robust natural language understanding. In cases where variable definitions are implicit or scattered across multiple sections, our method may miss critical associations or make incorrect linkages. Ambiguity in scientific writing—such as overloaded symbols or informal explanations—further complicates accurate mapping.
+
+Fourth, the evaluation of contextual extraction is inherently subjective; there is often no single ``correct'' answer regarding which text best explains an equation or its variables. While we adopt annotation guidelines aimed at maximizing consistency, some degree of annotator disagreement is unavoidable. This subjectivity affects both dataset construction and downstream model assessment.
+
+Finally, the current framework does not explicitly address multilingual scientific literature or documents with heavy use of diagrams alongside equations. Extending capabilities to handle multiple languages or richer graphical contexts would enhance applicability across global scientific corpora.
+
+\subsection{Future Directions}
+
+There are several promising avenues for future research stemming from this work. One direction involves improving robustness to noisy inputs by integrating advanced document image restoration techniques and domain-adaptive OCR models. Another is enhancing semantic understanding through pretrained language models fine-tuned on scientific corpora, potentially incorporating cross-document coreference resolution to track variable definitions throughout entire papers.
+
+Expanding the scope to include non-English documents would require adaptation of both language processing pipelines and annotation schemes. Additionally, extending multimodal parsing to jointly consider diagrams, tables, and other visual elements could yield deeper insights into how equations are used within broader scientific arguments.
+
+From a symbolic reasoning perspective, our extracted representations could serve as input for automated theorem provers or computational engines tasked with verifying scientific claims or discovering novel relationships between physical quantities. Finally, further development of benchmark datasets—spanning more disciplines and publication formats—will be essential for driving progress in this area.
+
+\subsection{Conclusion}
+
+In summary, our work lays foundational steps toward automated equation understanding in science by presenting both a new model and dataset for extracting equations with their semantic contexts. While challenges remain regarding document diversity, parsing accuracy, semantic ambiguity, and evaluation standards, we believe that continued research along these lines will enable transformative applications in AI-assisted scientific discovery.

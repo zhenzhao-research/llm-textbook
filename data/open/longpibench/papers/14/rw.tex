@@ -1,0 +1,23 @@
+
+\section{Related Work}
+
+In this section, we review prior literature relevant to our study from four perspectives: (1) cognitive biases in human and machine reasoning, (2) benchmarking large language models (LLMs) under uncertainty, (3) psychological experiment adaptation for artificial intelligence, and (4) mitigation strategies for bias in LLMs.
+
+\subsection{Cognitive Biases in Human and Machine Reasoning}
+
+Cognitive biases have been extensively studied in psychology and behavioral economics, revealing systematic deviations from rationality in human decision-making~\cite{kahneman2011thinking, tversky1974judgment}. Anchoring~\cite{tversky1974judgment}, framing~\cite{tversky1981framing}, and confirmation bias~\cite{nickerson1998confirmation} are among the most prominent biases, affecting judgments under uncertainty and ambiguity. Recent works have begun to explore whether similar patterns emerge in machine learning models. For example, \citet{agrawal2022large} investigate whether LLMs are susceptible to anchoring effects when presented with numerical estimation tasks. Similarly, \citet{binz2023using} analyze how LLMs respond to framed prompts, finding evidence of framing effects analogous to those observed in humans. These studies suggest that LLMs may inherit or even amplify certain cognitive biases depending on training data and architecture, but comprehensive benchmarking across multiple bias types and model families remains limited.
+
+\subsection{Benchmarking LLMs Under Uncertainty and Ambiguity}
+
+Evaluating LLM performance under uncertain or ambiguous conditions is an emerging area of research. Prior work has assessed robustness to incomplete information in question-answering tasks~\cite{rajani2019explain}, adversarial input perturbations~\cite{wallace2019universal}, and ambiguous queries~\cite{min2020ambigqa}. However, these benchmarks primarily focus on accuracy or error analysis rather than systematically quantifying cognitive biases. \citet{turpin2023measuring} propose uncertainty calibration metrics for LLMs but do not examine bias severity directly. The recent BOLD benchmark~\cite{dhamala2021bold} assesses social biases in language models but does not address decision-making biases under epistemic uncertainty. Our work differs by constructing a dedicated benchmark for cognitive bias evaluation in scenarios with ambiguity or missing information, adapting methodologies from experimental psychology to rigorously quantify bias manifestations across architectures.
+
+\subsection{Psychological Experiment Adaptation for AI Evaluation}
+
+Adapting psychological paradigms for AI systems has gained traction as a means to probe model reasoning beyond traditional metrics~\cite{binz2022case}. Studies such as \citet{lake2017building} advocate for cognitive science-inspired benchmarks to evaluate compositionality and generalization in neural networks. More recently, \citet{binz2023using} implement classic experiments (e.g., the Linda problem) within LLM prompting frameworks to reveal susceptibility to human-like fallacies. However, such adaptations are often limited to isolated cases or small-scale studies without standardized datasets or scoring protocols. Our approach builds upon this line of research by systematically translating multiple well-established psychological experiments into formats suitable for LLM assessment under controlled ambiguity and uncertainty conditions, enabling comparative analysis at scale.
+
+\subsection{Mitigation Strategies for Bias in Large Language Models}
+
+Mitigating undesirable biases in LLMs has been addressed from several angles, including dataset curation~\cite{jiang2020can}, prompt engineering~\cite{liu2023pretrain}, consistency training~\cite{wang2021consistency}, and post-hoc calibration~\cite{desai2020calibration}. Prompt diversification---varying the phrasing or context of input prompts---has shown promise for reducing sensitivity to specific linguistic cues that trigger biased responses~\cite{santurkar2023whose}. Consistency training techniques encourage models to produce stable outputs across paraphrased or perturbed inputs, thereby mitigating spurious variations due to surface-level ambiguities~\cite{xie2020unsupervised}. While these strategies have demonstrated effectiveness against social or factual biases, their impact on cognitive decision-making biases (e.g., anchoring or framing effects) remains underexplored. Our work extends these methods by empirically evaluating prompt diversification and consistency training as mitigation strategies specifically targeting cognitive bias severity in LLMs under uncertainty.
+
+
+

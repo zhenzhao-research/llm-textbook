@@ -1,0 +1,32 @@
+
+\section{Related Work}
+
+Recent advances in generative modeling have significantly impacted the field of computational chemistry, particularly in the design of novel chemical compounds. This section reviews existing literature across several dimensions relevant to our work: (1) generative models for molecule design, (2) multi-objective optimization in molecular generation, (3) integration of structure-property prediction with generative learning, and (4) benchmarks and evaluation metrics for generative chemistry.
+
+\subsection{Generative Models for Molecule Design}
+
+The application of deep generative models to molecular design has gained considerable traction in recent years. Early approaches leveraged variational autoencoders (VAEs) \cite{gomez2018automatic} and generative adversarial networks (GANs) \cite{de2018molgan} to learn latent representations of molecules and generate novel structures. More recently, graph-based neural architectures such as GraphVAE \cite{simonovsky2018graphvae} and Junction Tree VAE \cite{jin2018junction} have improved the quality and validity of generated molecules by respecting chemical constraints inherent in molecular graphs.
+
+Diffusion models have emerged as a powerful alternative for data generation tasks, including molecule synthesis. Works such as \cite{hoogeboom2022equivariant} introduced equivariant diffusion models tailored for 3D molecular structure generation, demonstrating superior sample diversity and structural fidelity compared to previous methods. Transformer-based architectures, exemplified by Chemformer \cite{irwin2022chemformer}, utilize self-attention mechanisms to model complex dependencies within SMILES strings or molecular graphs, further enhancing the expressivity of generative frameworks. Despite these advances, most existing works focus primarily on single-objective optimization or unconditional generation, limiting their utility for real-world drug and material design scenarios.
+
+\subsection{Multi-Objective Optimization in Molecular Generation}
+
+Designing chemical compounds that satisfy multiple properties—such as stability, bioavailability, and synthesizability—is critical for practical applications in drug discovery and materials science. Multi-objective optimization has been explored through reinforcement learning approaches that fine-tune generative models towards desired properties \cite{popova2018deep}, as well as Bayesian optimization frameworks \cite{jin2020multi}. Deep reinforcement learning methods like REINVENT \cite{olivecrona2017molecular} optimize generated molecules with respect to property-specific reward functions but often suffer from mode collapse and reduced diversity.
+
+Recent studies have proposed integrating Pareto front analysis into molecular generation pipelines to balance trade-offs between conflicting objectives \cite{gupta2021pareto}. However, these methods typically rely on pre-defined objective weights or scalarization strategies, which may not capture the full spectrum of property interdependencies. Moreover, most multi-objective optimization techniques operate post hoc on generated samples rather than embedding property awareness directly into the generative process. Our work addresses these limitations by tightly coupling structure-property prediction with generative reinforcement learning to enable end-to-end multi-objective optimization.
+
+\subsection{Structure-Property Prediction Integration}
+
+Accurate prediction of molecular properties is essential for guiding generative models toward chemically meaningful outputs. Traditional approaches utilize cheminformatics descriptors and quantitative structure-activity relationship (QSAR) models \cite{cherkasov2014qsar}, while more recent efforts employ graph neural networks (GNNs) \cite{gilmer2017neural} and transformer-based predictors \cite{huang2021therapeutics} to estimate properties directly from molecular structures.
+
+Several studies have attempted to combine property prediction with molecule generation, either by conditioning the generative process on predicted scores or by employing feedback loops during training. For example, Conditional VAE frameworks incorporate property constraints via latent variable manipulation \cite{kotsias2020direct}, while actor-critic reinforcement learning schemes use property predictors as critics to guide generation \cite{zhou2019optimization}. Nonetheless, most prior art decouples prediction from generation or relies on static property models that may not generalize well across diverse chemical spaces. In contrast, our approach integrates dynamic structure-property prediction within the training pipeline, allowing for adaptive feedback that improves both novelty and multi-objective satisfaction.
+
+\subsection{Benchmarks and Evaluation Metrics}
+
+Evaluating generative models for molecular design requires robust benchmarks that assess not only validity but also novelty, diversity, and synthesizability of generated compounds. Existing benchmarks such as MOSES \cite{polykovskiy2020moses}, GuacaMol \cite{brown2019guacamol}, and ZINC datasets provide standardized splits and evaluation protocols focused mainly on drug-like molecules. Metrics commonly used include Fréchet ChemNet Distance (FCD), internal diversity scores, uniqueness rates, and synthetic accessibility scores (SAS).
+
+Despite their widespread adoption, current benchmarks often overlook critical aspects such as multi-objective satisfaction or real-world synthesis feasibility. Furthermore, measures of chemical novelty are typically restricted to dataset-level uniqueness rather than functional or scaffold-level innovation. Recent efforts have begun to address these gaps by proposing new metrics for scaffold hopping \cite{sanchez2022benchmarking} and synthesizability assessment based on retrosynthetic analysis tools \cite{coley2019robotic}. Our work contributes a new benchmark designed specifically for multi-objective optimization scenarios in generative chemistry, incorporating comprehensive metrics for novelty, diversity, synthesizability, and property compliance.
+
+
+
+

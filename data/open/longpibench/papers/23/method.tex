@@ -1,0 +1,68 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This work addresses the problem of overconfidence in Large Language Models (LLMs) when generating answers to knowledge-based and reasoning tasks. Specifically, we propose a comprehensive methodology that (1) quantifies overconfidence in LLM responses, (2) constructs an uncertainty-annotated evaluation dataset, and (3) introduces calibration techniques—self-consistency and uncertainty-aware decoding—to mitigate misalignment between model confidence and answer correctness. Our approach combines empirical measurement and novel algorithmic interventions to provide actionable insights and practical solutions for deploying LLMs in settings where reliable uncertainty estimation is critical.
+
+\subsection{Dataset Construction with Uncertainty Labels}
+
+To systematically study overconfidence, we first construct a benchmark dataset tailored for uncertainty assessment in LLM-generated answers. The dataset comprises questions drawn from diverse domains requiring factual knowledge and reasoning, including subsets from established benchmarks such as TriviaQA, OpenBookQA, and GSM8K. For each question, ground-truth answers are provided alongside human-annotated uncertainty labels indicating the degree of certainty or ambiguity inherent in the question.
+
+Uncertainty labels are assigned by expert annotators using a standardized rubric: questions are categorized as \textit{certain} (clear-cut answer exists), \textit{uncertain} (multiple plausible answers or incomplete information), or \textit{ambiguous} (answerability depends on interpretation). To ensure reliability, each item is labeled independently by three annotators, with disagreements resolved via majority voting. Inter-annotator agreement is reported to validate labeling consistency.
+
+Additionally, we collect model-generated responses using representative LLMs (e.g., GPT-4, Llama 2) under controlled decoding settings. For each response, we record the associated confidence score—either extracted from the model's internal probability estimates or derived from post-hoc methods such as entropy of output distributions. This dataset forms the basis for our quantitative analyses of overconfidence.
+
+\subsection{Quantifying Overconfidence}
+
+We define \textbf{overconfidence} as the phenomenon where an LLM assigns high confidence to an incorrect or uncertain answer. To operationalize this concept, we introduce two complementary metrics:
+
+\begin{itemize}
+    \item \textbf{Calibration Error}: We adapt Expected Calibration Error (ECE)~\cite{naeini2015obtaining}, measuring the absolute difference between predicted confidence and empirical accuracy across bins of confidence scores.
+    \item \textbf{Overconfidence Ratio}: For each instance, we compute the ratio of mean predicted confidence for incorrect answers to that for correct answers, aggregated over uncertain and ambiguous questions.
+\end{itemize}
+
+These metrics enable fine-grained analysis of LLM behavior across different uncertainty categories and question types.
+
+\subsection{Self-Consistency-Based Calibration}
+
+Building on prior work in self-consistency~\cite{wang2022self}, we hypothesize that aggregating multiple independent samples from an LLM can yield more reliable confidence estimates. For each input question, we generate $N$ independent completions under stochastic sampling. The proportion of unique completions yielding the same final answer serves as a proxy for model self-consistency.
+
+Formally, given $N$ sampled outputs $\{a_1, ..., a_N\}$, we define self-consistency score $S = \max_{a} \frac{\#(a_i = a)}{N}$, where $a$ ranges over all distinct answers produced. We use $S$ to recalibrate model confidence: high self-consistency implies higher reliability; low self-consistency signals epistemic uncertainty.
+
+We integrate this calibration mechanism by reweighting the original confidence estimate with the self-consistency score:
+\[
+C' = C_{\mathrm{orig}} \cdot S
+\]
+where $C_{\mathrm{orig}}$ is the base model confidence (e.g., log-probability or softmax output).
+
+\subsection{Uncertainty-Aware Decoding}
+
+To further align model confidence with correctness, we introduce an uncertainty-aware decoding strategy inspired by risk-sensitive inference~\cite{malinin2019uncertainty}. During generation, instead of selecting tokens solely based on maximum likelihood, we incorporate an uncertainty penalty term into the decoding objective.
+
+Let $p(y_t | y_{<t}, x)$ denote token probabilities at step $t$. We modify beam search scoring as follows:
+\[
+s(y_{1:T}) = \sum_{t=1}^{T} \log p(y_t | y_{<t}, x) - \lambda U(y_{1:t})
+\]
+where $U(y_{1:t})$ quantifies sequence-level predictive uncertainty (e.g., entropy or variance across beams), and $\lambda$ controls sensitivity to uncertainty.
+
+This method encourages selection of sequences where the model expresses lower epistemic uncertainty. At inference time, if overall sequence uncertainty exceeds a predefined threshold—determined empirically from validation data—the system abstains or signals uncertainty rather than producing an overconfident answer.
+
+\subsection{Evaluation Protocol}
+
+We evaluate our proposed methods along several axes:
+
+\begin{itemize}
+    \item \textbf{Calibration Metrics}: ECE and Overconfidence Ratio before and after calibration.
+    \item \textbf{Answer Accuracy}: Fraction of correct answers under each method.
+    \item \textbf{Uncertainty Alignment}: Rate at which high-confidence predictions coincide with ground-truth certainty; measured via mutual information between predicted confidence and annotated label.
+    \item \textbf{Human Study}: A subset of responses is presented to expert raters who assess perceived appropriateness of expressed confidence versus correctness.
+\end{itemize}
+
+All experiments are conducted on held-out test sets with statistical significance assessed via bootstrapping. Ablation studies examine sensitivity to number of samples ($N$) in self-consistency calibration and varying $\lambda$ in uncertainty-aware decoding.
+
+\subsection{Implementation Details}
+
+All models are accessed via API endpoints with consistent temperature settings unless otherwise noted. Annotators receive training on rubric guidelines prior to labeling. Code and datasets will be made available upon publication to facilitate reproducibility.
+
+Through this multifaceted methodology—spanning dataset creation, measurement metrics, calibration algorithms, and rigorous evaluation—we aim to advance understanding of overconfidence in LLMs and provide practical tools for its mitigation in real-world conversational and decision-making systems.

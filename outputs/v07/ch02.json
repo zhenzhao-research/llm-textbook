@@ -1,0 +1,83 @@
+{
+  "chapter": "7.2",
+  "lab": "lab_multimodal_projector",
+  "seed": 42,
+  "config": {
+    "B": 2,
+    "vision_tokens": 64,
+    "dv": 768,
+    "d_lm": 512,
+    "queries": 8,
+    "n_text": 10,
+    "note": "随机合成特征；只验证形状与参数量，不代表真实图文对齐效果"
+  },
+  "metrics": {
+    "params": {
+      "linear": 393728,
+      "mlp": 656384,
+      "qformer_lite": 2500608
+    },
+    "output_shapes": {
+      "linear": [
+        2,
+        64,
+        512
+      ],
+      "mlp": [
+        2,
+        64,
+        512
+      ],
+      "qformer_lite": [
+        2,
+        8,
+        512
+      ]
+    },
+    "forward_chains": {
+      "linear": "(2,64,768) -> (2,64,512) --cat text(10)--> (2,74,512)",
+      "mlp": "(2,64,768) -> (2,64,512) --cat text(10)--> (2,74,512)",
+      "qformer_lite": "(2,64,768) -> (2,8,512) --cat text(10)--> (2,18,512)"
+    },
+    "formula_linear": 393728,
+    "formula_mlp": 656384,
+    "vision_context_share_before": 0.8648648648648649,
+    "vision_context_share_after": 0.4444444444444444,
+    "stages": {
+      "alignment": "对比/投影匹配",
+      "pretrain": "大规模图文下一 token 预测",
+      "sft": "对话交叉熵 + 文本外 mask",
+      "rl": "4.2/4.4 奖励 + KL 约束"
+    }
+  },
+  "assertions": [
+    {
+      "name": "projector_shapes_and_dims",
+      "expected": "linear/mlp (2,64,512), qformer (2,8,512), all d=512",
+      "actual": "{'linear': (2, 64, 512), 'mlp': (2, 64, 512), 'qformer_lite': (2, 8, 512)}",
+      "passed": true
+    },
+    {
+      "name": "linear_param_formula_matches",
+      "expected": "393728",
+      "actual": "393728",
+      "passed": true
+    },
+    {
+      "name": "mlp_param_formula_matches",
+      "expected": "656384",
+      "actual": "656384",
+      "passed": true
+    },
+    {
+      "name": "qformer_heavier_but_shortens_context",
+      "expected": "params qformer > mlp and vision share < 0.5",
+      "actual": "2500608 > 656384, share=0.44",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.297,
+  "figures": [
+    "plots/v07_ch02_architecture.svg"
+  ]
+}

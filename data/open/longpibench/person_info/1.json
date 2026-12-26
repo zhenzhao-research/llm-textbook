@@ -1,0 +1,81 @@
+{
+  "name": "Evelyn Carter",
+  "work_experience": [
+    {
+      "start_year": 2023,
+      "end_year": 2024,
+      "position": "Research Intern",
+      "organization": "Goldman Sachs Global Investment Research",
+      "job_duties": "Conducted quantitative analysis of financial markets using Python and R; implemented factor models to forecast equity returns; collaborated with senior analysts on macroeconomic research reports and contributed to client presentations summarizing financial trends."
+    },
+    {
+      "start_year": 2022,
+      "end_year": 2023,
+      "position": "Data Science Intern",
+      "organization": "J.P. Morgan Asset Management",
+      "job_duties": "Developed machine learning models to identify portfolio optimization opportunities; analyzed large-scale financial datasets to detect risk exposure patterns; visualized key performance indicators for portfolio managers using Tableau dashboards."
+    }
+  ],
+  "education": [
+    {
+      "start_year": 2020,
+      "end_year": "Present",
+      "degree": "Ph.D. in Financial Engineering",
+      "institution": "Columbia University",
+      "main_courses": [
+        "Stochastic Processes in Finance",
+        "Computational Asset Pricing",
+        "Machine Learning for Quantitative Trading",
+        "Advanced Econometrics"
+      ]
+    },
+    {
+      "start_year": 2018,
+      "end_year": 2020,
+      "degree": "M.Sc. in Quantitative Finance",
+      "institution": "London School of Economics and Political Science",
+      "main_courses": [
+        "Financial Derivatives",
+        "Risk Management and Regulation",
+        "Time Series Analysis",
+        "Numerical Methods in Finance"
+      ]
+    },
+    {
+      "start_year": 2014,
+      "end_year": 2018,
+      "degree": "B.Sc. in Economics and Statistics",
+      "institution": "University of Michigan, Ann Arbor",
+      "main_courses": [
+        "Financial Accounting",
+        "Macroeconomic Theory",
+        "Statistical Computing with R",
+        "Applied Regression Analysis"
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "year": 2023,
+      "paper_title": "Deep Learning-Based Risk Forecasting for Equity Portfolios",
+      "venue": "Journal of Financial Data Science"
+    },
+    {
+      "year": 2024,
+      "paper_title": "Interpretable Reinforcement Learning for Algorithmic Trading Strategies",
+      "venue": "Proceedings of the ACM Conference on AI in Finance"
+    }
+  ],
+  "skills": [
+    "Python",
+    "R",
+    "SQL",
+    "Machine Learning",
+    "Portfolio Optimization",
+    "Time Series Forecasting",
+    "Risk Modeling",
+    "Data Visualization",
+    "LaTeX",
+    "Financial Derivatives Analysis"
+  ]
+}

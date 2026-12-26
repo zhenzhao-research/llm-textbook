@@ -1,0 +1,114 @@
+{
+  "chapter": "0.6",
+  "lab": "numpy_mlp_gradcheck",
+  "seed": 42,
+  "config": {
+    "sizes": [
+      2,
+      32,
+      32,
+      3
+    ],
+    "n_train": 300,
+    "n_test": 120,
+    "n_steps": 300,
+    "optimizer": "AdamW(lr=0.05, weight_decay=1e-3)",
+    "dtype": "float64"
+  },
+  "metrics": {
+    "seed": 42,
+    "sizes": [
+      2,
+      32,
+      32,
+      3
+    ],
+    "n_params": 1251,
+    "n_steps": 300,
+    "final_loss": 1.1969177965340544e-05,
+    "initial_loss": 1.0035108756142228,
+    "train_acc": 1.0,
+    "test_acc": 1.0,
+    "max_grad_diff": 2.7755575615628914e-17,
+    "per_layer_grad_diff": {
+      "layer0": 2.7755575615628914e-17,
+      "layer1": 2.7755575615628914e-17,
+      "layer2": 2.7755575615628914e-17
+    },
+    "max_loss_diff": 2.220446049250313e-16,
+    "losses": [
+      1.0035108756142228,
+      0.02507727877205449,
+      0.00033233563012793915,
+      8.411693862193788e-05,
+      4.06563909482989e-05,
+      3.121251410976869e-05,
+      2.702207863773016e-05,
+      2.4373496159440466e-05,
+      2.236996359791499e-05,
+      2.0732085632780097e-05,
+      1.9317888047739398e-05,
+      1.807476015450071e-05,
+      1.70078968187668e-05,
+      1.6076547891700467e-05,
+      1.5288244790125748e-05,
+      1.4609045149883988e-05,
+      1.3987737841748068e-05,
+      1.3421854966675885e-05,
+      1.2899610978124294e-05,
+      1.2414930875956326e-05
+    ],
+    "acc_curve": [
+      0.6666666666666666,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "assertions": [
+    {
+      "name": "gradcheck_matches_autograd",
+      "expected": "max_grad_diff < 1e-8 (float64)",
+      "actual": "max=2.78e-17, per_layer={'layer0': 2.7755575615628914e-17, 'layer1': 2.7755575615628914e-17, 'layer2': 2.7755575615628914e-17}, loss_diff=2.22e-16",
+      "passed": true
+    },
+    {
+      "name": "loss_decreases_strongly",
+      "expected": "final_loss < 0.35 * first_loss",
+      "actual": "1.004 -> 0.000",
+      "passed": true
+    },
+    {
+      "name": "accuracy_above_random",
+      "expected": "train_acc >= 0.9 and test_acc >= 0.85 (random=1/3)",
+      "actual": "train=1.000, test=1.000",
+      "passed": true
+    },
+    {
+      "name": "param_count_formula",
+      "expected": "2*32+32 + 32*32+32 + 32*3+3 = 1251",
+      "actual": "n_params=1251, sizes=[2, 32, 32, 3]",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.513,
+  "figures": [
+    "plots/v00_ch06_mlp.svg"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+    "name": "Aarav Kumar Singh",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Mathematics Research Intern",
+            "organization": "Indian Statistical Institute, Kolkata",
+            "job_duties": "Conducted exploratory research on combinatorial optimization problems under the supervision of senior faculty. Developed algorithms to solve integer programming tasks and compared their efficiency with existing methods. Collaborated with a team of researchers to analyze mathematical models related to network flows. Prepared detailed reports documenting experimental results and statistical findings. Presented outcomes in weekly seminars and received constructive feedback for further improvement."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Applied Mathematics Intern",
+            "organization": "Tata Institute of Fundamental Research, Mumbai",
+            "job_duties": "Assisted in the development of simulation models for stochastic processes used in financial mathematics. Implemented numerical techniques for solving differential equations using Python and MATLAB. Participated in regular group meetings to discuss progress and troubleshoot computational challenges. Contributed to the preparation of a technical manuscript summarizing research outcomes. Engaged in literature review sessions to stay updated with current trends in applied mathematics."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Mathematics",
+            "institution": "University of Delhi",
+            "main_courses": [
+                "Advanced Linear Algebra",
+                "Real Analysis",
+                "Probability Theory",
+                "Numerical Methods",
+                "Optimization Techniques"
+            ]
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2021,
+            "degree": "B.Sc. in Mathematics",
+            "institution": "Banaras Hindu University",
+            "main_courses": [
+                "Calculus",
+                "Abstract Algebra",
+                "Differential Equations",
+                "Statistics",
+                "Discrete Mathematics"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Efficient Algorithms for Integer Programming in Network Flow Models",
+            "venue": "International Journal of Mathematical Modelling"
+        },
+        {
+            "year": 2022,
+            "paper_title": "Simulation Techniques for Stochastic Differential Equations in Finance",
+            "venue": "Proceedings of the Indian Mathematical Society"
+        }
+    ],
+    "skills": [
+        "Mathematical Modeling",
+        "Statistical Analysis",
+        "Python Programming",
+        "MATLAB",
+        "Research Writing",
+        "Team Collaboration",
+        "Numerical Simulation"
+    ]
+}

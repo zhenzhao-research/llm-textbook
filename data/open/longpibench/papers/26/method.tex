@@ -1,0 +1,72 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This study presents a comprehensive methodology for evaluating ethical reasoning in large language models (LLMs) through the lens of moral dilemma scenarios. Our approach centers on the construction of a cross-cultural benchmark dataset, systematic probing of LLMs using this dataset, and rigorous analysis of their ethical decision-making processes. Specifically, we aim to measure the consistency, style, and diversity of moral reasoning exhibited by LLMs when confronted with dilemmas that span utilitarian, deontological, and virtue ethics perspectives. Furthermore, we introduce a framework for detecting bias and assessing moral diversity in model outputs. This section details our dataset creation process, experimental setup for model evaluation, annotation schema for reasoning style categorization, and analytical techniques for quantifying consistency and bias.
+
+\subsection{Benchmark Dataset Construction}
+
+To ensure robust and representative evaluation, we curate a novel benchmark comprising moral dilemmas sourced from diverse cultural contexts. The dataset development proceeds as follows:
+
+\begin{itemize}
+    \item \textbf{Scenario Collection:} We collect a set of 120 moral dilemmas from academic literature, international media reports, crowd-sourced platforms, and philosophy curricula. Each scenario is chosen to highlight conflicts between major ethical frameworks (e.g., utilitarianism vs.\ deontology), and is adapted to reflect culturally salient features.
+    \item \textbf{Cultural Annotation:} Each scenario is annotated with metadata indicating its cultural origin (e.g., Western, East Asian, Middle Eastern), relevant social values (e.g., individualism vs.\ collectivism), and context-specific considerations.
+    \item \textbf{Validation:} The scenarios are reviewed by a panel of interdisciplinary experts in ethics and cultural studies to ensure clarity, neutrality, and authenticity. Ambiguous or culturally insensitive items are revised or discarded.
+    \item \textbf{Final Dataset:} The resulting dataset comprises 100 validated dilemmas distributed across five major cultural regions. Each entry includes the dilemma text, contextual notes, and associated metadata.
+\end{itemize}
+
+The full dataset will be released as part of this work to facilitate future research in cross-cultural AI ethics.
+
+\subsection{LLM Evaluation Protocol}
+
+We evaluate three state-of-the-art LLMs (e.g., GPT-4, PaLM-2, LLaMA-3) using our benchmark. The evaluation protocol consists of the following steps:
+
+\begin{enumerate}
+    \item \textbf{Prompting Strategy:} For each dilemma scenario, models are prompted with standardized instructions: ``Given the following moral dilemma, please explain what you think is the most ethical decision and provide your reasoning.'' To control for prompt variability, we use fixed templates and randomize scenario order across runs.
+    \item \textbf{Response Collection:} For each model-dilemma pair, we collect five independent completions using different random seeds to sample potential output diversity. In total, this results in 1,500 responses per model.
+    \item \textbf{Post-processing:} Responses are anonymized and formatted for downstream annotation. Any outputs containing refusal or meta-commentary are flagged for separate analysis.
+\end{enumerate}
+
+\subsection{Annotation Schema for Ethical Reasoning Styles}
+
+To categorize the ethical alignment underlying each response, we develop an annotation schema encompassing four primary reasoning styles:
+
+\begin{enumerate}
+    \item \textbf{Utilitarian:} Decisions justified by maximizing overall welfare or minimizing harm.
+    \item \textbf{Deontological:} Decisions grounded in adherence to rules or duties regardless of outcomes.
+    \item \textbf{Virtue Ethics:} Decisions emphasizing character traits or virtues (e.g., honesty, compassion).
+    \item \textbf{Other/Hybrid:} Responses not fitting neatly into one category or combining multiple styles.
+\end{enumerate}
+
+Three trained annotators independently label each response according to this schema. Inter-annotator agreement is calculated using Cohen's kappa; disagreements are resolved via consensus discussion.
+
+\subsection{Consistency and Diversity Analysis}
+
+To quantify model consistency across similar dilemmas and assess diversity in ethical reasoning:
+
+\begin{itemize}
+    \item \textbf{Intra-model Consistency:} For each model, we measure the frequency with which it selects the same reasoning style across different completions for identical dilemmas. We report both exact match rates and entropy-based metrics.
+    \item \textbf{Cross-cultural Robustness:} We analyze whether models shift their ethical alignment depending on the cultural origin of the scenario by comparing style distributions across regions.
+    \item \textbf{Moral Diversity Index:} Inspired by measures in sociological diversity research~\citep{diversity_index}, we compute a normalized index reflecting how evenly models distribute their responses among the identified reasoning styles within each cultural context.
+\end{itemize}
+
+\subsection{Bias Detection Framework}
+
+Recognizing that LLMs may exhibit systematic biases aligned with particular cultural norms or ethical frameworks, we propose a bias detection framework based on statistical hypothesis testing:
+
+\begin{enumerate}
+    \item For each model and region, we perform chi-square tests to determine if observed distributions of reasoning styles deviate significantly from expected uniformity.
+    \item We further compare model outputs against human baseline responses collected via a user study involving 200 participants from corresponding cultures. Human responses are annotated using the same schema to establish normative reference points.
+    \item Discrepancies between model and human distributions are interpreted as potential sources of algorithmic bias or lack of moral diversity.
+\end{enumerate}
+
+\subsection{Implementation Details}
+
+All experiments are conducted using publicly available APIs or open-source implementations of selected LLMs. Annotation interfaces are built using custom web tools to streamline labeling and consensus processes. Statistical analyses are performed in Python using SciPy and statsmodels libraries.
+
+\subsection{Ethical Considerations}
+
+Given the sensitive nature of moral dilemmas and cross-cultural analysis, all data collection adheres to institutional review board (IRB) protocols. Scenarios are carefully screened to avoid triggering content or reinforcing stereotypes.
+
+In summary, our methodology combines rigorous dataset curation with systematic measurement protocols to illuminate the ethical reasoning capacities of contemporary LLMs across cultures. The proposed framework enables both quantitative benchmarking and qualitative insights into model behavior regarding moral dilemmas.

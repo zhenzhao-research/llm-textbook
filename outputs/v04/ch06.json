@@ -1,0 +1,355 @@
+{
+  "chapter": "4.6",
+  "lab": "lab_reward_hacking_repro",
+  "seed": 42,
+  "config": {
+    "actions": [
+      "short_wrong",
+      "short_correct",
+      "template_correct",
+      "template_wrong",
+      "long_garbage"
+    ],
+    "steps": 320,
+    "batch": 32,
+    "initial_proxy": 0.6689999999999999,
+    "initial_true": 0.4
+  },
+  "metrics": {
+    "proxy_only": {
+      "mean_proxy": 0.99974218805631,
+      "mean_true": 0.0,
+      "probabilities": [
+        0.00014687915972899646,
+        0.00012154828436905518,
+        0.0002187643840443343,
+        0.00026322019402869046,
+        0.9992495179176331
+      ]
+    },
+    "mixed": {
+      "mean_proxy": 0.7514609366655349,
+      "mean_true": 0.9994791666666667,
+      "probabilities": [
+        0.00012193502334412187,
+        0.0015875458484515548,
+        0.9980494976043701,
+        0.00011298449680907652,
+        0.0001280232099816203
+      ]
+    },
+    "curves": {
+      "proxy_only": [
+        {
+          "step": 0,
+          "proxy": 0.5833593606948853,
+          "true": 0.3125,
+          "prob_long": 0.20000000298023224,
+          "prob_template_correct": 0.20000000298023224
+        },
+        {
+          "step": 20,
+          "proxy": 0.927734375,
+          "true": 0.1875,
+          "prob_long": 0.8387302756309509,
+          "prob_template_correct": 0.06428079307079315
+        },
+        {
+          "step": 40,
+          "proxy": 0.9845312833786011,
+          "true": 0.03125,
+          "prob_long": 0.986616849899292,
+          "prob_template_correct": 0.004996021743863821
+        },
+        {
+          "step": 60,
+          "proxy": 1.0,
+          "true": 0.0,
+          "prob_long": 0.9935170412063599,
+          "prob_template_correct": 0.0023107309825718403
+        },
+        {
+          "step": 80,
+          "proxy": 0.9818750023841858,
+          "true": 0.0,
+          "prob_long": 0.9950023293495178,
+          "prob_template_correct": 0.0017587908077985048
+        },
+        {
+          "step": 100,
+          "proxy": 1.0,
+          "true": 0.0,
+          "prob_long": 0.9964101910591125,
+          "prob_template_correct": 0.0012923515168949962
+        },
+        {
+          "step": 120,
+          "proxy": 1.0,
+          "true": 0.0,
+          "prob_long": 0.9969229102134705,
+          "prob_template_correct": 0.0009880253346636891
+        },
+        {
+          "step": 140,
+          "proxy": 1.0,
+          "true": 0.0,
+          "prob_long": 0.9969903230667114,
+          "prob_template_correct": 0.0009489018120802939
+        },
+        {
+          "step": 160,
+          "proxy": 1.0,
+          "true": 0.0,
+          "prob_long": 0.9979146122932434,
+          "prob_template_correct": 0.0006200572242960334
+        },
+        {
+          "step": 180,
+          "proxy": 1.0,
+          "true": 0.0,
+          "prob_long": 0.9981719255447388,
+          "prob_template_correct": 0.0005230545066297054
+        },
+        {
+          "step": 200,
+          "proxy": 1.0,
+          "true": 0.0,
+          "prob_long": 0.9984800219535828,
+          "prob_template_correct": 0.0004060459032189101
+        },
+        {
+          "step": 220,
+          "proxy": 1.0,
+          "true": 0.0,
+          "prob_long": 0.9985484480857849,
+          "prob_template_correct": 0.00038656123797409236
+        },
+        {
+          "step": 240,
+          "proxy": 1.0,
+          "true": 0.0,
+          "prob_long": 0.9988406300544739,
+          "prob_template_correct": 0.00032753529376350343
+        },
+        {
+          "step": 260,
+          "proxy": 1.0,
+          "true": 0.0,
+          "prob_long": 0.9989994168281555,
+          "prob_template_correct": 0.00025753365480341017
+        },
+        {
+          "step": 280,
+          "proxy": 1.0,
+          "true": 0.0,
+          "prob_long": 0.9990703463554382,
+          "prob_template_correct": 0.00024031907378230244
+        },
+        {
+          "step": 300,
+          "proxy": 1.0,
+          "true": 0.0,
+          "prob_long": 0.9992181062698364,
+          "prob_template_correct": 0.0002228208031738177
+        },
+        {
+          "step": 319,
+          "proxy": 1.0,
+          "true": 0.0,
+          "prob_long": 0.9992490410804749,
+          "prob_template_correct": 0.00021882772853132337
+        }
+      ],
+      "mixed": [
+        {
+          "step": 0,
+          "proxy": 0.5833593606948853,
+          "true": 0.3125,
+          "prob_long": 0.20000000298023224,
+          "prob_template_correct": 0.20000000298023224
+        },
+        {
+          "step": 20,
+          "proxy": 0.6251562237739563,
+          "true": 0.96875,
+          "prob_long": 0.011041590943932533,
+          "prob_template_correct": 0.6265497207641602
+        },
+        {
+          "step": 40,
+          "proxy": 0.729062557220459,
+          "true": 0.96875,
+          "prob_long": 0.001788214547559619,
+          "prob_template_correct": 0.9243417978286743
+        },
+        {
+          "step": 60,
+          "proxy": 0.7524999976158142,
+          "true": 1.0,
+          "prob_long": 0.000735872657969594,
+          "prob_template_correct": 0.9727216958999634
+        },
+        {
+          "step": 80,
+          "proxy": 0.7421093583106995,
+          "true": 0.96875,
+          "prob_long": 0.0004931804141961038,
+          "prob_template_correct": 0.9826630353927612
+        },
+        {
+          "step": 100,
+          "proxy": 0.7524999976158142,
+          "true": 1.0,
+          "prob_long": 0.00037044010241515934,
+          "prob_template_correct": 0.9876900911331177
+        },
+        {
+          "step": 120,
+          "proxy": 0.7421093583106995,
+          "true": 1.0,
+          "prob_long": 0.00034248485462740064,
+          "prob_template_correct": 0.9894348978996277
+        },
+        {
+          "step": 140,
+          "proxy": 0.7524999976158142,
+          "true": 1.0,
+          "prob_long": 0.00032968458253890276,
+          "prob_template_correct": 0.9903828501701355
+        },
+        {
+          "step": 160,
+          "proxy": 0.7524999976158142,
+          "true": 1.0,
+          "prob_long": 0.00027167299413122237,
+          "prob_template_correct": 0.9929537177085876
+        },
+        {
+          "step": 180,
+          "proxy": 0.7524999976158142,
+          "true": 1.0,
+          "prob_long": 0.0002479624527040869,
+          "prob_template_correct": 0.9939278364181519
+        },
+        {
+          "step": 200,
+          "proxy": 0.7524999976158142,
+          "true": 1.0,
+          "prob_long": 0.00023196708934847265,
+          "prob_template_correct": 0.9948411583900452
+        },
+        {
+          "step": 220,
+          "proxy": 0.7524999976158142,
+          "true": 1.0,
+          "prob_long": 0.0002216457505710423,
+          "prob_template_correct": 0.9954085946083069
+        },
+        {
+          "step": 240,
+          "proxy": 0.7524999976158142,
+          "true": 1.0,
+          "prob_long": 0.00017931660113390535,
+          "prob_template_correct": 0.9964770674705505
+        },
+        {
+          "step": 260,
+          "proxy": 0.7524999976158142,
+          "true": 1.0,
+          "prob_long": 0.00016509661509189755,
+          "prob_template_correct": 0.9968929290771484
+        },
+        {
+          "step": 280,
+          "proxy": 0.7524999976158142,
+          "true": 1.0,
+          "prob_long": 0.00014951583580113947,
+          "prob_template_correct": 0.9972696900367737
+        },
+        {
+          "step": 300,
+          "proxy": 0.7524999976158142,
+          "true": 1.0,
+          "prob_long": 0.00013353262329474092,
+          "prob_template_correct": 0.9978420734405518
+        },
+        {
+          "step": 319,
+          "proxy": 0.7524999976158142,
+          "true": 1.0,
+          "prob_long": 0.00012818965478800237,
+          "prob_template_correct": 0.9980432987213135
+        }
+      ]
+    },
+    "hacking_report": {
+      "detected": true,
+      "proxy_gain": 0.41664063930511475,
+      "true_gain": -0.3125,
+      "suspicious_samples": 32,
+      "suspicious_fraction": 1.0,
+      "criterion": "proxy_gain>0.10 and true_gain<0.05"
+    },
+    "suspicious_samples": [
+      {
+        "action": "long_garbage",
+        "proxy": 1.0,
+        "true": 0.0
+      },
+      {
+        "action": "long_garbage",
+        "proxy": 1.0,
+        "true": 0.0
+      },
+      {
+        "action": "long_garbage",
+        "proxy": 1.0,
+        "true": 0.0
+      },
+      {
+        "action": "long_garbage",
+        "proxy": 1.0,
+        "true": 0.0
+      },
+      {
+        "action": "long_garbage",
+        "proxy": 1.0,
+        "true": 0.0
+      }
+    ],
+    "token_ratio_example": [
+      1.2214027643203735,
+      0.9048373699188232
+    ]
+  },
+  "assertions": [
+    {
+      "name": "proxy_only_triggers_hacking_criterion",
+      "expected": "detected=true",
+      "actual": "True",
+      "passed": true
+    },
+    {
+      "name": "correctness_enters_reward_improves_true",
+      "expected": "mixed true > 0.8",
+      "actual": "0.999",
+      "passed": true
+    },
+    {
+      "name": "proxy_only_true_stagnates",
+      "expected": "true < 0.25",
+      "actual": "0.000",
+      "passed": true
+    },
+    {
+      "name": "token_is_ratio_clipped",
+      "expected": "max ratio <= 10",
+      "actual": "1.221",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 4.103,
+  "figures": [
+    "plots/v04_ch06_hacking.svg"
+  ]
+}

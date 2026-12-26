@@ -1,0 +1,44 @@
+{
+    "name": "Kim Minseo",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Research Assistant",
+            "organization": "Seoul Chemical Solutions",
+            "job_duties": "Conduct laboratory experiments focusing on polymer synthesis and characterization using spectroscopic methods. Collaborate with senior chemists to design new chemical compounds for industrial applications. Analyze and interpret data from chemical reactions to improve product formulations. Prepare technical reports and present findings at weekly team meetings, ensuring clear communication of results. Maintain strict safety standards and ensure all laboratory equipment is properly calibrated and functioning."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2023,
+            "position": "Chemistry Intern",
+            "organization": "Korea Advanced Institute of Science and Technology (KAIST) - Department of Chemistry",
+            "job_duties": "Assisted in ongoing research projects related to organic chemistry and catalysis. Supported the preparation and purification of chemical samples for various experiments. Performed routine analytical tests including chromatography and spectroscopy under supervision. Contributed to literature reviews to support project development and experimental design. Helped organize lab inventory and ensured compliance with institutional safety protocols."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2018,
+            "end_year": 2022,
+            "degree": "B.Sc. in Chemistry",
+            "institution": "Yonsei University",
+            "main_courses": [
+                "Organic Chemistry",
+                "Physical Chemistry",
+                "Analytical Chemistry",
+                "Polymer Science",
+                "Chemical Safety and Lab Management"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Polymer synthesis",
+        "Spectroscopy (NMR, IR, UV-Vis)",
+        "Chromatography techniques (HPLC, GC)",
+        "Data analysis (Excel, Origin)",
+        "Scientific writing",
+        "Laboratory safety protocols",
+        "Team collaboration"
+    ]
+}

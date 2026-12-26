@@ -1,0 +1,119 @@
+{
+  "chapter": "7.3",
+  "lab": "lab_diffusion_flow_2d",
+  "seed": 42,
+  "config": {
+    "n_data": 2048,
+    "n_modes": 8,
+    "radius": 2.0,
+    "T": 40,
+    "ddpm_steps": 500,
+    "fm_steps": 500,
+    "batch": 128,
+    "ode_steps": 20
+  },
+  "metrics": {
+    "ddpm_losses": [
+      0.9110879898071289,
+      0.8404080271720886,
+      0.8589913845062256,
+      0.7107406854629517,
+      0.6269320845603943,
+      0.776472806930542,
+      0.7174402475357056,
+      0.7777931690216064,
+      0.6079233884811401,
+      0.7181655168533325,
+      0.6289106011390686,
+      0.6559504866600037,
+      0.5976309180259705,
+      0.5547123551368713,
+      0.5766851305961609,
+      0.5439862608909607,
+      0.4542551338672638,
+      0.49416252970695496,
+      0.48424607515335083,
+      0.4821932017803192
+    ],
+    "fm_losses": [
+      3.0981290340423584,
+      2.4576687812805176,
+      1.991178274154663,
+      1.6692516803741455,
+      1.5579248666763306,
+      1.280521273612976,
+      1.416196346282959,
+      1.4077047109603882,
+      1.4156882762908936,
+      1.6237884759902954,
+      1.5540592670440674,
+      1.4131441116333008,
+      1.3027734756469727,
+      1.2850534915924072,
+      1.5120755434036255,
+      1.2840546369552612,
+      1.3729397058486938,
+      1.1673014163970947,
+      1.1340551376342773,
+      0.9745029211044312
+    ],
+    "ddpm_loss_start": 0.9110879898071289,
+    "ddpm_loss_end": 0.4821932017803192,
+    "fm_loss_start": 3.0981290340423584,
+    "fm_loss_end": 0.9745029211044312,
+    "ddpm_mean_nearest_mode_dist": 0.5649338364601135,
+    "fm_mean_nearest_mode_dist": 0.5534302592277527,
+    "uncond_mean_nearest_mode_dist": 0.7825490832328796,
+    "cfg_sweep": [
+      {
+        "w": 0.0,
+        "spread_to_requested_mode": 2.4836690425872803,
+        "mode_purity": 0.1171875,
+        "sample_std": 1.2307908535003662
+      },
+      {
+        "w": 1.0,
+        "spread_to_requested_mode": 0.5790494680404663,
+        "mode_purity": 0.9375,
+        "sample_std": 1.1380329132080078
+      },
+      {
+        "w": 3.0,
+        "spread_to_requested_mode": 0.12451088428497314,
+        "mode_purity": 1.0,
+        "sample_std": 1.422064185142517
+      }
+    ],
+    "eps_to_score_identity": "score = -eps / sqrt(1-alpha_bar_t)"
+  },
+  "assertions": [
+    {
+      "name": "ddpm_loss_decreases",
+      "expected": "last < 0.7 * first",
+      "actual": "0.911 -> 0.482",
+      "passed": true
+    },
+    {
+      "name": "fm_loss_decreases",
+      "expected": "last < 0.7 * first",
+      "actual": "3.098 -> 0.975",
+      "passed": true
+    },
+    {
+      "name": "samples_near_data_modes",
+      "expected": "mean nearest-mode dist < 0.65 for both",
+      "actual": "ddpm=0.565, fm=0.553",
+      "passed": true
+    },
+    {
+      "name": "cfg_sharpens_condition",
+      "expected": "w=3 spread < w=0 spread and purity w=3 > w=0",
+      "actual": "spread 2.484->0.125, purity 0.117->1.000",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 4.514,
+  "figures": [
+    "plots/v07_ch03_diffusion.svg"
+  ]
+}

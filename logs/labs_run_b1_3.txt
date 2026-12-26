@@ -1,0 +1,33 @@
+=== ch04_objectives ===
+2.4 objectives: runtime=4.491s, assertions=6/6
+  clm: n_targets=256 loss 5.7304 -> 3.9711
+  mlm: n_targets=48 loss 5.7345 -> 3.7036
+  fim: n_targets=72 loss 5.7546 -> 3.5858
+  pack: {'doc_lengths': [12, 16, 10], 'max_len': 40, 'n_rows': 1, 'n_docs': 3, 'n_targets': 35, 'cross_visible_pairs': 0, 'cross_segment_labels': 0, 'leakage_free': True, 'logits_max_abs_diff_vs_unpacked': 8.940696716308594e-08, 'unmasked_max_abs_diff_vs_unpacked': 0.4612172245979309, 'detects_unmasked_leakage': True}
+=== ch05_stability ===
+2.5 stability: runtime=13.359s assertions=6/6
+  lr=0.001 accum=1 Beff=4 val=4.9020 maxg=2.35 spikes=0 clipped=25
+  lr=0.001 accum=4 Beff=16 val=4.7838 maxg=1.14 spikes=0 clipped=4
+  lr=0.003 accum=1 Beff=4 val=4.3288 maxg=3.09 spikes=0 clipped=14
+  lr=0.003 accum=4 Beff=16 val=4.2374 maxg=1.58 spikes=1 clipped=4
+  lr=0.01 accum=1 Beff=4 val=4.1160 maxg=18.12 spikes=4 clipped=17
+  lr=0.01 accum=4 Beff=16 val=3.9461 maxg=1.81 spikes=0 clipped=4
+  spike clip: {'clip_norm': 1.0, 'clipped_count': 21, 'first_clipped_step': 0, 'post_clip_norm_at_spike': 1.0, 'pre_clip_norm_at_spike': 18.328237533569336}
+  spike noclip: {'clip_norm': 1000000.0, 'clipped_count': 0, 'first_clipped_step': -1, 'post_clip_norm_at_spike': 18.361923217773438, 'pre_clip_norm_at_spike': 18.361923217773438}
+  spike flags: {'clip': {'loss_spikes': [20, 35], 'grad_spikes': [20, 22, 23, 35, 38], 'spike_steps': [20, 22, 23, 35, 38], 'n_spikes': 5, 'loss_ratio': 1.25, 'grad_ratio': 3.0, 'min_grad': 0.001, 'window': 5, 'method': 'preceding_window_median_threshold'}, 'no_clip': {'loss_spikes': [20], 'grad_spikes': [20, 35], 'spike_steps': [20, 35], 'n_spikes': 2, 'loss_ratio': 1.25, 'grad_ratio': 3.0, 'min_grad': 0.001, 'window': 5, 'method': 'preceding_window_median_threshold'}}
+=== ch06_distributed ===
+2.6 distributed: runtime=3.658s assertions=7/7
+PASS memory_breakdown_sums_to_total_for_all_strategies - {'ddp_dp8': 2.9636, 'zero1_dp8': 1.5162, 'zero2_dp8': 1.275, 'zero3_dp8': 1.0568, 'tp4_pp2_dp2': 0.466, 'tp4_zero3_pp2': 0.3339}
+PASS ddp_traffic_matches_ring_allreduce_closed_form - reported=482444928.0, expected=482444928.0, S=275682816.0, N=8
+PASS zero3_reduces_memory_and_increases_traffic_vs_ddp - ddp_mem=2.964GB, zero3_mem=1.057GB, ddp_tr=0.4824GB, zero3_tr=0.7237GB
+PASS zero_stages_partition_optimizer_then_grad_then_param - optimizer stage1<stage0; grad stage2<stage1; weight stage3<stage2
+PASS tp_pp_combination_reduces_static_memory_vs_pure_ddp - ddp_static=2.205GB, tp4_pp2_static=0.276GB
+PASS ddp_cpu_gloo_grad_and_update_match_single_process - grad_diff=1.118e-08, update_diff=2.980e-08, rank_diff=0.000e+00, tol=1e-06
+PASS strategy_table_covers_zero_stages_and_tp_pp - strategies=['ddp_dp8', 'zero1_dp8', 'zero2_dp8', 'zero3_dp8', 'tp4_pp2_dp2', 'tp4_zero3_pp2']
+  ddp_dp8: mem=2.964GB static=2.205GB act=0.758GB traffic=0.4824GB
+  zero1_dp8: mem=1.516GB static=0.758GB act=0.758GB traffic=0.4824GB
+  zero2_dp8: mem=1.275GB static=0.517GB act=0.758GB traffic=0.4824GB
+  zero3_dp8: mem=1.057GB static=0.276GB act=0.758GB traffic=0.7237GB
+  tp4_pp2_dp2: mem=0.466GB static=0.276GB act=0.190GB traffic=0.2641GB
+  tp4_zero3_pp2: mem=0.334GB static=0.138GB act=0.190GB traffic=0.2813GB
+  ddp demo: {'ddp_grad_max_diff': 1.1175870895385742e-08, 'ddp_update_max_diff': 2.9802322387695312e-08, 'rank_param_max_diff': 0.0, 'passed': True, 'runtime_sec': 3.3023081030005415}

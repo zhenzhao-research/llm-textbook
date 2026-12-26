@@ -1,0 +1,114 @@
+{
+  "chapter": "6.3",
+  "lab": "lab_vector_index",
+  "seed": 42,
+  "config": {
+    "n_vectors": 2000,
+    "n_queries": 200,
+    "dim": 32,
+    "topk": 10,
+    "ivfpq": {
+      "nlist": 8,
+      "nsub": 8,
+      "nbits": 6
+    },
+    "hnsw": {
+      "m": 12
+    }
+  },
+  "metrics": {
+    "exact": {
+      "memory_bytes_fp32": 256000,
+      "latency_ms_avg": 1.128576876672014
+    },
+    "ivfpq": [
+      {
+        "nprobe": 1,
+        "recall@10": 0.5975,
+        "p50_ms": 0.12785800026904326,
+        "p95_ms": 0.16914620173338332,
+        "memory_bytes": 50432
+      },
+      {
+        "nprobe": 2,
+        "recall@10": 0.5975,
+        "p50_ms": 0.1993549994949717,
+        "p95_ms": 0.23551714821223865,
+        "memory_bytes": 50432
+      },
+      {
+        "nprobe": 4,
+        "recall@10": 0.5975,
+        "p50_ms": 0.3560349996405421,
+        "p95_ms": 0.41169585128955066,
+        "memory_bytes": 50432
+      }
+    ],
+    "hnsw_lite": [
+      {
+        "efs": 8,
+        "recall@10": 0.706,
+        "p50_ms": 0.19324249842611607,
+        "p95_ms": 0.2516805499908513,
+        "memory_bytes": 608000
+      },
+      {
+        "efs": 16,
+        "recall@10": 0.8460000000000001,
+        "p50_ms": 0.21152100089238957,
+        "p95_ms": 0.25386160123161966,
+        "memory_bytes": 608000
+      },
+      {
+        "efs": 32,
+        "recall@10": 0.931,
+        "p50_ms": 0.23914299890748225,
+        "p95_ms": 0.2771517018118175,
+        "memory_bytes": 608000
+      },
+      {
+        "efs": 64,
+        "recall@10": 0.9635000000000001,
+        "p50_ms": 0.2900809995480813,
+        "p95_ms": 0.3372561526703066,
+        "memory_bytes": 608000
+      }
+    ],
+    "rerank": {
+      "top1_before": 0.0,
+      "top1_after": 1.0,
+      "n": 20
+    },
+    "note": "HNSWLite 为单层邻居表束搜索，不是完整多层 HNSW"
+  },
+  "assertions": [
+    {
+      "name": "pq_compresses_vs_fp32",
+      "expected": "IVF-PQ bytes < fp32 bytes",
+      "actual": "50432 < 256000",
+      "passed": true
+    },
+    {
+      "name": "nprobe_monotonic_recall",
+      "expected": "recall(4) >= recall(2) >= recall(1)",
+      "actual": "0.598 >= 0.598 >= 0.598",
+      "passed": true
+    },
+    {
+      "name": "hnsw_high_recall_at_efs64",
+      "expected": "recall@10 >= 0.9",
+      "actual": "0.9635",
+      "passed": true
+    },
+    {
+      "name": "rule_rerank_improves_top1",
+      "expected": "after > before",
+      "actual": "20/20 > 0/20",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 3.615,
+  "figures": [
+    "plots/v06_ch03_vector.svg"
+  ]
+}

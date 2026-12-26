@@ -1,0 +1,24 @@
+
+\section{Related Work}
+
+The verification of safety mechanisms in large language models (LLMs) is an emerging area that intersects formal methods, AI safety, and natural language processing. In this section, we review prior literature along four dimensions: (1) LLM Safety Filters and Vulnerabilities, (2) Formal Verification in AI Systems, (3) Symbolic Reasoning for Safety Analysis, and (4) Automated Toolkits for Verification.
+
+\subsection{LLM Safety Filters and Vulnerabilities}
+
+Safety filters are integral to modern LLM deployments, acting as gatekeepers to prevent the generation of harmful or undesirable content. Early work by \citet{gehman2020realtoxicityprompts} highlighted the challenges of robust toxicity filtering in open-domain text generation. Subsequent studies \citep{xu2021bot, ouyang2022training} have explored various approaches to designing and training classifiers or prompt-based filters to mitigate risks such as hate speech, misinformation, or privacy violations. However, these systems are often evaluated empirically rather than with formal guarantees; adversarial prompt attacks \citep{zou2023universal, wei2023jailbreak} frequently reveal bypass vulnerabilities where seemingly innocuous inputs elicit unsafe outputs. The lack of systematic frameworks for analyzing filter interactions and failure modes remains a key limitation in current practice.
+
+\subsection{Formal Verification in AI Systems}
+
+Formal verification has been extensively studied in traditional software engineering and hardware design \citep{clarke2018handbook}, but its application to machine learning components—particularly safety-critical ones—is more recent. Notable advances include neural network verification techniques \citep{katz2017reluplex, singh2019abstract}, which aim to prove properties such as robustness to adversarial examples or bounded output ranges. In the context of language models, efforts such as \citet{wang2023certified} seek certification of model behaviors under certain constraints. Nevertheless, most work focuses on the core neural architectures rather than ancillary control mechanisms like safety filters. There is limited research addressing the compositional and interactive aspects of multiple rules governing LLM behavior, especially using formal methods that can guarantee the absence of specific vulnerabilities.
+
+\subsection{Symbolic Reasoning for Safety Analysis}
+
+Symbolic reasoning provides a powerful paradigm for modeling and analyzing rule-based systems. In AI safety, symbolic logic has been employed for specifying ethical constraints \citep{arnold2017ethical}, verifying policy compliance \citep{alshiekh2018safe}, and reasoning about agent behaviors \citep{leike2017ai}. In natural language processing, approaches such as semantic parsing and program synthesis have enabled the translation of textual policies into executable logic representations \citep{liang2016semantic}. Recent works have proposed hybrid frameworks combining symbolic rules with learned components to improve interpretability and reliability \citep{wu2022symbolic}. Despite these advances, there is a gap in applying symbolic reasoning systematically to the verification of LLM safety filters—particularly in automating detection of rule interactions and bypass scenarios within complex filtering pipelines.
+
+\subsection{Automated Toolkits for Verification}
+
+Automated toolkits facilitate practical adoption of formal methods by providing scalable infrastructure for specification, analysis, and counterexample generation. Tools such as Z3 \citep{de2008z3} and Alloy \citep{jackson2012software} are widely used for logic-based verification tasks across domains. In machine learning safety, frameworks like DeepSafe \citep{katz2017reluplex} and ERAN \citep{mueller2021eran} have demonstrated how automated solvers can be applied to neural network verification. However, there is a notable lack of open-source toolkits tailored specifically for modeling and verifying rule-based safety controls in LLMs. Existing solutions tend to focus either on adversarial testing or manual auditing rather than fully automated formal analysis pipelines capable of detecting both bypasses and unintended rule interactions.
+
+\vspace{1em}
+In summary, while prior research has addressed individual aspects of LLM safety filters, formal verification in AI systems, symbolic reasoning for rule analysis, and automation toolkits for verification tasks, there remains a significant need for integrated approaches that leverage symbolic logic to formally verify the robustness of LLM safety filters. Our work builds upon these foundations by introducing a novel pipeline that unifies symbolic modeling with automated vulnerability detection and provides an open-source toolkit for practical deployment.
+

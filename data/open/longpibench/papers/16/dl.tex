@@ -1,0 +1,40 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Takeaways}
+
+Our study introduces a novel LLM-powered agent designed to assist scientific literature synthesis, addressing both the automation of related work summarization and the identification of knowledge gaps. By leveraging recent advances in large language models (LLMs), our system demonstrates promising capabilities in generating structured insights from diverse scientific domains, with particular emphasis on interdisciplinary areas such as bioinformatics and AI ethics. The open-source benchmark \textit{SciSynthBench}, comprising paired abstracts and human-written syntheses, provides a new resource for evaluating literature synthesis quality and reliability.
+
+The experimental results indicate that the proposed system can produce summaries that are competitive with, and occasionally surpass, traditional extractive or template-based approaches in terms of comprehensiveness and factual accuracy. Furthermore, the agent's capacity to surface knowledge gaps and suggest future research directions aligns closely with the expectations of domain experts, suggesting its potential utility as a tool for researchers navigating rapidly evolving fields.
+
+Importantly, our analysis highlights the role of prompt engineering, retrieval augmentation, and domain adaptation in enhancing LLM reliability for literature synthesis tasks. The findings also underscore the value of human-in-the-loop evaluation frameworks in benchmarking generative models on complex scholarly tasks.
+
+\subsection{Limitations}
+
+Despite these encouraging results, several limitations merit discussion. First, while \textit{SciSynthBench} covers interdisciplinary domains where literature synthesis is particularly challenging, its current scope is restricted to bioinformatics and AI ethics. The generalizability of our findings to other scientific disciplines remains to be established. Future work should extend the benchmark to encompass a broader array of fields, including physical sciences, social sciences, and engineering.
+
+Second, although our evaluation incorporates both automated metrics (e.g., ROUGE, BERTScore) and expert human assessments, quantifying synthesis quality remains inherently subjective. Human-written syntheses themselves can vary widely depending on individual expertise and writing style. This subjectivity complicates the interpretation of comparative results between LLM-generated outputs and human references. More robust annotation protocols and multi-expert consensus processes could improve reliability in future evaluations.
+
+Third, LLMs are known to be susceptible to hallucinations—generating plausible-sounding but inaccurate or unsupported claims. While retrieval-augmented generation mitigates some risks by grounding outputs in source documents, our error analysis reveals occasional propagation of subtle inaccuracies or omissions from the input corpus into synthesized summaries. These issues are particularly acute when synthesizing across highly heterogeneous or sparsely connected literatures.
+
+Additionally, model performance is sensitive to prompt design and fine-tuning data quality. Our experiments demonstrate that prompts tailored for specific domains yield better results than generic instructions; however, crafting effective prompts requires substantial manual effort and domain expertise. Automated prompt optimization techniques may alleviate this bottleneck but warrant further investigation.
+
+Another limitation concerns scalability: processing extensive corpora demands significant computational resources for both retrieval and inference phases. While our system supports batch synthesis over hundreds of papers, scaling up to thousands or tens of thousands remains nontrivial without distributed infrastructure or more efficient model architectures.
+
+Finally, ethical considerations arise when deploying automated literature synthesis agents in real-world research workflows. There is a risk that over-reliance on machine-generated syntheses could inadvertently propagate biases present in training data or obscure nuanced interpretations that require deep subject-matter understanding. We advocate for continued integration of human oversight and transparency mechanisms when adopting such tools.
+
+\subsection{Future Research Directions}
+
+Building on these findings, several avenues for future research emerge:
+
+\begin{itemize}
+    \item \textbf{Benchmark Expansion:} Extending \textit{SciSynthBench} to additional domains will facilitate broader assessment of LLM-powered synthesis agents' generalizability.
+    \item \textbf{Enhanced Evaluation Protocols:} Developing more granular metrics for knowledge gap identification and synthesis coherence can enable finer-grained benchmarking beyond summary overlap scores.
+    \item \textbf{Mitigating Hallucinations:} Integrating stronger factuality checks, citation verification modules, or hybrid retrieval-generation pipelines could reduce errors in synthesized outputs.
+    \item \textbf{Prompt Automation:} Investigating meta-learning or reinforcement learning approaches for prompt optimization may streamline domain adaptation processes.
+    \item \textbf{Human-AI Collaboration:} Designing interfaces that facilitate effective collaboration between human researchers and LLM agents—including explainability features—can improve trustworthiness and adoption.
+    \item \textbf{Scalability Solutions:} Exploring lightweight model architectures or distributed computing frameworks will be essential for handling ever-growing scientific corpora efficiently.
+    \item \textbf{Ethical Safeguards:} Implementing bias detection algorithms and transparent reporting mechanisms can help address potential ethical pitfalls associated with automated literature synthesis.
+\end{itemize}
+
+In summary, our work lays foundational steps towards reliable LLM-powered assistance for scientific discovery through literature synthesis. Addressing current limitations—particularly around evaluation robustness, scalability, hallucination mitigation, and ethical safeguards—will be critical as these systems move towards widespread deployment in scholarly practice.

@@ -1,0 +1,24 @@
+
+\section{Introduction}
+
+The rapid adoption of cloud computing has revolutionized the deployment and scalability of modern software systems, enabling organizations to manage complex infrastructures with unprecedented flexibility. Cloud platforms such as Amazon Web Services (AWS), Microsoft Azure, and Google Cloud Platform provide rich configuration interfaces that allow users to define access controls, networking rules, storage permissions, and compute resource allocation through declarative files (e.g., YAML, JSON) and automated scripts. However, this flexibility comes at a cost: the intricate nature of cloud configurations introduces new security challenges, where subtle misconfigurations can expose critical assets to adversaries~\cite{sharma2020security, aws2019breaches}. High-profile data breaches have repeatedly demonstrated that insecure settings---such as open storage buckets or overly permissive identity policies---can be exploited with devastating consequences.
+
+Detecting security misconfigurations in cloud environments is a well-recognized problem in both academia and industry. Traditional approaches rely on static analysis tools or rule-based systems that scan configuration files for known patterns of weakness~\cite{cloudsploit2018open}. While these methods are useful for identifying straightforward issues, they often lack the contextual understanding required to capture more nuanced vulnerabilities. Moreover, existing solutions frequently produce cryptic alerts or generic warnings, leaving practitioners without actionable guidance on how to remediate detected problems. As cloud architectures grow in complexity and scale, there is an urgent need for intelligent systems that not only detect misconfigurations but also provide clear explanations and tailored remediation advice.
+
+Recent advances in large language models (LLMs) and explainable AI present an opportunity to address these limitations. LLMs have demonstrated remarkable capabilities in natural language understanding, reasoning over structured inputs, and generating detailed textual outputs~\cite{brown2020language}. In security applications, LLMs are beginning to be leveraged for tasks such as vulnerability summarization and code review~\cite{pearce2023examining}, yet their potential for automating infrastructure security remains underexplored. A key challenge lies in developing robust datasets and benchmarks that support research into explainable detection and mitigation of cloud misconfigurations---resources which are currently scarce.
+
+In this work, we propose \textbf{AI for Detecting and Explaining Security Misconfigurations in Cloud Infrastructure}, an intelligent assistant designed to analyze cloud configuration files and system logs to identify security weaknesses. Our system leverages state-of-the-art LLMs to generate human-readable explanations of detected misconfigurations alongside concrete remediation steps. To facilitate reproducible research and evaluation in this domain, we construct a comprehensive dataset of annotated cloud misconfigurations as well as a benchmark suite for explainable infrastructure security automation.
+
+Our approach is motivated by three core observations: (1) The diversity and ambiguity of real-world cloud configurations necessitate AI-driven analysis that goes beyond static pattern matching; (2) Security practitioners benefit from not only being alerted to risks but also understanding their root causes and possible fixes; (3) Progress in explainable infrastructure security requires high-quality datasets and standardized benchmarks. By addressing these points, our project aims to advance both the practical state-of-the-art and foundational research in secure cloud automation.
+
+\vspace{0.5em}
+\noindent
+\textbf{Contributions} \\
+We summarize our main contributions as follows:
+\begin{itemize}
+    \item We introduce an AI-powered assistant capable of analyzing diverse cloud configuration artifacts and system logs to detect a wide range of security misconfigurations.
+    \item We design a novel framework for generating human-readable explanations and actionable remediation steps for each detected issue using large language models.
+    \item We curate and release a dataset of annotated cloud configuration files containing real-world and synthetic misconfigurations with expert-verified labels and explanations.
+    \item We establish a benchmark suite for evaluating explainable infrastructure security automation, including metrics for detection accuracy, explanation quality, and remediation relevance.
+    \item We conduct extensive experiments demonstrating the effectiveness of our approach compared to existing static analysis tools and discuss implications for future research on trustworthy cloud automation.
+\end{itemize}

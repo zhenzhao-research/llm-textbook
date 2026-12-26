@@ -1,0 +1,119 @@
+{
+  "chapter": "1.4",
+  "seed": 42,
+  "config": {
+    "d_model": 16,
+    "train_len": 32,
+    "eval_len": 64,
+    "rope_base": 10000.0,
+    "learned_steps": 400,
+    "learned_lr": 0.05,
+    "protocol": "position-only previous-token probe; learned embeddings at unseen positions set to zero"
+  },
+  "metrics": {
+    "rope_relative_max_abs_error": 1.7763568394002505e-15,
+    "rope_shift_invariance_std": 3.022532933848566e-16,
+    "rope_norm_max_abs_error": 0.0,
+    "sinusoidal_abs_max": 1.0,
+    "extrapolation": {
+      "sinusoidal": {
+        "within_train": {
+          "accuracy": 1.0,
+          "mean_top1_score": 1.871291560871875,
+          "mean_top1_margin": 0.5858091250002475,
+          "n_queries": 31
+        },
+        "beyond_train": {
+          "accuracy": 1.0,
+          "mean_top1_score": 1.871291560871875,
+          "mean_top1_margin": 0.7817166198370191,
+          "n_queries": 32
+        }
+      },
+      "learned": {
+        "within_train": {
+          "accuracy": 1.0,
+          "mean_top1_score": 11.989828798078722,
+          "mean_top1_margin": 13.337397876045396,
+          "n_queries": 31
+        },
+        "beyond_train": {
+          "accuracy": 0.0,
+          "mean_top1_score": 0.0,
+          "mean_top1_margin": 0.0,
+          "n_queries": 32
+        }
+      },
+      "rope": {
+        "within_train": {
+          "accuracy": 1.0,
+          "mean_top1_score": 8.0,
+          "mean_top1_margin": 2.5916753066497464,
+          "n_queries": 31
+        },
+        "beyond_train": {
+          "accuracy": 1.0,
+          "mean_top1_score": 8.0,
+          "mean_top1_margin": 3.5640565776602244,
+          "n_queries": 32
+        }
+      }
+    },
+    "boundary_note": "外推对照是位置核的合成探针（检索前一个位置），不是完整语言模型的长上下文能力；真实模型还受注意力头、训练分布与上下文长度影响。"
+  },
+  "assertions": [
+    {
+      "name": "rope_relative_position_error",
+      "expected": "<1e-10",
+      "actual": 1.7763568394002505e-15,
+      "passed": true
+    },
+    {
+      "name": "rope_shift_invariance_std",
+      "expected": "<1e-10",
+      "actual": 3.022532933848566e-16,
+      "passed": true
+    },
+    {
+      "name": "rope_preserves_norm",
+      "expected": "<1e-10",
+      "actual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "sinusoidal_range_bounded",
+      "expected": "<=1",
+      "actual": 1.0,
+      "passed": true
+    },
+    {
+      "name": "sinusoidal_within_retrieval",
+      "expected": ">=0.95",
+      "actual": 1.0,
+      "passed": true
+    },
+    {
+      "name": "sinusoidal_beyond_retrieval",
+      "expected": ">=0.95",
+      "actual": 1.0,
+      "passed": true
+    },
+    {
+      "name": "rope_beyond_retrieval",
+      "expected": ">=0.95",
+      "actual": 1.0,
+      "passed": true
+    },
+    {
+      "name": "learned_beyond_drops",
+      "expected": "learned_beyond < 0.5",
+      "actual": 0.0,
+      "passed": true
+    }
+  ],
+  "runtime_sec": 4.532495168999958,
+  "figures": [
+    "plots/v01_ch04_position_encoding.svg",
+    "plots/v01_ch04_extrapolation.svg"
+  ]
+}

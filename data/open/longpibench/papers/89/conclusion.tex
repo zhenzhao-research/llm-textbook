@@ -1,0 +1,14 @@
+
+\section{Conclusion}
+
+In this work, we present a comprehensive study on model extraction attacks targeting Large Language Model (LLM) APIs, advancing the understanding of both offensive and defensive perspectives in this rapidly evolving landscape. We systematically characterize the threat surface by benchmarking a variety of extraction strategies, revealing how adversaries can reconstruct LLM behaviors through sophisticated API query probing. Our analysis highlights the efficacy and limitations of current extraction techniques, providing valuable insights into attacker capabilities under realistic constraints.
+
+To counteract these threats, we introduce novel detection mechanisms rooted in entropy profiling and query fingerprinting. By leveraging statistical signatures inherent to malicious querying patterns, our methods enable robust identification of suspicious usage, even in the presence of adaptive adversaries. We further contribute an auditing tool designed for practical deployment, facilitating real-time monitoring and forensic analysis of API traffic to support ongoing model security efforts.
+
+Our empirical evaluation demonstrates that the proposed defenses can effectively distinguish benign users from adversarial extractors across a diverse set of attack scenarios. The benchmarking suite and auditing framework serve as foundational resources for both researchers and practitioners seeking to assess or improve the resilience of deployed LLM APIs.
+
+Looking forward, there remain several promising directions for future research. First, extending our detection methods to accommodate emerging attack paradigms—such as prompt-based adaptation or transfer learning—will be crucial as adversaries evolve their strategies. Second, integrating active defense mechanisms (e.g., dynamic response shaping or query throttling) with our passive auditing framework could further enhance protection while balancing usability. Third, exploring collaborative sharing of anonymized audit data across providers may foster collective intelligence against model extraction threats without compromising privacy or proprietary information.
+
+In the spirit of open science and to facilitate reproducibility within our community, we release all code and resources associated with this work at \url{https://github.com/anonymous/Understanding-and-Defending-Against-Model-Extraction-Attacks-on}. We invite researchers to build upon our benchmark and tools, accelerating progress towards secure and trustworthy deployment of LLM technologies.
+
+Overall, our findings underscore the urgent need for proactive measures against model extraction attacks in production settings. By bridging the gap between theoretical analysis and practical defense, this study lays the groundwork for robust safeguards that can adapt to the evolving landscape of AI security.

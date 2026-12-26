@@ -1,0 +1,60 @@
+
+\section{Methodology}
+\label{sec:method}
+
+In this section, we present the technical methodology underlying our proposed pipeline for accelerated hypothesis validation in neuroscience experiments. Our approach integrates neural data analysis, large language model (LLM)-based literature mining, and statistical inference into a unified framework designed to automate and expedite the validation of new scientific findings. We also introduce a novel benchmark dataset tailored for evaluating automated hypothesis validation in neuroscience. The overall workflow is depicted in Figure~\ref{fig:pipeline_overview}.
+
+\subsection{Pipeline Overview}
+
+The proposed pipeline consists of three primary components: (1) Neural Data Analysis Module, (2) LLM-based Literature Mining Module, and (3) Statistical Inference and Cross-validation Module. Given a neuroscience hypothesis and corresponding experimental data, our system performs empirical signal analysis, retrieves and synthesizes relevant prior knowledge from the literature using LLMs, and systematically cross-validates new findings against historical results. The pipeline supports both fully automated operation and interactive workflows with human-in-the-loop oversight.
+
+\subsection{Neural Data Analysis Module}
+
+This module processes raw neural recordings collected from experimental paradigms relevant to the target hypothesis. Supported data types include electrophysiological recordings (e.g., multi-electrode arrays), calcium imaging traces, or fMRI time series. Preprocessing steps involve artifact removal, normalization, temporal alignment, and dimensionality reduction as appropriate for each modality.
+
+Feature extraction leverages established neuroscience toolkits (e.g., SpikeInterface~\cite{buccino2020spikeinterface}, CaImAn~\cite{giovannucci2019caiman}) to derive interpretable representations such as spike rates, oscillatory power spectra, or functional connectivity matrices. These features are then subjected to statistical analyses (e.g., t-tests, ANOVA, regression modeling) to test specific hypotheses about neural activity patterns under different experimental conditions.
+
+To ensure generalizability across diverse datasets, we adopt a modular interface that can be readily extended to new data modalities and analytical pipelines. All intermediate outputs are standardized using community-adopted formats (e.g., NWB~\cite{rubel2019nwb}), facilitating downstream integration with literature mining results.
+
+\subsection{LLM-based Literature Mining Module}
+
+To contextualize new findings within the broader scientific landscape, we employ state-of-the-art LLMs (such as GPT-4~\cite{openai2023gpt4} or similar open-access models) to mine published neuroscience literature for relevant prior work. The module operates in two stages:
+
+\begin{enumerate}
+    \item \textbf{Automated Retrieval:} Given a query formulated from the current hypothesis and extracted empirical results, the system interfaces with APIs of major scholarly databases (e.g., PubMed, Semantic Scholar) to retrieve candidate articles.
+    \item \textbf{Semantic Synthesis:} Retrieved abstracts and full texts are ingested by an LLM that performs semantic parsing to identify claims, methods, datasets used, and outcomes reported in related studies. The LLM generates structured summaries highlighting consistencies or discrepancies between the current findings and past literature.
+\end{enumerate}
+
+We design custom prompts and retrieval-augmented generation techniques to optimize the relevance and factual accuracy of LLM outputs. Where possible, factual assertions made by the LLM are cross-checked using citation-backed evidence extraction.
+
+\subsection{Statistical Inference and Cross-validation Module}
+
+This module integrates empirical analysis results with synthesized literature insights to assess both the novelty and reproducibility of the tested hypothesis. Specifically:
+
+\begin{itemize}
+    \item \textbf{Consistency Checking:} The module applies meta-analytic statistical techniques to compare effect sizes and significance levels reported in prior studies with those obtained from current experiments.
+    \item \textbf{Novelty Assessment:} Using structured outputs from the LLM module, we evaluate whether key aspects of the current hypothesis or findings represent novel contributions relative to existing literature.
+    \item \textbf{Automated Reporting:} The system compiles a comprehensive report summarizing validated findings, detected inconsistencies or replications, limitations of available evidence, and suggested next steps.
+\end{itemize}
+
+All statistical computations are performed using open-source libraries such as SciPy~\cite{virtanen2020scipy}, statsmodels~\cite{seabold2010statsmodels}, and PyMetaAnalysis~\cite{sherman2022pymetaanalysis}. Confidence intervals and error estimates are propagated throughout all stages of analysis.
+
+\subsection{Neuroscience Hypothesis Validation Benchmark}
+
+To rigorously evaluate our pipeline's performance, we construct a benchmark dataset comprising annotated neuroscience hypotheses paired with corresponding experimental datasets and curated sets of relevant literature references. The benchmark includes:
+
+\begin{itemize}
+    \item A collection of 50+ well-documented neuroscience hypotheses drawn from recent publications across domains such as sensory coding, synaptic plasticity, and cognitive control.
+    \item Publicly available neural datasets associated with each hypothesis (sourced from repositories like OpenNeuro~\cite{markiewicz2021openneuro}, CRCNS.org).
+    \item Expert-labeled ground truth annotations indicating whether each hypothesis is supported or contradicted by empirical data and/or prior literature.
+    \item Metadata on experimental design parameters, data quality metrics, and known confounders.
+\end{itemize}
+
+This benchmark serves both as an evaluation suite for automated validation tools and as a resource for further research in scientific automation.
+
+\subsection{Implementation Details}
+
+The entire pipeline is implemented in Python leveraging containerized microservices for scalability and reproducibility. Data preprocessing scripts adhere to best practices in reproducible research (e.g., version-controlled notebooks). The LLM-based modules are deployed via secure API endpoints with rate-limiting safeguards. We provide extensive documentation and open-source code repositories to facilitate adoption by other researchers.
+
+All user studies involving expert review of pipeline outputs were conducted under IRB-approved protocols where applicable.
+

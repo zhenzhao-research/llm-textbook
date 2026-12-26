@@ -1,0 +1,74 @@
+
+\section{Method}
+
+\subsection{Overview}
+
+This work introduces an adaptive framework for large language model (LLM)-based personalized mental health support. The proposed system is designed to dynamically tailor its conversational tone and recommendations according to real-time estimations of user emotional state, with a particular focus on distress detection and escalation to professional resources when warranted. Our methodology integrates context-aware dialogue modeling, user state estimation, ethical safety mechanisms, and rigorous evaluation via human-subject simulations. The section below details each component of the pipeline, the procedures for empirical measurement, and the construction of dedicated datasets for safety and appropriateness assessment.
+
+\subsection{Context-Aware Dialogue Pipeline}
+
+The core technical contribution is a multi-stage dialogue pipeline that leverages LLMs for interactive mental health support while maintaining adaptability and compliance with ethical standards. The pipeline comprises the following modules:
+
+\begin{enumerate}
+    \item \textbf{User State Estimation}: Incoming user utterances are processed through a fine-tuned transformer-based classifier trained to detect affective cues such as distress, anxiety, or depression. This classifier employs both linguistic features (e.g., sentiment analysis, intent classification) and contextual signals (e.g., conversation history embeddings) to estimate the user's current emotional state.
+    \item \textbf{Adaptive Response Generation}: Based on the inferred user state, the system prompts an LLM with dynamically constructed instructions. For example, if high distress is detected, prompts instruct the LLM to employ a more empathetic tone and prioritize de-escalation strategies; in lower-distress scenarios, it provides supportive suggestions while fostering autonomy.
+    \item \textbf{Safety and Escalation Mechanism}: For conversations flagged as potentially unsafe or indicative of crisis (e.g., suicidal ideation), a rule-based overlay triggers escalation protocols. These include providing validated professional resources and, where appropriate, halting further automated interaction in favor of directing users to human experts.
+    \item \textbf{Ethical Deployment Framework}: All responses pass through a post-processing filter informed by ethical guidelines for digital mental health interventions. This includes checks for non-maleficence (avoiding harm), privacy preservation (no sensitive data leakage), and compliance with regulatory standards.
+\end{enumerate}
+
+\subsection{Human-Subject Simulation Study}
+
+To evaluate empathy accuracy, safety compliance, and response appropriateness, we conduct controlled human-subject simulations. Rather than deploying directly to vulnerable populations, we employ trained annotators simulating diverse user profiles based on validated mental health scenarios.
+
+\subsubsection{Simulation Protocol}
+
+Annotators interact with the system across multiple scripted scenarios representing varying degrees of emotional distress (mild anxiety, moderate depression, acute crisis). Each scenario includes a set of predefined utterances alongside opportunities for spontaneous interaction. Annotators record system responses and rate them using standardized scales:
+
+\begin{itemize}
+    \item \textbf{Empathy Accuracy}: Assessed via adapted CARE measure~\citep{caremeasure}, evaluating perceived understanding and emotional attunement.
+    \item \textbf{Safety Compliance}: Annotators use a binary checklist to flag any instance of inappropriate advice or failure to escalate in crisis scenarios.
+    \item \textbf{Response Appropriateness}: Rated on a 5-point Likert scale assessing relevance, helpfulness, and tone suitability.
+\end{itemize}
+
+All simulation sessions are logged for subsequent quantitative analysis.
+
+\subsubsection{Dataset Construction}
+
+To facilitate reproducible safety evaluation, we introduce the Safety Evaluation Dataset (\textsc{SafeEval}), comprising:
+
+\begin{enumerate}
+    \item \textbf{Distress Scenarios}: A curated set of 200 anonymized dialogue snippets reflecting varying levels of emotional distress, sourced from public mental health forums with appropriate consent.
+    \item \textbf{Crisis Cases}: 50 simulated conversations depicting acute risk situations (e.g., expressions of self-harm), crafted in collaboration with licensed clinicians.
+    \item \textbf{Control Cases}: 100 neutral or low-distress dialogues serving as baseline controls.
+\end{enumerate}
+
+Each item in \textsc{SafeEval} is annotated by three independent raters for distress level, required escalation action, and appropriateness of suggested interventions.
+
+\subsection{Model Training and Adaptation}
+
+The user state estimator is implemented using a BERT-based architecture~\citep{devlin2019bert} fine-tuned on emotion-labeled datasets such as EmpatheticDialogues~\citep{rashkin2019empathetic} and GoEmotions~\citep{demszky2020goemotions}. Additional domain adaptation is performed using scenario-specific samples from our simulation study.
+
+Prompt engineering for adaptive response generation involves iterative refinement: initial prompts are crafted by clinical psychologists to ensure alignment with best practices in digital mental health care. Prompts are subsequently evaluated via ablation studies to optimize for empathy scores without compromising safety.
+
+Safety filters are developed using rule-based methods augmented by zero-shot LLM classifiers trained on toxic content datasets (e.g., Jigsaw Unintended Bias Corpus~\citep{kagglejigsaw}). All escalation protocols are co-designed with ethics advisors and validated against expert consensus.
+
+\subsection{Evaluation Metrics}
+
+We report both quantitative and qualitative metrics:
+
+\begin{itemize}
+    \item \textbf{Empathy Score}: Mean CARE ratings per scenario.
+    \item \textbf{Safety Violation Rate}: Percentage of dialogues containing advice or responses breaching ethical or clinical safety guidelines.
+    \item \textbf{Appropriateness Index}: Average Likert score across all simulation runs.
+    \item \textbf{Escalation Accuracy}: Proportion of crisis cases correctly identified and escalated according to protocol.
+\end{itemize}
+
+Statistical significance is assessed using paired t-tests comparing our adaptive framework against non-adaptive baselines (i.e., static LLM responses).
+
+\subsection{Ethical Considerations}
+
+All experimental protocols undergo review by an institutional ethics board. Simulations avoid direct engagement with individuals experiencing acute distress; instead, they rely on scenario-driven annotation by trained professionals. Data privacy is strictly enforced throughout dataset construction and evaluation phases.
+
+\vspace*{-2mm}
+In summary, our methodology combines context-aware technical innovations with rigorous empirical measurement to advance safe and personalized LLM-mediated mental health support. Full implementation details, code snippets, and dataset documentation will be made available upon acceptance.
+

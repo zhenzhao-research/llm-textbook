@@ -1,0 +1,289 @@
+{
+  "chapter": "3.2",
+  "lab": "attention_variants",
+  "seed": 42,
+  "config": {
+    "batch": 4,
+    "seq_len": 128,
+    "d_model": 128,
+    "n_heads": 8,
+    "d_head": 16,
+    "bytes_per_element": 2,
+    "gqa_kv_heads": [
+      4,
+      2,
+      1
+    ],
+    "mla_ranks": [
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "headline_mla_rank": 64,
+    "causal": true,
+    "reference": "MultiHeadAttention(seed=42)",
+    "gqa_construction": "mean of K/V head groups from reference MHA",
+    "mla_construction": "truncated SVD of stacked [W_k; W_v]"
+  },
+  "metrics": {
+    "kv_bytes": 65536,
+    "kv_compression_ratio": 0.25,
+    "cosine_to_mha": 0.8435965776443481,
+    "max_abs_err": 1.3614786863327026,
+    "headline_scheme": "MLA-r64",
+    "mha_kv_bytes": 262144,
+    "gqa_kv_bytes": {
+      "GQA-g4": 131072,
+      "GQA-g2": 65536,
+      "MQA": 32768
+    },
+    "gqa_kv_compression_ratio": {
+      "GQA-g4": 0.5,
+      "GQA-g2": 0.25,
+      "MQA": 0.125
+    },
+    "gqa_cosine_to_mha": {
+      "GQA-g4": 0.585462749004364,
+      "GQA-g2": 0.3934515714645386,
+      "MQA": 0.2885415554046631
+    },
+    "mla_rank_scan": [
+      {
+        "kv_rank": 8,
+        "kv_bytes": 8192,
+        "kv_compression_ratio": 0.03125,
+        "kv_bytes_per_token": 16,
+        "cosine_to_mha": 0.3412860929965973,
+        "max_abs_err": 2.3790321350097656,
+        "relative_l2_err": 0.9403618969111645
+      },
+      {
+        "kv_rank": 16,
+        "kv_bytes": 16384,
+        "kv_compression_ratio": 0.0625,
+        "kv_bytes_per_token": 32,
+        "cosine_to_mha": 0.46977636218070984,
+        "max_abs_err": 2.4679150581359863,
+        "relative_l2_err": 0.8830682800556097
+      },
+      {
+        "kv_rank": 32,
+        "kv_bytes": 32768,
+        "kv_compression_ratio": 0.125,
+        "kv_bytes_per_token": 64,
+        "cosine_to_mha": 0.637393593788147,
+        "max_abs_err": 2.2861413955688477,
+        "relative_l2_err": 0.7715012318263524
+      },
+      {
+        "kv_rank": 64,
+        "kv_bytes": 65536,
+        "kv_compression_ratio": 0.25,
+        "kv_bytes_per_token": 128,
+        "cosine_to_mha": 0.8435965776443481,
+        "max_abs_err": 1.3614786863327026,
+        "relative_l2_err": 0.5375370835917809
+      },
+      {
+        "kv_rank": 128,
+        "kv_bytes": 131072,
+        "kv_compression_ratio": 0.5,
+        "kv_bytes_per_token": 256,
+        "cosine_to_mha": 1.0,
+        "max_abs_err": 3.7848949432373047e-06,
+        "relative_l2_err": 1.6328201242474795e-06
+      }
+    ],
+    "schemes": [
+      {
+        "name": "MHA",
+        "kind": "mha",
+        "n_heads": 8,
+        "n_kv_heads": 8,
+        "kv_bytes": 262144,
+        "kv_compression_ratio": 1.0,
+        "cosine_to_mha": 1.0,
+        "max_abs_err": 0.0,
+        "relative_l2_err": 0.0
+      },
+      {
+        "name": "GQA-g4",
+        "kind": "gqa",
+        "n_heads": 8,
+        "n_kv_heads": 4,
+        "kv_bytes": 131072,
+        "kv_compression_ratio": 0.5,
+        "cosine_to_mha": 0.585462749004364,
+        "max_abs_err": 2.114379405975342,
+        "relative_l2_err": 0.8107538055178843
+      },
+      {
+        "name": "GQA-g2",
+        "kind": "gqa",
+        "n_heads": 8,
+        "n_kv_heads": 2,
+        "kv_bytes": 65536,
+        "kv_compression_ratio": 0.25,
+        "cosine_to_mha": 0.3934515714645386,
+        "max_abs_err": 2.354454278945923,
+        "relative_l2_err": 0.9193499575463107
+      },
+      {
+        "name": "MQA",
+        "kind": "mqa",
+        "n_heads": 8,
+        "n_kv_heads": 1,
+        "kv_bytes": 32768,
+        "kv_compression_ratio": 0.125,
+        "cosine_to_mha": 0.2885415554046631,
+        "max_abs_err": 2.4729597568511963,
+        "relative_l2_err": 0.9576470189721136
+      },
+      {
+        "name": "MLA-r8",
+        "kind": "mla",
+        "n_heads": 8,
+        "n_kv_heads": 8,
+        "kv_rank": 8,
+        "kv_bytes": 8192,
+        "kv_compression_ratio": 0.03125,
+        "cosine_to_mha": 0.3412860929965973,
+        "max_abs_err": 2.3790321350097656,
+        "relative_l2_err": 0.9403618969111645
+      },
+      {
+        "name": "MLA-r16",
+        "kind": "mla",
+        "n_heads": 8,
+        "n_kv_heads": 8,
+        "kv_rank": 16,
+        "kv_bytes": 16384,
+        "kv_compression_ratio": 0.0625,
+        "cosine_to_mha": 0.46977636218070984,
+        "max_abs_err": 2.4679150581359863,
+        "relative_l2_err": 0.8830682800556097
+      },
+      {
+        "name": "MLA-r32",
+        "kind": "mla",
+        "n_heads": 8,
+        "n_kv_heads": 8,
+        "kv_rank": 32,
+        "kv_bytes": 32768,
+        "kv_compression_ratio": 0.125,
+        "cosine_to_mha": 0.637393593788147,
+        "max_abs_err": 2.2861413955688477,
+        "relative_l2_err": 0.7715012318263524
+      },
+      {
+        "name": "MLA-r64",
+        "kind": "mla",
+        "n_heads": 8,
+        "n_kv_heads": 8,
+        "kv_rank": 64,
+        "kv_bytes": 65536,
+        "kv_compression_ratio": 0.25,
+        "cosine_to_mha": 0.8435965776443481,
+        "max_abs_err": 1.3614786863327026,
+        "relative_l2_err": 0.5375370835917809
+      },
+      {
+        "name": "MLA-r128",
+        "kind": "mla",
+        "n_heads": 8,
+        "n_kv_heads": 8,
+        "kv_rank": 128,
+        "kv_bytes": 131072,
+        "kv_compression_ratio": 0.5,
+        "cosine_to_mha": 1.0,
+        "max_abs_err": 3.7848949432373047e-06,
+        "relative_l2_err": 1.6328201242474795e-06
+      }
+    ],
+    "formula_checks": {
+      "mha": "2*B*T*d_model*bytes = 2*4*128*128*2 = 262144",
+      "gqa": "2*B*T*(n_kv_heads*d_head)*bytes",
+      "mla": "B*T*kv_rank*bytes (latent c only)",
+      "kv_compression_ratio": "scheme_kv_bytes / mha_kv_bytes"
+    },
+    "boundary_note": "GQA 由参考 MHA 的 K/V 头分组平均构造，MLA 由 [W_k;W_v] 截断 SVD 构造；这是同一参考模型的数值对照，不是训练后的真实 GQA/MLA 模型。MLA 只缓存共享低秩潜变量 c，未计 decoupled RoPE key、Q 低秩投影、矩阵吸收与框架对齐开销；余弦接近只说明方向一致，不代表下游任务质量等价。"
+  },
+  "assertions": [
+    {
+      "name": "all_schemes_shapes_finite",
+      "expected": "every scheme output shape == [4,128,128] and finite",
+      "actual": "MHA/GQA/MQA/MLA all finite",
+      "passed": true
+    },
+    {
+      "name": "gqa_mqa_kv_bytes_match_formula",
+      "expected": {
+        "GQA-g4": 131072,
+        "GQA-g2": 65536,
+        "MQA": 32768
+      },
+      "actual": {
+        "GQA-g4": 131072,
+        "GQA-g2": 65536,
+        "MQA": 32768
+      },
+      "passed": true
+    },
+    {
+      "name": "gqa_mqa_compression_ratio_equals_kv_head_fraction",
+      "expected": [
+        0.5,
+        0.25,
+        0.125
+      ],
+      "actual": [
+        0.5,
+        0.25,
+        0.125
+      ],
+      "passed": true
+    },
+    {
+      "name": "mla_kv_bytes_scale_with_rank",
+      "expected": "MLA bytes == B*T*r*2 and r=128 equals half of MHA bytes",
+      "actual": {
+        "r8": 8192,
+        "r128": 131072,
+        "mha": 262144
+      },
+      "passed": true
+    },
+    {
+      "name": "mla_full_rank_reconstructs_mha",
+      "expected": "r=128 max_abs_err < 1e-5 and cosine > 0.99999",
+      "actual": {
+        "max_abs_err": 3.7848949432373047e-06,
+        "cosine": 1.0
+      },
+      "passed": true
+    },
+    {
+      "name": "mla_error_decreases_with_rank",
+      "expected": "max_abs_err(r8) > max_abs_err(r64) > max_abs_err(r128), cosine increases",
+      "actual": {
+        "err": [
+          2.3790321350097656,
+          1.3614786863327026,
+          3.7848949432373047e-06
+        ],
+        "cos": [
+          0.3412860929965973,
+          0.8435965776443481,
+          1.0
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.623397192000084,
+  "figures": [
+    "plots/v03_ch02_attention_variants.svg"
+  ]
+}

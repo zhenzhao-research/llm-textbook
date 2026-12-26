@@ -1,0 +1,46 @@
+{
+    "name": "Emily Thompson",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Research Intern",
+            "organization": "Genomics Solutions Inc.",
+            "job_duties": "Assisted in the design and execution of experiments focused on DNA sequencing and analysis. Utilized bioinformatics tools to process and interpret large genomic datasets. Collaborated with senior researchers to optimize sample preparation protocols, improving efficiency by 15%. Prepared detailed reports summarizing experimental outcomes for weekly team meetings. Participated in literature reviews to support the development of new project proposals."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Laboratory Intern",
+            "organization": "Biocell Laboratories",
+            "job_duties": "Supported cell culture experiments investigating cellular responses to environmental stressors. Maintained laboratory equipment and ensured compliance with safety standards. Collected and analyzed quantitative data using statistical software for research projects. Contributed to the preparation of figures and tables for internal presentations. Assisted in inventory management, ordering supplies, and organizing chemical storage."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Biology",
+            "institution": "University of New Haven",
+            "main_courses": [
+                "Molecular Biology",
+                "Genetics",
+                "Cell Biology",
+                "Bioinformatics",
+                "Microbiology",
+                "Biostatistics"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Molecular cloning",
+        "PCR analysis",
+        "Cell culture techniques",
+        "Bioinformatics (BLAST, Geneious)",
+        "Data analysis (R, Excel)",
+        "Scientific writing",
+        "Team collaboration",
+        "Attention to detail"
+    ]
+}

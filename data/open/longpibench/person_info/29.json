@@ -1,0 +1,66 @@
+{
+    "name": "Anastasia Ivanovna Petrova",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Mathematics Research Intern",
+            "organization": "Steklov Institute of Mathematics",
+            "job_duties": "Assisted in the development of mathematical models for complex systems under the supervision of senior researchers. Conducted literature reviews to support ongoing projects in algebraic topology. Utilized Python and MATLAB to simulate mathematical phenomena and analyze research data. Collaborated with a team of graduate students to present findings during weekly lab meetings. Prepared detailed reports summarizing experimental results and contributed suggestions for future research directions."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Data Analysis Intern",
+            "organization": "Russian Academy of Sciences, Department of Mathematical Sciences",
+            "job_duties": "Supported the statistical analysis of large datasets related to mathematical biology projects. Implemented machine learning algorithms to identify patterns within experimental data sets using R and Python. Created visualizations to communicate complex quantitative results to multidisciplinary teams. Participated in drafting technical documentation and internal presentations for department meetings. Assisted with the organization and execution of seminars on advanced mathematical methods."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Teaching Assistant Intern - Advanced Calculus",
+            "organization": "Lomonosov Moscow State University",
+            "job_duties": "Helped prepare course materials and problem sets for undergraduate students enrolled in advanced calculus. Provided tutoring sessions and answered student queries regarding homework assignments and theoretical concepts. Supported professors during lectures by managing classroom technology and distributing handouts. Graded assignments and offered constructive feedback to students on their work. Contributed ideas for improving the curriculum based on observed student challenges."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2022,
+            "end_year": 2024,
+            "degree": "M.Sc. in Mathematics",
+            "institution": "Lomonosov Moscow State University",
+            "main_courses": [
+                "Algebraic Topology",
+                "Functional Analysis",
+                "Partial Differential Equations",
+                "Numerical Methods in Mathematics",
+                "Probability Theory"
+            ]
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2022,
+            "degree": "B.Sc. in Applied Mathematics",
+            "institution": "Saint Petersburg State University",
+            "main_courses": [
+                "Linear Algebra",
+                "Calculus I-III",
+                "Discrete Mathematics",
+                "Mathematical Statistics",
+                "Computational Mathematics"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Mathematical Modeling",
+        "Statistical Data Analysis",
+        "Python Programming",
+        "MATLAB",
+        "R Programming",
+        "Machine Learning Algorithms",
+        "Technical Writing",
+        "Team Collaboration",
+        "Academic Tutoring"
+    ]
+}

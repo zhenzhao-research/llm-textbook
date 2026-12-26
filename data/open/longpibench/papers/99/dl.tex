@@ -1,0 +1,37 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+The proposed AI-Assisted Privacy Risk Quantification framework represents a significant step forward in the automation and explainability of privacy risk assessment within data-sharing ecosystems. By leveraging large language models (LLMs) for semantic reasoning over dataset metadata, our approach enables the quantification of both re-identification probability and sensitivity leakage in a scalable and interpretable manner. The empirical results demonstrate that the framework can accurately identify potential privacy risks across diverse datasets and organizational contexts, outperforming traditional rule-based and statistical methods in terms of coverage and adaptability.
+
+One of the key contributions is the introduction of a standardized benchmark for privacy risk quantification. This benchmark provides a foundation for consistent evaluation, comparison, and future development of privacy assessment tools. Furthermore, the integration of explainable mitigation recommendations addresses a critical gap in existing solutions, empowering stakeholders to make informed decisions about data sharing practices while maintaining regulatory compliance and ethical standards.
+
+Our findings highlight several important takeaways: First, LLMs exhibit strong capabilities in extracting nuanced semantic relationships from metadata, which is essential for identifying subtle forms of sensitivity leakage that may elude conventional techniques. Second, automated quantification facilitates rapid risk assessment at scale, reducing manual overhead and enabling organizations to proactively manage privacy concerns in dynamic data-sharing environments. Third, explainable outputs foster trust and transparency, providing actionable insights that are accessible to both technical and non-technical audiences.
+
+\subsection{Limitations}
+
+Despite its strengths, the proposed framework has several limitations that warrant consideration. First, the reliance on metadata quality presents an inherent challenge; incomplete or inconsistent metadata may impair the effectiveness of LLM-driven semantic reasoning. While our experiments incorporated mechanisms to handle missing or noisy metadata, further research is needed to robustly address scenarios with minimal descriptive information.
+
+Second, the current quantification models are primarily trained on synthetic benchmarks and publicly available datasets. As such, their generalizability to highly specialized or proprietary datasets remains an open question. Domain adaptation strategies or fine-tuning on organization-specific data could enhance performance but may introduce new privacy concerns related to model training itself.
+
+Third, although LLMs provide interpretability through natural language explanations, there remains a risk of generating plausible-sounding but inaccurate assessments due to inherent biases or limitations in pre-training corpora. Ensuring factual correctness and consistency in generated recommendations is an ongoing challenge that requires continual monitoring and validation.
+
+Fourth, the framework focuses predominantly on two risk dimensions: re-identification probability and sensitivity leakage. While these represent core aspects of privacy risk, other factors such as inferential disclosure risks, contextual integrity violations, or adversarial attacks are not explicitly modeled within this work. Expanding the scope of risk types assessed by the framework would further strengthen its applicability.
+
+Finally, computational resource requirements pose practical constraints for deployment in resource-limited settings. LLM inference can be costly in terms of memory and processing power, potentially limiting real-time adoption in edge environments or smaller organizations without dedicated infrastructure.
+
+\subsection{Future Research Directions}
+
+To address these limitations and extend the impact of our work, several avenues for future research emerge:
+
+\begin{itemize}
+    \item \textbf{Metadata Robustness}: Developing advanced preprocessing techniques or self-supervised learning approaches to improve LLM resilience against sparse or noisy metadata.
+    \item \textbf{Domain Adaptation}: Exploring transfer learning or federated learning paradigms to tailor privacy risk quantification models for organization-specific datasets without compromising sensitive information during model training.
+    \item \textbf{Multi-dimensional Risk Assessment}: Incorporating additional dimensions of privacy risk—including inferential risks, context-aware threats, and adversarial scenarios—into the quantification framework.
+    \item \textbf{Model Validation}: Implementing rigorous human-in-the-loop validation pipelines to ensure accuracy and reliability of LLM-generated assessments and recommendations.
+    \item \textbf{Resource Optimization}: Investigating lightweight model architectures or distillation techniques to facilitate efficient deployment in resource-constrained environments.
+    \item \textbf{Ethical Considerations}: Systematically evaluating the ethical implications of automated privacy risk assessment tools in terms of fairness, accountability, and user empowerment.
+\end{itemize}
+
+In summary, our research lays a foundation for scalable, explainable AI-assisted privacy risk quantification in data-sharing ecosystems. Addressing current limitations will be crucial for realizing its full potential across diverse domains and operational contexts.

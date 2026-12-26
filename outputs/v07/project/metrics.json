@@ -1,0 +1,106 @@
+{
+  "name": "多模态管线综合评测包：视觉表征/连接器/生成/语音/幻觉协议",
+  "seed": 42,
+  "offline": true,
+  "cpu_only": true,
+  "workspace": "projects/v07_multimodal",
+  "sources": [
+    "outputs/v07/ch01.json",
+    "outputs/v07/ch02.json",
+    "outputs/v07/ch03.json",
+    "outputs/v07/ch04.json",
+    "outputs/v07/ch05.json",
+    "outputs/v07/ch06.json"
+  ],
+  "vision": {
+    "test_accuracy": 1.0,
+    "n_patches": 16
+  },
+  "projector_params": {
+    "linear": 393728,
+    "mlp": 656384,
+    "qformer_lite": 2500608
+  },
+  "diffusion": {
+    "ddpm_loss": [
+      0.9110879898071289,
+      0.4821932017803192
+    ],
+    "fm_loss": [
+      3.0981290340423584,
+      0.9745029211044312
+    ],
+    "cfg_purity": [
+      0.1171875,
+      0.9375,
+      1.0
+    ]
+  },
+  "generation": {
+    "steps": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "toy_distance": [
+      0.16661842167377472,
+      0.12881281971931458,
+      0.09740935266017914,
+      0.0900174006819725
+    ]
+  },
+  "audio": {
+    "feature_dim": [
+      59,
+      24
+    ],
+    "decoded_text": "aabcddba"
+  },
+  "eval": {
+    "hit_rate": 0.4167,
+    "by_category": {
+      "object": 0.5,
+      "attribute": 0.5,
+      "counting": 0.25
+    }
+  },
+  "deliverables": [
+    "outputs/v07/project/eval_protocol.md",
+    "outputs/v07/project/scoring.py",
+    "outputs/v07/project/metrics.json",
+    "plots/v07_project_eval_dashboard.svg"
+  ],
+  "rubric": {
+    "checks": [
+      {
+        "name": "all_labs_pass",
+        "passed": true,
+        "detail": "24 assertions, 6 chapters"
+      },
+      {
+        "name": "vision_representation",
+        "passed": true,
+        "detail": "acc=1.0, patches=16, patch_dim=16"
+      },
+      {
+        "name": "projector_param_accounting",
+        "passed": true,
+        "detail": "{'linear': 393728, 'mlp': 656384, 'qformer_lite': 2500608}"
+      },
+      {
+        "name": "generation_monotonic_evidence",
+        "passed": true,
+        "detail": "cfg purity 0.117->1.000; dist 0.167->0.090"
+      },
+      {
+        "name": "speech_and_eval_protocol",
+        "passed": true,
+        "detail": "ctc=[1, 1, 2, 3, 4, 4, 2, 1], halluc=5/12"
+      }
+    ],
+    "passed": 5,
+    "total": 5,
+    "score": 1.0
+  }
+}

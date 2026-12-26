@@ -1,0 +1,88 @@
+{
+  "volume": 5,
+  "name": "mini 推理服务方案",
+  "seed": 42,
+  "service_plan": {
+    "single_request": {
+      "ttft_ms": 6.918264667399755,
+      "tpot_ms": 0.2838007778761536,
+      "bound_prefill": "compute",
+      "bound_decode": "memory",
+      "weights_bytes": 2353408,
+      "kv_cache_bytes": 655360
+    },
+    "speculative_best": {
+      "m": 8,
+      "speedup_theoretical": 3.5352713273151863,
+      "speedup_simulated": 3.5318181818181813
+    },
+    "high_load": {
+      "arrival_rate": 3.2,
+      "static_ttft_mean": 289.27233333333334,
+      "continuous_ttft_mean": 99.16733333333333,
+      "throughput_gain": 2.2177288135593223
+    },
+    "best_cost_config": "compiled_batch32",
+    "best_cost_per_1k_tokens": 0.0002361578750467639,
+    "capacity_replicas_at_load10": 15
+  },
+  "rubric": {
+    "checks": [
+      {
+        "id": "R1",
+        "criterion": "单请求延迟/显存估算区分 prefill 与 decode 的瓶颈",
+        "passed": true,
+        "detail": "参数量 1,176,704、权重 2.35 MB、KV cache 640 KB；prefill 瓶颈=compute、decode 瓶颈=memory；ridge=10.04 FLOP/byte；TTFT≈6.92 ms、TPOT≈0.284 ms。",
+        "evidence": [
+          "outputs/v05/ch01.json#metrics"
+        ]
+      },
+      {
+        "id": "R2",
+        "criterion": "投机解码给出接受率-加速比曲线，记录理论/模拟/经验三种口径",
+        "passed": true,
+        "detail": "最优 m=8（gap=close, blend=0.9）：单 token 接受 0.963、全链 0.740、经验接受率 0.846；理论加速 3.54×、模拟 3.53×；草稿模型成本/分布失配是外推边界。",
+        "evidence": [
+          "outputs/v05/ch02.json#metrics.best"
+        ]
+      },
+      {
+        "id": "R3",
+        "criterion": "高负载下 continuous batching 的 TTFT/吞吐/利用率优于 static，并保留抢占记录",
+        "passed": true,
+        "detail": "到达率 3.2 时 static TTFT mean/p99 289.3/577.5 ms，continuous 99.2/223.2 ms；吞吐 3.04→6.75 tokens/s（2.22×），利用率 0.39→0.86；preemptions static/continuous=0/0。",
+        "evidence": [
+          "outputs/v05/ch03.json#metrics.high_load"
+        ]
+      },
+      {
+        "id": "R4",
+        "criterion": "并行通信账区分 TP/PP/副本的显存、效率代理与通信量",
+        "passed": true,
+        "detail": "48 层 4.83B 模型：TP2/PP2 单副本显存 5.03/4.93 GB、效率代理 0.999/0.750；world8 TP 每步通信 11.01 MB；KV 迁移携带 44.04 MB（单副本的 7 倍）。",
+        "evidence": [
+          "outputs/v05/ch04.json#metrics"
+        ]
+      },
+      {
+        "id": "R5",
+        "criterion": "成本/容量把失败重试、有效 token 与 SLO 欠配置纳入，不只看名义吞吐",
+        "passed": true,
+        "detail": "最低成本配置 compiled_batch32 $0.00024/1k tokens（成功率 0.99），最差 fp16_batch8_no_quant $0.00081；容量表满载利用率 0.67；欠配置（3 副本 vs 需 15）SLO met=False；小模型压测峰值内存 10.78 MB、TPOT 代理 8.54 ms。",
+        "evidence": [
+          "outputs/v05/ch05.json#metrics",
+          "outputs/v05/ch06.json#rows"
+        ]
+      }
+    ],
+    "n_checks": 5,
+    "n_passed": 5,
+    "score": 1.0,
+    "all_passed": true
+  },
+  "artifacts": [
+    "outputs/v05/project/report.md",
+    "outputs/v05/project/overview.svg"
+  ],
+  "runtime_sec": 0.169
+}

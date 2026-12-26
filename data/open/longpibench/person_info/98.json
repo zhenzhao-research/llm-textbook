@@ -1,0 +1,49 @@
+{
+    "name": "Aarav Sharma",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2024,
+            "position": "Physics Research Intern",
+            "organization": "Indian Institute of Science",
+            "job_duties": "Assisted senior researchers in conducting experiments related to condensed matter physics, focusing on magnetic materials. Analyzed experimental data using Python and MATLAB, contributing to the interpretation of results for ongoing projects. Prepared detailed reports summarizing research findings and presented them in weekly group meetings. Collaborated with graduate students to design and set up laboratory apparatus for new experiments. Participated in literature review sessions, helping to identify relevant papers and advancements in the field."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2020,
+            "end_year": 2023,
+            "degree": "B.Sc. in Physics",
+            "institution": "Indian Institute of Technology Bombay",
+            "main_courses": [
+                "Quantum Mechanics",
+                "Classical Mechanics",
+                "Electromagnetism",
+                "Statistical Physics",
+                "Solid State Physics",
+                "Mathematical Methods for Physicists"
+            ]
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2020,
+            "degree": "Higher Secondary Certificate (Science Stream)",
+            "institution": "Delhi Public School, Delhi",
+            "main_courses": [
+                "Physics",
+                "Mathematics",
+                "Chemistry",
+                "English"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Experimental Physics",
+        "Data Analysis (Python, MATLAB)",
+        "Scientific Report Writing",
+        "Literature Review",
+        "Team Collaboration",
+        "Laboratory Equipment Handling"
+    ]
+}

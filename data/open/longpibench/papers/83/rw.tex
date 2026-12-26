@@ -1,0 +1,23 @@
+
+\section{Related Work}
+
+The increasing deployment of large language models (LLMs) in autonomous agents and retrieval-augmented systems has brought attention to adversarial prompt injection attacks and the need for robust detection and mitigation strategies. This section reviews existing literature along four dimensions: prompt injection attacks on LLMs, defense mechanisms for prompt injection, security in multi-agent LLM systems, and response verification and safety re-ranking.
+
+\subsection{Prompt Injection Attacks on Large Language Models}
+
+Prompt injection attacks have emerged as a critical vulnerability in LLM-based systems, where adversaries craft input prompts to manipulate model outputs or bypass system safeguards. Early studies such as \citet{wolf2023fundamental} and \citet{jain2023chatgpt} demonstrated that LLMs are susceptible to direct and indirect prompt injections, enabling attackers to override intended instructions or extract confidential information. Subsequent research expanded attack typologies to include indirect injection via external sources (\citet{perez2022ignore}), chain-of-thought manipulation (\citet{zou2023universal}), and adversarial subversion in retrieval-augmented generation (\citet{xu2023prompt}). These works established benchmarks for prompt injection effectiveness but typically focused on single-turn or isolated interactions, leaving multi-agent scenarios underexplored.
+
+\subsection{Defense Mechanisms for Prompt Injection}
+
+A variety of defenses have been proposed to mitigate prompt injection risks. Static analysis techniques attempt to identify malicious patterns within input prompts using rule-based or machine learning approaches (\citet{li2023analyzing}, \citet{sun2023adversarial}). Dynamic defenses leverage output monitoring and anomaly detection to flag suspicious responses post-generation (\citet{qi2023towards}, \citet{shi2023llmguard}). Hybrid methods combine static filtering with runtime checks, aiming to balance efficiency and coverage (\citet{wang2024promptshield}). Despite these advances, most methods are tailored for standalone LLM interfaces and do not address the complexity of multi-agent or retrieval-augmented settings, where contextual dependencies and inter-agent communication introduce new attack vectors.
+
+\subsection{Security in Multi-Agent and Retrieval-Augmented Systems}
+
+Recent work has begun to examine security challenges unique to multi-agent LLM environments. \citet{park2023generativeagents} investigated emergent behaviors in agent collectives, highlighting vulnerabilities arising from inter-agent prompt propagation. Retrieval-augmented systems further complicate the threat landscape by incorporating external knowledge sources that may be poisoned or adversarially crafted (\citet{lewis2020retrieval}, \citet{kumar2022language}). Studies such as \citet{xu2023prompt} demonstrated how injected prompts can traverse agent chains or retrieval pipelines, amplifying attack impact across system components. However, systematic benchmarks and holistic defense frameworks remain limited for these complex architectures.
+
+\subsection{Response Verification and Safety Re-Ranking}
+
+Verifying the trustworthiness of LLM outputs is an active area of research relevant to prompt injection mitigation. Response verification approaches include consistency checking across multiple model runs (\citet{ye2022unreliable}), semantic validation against ground truth or external criteria (\citet{liu2022trustworthy}), and meta-prompting strategies that elicit self-reflection from models (\citet{huang2022large}). Safety re-ranking methods prioritize benign outputs by scoring candidate completions based on toxicity, factuality, or policy compliance (\citet{gehman2020realtoxicityprompts}, \citet{santurkar2023whose}). While effective in reducing harmful generations, these methods are seldom integrated with upstream prompt analysis or adapted for multi-agent coordination.
+
+\textbf{Summary:} In summary, prior work has made significant strides in characterizing prompt injection attacks, developing pointwise defenses, and exploring response verification techniques. Nonetheless, there remains a notable gap in comprehensive frameworks that unify static and dynamic detection for adversarial prompt injection—especially within multi-agent and retrieval-augmented LLM systems. Our work addresses this gap by introducing a benchmark suite for injection attacks in these contexts and proposing novel mitigation strategies such as context segmentation and safety re-ranking.
+

@@ -1,0 +1,57 @@
+{
+    "name": "Anirudh Sharma",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Research Associate - Experimental Physics",
+            "organization": "Tata Institute of Fundamental Research",
+            "job_duties": "Conduct advanced experiments in condensed matter physics, focusing on superconductivity phenomena. Collaborate with a multidisciplinary team to design and implement new experimental setups for material characterization. Analyze large datasets using Python and MATLAB to identify patterns and validate theoretical models. Prepare detailed research reports and present findings at internal seminars and national conferences. Mentor undergraduate interns in laboratory techniques and safety protocols."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "position": "Junior Physicist",
+            "organization": "Indian Institute of Science Education and Research (IISER) Pune",
+            "job_duties": "Assisted in the development of simulation software for particle physics experiments. Participated in collaborative research projects investigating quantum mechanics applications in novel materials. Led weekly group meetings to discuss progress and troubleshoot experimental challenges. Authored technical documentation and contributed to grant proposals for new research funding. Supported the maintenance and calibration of high-precision laboratory equipment."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2021,
+            "position": "Physics Intern",
+            "organization": "Bhabha Atomic Research Centre",
+            "job_duties": "Supported senior researchers in conducting nuclear physics experiments related to radiation detection. Collected and processed experimental data using specialized instrumentation and data analysis software. Assisted in preparing presentations for departmental meetings, summarizing key findings from ongoing projects. Learned best practices for laboratory safety and compliance with government regulations. Contributed to a team project that improved efficiency in data acquisition systems."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2017,
+            "end_year": 2020,
+            "degree": "B.Sc. in Physics",
+            "institution": "University of Delhi",
+            "main_courses": [
+                "Quantum Mechanics",
+                "Statistical Physics",
+                "Electrodynamics",
+                "Solid State Physics",
+                "Nuclear Physics"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2022,
+            "paper_title": "Analysis of Superconducting Properties in Doped Materials Using Low Temperature Techniques",
+            "venue": "Journal of Applied Physics"
+        }
+    ],
+    "skills": [
+        "Experimental Design",
+        "Data Analysis (Python, MATLAB)",
+        "Scientific Writing",
+        "Laboratory Safety Procedures",
+        "Team Collaboration",
+        "Simulation Software Development",
+        "Material Characterization Techniques"
+    ]
+}

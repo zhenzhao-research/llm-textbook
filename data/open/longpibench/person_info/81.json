@@ -1,0 +1,68 @@
+{
+    "name": "Minji Kim",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Research Intern",
+            "organization": "Korea Institute of Science and Technology (KIST)",
+            "job_duties": "Assisted senior researchers in synthesizing novel organic compounds for catalysis studies. Conducted routine laboratory experiments including titrations, spectroscopy, and chromatography analysis. Managed chemical inventory and ensured all safety protocols were strictly followed during experiments. Analyzed experimental data using Python and presented weekly findings to the research group. Collaborated with a team of four interns to design and execute a successful project on green chemistry applications."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Analytical Chemistry Intern",
+            "organization": "LG Chem",
+            "job_duties": "Supported the analytical chemistry division in testing polymer samples using HPLC and GC-MS techniques. Prepared detailed reports summarizing experimental outcomes and troubleshooting instrumentation issues under supervision. Participated in quality control procedures for new material batches, ensuring compliance with industry standards. Learned and implemented advanced sample preparation methods to improve accuracy of results. Worked closely with engineers to optimize workflow efficiency and contributed ideas for process improvements during team meetings."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Chemistry",
+            "institution": "Seoul National University",
+            "main_courses": [
+                "Advanced Organic Synthesis",
+                "Spectroscopy Methods",
+                "Catalysis",
+                "Polymer Chemistry",
+                "Chemical Informatics"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Chemistry",
+            "institution": "Yonsei University",
+            "main_courses": [
+                "Physical Chemistry",
+                "Analytical Chemistry",
+                "Inorganic Chemistry",
+                "Laboratory Techniques",
+                "Environmental Chemistry"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Green Catalysts: Synthesis and Characterization of Biodegradable Organometallic Complexes",
+            "venue": "Journal of Korean Chemical Society"
+        },
+        {
+            "year": 2022,
+            "paper_title": "Analytical Approaches for Polymer Quality Assessment Using GC-MS Techniques",
+            "venue": "Asian Journal of Analytical Chemistry"
+        }
+    ],
+    "skills": [
+        "Organic synthesis",
+        "Spectroscopy (NMR, IR, UV-Vis)",
+        "Chromatography (HPLC, GC-MS)",
+        "Data analysis (Python, Excel)",
+        "Laboratory safety management",
+        "Team collaboration",
+        "Technical report writing"
+    ]
+}

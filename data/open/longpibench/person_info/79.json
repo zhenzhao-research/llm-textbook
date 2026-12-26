@@ -1,0 +1,66 @@
+{
+    "name": "\u00c9lodie Martin",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Research Associate, Molecular Biology",
+            "organization": "Institut Pasteur, Paris",
+            "job_duties": "Conducts advanced molecular biology experiments focusing on gene expression in pathogenic bacteria. Designs and optimizes PCR protocols for high-throughput sample analysis. Collaborates with interdisciplinary teams to integrate bioinformatics tools into experimental workflows. Prepares detailed reports and presents findings at internal seminars. Mentors junior researchers and interns, providing training in laboratory techniques and safety procedures."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2022,
+            "position": "Laboratory Technician, Cellular Biology",
+            "organization": "Universit\u00e9 de Lyon",
+            "job_duties": "Supported research projects investigating cellular responses to environmental stressors. Maintained cell cultures and performed assays such as immunofluorescence microscopy and Western blotting. Assisted in the development of experimental protocols and ensured accurate data collection. Managed inventory of reagents and equipment, maintaining compliance with safety regulations. Contributed to weekly team meetings by summarizing experimental progress and troubleshooting technical issues."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2020,
+            "position": "Intern, Biochemistry Laboratory",
+            "organization": "Centre National de la Recherche Scientifique (CNRS)",
+            "job_duties": "Participated in a project studying enzyme kinetics in metabolic pathways. Prepared buffers, reagents, and samples for spectrophotometric analysis. Analyzed experimental data using statistical software under supervision of senior scientists. Presented results during group discussions, receiving feedback to improve methodology. Learned best practices in laboratory documentation and ethical standards in scientific research."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2017,
+            "end_year": 2019,
+            "degree": "M.Sc. in Molecular Biology",
+            "institution": "Sorbonne Universit\u00e9",
+            "main_courses": [
+                "Advanced Genetics",
+                "Molecular Cell Biology",
+                "Bioinformatics for Biologists",
+                "Protein Structure and Function",
+                "Experimental Design in Life Sciences"
+            ]
+        },
+        {
+            "start_year": 2014,
+            "end_year": 2017,
+            "degree": "B.Sc. in Biological Sciences",
+            "institution": "Universit\u00e9 Grenoble Alpes",
+            "main_courses": [
+                "General Biology",
+                "Biochemistry",
+                "Microbiology",
+                "Statistics for Life Sciences",
+                "Ecology"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Molecular cloning",
+        "PCR and qPCR techniques",
+        "Cell culture maintenance",
+        "Data analysis with R and Python",
+        "Microscopy (fluorescence, confocal)",
+        "Team collaboration",
+        "Scientific writing",
+        "Experimental design",
+        "Laboratory safety compliance"
+    ]
+}

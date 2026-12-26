@@ -1,0 +1,26 @@
+
+\section{Related Work}
+
+The growing prevalence of data sharing among organizations has led to increased attention on privacy risks and the development of automated frameworks for risk quantification. In this section, we review prior work across three key areas: (i) privacy risk assessment in data-sharing contexts, (ii) quantification of re-identification and sensitivity leakage risks, and (iii) the application of AI and language models for privacy reasoning and mitigation.
+
+\subsection{Privacy Risk Assessment in Data-Sharing Ecosystems}
+
+Early approaches to privacy risk assessment have focused on rule-based methodologies and statistical disclosure control~\cite{hundepool2012statistical, sweeney2002k}. These methods typically rely on predefined metrics such as $k$-anonymity~\cite{sweeney2002k}, $l$-diversity~\cite{machanavajjhala2007diversity}, and $t$-closeness~\cite{li2007t} to evaluate the likelihood of identity disclosure within released datasets. More recent works have extended these frameworks to collaborative data-sharing environments, proposing privacy-preserving protocols for federated learning~\cite{yang2019federated} and secure multi-party computation~\cite{bonawitz2017practical}. However, these methods often assume homogeneous data schemas or require manual annotation of sensitive attributes, limiting their scalability and adaptability to complex, heterogeneous ecosystems.
+
+Efforts such as \cite{el2020privacy} have introduced risk assessment tools that analyze metadata and access patterns to predict potential privacy violations in distributed data-sharing scenarios. Nevertheless, these tools largely depend on static heuristics or expert-driven feature engineering, which may not capture nuanced semantic relationships present in real-world metadata. Our work advances this line of research by leveraging large language models (LLMs) for dynamic semantic reasoning over metadata, enabling automated and context-aware privacy risk assessment.
+
+\subsection{Quantification of Re-identification Probability and Sensitivity Leakage}
+
+Quantifying re-identification risk is a central concern in privacy research. Traditional metrics such as uniqueness analysis~\cite{samarati1998protecting}, record linkage~\cite{winkler2006overview}, and probabilistic modeling~\cite{narayanan2008robust} have been employed to estimate the probability that an adversary can associate released records with specific individuals. Studies like \cite{dwork2014algorithmic} have explored differential privacy as a formal mechanism for bounding re-identification risk, while practical attacks demonstrated by \cite{narayanan2008robust} highlight the limitations of anonymization techniques under auxiliary information.
+
+In parallel, sensitivity leakage---the inadvertent exposure of confidential information through direct or indirect inference---has been studied via attribute inference attacks~\cite{shokri2017membership} and information-theoretic measures~\cite{kifer2014pufferfish}. Existing benchmarks such as the UCI Adult dataset~\cite{dua:2019} are often used to evaluate privacy risks, but lack systematic methodologies for quantifying semantic sensitivity based on organizational context or data-sharing intent. Our proposed benchmark addresses this gap by incorporating LLM-driven semantic analysis to estimate both re-identification probability and sensitivity leakage at fine-grained levels.
+
+\subsection{AI-Driven Privacy Reasoning and Explainable Mitigation}
+
+The emergence of AI techniques for privacy management has accelerated the development of automated systems capable of contextual reasoning about sensitive data~\cite{xu2019ganobfuscator}. Recent studies have explored machine learning-based classification of sensitive attributes~\cite{jagielski2020auditing}, adaptive privacy-preserving transformations~\cite{xie2020differentially}, and explainable AI (XAI) approaches for transparency in decision-making~\cite{adadi2018peeking}. Language models such as BERT~\cite{devlin2018bert} and GPT~\cite{brown2020language} have shown promise in extracting semantic meaning from metadata, yet applications to privacy risk quantification remain nascent.
+
+Efforts like \cite{zhang2021ai} demonstrate how LLMs can be utilized for policy compliance checking and automatic annotation of private information. However, these solutions often lack robust mechanisms for generating actionable mitigation recommendations tailored to specific risk profiles. Our framework builds upon this foundation by integrating LLM-driven reasoning with explainable output generation, enabling stakeholders to understand the sources of risk and implement targeted interventions.
+
+\vspace{-0.5em}
+In summary, while significant progress has been made in privacy risk assessment, quantification methodologies, and AI-driven analysis, there remains a need for unified frameworks that combine semantic reasoning with explainable mitigation in complex data-sharing ecosystems. Our work seeks to address these gaps through an integrated approach leveraging state-of-the-art language models.
+

@@ -1,0 +1,32 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+Our study provides a comprehensive evaluation of fairness in large language model (LLM)-driven recruitment systems, with a particular focus on gender, age, and ethnicity. Through the construction of a dedicated fairness benchmark and the proposal of debiasing techniques based on representation correction and adversarial prompting, we contribute both empirical insights and methodological advancements to the growing literature on fair and transparent AI-driven hiring pipelines.
+
+The results demonstrate that LLM-based recruitment models, while powerful in parsing resumes and recommending candidates, are susceptible to various forms of algorithmic bias. Our benchmark reveals that existing systems tend to propagate societal biases present in training data, leading to disparate outcomes across demographic groups. Notably, our analysis identifies persistent gaps in candidate ranking and screening decisions correlated with gender, age, and ethnicity attributes, emphasizing the urgent need for systematic fairness interventions.
+
+The proposed debiasing methods show promise in mitigating these biases. Representation correction effectively reduces demographic disparities by aligning candidate representations across sensitive attributes. Adversarial prompting further enhances fairness by dynamically adjusting model outputs during inference. Importantly, our experiments indicate that these interventions can be integrated without significant degradation of matching accuracy or overall system performance. These findings suggest a viable pathway towards balancing predictive utility and fairness in real-world recruitment applications.
+
+Beyond technical improvements, our work underscores the importance of transparency and accountability in automated hiring processes. By providing actionable metrics and open-source benchmarks, we aim to facilitate broader adoption of fairness-aware practices within both research and industry settings. The interdisciplinary nature of this problem—spanning machine learning, ethics, human resources, and social sciences—necessitates ongoing collaboration among stakeholders to ensure responsible deployment.
+
+\subsection{Limitations}
+
+Despite the contributions outlined above, several limitations warrant consideration. First, our fairness benchmark relies on synthetic resume datasets constructed to control for demographic variables. While this approach enables systematic analysis of bias mechanisms, it may not capture the full complexity and nuance of real-world resumes or candidate pools. Consequently, there is a risk that observed fairness patterns differ from those encountered in production environments.
+
+Second, the scope of sensitive attributes examined—gender, age, and ethnicity—reflects common axes of bias but does not encompass other relevant factors such as disability status, socioeconomic background, or intersectional identities. Future work should expand the benchmark to address these additional dimensions of fairness.
+
+Third, our debiasing methods assume access to accurate demographic annotations for candidates, which may not always be available or ethically permissible in practice due to privacy concerns or regulatory constraints. Developing techniques that operate under limited or uncertain demographic information remains an open challenge.
+
+Fourth, although representation correction and adversarial prompting reduce observed disparities at the output level, they do not guarantee complete removal of all bias sources within the underlying model architecture or training data. More holistic approaches—including pre-training interventions or causal modeling—may be required for robust long-term solutions.
+
+Fifth, our evaluation focuses primarily on quantitative fairness metrics such as demographic parity and equalized odds. While these measures provide valuable diagnostic insights, they do not fully capture qualitative aspects of hiring fairness (e.g., perceived legitimacy or candidate experience). Incorporating stakeholder feedback and conducting user studies will be essential for assessing real-world impact.
+
+Finally, generalizability remains a concern: our experiments are conducted on a specific set of LLM architectures and recruitment tasks. The effectiveness of debiasing strategies may vary across different models or application contexts. Cross-validation on diverse datasets and organizational settings will strengthen external validity.
+
+\subsection{Future Directions}
+
+Building on these findings, future research should explore several avenues: (1) extending benchmarks to cover additional job domains and global contexts; (2) integrating fairness objectives directly into model pre-training; (3) investigating interpretability tools for auditability; (4) studying longitudinal effects of automated hiring decisions; and (5) engaging with legal scholars and practitioners to align technical solutions with evolving regulatory standards.
+
+In summary, while our work advances understanding and mitigation of bias in LLM-based recruitment systems, continued effort is needed to realize truly fair and accountable AI hiring pipelines.

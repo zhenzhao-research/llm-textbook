@@ -1,0 +1,40 @@
+
+\section{Discussion and Limitations}
+
+Our study investigates the intersection of large language models (LLMs) and secure multi-party computation (MPC), aiming to accelerate protocol design and optimization for privacy-preserving collaborative analytics. The results highlight several promising avenues and expose important limitations, which we discuss below.
+
+\subsection{Main Takeaways}
+
+First, our experiments demonstrate that LLMs possess notable capabilities in reasoning about cryptographic protocols, particularly when tasked with protocol synthesis or optimization under security constraints. Through the proposed benchmark dataset, we observe that LLMs can autonomously suggest protocol steps, identify vulnerabilities, and recommend efficiency improvements, often matching or exceeding baseline automated tools in both correctness and performance metrics.
+
+Second, our AI-guided framework facilitates a more accessible entry point for non-experts to engage in secure computation tasks. By translating high-level data analytics goals into concrete MPC protocols, LLMs lower the barrier for practical deployment of privacy-preserving solutions. This aligns with the broader vision of democratizing cryptography and fostering interdisciplinary collaboration.
+
+Third, the curated dataset of protocol synthesis tasks provides a valuable resource for future research. It encompasses diverse scenarios ranging from basic arithmetic computations to complex data aggregation schemes, annotated with security requirements and efficiency objectives. We anticipate this dataset will spur advancements in automated protocol generation and evaluation.
+
+\subsection{Limitations}
+
+Despite these encouraging findings, several limitations merit attention:
+
+\textbf{(1) Reliability of LLM-generated Protocols:} While LLMs can propose plausible protocol designs, their outputs occasionally contain subtle errors or overlook edge cases critical for security guarantees. Formal verification remains necessary to ensure correctness and prevent vulnerabilities such as information leakage or collusion attacks. Current LLMs lack native support for rigorous formal reasoning, which limits their trustworthiness as standalone designers.
+
+\textbf{(2) Dataset Scope and Generalization:} Our benchmark covers a representative but finite set of protocol synthesis tasks. There may exist specialized domains or adversarial settings not reflected in our dataset where LLM-guided approaches perform suboptimally. Moreover, transferability to novel cryptographic primitives or unconventional threat models is not fully assessed.
+
+\textbf{(3) Efficiency vs. Security Trade-offs:} LLMs sometimes optimize for computational efficiency at the expense of weaker security properties, especially when task specifications are ambiguous. This raises concerns about the prioritization criteria embedded within model prompts or training data, suggesting a need for more explicit guidance regarding acceptable trade-offs.
+
+\textbf{(4) Scalability and Resource Requirements:} Deploying LLMs for protocol synthesis incurs significant computational overhead, both during inference and post-hoc validation. In real-world settings with strict resource constraints or latency requirements, such overhead may hinder adoption unless further optimizations are developed.
+
+\textbf{(5) Interpretability and Human-AI Collaboration:} The reasoning processes underlying LLM decisions remain largely opaque. For stakeholders seeking transparency in protocol design---a core tenet of cryptographic engineering---this presents challenges in auditing and trusting AI-generated solutions.
+
+\subsection{Future Research Directions}
+
+To address these limitations and further advance the field, we suggest several directions for future work:
+
+\begin{itemize}
+    \item \textbf{Integration with Formal Verification Tools:} Combining LLM-driven synthesis with automated formal verification frameworks could enhance reliability and safety, enabling end-to-end workflows that guarantee both correctness and security.
+    \item \textbf{Expansion of Benchmark Tasks:} Extending the dataset to encompass a wider variety of MPC paradigms, including threshold schemes, zero-knowledge proofs, and dynamic adversarial models, would provide deeper insights into generalizability.
+    \item \textbf{Prompt Engineering for Security Guarantees:} Developing systematic prompt templates or fine-tuning strategies aimed at emphasizing security properties could mitigate unwanted trade-offs between efficiency and privacy.
+    \item \textbf{Resource-Efficient Model Deployment:} Exploring lightweight or distilled model variants tailored to cryptographic reasoning may reduce inference costs without compromising performance.
+    \item \textbf{Enhancing Explainability:} Research into interpretable AI techniques for protocol synthesis could foster greater trust among practitioners by elucidating decision pathways and rationale.
+\end{itemize}
+
+In summary, our work underscores the potential of LLMs as powerful assistants in privacy-preserving computation but also highlights critical areas requiring caution and further innovation. We hope this study catalyzes ongoing research at the nexus of AI planning and secure collaborative analytics.

@@ -1,0 +1,553 @@
+{
+  "verified_at": "2026-12-26",
+  "total": 68,
+  "passed": 68,
+  "failed": 0,
+  "results": [
+    {
+      "code_path": "labs/v00/ch01_lowrank.py",
+      "run_cmd": "python -m labs.v00.ch01_lowrank",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 1.5,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v00/ch02_prob.py",
+      "run_cmd": "python -m labs.v00.ch02_prob",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 1.09,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v00/ch03_optim.py",
+      "run_cmd": "python -m labs.v00.ch03_optim",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 1.19,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v00/ch04_numerics.py",
+      "run_cmd": "python -m labs.v00.ch04_numerics",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 7.25,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v00/ch05_ml_basics.py",
+      "run_cmd": "python -m labs.v00.ch05_ml_basics",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 1.26,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v00/ch06_mlp.py",
+      "run_cmd": "python -m labs.v00.ch06_mlp",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 4.43,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v01/ch01_ngram.py",
+      "run_cmd": "python -m labs.v01.ch01_ngram",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 8.98,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v01/ch02_bpe.py",
+      "run_cmd": "python -m labs.v01.ch02_bpe",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 1.27,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v01/ch03_attention.py",
+      "run_cmd": "python -m labs.v01.ch03_attention",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 5.2,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v01/ch04_rope.py",
+      "run_cmd": "python -m labs.v01.ch04_rope",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 7.6,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v01/ch05_block.py",
+      "run_cmd": "python -m labs.v01.ch05_block",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 4.74,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v01/ch06_train_gpt.py",
+      "run_cmd": "python -m labs.v01.ch06_train_gpt",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 16.48,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v01/ch07_decoding.py",
+      "run_cmd": "python -m labs.v01.ch07_decoding",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 4.74,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v02/ch01_profile.py",
+      "run_cmd": "python -m labs.v02.ch01_profile",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 1.08,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v02/ch02_dedup.py",
+      "run_cmd": "python -m labs.v02.ch02_dedup",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 21.3,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v02/ch03_mix.py",
+      "run_cmd": "python -m labs.v02.ch03_mix",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 23.34,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v02/ch04_objectives.py",
+      "run_cmd": "python -m labs.v02.ch04_objectives",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 7.08,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v02/ch05_stability.py",
+      "run_cmd": "python -m labs.v02.ch05_stability",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 16.7,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v02/ch06_distributed.py",
+      "run_cmd": "python -m labs.v02.ch06_distributed",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 8.1,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v02/ch07_scaling.py",
+      "run_cmd": "python -m labs.v02.ch07_scaling",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 5.75,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v02/ch08_longctx.py",
+      "run_cmd": "python -m labs.v02.ch08_longctx",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 29.95,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v03/ch01_moe.py",
+      "run_cmd": "python -m labs.v03.ch01_moe",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 11.63,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v03/ch02_attention_variants.py",
+      "run_cmd": "python -m labs.v03.ch02_attention_variants",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 4.71,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v03/ch03_flash_attention.py",
+      "run_cmd": "python -m labs.v03.ch03_flash_attention",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 5.12,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v03/ch04_quantization.py",
+      "run_cmd": "python -m labs.v03.ch04_quantization",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 4.2,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v03/ch05_distill_prune.py",
+      "run_cmd": "python -m labs.v03.ch05_distill_prune",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 11.49,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v03/ch06_roofline.py",
+      "run_cmd": "python -m labs.v03.ch06_roofline",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 6.25,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v04/ch01_sft.py",
+      "run_cmd": "python -m labs.v04.ch01_sft",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 12.73,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v04/ch02_reward_ppo.py",
+      "run_cmd": "python -m labs.v04.ch02_reward_ppo",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 6.92,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v04/ch03_dpo.py",
+      "run_cmd": "python -m labs.v04.ch03_dpo",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 8.27,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v04/ch04_bandit.py",
+      "run_cmd": "python -m labs.v04.ch04_bandit",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 1.17,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v04/ch04_rlvr.py",
+      "run_cmd": "python -m labs.v04.ch04_rlvr",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 25.91,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v04/ch05_test_time.py",
+      "run_cmd": "python -m labs.v04.ch05_test_time",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 4.13,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v04/ch06_rl_engineering.py",
+      "run_cmd": "python -m labs.v04.ch06_rl_engineering",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 8.43,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v04/ch07_peft_lora.py",
+      "run_cmd": "python -m labs.v04.ch07_peft_lora",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 7.19,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v04/ch08_synth_merge.py",
+      "run_cmd": "python -m labs.v04.ch08_synth_merge",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 6.75,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v05/ch01_inference.py",
+      "run_cmd": "python -m labs.v05.ch01_inference",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 4.7,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v05/ch02_speculative.py",
+      "run_cmd": "python -m labs.v05.ch02_speculative",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 4.47,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v05/ch03_scheduler.py",
+      "run_cmd": "python -m labs.v05.ch03_scheduler",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 4.83,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v05/ch04_distributed.py",
+      "run_cmd": "python -m labs.v05.ch04_distributed",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 4.68,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v05/ch05_deploy_cost.py",
+      "run_cmd": "python -m labs.v05.ch05_deploy_cost",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 4.07,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v05/ch06_edge.py",
+      "run_cmd": "python -m labs.v05.ch06_edge",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 4.22,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v06/ch01_prompt_context.py",
+      "run_cmd": "python -m labs.v06.ch01_prompt_context",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 0.82,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v06/ch02_retrieval.py",
+      "run_cmd": "python -m labs.v06.ch02_retrieval",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 0.92,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v06/ch03_vector_index.py",
+      "run_cmd": "python -m labs.v06.ch03_vector_index",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 3.4,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v06/ch04_rag.py",
+      "run_cmd": "python -m labs.v06.ch04_rag",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 0.88,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v06/ch05_agent.py",
+      "run_cmd": "python -m labs.v06.ch05_agent",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 0.84,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v06/ch06_agent_rl.py",
+      "run_cmd": "python -m labs.v06.ch06_agent_rl",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 7.84,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v06/ch07_guardrail.py",
+      "run_cmd": "python -m labs.v06.ch07_guardrail",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 0.96,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v07/ch01_vision.py",
+      "run_cmd": "python -m labs.v07.ch01_vision",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 7.92,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v07/ch02_architecture.py",
+      "run_cmd": "python -m labs.v07.ch02_architecture",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 4.22,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v07/ch03_diffusion.py",
+      "run_cmd": "python -m labs.v07.ch03_diffusion",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 7.99,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v07/ch04_generation.py",
+      "run_cmd": "python -m labs.v07.ch04_generation",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 9.86,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v07/ch05_audio.py",
+      "run_cmd": "python -m labs.v07.ch05_audio",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 0.98,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v07/ch06_eval_safety.py",
+      "run_cmd": "python -m labs.v07.ch06_eval_safety",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 0.79,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v08/ch01_audit.py",
+      "run_cmd": "python -m labs.v08.ch01_audit",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 0.87,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v08/ch02_stats.py",
+      "run_cmd": "python -m labs.v08.ch02_stats",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 1.72,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v08/ch03_harness.py",
+      "run_cmd": "python -m labs.v08.ch03_harness",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 0.86,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v08/ch04_interp.py",
+      "run_cmd": "python -m labs.v08.ch04_interp",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 21.96,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v08/ch05_redteam.py",
+      "run_cmd": "python -m labs.v08.ch05_redteam",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 1.61,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v08/ch06_privacy.py",
+      "run_cmd": "python -m labs.v08.ch06_privacy",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 15.55,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v08/ch07_uncertainty.py",
+      "run_cmd": "python -m labs.v08.ch07_uncertainty",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 1.12,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v09/ch01_risk.py",
+      "run_cmd": "python -m labs.v09.ch01_risk",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 1.0,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v09/ch02_adversarial.py",
+      "run_cmd": "python -m labs.v09.ch02_adversarial",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 1.11,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v09/ch03_codesandbox.py",
+      "run_cmd": "python -m labs.v09.ch03_codesandbox",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 22.33,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v09/ch04_science.py",
+      "run_cmd": "python -m labs.v09.ch04_science",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 2.98,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v09/ch05_frontier.py",
+      "run_cmd": "python -m labs.v09.ch05_frontier",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 0.87,
+      "stderr_tail": ""
+    },
+    {
+      "code_path": "labs/v09/ch06_repro.py",
+      "run_cmd": "python -m labs.v09.ch06_repro",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_sec": 21.39,
+      "stderr_tail": ""
+    }
+  ],
+  "note": "在隔离副本 /tmp/b72_repo_copy 中执行；只校验退出码 rc=0，不改工作区冻结输出。"
+}

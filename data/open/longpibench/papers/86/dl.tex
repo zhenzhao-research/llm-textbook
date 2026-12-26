@@ -1,0 +1,38 @@
+
+\section{Discussion and Limitations}
+
+This work introduces a novel framework for privacy-preserving fine-tuning of large language models (LLMs) by integrating federated learning (FL) with differential privacy (DP). Our proposed approach addresses the critical challenge of leveraging sensitive data across distributed clients without compromising privacy, while still achieving competitive model utility. The comprehensive evaluation presented in this paper sheds light on the intricate trade-offs between privacy guarantees and model performance, providing both empirical and theoretical insights.
+
+\subsection{Main Takeaways}
+
+First, our results demonstrate that federated differential learning can effectively mitigate privacy risks inherent in centralized LLM fine-tuning. By distributing training across clients and injecting calibrated noise at the gradient level, we significantly reduce the likelihood of private information leakage. The introduced benchmark for privacy-utility balance offers a standardized means to assess competing approaches, facilitating transparent comparison and reproducibility within the community.
+
+Second, our novel techniques for distributed gradient noise calibration prove crucial in maintaining model utility under strong privacy constraints. Compared to naive DP mechanisms, our adaptive calibration algorithm dynamically adjusts noise levels based on client-specific characteristics and overall training dynamics. This innovation yields improved accuracy and robustness, especially in heterogeneous data environments typical of real-world FL scenarios.
+
+Third, our experiments reveal nuanced interactions between key system parameters---such as number of clients, local data heterogeneity, privacy budget (\(\epsilon\)), and aggregation strategies---on both privacy loss and downstream task performance. These findings highlight the importance of carefully tuning system configurations to strike an optimal balance for target applications.
+
+\subsection{Limitations}
+
+Despite these promising outcomes, several limitations must be acknowledged. First, the computational overhead associated with federated training of LLMs remains substantial. Communication costs, client synchronization delays, and the resource requirements for secure aggregation may hinder scalability in practical deployments. While our framework incorporates optimizations to alleviate some bottlenecks, further research is needed to enable efficient operation at larger scales or on resource-constrained devices.
+
+Second, the current study focuses primarily on standard DP mechanisms (e.g., Gaussian mechanism) for gradient perturbation. While our distributed calibration improves performance, there exist alternative privacy-preserving techniques---such as secure multi-party computation or homomorphic encryption---that could offer complementary advantages or stronger security guarantees. Integrating such methods into our framework warrants exploration.
+
+Third, our benchmark is constructed using synthetic and publicly available datasets due to restrictions on accessing truly sensitive data for experimental validation. Although this enables controlled experimentation and reproducibility, it may not fully capture the complexities or adversarial threats present in real-world scenarios (e.g., healthcare or finance). Future work should seek collaborations that enable evaluation on genuinely sensitive datasets under realistic threat models.
+
+Fourth, we assume honest-but-curious clients and aggregators in our threat model. More advanced adversarial behaviors---such as collusion among malicious clients or poisoning attacks---are outside the scope of this study. Investigating robust defense mechanisms against such threats would strengthen the reliability of privacy-preserving LLM fine-tuning frameworks.
+
+Finally, while our evaluation considers a range of utility metrics (accuracy, perplexity), broader aspects such as fairness, interpretability, and long-term generalization remain unexplored. As LLMs are increasingly deployed in socially sensitive domains, assessing these dimensions alongside privacy-utility trade-offs is essential.
+
+\subsection{Future Directions}
+
+Building upon this work, several promising avenues merit further investigation:
+
+\begin{itemize}
+    \item \textbf{Scalable Federated Optimization:} Developing communication-efficient algorithms tailored for large-scale federated LLM training.
+    \item \textbf{Advanced Privacy Mechanisms:} Incorporating cryptographic protocols or hybrid DP-SMC approaches to enhance security guarantees.
+    \item \textbf{Real-World Deployment:} Partnering with domain experts to evaluate frameworks on authentic sensitive datasets under operational constraints.
+    \item \textbf{Robustness and Security:} Extending threat models to include active adversaries and designing countermeasures against sophisticated attacks.
+    \item \textbf{Broader Utility Assessment:} Exploring fairness-aware FL-DP algorithms and interpretability metrics relevant to end-users.
+\end{itemize}
+
+In summary, this research lays foundational groundwork for reconciling privacy preservation with high-quality LLM adaptation in federated settings. Addressing the outlined limitations will be crucial for translating these advances into practice and fostering trustworthy AI systems.

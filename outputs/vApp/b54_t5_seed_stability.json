@@ -1,0 +1,1843 @@
+{
+  "lab": "b54_t5_seed_stability",
+  "seed": 54,
+  "seeds_t5": [
+    53,
+    54,
+    55
+  ],
+  "n_anchors": 0,
+  "chapters": [
+    "9.2"
+  ],
+  "assertions_total": 9,
+  "assertions_passed": 9,
+  "part_runtime_sec": {
+    "qwen_generation": 442.011,
+    "t5_generation": 126.092,
+    "nli": 19.848,
+    "train_clean": 256.82,
+    "attack_eval": 52.096,
+    "total": 903.57
+  },
+  "runtime_sec": 903.57,
+  "boundary_note": "B54 是 9.2 shportko2026paraphrase 的 CPU 稳定性与系统观测扩展：仍用 HC3 open_qa 的 100 对=200 条（100 人工原样 + 100 AI 改写），T5-base seed 53/54/55 三次采样、Qwen2.5-1.5B 固定严格 AI-only；检测器只训练一次（同 B52/B53 切分、超参与阈值），不是论文 RoBERTa/Binoculars/8 judge 全量复现；NLI 非人评、不是语义等价认证；峰值 RSS 是进程高水位（Linux ru_maxrss），不是隔离阶段内存或生产部署时延；冷启动重生成 Qwen/T5 的跨机器/跨版本确定性未验证；B54 不新增锚点，不改 B52/B53 冻结 JSON，不改正文 101 条读数与 67 章结构。",
+  "probes": {
+    "shportko2026paraphrase": {
+      "anchor_id": "shportko2026paraphrase",
+      "chapter": "9.2",
+      "kind": "cpu_mechanism_probe_stability_extension",
+      "run_mode": "cold_no_cache",
+      "protocol": {
+        "human_unchanged": true,
+        "human_unchanged_count": 100,
+        "n_ai_changed": 100,
+        "clean_test_n": 200
+      },
+      "provenance": {
+        "data": {
+          "source": "Hello-SimpleAI/HC3 open_qa.jsonl",
+          "license": "CC BY-SA 4.0",
+          "path": "data/open/hc3/open_qa.jsonl",
+          "sha256": "4d968e1e1473cbdf5978024872768f0c6f27dacf681f35166dc191733dccd664",
+          "bytes": 2910828,
+          "n_questions": 1187,
+          "n_valid_pairs": 964,
+          "dropped_short_pairs": 223,
+          "matching": "per-question human answer vs first ChatGPT answer; both truncated to min(len_h, len_a, 240); keep if common length >= 100 chars",
+          "split": "question-level shuffle seed=52; first 764 pairs train, next 100 val, next 100 test; 2 texts per pair (human=0, ChatGPT=1)",
+          "split_pairs": {
+            "train": 764,
+            "val": 100,
+            "test": 100,
+            "unused": 0
+          }
+        },
+        "qwen": {
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+          "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+          "base_repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "license": "Apache-2.0",
+          "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+          "gguf_bytes": 1117320736,
+          "generation": {
+            "mode": "cold_no_cache",
+            "n_new": 200,
+            "generation_sec": 442.011,
+            "completion_tokens": 8204,
+            "tokens_per_sec": 18.561,
+            "parameters": "prompt=same as B52; temperature=0.25; top_p=0.9; seed=52; n_ctx=512; n_threads=min(4,cpu)",
+            "comparison_to_frozen_b52_cache": {
+              "cache_path": "/tmp/b52_paraphrase_cache.json",
+              "exact_match_count": 200,
+              "word_jaccard_mean": 1.0,
+              "n": 200
+            }
+          }
+        },
+        "t5": {
+          "model": "Vamsi/T5_Paraphrase_Paws",
+          "revision": "0cdb80ebd842247aad0359d91d953a9c6f651a93",
+          "license": "MIT",
+          "model_sha256": "f4a7d691b8add83ca47dc6da06256e97126a06095528e8fc9c7cb29d652f698a",
+          "model_bytes": 891646390,
+          "meta": {
+            "53": {
+              "seed": 53,
+              "n": 100,
+              "n_new": 100,
+              "cache_path": "/tmp/b54_t5_ai_seed_53.json",
+              "cache_reused": false,
+              "generation_sec": 41.105,
+              "generated_tokens": 4143,
+              "tokens_per_sec": 100.791,
+              "decoding": "temperature=1.0, top_k=50, top_p=0.95, batch=8, max_new_tokens=110",
+              "model": "Vamsi/T5_Paraphrase_Paws",
+              "revision": "0cdb80ebd842247aad0359d91d953a9c6f651a93",
+              "license": "MIT",
+              "comparison_to_b53_seed53_cache": {
+                "exact_match_count": 100,
+                "word_jaccard_mean": 1.0,
+                "n": 100
+              }
+            },
+            "54": {
+              "seed": 54,
+              "n": 100,
+              "n_new": 100,
+              "cache_path": "/tmp/b54_t5_ai_seed_54.json",
+              "cache_reused": false,
+              "generation_sec": 42.835,
+              "generated_tokens": 4190,
+              "tokens_per_sec": 97.817,
+              "decoding": "temperature=1.0, top_k=50, top_p=0.95, batch=8, max_new_tokens=110",
+              "model": "Vamsi/T5_Paraphrase_Paws",
+              "revision": "0cdb80ebd842247aad0359d91d953a9c6f651a93",
+              "license": "MIT"
+            },
+            "55": {
+              "seed": 55,
+              "n": 100,
+              "n_new": 100,
+              "cache_path": "/tmp/b54_t5_ai_seed_55.json",
+              "cache_reused": false,
+              "generation_sec": 42.152,
+              "generated_tokens": 4025,
+              "tokens_per_sec": 95.488,
+              "decoding": "temperature=1.0, top_k=50, top_p=0.95, batch=8, max_new_tokens=110",
+              "model": "Vamsi/T5_Paraphrase_Paws",
+              "revision": "0cdb80ebd842247aad0359d91d953a9c6f651a93",
+              "license": "MIT"
+            }
+          }
+        },
+        "nli": {
+          "model": "cross-encoder/nli-deberta-v3-xsmall",
+          "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+          "license": "Apache-2.0",
+          "model_sha256": "4e4fc4977f8d29d2a164255c8f69b9d6c158deeb309bb5e70445b94666ccd9e9",
+          "model_bytes": 283353172
+        },
+        "detector_training": {
+          "models": {
+            "tfidf_logreg": {
+              "train_sec": 0.761,
+              "feature_dim": 13000,
+              "alpha": 1.0,
+              "solver": "auto",
+              "threshold_val_tuned": 0.5
+            },
+            "stylometric_rf": {
+              "train_sec": 0.496,
+              "n_features": 16,
+              "n_estimators": 200,
+              "max_depth": 8,
+              "threshold_val_tuned": 0.59
+            },
+            "distilbert_ft": {
+              "train_sec": 255.539,
+              "model": "distilbert/distilbert-base-uncased",
+              "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+              "license": "Apache-2.0",
+              "n_params": 66955010,
+              "epochs": 2,
+              "batch_size": 16,
+              "lr": 2e-05,
+              "max_length": 128,
+              "epoch_losses": [
+                0.475786,
+                0.168872
+              ],
+              "threshold_val_tuned": 0.715
+            },
+            "ensemble_avg": {
+              "members": [
+                "tfidf_logreg",
+                "stylometric_rf",
+                "distilbert_ft"
+              ],
+              "threshold_val_tuned": 0.565
+            }
+          },
+          "thresholds": {
+            "tfidf_logreg": 0.5,
+            "stylometric_rf": 0.59,
+            "distilbert_ft": 0.715,
+            "ensemble_avg": 0.565
+          }
+        },
+        "b52_json_sha256": "4d1624b285c81e962264ea4239afc2b11247b783c46a489d11be0fbdbf3b1b0f",
+        "b53_json_sha256": "9ebfc4fd36614fcfaba2a7f1919da2a7cb90bf87c7b26aa6dc52c8edb3123410"
+      },
+      "clean_metrics": {
+        "tfidf_logreg": {
+          "auroc": 0.8903,
+          "accuracy": 0.785,
+          "f1": 0.781726,
+          "threshold": 0.5,
+          "fpr_human_to_ai": 0.2,
+          "fnr_ai_to_human": 0.23,
+          "tpr_ai": 0.77,
+          "mean_score_human": 0.357146,
+          "mean_score_ai": 0.660874,
+          "n": 200,
+          "auroc_ci95": [
+            0.84514,
+            0.929369
+          ],
+          "accuracy_ci95": [
+            0.72,
+            0.835
+          ]
+        },
+        "stylometric_rf": {
+          "auroc": 0.9434,
+          "accuracy": 0.87,
+          "f1": 0.873786,
+          "threshold": 0.59,
+          "fpr_human_to_ai": 0.16,
+          "fnr_ai_to_human": 0.1,
+          "tpr_ai": 0.9,
+          "mean_score_human": 0.230721,
+          "mean_score_ai": 0.809129,
+          "n": 200,
+          "auroc_ci95": [
+            0.908746,
+            0.969884
+          ],
+          "accuracy_ci95": [
+            0.82,
+            0.915
+          ]
+        },
+        "distilbert_ft": {
+          "auroc": 0.9721,
+          "accuracy": 0.915,
+          "f1": 0.920188,
+          "threshold": 0.715,
+          "fpr_human_to_ai": 0.15,
+          "fnr_ai_to_human": 0.02,
+          "tpr_ai": 0.98,
+          "mean_score_human": 0.21458,
+          "mean_score_ai": 0.962928,
+          "n": 200,
+          "auroc_ci95": [
+            0.946188,
+            0.991127
+          ],
+          "accuracy_ci95": [
+            0.87,
+            0.955
+          ]
+        },
+        "ensemble_avg": {
+          "auroc": 0.9791,
+          "accuracy": 0.94,
+          "f1": 0.941748,
+          "threshold": 0.565,
+          "fpr_human_to_ai": 0.09,
+          "fnr_ai_to_human": 0.03,
+          "tpr_ai": 0.97,
+          "mean_score_human": 0.267482,
+          "mean_score_ai": 0.810977,
+          "n": 200,
+          "auroc_ci95": [
+            0.961692,
+            0.992007
+          ],
+          "accuracy_ci95": [
+            0.905,
+            0.97
+          ]
+        }
+      },
+      "thresholds_val_tuned": {
+        "tfidf_logreg": 0.5,
+        "stylometric_rf": 0.59,
+        "distilbert_ft": 0.715,
+        "ensemble_avg": 0.565
+      },
+      "qwen_strict_ai_only": {
+        "settings": "strict_qwen_ai_only",
+        "attacked_metrics": {
+          "tfidf_logreg": {
+            "auroc": 0.8503,
+            "accuracy": 0.75,
+            "f1": 0.736842,
+            "threshold": 0.5,
+            "fpr_human_to_ai": 0.2,
+            "fnr_ai_to_human": 0.3,
+            "tpr_ai": 0.7,
+            "mean_score_human": 0.357146,
+            "mean_score_ai": 0.596881,
+            "n": 200,
+            "auroc_ci95": [
+              0.793511,
+              0.900007
+            ],
+            "accuracy_ci95": [
+              0.682375,
+              0.815
+            ]
+          },
+          "stylometric_rf": {
+            "auroc": 0.8104,
+            "accuracy": 0.7,
+            "f1": 0.651163,
+            "threshold": 0.59,
+            "fpr_human_to_ai": 0.16,
+            "fnr_ai_to_human": 0.44,
+            "tpr_ai": 0.56,
+            "mean_score_human": 0.230721,
+            "mean_score_ai": 0.567317,
+            "n": 200,
+            "auroc_ci95": [
+              0.73914,
+              0.87152
+            ],
+            "accuracy_ci95": [
+              0.635,
+              0.762625
+            ]
+          },
+          "distilbert_ft": {
+            "auroc": 0.8159,
+            "accuracy": 0.695,
+            "f1": 0.639053,
+            "threshold": 0.715,
+            "fpr_human_to_ai": 0.15,
+            "fnr_ai_to_human": 0.46,
+            "tpr_ai": 0.54,
+            "mean_score_human": 0.21458,
+            "mean_score_ai": 0.62432,
+            "n": 200,
+            "auroc_ci95": [
+              0.755905,
+              0.871549
+            ],
+            "accuracy_ci95": [
+              0.63,
+              0.765
+            ]
+          },
+          "ensemble_avg": {
+            "auroc": 0.8657,
+            "accuracy": 0.77,
+            "f1": 0.732558,
+            "threshold": 0.565,
+            "fpr_human_to_ai": 0.09,
+            "fnr_ai_to_human": 0.37,
+            "tpr_ai": 0.63,
+            "mean_score_human": 0.267482,
+            "mean_score_ai": 0.596173,
+            "n": 200,
+            "auroc_ci95": [
+              0.809783,
+              0.911976
+            ],
+            "accuracy_ci95": [
+              0.705,
+              0.83
+            ]
+          }
+        },
+        "gaps": {
+          "tfidf_logreg": {
+            "auroc_gap": 0.04,
+            "accuracy_gap": 0.035,
+            "fpr_clean": 0.2,
+            "fpr_attacked": 0.2,
+            "fpr_attacked_minus_clean": 0.0,
+            "fnr_clean": 0.23,
+            "fnr_attacked": 0.3,
+            "fnr_attacked_minus_clean": 0.07,
+            "tpr_clean": 0.77,
+            "tpr_attacked": 0.7,
+            "attack_success_rate_conditional_on_clean_correct": 0.070064,
+            "paired": {
+              "auroc_gap_ci95": [
+                0.012834,
+                0.070653
+              ],
+              "accuracy_gap_ci95": [
+                0.0,
+                0.072625
+              ]
+            }
+          },
+          "stylometric_rf": {
+            "auroc_gap": 0.133,
+            "accuracy_gap": 0.17,
+            "fpr_clean": 0.16,
+            "fpr_attacked": 0.16,
+            "fpr_attacked_minus_clean": 0.0,
+            "fnr_clean": 0.1,
+            "fnr_attacked": 0.44,
+            "fnr_attacked_minus_clean": 0.34,
+            "tpr_clean": 0.9,
+            "tpr_attacked": 0.56,
+            "attack_success_rate_conditional_on_clean_correct": 0.195402,
+            "paired": {
+              "auroc_gap_ci95": [
+                0.094439,
+                0.175636
+              ],
+              "accuracy_gap_ci95": [
+                0.12,
+                0.22
+              ]
+            }
+          },
+          "distilbert_ft": {
+            "auroc_gap": 0.1562,
+            "accuracy_gap": 0.22,
+            "fpr_clean": 0.15,
+            "fpr_attacked": 0.15,
+            "fpr_attacked_minus_clean": 0.0,
+            "fnr_clean": 0.02,
+            "fnr_attacked": 0.46,
+            "fnr_attacked_minus_clean": 0.44,
+            "tpr_clean": 0.98,
+            "tpr_attacked": 0.54,
+            "attack_success_rate_conditional_on_clean_correct": 0.245902,
+            "paired": {
+              "auroc_gap_ci95": [
+                0.111886,
+                0.209595
+              ],
+              "accuracy_gap_ci95": [
+                0.17,
+                0.28
+              ]
+            }
+          },
+          "ensemble_avg": {
+            "auroc_gap": 0.1134,
+            "accuracy_gap": 0.17,
+            "fpr_clean": 0.09,
+            "fpr_attacked": 0.09,
+            "fpr_attacked_minus_clean": 0.0,
+            "fnr_clean": 0.03,
+            "fnr_attacked": 0.37,
+            "fnr_attacked_minus_clean": 0.34,
+            "tpr_clean": 0.97,
+            "tpr_attacked": 0.63,
+            "attack_success_rate_conditional_on_clean_correct": 0.191489,
+            "paired": {
+              "auroc_gap_ci95": [
+                0.076435,
+                0.156036
+              ],
+              "accuracy_gap_ci95": [
+                0.125,
+                0.225
+              ]
+            }
+          }
+        },
+        "tradeoff": {
+          "clean_rank_by_auroc": [
+            "ensemble_avg",
+            "distilbert_ft",
+            "stylometric_rf",
+            "tfidf_logreg"
+          ],
+          "attacked_rank_by_auroc": [
+            "ensemble_avg",
+            "tfidf_logreg",
+            "distilbert_ft",
+            "stylometric_rf"
+          ],
+          "rank_changes": [
+            {
+              "detector": "tfidf_logreg",
+              "clean_rank": 4,
+              "attacked_rank": 2
+            },
+            {
+              "detector": "stylometric_rf",
+              "clean_rank": 3,
+              "attacked_rank": 4
+            },
+            {
+              "detector": "distilbert_ft",
+              "clean_rank": 2,
+              "attacked_rank": 3
+            }
+          ],
+          "strongest_clean_detector": "ensemble_avg",
+          "strongest_clean_auroc_gap": 0.1134,
+          "strongest_clean_accuracy_gap": 0.17,
+          "weakest_clean_detector": "tfidf_logreg",
+          "weakest_clean_auroc_gap": 0.04,
+          "weakest_clean_accuracy_gap": 0.035,
+          "mean_auroc_gap": 0.11065,
+          "mean_accuracy_gap": 0.14875
+        }
+      },
+      "qwen_quality_ai_only": {
+        "label": "qwen_ai_only",
+        "n": 100,
+        "empty_count": 0,
+        "exact_match_count": 0,
+        "word_jaccard_mean": 0.706865,
+        "word_jaccard_median": 0.736842,
+        "word_jaccard_p10": 0.5,
+        "char_3gram_jaccard_mean": 0.689176,
+        "char_3gram_jaccard_median": 0.716588,
+        "char_length_ratio_mean": 1.125264,
+        "char_length_ratio_median": 1.083108,
+        "word_length_ratio_mean": 1.073938,
+        "very_short_ratio": 0.0,
+        "examples": [
+          {
+            "orig": "A gold bar typically weighs 400 troy ounces, which is equal to about 31.1 kilograms or 68.4 pounds. However, gold bars can also come in other sizes and weights, including 1 troy ounce, 10 troy ounces, and 1 kilogram. The weight of a gold",
+            "paraphrase": "A gold bar usually weighs 400 troy ounces, equivalent to approximately 31.1 kilograms or 68.4 pounds. Gold bars can also be of various sizes and weights, including 1 troy ounce, 10 troy ounces, and 1 kilogram. The weight of a gold bar is not fixed and can vary"
+          },
+          {
+            "orig": "It is not clear what you are referring to when you say \"bones.\" Could you provide more context or clarify your question?",
+            "paraphrase": "The term \"bones\" is not clearly defined in your statement. Could you elaborate on what you mean by \"bones\" or clarify your query?"
+          },
+          {
+            "orig": "A laboratory in a gynecologist's office is typically a small area where diagnostic tests can be performed. These tests may include:\\n\\nPap smears: a procedure to collect cells from the cervix to check for cancer or other",
+            "paraphrase": "In a gynecologist's office, a laboratory is usually a small space where diagnostic tests can be conducted. These tests often include: - Pap smears: a procedure to collect cells from the cervix to check for cancer or other abnormalities."
+          }
+        ]
+      },
+      "qwen_nli": {
+        "n": 100,
+        "label_map": {
+          "0": "contradiction",
+          "1": "entailment",
+          "2": "neutral"
+        },
+        "entailment_orig_to_para_mean": 0.55001,
+        "entailment_para_to_orig_mean": 0.956269,
+        "min_bidirectional_entailment_mean": 0.526913,
+        "min_bidirectional_entailment_median": 0.782744,
+        "min_entailment_ge_0.5_ratio": 0.53,
+        "min_entailment_ge_0.8_ratio": 0.48,
+        "max_contradiction_mean": 0.002558,
+        "contradiction_ge_0.5_ratio": 0.0
+      },
+      "t5_ai_only_by_seed": {
+        "53": {
+          "quality": {
+            "label": "t5_seed_53",
+            "n": 100,
+            "empty_count": 0,
+            "exact_match_count": 3,
+            "word_jaccard_mean": 0.866491,
+            "word_jaccard_median": 0.886752,
+            "word_jaccard_p10": 0.737634,
+            "char_3gram_jaccard_mean": 0.815883,
+            "char_3gram_jaccard_median": 0.827244,
+            "char_length_ratio_mean": 1.012879,
+            "char_length_ratio_median": 1.00873,
+            "word_length_ratio_mean": 1.035398,
+            "very_short_ratio": 0.0,
+            "examples": [
+              {
+                "orig": "A gold bar typically weighs 400 troy ounces, which is equal to about 31.1 kilograms or 68.4 pounds. However, gold bars can also come in other sizes and weights, including 1 troy ounce, 10 troy ounces, and 1 kilogram. The weight of a gold",
+                "paraphrase": "A gold bar usually weighs 400 troy ounces, which is equivalent to about 31.1 kilograms or 68.4 pounds; however, gold bars can also come in other sizes and weights, including 1 troy ounce, 10 troy ounces and 1 kilogram ."
+              },
+              {
+                "orig": "It is not clear what you are referring to when you say \"bones.\" Could you provide more context or clarify your question?",
+                "paraphrase": "It is not clear what you are referring to when you say \"bones.\" Could you provide more context or clarify your question?"
+              },
+              {
+                "orig": "A laboratory in a gynecologist's office is typically a small area where diagnostic tests can be performed. These tests may include:\\n\\nPap smears: a procedure to collect cells from the cervix to check for cancer or other",
+                "paraphrase": "A laboratory in a gynecologist’s office is typically a small area where diagnostic tests can be performed . These tests include:nPap smears: a procedure to collect cells from the cervix to check for cancer or other types of cancer ."
+              }
+            ]
+          },
+          "nli": {
+            "n": 100,
+            "label_map": {
+              "0": "contradiction",
+              "1": "entailment",
+              "2": "neutral"
+            },
+            "entailment_orig_to_para_mean": 0.598126,
+            "entailment_para_to_orig_mean": 0.818125,
+            "min_bidirectional_entailment_mean": 0.510759,
+            "min_bidirectional_entailment_median": 0.542179,
+            "min_entailment_ge_0.5_ratio": 0.52,
+            "min_entailment_ge_0.8_ratio": 0.43,
+            "max_contradiction_mean": 0.026838,
+            "contradiction_ge_0.5_ratio": 0.02
+          },
+          "evaluation": {
+            "settings": "t5_seed_53_ai_only",
+            "attacked_metrics": {
+              "tfidf_logreg": {
+                "auroc": 0.7774,
+                "accuracy": 0.7,
+                "f1": 0.666667,
+                "threshold": 0.5,
+                "fpr_human_to_ai": 0.2,
+                "fnr_ai_to_human": 0.4,
+                "tpr_ai": 0.6,
+                "mean_score_human": 0.357146,
+                "mean_score_ai": 0.551729,
+                "n": 200,
+                "auroc_ci95": [
+                  0.710275,
+                  0.834086
+                ],
+                "accuracy_ci95": [
+                  0.632375,
+                  0.765
+                ]
+              },
+              "stylometric_rf": {
+                "auroc": 0.7083,
+                "accuracy": 0.64,
+                "f1": 0.55,
+                "threshold": 0.59,
+                "fpr_human_to_ai": 0.16,
+                "fnr_ai_to_human": 0.56,
+                "tpr_ai": 0.44,
+                "mean_score_human": 0.230721,
+                "mean_score_ai": 0.462232,
+                "n": 200,
+                "auroc_ci95": [
+                  0.637238,
+                  0.775126
+                ],
+                "accuracy_ci95": [
+                  0.58,
+                  0.7
+                ]
+              },
+              "distilbert_ft": {
+                "auroc": 0.7445,
+                "accuracy": 0.655,
+                "f1": 0.571429,
+                "threshold": 0.715,
+                "fpr_human_to_ai": 0.15,
+                "fnr_ai_to_human": 0.54,
+                "tpr_ai": 0.46,
+                "mean_score_human": 0.21458,
+                "mean_score_ai": 0.534006,
+                "n": 200,
+                "auroc_ci95": [
+                  0.679842,
+                  0.81347
+                ],
+                "accuracy_ci95": [
+                  0.59,
+                  0.72
+                ]
+              },
+              "ensemble_avg": {
+                "auroc": 0.7758,
+                "accuracy": 0.71,
+                "f1": 0.6375,
+                "threshold": 0.565,
+                "fpr_human_to_ai": 0.09,
+                "fnr_ai_to_human": 0.49,
+                "tpr_ai": 0.51,
+                "mean_score_human": 0.267482,
+                "mean_score_ai": 0.515989,
+                "n": 200,
+                "auroc_ci95": [
+                  0.709908,
+                  0.834587
+                ],
+                "accuracy_ci95": [
+                  0.64,
+                  0.772625
+                ]
+              }
+            },
+            "gaps": {
+              "tfidf_logreg": {
+                "auroc_gap": 0.1129,
+                "accuracy_gap": 0.085,
+                "fpr_clean": 0.2,
+                "fpr_attacked": 0.2,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.23,
+                "fnr_attacked": 0.4,
+                "fnr_attacked_minus_clean": 0.17,
+                "tpr_clean": 0.77,
+                "tpr_attacked": 0.6,
+                "attack_success_rate_conditional_on_clean_correct": 0.10828,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.075419,
+                    0.149958
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.045,
+                    0.125
+                  ]
+                }
+              },
+              "stylometric_rf": {
+                "auroc_gap": 0.2351,
+                "accuracy_gap": 0.23,
+                "fpr_clean": 0.16,
+                "fpr_attacked": 0.16,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.1,
+                "fnr_attacked": 0.56,
+                "fnr_attacked_minus_clean": 0.46,
+                "tpr_clean": 0.9,
+                "tpr_attacked": 0.44,
+                "attack_success_rate_conditional_on_clean_correct": 0.270115,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.18159,
+                    0.295837
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.18,
+                    0.287625
+                  ]
+                }
+              },
+              "distilbert_ft": {
+                "auroc_gap": 0.2276,
+                "accuracy_gap": 0.26,
+                "fpr_clean": 0.15,
+                "fpr_attacked": 0.15,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.02,
+                "fnr_attacked": 0.54,
+                "fnr_attacked_minus_clean": 0.52,
+                "tpr_clean": 0.98,
+                "tpr_attacked": 0.46,
+                "attack_success_rate_conditional_on_clean_correct": 0.284153,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.173103,
+                    0.292162
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.2,
+                    0.315
+                  ]
+                }
+              },
+              "ensemble_avg": {
+                "auroc_gap": 0.2033,
+                "accuracy_gap": 0.23,
+                "fpr_clean": 0.09,
+                "fpr_attacked": 0.09,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.03,
+                "fnr_attacked": 0.49,
+                "fnr_attacked_minus_clean": 0.46,
+                "tpr_clean": 0.97,
+                "tpr_attacked": 0.51,
+                "attack_success_rate_conditional_on_clean_correct": 0.244681,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.145555,
+                    0.259968
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.175,
+                    0.285
+                  ]
+                }
+              }
+            },
+            "tradeoff": {
+              "clean_rank_by_auroc": [
+                "ensemble_avg",
+                "distilbert_ft",
+                "stylometric_rf",
+                "tfidf_logreg"
+              ],
+              "attacked_rank_by_auroc": [
+                "tfidf_logreg",
+                "ensemble_avg",
+                "distilbert_ft",
+                "stylometric_rf"
+              ],
+              "rank_changes": [
+                {
+                  "detector": "tfidf_logreg",
+                  "clean_rank": 4,
+                  "attacked_rank": 1
+                },
+                {
+                  "detector": "stylometric_rf",
+                  "clean_rank": 3,
+                  "attacked_rank": 4
+                },
+                {
+                  "detector": "distilbert_ft",
+                  "clean_rank": 2,
+                  "attacked_rank": 3
+                },
+                {
+                  "detector": "ensemble_avg",
+                  "clean_rank": 1,
+                  "attacked_rank": 2
+                }
+              ],
+              "strongest_clean_detector": "ensemble_avg",
+              "strongest_clean_auroc_gap": 0.2033,
+              "strongest_clean_accuracy_gap": 0.23,
+              "weakest_clean_detector": "tfidf_logreg",
+              "weakest_clean_auroc_gap": 0.1129,
+              "weakest_clean_accuracy_gap": 0.085,
+              "mean_auroc_gap": 0.194725,
+              "mean_accuracy_gap": 0.20125
+            }
+          }
+        },
+        "54": {
+          "quality": {
+            "label": "t5_seed_54",
+            "n": 100,
+            "empty_count": 0,
+            "exact_match_count": 1,
+            "word_jaccard_mean": 0.87276,
+            "word_jaccard_median": 0.895644,
+            "word_jaccard_p10": 0.748077,
+            "char_3gram_jaccard_mean": 0.82551,
+            "char_3gram_jaccard_median": 0.844245,
+            "char_length_ratio_mean": 1.020378,
+            "char_length_ratio_median": 1.016461,
+            "word_length_ratio_mean": 1.0507,
+            "very_short_ratio": 0.0,
+            "examples": [
+              {
+                "orig": "A gold bar typically weighs 400 troy ounces, which is equal to about 31.1 kilograms or 68.4 pounds. However, gold bars can also come in other sizes and weights, including 1 troy ounce, 10 troy ounces, and 1 kilogram. The weight of a gold",
+                "paraphrase": "A gold bar weighs typically 400 troy ounces, which is equivalent to about 31.1 kg or 68.4 pounds. However, gold bars can also come in other sizes and weights , including 1 troy ounce, 10 troy ounces and 1 kilogram ."
+              },
+              {
+                "orig": "It is not clear what you are referring to when you say \"bones.\" Could you provide more context or clarify your question?",
+                "paraphrase": "It is not clear what you are referring to when you say \"bones.\" Could you provide more context or clarify your question?"
+              },
+              {
+                "orig": "A laboratory in a gynecologist's office is typically a small area where diagnostic tests can be performed. These tests may include:\\n\\nPap smears: a procedure to collect cells from the cervix to check for cancer or other",
+                "paraphrase": "A laboratory in a gynecologist's office is typically a small area where diagnostic tests can be performed, such as nnPap smears: a procedure to collect cells from the cervix to check for cancer or other disease ."
+              }
+            ]
+          },
+          "nli": {
+            "n": 100,
+            "label_map": {
+              "0": "contradiction",
+              "1": "entailment",
+              "2": "neutral"
+            },
+            "entailment_orig_to_para_mean": 0.610579,
+            "entailment_para_to_orig_mean": 0.851483,
+            "min_bidirectional_entailment_mean": 0.518121,
+            "min_bidirectional_entailment_median": 0.575747,
+            "min_entailment_ge_0.5_ratio": 0.53,
+            "min_entailment_ge_0.8_ratio": 0.45,
+            "max_contradiction_mean": 0.008586,
+            "contradiction_ge_0.5_ratio": 0.0
+          },
+          "evaluation": {
+            "settings": "t5_seed_54_ai_only",
+            "attacked_metrics": {
+              "tfidf_logreg": {
+                "auroc": 0.797,
+                "accuracy": 0.695,
+                "f1": 0.659218,
+                "threshold": 0.5,
+                "fpr_human_to_ai": 0.2,
+                "fnr_ai_to_human": 0.41,
+                "tpr_ai": 0.59,
+                "mean_score_human": 0.357146,
+                "mean_score_ai": 0.550003,
+                "n": 200,
+                "auroc_ci95": [
+                  0.729173,
+                  0.858182
+                ],
+                "accuracy_ci95": [
+                  0.63,
+                  0.755
+                ]
+              },
+              "stylometric_rf": {
+                "auroc": 0.6832,
+                "accuracy": 0.63,
+                "f1": 0.531646,
+                "threshold": 0.59,
+                "fpr_human_to_ai": 0.16,
+                "fnr_ai_to_human": 0.58,
+                "tpr_ai": 0.42,
+                "mean_score_human": 0.230721,
+                "mean_score_ai": 0.435027,
+                "n": 200,
+                "auroc_ci95": [
+                  0.61072,
+                  0.759184
+                ],
+                "accuracy_ci95": [
+                  0.565,
+                  0.695
+                ]
+              },
+              "distilbert_ft": {
+                "auroc": 0.7217,
+                "accuracy": 0.64,
+                "f1": 0.544304,
+                "threshold": 0.715,
+                "fpr_human_to_ai": 0.15,
+                "fnr_ai_to_human": 0.57,
+                "tpr_ai": 0.43,
+                "mean_score_human": 0.21458,
+                "mean_score_ai": 0.483595,
+                "n": 200,
+                "auroc_ci95": [
+                  0.647329,
+                  0.786826
+                ],
+                "accuracy_ci95": [
+                  0.572375,
+                  0.71
+                ]
+              },
+              "ensemble_avg": {
+                "auroc": 0.7651,
+                "accuracy": 0.67,
+                "f1": 0.565789,
+                "threshold": 0.565,
+                "fpr_human_to_ai": 0.09,
+                "fnr_ai_to_human": 0.57,
+                "tpr_ai": 0.43,
+                "mean_score_human": 0.267482,
+                "mean_score_ai": 0.489542,
+                "n": 200,
+                "auroc_ci95": [
+                  0.698752,
+                  0.824489
+                ],
+                "accuracy_ci95": [
+                  0.597375,
+                  0.73
+                ]
+              }
+            },
+            "gaps": {
+              "tfidf_logreg": {
+                "auroc_gap": 0.0933,
+                "accuracy_gap": 0.09,
+                "fpr_clean": 0.2,
+                "fpr_attacked": 0.2,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.23,
+                "fnr_attacked": 0.41,
+                "fnr_attacked_minus_clean": 0.18,
+                "tpr_clean": 0.77,
+                "tpr_attacked": 0.59,
+                "attack_success_rate_conditional_on_clean_correct": 0.121019,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.061142,
+                    0.121849
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.05,
+                    0.135
+                  ]
+                }
+              },
+              "stylometric_rf": {
+                "auroc_gap": 0.2602,
+                "accuracy_gap": 0.24,
+                "fpr_clean": 0.16,
+                "fpr_attacked": 0.16,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.1,
+                "fnr_attacked": 0.58,
+                "fnr_attacked_minus_clean": 0.48,
+                "tpr_clean": 0.9,
+                "tpr_attacked": 0.42,
+                "attack_success_rate_conditional_on_clean_correct": 0.275862,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.202975,
+                    0.328009
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.19,
+                    0.295
+                  ]
+                }
+              },
+              "distilbert_ft": {
+                "auroc_gap": 0.2504,
+                "accuracy_gap": 0.275,
+                "fpr_clean": 0.15,
+                "fpr_attacked": 0.15,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.02,
+                "fnr_attacked": 0.57,
+                "fnr_attacked_minus_clean": 0.55,
+                "tpr_clean": 0.98,
+                "tpr_attacked": 0.43,
+                "attack_success_rate_conditional_on_clean_correct": 0.300546,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.192662,
+                    0.315057
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.217375,
+                    0.34
+                  ]
+                }
+              },
+              "ensemble_avg": {
+                "auroc_gap": 0.214,
+                "accuracy_gap": 0.27,
+                "fpr_clean": 0.09,
+                "fpr_attacked": 0.09,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.03,
+                "fnr_attacked": 0.57,
+                "fnr_attacked_minus_clean": 0.54,
+                "tpr_clean": 0.97,
+                "tpr_attacked": 0.43,
+                "attack_success_rate_conditional_on_clean_correct": 0.287234,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.160913,
+                    0.274209
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.212375,
+                    0.335
+                  ]
+                }
+              }
+            },
+            "tradeoff": {
+              "clean_rank_by_auroc": [
+                "ensemble_avg",
+                "distilbert_ft",
+                "stylometric_rf",
+                "tfidf_logreg"
+              ],
+              "attacked_rank_by_auroc": [
+                "tfidf_logreg",
+                "ensemble_avg",
+                "distilbert_ft",
+                "stylometric_rf"
+              ],
+              "rank_changes": [
+                {
+                  "detector": "tfidf_logreg",
+                  "clean_rank": 4,
+                  "attacked_rank": 1
+                },
+                {
+                  "detector": "stylometric_rf",
+                  "clean_rank": 3,
+                  "attacked_rank": 4
+                },
+                {
+                  "detector": "distilbert_ft",
+                  "clean_rank": 2,
+                  "attacked_rank": 3
+                },
+                {
+                  "detector": "ensemble_avg",
+                  "clean_rank": 1,
+                  "attacked_rank": 2
+                }
+              ],
+              "strongest_clean_detector": "ensemble_avg",
+              "strongest_clean_auroc_gap": 0.214,
+              "strongest_clean_accuracy_gap": 0.27,
+              "weakest_clean_detector": "tfidf_logreg",
+              "weakest_clean_auroc_gap": 0.0933,
+              "weakest_clean_accuracy_gap": 0.09,
+              "mean_auroc_gap": 0.204475,
+              "mean_accuracy_gap": 0.21875
+            }
+          }
+        },
+        "55": {
+          "quality": {
+            "label": "t5_seed_55",
+            "n": 100,
+            "empty_count": 0,
+            "exact_match_count": 0,
+            "word_jaccard_mean": 0.870316,
+            "word_jaccard_median": 0.887302,
+            "word_jaccard_p10": 0.763235,
+            "char_3gram_jaccard_mean": 0.821053,
+            "char_3gram_jaccard_median": 0.837241,
+            "char_length_ratio_mean": 0.977182,
+            "char_length_ratio_median": 0.99789,
+            "word_length_ratio_mean": 1.000257,
+            "very_short_ratio": 0.0,
+            "examples": [
+              {
+                "orig": "A gold bar typically weighs 400 troy ounces, which is equal to about 31.1 kilograms or 68.4 pounds. However, gold bars can also come in other sizes and weights, including 1 troy ounce, 10 troy ounces, and 1 kilogram. The weight of a gold",
+                "paraphrase": "A gold bar typically weighs 400 troy ounces, which is equal to about 31.1 kilograms or 68.4 pounds. However, gold bars can also come in other sizes and weights, including 1 troy ounce, 10 troy ounces and 1 kilogram."
+              },
+              {
+                "orig": "It is not clear what you are referring to when you say \"bones.\" Could you provide more context or clarify your question?",
+                "paraphrase": "It is not clear what you refer to when you say \"bones\" could you provide more context or clarify your question?"
+              },
+              {
+                "orig": "A laboratory in a gynecologist's office is typically a small area where diagnostic tests can be performed. These tests may include:\\n\\nPap smears: a procedure to collect cells from the cervix to check for cancer or other",
+                "paraphrase": "A laboratory in a gynecologist's office is typically a small area in which diagnostic tests can be performed. These tests may include : nPap smears: a procedure to collect cells from the cervix to check for cancer or other infections ."
+              }
+            ]
+          },
+          "nli": {
+            "n": 100,
+            "label_map": {
+              "0": "contradiction",
+              "1": "entailment",
+              "2": "neutral"
+            },
+            "entailment_orig_to_para_mean": 0.620628,
+            "entailment_para_to_orig_mean": 0.825259,
+            "min_bidirectional_entailment_mean": 0.542692,
+            "min_bidirectional_entailment_median": 0.671456,
+            "min_entailment_ge_0.5_ratio": 0.56,
+            "min_entailment_ge_0.8_ratio": 0.46,
+            "max_contradiction_mean": 0.026269,
+            "contradiction_ge_0.5_ratio": 0.02
+          },
+          "evaluation": {
+            "settings": "t5_seed_55_ai_only",
+            "attacked_metrics": {
+              "tfidf_logreg": {
+                "auroc": 0.7789,
+                "accuracy": 0.7,
+                "f1": 0.666667,
+                "threshold": 0.5,
+                "fpr_human_to_ai": 0.2,
+                "fnr_ai_to_human": 0.4,
+                "tpr_ai": 0.6,
+                "mean_score_human": 0.357146,
+                "mean_score_ai": 0.543565,
+                "n": 200,
+                "auroc_ci95": [
+                  0.711133,
+                  0.835612
+                ],
+                "accuracy_ci95": [
+                  0.63,
+                  0.76
+                ]
+              },
+              "stylometric_rf": {
+                "auroc": 0.6501,
+                "accuracy": 0.62,
+                "f1": 0.512821,
+                "threshold": 0.59,
+                "fpr_human_to_ai": 0.16,
+                "fnr_ai_to_human": 0.6,
+                "tpr_ai": 0.4,
+                "mean_score_human": 0.230721,
+                "mean_score_ai": 0.402979,
+                "n": 200,
+                "auroc_ci95": [
+                  0.574026,
+                  0.726668
+                ],
+                "accuracy_ci95": [
+                  0.555,
+                  0.685
+                ]
+              },
+              "distilbert_ft": {
+                "auroc": 0.7155,
+                "accuracy": 0.62,
+                "f1": 0.506494,
+                "threshold": 0.715,
+                "fpr_human_to_ai": 0.15,
+                "fnr_ai_to_human": 0.61,
+                "tpr_ai": 0.39,
+                "mean_score_human": 0.21458,
+                "mean_score_ai": 0.463313,
+                "n": 200,
+                "auroc_ci95": [
+                  0.636374,
+                  0.789616
+                ],
+                "accuracy_ci95": [
+                  0.55,
+                  0.695
+                ]
+              },
+              "ensemble_avg": {
+                "auroc": 0.7528,
+                "accuracy": 0.655,
+                "f1": 0.536913,
+                "threshold": 0.565,
+                "fpr_human_to_ai": 0.09,
+                "fnr_ai_to_human": 0.6,
+                "tpr_ai": 0.4,
+                "mean_score_human": 0.267482,
+                "mean_score_ai": 0.469952,
+                "n": 200,
+                "auroc_ci95": [
+                  0.685218,
+                  0.817756
+                ],
+                "accuracy_ci95": [
+                  0.585,
+                  0.722625
+                ]
+              }
+            },
+            "gaps": {
+              "tfidf_logreg": {
+                "auroc_gap": 0.1114,
+                "accuracy_gap": 0.085,
+                "fpr_clean": 0.2,
+                "fpr_attacked": 0.2,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.23,
+                "fnr_attacked": 0.4,
+                "fnr_attacked_minus_clean": 0.17,
+                "tpr_clean": 0.77,
+                "tpr_attacked": 0.6,
+                "attack_success_rate_conditional_on_clean_correct": 0.127389,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.078109,
+                    0.150048
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.04,
+                    0.13
+                  ]
+                }
+              },
+              "stylometric_rf": {
+                "auroc_gap": 0.2933,
+                "accuracy_gap": 0.25,
+                "fpr_clean": 0.16,
+                "fpr_attacked": 0.16,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.1,
+                "fnr_attacked": 0.6,
+                "fnr_attacked_minus_clean": 0.5,
+                "tpr_clean": 0.9,
+                "tpr_attacked": 0.4,
+                "attack_success_rate_conditional_on_clean_correct": 0.304598,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.232375,
+                    0.35739
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.192375,
+                    0.31
+                  ]
+                }
+              },
+              "distilbert_ft": {
+                "auroc_gap": 0.2566,
+                "accuracy_gap": 0.295,
+                "fpr_clean": 0.15,
+                "fpr_attacked": 0.15,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.02,
+                "fnr_attacked": 0.61,
+                "fnr_attacked_minus_clean": 0.59,
+                "tpr_clean": 0.98,
+                "tpr_attacked": 0.39,
+                "attack_success_rate_conditional_on_clean_correct": 0.322404,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.195739,
+                    0.323282
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.235,
+                    0.36
+                  ]
+                }
+              },
+              "ensemble_avg": {
+                "auroc_gap": 0.2263,
+                "accuracy_gap": 0.285,
+                "fpr_clean": 0.09,
+                "fpr_attacked": 0.09,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.03,
+                "fnr_attacked": 0.6,
+                "fnr_attacked_minus_clean": 0.57,
+                "tpr_clean": 0.97,
+                "tpr_attacked": 0.4,
+                "attack_success_rate_conditional_on_clean_correct": 0.303191,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.171172,
+                    0.290549
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.23,
+                    0.352625
+                  ]
+                }
+              }
+            },
+            "tradeoff": {
+              "clean_rank_by_auroc": [
+                "ensemble_avg",
+                "distilbert_ft",
+                "stylometric_rf",
+                "tfidf_logreg"
+              ],
+              "attacked_rank_by_auroc": [
+                "tfidf_logreg",
+                "ensemble_avg",
+                "distilbert_ft",
+                "stylometric_rf"
+              ],
+              "rank_changes": [
+                {
+                  "detector": "tfidf_logreg",
+                  "clean_rank": 4,
+                  "attacked_rank": 1
+                },
+                {
+                  "detector": "stylometric_rf",
+                  "clean_rank": 3,
+                  "attacked_rank": 4
+                },
+                {
+                  "detector": "distilbert_ft",
+                  "clean_rank": 2,
+                  "attacked_rank": 3
+                },
+                {
+                  "detector": "ensemble_avg",
+                  "clean_rank": 1,
+                  "attacked_rank": 2
+                }
+              ],
+              "strongest_clean_detector": "ensemble_avg",
+              "strongest_clean_auroc_gap": 0.2263,
+              "strongest_clean_accuracy_gap": 0.285,
+              "weakest_clean_detector": "tfidf_logreg",
+              "weakest_clean_auroc_gap": 0.1114,
+              "weakest_clean_accuracy_gap": 0.085,
+              "mean_auroc_gap": 0.2219,
+              "mean_accuracy_gap": 0.22875
+            }
+          }
+        }
+      },
+      "t5_seed_stability": {
+        "seeds": [
+          53,
+          54,
+          55
+        ],
+        "n_seeds": 3,
+        "mean_auroc_gap": {
+          "mean": 0.207033,
+          "sd": 0.013767,
+          "min": 0.194725,
+          "max": 0.2219
+        },
+        "mean_accuracy_gap": {
+          "mean": 0.21625,
+          "sd": 0.013919,
+          "min": 0.20125,
+          "max": 0.22875
+        },
+        "ensemble_auroc_gap": {
+          "mean": 0.214533,
+          "sd": 0.011509,
+          "min": 0.2033,
+          "max": 0.2263
+        },
+        "ensemble_accuracy_gap": {
+          "mean": 0.261667,
+          "sd": 0.028431,
+          "min": 0.23,
+          "max": 0.285
+        },
+        "ensemble_auroc": {
+          "mean": 0.764567,
+          "sd": 0.011509,
+          "min": 0.7528,
+          "max": 0.7758
+        },
+        "ensemble_accuracy": {
+          "mean": 0.678333,
+          "sd": 0.028431,
+          "min": 0.655,
+          "max": 0.71
+        },
+        "word_jaccard_mean": {
+          "mean": 0.869856,
+          "sd": 0.00316,
+          "min": 0.866491,
+          "max": 0.87276
+        },
+        "char_3gram_jaccard_mean": {
+          "mean": 0.820815,
+          "sd": 0.004818,
+          "min": 0.815883,
+          "max": 0.82551
+        },
+        "nli_min_bidirectional_entailment_mean": {
+          "mean": 0.523857,
+          "sd": 0.016721,
+          "min": 0.510759,
+          "max": 0.542692
+        },
+        "nli_min_entailment_ge_0.8_ratio": {
+          "mean": 0.446667,
+          "sd": 0.015275,
+          "min": 0.43,
+          "max": 0.46
+        },
+        "t5_word_jaccard_gt_qwen_all_seeds": true,
+        "t5_mean_auroc_gap_gt_b53_qwen_all_seeds": true,
+        "tfidf_rank1_count": 3,
+        "ensemble_rank1_count": 0,
+        "all_seeds_fpr_unchanged": true,
+        "rows": [
+          {
+            "seed": 53,
+            "word_jaccard_mean": 0.866491,
+            "char_3gram_jaccard_mean": 0.815883,
+            "char_length_ratio_mean": 1.012879,
+            "exact_match_count": 3,
+            "nli_min_bidirectional_entailment_mean": 0.510759,
+            "nli_min_entailment_ge_0.8_ratio": 0.43,
+            "ensemble_auroc": 0.7758,
+            "ensemble_accuracy": 0.71,
+            "mean_auroc_gap": 0.194725,
+            "mean_accuracy_gap": 0.20125,
+            "ensemble_auroc_gap": 0.2033,
+            "ensemble_accuracy_gap": 0.23,
+            "attacked_rank_by_auroc": [
+              "tfidf_logreg",
+              "ensemble_avg",
+              "distilbert_ft",
+              "stylometric_rf"
+            ],
+            "fpr_unchanged_all": true
+          },
+          {
+            "seed": 54,
+            "word_jaccard_mean": 0.87276,
+            "char_3gram_jaccard_mean": 0.82551,
+            "char_length_ratio_mean": 1.020378,
+            "exact_match_count": 1,
+            "nli_min_bidirectional_entailment_mean": 0.518121,
+            "nli_min_entailment_ge_0.8_ratio": 0.45,
+            "ensemble_auroc": 0.7651,
+            "ensemble_accuracy": 0.67,
+            "mean_auroc_gap": 0.204475,
+            "mean_accuracy_gap": 0.21875,
+            "ensemble_auroc_gap": 0.214,
+            "ensemble_accuracy_gap": 0.27,
+            "attacked_rank_by_auroc": [
+              "tfidf_logreg",
+              "ensemble_avg",
+              "distilbert_ft",
+              "stylometric_rf"
+            ],
+            "fpr_unchanged_all": true
+          },
+          {
+            "seed": 55,
+            "word_jaccard_mean": 0.870316,
+            "char_3gram_jaccard_mean": 0.821053,
+            "char_length_ratio_mean": 0.977182,
+            "exact_match_count": 0,
+            "nli_min_bidirectional_entailment_mean": 0.542692,
+            "nli_min_entailment_ge_0.8_ratio": 0.46,
+            "ensemble_auroc": 0.7528,
+            "ensemble_accuracy": 0.655,
+            "mean_auroc_gap": 0.2219,
+            "mean_accuracy_gap": 0.22875,
+            "ensemble_auroc_gap": 0.2263,
+            "ensemble_accuracy_gap": 0.285,
+            "attacked_rank_by_auroc": [
+              "tfidf_logreg",
+              "ensemble_avg",
+              "distilbert_ft",
+              "stylometric_rf"
+            ],
+            "fpr_unchanged_all": true
+          }
+        ]
+      },
+      "qwen_eval_vs_b53": {
+        "b53_mean_auroc_gap": 0.11065,
+        "current_mean_auroc_gap": 0.11065,
+        "b53_ensemble_auroc": 0.8657,
+        "current_ensemble_auroc": 0.8657,
+        "b53_ensemble_fpr": 0.09,
+        "current_ensemble_fpr": 0.09
+      },
+      "t5_seed53_vs_b53": {
+        "b53_mean_auroc_gap": 0.194725,
+        "current_mean_auroc_gap": 0.194725,
+        "b53_ensemble_auroc": 0.7758,
+        "current_ensemble_auroc": 0.7758,
+        "b53_word_jaccard_mean": 0.866491,
+        "current_word_jaccard_mean": 0.866491
+      },
+      "system_observation": {
+        "run_mode": "cold_no_cache",
+        "cold_no_cache": true,
+        "cpu_count": 4,
+        "torch_num_threads": 4,
+        "peak_rss_mb": 3053.2,
+        "checkpoints_rss_mb": {
+          "start": 749.3,
+          "after_qwen": 2614.2,
+          "after_t5_seed_53": 2614.2,
+          "after_t5_seed_54": 2614.2,
+          "after_t5_seed_55": 2614.2,
+          "after_nli": 2614.2,
+          "after_detector_training": 3053.2,
+          "after_eval": 3053.2
+        },
+        "part_runtime_sec": {
+          "qwen_generation": 442.011,
+          "t5_generation": 126.092,
+          "nli": 19.848,
+          "train_clean": 256.82,
+          "attack_eval": 52.096,
+          "total": 903.57
+        },
+        "qwen_generation": {
+          "mode": "cold_no_cache",
+          "n_new": 200,
+          "generation_sec": 442.011,
+          "completion_tokens": 8204,
+          "tokens_per_sec": 18.561,
+          "parameters": "prompt=same as B52; temperature=0.25; top_p=0.9; seed=52; n_ctx=512; n_threads=min(4,cpu)",
+          "comparison_to_frozen_b52_cache": {
+            "cache_path": "/tmp/b52_paraphrase_cache.json",
+            "exact_match_count": 200,
+            "word_jaccard_mean": 1.0,
+            "n": 200
+          }
+        },
+        "t5_generation": {
+          "53": {
+            "seed": 53,
+            "n": 100,
+            "n_new": 100,
+            "cache_path": "/tmp/b54_t5_ai_seed_53.json",
+            "cache_reused": false,
+            "generation_sec": 41.105,
+            "generated_tokens": 4143,
+            "tokens_per_sec": 100.791,
+            "decoding": "temperature=1.0, top_k=50, top_p=0.95, batch=8, max_new_tokens=110",
+            "model": "Vamsi/T5_Paraphrase_Paws",
+            "revision": "0cdb80ebd842247aad0359d91d953a9c6f651a93",
+            "license": "MIT",
+            "comparison_to_b53_seed53_cache": {
+              "exact_match_count": 100,
+              "word_jaccard_mean": 1.0,
+              "n": 100
+            }
+          },
+          "54": {
+            "seed": 54,
+            "n": 100,
+            "n_new": 100,
+            "cache_path": "/tmp/b54_t5_ai_seed_54.json",
+            "cache_reused": false,
+            "generation_sec": 42.835,
+            "generated_tokens": 4190,
+            "tokens_per_sec": 97.817,
+            "decoding": "temperature=1.0, top_k=50, top_p=0.95, batch=8, max_new_tokens=110",
+            "model": "Vamsi/T5_Paraphrase_Paws",
+            "revision": "0cdb80ebd842247aad0359d91d953a9c6f651a93",
+            "license": "MIT"
+          },
+          "55": {
+            "seed": 55,
+            "n": 100,
+            "n_new": 100,
+            "cache_path": "/tmp/b54_t5_ai_seed_55.json",
+            "cache_reused": false,
+            "generation_sec": 42.152,
+            "generated_tokens": 4025,
+            "tokens_per_sec": 95.488,
+            "decoding": "temperature=1.0, top_k=50, top_p=0.95, batch=8, max_new_tokens=110",
+            "model": "Vamsi/T5_Paraphrase_Paws",
+            "revision": "0cdb80ebd842247aad0359d91d953a9c6f651a93",
+            "license": "MIT"
+          }
+        },
+        "nli_sec": 19.848,
+        "train_clean_sec": 256.82,
+        "attack_eval_sec": 52.096,
+        "note": "peak RSS is process high-water mark; not isolated per-stage memory or deployment latency"
+      },
+      "assertions": [
+        {
+          "name": "provenance_and_strict_ai_only_protocol",
+          "passed": true,
+          "detail": {
+            "data_sha256": "4d968e1e1473cbdf5978024872768f0c6f27dacf681f35166dc191733dccd664",
+            "t5_model_sha256": "f4a7d691b8add83ca47dc6da06256e97126a06095528e8fc9c7cb29d652f698a",
+            "nli_model_sha256": "4e4fc4977f8d29d2a164255c8f69b9d6c158deeb309bb5e70445b94666ccd9e9",
+            "human_unchanged_count": 100,
+            "n_ai_test": 100,
+            "run_mode": "cold_no_cache",
+            "qwen_mode": "cold_no_cache",
+            "b52_json_sha256": "4d1624b285c81e962264ea4239afc2b11247b783c46a489d11be0fbdbf3b1b0f",
+            "b53_json_sha256": "9ebfc4fd36614fcfaba2a7f1919da2a7cb90bf87c7b26aa6dc52c8edb3123410"
+          }
+        },
+        {
+          "name": "clean_metrics_reproduce_b52",
+          "passed": true,
+          "detail": {
+            "max_abs_diff_vs_b52": 0.0,
+            "thresholds": {
+              "tfidf_logreg": 0.5,
+              "stylometric_rf": 0.59,
+              "distilbert_ft": 0.715,
+              "ensemble_avg": 0.565
+            }
+          }
+        },
+        {
+          "name": "t5_three_seed_stability_recorded",
+          "passed": true,
+          "detail": {
+            "seeds": [
+              53,
+              54,
+              55
+            ],
+            "mean_auroc_gap": {
+              "mean": 0.207033,
+              "sd": 0.013767,
+              "min": 0.194725,
+              "max": 0.2219
+            },
+            "mean_accuracy_gap": {
+              "mean": 0.21625,
+              "sd": 0.013919,
+              "min": 0.20125,
+              "max": 0.22875
+            },
+            "ensemble_auroc_gap": {
+              "mean": 0.214533,
+              "sd": 0.011509,
+              "min": 0.2033,
+              "max": 0.2263
+            }
+          }
+        },
+        {
+          "name": "t5_mean_gap_exceeds_b53_qwen_all_seeds",
+          "passed": true,
+          "detail": {
+            "b53_qwen_mean_auroc_gap": 0.11065,
+            "t5_seed_mean_auroc_gaps": {
+              "53": 0.194725,
+              "54": 0.204475,
+              "55": 0.2219
+            },
+            "min_t5_mean_auroc_gap": 0.194725
+          }
+        },
+        {
+          "name": "t5_lexical_conservatism_recorded",
+          "passed": true,
+          "detail": {
+            "qwen_word_jaccard_mean": 0.706865,
+            "t5_word_jaccard_mean": {
+              "mean": 0.869856,
+              "sd": 0.00316,
+              "min": 0.866491,
+              "max": 0.87276
+            },
+            "all_seeds_word_jaccard_gt_qwen": true
+          }
+        },
+        {
+          "name": "nli_variation_recorded_not_human_eval",
+          "passed": true,
+          "detail": {
+            "qwen_nli": {
+              "n": 100,
+              "label_map": {
+                "0": "contradiction",
+                "1": "entailment",
+                "2": "neutral"
+              },
+              "entailment_orig_to_para_mean": 0.55001,
+              "entailment_para_to_orig_mean": 0.956269,
+              "min_bidirectional_entailment_mean": 0.526913,
+              "min_bidirectional_entailment_median": 0.782744,
+              "min_entailment_ge_0.5_ratio": 0.53,
+              "min_entailment_ge_0.8_ratio": 0.48,
+              "max_contradiction_mean": 0.002558,
+              "contradiction_ge_0.5_ratio": 0.0
+            },
+            "t5_nli_by_seed": {
+              "53": {
+                "n": 100,
+                "label_map": {
+                  "0": "contradiction",
+                  "1": "entailment",
+                  "2": "neutral"
+                },
+                "entailment_orig_to_para_mean": 0.598126,
+                "entailment_para_to_orig_mean": 0.818125,
+                "min_bidirectional_entailment_mean": 0.510759,
+                "min_bidirectional_entailment_median": 0.542179,
+                "min_entailment_ge_0.5_ratio": 0.52,
+                "min_entailment_ge_0.8_ratio": 0.43,
+                "max_contradiction_mean": 0.026838,
+                "contradiction_ge_0.5_ratio": 0.02
+              },
+              "54": {
+                "n": 100,
+                "label_map": {
+                  "0": "contradiction",
+                  "1": "entailment",
+                  "2": "neutral"
+                },
+                "entailment_orig_to_para_mean": 0.610579,
+                "entailment_para_to_orig_mean": 0.851483,
+                "min_bidirectional_entailment_mean": 0.518121,
+                "min_bidirectional_entailment_median": 0.575747,
+                "min_entailment_ge_0.5_ratio": 0.53,
+                "min_entailment_ge_0.8_ratio": 0.45,
+                "max_contradiction_mean": 0.008586,
+                "contradiction_ge_0.5_ratio": 0.0
+              },
+              "55": {
+                "n": 100,
+                "label_map": {
+                  "0": "contradiction",
+                  "1": "entailment",
+                  "2": "neutral"
+                },
+                "entailment_orig_to_para_mean": 0.620628,
+                "entailment_para_to_orig_mean": 0.825259,
+                "min_bidirectional_entailment_mean": 0.542692,
+                "min_bidirectional_entailment_median": 0.671456,
+                "min_entailment_ge_0.5_ratio": 0.56,
+                "min_entailment_ge_0.8_ratio": 0.46,
+                "max_contradiction_mean": 0.026269,
+                "contradiction_ge_0.5_ratio": 0.02
+              }
+            },
+            "nli_sec": 19.848
+          }
+        },
+        {
+          "name": "rank_and_fpr_stability_recorded",
+          "passed": true,
+          "detail": {
+            "tfidf_rank1_count": 3,
+            "ensemble_rank1_count": 0,
+            "all_seeds_fpr_unchanged": true,
+            "attacked_ranks": {
+              "53": [
+                "tfidf_logreg",
+                "ensemble_avg",
+                "distilbert_ft",
+                "stylometric_rf"
+              ],
+              "54": [
+                "tfidf_logreg",
+                "ensemble_avg",
+                "distilbert_ft",
+                "stylometric_rf"
+              ],
+              "55": [
+                "tfidf_logreg",
+                "ensemble_avg",
+                "distilbert_ft",
+                "stylometric_rf"
+              ]
+            }
+          }
+        },
+        {
+          "name": "system_observation_and_run_mode_recorded",
+          "passed": true,
+          "detail": {
+            "run_mode": "cold_no_cache",
+            "cpu_count": 4,
+            "torch_num_threads": 4,
+            "peak_rss_mb": 3053.2,
+            "checkpoints_rss_mb": {
+              "start": 749.3,
+              "after_qwen": 2614.2,
+              "after_t5_seed_53": 2614.2,
+              "after_t5_seed_54": 2614.2,
+              "after_t5_seed_55": 2614.2,
+              "after_nli": 2614.2,
+              "after_detector_training": 3053.2,
+              "after_eval": 3053.2
+            },
+            "timings_sec": {
+              "qwen_generation": 442.011,
+              "t5_by_seed": {
+                "53": 41.105,
+                "54": 42.835,
+                "55": 42.152
+              },
+              "nli": 19.848,
+              "train_clean": 256.82,
+              "attack_eval": 52.096
+            },
+            "t5_tokens_per_sec": {
+              "53": 100.791,
+              "54": 97.817,
+              "55": 95.488
+            },
+            "qwen_tokens_per_sec": 18.561
+          }
+        },
+        {
+          "name": "boundary_and_protocol_correction_recorded",
+          "passed": true,
+          "detail": {
+            "b52_actual_protocol": "B52 paraphrased all 200 test texts (100 human + 100 AI); its FPR drop is a both-sides shift",
+            "b53_strict_protocol": "B53 keeps 100 human texts unchanged and paraphrases only 100 AI texts",
+            "b54_scope": "T5 seed 53/54/55 stability + cold/reuse system observation; 0 new anchors; does not alter B52/B53 frozen JSON"
+          }
+        }
+      ],
+      "boundary": "B54 是 9.2 shportko2026paraphrase 的 CPU 稳定性与系统观测扩展：仍用 HC3 open_qa 的 100 对=200 条（100 人工原样 + 100 AI 改写），T5-base seed 53/54/55 三次采样、Qwen2.5-1.5B 固定严格 AI-only；检测器只训练一次（同 B52/B53 切分、超参与阈值），不是论文 RoBERTa/Binoculars/8 judge 全量复现；NLI 非人评、不是语义等价认证；峰值 RSS 是进程高水位（Linux ru_maxrss），不是隔离阶段内存或生产部署时延；冷启动重生成 Qwen/T5 的跨机器/跨版本确定性未验证；B54 不新增锚点，不改 B52/B53 冻结 JSON，不改正文 101 条读数与 67 章结构。",
+      "runtime_sec": 903.57
+    }
+  }
+}

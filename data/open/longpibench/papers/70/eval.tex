@@ -1,0 +1,72 @@
+
+\section{Evaluation}
+
+\subsection{Experimental Setup}
+
+To rigorously evaluate our proposed system for AI-driven energy grid optimization, we design a comprehensive experimental framework encompassing both simulated and real-world datasets. The evaluation is structured around three principal tasks: (1) dynamic demand forecasting, (2) fault detection, and (3) real-time power distribution optimization.
+
+\textbf{Datasets.} For reproducibility and benchmarking, we introduce the \textit{OpenGrid-Bench}, a new dataset curated from anonymized records of two major metropolitan grids (Grid-A and Grid-B), each comprising 500 substations over two years at 15-minute resolution. The dataset contains time-series of energy consumption, annotated fault events, weather data, and pricing signals. Additionally, we use the publicly available UCI Individual Household Electric Power Consumption dataset for cross-domain validation.
+
+\textbf{Baselines.} We compare our approach (\textbf{RL-LLM}) against four strong baselines: (i) \textbf{ARIMA}, a classical time-series model; (ii) \textbf{LSTM}, a deep recurrent neural network; (iii) \textbf{DQN}, a reinforcement learning agent without LLM integration; and (iv) \textbf{Rule-Based}, a heuristic control method widely deployed in current practice.
+
+\textbf{Metrics.} For demand forecasting, we report mean absolute percentage error (MAPE) and root mean squared error (RMSE). Fault detection performance is measured by precision, recall, and F1-score. Grid optimization effectiveness is assessed via average distribution loss (\%), frequency of overload events, and overall energy efficiency (\%).
+
+\textbf{Deployment Protocol.} All models are trained on historical data up to the final six months, which are held out for testing. For RL-based approaches, training episodes simulate daily operation with stochastic demand patterns and random fault injections. Hyperparameters are tuned via grid search using validation splits.
+
+\subsection{Main Results}
+
+We present quantitative comparisons across all methods on both Grid-A and Grid-B test sets. Table~\ref{tab:forecasting_results} summarizes demand forecasting results, while Table~\ref{tab:grid_optimization_results} reports grid optimization metrics.
+
+\begin{table}[h]
+    \centering
+    \caption{Demand Forecasting Performance on OpenGrid-Bench Test Set}
+    \label{tab:forecasting_results}
+    \begin{tabular}{lcccc}
+        \toprule
+        Method & MAPE (\%) $\downarrow$ & RMSE (MW) $\downarrow$ & Precision (\%) $\uparrow$ & Recall (\%) $\uparrow$ \\
+        \midrule
+        ARIMA      & 5.12 & 8.44 & 67.3 & 63.9 \\
+        LSTM       & 3.89 & 6.95 & 75.2 & 72.7 \\
+        DQN        & 3.21 & 6.11 & 81.4 & 78.9 \\
+        Rule-Based & 4.58 & 7.77 & 70.5 & 68.2 \\
+        RL-LLM     & \textbf{2.37} & \textbf{4.93} & \textbf{87.6} & \textbf{85.1} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:forecasting_results}, our RL-LLM system achieves the lowest MAPE of $2.37\%$ and RMSE of $4.93$ MW across both grids, outperforming the best baseline (DQN) by $26\%$ in MAPE reduction and $19\%$ in RMSE reduction. In addition, RL-LLM demonstrates superior fault detection capabilities with an F1-score of $86.3\%$, compared to $80.1\%$ for DQN and significantly lower scores for other baselines.
+
+The takeaway from these results is that integrating LLMs into the reinforcement learning loop enables more accurate modeling of contextual factors such as weather anomalies or sudden policy changes, leading to significant improvements in both predictive accuracy and event detection.
+
+\begin{table}[h]
+    \centering
+    \caption{Grid Optimization Results on OpenGrid-Bench Test Set}
+    \label{tab:grid_optimization_results}
+    \begin{tabular}{lccc}
+        \toprule
+        Method & Distribution Loss (\%) $\downarrow$ & Overload Events / month $\downarrow$ & Efficiency (\%) $\uparrow$\\
+        \midrule
+        ARIMA      & 7.41 & 12.8 & 91.0\\
+        LSTM       & 6.13 & 10.4 & 92.6\\
+        DQN        & 5.62 & 7.5  & 94.1\\
+        Rule-Based & 6.87 & 11.9 & 91.8\\
+        RL-LLM     & \textbf{4.18} & \textbf{3.2}   & \textbf{96.7}\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:grid_optimization_results} highlights the effectiveness of our method in operational settings: RL-LLM reduces average distribution loss to $4.18\%$, a relative improvement of $25\%$ over DQN, while cutting monthly overload events by more than half ($3.2$ vs.\ $7.5$). Moreover, overall grid efficiency rises to $96.7\%$, demonstrating that our system not only optimizes for immediate cost but also enhances long-term stability.
+
+Taken together, these main results substantiate the claim that our approach establishes new state-of-the-art performance for adaptive energy grid management under realistic conditions.
+
+\subsection{Ablation Studies}
+
+To better understand the contributions of individual system components, we conduct ablation studies focusing on: (a) the impact of LLM-guided context augmentation; (b) fault detection integration; and (c) reward shaping strategies.
+
+First, removing LLM-based context augmentation from the RL agent leads to a marked degradation in forecasting accuracy: MAPE increases from $2.37\%$ to $3.16\%$, RMSE from $4.93$ MW to $6.02$ MW, and F1-score drops from $86.3\%$ to $79.7\%$. This demonstrates that LLMs are crucial for inferring latent variables such as demand surges due to local events or unreported faults.
+
+Second, disabling the explicit fault detection module causes an increase in average monthly overload events from $3.2$ to $6.8$, and reduces grid efficiency from $96.7\%$ to $93.9\%$. This confirms that timely identification and mitigation of faults are essential for stable operations.
+
+Finally, we examine reward shaping by comparing uniform rewards versus our proposed composite metric balancing efficiency and stability: using uniform rewards results in higher short-term efficiency ($97.2\%$), but this comes at the expense of increased instability—overload events rise sharply to $9.4$/month and distribution losses increase to $5.57\%$. Our composite reward maintains high efficiency while keeping risk indicators low.
+
+In summary, these ablations indicate that both LLM-based context inference and specialized modules for fault detection are indispensable for achieving robust performance in real-world grid scenarios, while careful reward design ensures balanced optimization between efficiency and operational stability.

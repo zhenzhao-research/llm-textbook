@@ -1,0 +1,559 @@
+{
+  "chapter": "3.1",
+  "lab": "moe",
+  "seed": 42,
+  "config": {
+    "batch": 8,
+    "seq_len": 32,
+    "d_model": 128,
+    "ffn_dim": 256,
+    "scan_configs": [
+      {
+        "num_experts": 4,
+        "top_k": 1
+      },
+      {
+        "num_experts": 4,
+        "top_k": 2
+      },
+      {
+        "num_experts": 8,
+        "top_k": 1
+      },
+      {
+        "num_experts": 8,
+        "top_k": 2
+      }
+    ],
+    "capacity_factor": 1.0,
+    "train_steps": 120,
+    "aux_weights": [
+      0.0,
+      0.05
+    ],
+    "optimizer": "AdamW(lr=3e-3, wd=0.0), grad clip 1.0",
+    "cpu_budget_minutes": 8
+  },
+  "metrics": {
+    "scan": [
+      {
+        "num_experts": 4,
+        "top_k": 1,
+        "experts_used": 2,
+        "experts_used_raw": 2,
+        "entropy": 0.5000000013739176,
+        "router_entropy_normalized": 0.9164938266213987,
+        "capacity_overflow": 128,
+        "overflow_tokens": 128,
+        "overflow_rate": 0.5,
+        "capacity": 64,
+        "kept_assignments": 128,
+        "dropped_assignments": 128,
+        "active_params": 98816,
+        "total_params": 393728,
+        "active_ratio": 0.25097529258777634,
+        "load_balance_loss": 1.1168919801712036,
+        "utilization": [
+          0.25,
+          0.0,
+          0.25,
+          0.0
+        ],
+        "tokens_per_expert_raw": [
+          146.0,
+          0.0,
+          110.0,
+          0.0
+        ],
+        "tokens_per_expert_kept": [
+          64.0,
+          0.0,
+          64.0,
+          0.0
+        ],
+        "output_shape": [
+          8,
+          32,
+          128
+        ],
+        "finite_output": true
+      },
+      {
+        "num_experts": 4,
+        "top_k": 2,
+        "experts_used": 4,
+        "experts_used_raw": 4,
+        "entropy": 0.9979350070589256,
+        "router_entropy_normalized": 0.9278335027060379,
+        "capacity_overflow": 36,
+        "overflow_tokens": 18,
+        "overflow_rate": 0.0703125,
+        "capacity": 128,
+        "kept_assignments": 476,
+        "dropped_assignments": 36,
+        "active_params": 197120,
+        "total_params": 393728,
+        "active_ratio": 0.5006501950585176,
+        "load_balance_loss": 1.007986307144165,
+        "utilization": [
+          0.25,
+          0.25,
+          0.21484375,
+          0.21484375
+        ],
+        "tokens_per_expert_raw": [
+          146.0,
+          146.0,
+          110.0,
+          110.0
+        ],
+        "tokens_per_expert_kept": [
+          128.0,
+          128.0,
+          110.0,
+          110.0
+        ],
+        "output_shape": [
+          8,
+          32,
+          128
+        ],
+        "finite_output": true
+      },
+      {
+        "num_experts": 8,
+        "top_k": 1,
+        "experts_used": 2,
+        "experts_used_raw": 2,
+        "entropy": 0.33333333424927847,
+        "router_entropy_normalized": 0.9544354925037457,
+        "capacity_overflow": 192,
+        "overflow_tokens": 192,
+        "overflow_rate": 0.75,
+        "capacity": 32,
+        "kept_assignments": 64,
+        "dropped_assignments": 192,
+        "active_params": 99328,
+        "total_params": 787456,
+        "active_ratio": 0.12613784135240572,
+        "load_balance_loss": 1.2621487379074097,
+        "utilization": [
+          0.125,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.125,
+          0.0
+        ],
+        "tokens_per_expert_raw": [
+          146.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          110.0,
+          0.0
+        ],
+        "tokens_per_expert_kept": [
+          32.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          32.0,
+          0.0
+        ],
+        "output_shape": [
+          8,
+          32,
+          128
+        ],
+        "finite_output": true
+      },
+      {
+        "num_experts": 8,
+        "top_k": 2,
+        "experts_used": 4,
+        "experts_used_raw": 4,
+        "entropy": 0.6666666684985569,
+        "router_entropy_normalized": 0.9562746749720726,
+        "capacity_overflow": 256,
+        "overflow_tokens": 128,
+        "overflow_rate": 0.5,
+        "capacity": 64,
+        "kept_assignments": 256,
+        "dropped_assignments": 256,
+        "active_params": 197632,
+        "total_params": 787456,
+        "active_ratio": 0.25097529258777634,
+        "load_balance_loss": 1.092142105102539,
+        "utilization": [
+          0.125,
+          0.125,
+          0.0,
+          0.0,
+          0.0,
+          0.125,
+          0.125,
+          0.0
+        ],
+        "tokens_per_expert_raw": [
+          146.0,
+          146.0,
+          0.0,
+          0.0,
+          0.0,
+          110.0,
+          110.0,
+          0.0
+        ],
+        "tokens_per_expert_kept": [
+          64.0,
+          64.0,
+          0.0,
+          0.0,
+          0.0,
+          64.0,
+          64.0,
+          0.0
+        ],
+        "output_shape": [
+          8,
+          32,
+          128
+        ],
+        "finite_output": true
+      }
+    ],
+    "experts_used": [
+      2,
+      4,
+      2,
+      4
+    ],
+    "entropy": [
+      0.5000000013739176,
+      0.9979350070589256,
+      0.33333333424927847,
+      0.6666666684985569
+    ],
+    "capacity_overflow": [
+      128,
+      36,
+      192,
+      256
+    ],
+    "active_params": [
+      98816,
+      197120,
+      99328,
+      197632
+    ],
+    "total_params": [
+      393728,
+      393728,
+      787456,
+      787456
+    ],
+    "headline": {
+      "num_experts": 8,
+      "top_k": 2,
+      "experts_used": 4,
+      "experts_used_raw": 4,
+      "entropy": 0.6666666684985569,
+      "router_entropy_normalized": 0.9562746749720726,
+      "capacity_overflow": 256,
+      "overflow_tokens": 128,
+      "overflow_rate": 0.5,
+      "capacity": 64,
+      "kept_assignments": 256,
+      "dropped_assignments": 256,
+      "active_params": 197632,
+      "total_params": 787456,
+      "active_ratio": 0.25097529258777634,
+      "load_balance_loss": 1.092142105102539,
+      "utilization": [
+        0.125,
+        0.125,
+        0.0,
+        0.0,
+        0.0,
+        0.125,
+        0.125,
+        0.0
+      ],
+      "tokens_per_expert_raw": [
+        146.0,
+        146.0,
+        0.0,
+        0.0,
+        0.0,
+        110.0,
+        110.0,
+        0.0
+      ],
+      "tokens_per_expert_kept": [
+        64.0,
+        64.0,
+        0.0,
+        0.0,
+        0.0,
+        64.0,
+        64.0,
+        0.0
+      ],
+      "output_shape": [
+        8,
+        32,
+        128
+      ],
+      "finite_output": true
+    },
+    "balanced_vs_unbalanced": {
+      "unbalanced": {
+        "aux_weight": 0.0,
+        "steps": 120,
+        "reconstruction_mse": 6.189358100527897e-05,
+        "mean_load_balance_loss": 1.030902624130249,
+        "layers": [
+          {
+            "layer": 1,
+            "experts_used": 4,
+            "entropy": 0.9680003947803486,
+            "load_balance_loss": 1.0205376148223877,
+            "utilization": [
+              0.263671875,
+              0.265625,
+              0.13671875,
+              0.333984375
+            ],
+            "utilization_std": 0.0712689933223396,
+            "router_entropy_normalized": 0.8792565730132105
+          },
+          {
+            "layer": 2,
+            "experts_used": 4,
+            "entropy": 0.9528424458725786,
+            "load_balance_loss": 1.0412677526474,
+            "utilization": [
+              0.138671875,
+              0.1953125,
+              0.294921875,
+              0.37109375
+            ],
+            "utilization_std": 0.08953539134728199,
+            "router_entropy_normalized": 0.6365270529001514
+          }
+        ],
+        "mean_entropy": 0.9604214203264636,
+        "mean_utilization_std": 0.0804021923348108,
+        "reconstruction_curve": [
+          0.14038580656051636,
+          0.10963252186775208,
+          0.03698531910777092,
+          0.013066494837403297,
+          0.0031028620433062315,
+          0.0005554516101256013,
+          6.479892181232572e-05
+        ],
+        "balance_curve": [
+          1.0065492391586304,
+          1.012404203414917,
+          1.056849479675293,
+          1.0292487144470215,
+          1.0305289030075073,
+          1.0283818244934082,
+          1.0303322076797485
+        ]
+      },
+      "balanced": {
+        "aux_weight": 0.05,
+        "steps": 120,
+        "reconstruction_mse": 0.00024195002333726734,
+        "mean_load_balance_loss": 0.995765745639801,
+        "layers": [
+          {
+            "layer": 1,
+            "experts_used": 4,
+            "entropy": 1.0000000027478353,
+            "load_balance_loss": 1.0,
+            "utilization": [
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ],
+            "utilization_std": 0.0,
+            "router_entropy_normalized": 0.9209016559716869
+          },
+          {
+            "layer": 2,
+            "experts_used": 4,
+            "entropy": 0.9998563972343649,
+            "load_balance_loss": 0.991531491279602,
+            "utilization": [
+              0.2421875,
+              0.25,
+              0.251953125,
+              0.255859375
+            ],
+            "utilization_std": 0.004979511243742954,
+            "router_entropy_normalized": 0.5587758032325487
+          }
+        ],
+        "mean_entropy": 0.9999281999911,
+        "mean_utilization_std": 0.002489755621871477,
+        "reconstruction_curve": [
+          0.14038580656051636,
+          0.13869723677635193,
+          0.07943155616521835,
+          0.027404896914958954,
+          0.007695076987147331,
+          0.0014987026806920767,
+          0.0002658579614944756
+        ],
+        "balance_curve": [
+          1.0065492391586304,
+          0.9993300437927246,
+          0.9985455870628357,
+          0.9908210039138794,
+          0.9958750605583191,
+          0.9930474758148193,
+          0.9960417747497559
+        ]
+      }
+    },
+    "component_checks": {
+      "route_weight_row_sum_max_abs_dev": 1.1920928955078125e-07,
+      "route_matches_softmax_over_selected_topk_max_abs_diff": 0.0,
+      "route_vs_full_softmax_max_abs_diff": 0.1262379139661789,
+      "mask_each_row_selects_exactly_k": true,
+      "capacity_mask_per_expert_le_capacity": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "capacity_mask_total_accepted": 12,
+      "capacity_mask_expected_total": 12,
+      "uniform_load_balance_loss": 1.0,
+      "collapsed_load_balance_loss": 4.0
+    },
+    "param_formula": {
+      "router_params": "d_model * N_e",
+      "per_expert_params": "3 * d_model * ffn_dim (SwiGLU, no bias)",
+      "total_params": "router_params + N_e * per_expert_params",
+      "active_params": "router_params + top_k * per_expert_params (per token forward)",
+      "note": "active_params 是单 token 前向的专家+路由参数，不含 attention/embedding/其他层；不是整模型激活参数。"
+    },
+    "stress_router_note": "扫描使用刻意压向专家 0/1 的路由器，目的是触发容量截断并观察被丢弃 assignment；正常初始化的利用率在 balanced_vs_unbalanced 中报告。",
+    "boundary_note": "本 Lab 的合成隐状态与 4 簇去噪任务只用于隔离路由/容量/均衡损失变量，不代表真实语料上的 MoE 质量或吞吐。"
+  },
+  "assertions": [
+    {
+      "name": "route_normalizes_on_selected_topk_and_mask_has_exactly_k",
+      "passed": true,
+      "detail": {
+        "row_sum_dev": 1.1920928955078125e-07,
+        "selected_softmax_diff": 0.0,
+        "vs_full_softmax_diff": 0.1262379139661789
+      }
+    },
+    {
+      "name": "capacity_mask_respects_per_expert_capacity",
+      "passed": true,
+      "detail": {
+        "accepted": 12,
+        "expected": 12
+      }
+    },
+    {
+      "name": "load_balance_loss_uniform_is_one_and_collapsed_is_num_experts",
+      "passed": true,
+      "detail": {
+        "uniform": 1.0,
+        "collapsed": 4.0
+      }
+    },
+    {
+      "name": "scan_covers_four_configs_with_required_metrics_and_param_formula",
+      "passed": true,
+      "detail": [
+        [
+          4,
+          1,
+          2,
+          128,
+          98816,
+          393728
+        ],
+        [
+          4,
+          2,
+          4,
+          36,
+          197120,
+          393728
+        ],
+        [
+          8,
+          1,
+          2,
+          192,
+          99328,
+          787456
+        ],
+        [
+          8,
+          2,
+          4,
+          256,
+          197632,
+          787456
+        ]
+      ]
+    },
+    {
+      "name": "stress_router_triggers_capacity_overflow_and_idle_experts",
+      "passed": true,
+      "detail": {
+        "E4k1": {
+          "used": 2,
+          "overflow": 128
+        },
+        "E4k2": {
+          "used": 4,
+          "overflow": 36
+        },
+        "E8k1": {
+          "used": 2,
+          "overflow": 192
+        },
+        "E8k2": {
+          "used": 4,
+          "overflow": 256
+        }
+      }
+    },
+    {
+      "name": "aux_loss_reduces_utilization_spread_and_increases_entropy",
+      "passed": true,
+      "detail": {
+        "unbalanced_entropy": 0.9604214203264636,
+        "balanced_entropy": 0.9999281999911,
+        "unbalanced_util_std": 0.0804021923348108,
+        "balanced_util_std": 0.002489755621871477
+      }
+    }
+  ],
+  "figures": [
+    "plots/v03_ch01_moe.svg"
+  ],
+  "runtime_sec": 7.352347430999998
+}

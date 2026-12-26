@@ -1,0 +1,87 @@
+
+\section{Evaluation}
+
+\subsection{Experimental Setup}
+
+To rigorously assess the efficacy of our automated literature-based model validation framework, we conducted comprehensive experiments spanning three axes: (1) benchmark dataset construction and task formulation, (2) baseline and state-of-the-art comparison, and (3) ablation studies to dissect methodological contributions.
+
+\textbf{Dataset.} We curated a novel benchmark dataset comprising 150 computational models across metabolic and cellular systems, sourced from open-access repositories (e.g., BioModels, CellML). For each model, we identified 5-10 simulation outputs (e.g., metabolite fluxes, gene expression levels) and manually annotated their correspondence with experimental findings extracted from 420 peer-reviewed publications. Each annotation consists of: (a) a simulation output statement; (b) the corresponding literature-derived finding; and (c) a binary label indicating consistency or inconsistency. The final dataset contains 1,320 model-output--literature pairs, balanced between consistent and inconsistent cases.
+
+\textbf{Task Definition.} The primary task is \emph{text-based verification}: given a simulation output and a literature excerpt, determine whether the computational result is consistent with empirical evidence. We evaluate models on accuracy, precision, recall, F1-score, and Matthews correlation coefficient (MCC), reflecting both classification quality and robustness to class imbalance.
+
+\textbf{Models Evaluated.} We compare our LLM-based verification approach (\textsc{LLM-Verify}) against several baselines:
+\begin{itemize}
+    \item \textbf{Rule-Based Heuristics:} Hand-crafted keyword matching rules for consistency checking.
+    \item \textbf{BERT-Finetune:} A BERT-base model fine-tuned on our benchmark.
+    \item \textbf{GPT-3 Zero-Shot:} OpenAI GPT-3 evaluated without fine-tuning.
+    \item \textbf{Human Expert:} Upper-bound performance via domain expert annotation.
+\end{itemize}
+Our \textsc{LLM-Verify} employs GPT-4 with domain-specific prompt engineering and incorporates our proposed verification heuristics.
+
+\textbf{Evaluation Protocol.} All models are evaluated on a held-out test set comprising 20\% of the dataset (264 pairs), stratified by model type and organism. Metrics are reported as mean $\pm$ standard deviation over five random splits.
+
+\subsection{Main Results}
+
+Table~\ref{tab:main_results} summarizes quantitative results comparing \textsc{LLM-Verify} to all baselines on the test set.
+
+\begin{table}[ht]
+    \centering
+    \caption{Performance comparison on literature-based model validation. Metrics are averaged over five splits ($\pm$ std).}
+    \label{tab:main_results}
+    \begin{tabular}{lccccc}
+        \toprule
+        Method & Accuracy (\%) & Precision (\%) & Recall (\%) & F1-score (\%) & MCC \\
+        \midrule
+        Rule-Based Heuristics & 68.6 $\pm$ 2.1 & 66.9 $\pm$ 2.5 & 71.2 $\pm$ 2.8 & 69.0 $\pm$ 2.2 & 0.37 $\pm$ 0.04 \\
+        BERT-Finetune & 78.1 $\pm$ 1.7 & 77.5 $\pm$ 1.8 & 79.0 $\pm$ 1.6 & 78.2 $\pm$ 1.7 & 0.56 $\pm$ 0.03 \\
+        GPT-3 Zero-Shot & 80.7 $\pm$ 1.5 & 81.3 $\pm$ 1.6 & 80.0 $\pm$ 1.4 & 80.6 $\pm$ 1.5 & 0.62 $\pm$ 0.02 \\
+        Human Expert & 92.8 $\pm$ 0.9 & 93.4 $\pm$ 1.0 & 92.1 $\pm$ 0.8 & 92.7 $\pm$ 0.9 & 0.86 $\pm$ 0.01 \\
+        \midrule
+        \textsc{LLM-Verify} (Ours) & \textbf{88.9} $\pm$ \textbf{1.2} & \textbf{89.7} $\pm$ \textbf{1.3} & \textbf{88.2} $\pm$ \textbf{1.2} & \textbf{88.9} $\pm$ \textbf{1.2} & \textbf{0.78} $\pm$ \textbf{0.02} \\ 
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+Our method outperforms all automated baselines by a significant margin across all metrics, achieving an accuracy of $88.9\%$, an F1-score of $88.9\%$, and an MCC of $0.78$. Notably, it narrows the gap to human expert performance by over $60\%$, relative to rule-based approaches in terms of MCC.
+
+We further analyze performance across two major biological domains in Table~\ref{tab:domain_results}. 
+
+\begin{table}[ht]
+    \centering
+    \caption{\textsc{LLM-Verify}: Domain-wise performance breakdown on metabolic vs.\ cellular models (test set).}
+    \label{tab:domain_results}
+    \begin{tabular}{lcccc}
+        \toprule
+         Domain      & Accuracy (\%)   & Precision (\%)   & Recall (\%)   & F1-score (\%)\\
+         \midrule
+         Metabolic   & $90.4~\pm~1.0$   & $91.3~\pm~1.2$   & $89.7~\pm~1.3$   & $90.5~\pm~1.1$\\
+         Cellular    & $87.3~\pm~1.4$   & $88.4~\pm~1.5$   & $86.6~\pm~1.4$   & $87.4~\pm~1.3$\\
+         Overall     & $88.9~\pm~1.2$   & $89.7~\pm~1.3$   & $88.2~\pm~1.2$   & $88.9~\pm~1.2$\\
+         \bottomrule
+    \end{tabular}
+\end{table}
+
+Results indicate that our system generalizes robustly across different modeling paradigms, with slightly higher accuracy for metabolic models ($90.4\%$) compared to cellular models ($87.3\%$). This suggests that the domain-specific prompt engineering successfully mitigates variability in terminology and data reporting styles.
+
+\vspace*{0mm}
+{\noindent}\textit{\textbf{Takeaway:}} Our automated approach substantially improves upon traditional baselines in text-based scientific model validation, approaching expert-level reliability while maintaining generalizability across biological domains.
+
+\subsection{Ablation Studies}
+
+To isolate the impact of key components in our methodology, we conducted targeted ablation studies:
+
+\vspace*{-0mm}
+{\noindent}\textbf{\emph{i) Effect of Verification Heuristics:}} Removing the specialized verification heuristics from our prompts led to a notable drop in F1-score from $88.9$\% to $82.7$\%, highlighting their critical role in grounding LLM reasoning in scientific context.
+
+\vspace*{-0mm}
+{\noindent}\textbf{\emph{ii) Prompt Engineering Strategies:}} When replacing our domain-adapted prompts with generic instructions, accuracy declined from $88.9$\% to $84.5$\%. Precision was most affected (dropping by nearly $5$\%), indicating that tailored prompts improve discrimination between nuanced scientific claims.
+
+\vspace*{-0mm}
+{\noindent}\textbf{\emph{iii) Model Scale Impact:}} Substituting GPT-4 with GPT-3 resulted in an average decrease of $6$\% in MCC (from $0.78$ to $0 .72$), demonstrating that larger LLMs better capture subtle semantic relationships crucial for scientific verification.
+
+\vspace*{-0mm}
+{\noindent}\textit{\textbf{Takeaway:}} Both domain-specific prompt engineering and verification heuristics are essential for high-fidelity scientific validation using LLMs; reducing model scale or omitting these components significantly impairs performance.
+
+\vspace*{-0mm}
+Overall, these results underscore the importance of integrating tailored heuristics and prompts within large language models for robust automated validation of computational biology models against empirical evidence.

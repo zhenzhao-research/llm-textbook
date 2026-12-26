@@ -1,0 +1,25 @@
+\section{Introduction}
+
+Social and economic policies profoundly influence the trajectories of societies, shaping outcomes ranging from income distribution to public health and educational attainment. The anticipation and evaluation of policy impacts are central to decision-making in government, academia, and industry. Traditionally, policy analysis has relied on econometric models, system dynamics, and agent-based simulations to forecast long-term consequences \cite{tesfatsion2006agent,kulkarni2020policy}. While these methods offer valuable quantitative insights, they often struggle with representing complex causal interactions, adapting to novel contexts, and communicating results in an interpretable manner. The rapid advancement of artificial intelligence (AI), particularly large language models (LLMs) and multi-agent systems, presents new opportunities for enhancing policy simulation by integrating reasoning, adaptability, and transparency.
+
+Recent years have witnessed increased interest in leveraging LLMs for social science research \cite{argyle2023out}, scenario generation \cite{jin2023agent}, and supporting decision-making processes \cite{gilpin2018explaining}. LLMs excel at synthesizing information, generating plausible narratives, and extracting causal relationships from unstructured data. Meanwhile, agent-based modeling (ABM) offers a granular approach to simulating heterogeneous actors whose interactions give rise to emergent phenomena \cite{bonabeau2002agent}. Despite their complementary strengths, existing approaches rarely integrate LLM reasoning with ABM frameworks for policy forecasting. Furthermore, there is a lack of standardized benchmarks for evaluating the accuracy of AI-driven policy simulations and limited attention to interpretability—both critical for adoption in public decision-making.
+
+A major challenge in policy simulation is balancing predictive power with transparency. Black-box AI models may achieve impressive performance but often fail to provide explanations that policymakers and stakeholders can trust or act upon \cite{rudin2019stop}. Without interpretable causal narratives connecting policy interventions to predicted outcomes, the practical utility of such systems remains constrained. Moreover, the absence of rigorous benchmarks impedes comparative evaluation and progress in the field.
+
+\textbf{Our work addresses these gaps by introducing a novel framework that synergizes LLM-based reasoning with agent-based modeling for social policy simulation and economic forecasting.} Our system enables the simulation of diverse policies over extended temporal horizons while generating interpretable causal explanations for observed outcomes. To promote rigor and transparency, we contribute a benchmark dataset for assessing the accuracy of policy simulations across scenarios. By focusing on explainability and standardized evaluation, our framework advances the responsible use of AI in public sector decision-making.
+
+\subsection*{Overview of Our Approach}
+
+The proposed AI-Guided Social Policy Simulation framework operates in three stages: (1) encoding policy scenarios using LLMs capable of extracting relevant variables and constructing plausible agent behaviors; (2) executing agent-based simulations to model interactions over time; (3) synthesizing causal narratives that elucidate how specific interventions drive macroeconomic or social trends. This integration enables both quantitative forecasting and qualitative explanation, facilitating stakeholder engagement and evidence-based policymaking.
+
+\subsection*{Contributions}
+
+Our main contributions are as follows:
+\begin{itemize}
+    \item We propose a novel hybrid framework that combines large language model reasoning with agent-based modeling to simulate the long-term impact of social and economic policies.
+    \item We introduce an interpretable causal narrative generation mechanism that explains how policy interventions lead to predicted outcomes within simulated environments.
+    \item We construct and release a benchmark dataset for evaluating the accuracy of AI-driven policy simulations across diverse scenarios.
+    \item We provide a transparent methodology for integrating AI into public decision-making processes, emphasizing interpretability and accountability.
+\end{itemize}
+
+Through these contributions, we seek to advance the state-of-the-art in AI-guided policy simulation by fostering accurate prediction, rigorous evaluation, and actionable transparency.

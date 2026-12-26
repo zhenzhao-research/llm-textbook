@@ -1,0 +1,61 @@
+
+\section{Methodology}
+
+In this section, we present the technical approach underpinning our \emph{AI-Driven Financial Risk Analysis and Decision Explanation Framework}. Our methodology is designed to leverage the complementary strengths of Large Language Models (LLMs) and graph-based learning methods to achieve accurate financial risk detection and provide interpretable, audit-friendly explanations for detected anomalies. We describe the architecture, data processing pipeline, model integration strategy, explanation generation techniques, and the construction of a novel reasoning dataset for evaluation.
+
+\subsection{Overview}
+
+The proposed framework consists of three main components: (1) a graph neural network (GNN) module for structured transaction analysis, (2) an LLM-based reasoning and explanation engine, and (3) an explanation alignment and auditability module. The system operates in two stages: first, it detects anomalous or high-risk transactions using relational patterns learned from transactional graphs; second, it generates human-interpretable explanations for its decisions using prompt-driven LLM inference guided by extracted graph features. This hybrid architecture is specifically tailored to address transparency and explainability challenges prevalent in financial AI applications.
+
+\subsection{Graph Learning for Transaction Analysis}
+
+Financial transactions are naturally represented as graphs, where nodes correspond to entities (e.g., accounts, individuals, organizations) and edges represent transactional relationships. To capture complex interdependencies and uncover subtle patterns indicative of risk or fraud, we employ a Graph Neural Network (GNN) architecture. Specifically, we utilize a variant of the Graph Attention Network (GAT)~\cite{velickovic2018graph} to encode node features and aggregate context from neighboring nodes via learnable attention weights.
+
+Given a transaction graph $\mathcal{G} = (\mathcal{V}, \mathcal{E})$, where $\mathcal{V}$ denotes the set of entities and $\mathcal{E}$ the set of transactions, each node $v \in \mathcal{V}$ is associated with feature vector $\mathbf{x}_v$ comprising both static attributes (e.g., account type, historical statistics) and dynamic transaction descriptors. Edge features encapsulate transactional metadata such as amount, timestamp, type, and frequency.
+
+The GNN is trained to produce node embeddings $\mathbf{h}_v$ that capture local and global relational structures relevant for risk assessment. An anomaly scoring head is attached atop the GNN encoder; it outputs a risk score $s_v$ for each entity or transaction based on learned representations. The scoring function is supervised using labeled instances from our curated financial risk dataset (see Section~\ref{sec:dataset}), optimizing for accurate identification of known risky or fraudulent activities.
+
+\subsection{LLM-Based Reasoning and Explanation Generation}
+
+To provide transparent explanations for detected risks, we integrate a pre-trained LLM (such as GPT-4 or Llama 2) fine-tuned on financial reasoning tasks. The LLM operates in two modes: factual reasoning based on structured graph-derived features, and natural language generation tailored for interpretability.
+
+For each flagged transaction or entity with elevated risk score $s_v$, we extract relevant subgraph context---including neighboring nodes, edge attributes, temporal patterns, and supporting evidence---and format these into structured prompts fed to the LLM. The prompt template encodes:
+
+\begin{itemize}
+    \item A summary of the detected anomaly/risk.
+    \item Key contributing factors derived from graph analysis.
+    \item Historical precedents or similar cases from training data.
+    \item Any regulatory or business rules implicated in the decision.
+\end{itemize}
+
+The LLM synthesizes this information to generate detailed explanations that articulate both the underlying reasoning process and specific evidence supporting the risk assessment. To ensure faithfulness to model internals and prevent hallucinations, we constrain LLM output via a retrieval-augmented generation scheme~\cite{lewis2020retrieval}, grounding explanations in verifiable data extracted from the GNN's intermediate computations.
+
+\subsection{Explanation Alignment and Auditability}
+
+Recognizing the importance of auditability in financial domains, our framework incorporates an explanation alignment module that cross-verifies generated explanations against formal decision logs produced by the GNN. Each explanation is parsed into semantic components---risk factor enumeration, causal chains, rule application---which are matched against corresponding model outputs. Discrepancies trigger re-generation requests or manual review flags.
+
+To facilitate downstream auditing and compliance checks, all explanations are stored alongside provenance metadata detailing input features, model versions, prompt configurations, and supporting evidence paths. This design ensures that every automated decision can be traced back through both symbolic reasoning steps and raw data inputs.
+
+\subsection{Interpretable Reasoning Dataset Construction}
+\label{sec:dataset}
+
+As part of this research contribution, we introduce a novel interpretable reasoning dataset tailored for financial risk analysis. The dataset comprises annotated transaction graphs sampled from real-world banking records (subject to anonymization), synthetic scenarios crafted to stress-test model explainability under edge cases (e.g., circular transfers, shell companies), and expert-curated rationales linking risk labels to actionable evidence.
+
+Each instance in the dataset includes:
+
+\begin{itemize}
+    \item Graph structure with node/edge features.
+    \item Ground-truth risk annotation.
+    \item Human-written explanation describing why the instance is risky or benign.
+    \item Mapping between evidence subgraphs and explanation sentences.
+\end{itemize}
+
+This dataset serves dual purposes: supervising the explanation generation component during model training/fine-tuning; and providing a benchmark for quantitative evaluation of explanation quality via metrics such as fidelity~\cite{jacovi2021formalizing}, completeness, and human-interpretability scores from expert raters.
+
+\subsection{Implementation Details}
+
+Our framework is implemented using PyTorch Geometric~\cite{fey2019fast} for GNN modules and Hugging Face Transformers~\cite{wolf2020transformers} for LLM integration. Training proceeds in alternating phases: first optimizing graph-based risk detection via supervised learning; then fine-tuning LLMs on paired graph-feature/explanation instances using reinforcement learning from human feedback (RLHF)~\cite{christiano2017deep}. Hyperparameters are selected via grid search on held-out validation sets.
+
+All experiments are conducted on NVIDIA A100 GPUs with mixed-precision training enabled. For reproducibility, code and datasets will be released upon publication subject to institutional approval.
+
+

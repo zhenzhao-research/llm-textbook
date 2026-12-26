@@ -1,0 +1,72 @@
+
+\section{Methodology}
+
+In this section, we present the methodology employed to systematically understand and defend against model extraction attacks targeting Large Language Model (LLM) APIs. Our approach comprises three primary components: (1) a comprehensive characterization of extraction strategies through empirical measurement, (2) the development of detection mechanisms leveraging entropy profiling and query fingerprinting, and (3) the implementation of an auditing tool for defensive monitoring of API traffic. The following subsections detail each component.
+
+\subsection{Overview}
+
+The overarching goal of our study is twofold: to elucidate the techniques adversaries use to reconstruct LLM behaviors via API queries, and to develop robust countermeasures for identifying and mitigating such extraction attempts. To this end, we design a benchmark suite encompassing representative extraction strategies, simulate adversarial interactions with commercial LLM APIs, and analyze the resulting data to identify distinctive patterns associated with model extraction. Building on these insights, we propose detection algorithms grounded in information-theoretic measures and behavioral fingerprinting, culminating in a practical auditing framework suitable for deployment by API providers.
+
+\subsection{Benchmarking Extraction Strategies}
+
+We begin by constructing a benchmark of model extraction strategies based on prior literature and novel attack variants. This benchmark includes but is not limited to:
+
+\begin{itemize}
+    \item \textbf{Random Sampling Attacks}: Adversaries submit randomly generated prompts to elicit generic model responses.
+    \item \textbf{Adaptive Querying}: Attackers iteratively refine queries based on previous outputs to maximize information gain about the target model's parameters or decision boundaries.
+    \item \textbf{Prompt Injection}: Crafted prompts are used to trigger specific behaviors or extract latent knowledge from the model.
+    \item \textbf{Semantic Probing}: Queries are designed to explore semantic consistency and linguistic capabilities across diverse topics.
+\end{itemize}
+
+To operationalize these strategies, we implement automated agents that interact with publicly accessible LLM APIs (e.g., OpenAI GPT-3/4, Anthropic Claude). Each agent logs queries and corresponding responses over multiple sessions, varying parameters such as temperature, prompt complexity, and topic domain. This dataset forms the basis for subsequent analysis.
+
+\subsection{Measurement Framework}
+
+Our measurement framework consists of both quantitative and qualitative analyses:
+
+\begin{enumerate}
+    \item \textbf{Data Collection}: We collect API query-response pairs under controlled conditions for each extraction strategy. For ethical considerations, all experiments comply with terms of service and rate limits; no proprietary data or confidential user information is solicited.
+    \item \textbf{Ground Truth Establishment}: To evaluate extraction fidelity, we compare reconstructed model behaviors against reference models trained on similar corpora (where available), measuring output similarity using metrics such as BLEU score, perplexity, and semantic alignment.
+    \item \textbf{Traffic Profiling}: We simulate benign usage scenarios (e.g., standard question answering, conversational agents) alongside adversarial probing. This allows us to distinguish extraction attempts from legitimate queries based on statistical properties.
+\end{enumerate}
+
+\subsection{Entropy Profiling for Detection}
+
+One core hypothesis is that model extraction attacks induce distinctive patterns in API traffic, particularly in terms of output entropy. We define response entropy as follows:
+
+\begin{equation}
+H(y|x) = -\sum_{i} P(y_i|x) \log P(y_i|x)
+\end{equation}
+
+where $y$ denotes the model output given input $x$, and $P(y_i|x)$ is the probability assigned to token $y_i$ in the output sequence. Extraction agents typically seek diverse or edge-case responses to maximize coverage of model behavior; thus, sequences of queries exhibiting abnormal entropy distributions may indicate suspicious activity.
+
+We profile response entropy across query sessions using sliding window statistics and compare them against baseline distributions derived from benign usage. Anomaly detection techniques (e.g., Z-score thresholding, clustering-based outlier analysis) are applied to flag sessions with statistically significant deviations.
+
+\subsection{Query Fingerprinting}
+
+Complementary to entropy profiling, we introduce query fingerprinting as a mechanism for identifying adversarial querying patterns. Each incoming query is embedded into a high-dimensional feature space capturing syntactic structure (e.g., length, complexity), semantic content (e.g., topic distribution via LDA), and interaction history (e.g., prompt-response correlation).
+
+We employ unsupervised clustering (DBSCAN, hierarchical agglomerative clustering) to group queries by similarity. Clusters exhibiting characteristics consistent with known extraction strategies—such as systematic coverage of topic space or incremental prompt variation—are flagged for further inspection.
+
+Additionally, we construct temporal fingerprints by analyzing inter-query intervals and burstiness. Extraction attacks often manifest as rapid-fire sequences or periodic probing distinct from organic user behavior.
+
+\subsection{Auditing Tool Implementation}
+
+To operationalize our detection methods, we develop a modular auditing tool capable of real-time monitoring of API traffic. The tool integrates entropy profiling and query fingerprinting modules with configurable thresholds for alert generation. Key features include:
+
+\begin{itemize}
+    \item \textbf{Session Tracking}: Aggregates queries by session/user identifier to enable longitudinal analysis.
+    \item \textbf{Real-time Entropy Monitoring}: Computes rolling entropy statistics for incoming responses.
+    \item \textbf{Fingerprint Database}: Maintains historical fingerprints for cross-session comparison.
+    \item \textbf{Visualization Dashboard}: Provides actionable insights through visual summaries of detected anomalies.
+\end{itemize}
+
+The tool is evaluated on our collected dataset encompassing both benign and adversarial traffic. Performance metrics include true positive rate (detection accuracy), false positive rate (benign misclassification), latency overhead, and scalability under realistic load conditions.
+
+\subsection{Ethical Considerations}
+
+All experimental procedures are conducted in accordance with institutional review guidelines. Data collection strictly avoids interaction with non-consenting users or proprietary endpoints. Where relevant, simulated attacks are performed on test accounts provisioned solely for research purposes.
+
+\subsection{Summary}
+
+Through rigorous benchmarking, measurement-driven analysis, and technical innovation in detection algorithms, our methodology provides a comprehensive framework for understanding and defending against model extraction attacks on LLM APIs. The integration of entropy profiling and query fingerprinting establishes a principled foundation for real-world defensive auditing.

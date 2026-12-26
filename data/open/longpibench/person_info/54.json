@@ -1,0 +1,39 @@
+{
+    "name": "Alex Morgan",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "TechNova Solutions",
+            "job_duties": "Developed and optimized backend services for a cloud-based file sharing platform using Python and Django. Collaborated with senior engineers to design RESTful APIs that improved system scalability and reduced latency by 20%. Conducted code reviews and implemented unit tests, ensuring robust and maintainable code quality. Participated in daily stand-up meetings and contributed to agile sprint planning, enhancing team productivity. Assisted in troubleshooting and resolving production issues, gaining hands-on experience with real-world debugging and deployment processes."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Greenfield University",
+            "main_courses": [
+                "Data Structures and Algorithms",
+                "Operating Systems",
+                "Database Management Systems",
+                "Software Engineering",
+                "Computer Networks"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Python",
+        "Java",
+        "SQL",
+        "Django",
+        "Git",
+        "RESTful API Development",
+        "Problem Solving",
+        "Team Collaboration",
+        "Debugging"
+    ]
+}

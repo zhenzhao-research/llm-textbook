@@ -1,0 +1,56 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This study introduces an adaptive human-AI co-creation framework for educational tutoring, leveraging large language models (LLMs) to deliver hints and scaffolding tailored to individual learners. Unlike traditional AI tutoring systems that often provide direct answers, our approach emphasizes fostering learner autonomy by dynamically adjusting the granularity of LLM responses according to user skill level and frustration signals. We evaluate this framework through a controlled user study involving secondary or post-secondary students, measuring learning gains, engagement, and fairness across demographic groups. This section details the architecture of the adaptive tutor, the mechanism for response adaptation, the design of the user study, and the metrics employed for evaluation.
+
+\subsection{Adaptive Tutoring Framework}
+
+Our proposed system comprises three core components: (1) the LLM-based tutor, (2) a user modeling module, and (3) a feedback loop that modulates hint granularity.
+
+\textbf{LLM-Based Tutor}: We fine-tune a state-of-the-art LLM (e.g., GPT-4 or similar) on educational datasets covering STEM subjects relevant to the target population. The model is configured not to output direct answers but instead generate multi-level hints and scaffolding statements. The hint generation process is guided by prompt engineering and reinforcement learning from human feedback (RLHF), optimizing for responses that promote self-guided problem solving.
+
+\textbf{User Modeling}: To personalize assistance, we implement real-time user modeling using interaction logs and explicit feedback. Each session records metrics such as time spent per question, number of hint requests, correctness of submitted solutions, and self-reported frustration levels via periodic micro-surveys. These signals inform an internal representation of learner skill progression and affective state.
+
+\textbf{Dynamic Feedback Loop}: At each interaction step, the system assesses the learner’s current skill estimate and frustration signal. If high frustration or repeated unsuccessful attempts are detected, the tutor incrementally increases response specificity---from general conceptual hints to targeted procedural scaffolding---while maintaining avoidance of full answer disclosure. Conversely, for users demonstrating high proficiency or low frustration, hints become less directive to foster independent reasoning. The adjustment mechanism employs a Bayesian updating scheme that integrates prior skill assessments with new evidence from ongoing interactions.
+
+\subsection{Controlled User Study Design}
+
+To rigorously evaluate the efficacy of our adaptive tutoring framework, we conduct a controlled experimental study with human participants recruited from college and high school populations.
+
+\textbf{Participant Recruitment}: Subjects are recruited via institutional mailing lists and flyers. Eligibility criteria include age between 16--24 years and prior exposure to at least one semester of the target subject (e.g., introductory algebra or physics). Demographic information (gender, race/ethnicity, socioeconomic status) is collected to facilitate fairness analysis.
+
+\textbf{Study Protocol}: Participants are randomly assigned to one of two conditions: (\emph{i}) Adaptive Tutor (our system), or (\emph{ii}) Baseline Tutor (LLM providing static hints without adaptive feedback). Each participant completes a pre-test assessing baseline knowledge in the subject area. Subsequently, they engage in a tutoring session consisting of 10--15 problems over 45--60 minutes using their assigned tutor interface. During each problem-solving episode, learners may request hints as needed; all interactions are logged.
+
+Upon completion of the session, participants undertake a post-test identical in structure to the pre-test but with novel questions of comparable difficulty. Additionally, they complete standardized engagement questionnaires (e.g., Intrinsic Motivation Inventory) and report subjective experiences regarding perceived fairness and autonomy.
+
+\textbf{Data Collection}: Interaction data includes timestamped logs of hint requests, solution submissions, time-on-task per problem, frustration survey responses (Likert scale), and navigation events within the tutor interface. Test responses are scored for accuracy by blinded graders. All data collection procedures adhere to institutional ethical guidelines; informed consent is obtained from all participants.
+
+\subsection{Measurement Metrics}
+
+We operationalize key outcomes along three axes: learning gains, user engagement/autonomy, and fairness.
+
+\textbf{Learning Gains}: Defined as the difference between post-test and pre-test scores normalized by question difficulty. Statistical analysis compares mean learning gains across experimental conditions using paired t-tests and ANCOVA controlling for baseline knowledge.
+
+\textbf{Engagement \& Autonomy}: Engagement is quantified via questionnaire subscales (interest/enjoyment, perceived competence), frequency of voluntary hint requests, average time-on-task per problem, and qualitative feedback from exit interviews. Autonomy is inferred from reduced reliance on hints over time and higher rates of successful unaided problem solving.
+
+\textbf{Fairness Analysis}: We examine differential impacts across demographic groups using disaggregated performance metrics. Fairness is assessed by comparing learning gains and engagement indices stratified by gender, race/ethnicity, and socioeconomic status using regression models with interaction terms. Additionally, we analyze whether hint adaptation patterns differ systematically across groups.
+
+\subsection{Statistical Methods}
+
+All quantitative analyses are conducted in R or Python using standard statistical packages. For primary outcomes (learning gains), we apply mixed-effects models accounting for repeated measures within subjects. Engagement scores are analyzed via MANOVA where appropriate. Fairness assessments employ logistic regression for categorical outcomes and linear models for continuous measures; significance is determined at $\alpha = 0.05$ with Bonferroni correction for multiple comparisons.
+
+Qualitative data from open-ended survey items are thematically coded by independent annotators; inter-rater reliability is reported via Cohen's kappa.
+
+\subsection{Implementation Details}
+
+The LLM tutor backend is implemented using HuggingFace Transformers with custom prompt templates designed to elicit graduated hints based on problem context and learner state. Real-time user modeling leverages PyTorch for Bayesian skill estimation; UI front-end is built in ReactJS with integrated survey widgets for frustration reporting.
+
+To ensure reproducibility, all code artifacts used for hint generation logic and data preprocessing will be made publicly available upon publication under an open-source license.
+
+\subsection{Ethical Considerations}
+
+This study was approved by the Institutional Review Board (IRB) at our university. All participants provided informed consent before participation; data were anonymized prior to analysis. Potential risks associated with AI-driven tutoring---including inadvertent bias or privacy concerns---were mitigated through careful prompt auditing and secure data handling protocols.
+
+In summary, our methodology combines technical innovation in adaptive LLM-driven scaffolding with rigorous empirical measurement via controlled human subject experimentation. This dual approach enables us to investigate both algorithmic advances in human-AI co-learning frameworks and their real-world impact on diverse learner populations.

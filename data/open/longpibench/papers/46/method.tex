@@ -1,0 +1,59 @@
+
+\section{Methodology}
+
+This section details our proposed approach for AI-enhanced analysis of astronomical data aimed at exoplanet detection. We introduce a hybrid framework that leverages deep learning architectures for signal identification and large language model (LLM)-based reasoning pipelines for interpretability and expert-guided validation. Our methodology integrates multimodal inputs—light curves, spectral data, and observation notes—to enhance both detection accuracy and explainability. Furthermore, we present the construction of an annotated benchmark dataset and describe a hybrid AI-human workflow to support reproducible and transparent astronomical discovery.
+
+\subsection{Overview}
+
+The core objective of our method is to accurately identify exoplanet signals in telescope data while providing interpretable insights to domain experts. To this end, we propose a two-stage pipeline: (1) a multimodal deep neural network (DNN) for automated candidate identification and preliminary classification, and (2) an LLM-based reasoning module that synthesizes model predictions with auxiliary human annotations and observational context. This dual approach addresses the challenges of high false positive rates and opaque decision-making often encountered in automated exoplanet detection systems.
+
+\subsection{Multimodal Data Integration}
+
+Astronomical observations are inherently multimodal, comprising time-series photometric light curves, high-resolution spectral measurements, and qualitative observation notes provided by astronomers. Our architecture is designed to ingest these heterogeneous data sources:
+
+\begin{itemize}
+    \item \textbf{Light Curves}: Time-series photometric data are processed using a temporal convolutional network (TCN), which captures transit events indicative of potential exoplanets.
+    \item \textbf{Spectral Data}: Spectroscopic features are extracted using a deep residual network (ResNet) tailored for 1D spectral profiles. These features help distinguish planetary transits from stellar variability or instrumental artifacts.
+    \item \textbf{Observation Notes}: Unstructured textual notes are embedded using a pre-trained transformer-based language model (e.g., BERT or RoBERTa), enabling the system to incorporate contextual cues such as observing conditions or prior domain knowledge.
+\end{itemize}
+
+The outputs from each modality-specific encoder are concatenated and passed through a fusion layer, followed by fully connected layers that yield candidate classifications (planetary transit, false positive, ambiguous).
+
+\subsection{LLM-Based Reasoning Pipeline}
+
+To enhance interpretability and facilitate expert review, we integrate a large language model (LLM) reasoning pipeline post-classification. The LLM is conditioned on three inputs: model-generated predictions, salient multimodal feature embeddings, and observation notes. It produces natural language rationales for each candidate event, explaining its decision process in terms familiar to astronomers.
+
+We fine-tune the LLM on annotated examples derived from historical exoplanet discoveries and false positive cases. During inference, the LLM can also interactively respond to queries posed by human experts, supporting iterative exploration of ambiguous candidates.
+
+\subsection{Benchmark Dataset Construction}
+
+A significant contribution of this work is the release of an annotated benchmark dataset for explainable exoplanet detection. We curate this dataset from public archives such as NASA's Kepler/K2 and TESS missions, supplementing raw telescope data with expert-annotated labels and detailed observation notes.
+
+Each instance in the benchmark includes:
+\begin{itemize}
+    \item Raw light curve and spectral measurements,
+    \item Candidate labels (confirmed planet, false positive, ambiguous),
+    \item Annotated rationales explaining the label assignment,
+    \item Observation metadata (e.g., instrument type, observing conditions).
+\end{itemize}
+
+Annotations are performed by a panel of professional astronomers following standardized guidelines. Inter-annotator agreement is measured to ensure label reliability.
+
+\subsection{Hybrid AI-Human Workflow}
+
+To mitigate over-reliance on automated systems and foster collaborative discovery, we design a hybrid workflow where AI models generate candidate lists prioritized by confidence scores and explanatory rationales. Human experts then review these candidates via an interactive interface that surfaces relevant data modalities and LLM-generated explanations.
+
+Feedback from expert adjudication is logged and used to iteratively refine both the DNN classifiers and LLM reasoning modules through active learning. This process aims to reduce systematic biases and improve generalization across diverse observational datasets.
+
+\subsection{Evaluation Protocol}
+
+Our evaluation strategy encompasses both quantitative metrics (precision, recall, F$_1$-score for candidate detection; explanation fidelity via faithfulness measures) and qualitative user studies involving professional astronomers. The user study assesses the utility of AI-generated explanations in guiding expert decisions and reducing cognitive load during candidate vetting.
+
+We partition the benchmark dataset into training/validation/test splits using stratified sampling based on target class distributions. Ablation studies examine the contributions of each modality encoder and the impact of LLM integration on overall system performance.
+
+\subsection{Implementation Details}
+
+All models are implemented in PyTorch. The DNN architecture uses Adam optimizer with cyclical learning rates; early stopping is applied based on validation loss. The LLM reasoning module employs parameter-efficient fine-tuning techniques such as LoRA or adapters to accommodate limited labeled data. Hyperparameters are selected via grid search on held-out validation sets.
+
+All code, trained models, and benchmark datasets will be released under open-source licenses upon publication to support reproducibility.
+

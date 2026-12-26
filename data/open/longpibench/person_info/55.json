@@ -1,0 +1,58 @@
+{
+    "name": "Johanna M\u00fcller",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Intern, Molecular Biology Research",
+            "organization": "Max Planck Institute for Molecular Genetics",
+            "job_duties": "Assisted in designing and conducting experiments focused on gene expression in Drosophila melanogaster. Performed DNA extraction, PCR amplification, and gel electrophoresis under supervision. Analyzed experimental data using statistical software and contributed to weekly lab meetings by presenting findings. Collaborated with senior researchers to optimize protocols for RNA isolation, improving yield by 15%. Prepared comprehensive reports summarizing experimental results and suggested potential directions for further research."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Intern, Plant Biotechnology",
+            "organization": "Bayer AG, Crop Science Division",
+            "job_duties": "Supported the development of genetically modified crops resistant to fungal pathogens. Conducted routine tissue culture techniques including sterilization, propagation, and regeneration of plant samples. Monitored growth conditions and recorded phenotypic changes in test plants. Participated in team meetings to discuss project progress and troubleshoot experimental challenges. Assisted with the documentation required for regulatory compliance and contributed to the drafting of internal technical manuals."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Intern, Microbiology Laboratory",
+            "organization": "Charit\u00e9 \u2013 Universit\u00e4tsmedizin Berlin",
+            "job_duties": "Worked on analyzing bacterial samples collected from clinical environments to identify antibiotic resistance patterns. Performed microbial culturing, Gram staining, and biochemical tests as part of daily laboratory tasks. Helped maintain accurate records of all sample analyses and ensured adherence to safety protocols. Assisted with the calibration and maintenance of laboratory equipment such as spectrophotometers and incubators. Presented summary reports of findings to the lab supervisor and participated in interdepartmental seminars discussing recent advances in microbiology."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2022,
+            "degree": "B.Sc. in Biology",
+            "institution": "Freie Universit\u00e4t Berlin",
+            "main_courses": [
+                "Molecular Genetics",
+                "Cell Biology",
+                "Biochemistry",
+                "Microbiology",
+                "Bioinformatics"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Analysis of Gene Expression Variability in Drosophila under Environmental Stress",
+            "venue": "Journal of Experimental Biology"
+        }
+    ],
+    "skills": [
+        "PCR amplification",
+        "Gel electrophoresis",
+        "Statistical data analysis (R, SPSS)",
+        "Tissue culture techniques",
+        "Scientific report writing",
+        "Team collaboration",
+        "Bioinformatics tools (BLAST, ClustalW)",
+        "Laboratory safety procedures"
+    ]
+}

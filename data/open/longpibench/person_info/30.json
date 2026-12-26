@@ -1,0 +1,48 @@
+{
+    "name": "Lukas Schneider",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Mathematics Intern",
+            "organization": "Fraunhofer Institute for Industrial Mathematics",
+            "job_duties": "Assisted senior researchers in developing mathematical models for industrial optimization problems. Conducted data analysis and preprocessing using Python and MATLAB to support simulation tasks. Collaborated with a small team to investigate the application of linear algebra in manufacturing processes. Prepared detailed reports summarizing findings and presented results during weekly team meetings. Developed and tested algorithms for improving computational efficiency in numerical simulations."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2020,
+            "end_year": 2023,
+            "degree": "B.Sc. in Mathematics",
+            "institution": "Technische Universit\u00e4t M\u00fcnchen",
+            "main_courses": [
+                "Linear Algebra",
+                "Calculus and Analysis",
+                "Probability Theory",
+                "Numerical Methods",
+                "Discrete Mathematics"
+            ]
+        },
+        {
+            "start_year": 2012,
+            "end_year": 2020,
+            "degree": "Abitur",
+            "institution": "Gymnasium am Tegernsee",
+            "main_courses": [
+                "Advanced Mathematics",
+                "Physics",
+                "Chemistry",
+                "German Literature"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Mathematical Modeling",
+        "Python Programming",
+        "MATLAB",
+        "Statistical Analysis",
+        "Team Collaboration",
+        "Technical Writing"
+    ]
+}

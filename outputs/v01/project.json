@@ -1,0 +1,87 @@
+{
+  "volume": 1,
+  "name": "mini-GPT 端到端项目",
+  "seed": 42,
+  "summary": {
+    "bpe_vocab": 300,
+    "compression_ratio": 1.6577777777777778,
+    "best_ngram_valid_ppl": 1.9479757099093813,
+    "minigpt_final_valid_ppl": 5.442371050934222,
+    "minigpt_final_valid_loss": 1.6942148208618164,
+    "ppl_gain_vs_ngram": -3.4943953410248403,
+    "n_params": 1149440,
+    "checkpoint_params": 1149440,
+    "checkpoint_reload_ok": true,
+    "decoding_strategies": [
+      "greedy",
+      "beam",
+      "temperature_1.3",
+      "top_k_8",
+      "top_p_0.9",
+      "greedy_no_eos",
+      "greedy_rep_1.2_no_eos"
+    ],
+    "max_repeat_3gram_rate": 0.27485380116959063
+  },
+  "rubric": {
+    "checks": [
+      {
+        "id": "R1",
+        "criterion": "BPE 可逆、无 OOV 且压缩率与词表规模匹配",
+        "passed": true,
+        "detail": "词表 300（目标 300）、压缩率 1.658 bytes/token、roundtrip=1.000、OOV=0.000。",
+        "evidence": [
+          "outputs/v01/ch02.json#metrics.scan"
+        ]
+      },
+      {
+        "id": "R2",
+        "criterion": "注意力/注意力缩放梯度检验与 RoPE 性质通过",
+        "passed": true,
+        "detail": "gradcheck 相对误差 1.60e-10；score_std 未缩放/缩放 25.44/3.18；RoPE 相对误差 1.78e-15、范数误差 0.00e+00。",
+        "evidence": [
+          "outputs/v01/ch03.json#metrics.gradcheck_passed",
+          "outputs/v01/ch04.json#metrics.rope_relative_max_abs_error"
+        ]
+      },
+      {
+        "id": "R3",
+        "criterion": "参数量账（公式 vs 实际）与激活估算边界清晰",
+        "passed": true,
+        "detail": "实际参数 1,177,728 与公式一致；激活估算 6.95 MB vs 实际 8.14 MB（比值 0.854），差值来自框架保存张量与生命周期假设。",
+        "evidence": [
+          "outputs/v01/ch05.json#metrics.parameters",
+          "outputs/v01/ch05.json#metrics.activation_memory"
+        ]
+      },
+      {
+        "id": "R4",
+        "criterion": "训练有真实 loss 下降、checkpoint 可重载且参数/步数与 JSON 一致",
+        "passed": true,
+        "detail": "valid loss 6.727→1.694（PPL 5.44），下降 5.033；checkpoint 重载误差 0.0e+00；独立读取 checkpoint 参数 1,149,440。",
+        "evidence": [
+          "outputs/v01/ch06.json#metrics.training",
+          "outputs/checkpoints/v01_ch06_minigpt.pt"
+        ]
+      },
+      {
+        "id": "R5",
+        "criterion": "解码策略对照包含重复率退化与惩罚修复，报告外推边界",
+        "passed": true,
+        "detail": "无 EOS 的 greedy 生成 24 token 时 3-gram 重复率 0.275，加 repetition_penalty=1.2 后降为 0.000；所有策略均记录样例与耗时，说明小语料/短训练下结论不能外推为大模型质量。",
+        "evidence": [
+          "outputs/v01/ch07.json#metrics.aggregated"
+        ]
+      }
+    ],
+    "n_checks": 5,
+    "n_passed": 5,
+    "score": 1.0,
+    "all_passed": true
+  },
+  "artifacts": [
+    "outputs/v01/project/report.md",
+    "outputs/v01/project/overview.svg"
+  ],
+  "runtime_sec": 0.203
+}

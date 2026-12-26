@@ -1,0 +1,232 @@
+{
+  "chapter": "5.2",
+  "lab": "lab_speculative_decoding",
+  "seed": 42,
+  "config": {
+    "vocab": 8,
+    "draft_cost": 0.15,
+    "verify_cost": 1.0,
+    "m_values": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "gaps": {
+      "close": 0.9,
+      "medium": 0.65,
+      "far": 0.35
+    }
+  },
+  "metrics": {
+    "grid": [
+      {
+        "gap": "close",
+        "blend": 0.9,
+        "m": 1,
+        "single_token_accept": 0.9630248621106148,
+        "full_chain_accept": 0.9630248621106148,
+        "expected_tokens": 1.9630248621106148,
+        "theoretical_speedup": 1.706978140965752,
+        "simulated_tokens_per_round": 1.9642857142857142,
+        "simulated_speedup": 1.7080745341614907,
+        "empirical_accept_rate": 0.9642857142857143
+      },
+      {
+        "gap": "close",
+        "blend": 0.9,
+        "m": 2,
+        "single_token_accept": 0.9630248621106148,
+        "full_chain_accept": 0.9274168850431685,
+        "expected_tokens": 2.8904417471537833,
+        "theoretical_speedup": 2.223416728579833,
+        "simulated_tokens_per_round": 2.894285714285714,
+        "simulated_speedup": 2.226373626373626,
+        "empirical_accept_rate": 0.9471428571428572
+      },
+      {
+        "gap": "close",
+        "blend": 0.9,
+        "m": 4,
+        "single_token_accept": 0.9630248621106148,
+        "full_chain_accept": 0.8601020786631738,
+        "expected_tokens": 4.643669343654711,
+        "theoretical_speedup": 2.9022933397841943,
+        "simulated_tokens_per_round": 4.638571428571429,
+        "simulated_speedup": 2.899107142857143,
+        "empirical_accept_rate": 0.9096428571428572
+      },
+      {
+        "gap": "close",
+        "blend": 0.9,
+        "m": 8,
+        "single_token_accept": 0.9630248621106148,
+        "full_chain_accept": 0.7397755857207124,
+        "expected_tokens": 7.77759692009341,
+        "theoretical_speedup": 3.5352713273151863,
+        "simulated_tokens_per_round": 7.77,
+        "simulated_speedup": 3.5318181818181813,
+        "empirical_accept_rate": 0.84625
+      },
+      {
+        "gap": "medium",
+        "blend": 0.65,
+        "m": 1,
+        "single_token_accept": 0.8705872371792793,
+        "full_chain_accept": 0.8705872371792793,
+        "expected_tokens": 1.8705872371792793,
+        "theoretical_speedup": 1.6265975975471996,
+        "simulated_tokens_per_round": 1.86,
+        "simulated_speedup": 1.6173913043478263,
+        "empirical_accept_rate": 0.86
+      },
+      {
+        "gap": "medium",
+        "blend": 0.65,
+        "m": 2,
+        "single_token_accept": 0.8705872371792793,
+        "full_chain_accept": 0.7579221375394507,
+        "expected_tokens": 2.62850937471873,
+        "theoretical_speedup": 2.021930288245177,
+        "simulated_tokens_per_round": 2.592857142857143,
+        "simulated_speedup": 1.9945054945054945,
+        "empirical_accept_rate": 0.7964285714285714
+      },
+      {
+        "gap": "medium",
+        "blend": 0.65,
+        "m": 4,
+        "single_token_accept": 0.8705872371792793,
+        "full_chain_accept": 0.5744459665723701,
+        "expected_tokens": 3.862792681008584,
+        "theoretical_speedup": 2.414245425630365,
+        "simulated_tokens_per_round": 3.9014285714285712,
+        "simulated_speedup": 2.438392857142857,
+        "empirical_accept_rate": 0.7253571428571428
+      },
+      {
+        "gap": "medium",
+        "blend": 0.65,
+        "m": 8,
+        "single_token_accept": 0.8705872371792793,
+        "full_chain_accept": 0.32998816851126456,
+        "expected_tokens": 5.507312389746867,
+        "theoretical_speedup": 2.503323813521303,
+        "simulated_tokens_per_round": 5.39,
+        "simulated_speedup": 2.4499999999999997,
+        "empirical_accept_rate": 0.54875
+      },
+      {
+        "gap": "far",
+        "blend": 0.35,
+        "m": 1,
+        "single_token_accept": 0.7596620544791222,
+        "full_chain_accept": 0.7596620544791222,
+        "expected_tokens": 1.7596620544791222,
+        "theoretical_speedup": 1.5301409169383673,
+        "simulated_tokens_per_round": 1.7385714285714287,
+        "simulated_speedup": 1.511801242236025,
+        "empirical_accept_rate": 0.7385714285714285
+      },
+      {
+        "gap": "far",
+        "blend": 0.35,
+        "m": 2,
+        "single_token_accept": 0.7596620544791222,
+        "full_chain_accept": 0.5770864370154407,
+        "expected_tokens": 2.336748491494563,
+        "theoretical_speedup": 1.7974988396112022,
+        "simulated_tokens_per_round": 2.3257142857142856,
+        "simulated_speedup": 1.7890109890109889,
+        "empirical_accept_rate": 0.6628571428571428
+      },
+      {
+        "gap": "far",
+        "blend": 0.35,
+        "m": 4,
+        "single_token_accept": 0.7596620544791222,
+        "full_chain_accept": 0.3330287557871763,
+        "expected_tokens": 3.1081679156369253,
+        "theoretical_speedup": 1.9426049472730782,
+        "simulated_tokens_per_round": 3.1714285714285713,
+        "simulated_speedup": 1.982142857142857,
+        "empirical_accept_rate": 0.5428571428571428
+      },
+      {
+        "gap": "far",
+        "blend": 0.35,
+        "m": 8,
+        "single_token_accept": 0.7596620544791222,
+        "full_chain_accept": 0.1109081521811547,
+        "expected_tokens": 3.810248453571935,
+        "theoretical_speedup": 1.7319311152599703,
+        "simulated_tokens_per_round": 3.8114285714285714,
+        "simulated_speedup": 1.7324675324675323,
+        "empirical_accept_rate": 0.3514285714285714
+      }
+    ],
+    "best": {
+      "gap": "close",
+      "blend": 0.9,
+      "m": 8,
+      "single_token_accept": 0.9630248621106148,
+      "full_chain_accept": 0.7397755857207124,
+      "expected_tokens": 7.77759692009341,
+      "theoretical_speedup": 3.5352713273151863,
+      "simulated_tokens_per_round": 7.77,
+      "simulated_speedup": 3.5318181818181813,
+      "empirical_accept_rate": 0.84625
+    },
+    "distribution_tv_distance": 0.011177915148437023,
+    "empirical_distribution": [
+      0.3630000054836273,
+      0.24033333361148834,
+      0.14866666495800018,
+      0.09466666728258133,
+      0.06316666305065155,
+      0.04183333367109299,
+      0.02916666679084301,
+      0.019166667014360428
+    ],
+    "teacher_distribution": [
+      0.35858941078186035,
+      0.24036964774131775,
+      0.14579156041145325,
+      0.09772700816392899,
+      0.059274427592754364,
+      0.04391157254576683,
+      0.032530494034290314,
+      0.021805841475725174
+    ]
+  },
+  "assertions": [
+    {
+      "name": "distribution_preserved",
+      "expected": "TV distance < 0.05",
+      "actual": "0.0112",
+      "passed": true
+    },
+    {
+      "name": "close_draft_beats_baseline",
+      "expected": "m=4 speedup > 1.2",
+      "actual": "2.899",
+      "passed": true
+    },
+    {
+      "name": "far_draft_slower_than_close",
+      "expected": "far m=4 < close m=4",
+      "actual": "1.982 < 2.899",
+      "passed": true
+    },
+    {
+      "name": "long_draft_can_fall_below_best",
+      "expected": "min m=8 speedup < best speedup",
+      "actual": "1.732 < 3.532",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.552,
+  "figures": [
+    "plots/v05_ch02_speculative.svg"
+  ]
+}

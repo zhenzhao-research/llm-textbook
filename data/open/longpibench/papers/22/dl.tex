@@ -1,0 +1,30 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+Our investigation into \textit{LLM Knowledge Decay Over Time} provides several important insights into the temporal robustness of large language models (LLMs). By constructing a longitudinal, time-stamped benchmark spanning multiple domains, we systematically quantified how factual accuracy in LLM outputs degrades as their training data becomes increasingly outdated. The empirical results consistently demonstrate that, while LLMs exhibit impressive generalization capabilities, their factual correctness diminishes with the age of their knowledge base, particularly for domains characterized by rapid change such as politics, technology, and current events.
+
+A key takeaway from our study is the non-uniform nature of knowledge decay. Some domains (e.g., mathematics or classical literature) show remarkable stability over time, whereas others exhibit pronounced degradation. This highlights the importance of domain-aware evaluation when deploying LLMs in real-world applications where up-to-date information is critical. Furthermore, our findings underscore the necessity for transparent reporting of model training cut-off dates and encourage users to exercise caution when querying LLMs about recent facts.
+
+The evaluation framework and dataset introduced in this work fill an important methodological gap for assessing temporal robustness. Our approach enables researchers and practitioners to systematically track performance decay and compare mitigation strategies. In particular, our experiments with online updating and retrieval-augmented generation reveal that both approaches can substantially reduce staleness-related errors. Retrieval augmentation, especially when leveraging dynamic external knowledge sources, proved effective in bridging the gap between static model knowledge and evolving world facts. However, its efficacy depends on the quality and coverage of external resources.
+
+These findings have broader implications for model deployment and maintenance strategies. Periodic retraining or fine-tuning remains a costly but effective solution; however, retrieval-based augmentation offers a scalable alternative for many use cases. Our benchmark thus serves as a testbed for future research on continual learning, efficient updating, and hybrid architectures combining parametric memory with non-parametric retrieval.
+
+\subsection{Limitations}
+
+Despite its contributions, our study has several limitations that warrant consideration. First, while our benchmark spans multiple domains and years, it may not capture all nuances of knowledge evolution or rare events that can disproportionately impact certain applications. The selection of questions relies on publicly available sources and human curation; as such, there may be biases in topic coverage or phrasing that affect generalizability.
+
+Second, our analysis focuses primarily on factual correctness rather than other dimensions of model utility such as reasoning ability or linguistic fluency. Temporal robustness in these aspects remains an open question. Moreover, our evaluation considers only English-language content; extending this work to multilingual settings would be valuable given global deployment scenarios.
+
+Third, mitigation strategies explored herein are not exhaustive. For instance, online updating was implemented using periodic fine-tuning on new data slices; alternative approaches such as incremental learning algorithms or more sophisticated memory mechanisms were not evaluated due to computational constraints. Similarly, retrieval augmentation depends heavily on the underlying document corpus; incomplete or noisy external resources can introduce new failure modes not captured in our analysis.
+
+Finally, the dynamics of knowledge decay may differ across model architectures and scales. While we include representative LLMs in our experiments, the rapid pace of model development means that newer architectures (e.g., those employing tool use or agentic behaviors) could exhibit different patterns of staleness and adaptation.
+
+\subsection{Future Directions}
+
+Building upon this work, several avenues merit further exploration. First, expanding the benchmark to cover additional languages and modalities (e.g., images or code) would enhance its applicability. Second, investigating continual learning methods that enable models to update knowledge without catastrophic forgetting represents a promising direction for maintaining temporal relevance at scale.
+
+Third, deeper analysis of interaction effects between retrieval-augmented generation and model pretraining could yield insights into optimal hybridization strategies. Finally, establishing standardized protocols for reporting model recency and benchmarking temporal robustness will be crucial for fostering transparency and trust in LLM deployments.
+
+In summary, our study highlights both the challenges posed by knowledge decay in LLMs and the opportunities for innovation in mitigating staleness. We hope that our benchmark and framework will spur continued research toward temporally robust language models capable of reliably reflecting an ever-changing world.

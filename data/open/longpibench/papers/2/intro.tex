@@ -1,0 +1,36 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have recently achieved remarkable success across a wide range of natural language understanding and generation tasks, including open-domain dialogue, question answering, summarization, and more. Their growing capabilities have catalyzed interest in deploying these models in socially critical domains such as mental health support, education, customer service, and personal assistance \citep{openai2023gpt4, bommasani2021opportunities}. In these contexts, the ability of an AI system to understand and respond to human emotions---demonstrating empathy, maintaining appropriate tone, and providing supportive responses---is essential not only for user satisfaction but also for ethical and safe interactions \citep{caliskan2022aiethics, sharma2020computational}. However, despite the increasing sophistication of LLMs in handling factual knowledge and reasoning tasks, their proficiency in emotional alignment remains underexplored and inadequately measured.
+
+\subsection{Background and Motivation}
+
+AI systems are progressively being integrated into emotionally sensitive settings where human well-being is at stake. For instance, conversational agents are being trialed as digital therapists or peer supporters \citep{fitzpatrick2017delivering}, tutors for vulnerable populations \citep{holstein2020student}, or companions for the elderly \citep{moyle2019social}. In these scenarios, it is crucial that AI responses go beyond mere informativeness; they must exhibit empathy, adapt their tone according to conversational context, and offer genuine support aligned with users' emotional states. Recent studies highlight that misaligned or insensitive AI responses can exacerbate user distress or erode trust \citep{wolf2017we}, raising significant concerns about the deployment of LLMs in high-stakes social environments.
+
+While there has been progress in emotion recognition and sentiment analysis within NLP \citep{poria2017review}, most existing benchmarks focus on single-turn utterances or simplified classification tasks. These do not adequately capture the complexities of multi-turn emotional dialogues where empathy must be sustained over several exchanges. Moreover, current evaluation protocols for LLM dialogue systems predominantly measure factual accuracy, coherence, or fluency \citep{adiwardana2020towards}, neglecting nuanced dimensions such as emotional supportiveness and tone consistency.
+
+A small body of recent work has begun to address emotion-aware AI dialogue. For example, datasets such as EmpatheticDialogues \citep{rashkin2019empathetic} provide annotated conversations for emotion categories. However, these resources often lack fine-grained labels for specific attributes like empathy intensity, tone maintenance over multiple turns, or the helpfulness of responses. Furthermore, systematic benchmarking frameworks for evaluating and improving ``AI empathy''---that is, the capacity of LLMs to align with human emotional needs---remain nascent.
+
+\subsection{Identified Gap}
+
+The gap in the current literature can be summarized as follows: there is a lack of comprehensive benchmarks and standardized evaluation frameworks specifically designed to quantify emotional alignment in LLMs during multi-turn dialogues. Existing datasets are either too coarse-grained or limited to single-turn exchanges; they do not capture the dynamic interplay between empathy, tone consistency, and practical support across extended conversations. Additionally, there is insufficient exploration of training strategies (e.g., fine-tuning or reinforcement learning) tailored to enhance emotion-aware response generation in LLMs. This deficit hinders progress toward developing AI systems that are both socially aligned and ethically deployable in sensitive domains.
+
+\subsection{Our Approach}
+
+To address this critical gap, we propose a new benchmark for evaluating emotional understanding and alignment in large language models. Our benchmark comprises multi-turn emotional support dialogues annotated for three core dimensions: (1) empathy---the degree to which responses reflect understanding of the user's emotions; (2) tone consistency---the ability to maintain an appropriate conversational style throughout interactions; and (3) helpfulness---the extent to which responses provide actionable or emotionally supportive guidance.
+
+In addition to introducing this dataset, we present a quantitative evaluation framework that enables systematic measurement of LLM performance along these axes. We further investigate training strategies such as supervised fine-tuning and reinforcement learning from human feedback (RLHF) to improve emotion-aware response generation. Our approach advances the field by offering both resources and methods for benchmarking ``AI empathy,'' paving the way toward safer and more socially responsible AI-human interactions.
+
+\subsection{Contributions}
+
+Our work makes several key contributions:
+
+\begin{itemize}
+    \item We introduce a novel benchmark dataset comprising multi-turn emotional support dialogues with fine-grained annotations for empathy, tone consistency, and helpfulness.
+    \item We propose a quantitative evaluation framework that systematically measures LLMs' emotional alignment across diverse conversational scenarios.
+    \item We explore advanced training methodologies (including fine-tuning and RLHF) aimed at enhancing emotion-aware response quality in LLMs.
+    \item We provide empirical analyses demonstrating the strengths and limitations of current LLMs with respect to emotional understanding and social alignment.
+    \item Our research offers actionable insights into ethical deployment considerations for AI systems in mental health support, education, and other high-impact domains.
+\end{itemize}
+
+By addressing fundamental challenges in measuring and improving AI empathy, our study contributes essential resources to the community while advancing discourse on AI ethics and social safety.

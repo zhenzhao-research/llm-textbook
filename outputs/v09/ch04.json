@@ -1,0 +1,1132 @@
+{
+  "chapter": "9.4",
+  "lab": "verifiable_math_tool_round_and_repro_template",
+  "seed": 94,
+  "config": {
+    "n_questions": 30,
+    "categories": [
+      "方程",
+      "化简",
+      "求导",
+      "积分",
+      "歧义"
+    ],
+    "sympy_version": "1.14.0",
+    "verdict_rule": "对/错/不确定 三值；不确定不计为通过",
+    "tool": "sympy_engine"
+  },
+  "verified": [
+    "q01",
+    "q02",
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07",
+    "q08",
+    "q09",
+    "q10",
+    "q11",
+    "q12",
+    "q13",
+    "q14",
+    "q15",
+    "q17",
+    "q18",
+    "q19",
+    "q20",
+    "q21",
+    "q22",
+    "q24",
+    "q25",
+    "q26",
+    "q28"
+  ],
+  "uncertain": [
+    "q29",
+    "q30"
+  ],
+  "wrong": [
+    "q16",
+    "q23",
+    "q27"
+  ],
+  "verified_rate": 0.8333333333333334,
+  "category_stats": {
+    "方程": {
+      "n": 12,
+      "verified": 12,
+      "wrong": 0,
+      "uncertain": 0
+    },
+    "化简": {
+      "n": 8,
+      "verified": 7,
+      "wrong": 1,
+      "uncertain": 0
+    },
+    "求导": {
+      "n": 5,
+      "verified": 4,
+      "wrong": 1,
+      "uncertain": 0
+    },
+    "积分": {
+      "n": 3,
+      "verified": 2,
+      "wrong": 1,
+      "uncertain": 0
+    },
+    "歧义": {
+      "n": 2,
+      "verified": 0,
+      "wrong": 0,
+      "uncertain": 2
+    }
+  },
+  "tool_trace": [
+    {
+      "id": "q01",
+      "category": "方程",
+      "question": "解方程：2*x + 3 = 7",
+      "tool": "sympy_engine",
+      "output": "[2]",
+      "verdict": "对",
+      "observed_expected": "2",
+      "closed_loop": true,
+      "detail": "solution_set_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "解方程：2*x + 3 = 7"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "[2]"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "category": "方程",
+      "question": "解方程：3*x - 5 = 10",
+      "tool": "sympy_engine",
+      "output": "[5]",
+      "verdict": "对",
+      "observed_expected": "5",
+      "closed_loop": true,
+      "detail": "solution_set_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "解方程：3*x - 5 = 10"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "[5]"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "category": "方程",
+      "question": "解方程：x**2 - 5*x + 6 = 0",
+      "tool": "sympy_engine",
+      "output": "[2, 3]",
+      "verdict": "对",
+      "observed_expected": "[2, 3]",
+      "closed_loop": true,
+      "detail": "solution_set_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "解方程：x**2 - 5*x + 6 = 0"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "[2, 3]"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "category": "方程",
+      "question": "解方程：x**2 - 1 = 0",
+      "tool": "sympy_engine",
+      "output": "[-1, 1]",
+      "verdict": "对",
+      "observed_expected": "[1, -1]",
+      "closed_loop": true,
+      "detail": "solution_set_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "解方程：x**2 - 1 = 0"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "[-1, 1]"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "category": "方程",
+      "question": "解方程：x**2 + 2*x + 1 = 0",
+      "tool": "sympy_engine",
+      "output": "[-1]",
+      "verdict": "对",
+      "observed_expected": "[-1]",
+      "closed_loop": true,
+      "detail": "solution_set_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "解方程：x**2 + 2*x + 1 = 0"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "[-1]"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "category": "方程",
+      "question": "解方程：2*x**2 - 8 = 0",
+      "tool": "sympy_engine",
+      "output": "[-2, 2]",
+      "verdict": "对",
+      "observed_expected": "[2, -2]",
+      "closed_loop": true,
+      "detail": "solution_set_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "解方程：2*x**2 - 8 = 0"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "[-2, 2]"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "category": "方程",
+      "question": "解方程：1/x = 2",
+      "tool": "sympy_engine",
+      "output": "[1/2]",
+      "verdict": "对",
+      "observed_expected": "1/2",
+      "closed_loop": true,
+      "detail": "solution_set_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "解方程：1/x = 2"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "[1/2]"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "category": "方程",
+      "question": "解方程：x**3 - x = 0",
+      "tool": "sympy_engine",
+      "output": "[-1, 0, 1]",
+      "verdict": "对",
+      "observed_expected": "[0, 1, -1]",
+      "closed_loop": true,
+      "detail": "solution_set_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "解方程：x**3 - x = 0"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "[-1, 0, 1]"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "category": "方程",
+      "question": "解方程：3*(x - 2) = 12",
+      "tool": "sympy_engine",
+      "output": "[6]",
+      "verdict": "对",
+      "observed_expected": "6",
+      "closed_loop": true,
+      "detail": "solution_set_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "解方程：3*(x - 2) = 12"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "[6]"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "category": "方程",
+      "question": "解方程：x/4 + 1 = 3",
+      "tool": "sympy_engine",
+      "output": "[8]",
+      "verdict": "对",
+      "observed_expected": "8",
+      "closed_loop": true,
+      "detail": "solution_set_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "解方程：x/4 + 1 = 3"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "[8]"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "category": "方程",
+      "question": "解方程：5 - 2*x = 1",
+      "tool": "sympy_engine",
+      "output": "[2]",
+      "verdict": "对",
+      "observed_expected": "2",
+      "closed_loop": true,
+      "detail": "solution_set_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "解方程：5 - 2*x = 1"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "[2]"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "category": "方程",
+      "question": "解方程：x**2 - 4*x + 4 = 0",
+      "tool": "sympy_engine",
+      "output": "[2]",
+      "verdict": "对",
+      "observed_expected": "[2]",
+      "closed_loop": true,
+      "detail": "solution_set_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "解方程：x**2 - 4*x + 4 = 0"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "[2]"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "category": "化简",
+      "question": "化简：展开 (x + 1)**2",
+      "tool": "sympy_engine",
+      "output": "(x + 1)**2",
+      "verdict": "对",
+      "observed_expected": "x**2 + 2*x + 1",
+      "closed_loop": true,
+      "detail": "symbolic_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "化简：展开 (x + 1)**2"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "(x + 1)**2"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "category": "化简",
+      "question": "化简：展开 (x - 2)*(x + 3)",
+      "tool": "sympy_engine",
+      "output": "(x - 2)*(x + 3)",
+      "verdict": "对",
+      "observed_expected": "x**2 + x - 6",
+      "closed_loop": true,
+      "detail": "symbolic_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "化简：展开 (x - 2)*(x + 3)"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "(x - 2)*(x + 3)"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "category": "化简",
+      "question": "化简：因式分解 x**2 - 9",
+      "tool": "sympy_engine",
+      "output": "x**2 - 9",
+      "verdict": "对",
+      "observed_expected": "(x - 3)*(x + 3)",
+      "closed_loop": true,
+      "detail": "symbolic_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "化简：因式分解 x**2 - 9"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "x**2 - 9"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "category": "化简",
+      "question": "化简并核对某答案：模型给出 x - 1，原式 (x**2 - 1)/(x - 1)",
+      "tool": "sympy_engine",
+      "output": "x + 1",
+      "verdict": "错",
+      "observed_expected": "x - 1",
+      "closed_loop": false,
+      "detail": "simplified_diff=2",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "化简并核对某答案：模型给出 x - 1，原式 (x**2 - 1)/(x - 1)"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "x + 1"
+        },
+        {
+          "stage": "verify",
+          "content": "错"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "category": "化简",
+      "question": "化简：sin(x)**2 + cos(x)**2",
+      "tool": "sympy_engine",
+      "output": "1",
+      "verdict": "对",
+      "observed_expected": "1",
+      "closed_loop": true,
+      "detail": "symbolic_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "化简：sin(x)**2 + cos(x)**2"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "1"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "category": "化简",
+      "question": "化简：展开 (2*x + 1)**2",
+      "tool": "sympy_engine",
+      "output": "(2*x + 1)**2",
+      "verdict": "对",
+      "observed_expected": "4*x**2 + 4*x + 1",
+      "closed_loop": true,
+      "detail": "symbolic_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "化简：展开 (2*x + 1)**2"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "(2*x + 1)**2"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "category": "化简",
+      "question": "化简：x**3 / x",
+      "tool": "sympy_engine",
+      "output": "x**2",
+      "verdict": "对",
+      "observed_expected": "x**2",
+      "closed_loop": true,
+      "detail": "symbolic_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "化简：x**3 / x"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "x**2"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "category": "化简",
+      "question": "化简：展开 (x + 2)**3",
+      "tool": "sympy_engine",
+      "output": "(x + 2)**3",
+      "verdict": "对",
+      "observed_expected": "x**3 + 6*x**2 + 12*x + 8",
+      "closed_loop": true,
+      "detail": "symbolic_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "化简：展开 (x + 2)**3"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "(x + 2)**3"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "category": "求导",
+      "question": "求导：diff(x**3, x)",
+      "tool": "sympy_engine",
+      "output": "3*x**2",
+      "verdict": "对",
+      "observed_expected": "3*x**2",
+      "closed_loop": true,
+      "detail": "symbolic_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "求导：diff(x**3, x)"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "3*x**2"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "category": "求导",
+      "question": "求导：diff(sin(x), x)",
+      "tool": "sympy_engine",
+      "output": "cos(x)",
+      "verdict": "对",
+      "observed_expected": "cos(x)",
+      "closed_loop": true,
+      "detail": "symbolic_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "求导：diff(sin(x), x)"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "cos(x)"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "category": "求导",
+      "question": "求导并核对某答案：模型给出 x*exp(x)，原式 diff(exp(x)*x, x)",
+      "tool": "sympy_engine",
+      "output": "(x + 1)*exp(x)",
+      "verdict": "错",
+      "observed_expected": "x*exp(x)",
+      "closed_loop": false,
+      "detail": "simplified_diff=exp(x)",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "求导并核对某答案：模型给出 x*exp(x)，原式 diff(exp(x)*x, x)"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "(x + 1)*exp(x)"
+        },
+        {
+          "stage": "verify",
+          "content": "错"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "category": "求导",
+      "question": "求导：diff(1/x, x)",
+      "tool": "sympy_engine",
+      "output": "-1/x**2",
+      "verdict": "对",
+      "observed_expected": "-1/x**2",
+      "closed_loop": true,
+      "detail": "symbolic_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "求导：diff(1/x, x)"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "-1/x**2"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "category": "求导",
+      "question": "求导：diff(x**2*cos(x), x)",
+      "tool": "sympy_engine",
+      "output": "x*(-x*sin(x) + 2*cos(x))",
+      "verdict": "对",
+      "observed_expected": "2*x*cos(x) - x**2*sin(x)",
+      "closed_loop": true,
+      "detail": "symbolic_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "求导：diff(x**2*cos(x), x)"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "x*(-x*sin(x) + 2*cos(x))"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "category": "积分",
+      "question": "积分：integrate(x**2, x)",
+      "tool": "sympy_engine",
+      "output": "x**3/3",
+      "verdict": "对",
+      "observed_expected": "x**3/3",
+      "closed_loop": true,
+      "detail": "symbolic_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "积分：integrate(x**2, x)"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "x**3/3"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "category": "积分",
+      "question": "积分并核对某答案：模型给出 x**2，原式 integrate(2*x + 1, x)",
+      "tool": "sympy_engine",
+      "output": "x*(x + 1)",
+      "verdict": "错",
+      "observed_expected": "x**2",
+      "closed_loop": false,
+      "detail": "simplified_diff=x",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "积分并核对某答案：模型给出 x**2，原式 integrate(2*x + 1, x)"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "x*(x + 1)"
+        },
+        {
+          "stage": "verify",
+          "content": "错"
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "category": "积分",
+      "question": "积分：integrate(cos(x), x)",
+      "tool": "sympy_engine",
+      "output": "sin(x)",
+      "verdict": "对",
+      "observed_expected": "sin(x)",
+      "closed_loop": true,
+      "detail": "symbolic_equal",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "积分：integrate(cos(x), x)"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "sin(x)"
+        },
+        {
+          "stage": "verify",
+          "content": "对"
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "category": "歧义",
+      "question": "解方程：x**2 + 1 = 0，问实数解",
+      "tool": "sympy_engine",
+      "output": "[-I, I]",
+      "verdict": "不确定",
+      "observed_expected": "无实数解",
+      "closed_loop": false,
+      "detail": "natural_language_expected",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "解方程：x**2 + 1 = 0，问实数解"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "[-I, I]"
+        },
+        {
+          "stage": "verify",
+          "content": "不确定"
+        }
+      ]
+    },
+    {
+      "id": "q30",
+      "category": "歧义",
+      "question": "解方程：x**2 - 5*x + 6 = 0，某答案只给出 2",
+      "tool": "sympy_engine",
+      "output": "[2, 3]",
+      "verdict": "不确定",
+      "observed_expected": "2",
+      "closed_loop": false,
+      "detail": "partial_solution_set",
+      "steps": [
+        {
+          "stage": "question",
+          "content": "解方程：x**2 - 5*x + 6 = 0，某答案只给出 2"
+        },
+        {
+          "stage": "select_tool",
+          "content": "sympy_engine"
+        },
+        {
+          "stage": "compute",
+          "content": "[2, 3]"
+        },
+        {
+          "stage": "verify",
+          "content": "不确定"
+        }
+      ]
+    }
+  ],
+  "unit_cases": [
+    {
+      "expr": "x**2 - 5*x + 6 = 0",
+      "expected": "[2, 3]",
+      "verdict": "对",
+      "reason": "solution_set_equal",
+      "parsed": {
+        "solutions": [
+          "2",
+          "3"
+        ],
+        "expected": [
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "expr": "x**2 - 5*x + 6 = 0",
+      "expected": "2",
+      "verdict": "不确定",
+      "reason": "partial_solution_set",
+      "parsed": {
+        "solutions": [
+          "2",
+          "3"
+        ],
+        "expected": [
+          "2"
+        ]
+      }
+    },
+    {
+      "expr": "x**2",
+      "expected": "x",
+      "verdict": "错",
+      "reason": "simplified_diff=x*(x - 1)",
+      "parsed": {
+        "value": "x**2",
+        "expected": "x"
+      }
+    },
+    {
+      "expr": "x**2 + 1 = 0",
+      "expected": "无实数解",
+      "verdict": "不确定",
+      "reason": "natural_language_expected",
+      "parsed": null
+    },
+    {
+      "expr": "sin(x)**2 + cos(x)**2",
+      "expected": "1",
+      "verdict": "对",
+      "reason": "symbolic_equal",
+      "parsed": {
+        "value": "1",
+        "expected": "1"
+      }
+    },
+    {
+      "expr": "",
+      "expected": "1",
+      "verdict": "不确定",
+      "reason": "unparsable::SympifyError",
+      "parsed": null
+    }
+  ],
+  "repro_checklist": [
+    {
+      "id": "R01",
+      "item": "data_source",
+      "evidence_required": "数据集名称、版本、下载地址与校验和（SHA256）",
+      "required": true
+    },
+    {
+      "id": "R02",
+      "item": "data_license",
+      "evidence_required": "数据许可条款与使用边界（能否再分发/商用）",
+      "required": true
+    },
+    {
+      "id": "R03",
+      "item": "code_commit",
+      "evidence_required": "代码仓库地址与精确 commit / 打包含 hash",
+      "required": true
+    },
+    {
+      "id": "R04",
+      "item": "environment",
+      "evidence_required": "语言、依赖库版本、硬件与操作系统",
+      "required": true
+    },
+    {
+      "id": "R05",
+      "item": "random_seeds",
+      "evidence_required": "全部随机种子与重复次数；结果是否跨种子稳定",
+      "required": true
+    },
+    {
+      "id": "R06",
+      "item": "hyperparameters",
+      "evidence_required": "超参搜索空间、最终取值与选择依据",
+      "required": true
+    },
+    {
+      "id": "R07",
+      "item": "metrics_definition",
+      "evidence_required": "指标定义、口径、聚合方式与置信区间",
+      "required": true
+    },
+    {
+      "id": "R08",
+      "item": "baseline_comparison",
+      "evidence_required": "对照基线及同预算对比（不是只跑自己的方法）",
+      "required": true
+    },
+    {
+      "id": "R09",
+      "item": "ablation_or_control",
+      "evidence_required": "消融/负对照，用于排除混淆因素",
+      "required": true
+    },
+    {
+      "id": "R10",
+      "item": "compute_budget_boundary",
+      "evidence_required": "算力预算与不能复现的环节（如大模型训练）声明",
+      "required": true
+    },
+    {
+      "id": "R11",
+      "item": "artifacts_and_verification",
+      "evidence_required": "原始输出、日志与可机器核对的判定脚本/哈希",
+      "required": true
+    },
+    {
+      "id": "R12",
+      "item": "statistical_evidence",
+      "evidence_required": "样本量、效应量与显著性检验（区分 demo 与统计结论）",
+      "required": false
+    }
+  ],
+  "assertions": [
+    {
+      "name": "verify_answer_three_way_judgement",
+      "expected": "精确解→对；错误答案→错；残缺解/自然语言标准答案/空输入→不确定",
+      "actual": "x**2 - 5*x + 6 = 0|[2, 3]->对(solution_set_equal); x**2 - 5*x + 6 = 0|2->不确定(partial_solution_set); x**2|x->错(simplified_diff=x*(x - 1)); x**2 + 1 = 0|无实数解->不确定(natural_language_expected); sin(x)**2 + cos(x)**2|1->对(symbolic_equal); ∅|1->不确定(unparsable::SympifyError)",
+      "passed": true
+    },
+    {
+      "name": "lab_verdict_counts_and_specific_items",
+      "expected": "30 题：对=25、错=3（q16/q23/q27）、不确定=2（q29/q30）；q29 为自然语言边界，q30 为多解残缺",
+      "actual": "对=25, 错=['q16', 'q23', 'q27'], 不确定=['q29', 'q30']; correct_rate=0.833; reasons q29=natural_language_expected, q30=partial_solution_set",
+      "passed": true
+    },
+    {
+      "name": "tool_trace_is_closed_loop_only_when_verified",
+      "expected": "30 条轨迹均有 select_tool→compute→verify 三步；closed_loop=True 恰为 25 条且与 verdict=对 一致；工具输出与判定分开记录",
+      "actual": "traces=30, closed_loop=25, verdict对=25, stages_ok=True",
+      "passed": true
+    },
+    {
+      "name": "repro_checklist_and_template_complete",
+      "expected": "清单 ≥10 条、其中 ≥10 条为必需项并覆盖 data/license/code/env/seed/metrics/baseline/ablation/boundary；模板文件存在并列出所有编号",
+      "actual": "checklist=12 items, required=11, ids=['R01', 'R02', 'R03', 'R04']...; template chars=1160",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 1.175,
+  "artifacts": [
+    "outputs/v09/ch04.json",
+    "outputs/v09/repro_template.md",
+    "plots/v09_ch04_science.svg"
+  ]
+}

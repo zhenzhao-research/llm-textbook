@@ -1,0 +1,31 @@
+
+\section{Related Work}
+
+The detection and mitigation of online misinformation have attracted considerable attention in recent years, driven by the proliferation of social media platforms and the rapid dissemination of false information. In this section, we review existing literature relevant to our proposed system across four key dimensions: (1) Misinformation Detection on Social Media, (2) Fact-Checking with Large Language Models, (3) Datasets for Misinformation Research, and (4) Evaluation Metrics for Truth Verification.
+
+\subsection{Misinformation Detection on Social Media}
+
+Early approaches to misinformation detection primarily relied on supervised machine learning models utilizing handcrafted features extracted from text, user profiles, and propagation patterns~\cite{castillo2011information,ruchansky2017csi}. Methods such as rumor detection~\cite{zubiaga2018detection} and fake news classification~\cite{shu2017fake} have leveraged linguistic cues, network structure, and temporal dynamics to identify suspicious content. More recently, deep learning models, including convolutional and recurrent neural networks~\cite{wang2017liar}, have improved performance by capturing complex semantic relationships within posts.
+
+However, these models often struggle with evolving narratives and adversarial adaptation in misinformation campaigns~\cite{vosoughi2018spread}. The emergence of transformer-based architectures has further advanced detection capabilities by enabling contextual understanding and transfer learning~\cite{zhang2021mining}. Despite these advances, real-time detection remains challenging due to the volume, velocity, and variety of social media data. Our work builds upon these foundations by incorporating adaptive reasoning mechanisms to address evolving misinformation narratives in real time.
+
+\subsection{Fact-Checking with Large Language Models}
+
+Automated fact-checking has progressed significantly with the advent of large language models (LLMs), such as GPT-3~\cite{brown2020language} and PaLM~\cite{chowdhery2022palm}, which demonstrate strong zero-shot and few-shot reasoning abilities. Prior studies have explored leveraging LLMs for claim verification~\cite{guo2022survey}, evidence retrieval~\cite{thorne2018fever}, and generating natural language explanations for fact-checking decisions~\cite{kotonya2020explainable}. Some works incorporate external knowledge bases or web search results to improve factual accuracy~\cite{nakamura2022rarr}.
+
+Despite promising results, challenges remain regarding hallucination, bias, and reliability when LLMs operate without sufficient grounding or context~\cite{lin2022truthfulqa}. Recent research has investigated prompt engineering, chain-of-thought reasoning~\cite{wei2022chain}, and retrieval-augmented generation to enhance factual consistency. Our system leverages LLM-based contextual verification not only for detecting misinformation but also for generating fact-checking explanations that adapt to new information and narrative shifts.
+
+\subsection{Datasets for Misinformation Research}
+
+A critical bottleneck in misinformation research is the availability of high-quality datasets that reflect real-world dynamics. Notable resources include LIAR~\cite{wang2017liar}, FEVER~\cite{thorne2018fever}, FakeNewsNet~\cite{shu2020fakenewsnet}, and PHEME~\cite{zubiaga2016pheme}, which provide labeled claims and associated evidence. While these datasets have enabled significant progress, most are static snapshots that do not capture the evolution of misinformation narratives over time or across different platforms.
+
+Recent efforts have sought to construct longitudinal datasets or simulate evolving rumors using synthetic data generation~\cite{kumar2021rumor}. However, there remains a gap in capturing adaptive adversarial behaviors and emerging topics in real time. Our contribution addresses this limitation by introducing a dataset specifically designed to reflect the dynamic nature of misinformation on social media streams.
+
+\subsection{Evaluation Metrics for Adaptive Truth Verification}
+
+Evaluating truth verification systems requires metrics that go beyond traditional accuracy or F1 scores. Existing works employ precision-recall curves for claim detection~\cite{shu2017fake}, evidence sufficiency metrics for fact-checking~\cite{kotonya2020explainable}, and robustness assessments under adversarial attacks~\cite{zhou2020survey}. Nevertheless, few metrics account for the adaptivity required to track evolving misinformation narratives or measure performance in continuously changing environments.
+
+Some recent research proposes calibration measures for uncertainty estimation in predictions~\cite{kuleshov2018accurate} or introduces temporal evaluation protocols for rumor resolution~\cite{ma2016detect}. Yet comprehensive benchmarks for adaptive truth verification remain scarce. In this work, we propose an evaluation metric tailored to assess both detection accuracy and adaptability as new misinformation emerges on social media platforms.
+
+\vspace{1em}
+In summary, while substantial progress has been made across detection algorithms, fact-checking methodologies, dataset construction, and evaluation frameworks, gaps remain in addressing real-time adaptivity to evolving online misinformation. Our research aims to bridge these gaps by integrating LLM-based reasoning with dynamic data collection and robust evaluation protocols.

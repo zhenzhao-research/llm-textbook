@@ -1,0 +1,61 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+Our proposed approach for AI-Guided Experimental Planning for Chemical Synthesis leverages large language models (LLMs) as intelligent assistants to recommend experimental sequences and reagent combinations. The method integrates textual synthesis reports with structured reaction databases, enabling the prediction of plausible reaction routes grounded in physical chemistry constraints. The system is designed to facilitate chemists in planning efficient and valid synthetic pathways, aiming to bridge the gap between unstructured literature knowledge and formalized chemical reaction data. This section details the architecture of our assistant, the integration strategy for heterogeneous data sources, grounding mechanisms, and the evaluation framework.
+
+\subsection{System Architecture}
+
+The core of our methodology is an LLM-based assistant fine-tuned for chemical synthesis tasks. The system architecture comprises three main components:
+
+\begin{enumerate}
+    \item \textbf{Input Processing}: The assistant ingests user queries specifying target compounds or desired transformations. It also accepts contextual information such as available reagents, laboratory constraints, and prior experimental results.
+    \item \textbf{Knowledge Integration}: Textual synthesis reports from literature are processed via natural language understanding modules, extracting key entities (e.g., reactants, conditions, yields) and mapping them to structured representations compatible with reaction databases such as Reaxys or USPTO.
+    \item \textbf{Recommendation Engine}: Using a combination of retrieval-augmented generation and constraint-aware reasoning, the LLM recommends experiment sequences and reagent combinations. Recommendations are grounded by enforcing physical chemistry constraints derived from domain knowledge and database validation.
+\end{enumerate}
+
+Figure~\ref{fig:architecture} illustrates the overall workflow of the system.
+
+\subsection{Data Sources}
+
+To support robust recommendation capabilities and benchmarking, we utilize two primary data sources:
+
+\begin{itemize}
+    \item \textbf{Textual Synthesis Reports}: A curated corpus of published synthetic procedures from journals and patents is collected. Reports are preprocessed using named entity recognition and relation extraction models tailored for chemical text.
+    \item \textbf{Structured Reaction Databases}: We integrate publicly available datasets such as USPTO reaction records, as well as proprietary databases where permissible. These datasets provide standardized reaction templates, reagent lists, and outcome annotations.
+\end{itemize}
+
+All data sources are harmonized using a schema alignment process to ensure consistent representation of reactions, reagents, conditions, and outcomes.
+
+\subsection{Grounding Strategies}
+
+A key contribution of our method is the grounding of LLM-generated recommendations in physical chemistry constraints. We employ two complementary strategies:
+
+\paragraph{Constraint Injection during Generation} Physical feasibility constraints---including atom conservation, thermodynamic plausibility (e.g., estimated Gibbs free energy changes), and compatibility of reagents---are encoded as soft or hard rules within the LLM decoding process. For soft constraints, we augment prompt engineering with explicit reminders about physical laws; for hard constraints, we post-process generated candidates to filter out infeasible options based on rule-based checks or cheminformatics toolkits (e.g., RDKit).
+
+\paragraph{Retrieval-Augmented Validation} For each recommended experiment sequence or reagent combination, the system retrieves analogous reactions from structured databases to validate plausibility. Cross-referencing with historical data helps identify potential failure modes (e.g., known incompatibilities or low-yield precedents) and ensures recommendations are consistent with established chemical knowledge.
+
+\subsection{Benchmarking Framework}
+
+To evaluate the effectiveness of AI-guided experiment planning, we introduce a novel benchmark suite consisting of two elements:
+
+\begin{enumerate}
+    \item \textbf{Synthetic Planning Tasks}: A set of planning tasks is constructed by selecting target molecules from diverse chemical classes (e.g., pharmaceuticals, materials). Each task includes constraints reflecting typical laboratory settings.
+    \item \textbf{Evaluation Metrics}: Success criteria include route plausibility (validated by expert chemists), novelty relative to known literature routes, physical feasibility scores (computed using cheminformatics simulations), and time-to-solution efficiency. Additionally, we measure coverage---the fraction of valid synthetic routes discovered---and precision---the fraction of recommended routes deemed feasible upon expert review.
+\end{enumerate}
+
+We conduct both automated evaluations using cheminformatics tools and human-in-the-loop studies involving practicing synthetic chemists who assess recommendation quality.
+
+\subsection{User Study Design}
+
+To assess real-world utility, we implement a user study with expert chemists recruited from academic and industrial laboratories. Participants are presented with synthetic planning scenarios generated by our system alongside baseline methods (e.g., rule-based planners or standard retrosynthesis software). For each scenario, users rate the relevance, feasibility, and innovativeness of recommended experiment plans on a Likert scale. Qualitative feedback regarding usability and trust in AI-generated suggestions is also solicited.
+
+The study protocol ensures anonymity and randomization of scenarios to minimize bias. Statistical analysis of user ratings is performed to compare our approach against baselines.
+
+\subsection{Implementation Details}
+
+The LLM foundation model is selected based on performance in preliminary chemical reasoning benchmarks; further fine-tuning is performed on domain-specific corpora. Data preprocessing pipelines utilize state-of-the-art NLP models for entity recognition in chemical text (e.g., ChemBERTa). Constraint checking modules leverage open-source cheminformatics libraries for structure validation and property estimation.
+
+All experiments are conducted on high-performance computing clusters equipped with GPUs suitable for large-scale model inference. Source code and benchmark datasets will be made publicly available upon publication to facilitate reproducibility.
+

@@ -1,0 +1,40 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have revolutionized the landscape of automated reasoning, data interpretation, and user interaction in recent years. Their impressive capabilities in natural language understanding and generation have led to rapid adoption across a variety of domains, including finance, healthcare, and scientific research. A particularly promising application is the deployment of LLM-driven assistants for data analytics tasks, where these models interpret charts, generate code-based queries, and derive actionable insights from complex datasets \cite{Brown2020GPT3, OpenAI2023GPT4}. As organizations increasingly rely on such systems to inform critical decisions, ensuring the reliability and factual correctness of their outputs becomes paramount.
+
+Despite their remarkable fluency and apparent expertise, LLMs are prone to a phenomenon known as \emph{hallucination}, wherein they produce outputs that are factually incorrect, logically inconsistent, or unsupported by the underlying data \cite{Ji2023SurveyHallucination}. Hallucinations in LLM-generated responses can manifest as misinterpretations of visualizations, erroneous statistical summaries, or invalid code snippets for querying data. In high-stakes environments such as financial analysis or clinical decision support, even subtle hallucinations can propagate significant risks, undermining trust in automated analytics solutions.
+
+\subsection{Background and Related Work}
+
+Recent research has highlighted several dimensions of hallucination in LLMs. In natural language generation tasks, hallucinations often take the form of fabricated facts or unsupported statements \cite{maynez2020faithfulness}. When applied to data analytics, hallucinations may also involve incorrect reasoning steps or failure to align with computed ground truth values. Prior works have explored mitigation strategies including post-hoc verification \cite{Zhang2023RetrievalAugmented}, prompt engineering \cite{Liu2023PromptEngineering}, and model fine-tuning with curated datasets \cite{Rae2021ScalingLanguageModels}. However, most existing approaches focus on general text generation or knowledge question answering rather than the unique challenges presented by chart interpretation and code-based data querying.
+
+A growing body of literature investigates LLM performance on tabular and visual data interpretation tasks \cite{Luo2023ChartQA, Cheng2022TabularLLMs}, revealing persistent gaps in factual consistency and reasoning soundness. While some studies propose benchmarks for measuring accuracy in these contexts, there remains a lack of comprehensive diagnostic frameworks tailored to identifying specific error types in LLM-driven data analysis. Furthermore, mechanisms for real-time verification against ground truth computations are underexplored---particularly those that can be integrated into practical assistant systems used by non-expert end-users.
+
+\subsection{Motivation and Gap Analysis}
+
+The adoption of LLMs for data analytics introduces unique challenges not adequately addressed by current research. Unlike open-domain question answering or conversational agents, analytics assistants must reason over structured information (e.g., tables, charts), generate executable code (e.g., SQL or Python queries), and synthesize insights grounded in precise computations. Hallucinations in this setting may arise from misinterpretation of chart semantics, failure to adhere to statistical principles, or generation of syntactically correct but semantically flawed code.
+
+Existing evaluation methods typically treat hallucination as a binary phenomenon---an output is either correct or incorrect. Such coarse-grained assessment fails to capture nuanced error categories that are critical for diagnosing model weaknesses in analytics workflows. Moreover, while retrieval-augmented generation has shown promise in knowledge-intensive tasks \cite{Lewis2020RetrievalAugmentedGeneration}, it does not directly address the need for cross-verification against computed results within interactive analysis sessions.
+
+There is thus a pressing need for frameworks that: (1) systematically diagnose hallucination modes specific to data analytics; (2) provide fine-grained measurement of factual consistency and reasoning soundness; and (3) enable automatic verification of LLM-generated outputs against ground truth derived from actual computations on underlying datasets.
+
+\subsection{Overview of Our Approach}
+
+In this work, we introduce a novel diagnostic and mitigation framework targeting hallucination in LLM-driven data analysis assistants. Our approach leverages a controlled dataset consisting of chart interpretations and code-based data queries representative of real-world analytics scenarios. By dissecting LLM outputs along multiple axes---factual consistency with ground truth computations, logical soundness of reasoning steps, and categorization of error types---we build a comprehensive profile of model reliability.
+
+Central to our method is a verification mechanism that cross-checks generated insights against computed results obtained directly from the data source. This mechanism operates at both the semantic level (e.g., verifying claims about trends depicted in charts) and the computational level (e.g., validating numerical answers produced by code). By integrating this verification layer into the interaction loop between user queries and model responses, we aim to proactively detect and mitigate hallucinations before they impact decision-making.
+
+Our framework is designed with extensibility in mind: it supports plug-and-play integration with various LLM architectures and can be adapted to diverse domains where reliable analytics are essential. Through extensive experimentation across finance, healthcare, and research datasets, we demonstrate substantial improvements in reliability metrics compared to baseline LLM systems.
+
+\subsection{Contributions}
+
+To summarize, our main contributions are:
+
+\begin{itemize}
+    \item We propose a comprehensive diagnostic framework for identifying hallucination modes specific to LLM-driven data analysis assistants operating on chart interpretations and code-based queries.
+    \item We introduce fine-grained metrics for measuring factual consistency and reasoning soundness of LLM outputs relative to computed ground truth.
+    \item We design an automatic verification mechanism that cross-checks model-generated insights against results obtained directly from underlying datasets.
+    \item We provide empirical evidence demonstrating improved reliability across multiple domains (finance, healthcare, research) through extensive benchmarking on controlled datasets.
+    \item We release resources including annotated benchmarks and implementation tools to facilitate further research into robust LLM-powered analytics systems.
+\end{itemize}

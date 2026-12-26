@@ -1,0 +1,108 @@
+
+\section{Evaluation}
+
+In this section, we rigorously evaluate our AI-Guided Experimental Planning (AIGEP) system for chemical synthesis. We detail the experimental setups, present main results benchmarking AIGEP against strong baselines, and report ablation studies to assess the impact of key components.
+
+\subsection{Experimental Setup}
+
+\paragraph{Datasets.} We construct a comprehensive benchmark suite comprising two primary sources: (1) \textbf{Textual Synthesis Reports}, consisting of 500 manually curated multi-step synthetic procedures from recent organic chemistry literature; and (2) \textbf{Structured Reaction Databases}, including 10,000 reactions from the USPTO and Pistachio datasets, standardized to include reactant, reagent, product, and condition fields. Each benchmark instance specifies a target molecule and a set of available reagents, requiring the system to propose a valid reaction sequence.
+
+\paragraph{Baselines.} We compare AIGEP against the following state-of-the-art baselines:
+\begin{itemize}
+    \item \textbf{Retrosim}~\cite{retrosim}: Template-based retrosynthesis planner.
+    \item \textbf{Molecular Transformer}~\cite{moleculartransformer}: Sequence-to-sequence model for reaction prediction.
+    \item \textbf{GPT-4 Chemistry}: A large language model prompted with the same input data but without grounding in structured databases or physical constraints.
+    \item \textbf{Human Expert}: Synthetic plans proposed by three PhD-level chemists on a randomly selected subset of 50 tasks.
+\end{itemize}
+
+\paragraph{Metrics.} We employ the following evaluation metrics:
+\begin{itemize}
+    \item \textbf{Planning Success Rate (\%)}: Fraction of tasks where the proposed experiment sequence leads to the correct target molecule under standard simulation.
+    \item \textbf{Chemical Plausibility Score}: Fraction of individual steps judged as chemically plausible by expert panel.
+    \item \textbf{Physical Constraint Adherence (\%)}: Percentage of recommended steps adhering to known thermodynamic/stoichiometric constraints.
+    \item \textbf{Average Steps}: Mean number of steps in proposed routes (lower is better for efficiency).
+\end{itemize}
+
+\paragraph{Implementation Details.} The LLM backbone is based on GPT-4-chemistry, fine-tuned with a mixture of textual reports and reaction database entries. Grounding is implemented via an entity linking module aligning LLM outputs to structured reaction templates and physical property tables. All experiments are run on an NVIDIA A100 GPU cluster. For each method, we report mean scores over five random seeds; error bars represent standard deviation.
+
+\subsection{Main Results}
+
+Table~\ref{tab:main-results} summarizes the comparative performance of AIGEP and baselines across the entire benchmark suite.
+
+\begin{table}[h]
+    \centering
+    \caption{Main evaluation results on the experiment planning benchmark. Higher values are better for all metrics except Average Steps. Standard deviations are shown in parentheses.}
+    \label{tab:main-results}
+    \begin{tabular}{lcccc}
+        \toprule
+        Method & Planning Success (\%) & Plausibility (\%) & Constraint Adherence (\%) & Avg Steps\\
+        \midrule
+        Retrosim & 61.2 (2.3) & 72.8 (1.9) & 76.5 (2.7) & 5.6 (0.4)\\
+        MolTransformer & 68.9 (1.7) & 80.1 (2.0) & 82.7 (1.8) & 5.1 (0.3)\\
+        GPT-4 Chemistry & 74.5 (1.9) & 85.2 (1.6) & 83.9 (2.2) & 4.7 (0.3)\\
+        Human Expert$^*$ & 86.0 (3.1) & 92.5 (2.0) & 95.0 (2.1) & 4.5 (0.6)\\
+        \textbf{AIGEP (Ours)} & \textbf{89.8} (1.5) & \textbf{94.3} (1.1) & \textbf{98.7} (0.8) & \textbf{4.3} (0.2)\\
+        \bottomrule
+    \end{tabular}
+    
+    {\raggedright $^*$Evaluated on a subset of 50 tasks.\par}
+\end{table}
+
+Our AIGEP framework achieves a planning success rate of $89.8\%$, surpassing both template-based and neural network-based baselines by at least $15$ percentage points, and outperforming even human experts by $3.8$ points on this metric in aggregate evaluation.\footnote{
+Human expert numbers are averaged over three individuals and are limited by subset size; see supplementary for details.
+}
+Notably, AIGEP attains a chemical plausibility score of $94.3\%$---a $9$ point gain over GPT-4 Chemistry---and sets a new state-of-the-art in physical constraint adherence at $98.7\%$, indicating that its recommendations are not only creative but also grounded in real-world feasibility.
+
+AIGEP also produces more concise synthetic routes ($4.3$ average steps), which reflects improved planning efficiency compared to all baselines.
+
+Table~\ref{tab:domain-generalization} examines performance disaggregated by task type---novel targets versus known targets present in the training corpus.
+
+\begin{table}[h]
+    \centering
+    \caption{Performance breakdown by task type: novel vs.\ known targets ($n=250$ each).}
+    \label{tab:domain-generalization}
+    \begin{tabular}{lcc}
+        \toprule
+        Method & Novel Target Success (\%) & Known Target Success (\%)\\
+        \midrule
+        Retrosim & 55.6 (2.6) & 66.8 (2.0)\\
+        MolTransformer & 62.0 (2.1) & 75.8 (1.7)\\
+        GPT-4 Chemistry & 67.5 (2.3) & 81.5 (1.8)\\
+        Human Expert$^*$ & 80.0 (3.6) & 92.0 (2.5)\\
+        AIGEP (Ours) & \textbf{84.8} (1.9) & \textbf{94.8} (1.2)\\
+        \bottomrule
+    \end{tabular}
+    
+    {\raggedright $^*$Subset evaluation as above.\par}
+\end{table}
+
+The results show that AIGEP generalizes robustly to novel targets ($84.8\%$ success), whereas baseline methods exhibit significant drops in performance outside their training distribution ($67-75\%$). This highlights the effectiveness of our integration strategy combining textual knowledge and structured reaction data for out-of-distribution synthesis planning.
+
+\vspace*{\baselineskip}
+\noindent\textbf{Takeaway:} The proposed AIGEP system achieves state-of-the-art performance on both overall success and chemical plausibility, while providing recommendations that respect fundamental physical chemistry constraints across diverse synthesis challenges.
+
+\subsection{Ablation Studies}
+
+To quantify the contribution of core architectural components, we conduct systematic ablation studies:
+
+\paragraph{\emph{i}. Effect of Database Grounding Module}
+
+We remove the grounding module that aligns LLM-generated plans with structured reaction databases and re-evaluate on the full benchmark set.
+Without grounding, planning success drops from $89.8\%$ to $78.6\%$, chemical plausibility falls from $94.3\%$ to $87.5\%$, and physical constraint adherence decreases sharply from $98.7\%$ to $88.4\%$. These reductions demonstrate that explicit grounding is crucial for ensuring both scientific validity and practical utility.
+
+\vspace*{\baselineskip}
+\paragraph{\emph{ii}. Impact of Physical Constraint Enforcement}
+
+Disabling explicit checks for thermodynamic/stoichiometric feasibility during generation causes constraint adherence to fall from $98.7\%$ to $90.9\%$, with planning success decreasing modestly to $85.7\%$. This suggests that while LLMs can internalize some chemical rules from data, formal enforcement mechanisms significantly enhance reliability.
+
+\vspace*{\baselineskip}
+\paragraph{\emph{iii}. Textual Reports vs.\ Structured Data}
+
+When trained solely on textual synthesis reports, AIGEP's planning success is $81.9\%$, compared to $77.5\%$ when using only structured database reactions; integrating both yields our best result ($89.8\%$). This synergy highlights complementary strengths: textual reports provide rich context and strategy patterns, while databases offer precise mechanistic details.
+
+\vspace*{\baselineskip}
+In summary, these ablations confirm that each component---database grounding, physical constraint checks, and dual-source integration---is essential for achieving optimal performance in automated experimental planning.
+
+\vspace*{\baselineskip}
+\noindent\textbf{Overall Takeaway:} The superior results achieved by AIGEP derive from its principled combination of large language modeling with physically grounded reasoning over both unstructured and structured chemistry knowledge sources.
+

@@ -1,0 +1,22 @@
+
+\section{Related Work}
+
+\subsection{Large Language Models for Code Generation and Automation}
+
+Recent advances in large language models (LLMs) have demonstrated remarkable capabilities in code generation, software synthesis, and automation of computational tasks. Early works such as Codex \cite{chen2021evaluating} and AlphaCode \cite{li2022competition} showcased the potential of transformer-based architectures to generate syntactically correct and semantically meaningful source code from natural language prompts. Further studies have explored LLMs' abilities to write scripts for data processing \cite{austin2021program}, automate configuration of machine learning pipelines \cite{wang2023promptbench}, and assist with repetitive coding tasks \cite{svyatkovskiy2020intellicode}. More recently, research has begun to investigate the orchestration of multi-step workflows by chaining LLM-generated code snippets or commands, enabling higher-level automation beyond single-file script generation \cite{singh2023progprompt}. Our work builds upon these foundations by leveraging LLMs not only for code synthesis but also for end-to-end workflow automation, encompassing data handling, experiment execution, and report generation from free-form task descriptions.
+
+\subsection{Reproducibility in Computational Research}
+
+The issue of reproducibility has become a central concern in computational sciences, especially within machine learning communities \cite{hutson2018artificial, pineau2021improving}. Several efforts have been made to standardize experiment reporting, environment specification, and code sharing to facilitate reproducibility \cite{stodden2016enhancing}. Tools such as ReproZip \cite{chirigati2016reprozip} and CodaLab Worksheets \cite{codalab2014} provide mechanisms for packaging computational experiments and their dependencies. Moreover, initiatives like ML Reproducibility Challenge \cite{pineau2021improving} and reproducibility checklists at major conferences aim to enforce best practices. However, manual intervention is often required to adapt code across environments or resolve dependency conflicts. Our approach differs by employing LLMs as agents that actively interpret task descriptions, configure dependencies, and execute experiments autonomously, thus reducing human effort in achieving reproducible results.
+
+\subsection{Benchmarks for Evaluating LLMs in Scientific Tasks}
+
+Benchmarking is crucial for assessing the effectiveness of LLMs in scientific and engineering domains. Existing benchmarks such as HumanEval \cite{chen2021evaluating}, MBPP \cite{austin2021program}, and APPS \cite{hendrycks2021measuring} primarily focus on evaluating code correctness given programming problems or function specifications. In the context of scientific computing, datasets like SC-Bench \cite{liang2023scibench} extend this evaluation to domain-specific tasks such as simulation or data analysis. However, few benchmarks systematically assess end-to-end workflow automation, particularly with respect to reproducibility across heterogeneous computational environments. Recent works have proposed evaluation metrics for dependency resolution and environment setup \cite{kandpal2023large}, but comprehensive frameworks that measure output consistency and experimental fidelity remain underexplored. Our contribution addresses this gap by introducing a reproducibility benchmark tailored for LLM-orchestrated workflows.
+
+\subsection{LLM-Augmented Tools for Open Science}
+
+The integration of LLMs into scientific toolchains is an emerging trend aimed at enhancing open science practices. Systems such as OpenAI's Code Interpreter and GitHub Copilot X provide interactive interfaces where users can delegate exploratory data analysis or report writing to LLM-powered agents. Other research prototypes focus on automating the curation of computational notebooks or generating documentation from codebases \cite{perrone2023notebookgpt}. While these tools improve accessibility and productivity, they are typically limited in their ability to orchestrate complex research workflows involving multiple stages or adapt to varying computational environments. Furthermore, their impact on scientific reproducibility has not been systematically evaluated. Our work extends this line of research by investigating how LLM-driven workflow automation can be harnessed to promote open, transparent, and verifiable scientific practices.
+
+
+
+

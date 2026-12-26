@@ -1,0 +1,28 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+This work addresses a critical challenge in the deployment of large language models (LLMs): their tendency to exhibit overconfidence in uncertain or ambiguous contexts, especially within knowledge-based and reasoning tasks. Our study introduces a novel dataset annotated with ground-truth uncertainty labels, enabling precise quantification and systematic analysis of overconfidence phenomena. By leveraging this resource, we propose both new metrics for measuring overconfidence and practical calibration methods—specifically, self-consistency-based confidence estimation and uncertainty-aware decoding strategies.
+
+Our findings reveal several important insights. First, LLMs often assign high confidence scores to answers that are demonstrably incorrect or ambiguous, indicating a misalignment between model certainty and actual correctness. This misalignment is particularly pronounced in domains requiring multi-step reasoning or external world knowledge beyond the model’s training data. Second, our proposed calibration approaches substantially reduce the prevalence of overconfident errors by integrating signals from multiple sampled responses and explicit uncertainty modeling during decoding. These methods not only improve reliability in knowledge-intensive settings but also enhance user trust in conversational AI systems by making confidence levels more interpretable and informative.
+
+Furthermore, our metrics for overconfidence quantification provide valuable diagnostic tools for researchers and practitioners seeking to evaluate or refine LLM behavior. The ability to distinguish between well-calibrated and poorly calibrated outputs is crucial for downstream applications such as automated decision-making, interactive dialogue systems, and human-in-the-loop workflows. By aligning model confidence more closely with empirical correctness, our approach lays the groundwork for safer and more transparent AI deployments.
+
+\subsection{Limitations}
+
+Despite these contributions, several limitations warrant consideration. First, the construction of ground-truth uncertainty labels is inherently challenging; annotator agreement may be affected by subjective interpretations of ambiguity or correctness, potentially introducing noise into the dataset. While we employ rigorous annotation protocols, future work should explore automated or crowdsourced labeling schemes at larger scales to further validate our findings.
+
+Second, our calibration techniques primarily target static LLM architectures under controlled evaluation settings. The effectiveness of self-consistency and uncertainty-aware decoding may vary across different model sizes, architectures (e.g., transformer variants), or prompt engineering paradigms. In particular, models fine-tuned on specialized datasets or equipped with retrieval mechanisms might exhibit distinct patterns of overconfidence that require tailored mitigation strategies.
+
+Third, while our experiments focus on factual question answering and reasoning benchmarks, the generalizability of our methods to open-ended dialogue or creative tasks remains an open question. Overconfidence in generative settings may manifest differently due to the subjective nature of correctness and the diversity of plausible responses. Future research should examine how calibration transfers across task types and whether additional context-awareness can further reduce erroneous certainty.
+
+Additionally, our approach assumes access to multiple sampled outputs for self-consistency analysis; this may incur computational overhead unsuitable for latency-sensitive applications. Exploring lightweight approximations or real-time uncertainty estimation methods would be beneficial for scaling deployment in production environments.
+
+Lastly, although we demonstrate improved alignment between confidence and correctness using our metrics and interventions, fully mitigating overconfidence requires advances in both model training objectives and interpretability frameworks. Incorporating explicit uncertainty modeling during pre-training or fine-tuning stages could yield more robust improvements. Moreover, developing user-facing interfaces that communicate uncertainty effectively without undermining user experience remains a sociotechnical challenge.
+
+\subsection{Future Directions}
+
+Building on these results, future work could pursue several avenues: (1) expanding the scope of uncertainty annotation to multilingual or domain-specific corpora; (2) integrating retrieval-augmented LLMs to assess the interplay between external knowledge sources and model confidence; (3) exploring active learning strategies where models solicit clarification when uncertain; (4) investigating causal factors behind persistent overconfidence through probing or intervention studies; and (5) designing adaptive systems that dynamically calibrate confidence based on user feedback or environmental cues.
+
+In summary, our research advances the understanding of LLM overconfidence in uncertain scenarios and offers practical solutions for its mitigation. Addressing remaining limitations will require multidisciplinary collaboration across model development, evaluation methodology, and human-computer interaction design.

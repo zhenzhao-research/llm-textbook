@@ -1,0 +1,22 @@
+
+\section{Introduction}
+
+The rapid proliferation of machine learning (ML) and artificial intelligence (AI) technologies has led to their widespread adoption across a variety of domains, including healthcare, finance, autonomous systems, and natural language processing. Central to the success of these systems is the availability of large-scale datasets that fuel the training of increasingly complex models. However, as data-driven approaches become more pervasive, they also introduce new security vulnerabilities, among which data poisoning attacks have emerged as a critical threat. In a data poisoning attack, adversaries subtly manipulate portions of the training data with the intent to degrade model performance or induce specific erroneous behaviors at inference time~\cite{biggio2012poisoning}. These attacks can be challenging to detect and mitigate due to the sheer scale and heterogeneity of modern datasets.
+
+Despite substantial progress in developing robust models and secure training algorithms, existing defenses against data poisoning remain limited in several key aspects. First, most prior work either assumes knowledge of the poisoning strategy or relies on handcrafted statistical heuristics that may not generalize well across different datasets and attack modalities~\cite{steinhardt2017certified, jagielski2018manipulating}. Second, the lack of systematic benchmarks for poisoned datasets hampers the evaluation and comparison of detection methods. Third, prevailing detection approaches often function as black boxes, offering little insight into why particular samples are flagged as malicious or how attribution decisions are made. This absence of explainability restricts their practical utility in high-stakes applications where accountability and trust are paramount.
+
+Recent advances in anomaly detection algorithms~\cite{pang2021deep} and large language models (LLMs)~\cite{brown2020language} present promising opportunities for enhancing the detection and analysis of poisoned data. Anomaly detection techniques can automatically identify samples that deviate from expected distributional patterns, while LLMs possess sophisticated reasoning capabilities that enable them to evaluate semantic consistency and plausibility within complex datasets. Nevertheless, the integration of these two paradigms for data poisoning detection remains underexplored.
+
+To address these gaps, we propose \textbf{AI-Powered Detection of Data Poisoning in Model Training Pipelines}, a novel framework designed to detect and mitigate data poisoning attacks on large-scale training datasets. Our approach leverages state-of-the-art anomaly detection methods alongside LLM-based reasoning to systematically identify inconsistent or malicious samples. By combining statistical outlier identification with semantic analysis, our system achieves both high accuracy and interpretability in flagging poisoned data points.
+
+A central aspect of our work is the creation of a comprehensive benchmark suite comprising various types of poisoned datasets. This enables standardized evaluation across multiple attack strategies and domains. Furthermore, our framework incorporates an explainable attribution module that elucidates the reasoning behind detected poisoning instances, thereby fostering greater transparency and trust in AI robustness measures.
+
+In summary, our contributions are as follows:
+\begin{itemize}
+    \item We introduce a unified framework that integrates anomaly detection algorithms with LLM-based semantic reasoning to identify poisoned samples in large-scale model training pipelines.
+    \item We develop and release a benchmark suite of poisoned datasets encompassing diverse attack strategies and application domains, facilitating rigorous evaluation and comparison of detection methods.
+    \item We propose an explainable attribution mechanism that provides interpretable justifications for poisoning detections, advancing accountability in AI safety.
+    \item Through extensive experiments, we demonstrate superior performance over existing baselines in terms of detection accuracy, robustness to varied attack modalities, and explainability.
+\end{itemize}
+
+By advancing both methodological innovation and practical tools for dataset integrity verification, our work contributes towards building more resilient AI systems capable of safeguarding against adversarial manipulation during training.

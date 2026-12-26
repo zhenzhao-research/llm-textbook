@@ -1,0 +1,32 @@
+
+\section{Related Work}
+
+In this section, we review relevant literature spanning the domains of automated security policy management, compliance checking, large language models (LLMs) for enterprise applications, and interpretability in AI-driven decision-making. We focus on prior work that informs our approach to LLM-based policy generation and compliance assessment.
+
+\subsection{Automated Security Policy Generation}
+
+Automating the creation of security policies has been a longstanding goal in cybersecurity research. Early works focused on rule-based systems~\cite{bishop2003computer}, which encoded expert knowledge to generate access control and operational policies. More recently, researchers have explored data-driven approaches leveraging natural language processing (NLP) techniques to parse regulatory documents and translate them into structured policy representations~\cite{xu2019automatic, sharma2021nlp}. These methods typically rely on information extraction pipelines and domain-specific ontologies to bridge the gap between legal text and enforceable rules.
+
+Recent advances have incorporated machine learning models for semantic understanding of policy requirements~\cite{balduzzi2010automated}. However, most existing systems are limited by static templates or require substantial human intervention to resolve ambiguities inherent in regulatory texts. In contrast, our work leverages the generative capabilities of LLMs to produce actionable security policies directly from regulatory sources, aiming to reduce manual effort while improving coverage and adaptability.
+
+\subsection{Compliance Checking and Audit Automation}
+
+The automation of compliance checking is an active area of research, particularly in regulated industries such as finance and healthcare~\cite{hu2010automated}. Traditional approaches involve rule-based engines that scan logs or transactional records for deviations from predefined policies~\cite{sadigh2014compliance}. These systems often struggle with scalability and adaptability when confronted with evolving regulations or complex enterprise environments.
+
+Recent work has explored the use of NLP models for mapping log entries to compliance requirements~\cite{alnemari2017log}. Some studies investigate process mining techniques to reconstruct workflows from logs and identify non-compliance events~\cite{van2016process}. Despite these advancements, existing solutions typically lack flexibility in handling ambiguous or novel compliance scenarios. Our system addresses these challenges by employing LLMs capable of nuanced reasoning over both regulatory text and operational data, enabling dynamic detection of compliance deviations.
+
+\subsection{Large Language Models for Enterprise Security Applications}
+
+The application of LLMs in enterprise security is an emerging field. Prior work has demonstrated the utility of transformer-based models in tasks such as vulnerability detection~\cite{hendrycks2021cuad}, threat intelligence extraction~\cite{sarker2022transformer}, and automated incident response~\cite{zhang2023ai}. However, the deployment of LLMs for end-to-end policy management remains underexplored.
+
+A few recent studies investigate the use of LLMs for regulatory document summarization and classification~\cite{wang2022large}, but these efforts do not address the translation of regulations into enforceable policies or the assessment of compliance against operational data. Furthermore, concerns around hallucinations, bias, and explainability limit the adoption of LLMs in high-stakes enterprise contexts. Our work advances this line by integrating interpretability mechanisms alongside LLM-driven policy generation and compliance checking, thereby enhancing trustworthiness and practical utility.
+
+\subsection{Interpretability in AI-Based Compliance Systems}
+
+Interpretability is critical for AI systems deployed in compliance-sensitive domains~\cite{doshi2017towards}. Existing literature proposes various techniques for explaining model decisions, ranging from attention visualization~\cite{bahdanau2015neural} to post-hoc analysis using feature attribution methods~\cite{ribeiro2016should}. In the context of security policy enforcement, explainable AI can facilitate auditability and accountability by elucidating how automated assessments align with regulatory intent.
+
+Recent works advocate for hybrid frameworks that combine symbolic reasoning with neural models to improve transparency~\cite{ghosal2022neurosymbolic}. However, there is limited research on interpretability specifically tailored to LLM-driven compliance checking. Our contributions include novel interpretability methods designed to validate AI-generated compliance assessments against both regulatory requirements and enterprise evidence, addressing a key gap in current practice.
+
+\vspace{2mm}
+In summary, while significant progress has been made across automated policy generation, compliance auditing, LLMs for enterprise applications, and AI interpretability, our approach distinguishes itself by unifying these threads into a cohesive system that enables scalable, interpretable security policy management driven by state-of-the-art language models.
+

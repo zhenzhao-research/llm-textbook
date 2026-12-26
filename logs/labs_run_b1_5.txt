@@ -1,0 +1,34 @@
+=== ch02_attention_variants ===
+3.2 Lab done: headline MLA-r64 kv_bytes=65536 ratio=0.2500 cosine=0.843597 max_abs_err=1.36148 runtime=0.810s
+  MHA      kv_bytes= 262144 ratio=1.0000 cos=1.000000 max_err=0
+  GQA-g4   kv_bytes= 131072 ratio=0.5000 cos=0.585463 max_err=2.11438
+  GQA-g2   kv_bytes=  65536 ratio=0.2500 cos=0.393452 max_err=2.35445
+  MQA      kv_bytes=  32768 ratio=0.1250 cos=0.288542 max_err=2.47296
+  MLA-r8   kv_bytes=   8192 ratio=0.0312 cos=0.341286 max_err=2.37903
+  MLA-r16  kv_bytes=  16384 ratio=0.0625 cos=0.469776 max_err=2.46791
+  MLA-r32  kv_bytes=  32768 ratio=0.1250 cos=0.637394 max_err=2.28614
+  MLA-r64  kv_bytes=  65536 ratio=0.2500 cos=0.843597 max_err=1.36148
+  MLA-r128 kv_bytes= 131072 ratio=0.5000 cos=1.000000 max_err=3.96371e-06
+assertions 6 / 6
+=== ch03_flash_attention ===
+3.3 Lab done: tile=16 max_abs_err=4.768e-07 cosine=1.000000000 io_naive=655360 io_tiled=327680 runtime=0.942s
+  tile= 4 n_tiles=16 err=4.768e-07 cos=1.000000000 io_naive=655360 io_tiled=1114112
+  tile= 8 n_tiles=8 err=4.768e-07 cos=1.000000119 io_naive=655360 io_tiled=589824
+  tile=16 n_tiles=4 err=4.768e-07 cos=1.000000000 io_naive=655360 io_tiled=327680
+  tile=32 n_tiles=2 err=4.768e-07 cos=1.000000119 io_naive=655360 io_tiled=196608
+  tile=64 n_tiles=1 err=4.768e-07 cos=1.000000119 io_naive=655360 io_tiled=131072
+assertions 6 / 6
+=== ch04_quantization ===
+3.4 Lab done: int4 gs=64 sym mse=0.0116184 cosine=0.994298 gptq_residual=1.58644 naive_residual=44.8252 runtime=0.415s
+  bits=8 gs=256 sym=True mse=4.85463e-05 cos=0.999976 out_mse=0.18809
+  bits=8 gs=256 sym=False mse=4.14081e-05 cos=0.999979 out_mse=0.165113
+  bits=4 gs= 32 sym=True mse=0.00942561 cos=0.995371 out_mse=36.4092
+  bits=4 gs= 32 sym=False mse=0.0065441 cos=0.996765 out_mse=25.4994
+  bits=4 gs= 64 sym=True mse=0.0116184 cos=0.994298 out_mse=44.8252
+  bits=4 gs= 64 sym=False mse=0.00833613 cos=0.995888 out_mse=30.3836
+  bits=4 gs=128 sym=True mse=0.0137946 cos=0.993231 out_mse=52.7167
+  bits=4 gs=128 sym=False mse=0.0101697 cos=0.995003 out_mse=39.9936
+  bits=4 gs=256 sym=True mse=0.0159117 cos=0.992206 out_mse=62.5936
+  bits=4 gs=256 sym=False mse=0.0119099 cos=0.994144 out_mse=48.2175
+  GPTQ random-cal residual=109.758
+assertions 6 / 6

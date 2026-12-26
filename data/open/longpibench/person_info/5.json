@@ -1,0 +1,74 @@
+{
+    "name": "Mar\u00eda Fernanda Rodr\u00edguez",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Software Engineer",
+            "organization": "Innovatech Solutions",
+            "job_duties": "Develops and maintains scalable backend systems for the company's cloud-based products. Collaborates with cross-functional teams to design and implement new features that enhance user experience. Conducts code reviews and mentors junior developers on best practices in software engineering. Implements automated testing frameworks to improve product reliability and reduce bugs. Participates in agile sprint planning, ensuring timely delivery of high-quality software solutions."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Machine Learning Intern",
+            "organization": "DataVisi\u00f3n Labs",
+            "job_duties": "Assisted in the development of machine learning models for image classification tasks using Python and TensorFlow. Cleaned and preprocessed large datasets to improve model accuracy and efficiency. Worked closely with senior data scientists to experiment with different architectures and hyperparameters. Created visualizations to communicate findings and model performance to non-technical stakeholders. Documented project workflows and contributed to internal knowledge bases for future reference."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Backend Development Intern",
+            "organization": "TecnoRed S.A.",
+            "job_duties": "Supported the engineering team in building RESTful APIs for a mobile application focused on urban mobility solutions. Optimized database queries, resulting in a 30% improvement in response times. Participated in daily standups and provided input on technical challenges faced during development. Wrote comprehensive unit tests to ensure code quality and robustness. Helped migrate legacy systems to modern microservices architecture under supervision."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2020,
+            "position": "IT Support Intern",
+            "organization": "Universidad Nacional de C\u00f3rdoba - IT Department",
+            "job_duties": "Provided technical support to faculty, staff, and students regarding hardware and software issues. Assisted in maintaining computer labs, including troubleshooting network connectivity problems. Installed new software packages and ensured compliance with university licensing agreements. Documented common technical problems and solutions for the department\u2019s helpdesk portal. Contributed to upgrading security protocols across campus computers."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Computer Science",
+            "institution": "Universidad Nacional Aut\u00f3noma de M\u00e9xico",
+            "main_courses": [
+                "Machine Learning",
+                "Distributed Systems",
+                "Advanced Algorithms",
+                "Data Mining",
+                "Software Engineering"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Universidad Nacional de C\u00f3rdoba",
+            "main_courses": [
+                "Programming Fundamentals",
+                "Database Systems",
+                "Operating Systems",
+                "Computer Networks",
+                "Web Development"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "TensorFlow",
+        "RESTful API Development",
+        "Linux Administration",
+        "Agile Methodologies",
+        "Team Collaboration",
+        "Problem Solving",
+        "Git"
+    ]
+}

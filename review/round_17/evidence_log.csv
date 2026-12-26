@@ -1,0 +1,7 @@
+﻿evidence_id,issue_id,stage,location,kind,excerpt,sha256,created_by_role,verified_by_role,created_at
+EV-3-003,TB-3-003,3,docs 源 54 个文件 + work_publish/b72_copyedit_report.json,text_quote,b72_copyedit 两轮：circled 105+109、answer_circled 14、answer_labeled 6、di_yi 14+5、steps 4、yi_shi 4+4、bold_labels 8+1；合计 274 处转列表。,5d84a8ea864f8f3b,T3/T6,T16（模拟）,2026-12-26
+EV-6-002,TB-6-002,6,docs 源 + work_publish/build_publication.py 日志,text_quote,源同步补 47 处列表空行（24+23）、3 处行内代码 LaTeX 字面量、26 处截断行内数学；出版日志三项为 0、圈号转换为 0。,6f0596b82a513cd3,T13/T6,T16（模拟）,2026-12-26
+EV-7-003,TB-7-003,7,docs/00_front_matter.md,text_quote,B72 前言：约 10 分钟跑通、约 30 分钟读懂；当前版本与外部验证边界 5 条；沿用 B71 模拟值 0.8953/8.5470；真实外部 0/1000、0 家。,f0d43ceed608fcc2,T7/T15,T16（模拟）,2026-12-26
+EV-9-002,TB-9-002,9,全本阅读版 + docs/validation/simulated/run_third_party_replication.py + tests,text_quote,全本 SHA-256 063adc7b6bc08b0b952d0d4f0fa6fda1f2a4d45f8ba4252ead5aa9422aef99b7；BOOK_HASH 同值；B72 模拟第三方复算 90/90；pytest 415 passed。,41c965f38deafc65,T9/T13,T16（模拟）,2026-12-26
+EV-3-004,TB-3-004,3,docs/volumes、docs/samples 正文,text_quote,列表化后非表/列表/标题行统计：≥95 汉字 191 句，≥120 汉字 48 句。,524d82fbca460513,T3/T6,T16（模拟）,2026-12-26
+EV-6-003,TB-6-003,6,work_publish/book.passS2.log,text_quote,Overfull 73 处（B71 passR2 同 73、同前 3 值：25.25742/20.85638/20.4476pt），PDF 1518 页，errors 0。,pdf2log-20261226,T13,T16（模拟）,2026-12-26

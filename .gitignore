@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Release assets (PDF/zip) are attached to GitHub Releases, not committed
+dist/
+
+# Publication build intermediates
+publication/body_source.md
+publication/body_wrapper.latex
+publication/pandoc_wrapped.tex
+publication/*.aux
+publication/*.log
+publication/*.out
+publication/*.toc
+publication/*.fls
+publication/*.fdb_latexmk
+publication/*.synctex.gz
+publication/*.pdf
+publication/*_check.tex
+publication/*_check_chapters.txt
+
+# Local model caches (never commit weights)
+models/
+.cache/

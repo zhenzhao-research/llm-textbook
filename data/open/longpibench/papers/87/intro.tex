@@ -1,0 +1,22 @@
+
+\section{Introduction}
+
+As artificial intelligence (AI) systems, particularly large language models (LLMs), are increasingly integrated into critical applications, concerns regarding their security and robustness have become paramount. Recent advances in generative models have demonstrated remarkable capabilities in reasoning, content generation, and autonomous decision-making. However, these same capabilities present new attack surfaces for adversaries seeking to exploit vulnerabilities, extract sensitive information, or bypass safety mechanisms~\cite{xu2021bot, liu2023security}. Ensuring the security of AI systems is thus a pressing challenge with significant implications for privacy, safety, and societal trust.
+
+Traditional approaches to AI system security evaluation often rely on static testing protocols or manually crafted adversarial examples~\cite{goodfellow2014explaining}. While these methods have advanced our understanding of specific vulnerabilities, they typically lack scalability and fail to capture the dynamic, adaptive nature of real-world threats. Moreover, the rapid evolution of both attack techniques and defense mechanisms necessitates evaluation frameworks that can continuously adapt and provide actionable insights into system resilience.
+
+Red teaming---the practice of simulating adversarial attacks to probe system defenses---has emerged as a promising paradigm for security assessment in AI~\cite{ganguli2022red}. In recent years, there has been growing interest in leveraging LLMs themselves as automated red team agents capable of generating diverse and sophisticated attacks~\cite{perez2022red}. However, existing red teaming approaches often focus on single-agent scenarios or limited attack modalities, restricting their coverage and failing to reflect the complex multi-agent interactions observed in real-world adversarial settings. Additionally, current frameworks rarely provide systematic benchmarking metrics for attack diversity or defense effectiveness, making it challenging to compare systems or evaluate progress over time.
+
+To address these limitations, we propose a novel framework for \textit{Evaluating AI System Security through Multi-Agent Red Teaming}. Our approach builds a dynamic environment where multiple adversarial LLM agents collaborate or compete to simulate a wide range of attacks on target AI systems. These attacks encompass various objectives such as data extraction, safety bypasses, prompt injection, and more. Crucially, our framework benchmarks both the diversity of simulated attacks and the resilience of defense mechanisms under realistic threat scenarios. By incorporating adaptive defense strategies informed by real-time red team simulations, our work advances practical methodologies for robust AI security evaluation.
+
+Our proposed multi-agent red teaming environment is designed to scale across different model architectures and application domains. It facilitates rigorous comparison of defensive techniques and provides actionable feedback for system improvement. Through systematic experimentation and analysis, we demonstrate that multi-agent adversarial simulations yield richer attack landscapes and uncover vulnerabilities that remain undetected by conventional single-agent approaches.
+
+The main contributions of this work are summarized as follows:
+\begin{itemize}
+    \item We introduce a scalable multi-agent red teaming framework that leverages adversarial LLMs to simulate diverse attack scenarios against target AI systems.
+    \item We propose new metrics for benchmarking attack diversity and defense resilience within dynamic adversarial environments.
+    \item We develop adaptive defense strategies that respond to real-time red team simulations, enhancing system robustness against evolving threats.
+    \item We provide empirical evidence that multi-agent red teaming uncovers previously unidentified vulnerabilities and supports comprehensive security evaluation across varied AI architectures.
+\end{itemize}
+
+By advancing practical tools for AI security assessment and proposing novel methodologies for adaptive defense evaluation, our work aims to bridge the gap between academic research and real-world deployment requirements. We hope this framework will foster further innovation in secure AI development and contribute to establishing standardized practices for robust system evaluation.

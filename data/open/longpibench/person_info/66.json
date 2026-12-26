@@ -1,0 +1,71 @@
+{
+    "name": "Anastasia Sergeyevna Volkov",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Research Physicist",
+            "organization": "Institute for Nuclear Physics, Moscow",
+            "job_duties": "Lead experimental investigations on particle interactions using high-energy accelerators. Collaborate with a multidisciplinary team to design and execute research protocols. Analyze complex datasets with advanced computational methods to identify significant physical phenomena. Present research findings in internal seminars and contribute to grant proposals for new projects. Mentor junior researchers and interns in laboratory techniques and scientific writing."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Intern, Experimental Physics Group",
+            "organization": "Joint Institute for Nuclear Research, Dubna",
+            "job_duties": "Assisted senior scientists in setting up experiments related to heavy ion collisions. Calibrated sensitive measurement instruments under strict laboratory guidelines. Recorded and processed raw data, ensuring accuracy for subsequent analysis. Participated in weekly team meetings to discuss experiment progress and troubleshoot technical issues. Developed preliminary reports summarizing experimental outcomes and suggesting improvements."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Intern, Condensed Matter Laboratory",
+            "organization": "Moscow State University",
+            "job_duties": "Supported research activities on superconductivity in novel materials. Prepared samples using cryogenic techniques and maintained lab safety standards throughout the process. Conducted electrical conductivity measurements under varying temperature conditions. Assisted in interpreting experimental results alongside postdoctoral fellows. Documented procedures and contributed to the lab's internal knowledge base."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2020,
+            "position": "Intern, Theoretical Physics Department",
+            "organization": "Saint Petersburg State University",
+            "job_duties": "Worked with faculty on quantum mechanics simulations involving atomic models. Utilized programming languages such as Python and MATLAB to implement simulation algorithms. Reviewed literature on current trends in quantum theory and presented summaries to the department. Collaborated with peers to refine mathematical models used in ongoing research projects. Participated in departmental workshops focused on computational physics methodologies."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Physics",
+            "institution": "Moscow State University",
+            "main_courses": [
+                "Advanced Quantum Mechanics",
+                "Statistical Physics",
+                "Particle Physics",
+                "Experimental Methods in Physics",
+                "Computational Physics"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Physics",
+            "institution": "Saint Petersburg State University",
+            "main_courses": [
+                "Classical Mechanics",
+                "Electromagnetism",
+                "Thermodynamics",
+                "Solid State Physics",
+                "Mathematical Methods for Physicists"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Data analysis (Python, MATLAB)",
+        "Experimental design and instrumentation",
+        "Statistical modeling",
+        "Scientific writing and reporting",
+        "Team collaboration",
+        "Quantum mechanics simulations",
+        "Laboratory safety protocols"
+    ]
+}

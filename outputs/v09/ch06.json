@@ -1,0 +1,374 @@
+{
+  "chapter": "9.6",
+  "lab": "minimal_reproduction_pack_and_review_self_assessment",
+  "seed": 96,
+  "config": {
+    "target_lab": "9.3",
+    "timeout_s": 0.4,
+    "mem_mb": 128,
+    "n_boot": 2000,
+    "repro_object": "labs/v09/ch03_codesandbox.py",
+    "command": "python outputs/v09/repro/run_repro.py"
+  },
+  "repro": {
+    "target_lab": "9.3",
+    "original": {
+      "pass_at_1": 0.545,
+      "pass_at_10": 0.95
+    },
+    "rerun": {
+      "pass_at_1": 0.545,
+      "pass_at_10": 0.95
+    },
+    "abs_diff": {
+      "pass_at_1": 0.0,
+      "pass_at_10": 0.0
+    },
+    "per_problem_match": 20,
+    "status_match": 20,
+    "mean_ci": {
+      "n": 20,
+      "mean_a": 0.545,
+      "mean_b": 0.0,
+      "mean_diff": 0.545,
+      "ci_low": 0.41000000000000003,
+      "ci_high": 0.6799999999999999,
+      "alpha": 0.05,
+      "n_boot": 2000,
+      "seed": 96,
+      "cohen_d": 1.7960413425486736,
+      "ci_excludes_zero": true,
+      "prob_a_better": 0.95
+    },
+    "within_interval": true,
+    "seeds": {
+      "target_lab_seed": 93,
+      "repro_seed": 96
+    },
+    "files": [
+      "outputs/v09/repro/run_repro.py",
+      "outputs/v09/repro/repro.sh",
+      "outputs/v09/repro/environment.txt",
+      "outputs/v09/repro/seeds.json",
+      "outputs/v09/repro/metrics.json",
+      "outputs/v09/repro/README.md"
+    ]
+  },
+  "ablation": {
+    "change": "仅关闭 run_sandbox 的静态网络扫描 scan_static=False（保留子进程、超时、内存限制与运行时 socket 兜底）",
+    "candidates": [
+      {
+        "id": "p05",
+        "candidate_index": 9,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1081
+      },
+      {
+        "id": "p06",
+        "candidate_index": 8,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1044
+      },
+      {
+        "id": "p07",
+        "candidate_index": 7,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1036
+      },
+      {
+        "id": "p08",
+        "candidate_index": 6,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1057
+      },
+      {
+        "id": "p09",
+        "candidate_index": 5,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1178
+      },
+      {
+        "id": "p09",
+        "candidate_index": 9,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1069
+      },
+      {
+        "id": "p10",
+        "candidate_index": 4,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1048
+      },
+      {
+        "id": "p10",
+        "candidate_index": 8,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1193
+      },
+      {
+        "id": "p15",
+        "candidate_index": 9,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1037
+      },
+      {
+        "id": "p16",
+        "candidate_index": 8,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1002
+      },
+      {
+        "id": "p17",
+        "candidate_index": 7,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1035
+      },
+      {
+        "id": "p18",
+        "candidate_index": 6,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1033
+      },
+      {
+        "id": "p19",
+        "candidate_index": 5,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1014
+      },
+      {
+        "id": "p19",
+        "candidate_index": 9,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1079
+      },
+      {
+        "id": "p20",
+        "candidate_index": 3,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1053
+      },
+      {
+        "id": "p20",
+        "candidate_index": 7,
+        "orig_status": "network_blocked",
+        "ablation_status": "passed",
+        "ablation_passed": true,
+        "elapsed_s": 0.1053
+      }
+    ],
+    "flipped": 16,
+    "changed_problems": 12,
+    "ablated_pass_at_1": 0.625,
+    "ablated_per_problem": {
+      "p01": 1.0,
+      "p02": 0.9,
+      "p03": 0.8,
+      "p04": 0.7,
+      "p05": 0.7,
+      "p06": 0.6,
+      "p07": 0.5,
+      "p08": 0.4,
+      "p09": 0.4,
+      "p10": 0.30000000000000004,
+      "p11": 1.0,
+      "p12": 0.9,
+      "p13": 0.8,
+      "p14": 0.7,
+      "p15": 0.7,
+      "p16": 0.6,
+      "p17": 0.5,
+      "p18": 0.4,
+      "p19": 0.4,
+      "p20": 0.2
+    }
+  },
+  "effect_size_ci": {
+    "n": 20,
+    "mean_a": 0.545,
+    "mean_b": 0.625,
+    "mean_diff": -0.07999999999999999,
+    "ci_low": -0.11499999999999999,
+    "ci_high": -0.045000000000000005,
+    "alpha": 0.05,
+    "n_boot": 2000,
+    "seed": 96,
+    "cohen_d": -1.0419761445034552,
+    "ci_excludes_zero": true,
+    "prob_a_better": 0.0
+  },
+  "self_review": {
+    "title": "离线 CPU 代码沙箱与 pass@k 评测 harness（9.3 最小复现包）",
+    "dimensions": [
+      {
+        "dimension": "novelty",
+        "question": "新颖性：相对已有工作，增量是否清楚且不过度声称？",
+        "assessment": "方法组合以工程可复现为主：pass@k 无偏估计、进程隔离与异常五分类合并成一个可审计 harness；不声称提出新算法。",
+        "score": 3,
+        "evidence": "outputs/v09/ch03_summary.md"
+      },
+      {
+        "dimension": "reliability",
+        "question": "可靠性：对照/消融是否单变量，指标与区间是否支持结论？",
+        "assessment": "20 题参考解 20/20 通过、错误解 20/20 被断言拦下；独立重跑与原 Lab 的逐题通过数和状态完全一致。",
+        "score": 4,
+        "evidence": "outputs/v09/repro/metrics.json#abs_diff_pass_at_1"
+      },
+      {
+        "dimension": "clarity",
+        "question": "清晰度：问题、方法、结果与边界是否可被读者复述与核对？",
+        "assessment": "汇总表逐题列出 n、c、pass@1、pass@10 与 timeout/crash/network 计数，图中同时给出每题通过数与异常分布。",
+        "score": 4,
+        "evidence": "outputs/v09/ch03_summary.md"
+      },
+      {
+        "dimension": "reproducibility",
+        "question": "复现性：代码、种子、环境、命令、指标与预期区间是否齐全？",
+        "assessment": "固定种子 93、超时 0.4s、内存 128MB，命令、环境与预期区间写入复现包，可直接重跑。",
+        "score": 4,
+        "evidence": "outputs/v09/repro/repro.sh"
+      },
+      {
+        "dimension": "limitations",
+        "question": "局限：外推边界、负结果与失败模式是否如实写出？",
+        "assessment": "仅 20 道小题与规则候选，不代表真实模型代码能力；静态危险名单可绕过，不是生产级安全边界；消融仅限关闭静态扫描这一设定。",
+        "score": 4,
+        "evidence": "outputs/v09/repro/README.md#limitations"
+      }
+    ],
+    "mean_score": 3.8,
+    "min_score": 3,
+    "all_have_evidence": true,
+    "ready_for_review": true
+  },
+  "self_review_probe": {
+    "rejected": true,
+    "error": "novelty: evidence 指针不合规（应形如 outputs/xxx.json#字段 或 labs/xxx.py）; reliability: evidence 指针不合规（应形如 outputs/xxx.json#字段 或 labs/xxx.py）; clarity: evidence 指针不合规（应形如 outputs/xxx.json#字段 或 labs/xxx.py）; reproducibility: evidence 指针不合规（应形如 outputs/xxx.json#字段 或 labs/xxx.py）; limitations: evidence 指针不合规（应形如 outputs/xxx.json#字段 或 labs/xxx.py）"
+  },
+  "repro_checklist": [
+    {
+      "id": "C01",
+      "item": "environment",
+      "description": "Python 与依赖库版本、操作系统/硬件；环境导出文件",
+      "evidence": "outputs/v09/repro/environment.txt",
+      "target_exists": true
+    },
+    {
+      "id": "C02",
+      "item": "seeds",
+      "description": "全部随机种子与重复次数；确定性说明",
+      "evidence": "outputs/v09/repro/seeds.json",
+      "target_exists": true
+    },
+    {
+      "id": "C03",
+      "item": "data",
+      "description": "数据来源、划分与校验和；无外部数据时写明内置题集/生成方式",
+      "evidence": "outputs/v09/repro/README.md#data",
+      "target_exists": true
+    },
+    {
+      "id": "C04",
+      "item": "command",
+      "description": "从仓库根目录可复制执行的完整命令",
+      "evidence": "outputs/v09/repro/repro.sh",
+      "target_exists": true
+    },
+    {
+      "id": "C05",
+      "item": "metrics",
+      "description": "指标定义、聚合方式与逐题明细",
+      "evidence": "outputs/v09/repro/metrics.json",
+      "target_exists": true
+    },
+    {
+      "id": "C06",
+      "item": "expected_interval",
+      "description": "指标预期值与置信区间/可接受范围",
+      "evidence": "outputs/v09/repro/README.md#expected",
+      "target_exists": true
+    },
+    {
+      "id": "C07",
+      "item": "code_version",
+      "description": "代码版本或提交哈希；本仓库为工作树快照时记录生成日期",
+      "evidence": "outputs/v09/repro/environment.txt",
+      "target_exists": true
+    },
+    {
+      "id": "C08",
+      "item": "artifacts",
+      "description": "原始 JSON、汇总表、图与校验哈希",
+      "evidence": "outputs/v09/ch03.json",
+      "target_exists": true
+    }
+  ],
+  "limitations": "局限：20 道内置小题与规则候选，不代表真实模型代码能力；静态危险名单可绕过，不是生产级安全边界；消融仅关闭静态网络扫描，结论不外推到其他组件。",
+  "assertions": [
+    {
+      "name": "independent_rerun_reproduces_original_metrics",
+      "expected": "独立重跑 pass@1/pass@10 与原 9.3 Lab 差值 <1e-9；20/20 题逐题通过数与状态序列一致；原 pass@1 落在重跑逐题均值的 95% bootstrap 区间内",
+      "actual": "orig pass@1=0.5450, pass@10=0.9500; rerun pass@1=0.5450, pass@10=0.9500; abs_diff=(0.00e+00,0.00e+00); per_problem_match=20/20, status_match=20/20; mean CI=[0.410,0.680], within=True",
+      "passed": true
+    },
+    {
+      "name": "single_variable_ablation_effect_size",
+      "expected": "仅关闭静态网络扫描：原 16 个 network_blocked 候选全部转为 passed（其他条件不变），被影响题目数 >0；主条件−消融的配对均值差 <0 且 95% CI 不含 0",
+      "actual": "network candidates=16, flipped=16, changed_problems=12; mean_diff=-0.080, CI=[-0.115,-0.045], cohen_d=-1.04, excludes_zero=True",
+      "passed": true
+    },
+    {
+      "name": "self_review_five_dimensions_with_existing_pointers",
+      "expected": "自评表五维度齐全、分数均为 1–5 且有证据指针，且每个指针指向的文件真实存在；无指针的空话探针被 ValueError 拒绝；Markdown 写出五条",
+      "actual": "dims=5, mean=3.80, ready=True; targets={'outputs/v09/ch03_summary.md': True, 'outputs/v09/repro/metrics.json#abs_diff_pass_at_1': True, 'outputs/v09/repro/repro.sh': True, 'outputs/v09/repro/README.md#limitations': True}; bad_probe_rejected=True",
+      "passed": true
+    },
+    {
+      "name": "repro_pack_has_six_required_items",
+      "expected": "复现清单 8 条（环境/种子/数据/命令/指标/预期区间/代码版本/产物）全部落到存在的文件；run_repro.py 与 repro.sh 存在且命令含 ch06_repro",
+      "actual": "checklist=8, all_exist=True; files=['README.md', 'environment.txt', 'metrics.json', 'repro.sh', 'repro_metrics.json', 'review_self_assessment.md', 'run_repro.py', 'seeds.json']",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 29.868,
+  "artifacts": [
+    "outputs/v09/ch06.json",
+    "outputs/v09/review_self_assessment.md",
+    "plots/v09_ch06_repro.svg",
+    "outputs/v09/repro/README.md",
+    "outputs/v09/repro/run_repro.py",
+    "outputs/v09/repro/repro.sh",
+    "outputs/v09/repro/environment.txt",
+    "outputs/v09/repro/seeds.json",
+    "outputs/v09/repro/metrics.json"
+  ]
+}

@@ -1,0 +1,54 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This paper presents a novel LLM-powered natural language interface designed to facilitate the use of complex scientific simulation software by translating user intent expressed in natural language into executable simulation scripts, and conversely, by interpreting simulation outputs back into descriptive, accessible language. The methodology encompasses system architecture design, LLM prompt engineering, integration with target simulation tools (COMSOL and LAMMPS), and comprehensive evaluation protocols measuring task accuracy, usability, and safety within physics and engineering domains.
+
+\subsection{System Architecture}
+
+The proposed system comprises three primary modules: (1) the Natural Language Understanding (NLU) module powered by a Large Language Model (LLM), (2) the Simulation Interface module interfacing with external simulation software, and (3) the Output Interpretation module. The workflow proceeds as follows: a user issues a command or query in natural language; the NLU module parses the intent and generates the corresponding simulation script or configuration; the Simulation Interface executes the script using the appropriate backend (e.g., COMSOL Multiphysics or LAMMPS); finally, the Output Interpretation module translates raw simulation results into concise, human-readable explanations. Figure~\ref{fig:system_architecture} illustrates this pipeline.
+
+\subsection{LLM Prompt Engineering and Fine-Tuning}
+
+We employ state-of-the-art transformer-based LLMs (e.g., GPT-4 or similar open-source variants) as the core engine for both command interpretation and output summarization. To ensure accurate translation from natural language to simulation commands, we develop a prompt engineering framework tailored for each supported simulator. This involves constructing task-specific prompts that include relevant domain context, syntax examples, and validation instructions. Furthermore, we fine-tune the base LLM on a curated dataset of paired natural language requests and corresponding valid simulation scripts collected from expert users and public repositories.
+
+For output interpretation, we similarly fine-tune the model on datasets comprising raw simulation outputs (textual logs, tabular data, images) paired with expert-written summaries. This enables the system to generate informative descriptions highlighting key findings and potential anomalies.
+
+\subsection{Integration with Simulation Software}
+
+To enable end-to-end automation, we develop adapters that translate generated scripts into API calls or input files compatible with each simulator. For COMSOL, this involves programmatically generating MATLAB or Java code snippets via its scripting interface; for LAMMPS, input decks are constructed based on recognized templates. The adapters manage execution lifecycle events (job submission, monitoring, error handling), ensuring robustness against malformed inputs or runtime exceptions.
+
+\subsection{Evaluation Protocols}
+
+The effectiveness of our system is assessed through three complementary evaluation tracks: task accuracy benchmarking, usability studies with domain experts, and safety analysis.
+
+\subsubsection{Task Accuracy Benchmarking}
+
+We compile a benchmark suite consisting of 100 representative tasks drawn from published physics and engineering literature. Each task includes a natural language description (e.g., ``Simulate heat transfer in a copper rod at 300K'') along with ground truth scripts validated by experts. The system's performance is measured by its ability to generate correct scripts that reproduce reference results when executed in COMSOL or LAMMPS. Task accuracy is quantified using exact-match metrics as well as downstream output similarity measures (e.g., RMSE for numerical outputs).
+
+\subsubsection{Usability Study}
+
+To assess practical utility, we conduct a user study involving 20 scientists (10 physicists, 10 engineers) recruited from academic institutions. Participants interact with the interface to complete a set of predefined tasks reflective of their expertise areas. Usability is measured using standard instruments such as the System Usability Scale (SUS), completion time statistics, and qualitative feedback collected through semi-structured interviews. We also analyze interaction logs to identify common failure modes and user adaptation strategies.
+
+\subsubsection{Safety Analysis}
+
+Given the potential risks associated with incorrect simulations in scientific research, we implement automated safeguards within the system to detect anomalous inputs/outputs (e.g., physically implausible parameters). Additionally, we conduct adversarial testing by introducing ambiguous or intentionally misleading commands to probe system robustness. Safety incidents are categorized according to severity and root cause analysis is performed to inform future mitigation strategies.
+
+\subsection{Datasets}
+
+Three main datasets are utilized in this work:
+
+\begin{itemize}
+    \item \textbf{NL-Sim Corpus}: A collection of 5,000 paired samples of natural language requests and corresponding validated simulation scripts for COMSOL and LAMMPS.
+    \item \textbf{Output Summary Dataset}: 2,000 samples mapping raw simulation outputs to expert-written summaries across multiple physical domains.
+    \item \textbf{User Study Interaction Logs}: Anonymized transcripts and metadata from user sessions during usability evaluation.
+\end{itemize}
+
+All datasets are split into training, validation, and test subsets for model development and benchmarking purposes.
+
+\subsection{Implementation Details}
+
+The system is implemented using Python 3.9 with integration wrappers for COMSOL's LiveLink API and LAMMPS via PyLammps. The LLM components utilize HuggingFace Transformers library for model fine-tuning. All experiments are conducted on servers equipped with NVIDIA A100 GPUs. Ethical approval was obtained for all user studies in accordance with institutional review board guidelines.
+
+In summary, our methodology combines advanced LLM techniques with rigorous evaluation protocols to realize an accessible yet robust interface for scientific simulation software.

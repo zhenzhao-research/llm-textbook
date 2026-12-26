@@ -1,0 +1,44 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Findings and Contributions}
+
+This work presents a novel framework leveraging large language models (LLMs) for the automated drafting and auditing of organizational policies, with a particular focus on ethical decision-making. By integrating LLMs into the policy generation process, we demonstrate the potential to enhance scalability, consistency, and auditability in organizational governance. Our proposed human-in-the-loop pipeline enables stakeholders to validate and refine policy drafts, addressing both contextual and ethical nuances that may be missed by automated systems alone. Furthermore, we introduce a quantitative metric for ethical compliance, facilitating systematic evaluation of generated policies against legal, organizational, and societal standards.
+
+The empirical results indicate that LLMs can produce policy drafts that are largely coherent and align with high-level ethical principles when provided with well-structured prompts and explicit constraints. The integration of human oversight not only mitigates risks associated with automation but also ensures that final policies reflect organizational values and domain-specific requirements. Our approach bridges AI ethics and practical governance, offering an auditable pathway for organizations seeking to scale policy development without sacrificing quality or accountability.
+
+\subsection{Limitations}
+
+Despite the promising outcomes, several limitations warrant consideration. First, the reliance on pre-trained LLMs introduces inherent biases present in their training data. These biases can manifest as subtle omissions or misinterpretations of ethical norms, particularly in domains where organizational context diverges from public discourse. While our human-in-the-loop mechanism helps to surface and address some of these issues, complete mitigation remains challenging.
+
+Second, the effectiveness of policy generation is highly sensitive to prompt engineering and the specificity of input constraints. Ambiguous or incomplete prompts can lead to policy drafts that lack clarity or fail to meet regulatory requirements. This places significant responsibility on policy designers to carefully curate inputs—a process that itself requires expertise and may limit accessibility for smaller organizations lacking dedicated resources.
+
+Third, our ethical compliance metric, while useful for benchmarking, is necessarily reductive. Ethical decision-making in organizations is multifaceted and context-dependent; quantifying compliance through discrete metrics may overlook important qualitative aspects such as stakeholder trust or cultural fit. Moreover, our evaluation primarily addresses textual alignment with predefined standards rather than real-world implementation or long-term impacts.
+
+Fourth, scalability of human oversight poses practical constraints. As organizations increase the volume and complexity of internal policies, maintaining rigorous review cycles becomes resource-intensive. Automation can alleviate some burdens but may inadvertently introduce new risks if oversight is diluted.
+
+Finally, our experiments are limited to a subset of policy domains (e.g., data usage, fairness, employee safety) within a controlled research environment. Generalization to broader contexts—including cross-jurisdictional legal frameworks or rapidly evolving ethical landscapes—remains an open question.
+
+\subsection{Future Directions}
+
+Several avenues merit further investigation to advance AI-assisted policy generation for ethical decision-making:
+
+\begin{itemize}
+    \item \textbf{Bias Mitigation:} Future work should explore dynamic fine-tuning techniques and bias detection modules tailored to organizational contexts. Incorporating diverse stakeholder feedback during model adaptation may help reduce systemic biases.
+    
+    \item \textbf{Contextual Adaptation:} Enhancing LLMs' ability to interpret nuanced organizational culture and local regulations could improve relevance and acceptability of generated policies. Techniques such as retrieval-augmented generation or domain-specific pre-training warrant exploration.
+    
+    \item \textbf{Metric Development:} More sophisticated metrics capturing qualitative dimensions of ethical compliance are needed. Multi-modal evaluation frameworks—combining textual analysis with user studies or scenario-based assessments—could provide richer insights.
+    
+    \item \textbf{Human-AI Collaboration:} Investigating optimal configurations for human-in-the-loop validation—including workflows that balance efficiency with thoroughness—will be critical for practical adoption at scale.
+    
+    \item \textbf{Deployment Studies:} Longitudinal field studies examining the deployment of AI-generated policies within real organizations can illuminate practical challenges and unintended consequences not captured in controlled experiments.
+    
+    \item \textbf{Transparency and Explainability:} Developing tools that elucidate how LLMs arrive at specific recommendations will foster greater trust among stakeholders and facilitate regulatory compliance.
+\end{itemize}
+
+\subsection{Broader Implications}
+
+The intersection of AI ethics and organizational governance is poised to reshape how institutions formulate internal policies. Automated systems offer significant potential for efficiency gains but must be deployed thoughtfully to uphold accountability, transparency, and inclusivity. Our findings underscore the importance of combining advanced language technologies with robust human oversight mechanisms. As LLMs become increasingly capable, ongoing vigilance will be required to ensure that automation serves—not supplants—the nuanced judgment required for truly ethical decision-making in complex organizational settings.
+
+In conclusion, while our framework marks a step forward in scalable policy generation and auditing, realizing its full potential will require concerted effort across technical innovation, interdisciplinary collaboration, and continuous engagement with evolving ethical standards.

@@ -1,0 +1,30 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+This work introduces a novel approach to legal document simplification, leveraging large language models (LLMs) to bridge the gap between complex legalese and plain-language comprehension for the general public. By curating a dataset of legal clauses paired with expert-crafted simplifications, we establish a new benchmark that enables rigorous assessment of automated simplification systems in the legal domain. Our controllable generation pipeline, which integrates domain-specific constraints, demonstrates promising results in producing text that is both accessible and faithful to original legal intent.
+
+One of the key takeaways from our study is the effectiveness of LLMs when guided by explicit control mechanisms and legal constraints. The generated outputs exhibit substantial improvements in readability scores while maintaining high levels of semantic fidelity and factual accuracy, as measured by both automatic metrics and human evaluation. This suggests that with appropriate training data and design considerations, LLMs can serve as valuable tools for enhancing public access to legal information—potentially reducing barriers faced by individuals without formal legal education.
+
+Moreover, our work highlights the importance of robust evaluation frameworks in this context. We propose and validate a suite of automatic metrics tailored for legal simplification tasks, including measures for syntactic complexity reduction, preservation of critical legal meaning, and detection of potential factual distortions. These metrics facilitate reproducible comparisons across models and enable systematic progress tracking as the field evolves.
+
+Ethical considerations are central to our deployment guidelines. We underscore the necessity for transparency about model limitations, regular audits for bias or misrepresentation, and consultation with domain experts during system development and deployment. The guidelines presented herein aim to foster responsible use of LLM-based simplification tools within legal aid organizations and public-facing platforms.
+
+\subsection{Limitations}
+
+Despite encouraging results, several limitations warrant attention. First, while our dataset covers a diverse array of legal clauses from multiple jurisdictions, it cannot capture the full spectrum of global legal language variation. Nuances specific to local laws, cultural contexts, or highly specialized domains may not be adequately represented, potentially affecting the generalizability of trained models.
+
+Second, although our controllable pipeline incorporates basic domain constraints, it remains an open challenge to ensure that all subtle implications embedded in original legal text are preserved post-simplification. Some edge cases—such as clauses with intricate conditional logic or ambiguous phrasing—may result in oversimplified outputs that inadvertently alter intended meaning or omit critical caveats. Automated metrics, while useful, may not fully capture these subtleties; ongoing reliance on expert human review is thus essential for high-stakes applications.
+
+Third, factual accuracy assessment in legal simplification is inherently difficult due to the interpretative nature of law. Our evaluation relies on proxies such as semantic similarity and expert annotation but cannot guarantee absolute correctness in all scenarios. Furthermore, LLMs themselves are subject to known risks including hallucination, propagation of biases present in training data, and susceptibility to adversarial prompts. These risks necessitate careful monitoring and fail-safe mechanisms prior to real-world deployment.
+
+Fourth, user studies conducted as part of this work are limited in scale and demographic diversity. While initial feedback indicates improved accessibility for laypersons, further research is needed to understand long-term effects on user comprehension, trust in automated systems, and downstream impacts on legal decision-making.
+
+\subsection{Future Directions}
+
+To address these limitations and extend our findings, several avenues for future research emerge. Expanding the dataset to include more jurisdictions, languages, and specialized areas of law would enhance model robustness and applicability. Incorporating advanced constraint-based decoding methods could further improve fidelity to complex legal intent. Development of interactive systems that facilitate collaboration between LLMs and human experts may help mitigate risks associated with automation.
+
+In addition, longitudinal studies assessing real-world outcomes—such as increased access to justice or improved self-representation among underserved populations—are needed to evaluate societal impact. Finally, research into explainability techniques tailored for legal simplification could foster greater transparency and user confidence in AI-driven tools.
+
+In summary, while our study lays important groundwork for LLM-assisted legal document simplification, continued interdisciplinary collaboration between technologists, legal professionals, ethicists, and end-users will be vital for realizing its full potential.

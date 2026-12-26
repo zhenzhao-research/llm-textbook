@@ -1,0 +1,60 @@
+{
+    "name": "Li Wei",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "Tencent",
+            "job_duties": "Developed and maintained backend services for the WeChat platform using Java and Spring Boot. Collaborated with a cross-functional team to design scalable microservices architecture. Implemented automated unit and integration tests to improve code reliability and reduce deployment errors. Participated in daily stand-up meetings and contributed to sprint planning sessions, ensuring timely delivery of project milestones. Optimized database queries which resulted in a 15% reduction in response time for key APIs."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Data Science Intern",
+            "organization": "Alibaba Cloud",
+            "job_duties": "Assisted in building machine learning models for customer behavior prediction on Alibaba's e-commerce platform. Cleaned, processed, and analyzed large datasets using Python and Pandas to extract meaningful insights. Developed data visualization dashboards with Tableau to present findings to stakeholders. Worked alongside senior data scientists to experiment with feature engineering techniques for improving model accuracy. Documented all research processes and results to support future development efforts."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2024,
+            "degree": "M.Sc. in Computer Science",
+            "institution": "Tsinghua University",
+            "main_courses": [
+                "Advanced Algorithms",
+                "Machine Learning",
+                "Distributed Systems",
+                "Database Systems",
+                "Natural Language Processing"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Shanghai Jiao Tong University",
+            "main_courses": [
+                "Data Structures",
+                "Operating Systems",
+                "Computer Networks",
+                "Software Engineering",
+                "Artificial Intelligence"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Java",
+        "Python",
+        "Spring Boot",
+        "Machine Learning",
+        "SQL",
+        "Data Analysis",
+        "Tableau",
+        "Git",
+        "Team Collaboration",
+        "Problem Solving"
+    ]
+}

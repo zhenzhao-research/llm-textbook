@@ -1,0 +1,58 @@
+{
+    "name": "Ananya Sharma",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Economic Analyst",
+            "organization": "Centre for Economic Research India",
+            "job_duties": "Conducted in-depth macroeconomic analyses to support policy recommendations for government agencies. Developed econometric models to forecast economic trends and assess the impact of fiscal policies. Collaborated with a team of researchers to prepare quarterly economic outlook reports for stakeholders. Led workshops on quantitative research methods for junior analysts, enhancing their analytical capabilities. Presented findings at internal conferences and contributed to the development of data visualization tools for more effective communication of results."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2022,
+            "position": "Research Intern - Economic Policy",
+            "organization": "Indian Institute of Economic Studies",
+            "job_duties": "Assisted senior economists in collecting and cleaning large datasets related to labor markets and public finance. Conducted literature reviews to identify best practices in economic policy implementation across developing nations. Supported the drafting of policy briefs by synthesizing research outcomes and statistical analyses. Participated in stakeholder interviews to gather qualitative insights on the effectiveness of welfare programs. Contributed to the design of surveys that measured the socio-economic impact of recent regulatory changes."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2021,
+            "degree": "M.A. in Economics",
+            "institution": "Delhi School of Economics",
+            "main_courses": [
+                "Advanced Econometrics",
+                "Development Economics",
+                "Public Policy Analysis",
+                "International Trade Theory",
+                "Financial Economics"
+            ]
+        },
+        {
+            "start_year": 2016,
+            "end_year": 2019,
+            "degree": "B.A. (Hons.) in Economics",
+            "institution": "University of Mumbai",
+            "main_courses": [
+                "Microeconomic Theory",
+                "Macroeconomic Principles",
+                "Statistics for Economists",
+                "Economics of Growth",
+                "Indian Economic Development"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Statistical analysis (Stata, R)",
+        "Economic modeling",
+        "Data visualization (Tableau)",
+        "Policy evaluation",
+        "Report writing",
+        "Quantitative research methods",
+        "Team collaboration",
+        "Survey design"
+    ]
+}

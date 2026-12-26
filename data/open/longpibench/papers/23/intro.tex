@@ -1,0 +1,26 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have rapidly advanced the state-of-the-art in natural language understanding, generation, and reasoning~\cite{brown2020language, openai2023gpt4, touvron2023llama}. Their impressive performance has facilitated widespread adoption across diverse applications, from conversational agents to decision-support systems. However, recent studies have highlighted a critical challenge: LLMs frequently produce answers with high confidence even when they are incorrect or uncertain~\cite{kadavath2022language, si2022prompting, xiong2023uncertainty}. This phenomenon of \emph{overconfidence} poses significant risks in real-world deployments, where miscalibrated confidence can lead to misleading information, poor user trust, and suboptimal decisions.
+
+The issue of confidence calibration—ensuring that a model's predicted confidence aligns with the actual correctness of its outputs—has been extensively studied in traditional machine learning~\cite{guo2017calibration, platt1999probabilistic}. In classification settings, techniques such as temperature scaling and isotonic regression have proven effective for aligning predicted probabilities with empirical accuracy. However, these methods do not directly translate to generative models like LLMs, which operate over complex output spaces and often lack explicit probability estimates for entire responses. Moreover, the nature of uncertainty in LLMs is multifaceted: it arises not only from ambiguous queries but also from inherent limitations in training data, knowledge representation, and decoding procedures.
+
+Recent work has attempted to estimate uncertainty in LLMs using methods such as Monte Carlo dropout~\cite{gal2016dropout}, self-consistency sampling~\cite{wang2022selfconsistency}, and prompt-based techniques~\cite{si2022prompting}. While these approaches provide useful signals about model uncertainty, they do not fully address the alignment between stated confidence and answer correctness. In practice, LLMs may produce highly confident but erroneous responses—particularly in knowledge-based or reasoning tasks where ground-truth uncertainty is nontrivial to ascertain. Furthermore, existing benchmarks rarely include explicit labels for answer uncertainty, limiting the ability to systematically evaluate and mitigate overconfidence.
+
+This gap is particularly salient for conversational and decision-making systems, where users rely on both the content and the expressed confidence of model outputs. Overconfident errors can erode trust and propagate misinformation, while underconfident correct answers may unnecessarily hinder effective collaboration. Thus, there is an urgent need for principled methods to quantify and calibrate overconfidence in LLMs, especially under conditions of epistemic or aleatoric uncertainty.
+
+In this work, we present a comprehensive study of overconfidence in LLMs' uncertain answers. We construct a novel dataset that annotates ground-truth uncertainty alongside correctness labels across a range of knowledge-intensive and reasoning tasks. Building on this foundation, we propose calibration strategies that leverage self-consistency sampling and uncertainty-aware decoding mechanisms to better align LLMs' expressed confidence with their actual accuracy. Our approach enables more reliable quantification of overconfidence and provides actionable guidance for deploying LLM-powered systems in safety-critical domains.
+
+Specifically, our research introduces new metrics for measuring overconfidence at both the instance and system levels. We further develop practical algorithms that adjust model confidence post-hoc or during generation by aggregating signals from multiple sampled completions. Through extensive empirical evaluation on our curated dataset and standard benchmarks, we demonstrate that our methods substantially reduce overconfident errors without sacrificing overall performance.
+
+Our contributions are summarized as follows:
+
+\begin{itemize}
+    \item We introduce a novel dataset containing ground-truth uncertainty annotations for knowledge-based and reasoning tasks, enabling systematic study of LLM overconfidence.
+    \item We propose new metrics for quantifying overconfidence in generative models at both the instance level (e.g., confidence-correctness gap) and system level (e.g., calibrated accuracy curves).
+    \item We develop calibration techniques based on self-consistency sampling and uncertainty-aware decoding that effectively align LLMs' expressed confidence with answer correctness.
+    \item We empirically validate our methods across multiple benchmarks, showing significant improvements in confidence calibration while maintaining answer quality.
+    \item We discuss implications for deploying calibrated LLMs in conversational and decision-making systems, highlighting directions for future research.
+\end{itemize}
+
+By addressing the challenge of overconfidence in LLMs' uncertain answers through rigorous quantification and principled mitigation strategies, our work advances the reliability and transparency of language model-driven applications.

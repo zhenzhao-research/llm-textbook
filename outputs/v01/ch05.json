@@ -1,0 +1,144 @@
+{
+  "chapter": "1.5",
+  "seed": 42,
+  "config": {
+    "gpt_config": {
+      "n_layer": 4,
+      "d_model": 128,
+      "n_head": 4,
+      "d_ff": 512,
+      "vocab_size": 1000,
+      "max_seq_len": 64,
+      "tie_embeddings": true
+    },
+    "batch": 2,
+    "seq_len": 64,
+    "dtype": "float32",
+    "activation_measure": "CPU saved-for-backward tensor bytes via saved_tensors_hooks, parameter storages excluded"
+  },
+  "metrics": {
+    "normalization": {
+      "rmsnorm_max_abs_error_vs_manual": 0.0,
+      "layernorm_max_abs_error_vs_torch": 0.0
+    },
+    "parameters": {
+      "config": {
+        "n_layer": 4,
+        "d_model": 128,
+        "n_head": 4,
+        "d_ff": 512,
+        "vocab_size": 1000,
+        "max_seq_len": 64,
+        "tie_embeddings": true
+      },
+      "breakdown": {
+        "token_embedding": 128000,
+        "attention": 262144,
+        "ffn": 786432,
+        "block_norm": 1024,
+        "final_norm": 128,
+        "output_head": 0
+      },
+      "actual_total": 1177728,
+      "formula_param_count": 1176704,
+      "formula_plus_block_norm_gains": 1177728,
+      "block_norm_gains_added": 1024,
+      "relative_error_vs_formula": 0.0008694707097054668,
+      "formula_terms": {
+        "attention_per_layer": 65536,
+        "ffn_per_layer": 196608,
+        "token_embedding": 128000,
+        "final_norm": 128,
+        "block_norm_gains": 1024
+      }
+    },
+    "activation_memory": {
+      "actual_saved_bytes": 8136192,
+      "actual_saved_mb": 8.136192,
+      "unique_saved_tensors": 94,
+      "estimated_bytes": 6946816,
+      "estimated_mb": 6.946816,
+      "estimate_over_actual": 0.8538166257630105,
+      "estimator_formula": "L*[B*T*(8d+4d_ff)+B*h*T^2] + 2*B*T*d"
+    },
+    "pre_post_ln": {
+      "pre_ln_layer_output_std": [
+        1.102211356163025,
+        1.2064675092697144,
+        1.3425111770629883,
+        1.4953497648239136
+      ],
+      "post_ln_layer_output_std": [
+        1.0000226497650146,
+        0.9998135566711426,
+        0.9999083280563354,
+        1.0000278949737549
+      ],
+      "pre_ln_std_cv": 0.11470460107217763,
+      "post_ln_std_cv": 8.875880258434244e-05,
+      "pre_ln_input_grad_norm": 0.11663853377103806,
+      "post_ln_input_grad_norm": 5.595830909754795e-09,
+      "pre_ln_param_grad_norm": 2.0650269333474016,
+      "post_ln_param_grad_norm": 0.25691568565248063,
+      "gradient_norm_ratio_pre_over_post": 20843827.422967836,
+      "setup": "same weights, 4 blocks, d=64, 4 heads, d_ff=128, SwiGLU, RMSNorm, RoPE, causal, input std=1"
+    },
+    "boundary_note": "激活显存为 CPU 上 saved-for-backward 张量字节数，不等同于 GPU 峰值显存；Pre/Post-LN 对照是同样权重、随机输入下的初始化探针，不代表训练后的梯度行为。"
+  },
+  "assertions": [
+    {
+      "name": "rmsnorm_matches_reference",
+      "expected": "<1e-10",
+      "actual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "layernorm_matches_torch",
+      "expected": "<1e-12",
+      "actual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "param_actual_eq_formula_plus_norm_gains",
+      "expected": 1177728,
+      "actual": 1177728,
+      "passed": true
+    },
+    {
+      "name": "param_relative_error_vs_formula",
+      "expected": "<0.05",
+      "actual": 0.0008694707097054668,
+      "passed": true
+    },
+    {
+      "name": "activation_estimate_within_factor_2",
+      "expected": "0.5 <= estimate/actual <= 2.0",
+      "actual": 0.8538166257630105,
+      "passed": true
+    },
+    {
+      "name": "pre_ln_has_larger_input_grad_at_init",
+      "expected": "pre > post",
+      "actual": [
+        0.11663853377103806,
+        5.595830909754795e-09
+      ],
+      "passed": true
+    },
+    {
+      "name": "post_ln_output_std_near_one",
+      "expected": "|std-1| < 0.1",
+      "actual": [
+        1.0000226497650146,
+        0.9998135566711426,
+        0.9999083280563354,
+        1.0000278949737549
+      ],
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.30312901900106226,
+  "figures": [
+    "plots/v01_ch05_block_structure.svg"
+  ]
+}

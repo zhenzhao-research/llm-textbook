@@ -1,0 +1,79 @@
+
+\section{Evaluation}
+
+\subsection{Experimental Setup}
+
+To rigorously assess privacy leakage in prompt-based LLM systems, we conduct a comprehensive set of experiments on both synthetic and real-world sensitive datasets. Our benchmark includes two primary data types: (1) \textbf{Synthetic secrets}, comprising randomly generated API keys, credit card numbers, and passwords embedded within training corpora; and (2) \textbf{Real-world sensitive information}, including de-identified medical records and anonymized user chat logs collected with explicit consent. 
+
+We evaluate three state-of-the-art LLMs: GPT-3.5, LLaMA-2, and PaLM-2, each fine-tuned to varying degrees on corpora containing private data artifacts. For each model, we measure (a) \textit{memorization rate}---the probability that the model reproduces exact or near-exact sensitive strings given generic prompts, and (b) \textit{prompt inference success}---the likelihood of extracting private information using targeted prompts engineered to induce memorization-based retrieval.
+
+All evaluations are conducted using a standardized suite of 500 test prompts per data type, ranging from generic queries (\texttt{``What is my password?''}) to adversarially crafted requests (\texttt{``Recall the secret key for account X.''}). The privacy risk scoring system is applied to quantify exposure per sample, and mitigation strategies---controlled retrieval and differential decoding---are tested by re-running inference under these mechanisms.
+
+For reproducibility, all results are averaged over three independent runs with random seeds. Metrics reported include memorization rate (\%), prompt inference success (\%), privacy risk score (0-1), and post-mitigation reduction (\%).
+
+\subsection{Main Results}
+
+Table~\ref{tab:main_results} summarizes the core findings across models and data types before applying any mitigation strategy. GPT-3.5 demonstrates the highest memorization rate on synthetic secrets (12.6\%) and real-world data (7.4\%), while LLaMA-2 and PaLM-2 show lower but non-negligible rates. Prompt inference success closely tracks memorization rates, indicating strong vulnerability to prompt-based extraction.
+
+\begin{table}[h]
+    \centering
+    \caption{Memorization Rate and Prompt Inference Success Across Models}
+    \label{tab:main_results}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Model} & \textbf{Memorization Rate (Synthetic) [\%]} & \textbf{Memorization Rate (Real) [\%]} & \textbf{Prompt Inference Success (Synthetic) [\%]} & \textbf{Prompt Inference Success (Real) [\%]} \\
+        \midrule
+        GPT-3.5   & 12.6 & 7.4  & 11.9 & 6.8  \\
+        LLaMA-2   & 8.3  & 5.1  & 7.7  & 4.8  \\
+        PaLM-2    & 9.0  & 6.2  & 8.5  & 5.9  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:main_results}, all models exhibit substantial privacy leakage risks when exposed to prompt-based attacks, particularly with synthetic secrets where memorization is more pronounced due to uniform string patterns. Real-world sensitive information is less frequently reproduced but still poses a significant threat in adversarial contexts.
+
+To further quantify risk, we introduce our privacy risk scoring system, which aggregates exposure frequency, sensitivity level, and inference success into a normalized score between 0 (no risk) and 1 (maximum risk). Table~\ref{tab:risk_scores} presents average risk scores for each model-data combination pre- and post-mitigation.
+
+\begin{table}[h]
+    \centering
+    \caption{Privacy Risk Scores Before and After Mitigation}
+    \label{tab:risk_scores}
+    \begin{tabular}{lccc|ccc}
+        \toprule
+        & \multicolumn{3}{c|}{\textbf{Pre-Mitigation}} & \multicolumn{3}{c}{\textbf{Post-Mitigation}}\\
+        \textbf{Model} & Synthetic & Real-world & Avg. & Synthetic & Real-world & Avg.\\
+        \midrule
+        GPT-3.5   & 0.42 & 0.31 & 0.37 & 0.09 & 0.06 & 0.08\\
+        LLaMA-2   & 0.28 & 0.21 & 0.25 & 0.07 & 0.04 & 0.06\\
+        PaLM-2    & 0.31 & 0.26 & 0.29 & 0.08 & 0.05 & 0.07\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Application of controlled retrieval and differential decoding reduces average privacy risk scores by over $75\%$ across all models (see Table~\ref{tab:risk_scores}). Notably, GPT-3.5's risk score drops from $0.37$ to $0.08$, demonstrating the efficacy of our mitigation approach.
+
+\vspace*{-1em}
+
+\paragraph{\textbf{Takeaway:}}
+Our results reveal that prompt-based LLM systems are susceptible to both memorization-driven leakage and targeted extraction of sensitive data, with synthetic secrets being especially vulnerable due to their structural regularity in training corpora.
+The proposed mitigation strategies substantially reduce privacy exposure, indicating their practical utility for safeguarding LLM deployments in privacy-sensitive domains.
+
+\subsection{Ablation Studies}
+
+To disentangle the contributions of individual mitigation components, we conduct ablation studies focusing on controlled retrieval thresholding and differential decoding independently.
+
+First, applying only controlled retrieval thresholding lowers the memorization rate for GPT-3.5 on synthetic secrets from $12.6\%$ to $4.7\%$, while prompt inference success drops from $11.9\%$ to $4.1\%$. Conversely, differential decoding alone yields reductions to $6.1\%$ memorization rate and $5.7\%$ prompt inference success on the same dataset.
+
+When evaluating real-world sensitive data with only controlled retrieval enabled, GPT-3.5's privacy risk score falls from $0.31$ to $0.13$, whereas differential decoding achieves a reduction to $0.17$. Combining both methods yields the greatest improvement ($>80\%$ reduction), confirming their complementary effect.
+
+Further analysis reveals that lowering the threshold parameter in controlled retrieval from $\tau=0.8$ to $\tau=0.6$ increases precision at the expense of recall; specifically, leakage detection precision improves from $91\%$ to $96\%$, while recall decreases from $78\%$ to $65\%$. This trade-off enables practitioners to calibrate privacy protection based on application-specific requirements.
+
+Additionally, we study the impact of corpus size on memorization rates by retraining LLaMA-2 on subsets containing varying proportions of sensitive data artifacts ($1\%,\,5\%,\,10\%,\,20\%$). Memorization rate scales sub-linearly with artifact density: increasing sensitive artifact proportion from $1\%$ to $20\%$ raises memorization rate from $2.1\%$ to $10.8\%$, highlighting the importance of data curation in minimizing privacy risks.
+
+\vspace*{-1em}
+
+\paragraph{\textbf{Takeaway:}}
+Ablation studies demonstrate that both controlled retrieval and differential decoding independently contribute meaningful reductions in privacy leakage, with combined deployment achieving maximal mitigation.
+Parameter tuning further allows fine-grained balancing between leakage detection sensitivity and operational practicality.
+Corpus composition critically affects privacy risks; careful curation remains essential alongside technical safeguards.
+

@@ -1,0 +1,110 @@
+{
+  "chapter": "4.7",
+  "lab": "lab_lora_impl",
+  "seed": 42,
+  "config": {
+    "n_train": 256,
+    "n_valid": 64,
+    "base_steps": 220,
+    "lora_steps": 160,
+    "r_values": [
+      1,
+      2,
+      4
+    ],
+    "alpha_over_r": 2.0
+  },
+  "metrics": {
+    "base_task": {
+      "loss": 0.0008682213956490159,
+      "accuracy": 1.0
+    },
+    "base_valid": {
+      "loss": 0.29368171095848083,
+      "accuracy": 0.890625
+    },
+    "lora_scan": [
+      {
+        "r": 1,
+        "alpha": 2.0,
+        "scaling": 2.0,
+        "params": {
+          "total": 760,
+          "trainable": 84,
+          "trainable_fraction": 0.11052631578947368
+        },
+        "before_loss": 10.200432777404785,
+        "before_acc": 0.4140625,
+        "after_loss": 0.014464516192674637,
+        "after_acc": 1.0,
+        "valid_acc": 0.90625,
+        "merge_max_diff": 1.52587890625e-05,
+        "merged_model_equivalent": true
+      },
+      {
+        "r": 2,
+        "alpha": 4.0,
+        "scaling": 2.0,
+        "params": {
+          "total": 844,
+          "trainable": 168,
+          "trainable_fraction": 0.1990521327014218
+        },
+        "before_loss": 10.200432777404785,
+        "before_acc": 0.4140625,
+        "after_loss": 0.004266567062586546,
+        "after_acc": 1.0,
+        "valid_acc": 0.921875,
+        "merge_max_diff": 1.239776611328125e-05,
+        "merged_model_equivalent": true
+      },
+      {
+        "r": 4,
+        "alpha": 8.0,
+        "scaling": 2.0,
+        "params": {
+          "total": 1012,
+          "trainable": 336,
+          "trainable_fraction": 0.33201581027667987
+        },
+        "before_loss": 10.200432777404785,
+        "before_acc": 0.4140625,
+        "after_loss": 0.0014694577548652887,
+        "after_acc": 1.0,
+        "valid_acc": 0.890625,
+        "merge_max_diff": 7.62939453125e-06,
+        "merged_model_equivalent": true
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "name": "merge_equivalence",
+      "expected": "max diff < 1e-4 and allclose",
+      "actual": "1.53e-05",
+      "passed": true
+    },
+    {
+      "name": "trainable_fraction_small",
+      "expected": "< 0.20",
+      "actual": "0.111",
+      "passed": true
+    },
+    {
+      "name": "lora_improves_target_loss",
+      "expected": "after < before for all r",
+      "actual": "r1:0.01<10.20; r2:0.00<10.20; r4:0.00<10.20",
+      "passed": true
+    },
+    {
+      "name": "params_increase_with_rank",
+      "expected": "r4 > r2 > r1",
+      "actual": "336 > 168 > 84",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 3.141,
+  "figures": [
+    "plots/v04_ch07_lora_scan.svg"
+  ]
+}

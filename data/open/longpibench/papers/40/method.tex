@@ -1,0 +1,55 @@
+
+\section{Method}
+
+\subsection{Overview}
+
+We propose a framework for automated hypothesis generation in biological research, leveraging large language models (LLMs) to synthesize hypotheses from extensive literature and experimental data. Our methodology is designed to identify novel and biologically plausible causal relationships, such as gene–disease or protein–pathway interactions, by parsing large-scale biomedical corpora and databases. The framework integrates advanced natural language processing (NLP) techniques, knowledge grounding strategies, and systematic evaluation protocols to ensure the quality and relevance of generated hypotheses. The approach comprises four principal stages: (1) data acquisition and preprocessing; (2) evidence extraction and representation; (3) LLM-driven hypothesis generation and ranking; and (4) benchmarking and evaluation.
+
+\subsection{Data Acquisition and Preprocessing}
+
+To facilitate comprehensive hypothesis generation, we aggregate a diverse set of biomedical resources, including peer-reviewed publications, curated databases, and experimental datasets. Specifically, our primary literature corpus is constructed from PubMed abstracts ($>$30M records), supplemented with full-text articles from the PMC Open Access Subset. Structured biological databases such as UniProt, Gene Ontology (GO), DisGeNET, Reactome, and BioGRID are incorporated to provide ground truth annotations and relational context.
+
+Raw textual data undergoes preprocessing using domain-adapted NLP pipelines. Tokenization, sentence segmentation, and named entity recognition (NER) are performed with models fine-tuned on biomedical text (e.g., SciSpacy, BioBERT). Entities are mapped to standardized identifiers (e.g., HGNC for genes, MeSH for diseases) via ontology-based normalization. We further apply co-reference resolution and relation extraction algorithms to capture explicit and implicit biological relationships across documents.
+
+\subsection{Evidence Extraction and Representation}
+
+Extracted entities and relations are structured into a heterogeneous knowledge graph $\mathcal{G} = (\mathcal{V}, \mathcal{E})$, where nodes $\mathcal{V}$ correspond to biological concepts (genes, proteins, diseases, pathways), and edges $\mathcal{E}$ denote observed or inferred interactions. Each edge is annotated with supporting evidence, including citation counts, confidence scores from relation extraction models, contextual metadata (e.g., organism, tissue type), and temporal information.
+
+To enhance the interpretability of downstream LLM reasoning, we generate evidence summaries for each candidate relationship using automatic summarization methods tailored to scientific discourse. These summaries distill multi-source findings into concise textual statements that can be fed into the LLM as grounded prompts.
+
+\subsection{LLM-Driven Hypothesis Generation}
+
+The core of our framework employs state-of-the-art transformer-based LLMs (e.g., GPT-4 or PaLM 2) for hypothesis synthesis. Given a query or seed concept $c$ (e.g., a disease or pathway of interest), the system retrieves relevant subgraphs from $\mathcal{G}$ along with their associated evidence summaries. These inputs are formatted as context-rich prompts that guide the LLM to generate hypotheses about plausible but previously unreported biological relationships involving $c$.
+
+To encourage factual grounding and minimize hallucinations, we adopt retrieval-augmented generation strategies~\cite{khandelwal2020retrieval}. Specifically, retrieved evidence snippets are interleaved with prompt instructions that explicitly require the model to cite supporting sources when proposing new hypotheses. We further implement chain-of-thought prompting~\cite{wei2022chain} to elicit stepwise reasoning processes that mirror scientific argumentation.
+
+Generated hypotheses are post-processed using rule-based filters to remove trivial or tautological statements. Each hypothesis $h$ is then evaluated along three axes:
+\begin{itemize}
+    \item \textbf{Novelty}: Assessed via semantic similarity search against existing literature using embedding-based retrieval methods.
+    \item \textbf{Plausibility}: Scored by the LLM itself through self-consistency checks and corroboration with known biological principles.
+    \item \textbf{Literature Support}: Quantified by counting the number of distinct sources indirectly supporting $h$ within $\mathcal{G}$.
+\end{itemize}
+A weighted ranking scheme aggregates these metrics to prioritize high-quality hypotheses for downstream analysis.
+
+\subsection{Benchmarking and Evaluation}
+
+To systematically evaluate hypothesis generation quality, we introduce a benchmark dataset comprising annotated gene–disease and protein–pathway pairs derived from recent review articles and expert-curated databases. For each pair, we construct test cases simulating real-world discovery scenarios: some pairs represent established relationships ("known"), while others are deliberately withheld as "unknown" but plausible connections supported by indirect evidence.
+
+We assess framework performance across several dimensions:
+\begin{enumerate}
+    \item \textbf{Precision@k}: Fraction of top-$k$ generated hypotheses matching ground-truth unknowns or subsequently validated by external experts.
+    \item \textbf{Novelty Score}: Average semantic distance between generated hypotheses and existing literature.
+    \item \textbf{Plausibility Rating}: Manual curation by domain experts who score each hypothesis for biological plausibility on a 5-point Likert scale.
+    \item \textbf{Grounding Quality}: Proportion of hypotheses accompanied by sufficient evidence citations traceable to input sources.
+\end{enumerate}
+
+For user study validation, we recruit PhD-level biologists to perform blinded reviews of randomly sampled hypotheses. Reviewers annotate each hypothesis for correctness, novelty, plausibility, and potential impact. Inter-rater agreement statistics are reported to quantify annotation reliability.
+
+All experimental codebases, benchmark datasets, prompts, model checkpoints, and annotation protocols will be released publicly upon publication for reproducibility.
+
+\subsection{Implementation Details}
+
+The system is implemented using Python 3.10 with HuggingFace Transformers for LLM inference and PyTorch Geometric for knowledge graph construction. Biomedical NER utilizes pretrained BioBERT models fine-tuned on the BC5CDR dataset. Relation extraction leverages ensemble approaches combining OpenIE-based systems with supervised classifiers trained on SemEval benchmarks. All experiments are conducted on NVIDIA A100 GPUs; hyperparameters are optimized via grid search over prompt templates and retrieval configurations.
+
+In summary, our method provides an end-to-end pipeline for LLM-assisted hypothesis generation in biology—grounded in empirical evidence—and establishes robust benchmarks for evaluating both generative quality and scientific utility.
+

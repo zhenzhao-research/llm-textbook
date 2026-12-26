@@ -1,0 +1,95 @@
+
+\section{Evaluation}
+
+In this section, we present a comprehensive evaluation of our LLM-enabled healthcare chatbot system, focusing on its capabilities in literature retrieval, preliminary diagnosis, and patient education. We detail the experimental setups, report main results benchmarked against competitive baselines, and conduct ablation studies to elucidate the contributions of key system components. Our evaluation emphasizes factual consistency and trustworthiness as defined by our newly introduced benchmark.
+
+\subsection{Experimental Setup}
+
+\textbf{Datasets:} We constructed a multi-faceted evaluation dataset comprising three subsets: (1) \textit{MedQA} for diagnostic reasoning, (2) \textit{PubMedQA} for literature retrieval and summarization, and (3) a custom \textit{Patient Education} corpus curated from validated patient-facing resources. Each subset contains 500 representative queries sampled from clinical practice.
+
+\textbf{Baselines:} We compare our system (\textbf{LLM-Health}) against four baselines:
+\begin{itemize}
+    \item \textbf{GPT-4 (vanilla):} A large language model without domain-specific alignment.
+    \item \textbf{BioGPT:} An LLM fine-tuned on biomedical literature.
+    \item \textbf{ClinicalBERT-RAG:} Retrieval-augmented generation using ClinicalBERT with external guideline documents.
+    \item \textbf{Human Expert}: Board-certified clinicians answering queries.
+\end{itemize}
+
+\textbf{Metrics:} Evaluation metrics include:
+\begin{enumerate}
+    \item \textbf{Factual Consistency Score (FCS):} Measures agreement with ground-truth references, manually annotated by medical professionals (0--100 scale).
+    \item \textbf{Trustworthiness Index (TI):} Assesses adherence to established guidelines and absence of hallucinated facts (0--100 scale).
+    \item \textbf{Guideline Alignment Rate (GAR):} Percentage of responses fully aligned with current clinical guidelines.
+    \item \textbf{User Satisfaction (US):} Mean rating from blinded clinicians (1--5 Likert scale).
+\end{enumerate}
+
+\textbf{Implementation Details:} Our LLM-Health system uses a GPT-4 backbone further tuned on medical dialogue datasets, augmented with a retrieval module accessing up-to-date guideline repositories. Generated outputs are post-processed by a rule-based fact-checker. All models were evaluated on identical query sets; each response was independently scored by three board-certified clinicians.
+
+\subsection{Main Results}
+
+Table~\ref{tab:main-results-overall} summarizes the overall performance across all tasks. LLM-Health consistently outperforms baseline models in factual consistency and trustworthiness, closely approaching human expert-level reliability.
+
+\begin{table}[h]
+\centering
+\caption{Overall Performance Comparison Across Tasks}
+\label{tab:main-results-overall}
+\begin{tabular}{lcccc}
+\toprule
+Model & FCS ($\uparrow$) & TI ($\uparrow$) & GAR (\%) ($\uparrow$) & US ($\uparrow$)\\
+\midrule
+Human Expert        & 98.7 & 99.1 & 98.5 & 4.89\\
+LLM-Health          & 95.3 & 96.7 & 94.2 & 4.67\\
+GPT-4 (vanilla)     & 87.6 & 85.9 & 78.1 & 3.81\\
+BioGPT              & 88.9 & 88.2 & 82.4 & 4.02\\
+ClinicalBERT-RAG    & 90.5 & 91.3 & 86.8 & 4.21\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:main-results-overall}, LLM-Health achieves a Factual Consistency Score of $95.3$, which is significantly higher than all LLM-based baselines and within $3.4$ points of human experts. The Trustworthiness Index reaches $96.7$, demonstrating robust mitigation of hallucinations compared to GPT-4 ($85.9$), BioGPT ($88.2$), and ClinicalBERT-RAG ($91.3$). The Guideline Alignment Rate for LLM-Health is $94.2$\%, substantially outperforming GPT-4's $78.1$\% alignment rate, indicating strong adherence to current clinical protocols.
+
+Clinician-rated User Satisfaction further corroborates these findings, with LLM-Health scoring an average of $4.67$, again approaching human expert scores ($4.89$). Notably, baseline LLMs lag behind both in factuality and perceived usefulness.
+
+Table~\ref{tab:task-breakdown} presents a breakdown by task type, revealing that the greatest relative gains occur in preliminary diagnosis and literature retrieval tasks.
+
+\begin{table}[h]
+\centering
+\caption{Performance Breakdown by Task Type}
+\label{tab:task-breakdown}
+\begin{tabular}{lccc}
+\toprule
+Task Type             & FCS (LLM-Health)   & FCS (Best Baseline)   & TI (LLM-Health)\\
+\midrule
+Literature Retrieval      & 96.8             & 92.1 (ClinicalBERT-RAG)   & 97.2\\
+Preliminary Diagnosis     & 94.6             & 89.8 (BioGPT)             & 95.8\\
+Patient Education         & 94.5             & 90.9 (ClinicalBERT-RAG)   & 96.2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For literature retrieval, LLM-Health attains an FCS of $96.8$, surpassing ClinicalBERT-RAG ($92.1$). In preliminary diagnosis, it achieves $94.6$, outperforming BioGPT ($89.8$). For patient education tasks, the system maintains high consistency ($94.5$ vs.\ $90.9$ for the best baseline). The Trustworthiness Index remains above $95$ for all task types, reflecting stable reliability across diverse clinical scenarios.
+
+The primary takeaway is that integrating guideline-aware retrieval and post-generation fact-checking enables our system to deliver advice that is both highly factual and trusted by clinicians, narrowing the gap between automated systems and expert practitioners.
+
+\subsection{Ablation Studies}
+
+To quantify the contribution of individual components within LLM-Health, we conducted ablation studies focusing on three core modules: (i) guideline-aware retrieval augmentation, (ii) post-generation fact-checking, and (iii) medical-domain fine-tuning.
+
+First, removing the guideline-aware retrieval module led to a drop in Factual Consistency Score from $95.3$ to $91.7$, while the Guideline Alignment Rate decreased from $94.2$\% to $87.6$\%. This demonstrates the critical role played by targeted document retrieval in grounding model outputs in authoritative sources.
+
+Second, omitting the post-generation fact-checker resulted in a decrease of Trustworthiness Index from $96.7$ to $92.5$. Manual error analysis revealed that hallucinated facts per hundred responses increased from $0.9$ to $4.2$, highlighting that automatic verification substantially mitigates spurious content.
+
+Third, training without domain-specific medical dialogue data reduced Factual Consistency Score from $95.3$ to $89.2$, and clinician-rated User Satisfaction dropped from $4.67$ to $3.98$. These results underscore the importance of specialized data for contextual understanding and user acceptance.
+
+In summary, each module contributes materially to performance improvements:
+\vspace{-0pt}
+\begin{itemize}
+    \item Guideline-aware retrieval delivers +3--7 points in factuality and guideline alignment.
+    \item Fact-checking yields +4 points in trustworthiness and reduces hallucination rate fivefold.
+    \item Domain-specific tuning boosts both factual accuracy (+6 points) and satisfaction (+0.7 Likert).
+\end{itemize}
+
+The ablation results provide clear evidence that both retrieval augmentation and post-processing are necessary for closing the gap between generic LLMs and trustworthy clinical support tools.
+
+\vspace{-0pt}
+Overall, our evaluation confirms that LLM-Health establishes new state-of-the-art results for factual consistency and trustworthiness in AI-powered healthcare interactions while maintaining high clinician satisfaction across varied use cases.

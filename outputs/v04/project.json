@@ -1,0 +1,89 @@
+{
+  "volume": 4,
+  "name": "后训练端到端项目",
+  "seed": 42,
+  "pipeline": {
+    "sft_response_only_exact_match": 0.55,
+    "rm_holdout_accuracy": 0.949999988079071,
+    "dpo_train_accuracy": 1.0,
+    "dpo_ood_accuracy": 0.5,
+    "grpo_pass_rate": [
+      0.0,
+      0.14000000059604645
+    ],
+    "grpo_kl": 2.2115817070007324,
+    "bandit_grad_second_moment": {
+      "none": 0.08893631538156271,
+      "rloo": 0.028054994650864615,
+      "grpo_mean": 0.016440005124706093,
+      "grpo_std": 0.16161898224159094
+    },
+    "hacking_detected": true,
+    "lora_best_r": 2,
+    "lora_valid_acc": 0.921875,
+    "lora_merge_equiv": true,
+    "merge_best_lambda": 0.25
+  },
+  "rubric": {
+    "checks": [
+      {
+        "id": "R1",
+        "criterion": "SFT 只在回答区计损失优于全序列 mask，且验证指标真实提升",
+        "passed": true,
+        "detail": "response loss 3.654→0.160；valid exact_match response-only 0.55 vs full-mask 0.10，NLL 0.661 vs 1.104。",
+        "evidence": [
+          "outputs/v04/ch01.json#metrics.response_only_valid"
+        ]
+      },
+      {
+        "id": "R2",
+        "criterion": "奖励模型有 holdout 准确率、长度偏差诊断与 PPO-KL 对照",
+        "passed": true,
+        "detail": "RM holdout acc 0.950；等质量长度偏差相关 1.00（说明奖励可能被长度劫持）；PPO 无 KL 约束 reward 1.20/KL 2.35/长度 8.0，有 KL 约束 reward 0.85/KL 0.25/长度 4.3。",
+        "evidence": [
+          "outputs/v04/ch02.json#metrics"
+        ]
+      },
+      {
+        "id": "R3",
+        "criterion": "DPO beta 扫描与 GRPO 训练曲线同时报告 OOD/熵/KL，不只看训练准确率",
+        "passed": true,
+        "detail": "DPO headline beta=0.05: train acc 1.00, OOD acc 0.50, log-ratio 33.0（过拟合/外推边界）；GRPO pass rate 0.00→0.14，KL 2.212，熵 0.099。",
+        "evidence": [
+          "outputs/v04/ch03.json#metrics",
+          "outputs/v04/ch04_rlvr.json#metrics"
+        ]
+      },
+      {
+        "id": "R4",
+        "criterion": "基线对照证明优势估计降低梯度方差；reward hacking 有检测实验",
+        "passed": true,
+        "detail": "梯度二阶矩 none 0.0889→grpo_mean 0.0164→rloo 0.0281；proxy-only 优化使 proxy 1.000 而 true 0.000，hacking 检测 detected=True（proxy gain 0.417, true gain -0.312）。",
+        "evidence": [
+          "outputs/v04/ch04_bandit.json#metrics.aggregate",
+          "outputs/v04/ch06.json#metrics"
+        ]
+      },
+      {
+        "id": "R5",
+        "criterion": "LoRA 合并等价、权重合并缓解任务干扰且给出选参与局限",
+        "passed": true,
+        "detail": "LoRA r=2 可训练占比 0.199、valid acc 0.922、合并最大差 1.1e-05；单任务专精后 merge λ=0.25 达 A/B 0.67/0.78（合并后仍低于各自专精度，干扰 A drop 0.28）；PRM 排序准确率 1.00。",
+        "evidence": [
+          "outputs/v04/ch07.json#metrics.lora_scan",
+          "outputs/v04/ch08.json#metrics.merge_sweep",
+          "outputs/v04/ch05.json#metrics.prm_ranking_accuracy"
+        ]
+      }
+    ],
+    "n_checks": 5,
+    "n_passed": 5,
+    "score": 1.0,
+    "all_passed": true
+  },
+  "artifacts": [
+    "outputs/v04/project/report.md",
+    "outputs/v04/project/overview.svg"
+  ],
+  "runtime_sec": 0.17
+}

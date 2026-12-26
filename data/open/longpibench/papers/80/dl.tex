@@ -1,0 +1,30 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+Our study introduces a novel benchmark for evaluating large language model (LLM) alignment in the presence of conflicting human values, simulating ethical dilemmas across diverse cultural, legal, and moral contexts. Through systematic experiments and metric-driven analysis, we provide insight into how contemporary LLMs navigate situations where human feedback is inherently heterogeneous and potentially contradictory.
+
+A key takeaway from our findings is that current alignment techniques often struggle to maintain consistency and transparency when exposed to value-laden conflicts. While models trained on aggregated human preferences can exhibit superficially plausible reasoning, our metrics reveal notable inconsistencies in their decision-making processes, especially when faced with edge cases that juxtapose incompatible moral stances. The benchmark exposes latent biases and highlights a tendency for models to default to majority or dominant cultural norms, raising concerns about equitable representation and robustness in global deployment scenarios.
+
+Our proposed metrics for value conflict resolution---including alignment consistency scores and reasoning transparency indices---enable fine-grained assessment of LLM behavior beyond conventional accuracy or helpfulness measures. These metrics uncover whether models can articulate the underlying trade-offs and justify their choices in a manner that reflects the diversity of input perspectives. Furthermore, our structured preference aggregation strategies demonstrate the potential to enhance multi-perspective alignment by explicitly modeling conflicting feedback rather than smoothing it out through simple averaging or majority voting.
+
+This work underscores the importance of moving beyond monolithic notions of ``human feedback'' in LLM alignment research. By foregrounding the complexity inherent in real-world ethical dilemmas, our benchmark provides a foundation for developing more nuanced alignment techniques that respect pluralism and foster transparent reasoning. We anticipate that these contributions will inform future efforts to design LLMs capable of operating responsibly across culturally diverse contexts, supporting applications ranging from global dialogue agents to policy advisory systems.
+
+\subsection{Limitations}
+
+Despite the strengths of our approach, several limitations warrant consideration. First, while our benchmark encompasses a range of cultural, legal, and ethical scenarios, it cannot capture the full spectrum of human moral diversity. The selection and framing of dilemmas are inevitably influenced by available datasets and subject matter expertise, which may introduce biases or overlook less represented viewpoints.
+
+Second, our evaluation focuses primarily on English-language prompts and feedback due to resource constraints. This limits the generalizability of our findings to non-English contexts, where both language nuances and value priorities may differ significantly. Extending the benchmark to multilingual settings is an important avenue for future research.
+
+Third, the aggregation methods employed in this study rely on structured preference models derived from simulated or curated human feedback. In practice, eliciting authentic preferences at scale remains challenging; real-world deployments may encounter noisier or more adversarial signals than those represented in our experiments. Additionally, while our metrics quantify aspects of alignment consistency and reasoning transparency, they do not exhaustively capture all dimensions of moral reasoning such as emotional intelligence or context sensitivity.
+
+Fourth, our analysis centers on state-of-the-art transformer-based LLMs. As model architectures evolve and new alignment paradigms emerge (e.g., retrieval-augmented generation or neuro-symbolic reasoning), the applicability of our benchmark and metrics may require adaptation. Furthermore, we do not address issues related to long-term model drift or the impact of continual learning on value conflict resolution capabilities.
+
+Finally, we acknowledge that benchmarking alone does not solve foundational challenges regarding normative uncertainty and moral disagreement. Our framework serves as a diagnostic tool rather than a prescriptive solution; aligning LLMs with pluralistic human values will likely necessitate interdisciplinary collaboration spanning AI ethics, social science, philosophy, and public policy.
+
+\subsection{Future Directions}
+
+Building on these insights, future work should expand the benchmark's coverage to additional languages and cultural settings, incorporate richer forms of human feedback (including real-time interaction data), and explore alternative aggregation mechanisms informed by deliberative democratic theory or participatory design. Investigating ways to make LLM reasoning more interpretable---for example via explicit counterfactual analysis or argument mapping---may further enhance transparency and trustworthiness.
+
+Moreover, longitudinal studies examining how LLMs handle evolving societal norms or adapt to shifting consensus could shed light on dynamic aspects of alignment under value conflict. Finally, fostering open-source collaboration around shared benchmarks and metrics will be crucial for accelerating progress toward ethically robust AI systems that respect diverse human values.

@@ -1,0 +1,52 @@
+
+\section{Methodology}
+
+In this section, we present our framework for privacy-preserving fine-tuning of large language models (LLMs) using Federated Differential Learning (FDL). Our approach integrates federated learning with differential privacy mechanisms to enable collaborative model improvement on sensitive data distributed across multiple clients, while rigorously quantifying and controlling the privacy-utility trade-off. We further introduce a benchmark suite to evaluate the balance between privacy guarantees and model performance, and propose novel techniques for distributed gradient noise calibration to enhance both scalability and effectiveness.
+
+\subsection{Overview of Federated Differential Learning}
+
+Our methodology is motivated by the need to leverage sensitive data held by multiple parties for fine-tuning LLMs without compromising individual privacy. The core idea is to employ federated learning~\cite{mcmahan2017communication} as the training paradigm, where clients (e.g., organizations or user devices) locally fine-tune a shared base LLM on their respective datasets and periodically exchange model updates with a central server. To ensure formal privacy guarantees, we incorporate differential privacy~\cite{dwork2014algorithmic} at the client level, perturbing model gradients before aggregation.
+
+The overall workflow proceeds in rounds. In each round, a subset of clients receives the current global model, performs local training on their private data for several epochs, applies differential privacy mechanisms to their computed gradients, and transmits these privatized updates to the server. The server aggregates these updates (typically via weighted averaging), producing an updated global model that is redistributed in the next round. This process continues until convergence or until a predetermined number of rounds are completed.
+
+\subsection{Differential Privacy Mechanism}
+
+To achieve rigorous privacy guarantees in our federated setting, we adopt the $(\epsilon, \delta)$-differential privacy framework~\cite{dwork2006calibrating}. Specifically, each client applies gradient clipping followed by noise addition prior to transmitting updates:
+
+\begin{enumerate}
+    \item \textbf{Gradient Clipping:} After local training, each client's gradients are clipped element-wise or by norm such that $\|\mathbf{g}_i\|_2 \leq C$, where $C$ is a tunable clipping threshold.
+    \item \textbf{Noise Addition:} Gaussian noise $\mathcal{N}(0, \sigma^2)$ is added to each gradient component, with variance $\sigma^2$ calibrated according to the desired privacy budget $(\epsilon, \delta)$ using analytical composition bounds~\cite{abadi2016deep}.
+\end{enumerate}
+
+This mechanism ensures that any single client's contribution to the aggregated update remains indistinguishable within the prescribed privacy budget.
+
+\subsection{Distributed Gradient Noise Calibration}
+
+One of our technical contributions is a novel approach to calibrate the level of noise added during federated training in a distributed manner. Traditional methods rely on fixed noise levels across all clients or centralized estimation of sensitivity. In contrast, we propose an adaptive algorithm whereby each client estimates its own gradient sensitivity based on its local data distribution and communicates summary statistics (e.g., gradient norms) to the server under secure aggregation protocols~\cite{bonawitz2017practical}. The server then coordinates per-client or group-specific noise levels that optimize privacy-utility trade-offs globally.
+
+Formally, let $S_i$ denote the sensitivity statistic for client $i$. The server computes an aggregate function $F(S_1,\ldots,S_K)$ over $K$ participating clients and assigns personalized noise scales $\sigma_i$ such that:
+\[
+\sigma_i = f(S_i; \epsilon, \delta)
+\]
+where $f(\cdot)$ implements a calibration policy balancing utility loss against privacy constraints. This enables finer control over differential privacy enforcement and can significantly improve downstream model accuracy compared to uniform noise addition.
+
+\subsection{Privacy-Utility Benchmark Suite}
+
+To systematically evaluate our framework, we introduce a benchmark suite tailored for assessing privacy-utility trade-offs in federated LLM fine-tuning scenarios. The suite comprises:
+
+\begin{itemize}
+    \item \textbf{Datasets:} We select diverse datasets containing sensitive textual information relevant to real-world applications (e.g., medical notes from MIMIC-III~\cite{johnson2016mimic}, legal documents from LexGLUE~\cite{chalkidis2022lexglue}, and user-generated content from Reddit).
+    \item \textbf{Metrics:} Model utility is measured using standard NLP metrics such as perplexity, accuracy (for classification tasks), and F1 score. Privacy loss is quantified via empirical estimation of $(\epsilon, \delta)$ using moments accountant methods~\cite{abadi2016deep}, as well as membership inference attack success rates.
+    \item \textbf{Evaluation Protocol:} We simulate federated environments with varying numbers of clients ($K$), data heterogeneity levels, and privacy budgets. Each configuration runs multiple trials with randomized data splits to ensure statistical significance.
+    \item \textbf{Baselines:} Comparisons are made against centralized non-private fine-tuning, centralized differentially private training~\cite{li2021large}, and vanilla federated learning without differential privacy.
+\end{itemize}
+
+\subsection{Experimental Setup}
+
+All experiments utilize pre-trained transformer-based LLM architectures (e.g., GPT-2 or BERT variants), initialized with publicly available weights. Fine-tuning proceeds under our FDL protocol with hyperparameters swept over relevant ranges: number of communication rounds ($R$), local epoch count ($E$), batch size ($B$), clipping threshold ($C$), and target privacy parameters $(\epsilon,\delta)$. We implement secure aggregation using cryptographic primitives to prevent information leakage during update collection.
+
+For reproducibility, code and benchmark scripts will be released upon acceptance. All measurements are conducted on clusters equipped with modern GPUs; computational resources are allocated uniformly across all experimental conditions.
+
+\subsection{Summary}
+
+Our proposed Federated Differential Learning framework offers a principled approach for fine-tuning LLMs on sensitive distributed data while balancing stringent privacy requirements against model utility. Through adaptive noise calibration and systematic benchmarking across diverse datasets and metrics, our methodology establishes robust baselines for future research in privacy-preserving collaborative NLP.

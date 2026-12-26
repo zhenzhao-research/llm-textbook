@@ -1,0 +1,85 @@
+{
+    "name": "\u00c9lo\u00efse Martin",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Software Engineer",
+            "organization": "Capgemini",
+            "job_duties": "Developed and maintained scalable backend services using Java and Spring Boot for enterprise clients. Collaborated with cross-functional teams to design, implement, and deploy cloud-based solutions on AWS. Led the integration of new microservices architecture, resulting in improved system performance and reliability. Conducted code reviews and mentored junior developers on best practices in software engineering. Worked closely with clients to gather requirements and deliver customized solutions that met business objectives."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Machine Learning Intern",
+            "organization": "Dassault Syst\u00e8mes",
+            "job_duties": "Implemented supervised learning models for predictive maintenance within manufacturing systems. Analyzed large datasets using Python and scikit-learn to identify patterns and optimize model accuracy. Developed data preprocessing pipelines to ensure high-quality input for machine learning algorithms. Presented findings to technical teams, facilitating adoption of new analytical methods. Documented the research process and contributed to a technical report used internally by the R&D department."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Web Development Intern",
+            "organization": "Ubisoft",
+            "job_duties": "Created interactive web applications using React.js and Node.js for game analytics dashboards. Integrated RESTful APIs to visualize player statistics in real time. Collaborated with UX designers to enhance user interface components based on feedback from stakeholders. Optimized front-end performance, reducing load times by over 30%. Participated in daily stand-ups and sprint planning sessions as part of an Agile development team."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2020,
+            "position": "Data Science Intern",
+            "organization": "Orange Labs",
+            "job_duties": "Conducted exploratory data analysis on customer usage data to identify trends and insights for telecom services. Built classification models using Python libraries such as pandas and TensorFlow to predict churn rates. Automated data cleaning processes, improving efficiency in dataset preparation for modeling tasks. Prepared visualizations and reports summarizing results for management review. Assisted in deploying machine learning prototypes into existing analytics platforms."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Computer Science",
+            "institution": "Sorbonne Universit\u00e9",
+            "main_courses": [
+                "Machine Learning",
+                "Advanced Algorithms",
+                "Cloud Computing",
+                "Big Data Analytics",
+                "Distributed Systems"
+            ]
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2021,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Universit\u00e9 de Lyon",
+            "main_courses": [
+                "Data Structures",
+                "Database Systems",
+                "Software Engineering",
+                "Operating Systems",
+                "Artificial Intelligence"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Enhancing Predictive Maintenance with Deep Learning: A Case Study in Industrial IoT",
+            "venue": "International Conference on Machine Learning Applications"
+        },
+        {
+            "year": 2022,
+            "paper_title": "Efficient Data Preprocessing Techniques for Large-Scale Telecom Datasets",
+            "venue": "Journal of Big Data Research"
+        }
+    ],
+    "skills": [
+        "Python",
+        "Java",
+        "Machine Learning",
+        "Data Analysis",
+        "Cloud Computing (AWS)",
+        "React.js",
+        "TensorFlow",
+        "Team Collaboration",
+        "French (native)",
+        "English (fluent)"
+    ]
+}

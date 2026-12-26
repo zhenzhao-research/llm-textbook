@@ -1,0 +1,23 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have revolutionized natural language processing, powering applications ranging from conversational agents to code generation and decision support systems~\cite{brown2020language,openai2023gpt4}. Their impressive capabilities stem from training on vast corpora of text, enabling them to learn intricate patterns and generalize across diverse tasks. However, as LLMs become increasingly integrated into real-world systems, concerns regarding privacy and data protection have escalated. Notably, the ability of LLMs to memorize and potentially regurgitate sensitive information—such as personal identifiers, credentials, or confidential business data—poses significant risks~\cite{carlini2021extracting}.
+
+Recent studies have highlighted instances where LLMs inadvertently expose private data either through direct memorization or through sophisticated prompt engineering techniques~\cite{carlini2022quantifying}. These vulnerabilities are especially critical in domains where models are exposed via public APIs or deployed in multi-tenant environments. The privacy implications are not merely theoretical; regulatory frameworks such as GDPR and CCPA mandate stringent safeguards against unauthorized data disclosure, making it imperative for both researchers and practitioners to rigorously audit and mitigate privacy leakage in LLM systems.
+
+Despite growing awareness, systematic evaluation of privacy leakage in prompt-based LLM interactions remains limited. Existing works predominantly focus on either model-level memorization analysis or adversarial extraction attacks, often using synthetic datasets that may not capture the nuances of real-world sensitive information~\cite{lehman2023robust}. Moreover, there is a lack of standardized benchmarks and quantitative metrics for assessing privacy risk across different types of prompts and model architectures. Mitigation strategies are frequently ad hoc, lacking principled approaches to controlling information retrieval without unduly sacrificing utility.
+
+To address these gaps, our work embarks on a comprehensive investigation into privacy leakage in prompt-based LLM systems. We propose an auditing framework that systematically evaluates the propensity of LLMs to leak private data both via memorization and through crafted prompts. Our approach combines rigorous benchmarking with actionable mitigation strategies, aiming to provide both diagnostic tools for researchers and practical safeguards for deployment.
+
+Specifically, we introduce a novel benchmark encompassing both synthetic and real-world sensitive information. This enables us to measure memorization rates under controlled conditions while also assessing inference success when adversarial or benign prompts are issued. Building upon these insights, we propose a privacy risk scoring system that quantifies the likelihood of sensitive data exposure under various prompting scenarios. To mitigate identified risks, we develop mechanisms for controlled retrieval—restricting the model’s ability to output private information—and introduce differential decoding techniques designed to obfuscate or suppress potential leaks without significantly degrading model performance.
+
+Our contributions can be summarized as follows:
+\begin{itemize}
+    \item We present a comprehensive benchmark comprising synthetic and real-world sensitive information tailored for evaluating privacy leakage in prompt-based LLM systems.
+    \item We develop quantitative metrics for measuring memorization rates and prompt inference success, providing a systematic methodology for privacy auditing.
+    \item We introduce a privacy risk scoring system that assesses the likelihood of sensitive data exposure across different prompt types and model configurations.
+    \item We propose mitigation strategies including controlled retrieval mechanisms and differential decoding methods that reduce privacy leakage while maintaining model utility.
+    \item We conduct extensive empirical evaluations on state-of-the-art LLMs, demonstrating the effectiveness of our auditing framework and mitigation techniques.
+\end{itemize}
+
+By bridging the gap between theoretical analysis and practical mitigation of privacy risks in LLM deployments, our work offers valuable tools and insights for the responsible development and deployment of language models. We hope that our benchmark, metrics, and mitigation strategies will serve as foundational resources for future research on secure and privacy-preserving NLP systems.

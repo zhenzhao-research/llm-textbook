@@ -1,0 +1,63 @@
+{
+    "name": "Dmitry Ivanovich Sokolov",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Research Physicist",
+            "organization": "Institute of Applied Physics, Russian Academy of Sciences",
+            "job_duties": "Conducts experimental research in condensed matter physics, focusing on the properties of novel superconducting materials. Designs and implements laboratory protocols for advanced measurements using cryogenic equipment and spectrometers. Collaborates with interdisciplinary teams to analyze data and develop theoretical models that explain observed phenomena. Publishes research findings in peer-reviewed journals and presents results at international conferences. Mentors junior researchers and interns, guiding them through experimental procedures and data interpretation."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2022,
+            "position": "Physics Intern",
+            "organization": "Moscow State University Laboratory of Quantum Mechanics",
+            "job_duties": "Assisted senior physicists in setting up experiments related to quantum entanglement and photon interactions. Prepared samples and calibrated instruments to ensure accurate measurements. Collected and processed raw data using Python scripts for statistical analysis. Participated in weekly lab meetings, contributing ideas for improving experimental efficiency and safety. Authored a technical report summarizing internship findings and potential avenues for further research."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2021,
+            "degree": "M.Sc. in Physics",
+            "institution": "Moscow State University",
+            "main_courses": [
+                "Quantum Mechanics",
+                "Solid State Physics",
+                "Statistical Physics",
+                "Advanced Laboratory Techniques",
+                "Computational Methods in Physics"
+            ]
+        },
+        {
+            "start_year": 2015,
+            "end_year": 2019,
+            "degree": "B.Sc. in Physics",
+            "institution": "Novosibirsk State University",
+            "main_courses": [
+                "Classical Mechanics",
+                "Electromagnetism",
+                "Thermodynamics",
+                "Mathematical Methods for Physicists",
+                "Experimental Physics"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Magnetic Flux Quantization in Novel Superconductors: Experimental Observations and Theoretical Insights",
+            "venue": "Journal of Applied Physics"
+        }
+    ],
+    "skills": [
+        "Experimental Design",
+        "Data Analysis (Python, MATLAB)",
+        "Cryogenic Techniques",
+        "Scientific Writing",
+        "Team Collaboration",
+        "Spectroscopy",
+        "Statistical Modeling"
+    ]
+}

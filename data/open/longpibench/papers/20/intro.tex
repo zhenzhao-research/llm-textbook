@@ -1,0 +1,24 @@
+
+\section{Introduction}
+
+Recent advances in large language models (LLMs) have catalyzed transformative progress across a variety of domains, including healthcare. LLMs such as GPT-4~\cite{openai2023gpt4}, PaLM~\cite{chowdhery2022palm}, and Med-PaLM~\cite{singhal2022large} have demonstrated impressive capabilities in generating natural language explanations for complex medical tasks, ranging from diagnosis to treatment recommendation. These models promise to augment clinical decision support systems by providing interpretable rationales that can enhance transparency, foster trust, and potentially improve patient outcomes~\cite{miotto2017deep}. However, the deployment of LLM-generated explanations in high-stakes medical settings raises critical concerns regarding their factual accuracy, alignment with established clinical guidelines, and safety implications.
+
+Despite the increasing interest in AI-assisted healthcare, existing research has predominantly focused on improving predictive performance or classification accuracy~\cite{esteva2019guide}, while relatively little attention has been devoted to systematically evaluating the quality and reliability of model-generated explanations. Recent work on explainable AI (XAI) in medicine has highlighted the need for faithful, clinically meaningful rationales~\cite{holzinger2019causability}. Yet, there remains a significant gap: current evaluation frameworks rarely assess whether LLMs' reasoning processes are grounded in real-world medical practice or conform to expert consensus. Inaccurate or misleading explanations not only risk undermining clinicians' trust but may also introduce safety hazards if erroneous rationales are used to justify incorrect recommendations.
+
+To address these challenges, our study investigates the alignment between LLM-generated explanations for medical decisions and expert-authored rationales derived from clinical guidelines. We propose a comprehensive benchmark that enables systematic comparison of model rationales with authoritative sources across diverse diagnostic and therapeutic scenarios. Furthermore, we introduce novel metrics for quantifying explanation factuality and safety---core dimensions essential for trustworthy AI deployment in medicine.
+
+Our approach is motivated by two key observations. First, explanations produced by LLMs are often plausible-sounding but may omit crucial clinical considerations or deviate subtly from guideline-based reasoning~\cite{nori2023capabilities}. Second, the lack of standardized datasets and metrics impedes rigorous assessment of explanation quality, limiting progress towards robust AI-human collaboration in clinical workflows. By bridging these gaps, our work aims to advance both the methodology and practical impact of explainable medical AI.
+
+Specifically, we present a safety-aware explanation framework that integrates factuality and risk assessment into the evaluation of LLM-generated medical rationales. Our method leverages expert annotations and structured scoring to identify discrepancies between model outputs and best-practice standards. Through extensive empirical analysis, we demonstrate that our benchmark reveals nuanced differences in explanation reliability across models and tasks, providing actionable insights for developers and practitioners seeking to deploy AI responsibly in healthcare.
+
+The main contributions of this paper are summarized as follows:
+
+\begin{itemize}
+    \item \textbf{Medical Reasoning Dataset}: We construct and release a curated dataset comprising pairs of clinical scenarios, expert-authored rationales, and corresponding LLM-generated explanations for diagnostic and treatment decisions.
+    \item \textbf{Explanation Alignment Metrics}: We propose novel evaluation metrics that quantitatively assess the alignment between model-generated explanations and expert rationales, focusing on factuality and adherence to clinical guidelines.
+    \item \textbf{Safety-Aware Evaluation Framework}: We develop a scoring methodology that incorporates both factual correctness and safety risk assessment, enabling more reliable identification of potentially harmful or misleading explanations.
+    \item \textbf{Comprehensive Benchmarking}: We conduct extensive experiments comparing multiple state-of-the-art LLMs on our benchmark, revealing strengths and limitations in their capacity to produce clinically aligned rationales.
+    \item \textbf{Guidance for Safe AI Deployment}: Our findings offer practical recommendations for integrating explanation evaluation into AI-assisted healthcare systems, supporting safer and more transparent decision support.
+\end{itemize}
+
+By establishing new standards for explanation evaluation in medical decision support systems, our work lays the foundation for more trustworthy integration of generative AI into clinical practice.

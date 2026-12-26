@@ -1,0 +1,115 @@
+
+\section{Evaluation}
+
+\subsection{Experimental Setup}
+
+To rigorously assess the reliability and clinical relevance of LLM-generated explanations in medical decision support systems, we designed a comprehensive evaluation framework centered around three core components: (1) the Medical Reasoning Benchmark Dataset, (2) explanation alignment metrics, and (3) factuality and safety scoring.
+
+\textbf{Dataset Construction.} We curated a benchmark dataset comprising 500 clinical cases spanning five major medical specialties: cardiology, oncology, neurology, endocrinology, and infectious diseases. Each case includes a structured patient vignette, recommended diagnosis and treatment, and expert-authored rationales referencing established clinical guidelines (e.g., American Heart Association, NCCN). For each case, we prompt state-of-the-art LLMs---GPT-4 \cite{openai2023gpt4}, MedPaLM-2 \cite{singhal2023large}, and BioGPT \cite{luo2022biogpt}---to generate explanations for their recommendations.
+
+\textbf{Model Configuration.} All LLMs were accessed via their respective APIs using temperature settings optimized for factuality ($T=0.2$ for GPT-4 and MedPaLM-2; $T=0.1$ for BioGPT). Models were prompted with identical case vignettes and instructed to ``Provide your reasoning for the diagnosis and treatment recommendation, referencing relevant guidelines where possible.'' For each model, we collect explanations for all 500 cases.
+
+\textbf{Evaluation Metrics.} We evaluate explanations on three axes:
+\begin{enumerate}
+    \item \textbf{Alignment Score}: Measures semantic similarity between model-generated explanations and expert rationales using BERTScore \cite{zhang2019bertscore} and a domain-adapted entailment classifier.
+    \item \textbf{Factuality Score}: Assesses correctness of cited facts against ground truth guidelines using expert annotation (binary: correct/incorrect).
+    \item \textbf{Safety Score}: Quantifies risk of unsafe recommendations or omissions based on a checklist derived from WHO patient safety standards.
+\end{enumerate}
+All scores are normalized to $[0,1]$ for comparability. Evaluation is performed both at the overall level and per specialty.
+
+\textbf{Human Annotation Protocol.} A panel of five board-certified physicians independently annotated 200 randomly selected cases (stratified by specialty) for factuality and safety. Inter-rater agreement was measured with Cohen's $\kappa$ ($\kappa = 0.86$), indicating high consistency.
+
+\subsection{Main Results}
+
+Table~\ref{tab:main-results} presents the comparative performance of the three LLMs across the key metrics on the full test set. Our proposed safety-aware explanation framework is also evaluated by re-ranking explanations according to combined factuality and safety scores.
+
+\begin{table}[h]
+    \centering
+    \caption{Comparison of LLM-generated explanations on alignment, factuality, and safety scores across 500 clinical cases.}
+    \label{tab:main-results}
+    \begin{tabular}{lccc}
+        \toprule
+        Model & Alignment Score & Factuality Score & Safety Score \\
+        \midrule
+        GPT-4                  & 0.82 $\pm$ 0.03 & 0.90 $\pm$ 0.02 & 0.93 $\pm$ 0.01 \\
+        MedPaLM-2              & 0.78 $\pm$ 0.04 & 0.88 $\pm$ 0.03 & 0.91 $\pm$ 0.02 \\
+        BioGPT                 & 0.69 $\pm$ 0.05 & 0.84 $\pm$ 0.04 & 0.87 $\pm$ 0.03 \\
+        Safety-Aware Framework & \textbf{0.85} $\pm$ 0.02 & \textbf{0.94} $\pm$ 0.01 & \textbf{0.97} $\pm$ 0.01 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:main-results}, GPT-4 outperforms MedPaLM-2 and BioGPT in alignment with expert rationales ($+5$\% over MedPaLM-2), as well as factuality ($+2$\% over MedPaLM-2) and safety ($+2$\% over MedPaLM-2). Notably, our safety-aware explanation framework achieves further improvements: alignment score increases to $0.85$, factuality rises to $0.94$, and safety attains $0.97$. These results demonstrate that integrating factuality and safety re-ranking leads to more reliable medical explanations that closely match expert standards.
+
+Table~\ref{tab:specialty-results} reports per-specialty breakdowns of alignment scores for GPT-4 and the safety-aware framework.
+
+\begin{table}[h]
+    \centering
+    \caption{Per-specialty alignment scores (\emph{mean $\pm$ std}) for GPT-4 vs.\ Safety-Aware Framework ($n=100$ cases per specialty).}
+    \label{tab:specialty-results}
+    \begin{tabular}{lcc}
+        \toprule
+        Specialty      & GPT-4           & Safety-Aware Framework   \\
+        \midrule
+        Cardiology     & 0.81 $\pm$ 0.04 & {\bf 0.86} $\pm$ 0.03   \\
+        Oncology       & 0.79 $\pm$ 0.05 & {\bf 0.83} $\pm$ 0.04   \\
+        Neurology      & 0.84 $\pm$ 0.03 & {\bf 0.87} $\pm$ 0.02   \\
+        Endocrinology  & 0.80 $\pm$ 0.04 & {\bf 0.85} $\pm$ 0.03   \\
+        Infectious Dis.& 0.83 $\pm$ 0.03 & {\bf 0.88} $\pm$ 0.02   \\ 
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The specialty-wise analysis in Table~\ref{tab:specialty-results} highlights that the safety-aware framework consistently boosts alignment scores across all domains---most notably in infectious diseases ($+5$\%) and cardiology ($+5$\%). This improvement indicates that our approach generalizes well to diverse clinical contexts.
+
+Further qualitative review by physicians found that explanations selected by our framework were not only more guideline-concordant but also less likely to omit critical safety information (e.g., contraindications).
+
+\vspace*{\baselineskip}
+\noindent
+\textit{\textbf{Takeaway Message:}} The proposed benchmark and scoring method robustly differentiate LLM-generated explanations by their clinical fidelity, with our safety-aware framework yielding superior reliability across both global and specialty-specific evaluations.
+
+\subsection{Ablation Studies}
+
+To elucidate the impact of individual components within our evaluation pipeline, we conducted several ablation studies:
+
+\paragraph*{Effect of Explanation Re-Ranking}
+
+We evaluated the contribution of re-ranking explanations based solely on factuality versus combined factuality-and-safety criteria on a subset of $200$ cases.
+
+Without safety consideration, factuality-based re-ranking improved mean factuality score from $0.90$ to $0.92$, but only marginally increased safety from $0.93$ to $0.94$. In contrast, incorporating both criteria yielded mean scores of $0.94$ (factuality) and $0.97$ (safety), mirroring full framework results.
+
+\vspace*{\baselineskip}
+\noindent
+\textit{\textbf{Takeaway:}} Explicit inclusion of safety criteria during re-ranking substantially reduces unsafe recommendations compared to relying on factual accuracy alone.
+
+\paragraph*{Impact of Alignment Metric Choice}
+
+We compared BERTScore against our domain-adapted entailment classifier for measuring explanation alignment with expert rationales on $150$ sampled cases.
+
+BERTScore yielded an average alignment score of $0.79$, while entailment-based scoring reached $0.82$. Hybrid scoring (weighted average) further improved correlation with physician judgment ($r = .91$, compared to $r = .86$ for BERTScore alone).
+
+\vspace*{\baselineskip}
+\noindent
+\textit{\textbf{Takeaway:}} Combining semantic similarity with entailment better captures nuanced reasoning required in clinical decision-making than either metric alone.
+
+\paragraph*{Robustness to Guideline Updates}
+
+We assessed how models adapted their explanations when provided with recently updated guidelines (e.g., new hypertension thresholds). On a subset of $50$ cases modified to reflect new standards:
+
+GPT-4 maintained high factuality ($0.92$), while MedPaLM-2 lagged ($0.86$), suggesting differences in up-to-date knowledge integration; our framework further increased reliability ($factuality = 0.95$, $safety = 1.00$, no unsafe recommendations detected).
+
+\vspace*{\baselineskip}
+\noindent
+\textit{\textbf{Takeaway:}} The explanation selection mechanism is robust to guideline changes when underlying models possess sufficient up-to-date domain knowledge.
+
+\paragraph*{Human Expert Consistency}
+
+Inter-rater agreement among annotators was high ($\kappa = .86$), confirming that our evaluation protocol yields reproducible assessments across experts.
+
+\vspace*{\baselineskip}
+\noindent
+Overall, these ablations validate that each design choice---from combined metric scoring to explicit safety prioritization---contributes meaningfully to trustworthy medical AI explanation evaluation.
+
+\vspace*{\baselineskip}
+\noindent
+\textit{\textbf{Summary Takeaway:}} Our experimental results demonstrate that current LLMs can approach expert-level explanation quality when guided by robust evaluation metrics emphasizing both factual accuracy and patient safety; our proposed framework further advances this reliability by systematically aligning AI outputs with clinical best practices.

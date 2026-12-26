@@ -1,0 +1,32 @@
+
+\section{Related Work}
+
+The rapid proliferation of large language models (LLMs) has prompted significant research into sustainable and efficient deployment strategies. In this section, we review the relevant literature across four primary domains: energy-efficient model inference, adaptive model compression, cloud-edge collaborative serving, and metrics and datasets for sustainable AI.
+
+\subsection{Energy-Efficient Model Inference}
+
+Recent studies have highlighted the substantial energy demands associated with LLM inference, particularly in real-world applications \cite{strubell2019energy, schwartz2020green}. Techniques for energy-aware inference have ranged from hardware-level optimizations \cite{jouppi2023tpu} to algorithmic approaches that reduce computational complexity \cite{li2021efficient}. For instance, Strubell et al. \cite{strubell2019energy} quantified the carbon footprint of NLP models and advocated for reporting energy consumption alongside performance metrics. More recently, Schwartz et al. \cite{schwartz2020green} proposed the Green AI paradigm, which emphasizes the need for resource-conscious machine learning research. While these works underline the importance of energy efficiency in AI systems, they primarily focus on static optimization or reporting rather than dynamic adaptation during serving.
+
+Efforts such as dynamic batching \cite{narayanan2021efficient} and early-exit architectures \cite{teerapittayanon2017branchynet} have also been explored to balance accuracy and resource usage during inference. However, these methods often optimize for throughput or latency without explicit consideration of energy consumption in response to user context or intent.
+
+\subsection{Adaptive Model Compression and Precision Tuning}
+
+Model compression techniques---including pruning, quantization, knowledge distillation, and low-rank approximations---have become central to reducing both the computational and energy costs of LLMs \cite{han2015deep, sanh2019distilbert, wang2020pruning}. Pruning removes redundant weights to reduce model size; Han et al. \cite{han2015deep} demonstrated significant savings in both storage and inference time through this approach. Quantization methods decrease precision at either the weight or activation level, further lowering resource requirements \cite{jacob2018quantization}. Notably, DistilBERT \cite{sanh2019distilbert} leveraged knowledge distillation to produce a smaller transformer with competitive accuracy.
+
+Recent work has investigated adaptive strategies that dynamically adjust compression levels based on workload or device constraints \cite{wang2020dynamic}. Chen et al. \cite{chen2022autoformer} proposed automated frameworks for adjusting model capacity in response to input characteristics. Nonetheless, most existing solutions focus on offline or static compression policies rather than runtime adaptation driven by user-specific requirements such as intent or latency sensitivity.
+
+\subsection{Cloud-Edge Collaborative Serving}
+
+The increasing adoption of edge computing has enabled novel deployment paradigms where inference workloads are partitioned between cloud servers and edge devices \cite{li2018edgeai}. Research in cloud-edge collaborative serving explores how routing decisions can be made to optimize resource utilization and user experience. Kang et al. \cite{kang2017neurosurgeon} introduced Neurosurgeon, which partitions DNN computation between mobile devices and the cloud based on latency constraints. Similarly, EdgeBERT \cite{xu2021edgebert} adapts BERT inference by selecting appropriate sub-models for edge deployment under bandwidth and latency limitations.
+
+Works such as Cloud-Edge CoInference \cite{zhang2022cloudedge} consider dynamic routing schemes that select optimal execution venues depending on real-time context (e.g., device battery status or network conditions). However, these systems rarely incorporate energy consumption as a first-class objective in routing decisions; instead, they primarily target latency or cost optimization. Moreover, few approaches leverage user intent analysis to inform adaptive routing across heterogeneous environments.
+
+\subsection{Metrics and Datasets for Sustainable AI}
+
+Quantitative evaluation of sustainable AI systems remains an open challenge due to limited standardized metrics and datasets. The Energy Per Operation (EPO) metric has been used in hardware benchmarking \cite{jouppi2023tpu}, while Strubell et al. \cite{strubell2019energy} advocate reporting total energy consumed during training and inference phases. User-centric measures such as satisfaction scores are rarely integrated with technical metrics in existing benchmarks.
+
+Open datasets capturing real-world workload traces are sparse; most public resources focus on synthetic benchmarks or narrowly defined tasks. The MLPerf suite \cite{mattson2020mlperf} provides comprehensive performance data but lacks granular information about energy usage under varying user intents or constraints. Recent efforts have called for richer datasets that facilitate reproducible research in green AI \cite{kumar2021dataset}, yet progress remains limited.
+
+\vspace{0.5em}
+In summary, prior work has laid important foundations in energy-efficient inference, model compression, collaborative serving architectures, and sustainability metrics. Nevertheless, there is a lack of unified frameworks that dynamically integrate compression, precision tuning, and cloud-edge routing with explicit consideration of energy consumption---particularly as influenced by user intent and satisfaction. Our work aims to address these gaps by introducing an adaptive LLM serving system informed by a novel Energy-Per-Response metric and supported by an open dataset of workload traces.
+

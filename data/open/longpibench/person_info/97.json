@@ -1,0 +1,90 @@
+{
+    "name": "Kwame Obeng",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Research Chemist",
+            "organization": "Nairobi Chemical Solutions Ltd.",
+            "job_duties": "Lead a team of chemists in developing innovative synthetic pathways for agrochemicals. Designed and implemented quality control protocols for chemical products, improving product consistency by 15%. Collaborated with cross-functional teams to optimize large-scale production processes, resulting in cost savings. Presented research findings at international chemistry conferences and authored technical reports. Mentored junior scientists and interns on laboratory best practices and safety procedures."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2022,
+            "position": "Analytical Chemist",
+            "organization": "Accra Industrial Laboratories",
+            "job_duties": "Conducted advanced analytical testing using chromatography and spectroscopy methods to ensure product purity. Developed new standard operating procedures that reduced analysis time by 20%. Managed laboratory inventory and coordinated equipment maintenance schedules. Provided training sessions for staff on modern analytical techniques. Contributed to the preparation of regulatory submissions for new chemical products."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2020,
+            "position": "Intern - Organic Chemistry Research",
+            "organization": "University of Ghana, Department of Chemistry",
+            "job_duties": "Assisted in the synthesis of novel organic compounds for pharmaceutical applications. Performed spectroscopic characterization including NMR and IR analysis under supervision. Maintained meticulous records of experimental procedures and results in lab notebooks. Supported senior researchers in preparing samples for mass spectrometry studies. Participated in weekly research meetings to discuss progress and troubleshoot experiments."
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2019,
+            "position": "Intern - Quality Control Laboratory",
+            "organization": "Kumasi Chemical Manufacturing Co.",
+            "job_duties": "Tested raw materials and finished products using titration and gravimetric analysis techniques. Assisted with the calibration of laboratory instruments to ensure accuracy. Compiled detailed reports on batch quality for review by senior chemists. Helped implement new waste disposal protocols to comply with environmental regulations. Engaged in safety audits and contributed to improvements in laboratory safety standards."
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2018,
+            "position": "Intern - Environmental Chemistry",
+            "organization": "Lagos Environmental Agency",
+            "job_duties": "Collected water and soil samples from various locations for pollutant analysis. Utilized atomic absorption spectroscopy to detect heavy metals in environmental samples. Assisted with public outreach programs on chemical safety awareness. Prepared data summaries for environmental impact assessments submitted to local authorities. Supported senior analysts in designing experiments to monitor chemical pollutants over time."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2018,
+            "end_year": 2020,
+            "degree": "M.Sc. in Chemistry",
+            "institution": "University of Nairobi",
+            "main_courses": [
+                "Advanced Organic Synthesis",
+                "Spectroscopic Methods",
+                "Chemical Kinetics",
+                "Environmental Chemistry",
+                "Research Methodologies"
+            ]
+        },
+        {
+            "start_year": 2014,
+            "end_year": 2018,
+            "degree": "B.Sc. in Chemistry",
+            "institution": "Kwame Nkrumah University of Science and Technology",
+            "main_courses": [
+                "Physical Chemistry",
+                "Analytical Chemistry",
+                "Inorganic Chemistry",
+                "Biochemistry",
+                "Laboratory Safety"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2021,
+            "paper_title": "Synthesis and Characterization of Novel Agrochemical Agents for Pest Control",
+            "venue": "African Journal of Chemical Research"
+        },
+        {
+            "year": 2020,
+            "paper_title": "Assessment of Heavy Metal Contamination in Urban Water Supplies Using Spectroscopic Techniques",
+            "venue": "Journal of Environmental Chemistry Africa"
+        }
+    ],
+    "skills": [
+        "Organic synthesis",
+        "Chromatography (HPLC, GC)",
+        "Spectroscopy (NMR, IR, UV-Vis)",
+        "Analytical method development",
+        "Laboratory safety management",
+        "Data analysis (Excel, Python)",
+        "Scientific writing",
+        "Team leadership"
+    ]
+}

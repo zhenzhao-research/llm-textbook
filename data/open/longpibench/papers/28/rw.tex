@@ -1,0 +1,32 @@
+
+\section{Related Work}
+
+In this section, we review prior research across several domains relevant to our study: bias in language models, political ideology detection in text, evaluation frameworks for policy advising systems, and mitigation strategies for influence and bias in AI systems.
+
+\subsection{Bias in Large Language Models}
+
+The emergence of large language models (LLMs) has catalyzed extensive investigation into their potential for exhibiting various forms of bias. Early studies such as \citet{sheng2019woman} and \citet{bolukbasi2016man} explored gender and racial bias in word embeddings, highlighting how pre-trained representations inherit social stereotypes from training data. More recent work has extended these findings to transformer-based architectures like GPT-2 and GPT-3, revealing that LLMs can encode and amplify biases present in their datasets \citep{bender2021dangers, abid2021persistent}. 
+
+Research by \citet{jiang2022can} examined the responses of LLMs to politically sensitive prompts, demonstrating that model outputs could reflect underlying ideological leanings depending on the framing of questions. Similarly, \citet{hartvigsen2022toxigen} analyzed toxic content generation and its intersection with political bias. These studies underscore the necessity of systematic bias quantification when deploying LLMs in high-stakes domains such as policy advising.
+
+\subsection{Political Ideology Detection and Spectrum Mapping}
+
+The task of mapping textual data onto political spectra has a rich history in computational social science. Early approaches relied on supervised classification using hand-labeled corpora of political speeches or manifestos \citep{greene2019encoding, barber2015detecting}. Recent advances leverage neural network architectures to infer latent ideological dimensions from text, often using unsupervised or weakly-supervised methods \citep{iyyer2014political, sim2013measuring}. 
+
+Efforts such as those by \citet{kulkarni2018multi} and \citet{choi2020identifying} proposed models capable of detecting partisan slant in news articles or social media posts. These methodologies have been adapted for evaluating AI-generated content; for instance, \citet{argyle2023out} introduced techniques for situating chatbot outputs along left-right political axes. Our work builds on these foundations by applying spectrum mapping to LLM-generated recommendations across global policy scenarios, enabling a nuanced assessment of ideological positioning and neutrality.
+
+\subsection{Evaluation Frameworks for Policy Recommendation Systems}
+
+Evaluating AI systems designed for policy advising requires robust frameworks that account for both technical performance and socio-political impact. Prior work has introduced benchmarks tailored to ethical reasoning \citep{hendrycks2021aligning}, fairness assessment \citep{wang2022fairness}, and robustness against adversarial manipulation \citep{santurkar2018computer}. In the context of policy advice, \citet{zhang2023policyai} developed scenario-based evaluation suites to test consistency and reliability of model recommendations under varying political constraints.
+
+Furthermore, multi-dimensional evaluation metrics have been proposed to quantify aspects such as factual accuracy, logical coherence, and value alignment in AI-generated policy statements \citep{kenton2021alignment}. However, few studies systematically address political neutrality or measure the degree of ideological influence exerted by LLMs in policy advising contexts. Our work seeks to fill this gap by introducing bias quantification metrics and neutrality benchmarks specifically calibrated for global policy discourse.
+
+\subsection{Mitigation Strategies for Bias and Influence in AI Systems}
+
+Mitigating bias and undue influence in AI-generated content is an active area of research. Debiasing methods range from data curation techniques that filter or re-weight training examples \citep{zhao2018gender}, to post-hoc response moderation using rule-based or classifier-driven interventions \citep{solaiman2019release}. Some approaches employ reinforcement learning from human feedback (RLHF) to align model outputs with desired ethical or neutral standards \citep{ouyang2022training}.
+
+Recent studies have also explored transparency-enhancing mechanisms such as explanation generation and provenance tracing to help end-users identify potential sources of bias or influence in recommendations \citep{lin2021truthfulqa}. While these methods offer partial solutions, there remains a pressing need for domain-specific frameworks addressing the unique challenges posed by AI-driven policy advising---where the stakes involve not only technical correctness but also societal trust and democratic integrity. Our framework extends existing mitigation strategies by incorporating real-time bias monitoring and adaptive correction mechanisms tailored for political advisory scenarios.
+
+\vspace{0.5em}
+In summary, our work intersects multiple strands of research on LLM bias analysis, political spectrum mapping, evaluation methodologies for AI advisors, and bias mitigation techniques. By constructing a comprehensive dataset of global policy scenarios and introducing novel metrics for neutrality assessment, we advance the understanding of LLM behavior in politically charged contexts.
+

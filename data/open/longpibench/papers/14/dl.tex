@@ -1,0 +1,45 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+This work introduces a comprehensive benchmark for evaluating cognitive biases in Large Language Models (LLMs) under conditions of uncertainty and ambiguity. By systematically adapting classic psychological paradigms—anchoring, framing, and confirmation bias—into a format suitable for LLM interrogation, we illuminate the nuanced ways in which these models mirror or diverge from human decision-making patterns. Our results demonstrate that state-of-the-art LLMs are susceptible to systematic biases when confronted with ambiguous or incomplete information, often exhibiting behavior analogous to humans in controlled experimental settings.
+
+A central contribution of our study is the curated dataset comprising diverse scenarios engineered to elicit cognitive biases. This enables standardized evaluation across different architectures and model scales. The scoring metric proposed herein quantifies not only the presence but also the severity of bias, facilitating granular comparison and reproducibility. Our findings suggest that certain architectural choices and training paradigms correlate with heightened susceptibility to specific biases—for example, models trained with instruction tuning exhibit reduced anchoring effects but remain vulnerable to framing manipulations.
+
+Importantly, we propose two mitigation strategies: prompt diversification and consistency training. Prompt diversification, by introducing varied phrasings and perspectives in input prompts, reduces over-reliance on initial cues, thereby attenuating anchoring and framing effects. Consistency training encourages models to produce stable outputs across semantically equivalent but syntactically distinct inputs, fostering robustness against ambiguity-induced bias. Experimental results indicate that these interventions can substantially reduce bias metrics without compromising overall performance on downstream tasks.
+
+Our benchmark fills a critical gap in LLM evaluation by shifting focus from traditional metrics such as accuracy or factuality towards cognitive reliability under uncertainty—a domain increasingly relevant as LLMs are deployed in high-stakes decision-support contexts. Understanding and mitigating cognitive biases is essential for responsible AI deployment, particularly in domains such as healthcare, law, and policy where erroneous reasoning under uncertainty can have significant real-world consequences.
+
+Furthermore, the methodology presented here provides a blueprint for future research at the intersection of machine learning and cognitive psychology. By simulating psychological experiments within LLM environments, we facilitate interdisciplinary dialogue regarding the nature of intelligence, reasoning, and bias in artificial agents. Our framework may inspire subsequent work exploring additional biases (e.g., availability heuristic, hindsight bias), cross-linguistic generalization, or extensions to multimodal models.
+
+\subsection{Limitations}
+
+Despite its contributions, our study is subject to several limitations which warrant consideration.
+
+First, while our benchmark covers three well-established cognitive biases, it does not exhaustively represent the full spectrum of biases documented in human psychology. The selection of anchoring, framing, and confirmation bias was guided by their prevalence and tractability for adaptation; however, future work should extend coverage to other forms of biased reasoning.
+
+Second, the adaptation of psychological experiments for LLMs involves inherent abstraction. Unlike human subjects who possess experiential backgrounds and intrinsic motivations, LLMs operate solely on statistical correlations learned from data. Thus, while analogies can be drawn between model responses and human behavior, interpretations must be made with caution; observed “biases” may reflect linguistic priors or dataset artifacts rather than genuine cognitive phenomena.
+
+Third, our scoring metric—though designed for interpretability—relies on operational definitions of bias tailored to text-based outputs. This introduces subjectivity into thresholding decisions regarding what constitutes “biased” versus “unbiased” responses. Further validation against expert annotation or psychometric standards would strengthen confidence in our measures.
+
+Fourth, mitigation strategies such as prompt diversification and consistency training were evaluated primarily on synthetic benchmarks rather than real-world deployments. While promising reductions in bias were observed experimentally, practical efficacy remains contingent upon application-specific factors including user interaction styles and domain complexity.
+
+Fifth, our analysis focuses predominantly on English-language LLMs. Given cultural and linguistic variation in expression and interpretation of ambiguity or uncertainty \citep{Henrich2010}, it remains an open question whether findings generalize across languages or culturally adapted models. Cross-linguistic benchmarking represents an important direction for future research.
+
+Finally, the rapid pace of LLM development means that architectural advances (e.g., new attention mechanisms or alignment techniques) may quickly outpace the scope of current benchmarks. Continuous updating of datasets and metrics will be necessary to maintain relevance as models evolve.
+
+\subsection{Future Directions}
+
+Building upon this foundation, several avenues merit exploration:
+
+\begin{itemize}
+    \item \textbf{Expansion to Additional Biases}: Incorporating further cognitive biases (e.g., availability heuristic, representativeness) could yield deeper insights into model reasoning.
+    \item \textbf{Cross-Language and Cross-Cultural Evaluation}: Extending benchmarks to non-English languages and culturally adapted models would assess generalizability.
+    \item \textbf{Human-in-the-Loop Studies}: Integrating feedback from human experts or end-users could refine both benchmarking methodologies and mitigation strategies.
+    \item \textbf{Real-World Application Testing}: Deploying mitigation techniques in practical settings (e.g., clinical decision support) would validate their impact beyond synthetic scenarios.
+    \item \textbf{Multimodal Extension}: Evaluating biases in models that process both textual and visual inputs could reveal modality-specific vulnerabilities.
+    \item \textbf{Longitudinal Analysis}: Monitoring how susceptibility to bias evolves as models are updated or retrained would inform best practices for ongoing deployment.
+\end{itemize}
+
+In summary, this work offers an initial framework for rigorous assessment of cognitive bias in LLMs under uncertainty—a crucial step toward transparent and trustworthy AI systems. Addressing the outlined limitations through collaborative research will further advance understanding at the intersection of artificial intelligence and human cognition.

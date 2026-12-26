@@ -1,0 +1,966 @@
+{
+  "lab": "b45_anchor_probes",
+  "seed": 45,
+  "n_anchors": 15,
+  "chapters": [
+    "0.3",
+    "0.5",
+    "0.6",
+    "1.2",
+    "1.4",
+    "2.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "4.7",
+    "4.8",
+    "5.3",
+    "6.5",
+    "7.3",
+    "8.2"
+  ],
+  "probes": {
+    "chooi2025dpadamw": {
+      "title": "DP-AdamW: decoupled decay invariance and noise-sensitive bias correction",
+      "kind": "analytic-toy",
+      "data": "1D scalar adam/decoupled update; noisy gradient mu=0.1 sigma=2; 60 steps",
+      "metrics": {
+        "eta": 0.1,
+        "weight_decay": 0.2,
+        "decoupled_ratio_clean": 0.98,
+        "decoupled_ratio_noise": 0.98,
+        "coupled_relative_decay_theta2": 0.04999999875000004,
+        "coupled_relative_decay_theta02": 0.49999987500003124,
+        "relative_decay_ratio_small_over_big": 9.999997750000562,
+        "signal_only_mean_vhat": 0.01000000000000002,
+        "noisy_mean_vhat": 3.097966515047143,
+        "signal_only_normalized_step": 0.9999999000000095,
+        "noisy_normalized_step": 0.28454770001785346,
+        "noisy_step_ratio": 0.2845477284726236
+      },
+      "assertions": [
+        {
+          "name": "decoupled_weight_decay_is_gradient_noise_invariant",
+          "passed": true
+        },
+        {
+          "name": "coupled_decay_is_not_proportional_to_theta",
+          "passed": true,
+          "detail": {
+            "theta2": 0.04999999875000004,
+            "theta02": 0.49999987500003124,
+            "ratio": 9.999997750000562
+          }
+        },
+        {
+          "name": "dp_noise_inflates_second_moment_and_shrinks_step",
+          "passed": true,
+          "detail": {
+            "v_signal": 0.01000000000000002,
+            "v_noisy": 3.097966515047143,
+            "norm_ratio": 0.2845477284726236
+          }
+        }
+      ],
+      "boundary": "1D 标量 DP-AdamW 机制探针：解耦权重衰减按 theta*(1−ηλ) 且与梯度噪声无关；把 λθ 并入梯度做 Adam 归一化后相对衰减依赖 θ 大小；加性高斯梯度噪声抬高二阶矩、压缩归一化步长。不含隐私会计（ε,δ）、分类实验或论文的 DP-AdamW 精度结论，也不能推出偏差修正总是有害。",
+      "anchor_id": "chooi2025dpadamw",
+      "chapter": "0.3",
+      "short": "DP-AdamW",
+      "runtime_sec": 0.0283
+    },
+    "lovig2026decoupled": {
+      "title": "AMP state evolution for Gaussian linear regression: tracking test error",
+      "kind": "amp-toy",
+      "data": "n=512, d=256 Gaussian X, y=X theta*+N(0,0.5^2), damped AMP T=40",
+      "metrics": {
+        "d": 256,
+        "n": 512,
+        "delta": 2.0,
+        "sigma": 0.5,
+        "lam": 0.2,
+        "T": 40,
+        "se_closed_form": 0.17553191489361705,
+        "se_final": 0.17553191489361702,
+        "se_fixed_point_residual": 2.7755575615628914e-17,
+        "empirical_test_mse_final": 0.165985515550157,
+        "empirical_train_mse_final": 0.1136051775728393,
+        "empirical_param_mse_final": 0.1795913818136509,
+        "abs_se_minus_test": 0.009546399343460021,
+        "abs_test_minus_train": 0.0523803379773177,
+        "test_ratio_final_over_first": 0.4761475290241588
+      },
+      "assertions": [
+        {
+          "name": "state_evolution_converges_to_closed_form",
+          "passed": true,
+          "detail": {
+            "se_final": 0.17553191489361702,
+            "closed": 0.17553191489361705,
+            "residual": 2.7755575615628914e-17
+          }
+        },
+        {
+          "name": "se_tracks_test_error_not_train_error",
+          "passed": true,
+          "detail": {
+            "se": 0.17553191489361702,
+            "test": 0.165985515550157,
+            "train": 0.1136051775728393
+          }
+        },
+        {
+          "name": "amp_test_error_decreases_and_plateaus_above_zero",
+          "passed": true,
+          "detail": {
+            "first": 0.34860102265013587,
+            "final": 0.165985515550157
+          }
+        }
+      ],
+      "boundary": "n=512、d=256 各向同性高斯线性回归（y=Xθ*+噪声）上的阻尼 AMP + 线性岭去噪器状态演化：标量递推 q=(λ²+(σ²+q)/δ)/(1+λ)² 收敛到闭式 0.1755，独立测试集经验测试 MSE 约 0.180 而训练 MSE 约 0.114，测试误差不能用训练误差替代。只验证 AMP 状态演化跟踪测试误差的机制，不是论文 decoupled descent 的精确算法/定理证明，也不含真实语言模型。",
+      "anchor_id": "lovig2026decoupled",
+      "chapter": "0.5",
+      "short": "AMP state evolution",
+      "runtime_sec": 0.0271
+    },
+    "zhang2026backpropoptimal": {
+      "title": "Synthetic gradients: exact feedback, low-rank bias, and sample-efficiency condition",
+      "kind": "toy-linear",
+      "data": "2-layer linear feedback, h=32/out=16, decaying W2 spectrum; parametric MSE model",
+      "metrics": {
+        "h": 32,
+        "out": 16,
+        "d": 16,
+        "batch": 32,
+        "exact_feedback_gradient_max_abs_diff": 0.0,
+        "W2_singular_values": [
+          4.0,
+          2.0,
+          1.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank1_feedback_cosine": 0.8829799279070752,
+        "rank1_shared_param_ratio": 0.09375,
+        "bp_mse_n16": 0.0625,
+        "sg_mse_n16": 0.027874999999999997,
+        "bp_mse_n256": 0.00390625,
+        "sg_mse_n256": 0.0073671875000000005,
+        "crossover_sample_size": 108.33333333333333
+      },
+      "assertions": [
+        {
+          "name": "exact_feedback_reproduces_backprop",
+          "passed": true,
+          "detail": {
+            "max_diff": 0.0
+          }
+        },
+        {
+          "name": "rank1_feedback_saves_params_with_decaying_spectrum",
+          "passed": true,
+          "detail": {
+            "cosine": 0.8829799279070752,
+            "param_ratio": 0.09375
+          }
+        },
+        {
+          "name": "variance_bias_model_has_sample_efficiency_crossover",
+          "passed": true,
+          "detail": {
+            "n16": [
+              0.0625,
+              0.027874999999999997
+            ],
+            "n256": [
+              0.00390625,
+              0.0073671875000000005
+            ],
+            "crossover": 108.33333333333333
+          }
+        }
+      ],
+      "boundary": "两层线性网络反馈玩具：精确反馈 B=W2ᵀ 逐元素复现 BP 梯度；rank-1 SVD 反馈在衰减奇异谱下用 9.4% 共享参数达到 >0.8 余弦；样本效率只来自显式参数化模型 BP_MSE=1/n、SG_MSE=0.35/n+0.006，不是论文的统一向量化反馈定理或真实任务实验。",
+      "anchor_id": "zhang2026backpropoptimal",
+      "chapter": "0.6",
+      "short": "Synthetic gradients",
+      "runtime_sec": 0.0017
+    },
+    "alqahtani2026tokenizers": {
+      "title": "Tokenizer as design decision: English-trained BPE leaves Chinese/emoji fertility high",
+      "kind": "toy-tokenizer",
+      "data": "byte-level BPE, 30 merges on English text; Chinese 78 chars; emoji 30 chars",
+      "metrics": {
+        "english_bytes": 1440,
+        "english_bpe_tokens": 864,
+        "english_compression_ratio": 1.6666666666666667,
+        "learned_merge_count": 30,
+        "chinese_chars": 114,
+        "chinese_bytes": 342,
+        "chinese_tokens": 342,
+        "chinese_tokens_per_char": 3.0,
+        "emoji_chars": 30,
+        "emoji_bytes": 120,
+        "emoji_tokens": 120,
+        "emoji_tokens_per_char": 4.0,
+        "english_chars_in_64_tokens": 102,
+        "chinese_chars_in_64_tokens": 21,
+        "char_coverage_ratio_english_over_chinese": 4.857142857142857
+      },
+      "assertions": [
+        {
+          "name": "byte_level_chinese_and_emoji_fertility",
+          "passed": true
+        },
+        {
+          "name": "english_bpe_reduces_tokens_but_not_chinese",
+          "passed": true,
+          "detail": {
+            "eng_before": 1440,
+            "eng_after": 864
+          }
+        },
+        {
+          "name": "same_context_budget_covers_much_less_chinese",
+          "passed": true,
+          "detail": {
+            "eng_chars64": 102,
+            "zh_chars64": 21
+          }
+        }
+      ],
+      "boundary": "英语重复语料上训练 30 个字节级 BPE 合并，再在中文与 emoji 上测 fertility：中文 3 token/字、emoji 4 token/字（UTF-8 字节数），英语 BPE 把 token 数降到 <70%，同样 64 token 上下文覆盖的英文字符超过中文 2 倍。只验证“分词器/语料选择改变序列长度与 token 预算分配”的机制，不含真实 LLM 训练、跨语言下游精度或论文的评测数字。",
+      "anchor_id": "alqahtani2026tokenizers",
+      "chapter": "1.2",
+      "short": "Tokenizer design",
+      "runtime_sec": 0.0112
+    },
+    "zhu2026rirope": {
+      "title": "Native position reindexing for sparse attention under RoPE",
+      "kind": "analytic-toy",
+      "data": "d=8 RoPE, seq_len=12, keep indices [0,2,5,7,11]",
+      "metrics": {
+        "d": 8,
+        "seq_len": 12,
+        "keep": [
+          0,
+          2,
+          5,
+          7,
+          11
+        ],
+        "old_position_dot": -4.958517085688805,
+        "reindexed_dot": -0.652779183324229,
+        "old_vs_reindexed_abs_diff": 4.305737902364576,
+        "reindexed_vs_dense_subset_max_diff": 0.0,
+        "shift_invariance_abs_diff": 0.0
+      },
+      "assertions": [
+        {
+          "name": "reusing_old_absolute_positions_changes_relative_angle",
+          "passed": true,
+          "detail": {
+            "old": -4.958517085688805,
+            "new": -0.652779183324229
+          }
+        },
+        {
+          "name": "rope_inner_product_is_shift_invariant",
+          "passed": true,
+          "detail": {
+            "diff": 0.0
+          }
+        },
+        {
+          "name": "reindexed_sparse_scores_match_dense_subset",
+          "passed": true
+        }
+      ],
+      "boundary": "d=8、序列长 12、保留 [0,2,5,7,11] 的 RoPE 手算：旧绝对位置 (11,7) 相对角 4 vs 重索引 (4,3) 相对角 1，内积明显不同；RoPE 内积对位置整体平移不变，重索引后的 score 矩阵与把这 5 个 token 当长度 5 dense 序列一致。只验证位置重索引机制，不含真实稀疏注意力 kernel、长上下文训练或论文的 LLM 实验。",
+      "anchor_id": "zhu2026rirope",
+      "chapter": "1.4",
+      "short": "RoPE reindex",
+      "runtime_sec": 0.0011
+    },
+    "spiesberger2026softcontam": {
+      "title": "Soft contamination: literal detector misses paraphrase; gain stays on same-rule benchmark",
+      "kind": "toy-nlp",
+      "data": "25 pairs, sum vs product mod 5; canonical train, paraphrased heldout, concept benchmark",
+      "metrics": {
+        "n_pairs": 25,
+        "train_docs": 25,
+        "soft_heldout_mean_8gram_containment": 0.0,
+        "concept_benchmark_mean_8gram_containment": 0.0,
+        "soft_heldout_behavior_accuracy": 1.0,
+        "concept_benchmark_behavior_accuracy": 0.16,
+        "concept_vs_soft_heldout_8gram_containment": 1.0
+      },
+      "assertions": [
+        {
+          "name": "literal_8gram_detector_misses_soft_duplicates",
+          "passed": true,
+          "detail": {
+            "containment": 0.0
+          }
+        },
+        {
+          "name": "behavior_gain_on_same_rule_but_not_concept_benchmark",
+          "passed": true,
+          "detail": {
+            "soft": 1.0,
+            "concept": 0.16
+          }
+        },
+        {
+          "name": "concept_benchmark_shares_surface_with_soft_heldout_but_has_low_behavior",
+          "passed": true,
+          "detail": {
+            "vs_soft": 1.0
+          }
+        }
+      ],
+      "boundary": "25 对 (a,b)、sum mod 5 规则 vs product mod 5 规则的小型文本分类玩具：污染训练集是 25 条 canonical sum 文本，软重复保留项是同一规则换表述（8-gram 覆盖率 <0.1，但查表行为 1.0），概念近邻基准同模板不同规则（行为≈随机 0.2）。只验证“字面检测漏软污染、行为增益停留在同基准浅层泛化”的机制，不是 Olmo 3/CodeForces/MBPP 的真实语义重复实验或嵌入检测器。",
+      "anchor_id": "spiesberger2026softcontam",
+      "chapter": "2.2",
+      "short": "Soft contamination",
+      "runtime_sec": 0.0008
+    },
+    "ji2026tlrsdpo": {
+      "title": "TLRS-DPO: sequence-uniform vs token-risk-weighted token shares",
+      "kind": "analytic-toy",
+      "data": "T=5 assumed token risks [0.1,0.9,0.2,0.7,0.3] and gaps",
+      "metrics": {
+        "risks": [
+          0.1,
+          0.9,
+          0.2,
+          0.7,
+          0.3
+        ],
+        "token_gaps": [
+          0.1,
+          0.9,
+          0.2,
+          0.7,
+          0.4
+        ],
+        "uniform_token_shares": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "risk_token_shares": [
+          0.04545454545454546,
+          0.40909090909090917,
+          0.09090909090909093,
+          0.3181818181818182,
+          0.13636363636363638
+        ],
+        "risk_weights_mean1": [
+          0.22727272727272732,
+          2.045454545454546,
+          0.45454545454545464,
+          1.5909090909090908,
+          0.6818181818181819
+        ],
+        "uniform_share_max_minus_min": 0.0,
+        "max_risk_share_over_uniform": 2.045454545454546,
+        "share_risk_rank_corr": 1.0,
+        "uniform_share_sum": 1.0,
+        "risk_share_sum": 1.0000000000000002,
+        "uniform_weighted_gap": 0.46,
+        "risk_weighted_gap": 0.6681818181818183,
+        "weighted_gap_gain": 0.2081818181818183
+      },
+      "assertions": [
+        {
+          "name": "sequence_level_dpo_assigns_uniform_token_shares",
+          "passed": true
+        },
+        {
+          "name": "token_risk_scoring_concentrates_weight_on_high_risk_tokens",
+          "passed": true,
+          "detail": {
+            "max_share": 0.40909090909090917,
+            "uniform": 0.2,
+            "corr": 1.0
+          }
+        },
+        {
+          "name": "risk_weighting_preserves_total_share_and_aligns_gradient_gap",
+          "passed": true,
+          "detail": {
+            "unif_gap": 0.46,
+            "risk_gap": 0.6681818181818183
+          }
+        }
+      ],
+      "boundary": "5 个 token 的 DPO 梯度份额算术：序列级 DPO 给每个 token 1/T=0.2 的均匀份额；token 级风险份额 r_i/Σr 把最高风险 token（0.9）的份额提到 0.409（>2× 均匀），且风险与份额同序、总份额仍为 1。风险分数和 token logprob 差都是假设输入，不含风险评分器训练、真实 DPO 模型或论文的 benchmark 结果。",
+      "anchor_id": "ji2026tlrsdpo",
+      "chapter": "4.3",
+      "short": "TLRS-DPO",
+      "runtime_sec": 0.0003
+    },
+    "zhang2026conspo": {
+      "title": "Contrastive RLVR objective vs clipped GRPO: zero-advantage and clip-saturation behavior",
+      "kind": "analytic-toy",
+      "data": "2-response softmax toy, beta=1, eps_clip=0.2, theta_old=0, theta=4",
+      "metrics": {
+        "beta": 1.0,
+        "eps_clip": 0.2,
+        "equal_rewards_grpo_advantage": [
+          0.0,
+          0.0
+        ],
+        "equal_rewards_grpo_grad": 0.0,
+        "equal_rewards_contrast_grad_at0": -0.5,
+        "ratio_at_theta1": 1.4621171572600098,
+        "grpo_clipped_numeric_grad_at1": 0.0,
+        "contrast_grad_at1": -0.2689414213699951,
+        "contrast_logprob_shift_diff": 0.0,
+        "contrast_loss_theta0": 0.6931471805599453,
+        "contrast_loss_theta1": 0.3132616875182228
+      },
+      "assertions": [
+        {
+          "name": "equal_rewards_kills_grpo_but_contrastive_keeps_signal",
+          "passed": true,
+          "detail": {
+            "contrast_grad0": -0.5
+          }
+        },
+        {
+          "name": "contrastive_gradient_depends_only_on_logprob_difference",
+          "passed": true,
+          "detail": {
+            "shift_diff": 0.0
+          }
+        },
+        {
+          "name": "clipped_grpo_gradient_saturates_while_contrastive_remains",
+          "passed": true,
+          "detail": {
+            "ratio": 1.4621171572600098,
+            "grpo_grad": 0.0,
+            "contrast_grad": -0.2689414213699951
+          }
+        }
+      ],
+      "boundary": "两响应标量 softmax 玩具：π(θ)=[σ(θ),1−σ(θ)]。全同奖励时 GRPO 优势为 0；不同奖励下 θ_old=0、θ=1 时比率 1.462>1.2，clip 使 GRPO 代理梯度为 0，而对比目标 −log σ(βθ) 的梯度仍为 −σ(−1)≈−0.269。只验证对比目标在 clip 饱和/零优势时保留梯度与 logprob 差平移不变性，不是论文训练算法或真实 RLVR 实验，也不能据此断言对比目标一定优于 GRPO。",
+      "anchor_id": "zhang2026conspo",
+      "chapter": "4.4",
+      "short": "Contrastive RLVR",
+      "runtime_sec": 0.0002
+    },
+    "zuo2026adaptive": {
+      "title": "Adaptive test-time allocation: marginal-gain DP vs uniform, evolving demos",
+      "kind": "analytic-toy",
+      "data": "p=[0.2,0.5,0.8], budget=9; evolving p=[0.2,0.8]->[0.85,0.8], budget=6",
+      "metrics": {
+        "ps": [
+          0.2,
+          0.5,
+          0.8
+        ],
+        "budget": 9,
+        "dp_alloc": [
+          4,
+          3,
+          2
+        ],
+        "greedy_alloc": [
+          4,
+          3,
+          2
+        ],
+        "uniform_alloc": [
+          3,
+          3,
+          3
+        ],
+        "dp_expected_correct": 2.4254,
+        "greedy_expected_correct": 2.4254,
+        "uniform_expected_correct": 2.355,
+        "dp_gain_over_uniform": 0.0703999999999998,
+        "min_last_marginal": 0.10240000000000003,
+        "max_next_marginal": 0.08192000000000002,
+        "evolving_demo_initial_alloc": [
+          4,
+          2
+        ],
+        "evolving_demo_new_alloc": [
+          3,
+          3
+        ],
+        "evolving_demo_new_value": 1.9886249999999999,
+        "static_old_alloc_value_on_new_p": 1.95949375,
+        "evolving_gain": 0.02913124999999983
+      },
+      "assertions": [
+        {
+          "name": "greedy_marginal_allocation_matches_dp",
+          "passed": true,
+          "detail": {
+            "dp": [
+              4,
+              3,
+              2
+            ],
+            "greedy": [
+              4,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "name": "adaptive_allocation_beats_uniform",
+          "passed": true,
+          "detail": {
+            "dp": 2.4254,
+            "uniform": 2.355,
+            "gain": 0.0703999999999998
+          }
+        },
+        {
+          "name": "evolving_demonstrations_change_optimal_allocation",
+          "passed": true,
+          "detail": {
+            "old_alloc": [
+              4,
+              2
+            ],
+            "new_alloc": [
+              3,
+              3
+            ],
+            "gain": 0.02913124999999983
+          }
+        }
+      ],
+      "boundary": "3 题 p=[0.2,0.5,0.8]、预算 9 的 best-of-N 期望正确率 1−(1−p)^N 离散分配：DP 与边际贪心一致，均优于均匀 3/3/3；演示演化把 p1 从 0.2 提到 0.85 后，下一轮预算 6 的最优分配改变且优于沿用旧分配。成功率是外生假设、没有 LLM 采样/验证器/真实演示检索，也不是论文的自适应策略训练。",
+      "anchor_id": "zuo2026adaptive",
+      "chapter": "4.5",
+      "short": "Adaptive TTC",
+      "runtime_sec": 0.0003
+    },
+    "zhang2026geora": {
+      "title": "GeoRA: geometry-aware low-rank adaptation spectrum and subspace alignment",
+      "kind": "toy-linalg",
+      "data": "16x16 rank-4 target update with singular values [5,3,2,1]",
+      "metrics": {
+        "h": 16,
+        "r": 4,
+        "target_singular_values": [
+          5.0,
+          3.0,
+          2.0,
+          1.0
+        ],
+        "scaled_lora_rank": 4,
+        "scaled_lora_positive_singular_values": [
+          0.9999999999999998,
+          0.5,
+          0.19999999999999998,
+          0.05
+        ],
+        "scaled_lora_condition": 19.999999999999993,
+        "scaled_lora_cosine_to_target": 0.007746728528942703,
+        "geora_isotropic_singular_values": [
+          1.0000000000000002,
+          1.0000000000000002,
+          0.9999999999999998,
+          0.9999999999999998
+        ],
+        "geora_isotropic_condition": 1.0000000000000004,
+        "geora_aligned_rank": 4,
+        "geora_aligned_relative_error": 0.0,
+        "geora_aligned_cosine": 0.9999999999999998,
+        "scale_invariance_max_abs_diff": 0.0
+      },
+      "assertions": [
+        {
+          "name": "lora_update_rank_bounded_and_scale_invariant",
+          "passed": true,
+          "detail": {
+            "rank": 4,
+            "scale_diff": 0.0
+          }
+        },
+        {
+          "name": "geora_orthogonal_factors_give_unit_condition_number",
+          "passed": true,
+          "detail": {
+            "geora_cond": 1.0000000000000004,
+            "scaled_lora_cond": 19.999999999999993
+          }
+        },
+        {
+          "name": "geora_aligns_top_r_subspace_of_target_update",
+          "passed": true,
+          "detail": {
+            "rel_err": 0.0,
+            "cos_align": 0.9999999999999998,
+            "cos_scaled": 0.007746728528942703
+          }
+        }
+      ],
+      "boundary": "16×16 矩阵、秩 4 的线性代数玩具：非等谱低秩因子 BA（奇异值 1/0.5/0.2/0.05）秩≤4 且 (2B)(A/2)=BA；正交因子 BA 的非零奇异值全 1、条件数 1（非等谱因子条件数 20）；用目标 G 的 top-4 奇异子空间构造 BA 时相对误差 0、余弦 0.9999999999999998。只验证低秩适配的尺度不变性与几何谱控制，假设已知目标更新 G；不含 RLVR 训练、策略梯度或论文精度。",
+      "anchor_id": "zhang2026geora",
+      "chapter": "4.7",
+      "short": "GeoRA",
+      "runtime_sec": 0.0007
+    },
+    "zheng2026comerge": {
+      "title": "CoMerge: conflict-driven merge weight selection on a two-task quadratic",
+      "kind": "toy-quadratic",
+      "data": "2 tasks, 4D quadratic, w1=1, w2=0.25, w grid 0.05",
+      "metrics": {
+        "v1": [
+          3.0,
+          -2.0,
+          1.0,
+          0.5
+        ],
+        "v2": [
+          -1.0,
+          4.0,
+          1.0,
+          2.0
+        ],
+        "task_weights": [
+          1.0,
+          0.25
+        ],
+        "grid_best_w": 0.8,
+        "theory_opt_w": 0.8,
+        "grid_best_loss": 10.850000000000001,
+        "static_average_loss": 16.953125,
+        "loss_reduction_pct": 35.99999999999999,
+        "n_sign_conflict_coords": 2,
+        "conflict_coords": [
+          0,
+          1
+        ],
+        "conflict_gap_energy": 52.0,
+        "aligned_gap_energy": 2.25,
+        "conflict_energy_share": 0.9585253456221198
+      },
+      "assertions": [
+        {
+          "name": "static_average_is_suboptimal_when_task_weights_differ",
+          "passed": true,
+          "detail": {
+            "avg": 16.953125,
+            "best": 10.850000000000001,
+            "reduction_pct": 35.99999999999999
+          }
+        },
+        {
+          "name": "preference_grid_selection_recovers_weighted_optimum",
+          "passed": true,
+          "detail": {
+            "best_w": 0.8,
+            "theory": 0.8
+          }
+        },
+        {
+          "name": "sign_conflicts_concentrate_mismatch_energy",
+          "passed": true,
+          "detail": {
+            "conflict_coords": [
+              0,
+              1
+            ],
+            "share": 0.9585253456221198
+          }
+        }
+      ],
+      "boundary": "2 个任务、4 维二次损失、权重 w1=1/w2=0.25 的玩具：静态 0.5/0.5 平均总损失高于最优凸合并（理论 w*=0.8，网格 0.05 步长选中 0.8，损失降 >15%）；两坐标符号冲突承担 >50% 的任务向量差异能量。只验证“任务权重不等/符号冲突时静态平均有干扰、按验证偏好选合并系数可减损”的机制，不是 CoMerge 的偏好优化训练、LLM 合并或真实多任务评测。",
+      "anchor_id": "zheng2026comerge",
+      "chapter": "4.8",
+      "short": "CoMerge",
+      "runtime_sec": 0.0002
+    },
+    "zhou2026servingoptim": {
+      "title": "Serving optimization position paper: tiny exhaustive scheduling vs heuristics",
+      "kind": "toy-scheduling",
+      "data": "6 jobs one machine (720 perms), 6 jobs two machines (64 assignments)",
+      "metrics": {
+        "jobs_one_machine": [
+          7,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "n_permutations": 720,
+        "optimal_sum_completion": 31,
+        "sjf_sum_completion": 31,
+        "fifo_sum_completion": 59,
+        "fifo_worse_than_optimal": 28,
+        "jobs_two_machines": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "optimal_makespan": 11,
+        "round_robin_makespan": 12,
+        "round_robin_worse_than_optimal": 1
+      },
+      "assertions": [
+        {
+          "name": "exhaustive_one_machine_optimum_is_sjf",
+          "passed": true,
+          "detail": {
+            "sjf": 31,
+            "best": 31,
+            "fifo": 59
+          }
+        },
+        {
+          "name": "fifo_incurs_clear_waiting_cost",
+          "passed": true,
+          "detail": {
+            "gap": 28
+          }
+        },
+        {
+          "name": "two_machine_exhaustive_assignment_beats_round_robin",
+          "passed": true,
+          "detail": {
+            "opt": 11,
+            "rr": 12
+          }
+        }
+      ],
+      "boundary": "确定性小调度反例：6 个作业 [7,1,1,1,1,3] 在单机上穷举 720 个排列，最优总完成时间=SJF，FIFO 明显更差；6 个作业 [6,5,4,3,2,1] 在两台机上穷举 64 种分配，最优 makespan 11，轮转 12。只演示“启发式可能非最优、数学优化能给出更好调度”，不是论文立场证明，也不含真实 LLM 服务、GPU、SLO 或在线性能。",
+      "anchor_id": "zhou2026servingoptim",
+      "chapter": "5.3",
+      "short": "Serving optimization",
+      "runtime_sec": 0.0006
+    },
+    "feng2026agentmodular": {
+      "title": "Modular agent architecture search: exhaustive subsets under module costs",
+      "kind": "toy-search",
+      "data": "8 modules, 256 architectures, 4 synthetic tasks, cost 0.05/0.15/0.20",
+      "metrics": {
+        "n_modules": 8,
+        "n_architectures": 256,
+        "required_modules": [
+          "retrieve",
+          "calculator",
+          "verifier",
+          "approval"
+        ],
+        "best_arch_low_cost": [
+          "approval",
+          "calculator",
+          "retrieve",
+          "verifier"
+        ],
+        "best_utility_low_cost": 0.75,
+        "best_success_low_cost": 0.95,
+        "best_cost_term_low": 0.2,
+        "minimal_baseline_utility": 0.375,
+        "full_stack_utility": 0.5499999999999999,
+        "best_arch_high_cost": [],
+        "best_utility_high_cost": 0.25,
+        "best_arch_mid_cost": [
+          "approval",
+          "calculator",
+          "retrieve",
+          "verifier"
+        ],
+        "best_utility_mid_cost": 0.35,
+        "n_modules_low_high": [
+          4,
+          0
+        ]
+      },
+      "assertions": [
+        {
+          "name": "architecture_search_selects_required_modules_and_drops_unused",
+          "passed": true,
+          "detail": {
+            "arch": [
+              "approval",
+              "calculator",
+              "retrieve",
+              "verifier"
+            ]
+          }
+        },
+        {
+          "name": "searched_architecture_beats_minimal_and_full_stack",
+          "passed": true,
+          "detail": {
+            "best": 0.75,
+            "minimal": 0.375,
+            "full": 0.5499999999999999
+          }
+        },
+        {
+          "name": "optimal_architecture_adapts_to_deployment_cost",
+          "passed": true,
+          "detail": {
+            "mid": [
+              "approval",
+              "calculator",
+              "retrieve",
+              "verifier"
+            ],
+            "high": []
+          }
+        }
+      ],
+      "boundary": "8 个模块（4 个任务关键 + 4 个冗余）、4 个任务的合成成功表：包含关键模块时单任务成功 0.95，否则 0.25，效用=平均成功率−每模块成本。成本 0.05 时穷举 256 个架构选 4 个关键模块（效用 0.75），优于最小 0.375、全栈 0.55；成本 0.15 仍选 4 个，0.20 时选空集。只验证模块化架构搜索对成本和冗余的敏感性，不是真实 LLM Agent、自动架构搜索训练或论文系统。",
+      "anchor_id": "feng2026agentmodular",
+      "chapter": "6.5",
+      "short": "Modular agent search",
+      "runtime_sec": 0.0031
+    },
+    "clemente2026coupledguidance": {
+      "title": "Coupled guidance for flow matching: CFG pushes off data support, convex coupling stays",
+      "kind": "analytic-toy",
+      "data": "1D two-mode data ±1, noise N(0,1), linear OT path, CFG w=3, 200 samples",
+      "metrics": {
+        "n_samples": 200,
+        "w_cfg": 3.0,
+        "marginal_identity_max_abs_err": 0.0,
+        "naive_cfg_endpoint_support_off_fraction": 1.0,
+        "coupled_guidance_endpoint_off_support_fraction": 0.0,
+        "coupled_endpoint_max_abs": 1.0000000000000002,
+        "x1_0": -0.09543126896165183,
+        "endpoint_naive_plus": 3.0
+      },
+      "assertions": [
+        {
+          "name": "unconditional_velocity_is_marginal_average_of_conditional",
+          "passed": true
+        },
+        {
+          "name": "naive_cfg_w3_pushes_endpoints_outside_data_support",
+          "passed": true,
+          "detail": {
+            "off_fraction": 1.0,
+            "endpoint": 3.0
+          }
+        },
+        {
+          "name": "coupled_convex_guidance_stays_in_data_support",
+          "passed": true,
+          "detail": {
+            "off_fraction": 0.0,
+            "max_abs": 1.0000000000000002
+          }
+        }
+      ],
+      "boundary": "1D 两模式 ±1、噪声 N(0,1) 的线性 OT flow matching 玩具：条件速度 v±=x0±−x1，边际平均 −x1；naive CFG w=3 端点 w·x0=±3 全部（200 样本）越出数据支撑 [−1,1]；共享同一噪声的凸耦合组合 λ v+ +(1−λ)v− 端点 (1−2λ) 始终在 [−1,1]。只验证“CFG 直接搬到 FM 会破坏耦合/推出支撑、耦合凸组合可保持支撑”的机制；这里的耦合引导是线性凸组合，不是论文的 neural coupled guidance 算法，不含真实图像/视频生成。",
+      "anchor_id": "clemente2026coupledguidance",
+      "chapter": "7.3",
+      "short": "Coupled guidance",
+      "runtime_sec": 0.0008
+    },
+    "perezgonzalez2026severity": {
+      "title": "Severity, confidence intervals and power: CI membership vs low power",
+      "kind": "analytic-stat",
+      "data": "exact one-sided binomial n=20, alpha=0.05, observed x=15, Wilson 95% CI",
+      "metrics": {
+        "n": 20,
+        "alpha": 0.05,
+        "critical_value": 15,
+        "actual_size_at_p05": 0.020694732666015625,
+        "powers": {
+          "0.5": 0.020694732666015625,
+          "0.6": 0.12559897272303744,
+          "0.65": 0.24539574514843923,
+          "0.7": 0.4163708294474812,
+          "0.8": 0.8042077854595496,
+          "0.9": 0.988746865835491
+        },
+        "observed_x": 15,
+        "wilson_ci95": [
+          0.531299122381256,
+          0.8881382985923343
+        ],
+        "p65_in_ci": true,
+        "p50_in_ci": false,
+        "power_at_065": 0.24539574514843923,
+        "power_at_08": 0.8042077854595496
+      },
+      "assertions": [
+        {
+          "name": "exact_binomial_test_critical_value_controls_size",
+          "passed": true,
+          "detail": {
+            "crit": 15,
+            "size": 0.020694732666015625
+          }
+        },
+        {
+          "name": "power_increases_with_alternative",
+          "passed": true,
+          "detail": {
+            "p08": 0.8042077854595496,
+            "p06": 0.12559897272303744
+          }
+        },
+        {
+          "name": "ci_contains_value_with_low_power",
+          "passed": true,
+          "detail": {
+            "ci": [
+              0.531299122381256,
+              0.8881382985923343
+            ],
+            "power65": 0.24539574514843923
+          }
+        }
+      ],
+      "boundary": "n=20 单侧精确二项检验（H0:p≤0.5，α=0.05）：临界值 15，实际 size=0.0207；p=0.6/0.65/0.8 的功效约 0.126/0.246/0.804；观测 15/20 的 Wilson 95% CI 约 [0.531,0.888] 包含 0.65 但排除 0.5，而 0.65 处功效 <0.5。只验证“CI 包含某个值≠对该值有高严重性/高功效”的统计算术，不是 Mayo 严重性哲学或真实评测数据。",
+      "anchor_id": "perezgonzalez2026severity",
+      "chapter": "8.2",
+      "short": "Severity/power intervals",
+      "runtime_sec": 0.0001
+    }
+  },
+  "assertions_total": 45,
+  "assertions_passed": 45,
+  "part_runtime_sec": {
+    "chooi2025dpadamw": 0.0283,
+    "lovig2026decoupled": 0.0271,
+    "zhang2026backpropoptimal": 0.0017,
+    "alqahtani2026tokenizers": 0.0112,
+    "zhu2026rirope": 0.0011,
+    "spiesberger2026softcontam": 0.0008,
+    "ji2026tlrsdpo": 0.0003,
+    "zhang2026conspo": 0.0002,
+    "zuo2026adaptive": 0.0003,
+    "zhang2026geora": 0.0007,
+    "zheng2026comerge": 0.0002,
+    "zhou2026servingoptim": 0.0006,
+    "feng2026agentmodular": 0.0031,
+    "clemente2026coupledguidance": 0.0008,
+    "perezgonzalez2026severity": 0.0001
+  },
+  "runtime_sec": 0.0766,
+  "boundary_note": "15 个 B44 剩余 CPU 候选锚点（14 P1 + 1 P2）各做一个 CPU 最小机制探针；只验证机制切面，不是论文全量实验复现；所有探针为确定性合成/解析/玩具模型，不含 GPU/集群实测；P2 的 zhou2026servingoptim 是立场文，只做小调度反例，不证明立场；lovig2026decoupled 只实现阻尼 AMP 状态演化玩具，不是论文 decoupled descent 的精确算法。"
+}

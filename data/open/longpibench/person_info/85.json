@@ -1,0 +1,71 @@
+{
+    "name": "Johannes M\u00fcller",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "Siemens AG",
+            "job_duties": "Collaborated with a cross-functional team to develop a web-based dashboard for monitoring industrial IoT devices. Implemented backend RESTful APIs using Python and Flask to support real-time data retrieval and visualization. Assisted in optimizing database queries, resulting in a 30% improvement in system performance. Participated in daily stand-up meetings and contributed ideas for improving the agile development process. Documented technical specifications and provided training sessions for new interns joining the project."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Machine Learning Intern",
+            "organization": "Fraunhofer Institute for Intelligent Analysis and Information Systems (IAIS)",
+            "job_duties": "Designed and implemented machine learning models for image classification tasks using TensorFlow and Keras. Conducted data preprocessing, feature engineering, and model evaluation on large-scale datasets. Worked closely with senior researchers to integrate explainable AI methods into existing pipelines. Presented findings at internal seminars, receiving positive feedback from supervisors. Authored comprehensive documentation detailing the methodologies, results, and future recommendations for ongoing research projects."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Computer Science",
+            "institution": "Technische Universit\u00e4t M\u00fcnchen",
+            "main_courses": [
+                "Advanced Machine Learning",
+                "Big Data Analytics",
+                "Computer Vision",
+                "Distributed Systems",
+                "Data Mining"
+            ]
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2021,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Universit\u00e4t Stuttgart",
+            "main_courses": [
+                "Algorithms and Data Structures",
+                "Operating Systems",
+                "Database Systems",
+                "Artificial Intelligence",
+                "Software Engineering"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Efficient Feature Selection Techniques for Large-Scale Image Classification",
+            "venue": "European Conference on Artificial Intelligence"
+        },
+        {
+            "year": 2022,
+            "paper_title": "A Comparative Study of Explainable AI Methods in Medical Imaging",
+            "venue": "Journal of Machine Learning Research"
+        }
+    ],
+    "skills": [
+        "Python",
+        "TensorFlow",
+        "Keras",
+        "Java",
+        "SQL",
+        "Flask",
+        "Data Analysis",
+        "Machine Learning",
+        "Team Collaboration",
+        "Technical Documentation"
+    ]
+}

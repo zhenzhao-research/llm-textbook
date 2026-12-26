@@ -1,0 +1,73 @@
+
+\section{Methodology}
+
+In this section, we detail our hybrid approach for detecting insider threats by integrating large language model (LLM) reasoning over textual communications with graph neural network (GNN) modeling of employee activities. Our method is designed to maximize detection accuracy, interpretability, and privacy preservation, supported by a realistic dataset simulating insider risk scenarios. We begin by outlining the overall architecture, followed by descriptions of each component, integration strategies, and the evaluation framework.
+
+\subsection{Overview}
+
+Our methodology leverages two complementary modalities: (1) unstructured textual data from internal communications (e.g., emails, chat logs), and (2) structured activity data representing interactions between employees and organizational resources (e.g., file access events, device connections). The core idea is to extract nuanced behavioral signals from both sources—using LLMs for semantic understanding of text and GNNs for relational modeling—and fuse them in a unified threat detection framework. Explainability and privacy are ensured through interpretable model components and privacy-preserving preprocessing.
+
+\subsection{Dataset Construction}
+
+To facilitate rigorous benchmarking, we construct a synthetic yet realistic dataset reflecting diverse insider threat scenarios. The dataset comprises:
+
+\begin{itemize}
+    \item \textbf{Textual Communications:} Generated email threads and chat logs mimicking authentic workplace interactions. These include benign conversations as well as those embedding potential threat indicators such as data exfiltration intent or social engineering attempts.
+    \item \textbf{Activity Graphs:} Structured logs capturing user-resource interactions (e.g., file downloads, access patterns), modeled as temporal graphs where nodes represent employees and resources, and edges encode activities.
+    \item \textbf{Threat Labels:} Each instance is annotated with ground-truth labels identifying benign behavior or specific insider threat categories (e.g., sabotage, fraud).
+    \item \textbf{Privacy Features:} User-identifiable information is anonymized via differential privacy mechanisms prior to analysis.
+\end{itemize}
+
+The dataset supports controlled experimentation with varying threat prevalence rates, communication styles, and activity patterns.
+
+\subsection{Textual Reasoning with LLMs}
+
+For semantic analysis of textual communications, we employ a pre-trained transformer-based LLM (e.g., GPT-4 or LLaMA-2), fine-tuned on security-relevant corpora. The process involves:
+
+\begin{enumerate}
+    \item \textbf{Preprocessing:} Texts are tokenized and sensitive entities masked using named entity recognition combined with differential privacy techniques.
+    \item \textbf{Feature Extraction:} The LLM encodes each message into contextual embeddings that capture sentiment, intent, and possible indicators of malicious activity.
+    \item \textbf{Threat Scoring:} A classification head atop the LLM outputs a threat probability score per communication instance. This score reflects both overt cues (e.g., explicit policy violations) and subtle linguistic signals.
+    \item \textbf{Interpretability:} Attention weights and salient token contributions are extracted to explain model decisions for each flagged communication.
+\end{enumerate}
+
+\subsection{Graph Modeling with GNNs}
+
+Parallel to text analysis, user-resource interaction data is modeled as dynamic graphs processed by a temporal graph neural network (T-GNN):
+
+\begin{enumerate}
+    \item \textbf{Graph Construction:} Nodes correspond to users and resources; edges represent timestamped activities. Edge features encode action types (e.g., read/write/delete), frequencies, and abnormality scores based on historical baselines.
+    \item \textbf{Temporal Encoding:} T-GNN layers aggregate node states over time windows to capture evolving behavior patterns indicative of insider risk.
+    \item \textbf{Anomaly Detection:} Node-level anomaly scores are computed using reconstruction error or contrastive learning objectives to flag unusual activities.
+    \item \textbf{Explainability:} Subgraph extraction methods identify the minimal set of interactions contributing most to the anomaly signal for each flagged user.
+\end{enumerate}
+
+\subsection{Hybrid Fusion Architecture}
+
+The outputs from the LLM-based text module and the GNN-based activity module are fused in a late-integration architecture:
+
+\begin{enumerate}
+    \item Each employee's threat profile comprises their aggregated textual threat scores and graph-based anomaly scores over a defined period.
+    \item A meta-classifier (e.g., gradient boosting or shallow neural network) ingests these profiles to make final predictions regarding insider risk status.
+    \item Feature importance measures from the meta-classifier enable joint interpretability across modalities.
+\end{enumerate}
+
+This fusion allows cross-modal corroboration; e.g., suspicious textual intent can be validated against anomalous resource access patterns.
+
+\subsection{Privacy Preservation Mechanisms}
+
+To ensure privacy compliance, all personal identifiers are anonymized at ingestion. Differential privacy noise is injected during feature extraction stages for both text and graph modalities. Model training incorporates adversarial regularization to mitigate information leakage risks.
+
+\subsection{Evaluation Protocol}
+
+We benchmark our hybrid approach against unimodal baselines (LLM-only, GNN-only) on three criteria:
+
+\begin{itemize}
+    \item \textbf{Detection Accuracy:} Measured via precision-recall curves, ROC-AUC, and F1-score on held-out test sets.
+    \item \textbf{Explainability:} Quantified through human expert assessment of model explanations generated for detected threats.
+    \item \textbf{Privacy Preservation:} Evaluated by measuring empirical re-identification risk under simulated adversarial attacks.
+\end{itemize}
+
+Ablation studies probe the contribution of each modality to overall performance. All experiments are conducted on the constructed dataset; code and data will be made publicly available upon publication.
+
+In summary, our methodology establishes an interpretable, accurate, and privacy-conscious hybrid AI system for insider threat detection in organizational environments.

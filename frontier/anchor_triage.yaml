@@ -1,0 +1,259 @@
+schema: llmbook.anchor_triage.v1
+checked_at: '2026-12-25'
+definition: B41 初始对 112 行/111 个唯一未进 Lab 锚点逐条分诊；同一 bibkey 在多个章复用（velasco2026ttcgame）时沿用同一分类；CPU 候选已在 B42–B45 兑现、领域数据锚点在 B46/B47/B48/B49 用公开数据或开源小模型试点（见 resolved_in），原始分类保留作审计轨迹。B47 对剩余 34 条 needs_domain_data 另做三档资源分诊（frontier/domain_data_triage.yaml）。
+categories:
+  cpu_probe_candidate:
+    label: 可 CPU 最小验证候选
+    meaning: 论文机制可在 CPU 上用合成/解析小模型做切面验证，当前尚未实现。
+    next_step: 按“单机制、显式假设、边界声明”三要素补最小探针，放进 labs/frontier/。
+  needs_domain_data:
+    label: 需领域数据/真实模型
+    meaning: 需要真实语料、公开基准、预训练模型或人工评分数据，当前仓库不具备。
+    next_step: 先记录所需数据、许可与评测协议，再决定是否引入；不得用合成结果冒充领域证据。
+  needs_hardware_or_cluster:
+    label: 需真实硬件/集群/线上系统
+    meaning: 需要 GPU、集群、端侧设备或线上服务环境；按用户 B39/B40 口径可不计入指标。
+    next_step: 保留文献锚点与边界说明；不把 CPU 解析或模拟结果包装成硬件实测。
+  survey_or_position:
+    label: 综述/立场/报告，不做直接探针
+    meaning: 论文本身是综述、立场文、路线图或行业报告，没有可独立复算的核心机制。
+    next_step: 保留为正文论文地图/观察项；若未来出现复现研究，再升级为实验锚点。
+anchors:
+  aiindex2026:
+    category: survey_or_position
+  alam2026spatialblindspot:
+    category: needs_domain_data
+  alqahtani2026tokenizers:
+    category: cpu_probe_candidate
+  aws2026elasticache:
+    category: needs_hardware_or_cluster
+  ba2026synthselect:
+    category: cpu_probe_candidate
+  barakat2026passk:
+    category: cpu_probe_candidate
+  behnam2026bridgekv:
+    category: needs_hardware_or_cluster
+  bellibatlu2026audit:
+    category: cpu_probe_candidate
+  chen2026worldmodelroadmap:
+    category: survey_or_position
+  chooi2025dpadamw:
+    category: cpu_probe_candidate
+  clemente2026coupledguidance:
+    category: cpu_probe_candidate
+  coakley2026openairepro:
+    category: needs_domain_data
+  cortes2026deferral:
+    category: cpu_probe_candidate
+  das2026tree:
+    category: cpu_probe_candidate
+  deng2026personateaming:
+    category: needs_domain_data
+  eldenk2026uniference:
+    category: cpu_probe_candidate
+  eom2026siamctc:
+    category: needs_domain_data
+  fan2026gtp:
+    category: needs_hardware_or_cluster
+  feng2026agentmodular:
+    category: cpu_probe_candidate
+  gaucher2026robustmia:
+    category: cpu_probe_candidate
+  gong2026mosstokenizer:
+    category: needs_domain_data
+  gunjal2026hybridscheme:
+    category: needs_domain_data
+  he2026mcpaudit:
+    category: cpu_probe_candidate
+  hernandez2026vitexplainer:
+    category: needs_domain_data
+  hsiang2026leandojov2:
+    category: needs_domain_data
+  hua2026evoserve:
+    category: needs_hardware_or_cluster
+  huang2026tessy:
+    category: needs_domain_data
+  iyer2025semanticgrading:
+    category: needs_domain_data
+  jain2026cuer:
+    category: needs_domain_data
+  ji2026tlrsdpo:
+    category: cpu_probe_candidate
+  jiang2026kvsurvey:
+    category: survey_or_position
+  jin2026drto:
+    category: cpu_probe_candidate
+  jin2026silentdeath:
+    category: cpu_probe_candidate
+  jorgensen2026saesteer:
+    category: needs_domain_data
+    resolved_in: B51
+    pilot_json: outputs/vApp/b51_sae_steering_pilot.json#probes.jorgensen2026saesteer
+  joseph2026minigpt:
+    category: cpu_probe_candidate
+  kanavalau2026tapernorm:
+    category: cpu_probe_candidate
+  khalifa2026countdown:
+    category: cpu_probe_candidate
+  kim2026iam:
+    category: cpu_probe_candidate
+  kim2026integral:
+    category: needs_domain_data
+  kothandaraman2026paar:
+    category: needs_domain_data
+    resolved_in: B46
+    pilot_json: outputs/vApp/b46_domain_data_pilots.json#probes.kothandaraman2026paar
+  kubicek2026lsa:
+    category: cpu_probe_candidate
+  kumar2026specspec:
+    category: cpu_probe_candidate
+  kurakin2026agentswarm:
+    category: needs_domain_data
+  lai2026msa2:
+    category: needs_hardware_or_cluster
+  lbath2026trace:
+    category: cpu_probe_candidate
+  leung2026citationverify:
+    category: needs_domain_data
+  li2026atrium:
+    category: needs_hardware_or_cluster
+  li2026knowhal:
+    category: needs_domain_data
+  li2026slicingmoe:
+    category: needs_hardware_or_cluster
+  lin2026fase:
+    category: needs_domain_data
+  liu2026gpuanns:
+    category: needs_hardware_or_cluster
+  liu2026leanstream:
+    category: needs_hardware_or_cluster
+  liu2026longpibench:
+    category: needs_domain_data
+    resolved_in: B47
+    pilot_json: outputs/vApp/b47_longpibench_pilot.json#probes.liu2026longpibench
+  lovig2026decoupled:
+    category: cpu_probe_candidate
+  lu2026vtkbench:
+    category: needs_domain_data
+  ma2026planpatching:
+    category: needs_domain_data
+  magnusson2026count:
+    category: cpu_probe_candidate
+  mahabaduge2026sinhala:
+    category: needs_domain_data
+  mahapatra2026gradient:
+    category: cpu_probe_candidate
+  masood2026rapidserve:
+    category: needs_hardware_or_cluster
+  mishra2026pruningfragility:
+    category: needs_domain_data
+  necula2026quality:
+    category: needs_domain_data
+  nema2026compression:
+    category: needs_domain_data
+    resolved_in: B49
+    pilot_json: outputs/vApp/b49_compression_pilot.json#probes.nema2026compression
+  patel2026leaderboards:
+    category: needs_domain_data
+    resolved_in: B48
+    pilot_json: outputs/vApp/b48_leaderboards_pilot.json#probes.patel2026leaderboards
+  perezgonzalez2026severity:
+    category: cpu_probe_candidate
+  phan2026klbounds:
+    category: cpu_probe_candidate
+  rad2026rlver:
+    category: cpu_probe_candidate
+  roth2026hackenv:
+    category: cpu_probe_candidate
+  ryan2026generative:
+    category: needs_domain_data
+  s2026wheretolook:
+    category: needs_domain_data
+  sajith2026dfmu:
+    category: needs_domain_data
+    resolved_in: B46
+    pilot_json: outputs/vApp/b46_domain_data_pilots.json#probes.sajith2026dfmu
+  sargent2026pprank:
+    category: cpu_probe_candidate
+  schaeffer2026contamination:
+    category: needs_domain_data
+    resolved_in: B46
+    pilot_json: outputs/vApp/b46_domain_data_pilots.json#probes.schaeffer2026contamination
+  shinnick2026beyondppl:
+    category: cpu_probe_candidate
+  shportko2026paraphrase:
+    category: needs_domain_data
+    resolved_in: B52
+    pilot_json: outputs/vApp/b52_paraphrase_robustness.json#probes.shportko2026paraphrase
+  spiesberger2026softcontam:
+    category: cpu_probe_candidate
+  su2025flowkl:
+    category: cpu_probe_candidate
+  su2026adamwstability:
+    category: cpu_probe_candidate
+  tang2025quantconv:
+    category: cpu_probe_candidate
+  teke2026ufakzeka:
+    category: cpu_probe_candidate
+  trochelmann2026kitenorm:
+    category: cpu_probe_candidate
+  tungsununtham2026effcomp:
+    category: needs_domain_data
+  upasani2026specprefill:
+    category: needs_domain_data
+  vanoort2026gptnl:
+    category: needs_domain_data
+  velasco2026ttcgame:
+    category: cpu_probe_candidate
+  viswanathan2026discretizing:
+    category: cpu_probe_candidate
+  wang2026decoding:
+    category: survey_or_position
+  wang2026unbiaseddpo:
+    category: cpu_probe_candidate
+  wang2026vescalefsdp:
+    category: needs_hardware_or_cluster
+  wen2026dataschedules:
+    category: cpu_probe_candidate
+  wen2026fourstep:
+    category: needs_hardware_or_cluster
+  wu2026qwenimageflash:
+    category: needs_hardware_or_cluster
+  xu2025patternaware:
+    category: cpu_probe_candidate
+  xu2026datastrategies:
+    category: survey_or_position
+  xu2026scalingrepro:
+    category: needs_domain_data
+  yuan2026agenticred:
+    category: needs_domain_data
+  zenn2026likely:
+    category: cpu_probe_candidate
+  zhang2026backpropoptimal:
+    category: cpu_probe_candidate
+  zhang2026basiskv:
+    category: needs_hardware_or_cluster
+  zhang2026conspo:
+    category: cpu_probe_candidate
+  zhang2026geora:
+    category: cpu_probe_candidate
+  zhang2026hybridlora:
+    category: cpu_probe_candidate
+  zhang2026precisionlaws:
+    category: cpu_probe_candidate
+  zhang2026ratercentral:
+    category: needs_domain_data
+  zhao2026calibrationforward:
+    category: cpu_probe_candidate
+  zhao2026cgmia:
+    category: needs_domain_data
+  zheng2026comerge:
+    category: cpu_probe_candidate
+  zhou2026servingoptim:
+    category: cpu_probe_candidate
+  zhu2026rirope:
+    category: cpu_probe_candidate
+  zou2026enerinfer:
+    category: needs_hardware_or_cluster
+  zuo2026adaptive:
+    category: cpu_probe_candidate

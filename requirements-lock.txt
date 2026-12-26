@@ -1,0 +1,19 @@
+# 大模型教科书 v2.3-B72-E1 冻结环境（2026-12-27，Linux x86_64，Python 3.12.11）
+# 复现口径：同机同版本稳定；跨机器/跨 torch/CPU 版本不纳入指标。
+# 说明：包含 tests/ 与 labs/frontier/ 中 B47–B49 等试点所需依赖；可选绘图转换依赖 playwright + Chromium 不在此文件。
+numpy==2.5.5
+scipy==1.17.1
+matplotlib==3.11.0
+torch==2.16.0
+pytest==9.2.0
+PyYAML==6.0.3
+sympy==1.14.0
+setuptools==84.2.1
+pandas==2.2.3
+scikit-learn==1.10.0
+transformers==4.57.6
+peft==0.22.0
+huggingface_hub==0.36.0
+safetensors==0.8.0
+tokenizers==0.22.2
+pyarrow==27.0.0

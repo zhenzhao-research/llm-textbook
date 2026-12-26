@@ -1,0 +1,42 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Findings and Implications}
+
+This work introduces an adaptive tutoring framework leveraging Large Language Models (LLMs) to provide hints and scaffolding, rather than direct answers, with the aim of fostering deeper learning and reducing student dependency on AI systems. Through a controlled user study involving college and high school students, we demonstrate that the proposed Human-AI co-creation paradigm can yield significant improvements in learning gains, user engagement, and perceived fairness across diverse demographic groups.
+
+A key insight from our findings is that the dynamic adjustment of response granularity—modulated according to real-time user skill assessment and frustration signals—effectively personalizes the learning experience. By calibrating assistance levels, the LLM tutor supports students in navigating the zone of proximal development, promoting autonomy while providing just-in-time scaffolding. This balance not only enhances educational outcomes but also mitigates risks of over-reliance on AI-generated solutions.
+
+Furthermore, our analysis highlights important aspects of human-AI co-learning models. The feedback loop mechanism allows for continuous adaptation to individual learners' needs, demonstrating the potential for AI systems to act as responsive collaborators rather than static information sources. The framework's fairness evaluation indicates promising results in bridging engagement and achievement gaps across gender, socioeconomic status, and prior knowledge levels, suggesting that adaptive LLM tutors may contribute toward more equitable educational environments.
+
+\subsection{Limitations}
+
+Despite these encouraging results, several limitations must be acknowledged:
+
+\textbf{Generalizability:} Our study is confined to specific subject domains (e.g., mathematics and science), with participants drawn from select college and high school populations. The extent to which our findings generalize to other disciplines, age groups, or cultural contexts remains uncertain. Additionally, our sample size, though sufficient for statistical analysis, may not capture the full diversity of learner experiences or edge cases encountered in broader deployments.
+
+\textbf{User Modeling Complexity:} While our framework dynamically adjusts response granularity based on observable skill progression and frustration signals (as inferred from interaction logs and self-reports), these proxies are inherently imperfect. Individual differences in help-seeking behavior, emotional expression, and prior experience may confound accurate detection of learner state. More robust multimodal sensing—including physiological signals or affective computing approaches—could further refine user modeling but was beyond the scope of this study.
+
+\textbf{LLM Limitations:} Current LLMs exhibit well-known constraints such as occasional factual inaccuracies, lack of deep pedagogical reasoning, and potential biases inherited from training data. Although our scaffolding approach reduces the risk of answer copying, it does not fully address issues related to content validity or cultural sensitivity. Moreover, real-time adaptation relies on accurate interpretation of user signals; misclassification could lead to either excessive guidance (undermining autonomy) or insufficient support (causing frustration).
+
+\textbf{Fairness Evaluation:} While preliminary fairness analyses suggest reduced demographic disparities in engagement and learning gains, our metrics do not encompass all dimensions of equity (e.g., accessibility for learners with disabilities). Longitudinal studies would be required to assess sustained impacts on underrepresented groups and to guard against unintended consequences such as stereotype reinforcement or differential dropout rates.
+
+\textbf{Study Design Constraints:} As with most controlled experiments, ecological validity is constrained by laboratory settings. Participants were aware they were interacting with an AI tutor within a research context, which may influence motivation and behavior compared to authentic classroom use. Further investigation in naturalistic educational environments is needed to evaluate scalability and real-world effectiveness.
+
+\subsection{Future Directions}
+
+Building upon these results, several avenues for future research emerge:
+
+\begin{itemize}
+    \item \textbf{Expanding Subject Coverage:} Extending the adaptive tutoring framework to humanities, creative disciplines, or vocational training could uncover domain-specific challenges and opportunities for Human-AI co-creation.
+    \item \textbf{Enhancing User Modeling:} Integrating richer multimodal data (e.g., speech prosody, facial expressions) may enable finer-grained detection of learner states such as confusion or boredom. Combining self-report instruments with unobtrusive behavioral analytics could improve personalization.
+    \item \textbf{Longitudinal Impact Assessment:} Conducting longer-term studies will be essential to determine whether initial gains persist over time and translate into transferable skills beyond immediate task performance.
+    \item \textbf{Ethics and Transparency:} Developing mechanisms for transparent feedback about AI decision-making—such as explainable adjustments in scaffolding—may foster trust and encourage reflective learning practices.
+    \item \textbf{Collaborative Learning Scenarios:} Exploring group interactions where multiple learners engage jointly with an LLM tutor could illuminate new dynamics in collective problem-solving and peer-assisted learning.
+    \item \textbf{Integration with Existing Pedagogies:} Investigating how adaptive LLM tutors can complement traditional instruction or integrate into blended learning models will facilitate practical adoption by educators.
+    \item \textbf{Fairness Across Intersectional Identities:} Future work should adopt intersectional frameworks to more comprehensively evaluate equity impacts across overlapping dimensions such as race, gender identity, disability status, and language background.
+\end{itemize}
+
+\subsection{Conclusion}
+
+In summary, this study advances the understanding of Human-AI co-creation in education by demonstrating that adaptive feedback loops between learners and LLM tutors can promote autonomy while supporting individualized growth. Addressing the outlined limitations through expanded empirical validation and methodological innovation will be crucial for realizing the full potential of AI-powered educational tools in diverse learning contexts.

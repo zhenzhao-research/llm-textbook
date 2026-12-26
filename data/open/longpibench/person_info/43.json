@@ -1,0 +1,59 @@
+{
+    "name": "Haruka Takahashi",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Research Associate, Molecular Biology",
+            "organization": "Kyoto BioScience Institute",
+            "job_duties": "Conducts experimental research on gene expression and regulation in plant cells, utilizing advanced microscopy and sequencing techniques. Collaborates with cross-functional teams to develop innovative solutions for agricultural biotechnology challenges. Analyzes complex biological datasets and prepares detailed reports for senior researchers and stakeholders. Supervises junior lab technicians, providing guidance on protocols and safety procedures. Presents findings at internal seminars and contributes to grant proposal writing for ongoing research projects."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2022,
+            "position": "Intern, Cell Biology Laboratory",
+            "organization": "Osaka University, Graduate School of Science",
+            "job_duties": "Assisted in designing experiments related to cellular signaling pathways under the supervision of lead researchers. Prepared cell cultures and performed routine maintenance of laboratory equipment, ensuring adherence to strict quality standards. Collected, processed, and analyzed samples using PCR and western blotting techniques. Participated in weekly group meetings to discuss progress, troubleshoot issues, and propose new research directions. Compiled results into structured presentations for academic review and contributed to the optimization of experimental protocols."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2021,
+            "degree": "M.Sc. in Molecular Biology",
+            "institution": "Osaka University",
+            "main_courses": [
+                "Advanced Genetics",
+                "Cell Signaling Mechanisms",
+                "Bioinformatics",
+                "Molecular Techniques in Biology",
+                "Plant Biotechnology"
+            ]
+        },
+        {
+            "start_year": 2015,
+            "end_year": 2019,
+            "degree": "B.Sc. in Biological Sciences",
+            "institution": "Kobe University",
+            "main_courses": [
+                "General Biology",
+                "Biochemistry",
+                "Microbiology",
+                "Laboratory Methods in Biology",
+                "Genomics"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Molecular cloning",
+        "PCR analysis",
+        "Microscopy (confocal, fluorescence)",
+        "Bioinformatics tools (BLAST, R)",
+        "Data analysis (Excel, Python)",
+        "Scientific report writing",
+        "Team collaboration",
+        "Experimental design",
+        "Time management"
+    ]
+}

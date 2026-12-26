@@ -1,0 +1,148 @@
+{
+  "chapter": "4.1",
+  "lab": "lab_sft_pipeline",
+  "seed": 42,
+  "config": {
+    "n_train": 200,
+    "n_valid": 40,
+    "vocab_size": 37,
+    "steps": 320,
+    "batch_size": 16,
+    "lr": 0.008,
+    "templates": 4
+  },
+  "metrics": {
+    "response_loss_start": 3.6535918712615967,
+    "response_loss_end": 0.1635035127401352,
+    "response_only_valid": {
+      "first_token_accuracy": 0.825,
+      "response_nll": 0.6611379215121269,
+      "exact_match": 0.55
+    },
+    "full_mask_valid": {
+      "first_token_accuracy": 0.5,
+      "response_nll": 1.1038172030448914,
+      "exact_match": 0.1
+    },
+    "history_response_only": [
+      {
+        "step": 1.0,
+        "loss": 3.6535918712615967
+      },
+      {
+        "step": 53.0,
+        "loss": 1.2335457801818848
+      },
+      {
+        "step": 106.0,
+        "loss": 1.0049792528152466
+      },
+      {
+        "step": 159.0,
+        "loss": 0.8643368482589722
+      },
+      {
+        "step": 212.0,
+        "loss": 0.6036867499351501
+      },
+      {
+        "step": 265.0,
+        "loss": 0.5548052787780762
+      },
+      {
+        "step": 318.0,
+        "loss": 0.13939987123012543
+      },
+      {
+        "step": 320.0,
+        "loss": 0.1635035127401352
+      }
+    ],
+    "history_full_mask": [
+      {
+        "step": 1.0,
+        "loss": 3.6687769889831543
+      },
+      {
+        "step": 53.0,
+        "loss": 0.3037979006767273
+      },
+      {
+        "step": 106.0,
+        "loss": 0.2534112334251404
+      },
+      {
+        "step": 159.0,
+        "loss": 0.2613888680934906
+      },
+      {
+        "step": 212.0,
+        "loss": 0.26283758878707886
+      },
+      {
+        "step": 265.0,
+        "loss": 0.24933771789073944
+      },
+      {
+        "step": 318.0,
+        "loss": 0.24640148878097534
+      },
+      {
+        "step": 320.0,
+        "loss": 0.25165319442749023
+      }
+    ],
+    "samples": [
+      {
+        "prompt": "add 1 and 2 -> ",
+        "answer": "3"
+      },
+      {
+        "prompt": "sum 5 3 = ",
+        "answer": "8"
+      },
+      {
+        "prompt": "calc 5+1: ",
+        "answer": "6"
+      },
+      {
+        "prompt": "what is 2 plus 7? ",
+        "answer": "9"
+      },
+      {
+        "prompt": "add 6 and 6 -> ",
+        "answer": "12"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "name": "response_loss_decreases",
+      "expected": "end < start",
+      "actual": "0.1635 < 3.6536",
+      "passed": true
+    },
+    {
+      "name": "response_only_exact_improves_over_chance",
+      "expected": "> 0.05",
+      "actual": "0.5500",
+      "passed": true
+    },
+    {
+      "name": "response_only_beats_full_mask",
+      "expected": ">= full mask",
+      "actual": "0.5500 vs 0.1000",
+      "passed": true
+    },
+    {
+      "name": "first_token_accuracy_valid",
+      "expected": "> 0.5",
+      "actual": "0.8250",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 7.778,
+  "figures": [
+    "plots/v04_ch01_sft_curves.svg"
+  ]
+}

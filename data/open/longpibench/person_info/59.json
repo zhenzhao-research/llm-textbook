@@ -1,0 +1,46 @@
+{
+    "name": "\u00c9lodie Martin",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Research Intern, Analytical Chemistry",
+            "organization": "Institut Pasteur",
+            "job_duties": "Assisted in the development and optimization of chromatographic methods for detecting trace organic compounds in water samples. Prepared chemical reagents and calibration standards under strict laboratory protocols. Collected and analyzed experimental data using specialized software, contributing to the lab\u2019s quarterly research report. Presented findings in weekly meetings, receiving constructive feedback from senior researchers. Collaborated with a multidisciplinary team to troubleshoot instrumentation issues and improve workflow efficiency."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Intern, Laboratory Technician",
+            "organization": "L'Or\u00e9al Research & Innovation Center",
+            "job_duties": "Supported formulation testing for cosmetic products by performing titrations, pH measurements, and viscosity analysis. Maintained detailed laboratory notebooks documenting procedures, results, and observations for quality assurance purposes. Assisted in the preparation of sample batches following Good Laboratory Practice (GLP) guidelines. Participated in safety training sessions and adhered strictly to chemical safety protocols during all experiments. Worked closely with chemists to evaluate new ingredients and contributed insights for process improvement."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2022,
+            "degree": "Licence en Chimie",
+            "institution": "Universit\u00e9 de Strasbourg",
+            "main_courses": [
+                "Chimie Analytique",
+                "Chimie Organique",
+                "Spectroscopie",
+                "Chimie des Mat\u00e9riaux",
+                "Techniques Instrumentales"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Chromatography (HPLC, GC)",
+        "Spectroscopy (NMR, UV-Vis)",
+        "Analytical problem-solving",
+        "Laboratory safety protocols",
+        "Data analysis (Excel, Origin)",
+        "Team collaboration",
+        "Technical writing",
+        "French (native)",
+        "English (professional proficiency)"
+    ]
+}

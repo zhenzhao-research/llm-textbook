@@ -1,0 +1,560 @@
+{
+  "project": "vol03_7b_design",
+  "seed": 42,
+  "reference_hardware": {
+    "name": "A100-80GB-class reference accelerator (illustrative, not measured)",
+    "peak_flops": 312000000000000.0,
+    "bw_bytes_per_s": 2039000000000.0,
+    "hbm_bytes": 80000000000.0,
+    "dtype_bytes": 2,
+    "workspace_reserve_bytes": 2000000000.0,
+    "ridge_point": 153.01618440411966,
+    "note": "假设的 A100-80GB 级参考加速器；不是本机实测，不是采购建议"
+  },
+  "model": {
+    "n_layer": 32,
+    "d_model": 4096,
+    "n_head": 32,
+    "d_head": 128,
+    "d_ff": 12288,
+    "vocab_size": 32000,
+    "max_seq_len": 32768,
+    "tie_embeddings": true,
+    "params": 7110397952,
+    "weights_fp16_gb": 14.2208,
+    "tokens_per_param_at_1t": 140.63910441450352
+  },
+  "training": {
+    "tokens": 1000000000000,
+    "micro_batch": 1,
+    "seq_len": 4096,
+    "tokens_per_micro": 4096,
+    "micro_steps": 244140625,
+    "global_batch_tokens": 1048576,
+    "grad_accum": 256,
+    "micro_step": {
+      "train_flops": 201133419134976.0,
+      "bytes_moved": 70122479616.0,
+      "ai": 2868.3158416018555,
+      "bound": "compute",
+      "mfu": 1.0,
+      "compute_time_s": 0.6446583946633846,
+      "memory_time_s": 0.034390622666012755,
+      "est_time_s": 0.6446583946633846,
+      "ridge_point": 153.01618440411966,
+      "mem_weights_bytes": 14220795904,
+      "mem_activations_bytes": 55901683712,
+      "flops_per_token": 49104838656.0
+    },
+    "total_train_flops": 4.9104838656e+22,
+    "gpu_years_at_peak": 4.987302690464908,
+    "gpu_years_at_40pct_mfu": 12.46825672616227,
+    "gpu_years_at_35pct_mfu": 14.249436258471167,
+    "cluster_gpus": 1024,
+    "days_on_cluster_at_40pct_mfu": 4.447295673076923,
+    "days_on_cluster_at_35pct_mfu": 5.082623626373627,
+    "token_scenarios": [
+      {
+        "tokens": 200000000000,
+        "tokens_per_param": 28.127820882900703,
+        "total_train_flops": 9.8209677312e+21,
+        "gpu_years_at_40pct_mfu": 2.493651345232454,
+        "days_on_1024_gpus_at_40pct_mfu": 0.8894591346153846
+      },
+      {
+        "tokens": 1000000000000,
+        "tokens_per_param": 140.63910441450352,
+        "total_train_flops": 4.9104838656e+22,
+        "gpu_years_at_40pct_mfu": 12.46825672616227,
+        "days_on_1024_gpus_at_40pct_mfu": 4.447295673076923
+      },
+      {
+        "tokens": 2000000000000,
+        "tokens_per_param": 281.27820882900704,
+        "total_train_flops": 9.8209677312e+22,
+        "gpu_years_at_40pct_mfu": 24.93651345232454,
+        "days_on_1024_gpus_at_40pct_mfu": 8.894591346153845
+      }
+    ]
+  },
+  "memory": {
+    "activation_full_bytes": 55901683712,
+    "activation_full_gb": 55.9017,
+    "activation_recompute_bytes": 13975420928,
+    "activation_recompute_gb": 13.9754,
+    "activation_recompute_no_attention_score_bytes": 5385486336,
+    "activation_recompute_no_attention_score_gb": 5.3855,
+    "optimizer_grad_states_bytes": 113766367232,
+    "optimizer_grad_states_gb": 113.7664,
+    "unsharded_full_gb": 183.8888,
+    "unsharded_recomp_gb": 141.9626,
+    "fsdp_shards": 8,
+    "fsdp_state_per_gpu_gb": 15.9984,
+    "fsdp_total_per_gpu_recompute_gb": 29.9738,
+    "fsdp_total_per_gpu_flash_recompute_gb": 21.3839,
+    "note": "states=16B/param（fp16权重2+梯度2+fp32主权重4+Adam m/v 8）；激活公式含T^2项，FlashAttention会消除score项但本账保守未消除，仅另列no-attention-score下界"
+  },
+  "inference": {
+    "headline_context": 8192,
+    "variants_8k": {
+      "mha": {
+        "kv_per_sequence_bytes": 4294967296,
+        "kv_per_sequence_gb": 4.295,
+        "max_batch_fit_80gb": 14,
+        "kv_reduction_vs_mha": 1.0
+      },
+      "gqa_g4": {
+        "kv_per_sequence_bytes": 536870912,
+        "kv_per_sequence_gb": 0.5369,
+        "max_batch_fit_80gb": 118,
+        "kv_reduction_vs_mha": 8.0
+      },
+      "mla_r512": {
+        "kv_per_sequence_bytes": 268435456,
+        "kv_per_sequence_gb": 0.2684,
+        "max_batch_fit_80gb": 237,
+        "kv_reduction_vs_mha": 16.0
+      },
+      "mla_r512_rope64": {
+        "kv_per_sequence_bytes": 301989888,
+        "kv_per_sequence_gb": 0.302,
+        "max_batch_fit_80gb": 211,
+        "kv_reduction_vs_mha": 14.222222222222221
+      }
+    },
+    "batch_curves": {
+      "mha": [
+        {
+          "layout": "mha",
+          "batch": 1,
+          "context_len": 8192,
+          "kv_per_sequence_bytes": 4294967296,
+          "kv_total_bytes": 4294967296,
+          "kv_total_gb": 4.295,
+          "bytes_moved": 18515763200.0,
+          "bytes_gb": 18.5158,
+          "decode_flops": 14220795904.0,
+          "decode_flops_attention_aware": 18515763200.0,
+          "attention_flop_share": 0.2319627470716411,
+          "ai": 0.7680372529283589,
+          "bound": "memory",
+          "attainable_mfu": 0.005019320380515781,
+          "compute_time_s": 4.557947405128205e-05,
+          "memory_time_s": 0.009080805885237861,
+          "est_time_s": 0.009080805885237861,
+          "aggregate_tokens_per_s": 110.12238480129191
+        },
+        {
+          "layout": "mha",
+          "batch": 16,
+          "context_len": 8192,
+          "kv_per_sequence_bytes": 4294967296,
+          "kv_total_bytes": 68719476736,
+          "kv_total_gb": 68.7195,
+          "bytes_moved": 82940272640.0,
+          "bytes_gb": 82.9403,
+          "decode_flops": 227532734464.0,
+          "decode_flops_attention_aware": 296252211200.0,
+          "attention_flop_share": 0.2319627470716411,
+          "ai": 2.7433323670347654,
+          "bound": "memory",
+          "attainable_mfu": 0.01792838043712784,
+          "compute_time_s": 0.0007292715848205128,
+          "memory_time_s": 0.040676936066699365,
+          "est_time_s": 0.040676936066699365,
+          "aggregate_tokens_per_s": 393.34329345170573
+        },
+        {
+          "layout": "mha",
+          "batch": 64,
+          "context_len": 8192,
+          "kv_per_sequence_bytes": 4294967296,
+          "kv_total_bytes": 274877906944,
+          "kv_total_gb": 274.8779,
+          "bytes_moved": 289098702848.0,
+          "bytes_gb": 289.0987,
+          "decode_flops": 910130937856.0,
+          "decode_flops_attention_aware": 1185008844800.0,
+          "attention_flop_share": 0.2319627470716411,
+          "ai": 3.148166798709302,
+          "bound": "memory",
+          "attainable_mfu": 0.02057407725182137,
+          "compute_time_s": 0.0029170863392820514,
+          "memory_time_s": 0.14178455264737616,
+          "est_time_s": 0.14178455264737616,
+          "aggregate_tokens_per_s": 451.3890886207509
+        }
+      ],
+      "gqa_g4": [
+        {
+          "layout": "gqa_g4",
+          "batch": 1,
+          "context_len": 8192,
+          "kv_per_sequence_bytes": 536870912,
+          "kv_total_bytes": 536870912,
+          "kv_total_gb": 0.5369,
+          "bytes_moved": 14757666816.0,
+          "bytes_gb": 14.7577,
+          "decode_flops": 14220795904.0,
+          "decode_flops_attention_aware": 18515763200.0,
+          "attention_flop_share": 0.2319627470716411,
+          "ai": 0.9636208813565343,
+          "bound": "memory",
+          "attainable_mfu": 0.0062975095419422235,
+          "compute_time_s": 4.557947405128205e-05,
+          "memory_time_s": 0.007237698291319274,
+          "est_time_s": 0.007237698291319274,
+          "aggregate_tokens_per_s": 138.16547191520493
+        },
+        {
+          "layout": "gqa_g4",
+          "batch": 16,
+          "context_len": 8192,
+          "kv_per_sequence_bytes": 536870912,
+          "kv_total_bytes": 8589934592,
+          "kv_total_gb": 8.5899,
+          "bytes_moved": 22810730496.0,
+          "bytes_gb": 22.8107,
+          "decode_flops": 227532734464.0,
+          "decode_flops_attention_aware": 296252211200.0,
+          "attention_flop_share": 0.2319627470716411,
+          "ai": 9.974811394308448,
+          "bound": "memory",
+          "attainable_mfu": 0.06518795010575297,
+          "compute_time_s": 0.0007292715848205128,
+          "memory_time_s": 0.011187214564001962,
+          "est_time_s": 0.011187214564001962,
+          "aggregate_tokens_per_s": 1430.2040877525083
+        },
+        {
+          "layout": "gqa_g4",
+          "batch": 64,
+          "context_len": 8192,
+          "kv_per_sequence_bytes": 536870912,
+          "kv_total_bytes": 34359738368,
+          "kv_total_gb": 34.3597,
+          "bytes_moved": 48580534272.0,
+          "bytes_gb": 48.5805,
+          "decode_flops": 910130937856.0,
+          "decode_flops_attention_aware": 1185008844800.0,
+          "attention_flop_share": 0.2319627470716411,
+          "ai": 18.73447773876306,
+          "bound": "memory",
+          "attainable_mfu": 0.12243461573505732,
+          "compute_time_s": 0.0029170863392820514,
+          "memory_time_s": 0.023825666636586564,
+          "est_time_s": 0.023825666636586564,
+          "aggregate_tokens_per_s": 2686.178774184725
+        }
+      ],
+      "mla_r512": [
+        {
+          "layout": "mla_r512",
+          "batch": 1,
+          "context_len": 8192,
+          "kv_per_sequence_bytes": 268435456,
+          "kv_total_bytes": 268435456,
+          "kv_total_gb": 0.2684,
+          "bytes_moved": 14489231360.0,
+          "bytes_gb": 14.4892,
+          "decode_flops": 14220795904.0,
+          "decode_flops_attention_aware": 18515763200.0,
+          "attention_flop_share": 0.2319627470716411,
+          "ai": 0.9814734509146522,
+          "bound": "memory",
+          "attainable_mfu": 0.006414180661586461,
+          "compute_time_s": 4.557947405128205e-05,
+          "memory_time_s": 0.007106047748896518,
+          "est_time_s": 0.007106047748896518,
+          "aggregate_tokens_per_s": 140.72520131254223
+        },
+        {
+          "layout": "mla_r512",
+          "batch": 16,
+          "context_len": 8192,
+          "kv_per_sequence_bytes": 268435456,
+          "kv_total_bytes": 4294967296,
+          "kv_total_gb": 4.295,
+          "bytes_moved": 18515763200.0,
+          "bytes_gb": 18.5158,
+          "decode_flops": 227532734464.0,
+          "decode_flops_attention_aware": 296252211200.0,
+          "attention_flop_share": 0.2319627470716411,
+          "ai": 12.288596046853742,
+          "bound": "memory",
+          "attainable_mfu": 0.0803091260882525,
+          "compute_time_s": 0.0007292715848205128,
+          "memory_time_s": 0.009080805885237861,
+          "est_time_s": 0.009080805885237861,
+          "aggregate_tokens_per_s": 1761.9581568206706
+        },
+        {
+          "layout": "mla_r512",
+          "batch": 64,
+          "context_len": 8192,
+          "kv_per_sequence_bytes": 268435456,
+          "kv_total_bytes": 17179869184,
+          "kv_total_gb": 17.1799,
+          "bytes_moved": 31400665088.0,
+          "bytes_gb": 31.4007,
+          "decode_flops": 910130937856.0,
+          "decode_flops_attention_aware": 1185008844800.0,
+          "attention_flop_share": 0.2319627470716411,
+          "ai": 28.98444779132444,
+          "bound": "memory",
+          "attainable_mfu": 0.18942079822599528,
+          "compute_time_s": 0.0029170863392820514,
+          "memory_time_s": 0.015400031921530161,
+          "est_time_s": 0.015400031921530161,
+          "aggregate_tokens_per_s": 4155.835541517559
+        }
+      ],
+      "mla_r512_rope64": [
+        {
+          "layout": "mla_r512_rope64",
+          "batch": 1,
+          "context_len": 8192,
+          "kv_per_sequence_bytes": 301989888,
+          "kv_total_bytes": 301989888,
+          "kv_total_gb": 0.302,
+          "bytes_moved": 14522785792.0,
+          "bytes_gb": 14.5228,
+          "decode_flops": 14220795904.0,
+          "decode_flops_attention_aware": 18515763200.0,
+          "attention_flop_share": 0.2319627470716411,
+          "ai": 0.9792057879028724,
+          "bound": "memory",
+          "attainable_mfu": 0.006399360902352425,
+          "compute_time_s": 4.557947405128205e-05,
+          "memory_time_s": 0.007122504066699362,
+          "est_time_s": 0.007122504066699362,
+          "aggregate_tokens_per_s": 140.40006023659734
+        },
+        {
+          "layout": "mla_r512_rope64",
+          "batch": 16,
+          "context_len": 8192,
+          "kv_per_sequence_bytes": 301989888,
+          "kv_total_bytes": 4831838208,
+          "kv_total_gb": 4.8318,
+          "bytes_moved": 19052634112.0,
+          "bytes_gb": 19.0526,
+          "decode_flops": 227532734464.0,
+          "decode_flops_attention_aware": 296252211200.0,
+          "attention_flop_share": 0.2319627470716411,
+          "ai": 11.94232425429784,
+          "bound": "memory",
+          "attainable_mfu": 0.07804615113626057,
+          "compute_time_s": 0.0007292715848205128,
+          "memory_time_s": 0.009344106970083374,
+          "est_time_s": 0.009344106970083374,
+          "aggregate_tokens_per_s": 1712.3091646132168
+        },
+        {
+          "layout": "mla_r512_rope64",
+          "batch": 64,
+          "context_len": 8192,
+          "kv_per_sequence_bytes": 301989888,
+          "kv_total_bytes": 19327352832,
+          "kv_total_gb": 19.3274,
+          "bytes_moved": 33548148736.0,
+          "bytes_gb": 33.5481,
+          "decode_flops": 910130937856.0,
+          "decode_flops_attention_aware": 1185008844800.0,
+          "attention_flop_share": 0.2319627470716411,
+          "ai": 27.129095707130706,
+          "bound": "memory",
+          "attainable_mfu": 0.1772955966244856,
+          "compute_time_s": 0.0029170863392820514,
+          "memory_time_s": 0.01645323626091221,
+          "est_time_s": 0.01645323626091221,
+          "aggregate_tokens_per_s": 3889.812252440826
+        }
+      ]
+    },
+    "context_scan": [
+      {
+        "context_len": 2048,
+        "layout": "mha",
+        "kv_per_sequence_gb": 1.0737,
+        "max_batch_fit_80gb": 59,
+        "decode_ai_b1": 0.9297957321041301,
+        "est_time_ms_b1": 7.500999376164787,
+        "bound": "memory"
+      },
+      {
+        "context_len": 2048,
+        "layout": "gqa_g4",
+        "kv_per_sequence_gb": 0.1342,
+        "max_batch_fit_80gb": 475,
+        "decode_ai_b1": 0.9906501149047463,
+        "est_time_ms_b1": 7.04022247768514,
+        "bound": "memory"
+      },
+      {
+        "context_len": 2048,
+        "layout": "mla_r512",
+        "kv_per_sequence_gb": 0.0671,
+        "max_batch_fit_80gb": 950,
+        "decode_ai_b1": 0.9953030997133813,
+        "est_time_ms_b1": 7.007309842079451,
+        "bound": "memory"
+      },
+      {
+        "context_len": 8192,
+        "layout": "mha",
+        "kv_per_sequence_gb": 4.295,
+        "max_batch_fit_80gb": 14,
+        "decode_ai_b1": 0.7680372529283589,
+        "est_time_ms_b1": 9.080805885237861,
+        "bound": "memory"
+      },
+      {
+        "context_len": 8192,
+        "layout": "gqa_g4",
+        "kv_per_sequence_gb": 0.5369,
+        "max_batch_fit_80gb": 118,
+        "decode_ai_b1": 0.9636208813565343,
+        "est_time_ms_b1": 7.2376982913192744,
+        "bound": "memory"
+      },
+      {
+        "context_len": 8192,
+        "layout": "mla_r512",
+        "kv_per_sequence_gb": 0.2684,
+        "max_batch_fit_80gb": 237,
+        "decode_ai_b1": 0.9814734509146522,
+        "est_time_ms_b1": 7.1060477488965175,
+        "bound": "memory"
+      },
+      {
+        "context_len": 32768,
+        "layout": "mha",
+        "kv_per_sequence_gb": 17.1799,
+        "max_batch_fit_80gb": 3,
+        "decode_ai_b1": 0.45288199673944435,
+        "est_time_ms_b1": 15.40003192153016,
+        "bound": "memory"
+      },
+      {
+        "context_len": 32768,
+        "layout": "gqa_g4",
+        "kv_per_sequence_gb": 2.1475,
+        "max_batch_fit_80gb": 29,
+        "decode_ai_b1": 0.8688021156299469,
+        "est_time_ms_b1": 8.027601545855813,
+        "bound": "memory"
+      },
+      {
+        "context_len": 32768,
+        "layout": "mla_r512",
+        "kv_per_sequence_gb": 1.0737,
+        "max_batch_fit_80gb": 59,
+        "decode_ai_b1": 0.9297957321041301,
+        "est_time_ms_b1": 7.500999376164787,
+        "bound": "memory"
+      }
+    ],
+    "decode_step_estimate_check_b1_8k": {
+      "batch": 1,
+      "context_len": 8192,
+      "params": 7110397952,
+      "dtype_bytes": 2,
+      "decode_flops": 14220795904.0,
+      "mem_weights_bytes": 14220795904,
+      "mem_kv_bytes": 4294967296,
+      "bytes_moved": 18515763200.0,
+      "ai": 0.7680372529283589,
+      "bound": "memory",
+      "ridge_point": 153.01618440411966,
+      "peak_flops": 312000000000000.0,
+      "bw": 2039000000000.0,
+      "compute_time_s": 4.557947405128205e-05,
+      "memory_time_s": 0.009080805885237861,
+      "est_time_s": 0.009080805885237861,
+      "mfu": 0.005019320380515781,
+      "formula": "flops=2*P*B; bytes=weights + 2*B*L*T*h*d_head*bytes"
+    },
+    "note": "decode flops=2PB 与3.6同口径；attention-aware flops 另列，T=8192 时 attention 项约占 23.2%，但全部变体仍 memory-bound；MLA 为简化潜变量口径，rope64 列加回64维RoPE key，不含对齐/元数据"
+  },
+  "design_choices": {
+    "training": "8-way FSDP/ZeRO-3 + activation checkpointing + FlashAttention + 1M-token global batch grad accumulation；40% MFU 假设下 1024 卡约 4.5 天",
+    "inference_baseline": "GQA-g4：KV 降为 MHA 的 1/8，8K 下单序列 0.537GB，80GB 可容纳 batch≈64–118；B=64 步时≈23.8ms（理论），较 MHA 的 141.8ms 低约 6 倍，且 MHA 在 B=64 放不下",
+    "inference_optional": "MLA-r512：KV 为 MHA 的 1/16（简化 latent），B=64 步时≈15.4ms，但需 decoupled RoPE/矩阵吸收工程与质量验证，作为二期选项"
+  },
+  "assertions": [
+    {
+      "name": "param_count_matches_7b_class",
+      "passed": true,
+      "actual": {
+        "params": 7110397952
+      }
+    },
+    {
+      "name": "training_micro_step_is_compute_bound",
+      "passed": true,
+      "actual": {
+        "ai": 2868.3158416018555,
+        "ridge": 153.01618440411966,
+        "bound": "compute"
+      }
+    },
+    {
+      "name": "unsharded_training_memory_exceeds_80gb",
+      "passed": true,
+      "actual": {
+        "unsharded_recomp_gb": 141.9626,
+        "hbm_gb": 80.0
+      }
+    },
+    {
+      "name": "fsdp8_with_recompute_fits_80gb",
+      "passed": true,
+      "actual": {
+        "fsdp8_recomp_gb": 29.9738,
+        "hbm_gb": 80.0
+      }
+    },
+    {
+      "name": "kv_reduction_exact_for_gqa_g4",
+      "passed": true,
+      "actual": {
+        "reduction": 8.0
+      }
+    },
+    {
+      "name": "gqa64_fits_80gb_but_mha_does_not",
+      "passed": true,
+      "actual": {
+        "max_batch_mha": 14,
+        "max_batch_gqa": 118
+      }
+    },
+    {
+      "name": "decode_memory_bound_all_variants_at_8k",
+      "passed": true,
+      "actual": {
+        "max_ai": 28.98444779132444,
+        "ridge": 153.01618440411966
+      }
+    },
+    {
+      "name": "gqa_faster_than_mha_at_batch1_8k",
+      "passed": true,
+      "actual": {
+        "mha_s": 0.009080805885237861,
+        "gqa_s": 0.007237698291319274
+      }
+    },
+    {
+      "name": "mla_most_kv_efficient",
+      "passed": true,
+      "actual": {
+        "mha": 4294967296,
+        "gqa": 536870912,
+        "mla": 268435456
+      }
+    }
+  ],
+  "runtime_sec": 0.0003898070008290233
+}

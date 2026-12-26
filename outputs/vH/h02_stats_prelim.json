@@ -1,0 +1,97 @@
+{
+  "chapter": "H.2",
+  "seed": 20261225,
+  "config": {
+    "coverage_trials": 4000,
+    "hypergeom_trials": 30000,
+    "alpha": 0.05,
+    "design_effect": 2.5
+  },
+  "metrics": {
+    "coverage": [
+      {
+        "n": 30,
+        "p": 0.02,
+        "trials": 4000,
+        "wald_coverage": 0.45075,
+        "wilson_coverage": 0.98075,
+        "wald_mean_width": 0.05188628260514752,
+        "wilson_mean_width": 0.13936881470940865
+      },
+      {
+        "n": 30,
+        "p": 0.2,
+        "trials": 4000,
+        "wald_coverage": 0.9465,
+        "wilson_coverage": 0.9595,
+        "wald_mean_width": 0.2766552989583554,
+        "wilson_mean_width": 0.27216177833228733
+      },
+      {
+        "n": 200,
+        "p": 0.05,
+        "trials": 4000,
+        "wald_coverage": 0.919,
+        "wilson_coverage": 0.96325,
+        "wald_mean_width": 0.059639249860764965,
+        "wilson_mean_width": 0.06156184837067071
+      }
+    ],
+    "hypergeom_pass_at_k": {
+      "population": 20,
+      "good": 4,
+      "sampled": 10,
+      "k": 3,
+      "trials": 30000,
+      "exact_pass_at_k": 0.5087719298245614,
+      "mc_mean_estimate": 0.5082577777777777,
+      "mc_se": 0.0011074966001575824,
+      "abs_bias": 0.0005141520467837335
+    },
+    "required_sample_size": {
+      "half_width_0.05": 385,
+      "half_width_0.03": 1068,
+      "half_width_0.03_with_deff_2.5": 2670
+    },
+    "pass_at_k_example": {
+      "c": 3,
+      "n": 10,
+      "k": 2,
+      "value": 0.5333333333333333
+    }
+  },
+  "assertions": [
+    {
+      "name": "wilson_beats_wald_small_n",
+      "passed": true,
+      "expected": true,
+      "actual": true,
+      "detail": 0.53
+    },
+    {
+      "name": "wilson_covers_nominal",
+      "passed": true,
+      "expected": true,
+      "actual": true,
+      "detail": 0.98075
+    },
+    {
+      "name": "hypergeom_unbiased",
+      "passed": true,
+      "expected": true,
+      "actual": true,
+      "detail": 0.0005141520467837335
+    },
+    {
+      "name": "sample_size_formula",
+      "passed": true,
+      "expected": true,
+      "actual": true,
+      "detail": [
+        385,
+        1068
+      ]
+    }
+  ],
+  "runtime_sec": 0.567
+}

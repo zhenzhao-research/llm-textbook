@@ -1,0 +1,30 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+Our investigation into privacy leakage in prompt-based Large Language Model (LLM) systems reveals several critical insights. First, through rigorous benchmarking using both synthetic and real-world sensitive data, we observe that LLMs are susceptible to memorization and unintended disclosure of private information. This vulnerability is particularly pronounced when models are exposed to training data containing unique or rare sensitive tokens, which can be extracted via carefully crafted prompts. The empirical results highlight that memorization rates are non-negligible across popular LLM architectures, with certain model configurations demonstrating heightened susceptibility.
+
+A key contribution of our work is the introduction of a privacy risk scoring system that quantitatively assesses the likelihood of information leakage under different prompting scenarios. This framework enables systematic auditing and comparison across models and datasets, offering actionable insights for practitioners concerned with privacy preservation in deployed LLMs. Our risk scores correlate strongly with observed leakage rates, validating their utility as an early-warning tool for model developers.
+
+Moreover, we propose and evaluate mitigation strategies including controlled retrieval mechanisms and differential decoding. Controlled retrieval restricts access to memorized content based on predefined rules or context matching, while differential decoding introduces stochasticity during generation to obfuscate potential leakages. Experimental results demonstrate that these approaches can substantially reduce successful inference of sensitive information without significantly degrading overall model performance or utility. Importantly, our findings suggest that effective mitigation requires a nuanced balance between privacy protection and model functionality, as overly aggressive interventions may impair legitimate use cases.
+
+The broader implication of our study is the necessity for transparent and robust auditing protocols in prompt-based LLM deployments, especially in domains where privacy concerns are paramount (e.g., healthcare, finance). Our benchmark and scoring methodology provide foundational tools for both researchers and industry practitioners to systematically assess and address privacy risks. Furthermore, the interplay between prompt engineering and model memorization underscores the need for more granular access controls and interpretability mechanisms within LLM systems.
+
+\subsection{Limitations}
+
+Despite its contributions, this work has several limitations that warrant consideration. First, our benchmark relies on a finite set of synthetic and real-world sensitive data samples; while representative, it may not capture the full diversity or complexity of private information encountered in practice. Expanding the benchmark to include broader types of sensitive data (e.g., multimodal inputs or highly contextual identifiers) remains an important direction for future research.
+
+Second, the privacy risk scoring system is predicated on specific assumptions about adversarial prompting capabilities and model behavior. Although we strive for generality, certain attack vectors—such as indirect inference via auxiliary knowledge or multi-turn conversational exploits—may not be fully captured by our current methodology. Further refinement is needed to account for more sophisticated adversarial strategies and evolving model architectures.
+
+Third, our mitigation techniques are evaluated primarily on static model snapshots rather than continuously updated or fine-tuned models. In real-world settings, models are often subject to ongoing training or domain adaptation, which may alter their memorization dynamics or reintroduce leakage risks. Longitudinal studies tracking privacy leakage over time would provide deeper insights into these phenomena.
+
+Additionally, while controlled retrieval and differential decoding show promise in reducing leakage rates, they introduce trade-offs related to latency, computational overhead, and potential degradation of user experience. Quantifying these operational costs—and exploring alternative mitigation paradigms such as federated learning or privacy-preserving pretraining—remains an open challenge.
+
+Lastly, our analysis focuses on text-based LLMs; extension to multimodal models (e.g., vision-language transformers) may require substantial methodological adaptations due to differing modalities and encoding schemes.
+
+\subsection{Future Work}
+
+Future research should aim to expand the scope of benchmarking frameworks to encompass diverse data modalities and adversarial scenarios. Investigating adaptive mitigation strategies tailored to dynamic model updates or personalized deployments could further enhance privacy protections. Moreover, developing standardized evaluation metrics for privacy leakage—analogous to fairness or robustness benchmarks—would facilitate broader adoption of auditing practices across the field.
+
+In summary, our study lays critical groundwork for understanding and mitigating privacy leakage in prompt-based LLM systems but also highlights the need for continued innovation in auditing methodologies, mitigation strategies, and operational safeguards.

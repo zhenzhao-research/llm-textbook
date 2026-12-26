@@ -1,0 +1,63 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have rapidly advanced the state-of-the-art in natural language processing, demonstrating remarkable capabilities across a wide range of tasks including question answering, summarization, and reasoning \cite{brown2020language, openai2023gpt4}. Despite their impressive performance, concerns persist regarding the reliability and interpretability of LLM decision-making, particularly under conditions of uncertainty and ambiguity. Recent research has highlighted that LLMs are susceptible to systematic errors reminiscent of human cognitive biases, such as anchoring, framing effects, and confirmation bias \cite{binz2023cognitive, zhu2023llm_biases}. Understanding and mitigating these biases is essential for deploying LLMs in sensitive domains where impartiality and robustness are critical.
+
+Cognitive biases in humans have been extensively studied within psychology and behavioral economics \cite{kahneman2011thinking}, revealing how individuals deviate from rational judgment due to heuristics and contextual influences. These biases manifest most acutely when individuals confront ambiguous or incomplete information. Analogously, LLMs—trained on vast corpora reflecting human language and reasoning—may inherit or even amplify such biases through their learning processes \cite{bommasani2021opportunities}. While prior work has investigated LLM behavior on factual recall and logical reasoning tasks, systematic benchmarking of cognitive bias emergence under uncertainty remains limited.
+
+A growing body of literature has begun to probe the psychological dimensions of LLM outputs by adapting classic human experiments into machine-interpretable formats \cite{binz2023cognitive, zhu2023llm_biases}. These studies indicate that models can exhibit behaviors akin to human heuristics when faced with ambiguous questions or incomplete contexts. However, current evaluations often lack standardized datasets, quantitative metrics for bias severity, and comparative analyses across different model architectures. Moreover, there is a paucity of practical mitigation strategies tailored for LLMs operating in uncertain environments.
+
+This gap in the literature motivates our present study: we systematically investigate the manifestation of cognitive biases in LLMs under conditions of uncertainty and ambiguity. Specifically, we focus on three prominent biases—anchoring, framing effect, and confirmation bias—by constructing a comprehensive benchmark dataset adapted from canonical psychological experiments. Our benchmark enables robust evaluation of how different LLM architectures respond to ambiguous or incomplete prompts. By quantifying bias severity and exploring mitigation techniques such as prompt diversification and consistency training, our work seeks to provide actionable insights into improving LLM reliability.
+
+\subsection{Background: Cognitive Biases in Decision-Making}
+
+Cognitive biases represent systematic deviations from optimal judgment or decision-making, often arising from reliance on heuristics when processing complex or uncertain information \cite{kahneman2011thinking}. Among these:
+
+\begin{itemize}
+    \item \textbf{Anchoring}: The tendency to rely heavily on an initial piece of information (the "anchor") when making decisions.
+    \item \textbf{Framing Effect}: The influence exerted by the way information is presented (framed), affecting choices independently of content.
+    \item \textbf{Confirmation Bias}: The propensity to seek out or interpret information in ways that affirm pre-existing beliefs or expectations.
+\end{itemize}
+
+These phenomena have profound implications for fields ranging from finance to healthcare. In AI systems, especially those designed to interact with humans or make autonomous decisions, analogous biases can undermine trustworthiness and fairness. Early investigations suggest that LLMs not only mirror but sometimes exacerbate these tendencies depending on their training data and inference mechanisms \cite{binz2023cognitive}.
+
+\subsection{Challenges in Benchmarking LLM Cognitive Biases}
+
+Despite mounting evidence that LLMs may exhibit cognitive biases under uncertainty, there are several critical challenges impeding rigorous analysis:
+
+\begin{enumerate}
+    \item \textbf{Lack of Standardized Benchmarks}: Existing studies often use ad-hoc datasets or isolated examples derived from psychological literature without systematic coverage or reproducibility.
+    \item \textbf{Limited Quantitative Metrics}: Assessments typically rely on qualitative observations or coarse accuracy measures rather than precise scoring of bias severity.
+    \item \textbf{Sparse Architectural Comparisons}: Few works compare bias manifestation across diverse model families (e.g., GPT-3 vs. PaLM), leaving open questions about generalizability.
+    \item \textbf{Underdeveloped Mitigation Strategies}: Proposed solutions for reducing bias are rarely tested empirically at scale within realistic scenarios.
+\end{enumerate}
+
+Addressing these gaps requires a principled approach integrating experimental design from psychology with robust computational evaluation.
+
+\subsection{Our Approach: Benchmarking Bias under Uncertainty}
+
+In this paper, we introduce a novel framework for benchmarking cognitive biases in LLMs exposed to uncertain or ambiguous inputs. Our methodology involves:
+
+\begin{enumerate}
+    \item Curating and adapting a suite of psychological experiments targeting anchoring, framing effect, and confirmation bias into machine-readable prompts suitable for LLM inference.
+    \item Constructing a benchmark dataset encompassing varied ambiguity levels and incomplete information scenarios.
+    \item Developing quantitative metrics to score the severity of exhibited biases across multiple model architectures.
+    \item Evaluating mitigation strategies—including prompt diversification (varying input phrasing/context) and consistency training (reinforcing stable responses)—to reduce bias impact.
+\end{enumerate}
+
+Through extensive empirical analysis, we uncover nuanced patterns in how modern LLMs process ambiguous data and identify key factors influencing susceptibility to cognitive biases.
+
+\subsection{Contributions}
+
+Our work makes the following contributions:
+
+\begin{itemize}
+    \item We present a comprehensive benchmark dataset simulating canonical psychological experiments on anchoring, framing effect, and confirmation bias tailored for LLM evaluation under uncertainty.
+    \item We propose new quantitative metrics for measuring bias severity in LLM outputs across diverse architectures.
+    \item We conduct systematic comparisons among leading LLM architectures to elucidate differences in cognitive bias manifestation.
+    \item We introduce and empirically validate mitigation strategies—including prompt diversification and consistency training—to reduce bias prevalence in ambiguous contexts.
+    \item We release all datasets, codebase, evaluation scripts, and detailed results to facilitate future research on robust decision-making in LLMs.
+\end{itemize}
+
+By bridging psychological theory with computational benchmarking, our study advances understanding of LLM decision patterns under uncertainty and offers practical tools for enhancing model reliability.
+

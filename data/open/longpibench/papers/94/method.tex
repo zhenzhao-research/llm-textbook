@@ -1,0 +1,76 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This work presents a novel framework for accelerating the design and optimization of secure multi-party computation (MPC) protocols using large language models (LLMs) as automated planners. Our methodology is centered around leveraging LLMs' reasoning capabilities to synthesize, verify, and improve MPC protocol specifications for collaborative data analytics tasks. We introduce both a dataset tailored for protocol synthesis and benchmarking, and a technical pipeline that integrates LLMs into the protocol development lifecycle. The method is evaluated through systematic measurements of protocol correctness, efficiency, and privacy-preserving properties, providing quantitative insights into AI-guided cryptographic engineering.
+
+\subsection{LLM-Guided Protocol Synthesis Framework}
+
+Our technical approach consists of four primary components: (1) formalization of MPC protocol synthesis tasks, (2) construction of a benchmark dataset, (3) deployment of LLM-based planning agents, and (4) evaluation metrics for protocol quality.
+
+\paragraph{(1) Task Formalization}
+
+We define an MPC protocol synthesis task as follows: given a high-level description of a collaborative data analytics objective (e.g., computing the joint mean of private datasets), the system must output a secure protocol specification that satisfies correctness, security, and efficiency constraints. Each task instance includes:
+
+\begin{itemize}
+    \item \textbf{Input:} Natural language or structured specification of the desired computation, security requirements (e.g., semi-honest or malicious adversary model), number of parties, and auxiliary constraints (e.g., communication bounds).
+    \item \textbf{Output:} A step-by-step protocol in pseudocode or formal notation, along with justification for security and efficiency properties.
+\end{itemize}
+
+To enable rigorous measurement, each protocol output is accompanied by metadata detailing its design choices and expected guarantees.
+
+\paragraph{(2) Benchmark Dataset Construction}
+
+We curate a dataset comprising diverse MPC protocol synthesis tasks spanning common collaborative analytics scenarios (e.g., federated averaging, private set intersection, secure aggregation). Tasks are selected to cover various computational primitives (arithmetic circuits, Boolean operations), adversary models (semi-honest, covert, malicious), and scalability requirements. For each task:
+
+\begin{itemize}
+    \item Reference implementations from literature are included for ground truth comparison.
+    \item Protocol specifications are annotated with difficulty levels and key properties.
+    \item The dataset supports both zero-shot and few-shot prompting paradigms for LLM input.
+\end{itemize}
+
+The dataset is released as part of this work to facilitate reproducibility and further research on AI-guided cryptographic design.
+
+\paragraph{(3) LLM-Based Planning Agents}
+
+At the core of our methodology is the deployment of state-of-the-art LLMs (\emph{e.g.}, GPT-4, Llama-2) as automated planners for MPC protocols. The agent operates in two modes:
+
+\begin{enumerate}
+    \item \textbf{Protocol Synthesis:} Given a task instance from the benchmark dataset, the agent generates a candidate protocol via chain-of-thought reasoning. Prompts are engineered to elicit explicit stepwise construction and justification of security guarantees.
+    \item \textbf{Protocol Optimization:} The agent is provided with an initial protocol specification and tasked with improving its efficiency (communication/computation cost), robustness (fault tolerance), or privacy guarantees. Iterative refinement is supported via conversational feedback loops.
+\end{enumerate}
+
+Prompt templates are designed to encourage the agent to reason about adversary models, identify potential vulnerabilities, and propose mitigations. To enhance reliability, we integrate automatic consistency checks using formal verification tools where applicable.
+
+\paragraph{(4) Evaluation Metrics}
+
+Protocols synthesized by the LLM agents are assessed along three axes:
+
+\begin{itemize}
+    \item \textbf{Correctness:} Functional equivalence to reference protocols is validated via symbolic execution or manual inspection.
+    \item \textbf{Security:} Formal arguments provided by the agent are evaluated for adherence to defined threat models. Select protocols undergo automated verification using tools such as ProVerif or EasyCrypt.
+    \item \textbf{Efficiency:} Communication rounds, message sizes, and computational complexity are measured analytically or empirically via simulation.
+\end{itemize}
+
+A scoring rubric is developed to assign composite scores reflecting overall protocol quality. These scores enable quantitative comparison between human-designed and AI-synthesized protocols.
+
+\subsection{Measurement Methodology}
+
+To systematically benchmark LLM performance on MPC synthesis tasks, we conduct controlled experiments as follows:
+
+\begin{enumerate}
+    \item For each dataset task instance, multiple prompt variants are issued to the LLM agent. Outputs are collected across different temperature settings to assess diversity.
+    \item Protocol outputs are subjected to post-processing filters ensuring syntactic validity and basic semantic plausibility.
+    \item Human experts annotate a subset of outputs for fine-grained error analysis; discrepancies between AI-generated protocols and reference implementations are catalogued.
+    \item Automated tooling measures efficiency metrics on representative inputs; simulated adversaries probe security properties via attack scripts.
+    \item Aggregate results are reported with statistical significance tests where appropriate.
+\end{enumerate}
+
+To evaluate generalizability, we include ablation studies varying prompt structures, model architectures, and training data exposure. User studies may be conducted with cryptography practitioners to gauge usability and trust in AI-synthesized protocols.
+
+\subsection{Implementation Details}
+
+All experiments utilize open-source APIs for LLM access where feasible; proprietary models are accessed under academic licenses. Protocol validation infrastructure leverages existing cryptographic libraries (\emph{e.g.}, MP-SPDZ, SCALE-MAMBA) for empirical benchmarks. The framework is implemented in Python with modular support for integrating additional LLMs or verification backends.
+
+In summary, our methodology establishes a comprehensive pipeline for AI-guided MPC protocol design---from dataset curation through automated synthesis and rigorous evaluation---enabling reproducible measurement of large language models' capabilities in privacy-preserving computation.

@@ -1,0 +1,12 @@
+{"action": {"args": {"item": "widget_a"}, "name": "lookup_stock", "type": "tool"}, "budget": {"steps": 7, "tokens": 200, "tool_calls": 5}, "state": "CALL_TOOL", "step": 0}
+{"budget": {"steps": 7, "tokens": 180, "tool_calls": 4}, "result": 20, "state": "OBSERVE", "step": 0, "tool": "lookup_stock"}
+{"action": {"args": {"item": "widget_a"}, "name": "lookup_rule", "type": "tool"}, "budget": {"steps": 6, "tokens": 180, "tool_calls": 4}, "state": "CALL_TOOL", "step": 1}
+{"budget": {"steps": 6, "tokens": 160, "tool_calls": 3}, "result": 12, "state": "OBSERVE", "step": 1, "tool": "lookup_rule"}
+{"action": {"args": {"expression": "4 * 12"}, "name": "calculator", "type": "tool"}, "budget": {"steps": 5, "tokens": 160, "tool_calls": 3}, "state": "CALL_TOOL", "step": 2}
+{"budget": {"steps": 5, "tokens": 136, "tool_calls": 2}, "result": 48, "state": "OBSERVE", "step": 2, "tool": "calculator"}
+{"action": {"args": {"item": "widget_a", "qty": 4}, "name": "place_order", "type": "tool"}, "budget": {"steps": 4, "tokens": 136, "tool_calls": 2}, "state": "CALL_TOOL", "step": 3}
+{"args": {"item": "widget_a", "qty": 4}, "budget": {"steps": 4, "tokens": 106, "tool_calls": 1}, "state": "NEEDS_HUMAN", "step": 3, "tool": "place_order"}
+{"budget": {"steps": 4, "tokens": 106, "tool_calls": 1}, "result": "ordered 4 widget_a", "state": "OBSERVE", "step": 3, "tool": "place_order"}
+{"action": {"text": "t1: total cost 48", "type": "answer"}, "budget": {"steps": 3, "tokens": 106, "tool_calls": 1}, "state": "CALL_TOOL", "step": 4}
+{"answer": "t1: total cost 48", "budget": {"steps": 3, "tokens": 106, "tool_calls": 1}, "state": "DONE", "step": 4}
+{"budget": {"steps": 3, "tokens": 106, "tool_calls": 1}, "final": true, "state": "DONE", "step": 4}

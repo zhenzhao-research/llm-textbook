@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmbook"
+version = "2.3.72"
+description = "《大模型教科书》v2.3-B72 配套代码与 Labs（CPU-only）"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy==2.5.5",
+  "scipy==1.17.1",
+  "matplotlib==3.11.0",
+  "torch==2.16.0",
+  "pytest==9.2.0",
+  "pyyaml==6.0.3",
+  "sympy==1.14.0",
+  "pandas==2.2.3",
+  "scikit-learn==1.10.0",
+  "transformers==4.57.6",
+  "peft==0.22.0",
+  "huggingface-hub==0.36.0",
+  "safetensors==0.8.0",
+  "tokenizers==0.22.2",
+  "pyarrow==27.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["llmbook*", "labs*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "fast: B0 快速 CPU 测试",
+]

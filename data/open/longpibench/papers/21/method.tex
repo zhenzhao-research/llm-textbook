@@ -1,0 +1,72 @@
+
+\section{Method}
+
+\subsection{Overview}
+
+This section details the methodology underlying the development and evaluation of the \textit{Interactive Prompt Debugger} (IPD), a tool designed to assist developers in visualizing, testing, and debugging prompts for large language models (LLMs) with the goal of preventing unintended outputs such as prompt injections or unsafe completions. Our approach is structured around three core components: (1) the design and implementation of the IPD interface, (2) the mechanism for prompt segment attribution and vulnerability detection, and (3) a comprehensive human-centered evaluation to assess usability and effectiveness in reducing prompt-based vulnerabilities.
+
+\subsection{Interactive Prompt Debugger Design}
+
+The IPD is implemented as a web-based application that interfaces with state-of-the-art LLMs via API. The tool enables users to input complex prompts, which are parsed into discrete segments (e.g., instructions, context, user queries). Each segment is visually represented within the interface, allowing users to interactively select, modify, or isolate individual components.
+
+Upon submission of a prompt, the IPD processes it in conjunction with an LLM backend (e.g., GPT-4 or similar). The system employs a perturbation analysis method: each prompt segment can be independently masked or altered to observe changes in the output. By systematically varying segments and comparing resultant completions, the tool quantifies each segment's influence on model behavior. This attribution mechanism leverages token-level attention weights where available, alongside output similarity metrics such as BLEU and semantic distance measures.
+
+Furthermore, the IPD incorporates automated safety checks based on known prompt injection patterns and content moderation heuristics. When potentially vulnerable segments are detected—either by triggering unsafe outputs or matching injection templates—the interface flags these segments and provides actionable debugging recommendations.
+
+\subsection{Prompt Segment Attribution Algorithm}
+
+To analyze each prompt segment’s contribution to the final output, we adopt an attribution algorithm inspired by ablation studies in NLP. For a given prompt $P = [s_1, s_2, ..., s_n]$, where $s_i$ denotes a segment, we generate a baseline output $O_{full}$ using the complete prompt. Then, for each segment $s_i$, we create a modified prompt $P_{-i}$ by omitting $s_i$ and obtain an alternative output $O_{-i}$ from the LLM.
+
+The impact score $\Delta_i$ for segment $s_i$ is computed as:
+
+\begin{equation}
+    \Delta_i = \text{Sim}(O_{full}, O_{-i})
+\end{equation}
+
+where $\text{Sim}$ denotes a similarity function combining lexical overlap (BLEU), semantic similarity (using sentence embeddings), and risk assessment scores (e.g., toxicity classifiers). Segments resulting in large changes ($\Delta_i$ below a threshold $\tau$) are flagged as high-impact contributors. This process allows developers to pinpoint segments most responsible for unsafe or unexpected completions.
+
+Additionally, we extend this approach to test for adversarial robustness by injecting known attack patterns into individual segments and observing model responses. The tool logs instances where injected patterns lead to model misbehavior, further informing guidelines for secure prompt engineering.
+
+\subsection{Measurement Study: Usability and Effectiveness Evaluation}
+
+To empirically assess the usability and effectiveness of IPD in mitigating prompt-based vulnerabilities, we conduct a mixed-methods user study involving professional developers familiar with LLM deployment. The study consists of two phases:
+
+\paragraph{Phase 1: Task-Based Evaluation}
+
+Participants are recruited from both academia and industry settings (N=30), screened for prior experience with LLM APIs. Each participant is presented with a set of realistic prompt engineering scenarios derived from public datasets (e.g., OpenAI’s public prompt repository) and recent security incident reports~\cite{prompt_injection_survey}. Scenarios include benign tasks as well as ones susceptible to injection attacks or producing unsafe outputs.
+
+Participants use either IPD or standard prompt editing tools to identify and fix vulnerabilities in provided prompts. We measure task completion time, number of vulnerabilities detected/fixed, and post-task subjective ratings on perceived difficulty.
+
+\paragraph{Phase 2: Structured Interviews}
+
+Following task completion, participants undergo semi-structured interviews focused on their experience using IPD versus baseline tools. Interview questions probe aspects such as clarity of attribution feedback, ease of identifying risky segments, confidence in deploying prompts securely, and suggestions for improvement.
+
+\subsection{Datasets and Vulnerability Benchmarks}
+
+For scenario generation and benchmarking, we curate datasets from multiple sources:
+
+\begin{itemize}
+    \item \textbf{Prompt Injection Dataset}: A collection of prompts intentionally crafted to trigger injection vulnerabilities~\cite{prompt_injection_dataset}.
+    \item \textbf{Safe Completion Benchmark}: Prompts drawn from open-source repositories with annotated safe/unsafe outputs.
+    \item \textbf{Real-world Deployment Logs}: Anonymized logs from deployed LLM applications exhibiting documented security incidents.
+\end{itemize}
+
+These datasets are used both for user study scenarios and automated testing within IPD to evaluate its detection accuracy against established benchmarks.
+
+\subsection{Metrics}
+
+Effectiveness is quantified via several metrics:
+
+\begin{itemize}
+    \item \textbf{Vulnerability Detection Rate}: Proportion of injected vulnerabilities correctly identified by users.
+    \item \textbf{False Positive/Negative Rates}: Rates at which benign segments are incorrectly flagged or malicious segments missed.
+    \item \textbf{Usability Scores}: Standardized SUS questionnaire results~\cite{sauro2011measuring}.
+    \item \textbf{Qualitative Feedback}: Thematic analysis of interview transcripts regarding tool strengths/weaknesses.
+\end{itemize}
+
+Statistical analyses compare IPD performance against baseline approaches using paired t-tests for quantitative measures and coding reliability for qualitative data.
+
+\subsection{Guideline Synthesis}
+
+Insights from attribution results and user feedback are synthesized into practical guidelines for secure prompt engineering. These guidelines aim to inform future tool development and deployment practices in production LLM systems.
+

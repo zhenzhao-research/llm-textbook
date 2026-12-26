@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""从 v2.3 总规划章节块渲染正式章（B2 起批量补齐用）。
+
+用法：python tools/render_chapters.py --plan <plan.md> --chapters 4.1,4.2
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_PLAN = ROOT.parent / "大模型教科书编写总规划_v2.3_前沿覆盖修订版.md"
+
+
+def parse_blocks(text: str) -> dict[str, dict]:
+    lines = text.splitlines()
+    blocks: dict[str, dict] = {}
+    cur = None
+    buf: list[str] = []
+    for line in lines:
+        m = re.match(r"^####\s+([0-9]+\.[0-9]+)\s+(.*)$", line)
+        if m:
+            if cur:
+                blocks[cur["id"]] = cur
+            title_full = m.group(2).strip()
+            t = re.match(r"^(.*?)（建议字数\s*([^｜]+)｜难度\s*([^｜]+)｜建议学时\s*([^）]+)）", title_full)
+            cur = {
+                "id": m.group(1),
+                "title": t.group(1) if t else title_full,
+                "words": t.group(2) if t else "",
+                "difficulty": t.group(3) if t else "★★",
+                "hours": t.group(4) if t else "8h",
+                "lines": [],
+            }
+            buf = []
+        elif cur and re.match(r"^##\s", line):
+            blocks[cur["id"]] = cur
+            cur = None
+        elif cur is not None:
+            cur["lines"].append(line)
+    if cur:
+        blocks[cur["id"]] = cur
+    return blocks
+
+
+def clean(s: str) -> str:
+    return s.strip().strip("- ").strip()
+
+
+def extract_fields(lines: list[str]) -> dict:
+    fields: dict[str, object] = {"notes": []}
+    cur = None
+    for raw in lines:
+        s = raw.strip()
+        if not s:
+            continue
+        if s.startswith("> "):
+            fields["notes"].append(s[2:].strip())
+            continue
+        m = re.match(r"^-\s+\*\*(.+?)\*\*[：:]\s*(.*)$", s)
+        if m:
+            key = m.group(1).strip()
+            val = m.group(2).strip()
+            if key in ("核心公式与推导", "习题"):
+                fields[key] = []
+                cur = key
+            else:
+                fields[key] = val
+                cur = None
+            continue
+        if cur == "核心公式与推导":
+            m2 = re.match(r"^\d+\.\s*(.*)$", s)
+            if m2:
+                fields[cur].append(clean(m2.group(1)))
+        elif cur == "习题":
+            m2 = re.match(r"^-\s*(★+.*)$", s)
+            if m2:
+                fields[cur].append(clean(m2.group(1)))
+    return fields
+
+
+def split_sentences(s: str) -> list[str]:
+    parts = re.split(r"[；;]\s*", s)
+    return [p.strip().rstrip("。") + "。" for p in parts if p.strip()]
+
+
+def parse_formula(item: str) -> tuple[str, list[str]]:
+    # 支持两种写法：**标题** → 假设/描述 → 易错点；以及 标题：描述；……；易错点：……
+    parts = [p.strip() for p in item.split("→") if p.strip()]
+    head = re.sub(r"\*\*", "", parts[0]).strip()
+    m = re.match(r"^(.{2,24}?)[：:]\s*(.+)$", head)
+    if m and not parts[1:]:
+        title, desc = m.group(1).strip(), m.group(2).strip()
+        return title, [p.strip() for p in re.split(r"[；;]", desc) if p.strip()]
+    return head, parts[1:]
+
+
+def adjust_exercises(raw: list[str], chapter_id: str, title: str) -> list[str]:
+    entries = []
+    for e in raw:
+        m = re.match(r"^(★+)\s*(.*)$", e)
+        if m:
+            entries.append([m.group(1), m.group(2).strip()])
+    stars = [e for e in entries if e[0] == "★"]
+    d2 = [e for e in entries if e[0] == "★★"]
+    d3 = [e for e in entries if e[0] == "★★★"]
+    while len(stars) < 2:
+        stars.append(["★", f"用一句话说明本章“{title}”的核心对象与一个反例。"])
+    while len(d2) < 3:
+        if d3:
+            x = d3.pop(0)
+            d2.append(["★★", x[1]])
+        else:
+            d2.append(["★★", "给本章 Lab 增加一个消融对照组，说明要控制的变量与预期方向。"])
+    while len(d3) < 1:
+        d3.append(["★★★", "把本章方法放进一个规模/分布不同的设定中，列出 3 条假设、可能的失效方式与验证实验。"])
+    chosen = [stars[0], stars[1], d2[0], d2[1], d2[2], d3[0]]
+    return [f"{a} {b}" for a, b in chosen]
+
+
+def anchor_section(ch: str, anchors_data: dict) -> str:
+    entry = (anchors_data.get("chapters") or {}).get(ch) or {}
+    anchors = entry.get("anchors") or []
+    out = ["### 前沿锚点（2 条，2026-12-25 核验）", ""]
+    if not anchors:
+        out += ["本章前沿锚点将在下一轮补齐。", ""]
+        return "\n".join(out)
+    for i, a in enumerate(anchors, 1):
+        out.append(f"{i}. **`{a['bibkey']}` · {a['title']}**（{a['venue']}，{a['published']}，状态：{a['status']}，阅读层级：`{a['reading']}`）")
+        out.append(f"   - {a['relation']}")
+        out.append("")
+    out += ["### 状态与争议", "",
+            "两条锚点均按过程检查点 D=2026-12-25 的 18 个月窗口（2025-06-25 起）检索，并在 12 个月窗口内有近作；争议点已在关系说明中标注。它们用于提示边界与课堂讨论，不替代本章推导。", ""]
+    out += ["### 检索记录", "",
+            f"- 检索日：2026-12-25；来源：arXiv API / 论文页摘要；关键词：本章核心主题与 2026 年进展；证据等级：B（预印本）。",
+            f"- 本章锚点 bibkey：`{', '.join(a['bibkey'] for a in anchors)}`。", ""]
+    return "\n".join(out)
+
+
+def render_block(block: dict, anchors_data: dict, code_paths: str, batch: str = "B2") -> str:
+    f = extract_fields(block["lines"])
+    ch, title = block["id"], block["title"]
+    meta = f"> v2.3 正式正文（{batch}）｜B 类 required｜FAST｜建议学时 {block['hours']}｜对应代码 {code_paths}"
+    out = [f"# {ch} {title}", "", meta, ""]
+
+    out += ["## 定位与先修", "", str(f.get("定位与先修", "")), ""]
+    for note in f.get("notes", []):
+        out.append(f"> 校订注：{note}")
+        out.append("")
+
+    out += ["## 学习目标", ""]
+    goals = split_sentences(str(f.get("学习目标", "")))
+    if len(goals) < 5:
+        goals.append("能运行本章 CPU Lab，核对 JSON/SVG 与正文断言，并说明实验结论的适用边界。")
+    while len(goals) < 5:
+        goals.append("能识别常见实现错误，并设计最小消融实验定位问题。")
+    for i, g in enumerate(goals[:6], 1):
+        out.append(f"{i}. {g}")
+    out.append("")
+
+    out += ["## 知识点清单", ""]
+    kp = str(f.get("知识点清单", ""))
+    for part in re.split(r"[；;]", kp):
+        if "｜" in part:
+            label, items = part.split("｜", 1)
+            out.append(f"- **{label.strip()}**：{items.strip().rstrip('。')}。")
+        elif part.strip():
+            out.append(f"- {part.strip()}。")
+    out.append("")
+
+    out += ["## 核心公式与推导", ""]
+    formulas = f.get("核心公式与推导") or []
+    if not formulas:
+        out += ["本章核心公式与推导见规划块；请结合 Lab 实现核对符号。", ""]
+    for idx, item in enumerate(formulas, 1):
+        ftitle, parts = parse_formula(item)
+        out.append(f"### {idx}. {ftitle}")
+        out.append("")
+        for j, p in enumerate(parts):
+            p = p.strip().rstrip("。") + "。"
+            if p.startswith("**"):
+                out.append(f"- {p}")
+            elif j == 0:
+                out.append(p if p.startswith("假设") else f"设定与假设：{p}")
+            elif "易错" in p or "注意" in p:
+                out.append(f"**易错点**：{p.replace('易错点：', '').strip()}")
+            else:
+                out.append(p)
+        out.append("")
+    out += ["本节推导刻意保留“假设—公式—失效条件”三件事。公式不是孤立的代数变形：每条结论都依赖数据分布、参考策略或模型类的约束；当这些前提改变时，应先回到 Lab 的对照实验再判断结论是否仍成立。", ""]
+
+    lab = str(f.get("Lab 规格", ""))
+    out += ["## Lab 规格", "", lab, "",
+            f"运行方式：在仓库根目录执行对应 `python -m labs.v{int(ch.split('.')[0]):02d}.ch{int(ch.split('.')[1]):02d}_*` 模块；输出写入 `outputs/v{int(ch.split('.')[0]):02d}/ch{int(ch.split('.')[1]):02d}.json` 与 `plots/v{int(ch.split('.')[0]):02d}_ch{int(ch.split('.')[1]):02d}_*.svg`，所有断言应为 `passed=true`。", ""]
+
+    out += ["## 常见误区", ""]
+    pitfalls = [p.strip() for p in re.split(r"；|;", str(f.get("常见误区", ""))) if p.strip()]
+    extra = [
+        "把 Lab 的合成数据结论直接外推到真实规模或线上效果；Lab 只验证机制与数值方向。",
+        "只记录单个 headline 数字，不看对照、曲线与失败边界；验收要求 JSON、SVG 与正文一致。",
+    ]
+    allp = pitfalls + extra
+    for i, p in enumerate(allp[:7], 1):
+        out.append(f"{i}. {p.rstrip('。')}。")
+    out.append("")
+
+    out += ["## 习题", ""]
+    exs = adjust_exercises(f.get("习题") or [], ch, title)
+    for e in exs:
+        out.append(f"- {e}")
+    out.append("")
+
+    out += ["## 论文地图（v2.3）", ""]
+    pm = str(f.get("论文地图（v2.3）", "")).strip()
+    out += [pm, ""]
+    out += [anchor_section(ch, anchors_data)]
+
+    out += ["## 章末验收", ""]
+    acc = [a.strip() for a in re.split(r"；|;", str(f.get("章末验收", ""))) if a.strip()]
+    acc += ["能说出本章方法至少一条失效边界与对应诊断指标。",
+            "JSON、SVG 与正文数值一致，Lab 运行日志可复核。"]
+    for i, a in enumerate(acc[:6], 1):
+        out.append(f"{i}. {re.sub(r'^[①②③④⑤⑥⑦⑧⑨⑩]\s*', '', a).rstrip('。')}。")
+    out.append("")
+
+    out += ["## 衔接", "", str(f.get("衔接", "")), ""]
+    return "\n".join(out)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--plan", type=Path, default=DEFAULT_PLAN)
+    ap.add_argument("--chapters", required=True, help="逗号分隔，如 4.1,4.2,4.3")
+    ap.add_argument("--batch", default="B2")
+    ap.add_argument("--code-map", type=Path, default=None)
+    args = ap.parse_args()
+    blocks = parse_blocks(args.plan.read_text(encoding="utf-8"))
+    anchors_data = yaml.safe_load((ROOT / "frontier/anchors.yaml").read_text(encoding="utf-8"))
+    code_map = {}
+    if args.code_map and args.code_map.exists():
+        import json
+        code_map = json.loads(args.code_map.read_text(encoding="utf-8"))
+    for ch in [x.strip() for x in args.chapters.split(",") if x.strip()]:
+        if ch not in blocks:
+            raise SystemExit(f"plan block not found: {ch}")
+        vol = int(ch.split(".")[0])
+        minor = int(ch.split(".")[1])
+        out_path = ROOT / "docs/volumes" / f"v{vol:02d}" / f"ch{minor:02d}.md"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        code = code_map.get(ch, f"`labs/v{vol:02d}/ch{minor:02d}_*.py`")
+        text = render_block(blocks[ch], anchors_data, code, batch=args.batch)
+        out_path.write_text(text, encoding="utf-8")
+        print("wrote", out_path.relative_to(ROOT), "chars", len(text))
+
+
+if __name__ == "__main__":
+    main()

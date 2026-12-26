@@ -1,0 +1,64 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+Our proposed methodology aims to systematically simplify legal documents using Large Language Models (LLMs), with a focus on maintaining both semantic fidelity and legal validity. The approach is structured around three core components: (1) construction of a parallel dataset of legal clauses and their plain-language simplifications, (2) development of a controllable generation pipeline incorporating domain-specific constraints, and (3) rigorous evaluation using automatic metrics and human assessment. Our pipeline is designed to be adaptable for diverse legal domains and attentive to ethical considerations relevant to public-facing applications.
+
+\subsection{Dataset Construction}
+
+To facilitate robust training and evaluation, we introduce the \textbf{Legal Simplification Benchmark} (LSB), a curated dataset consisting of paired legal clauses and corresponding plain-language renditions. Legal clauses are sourced from publicly available documents including contracts, statutes, and terms of service, spanning multiple jurisdictions and topics such as employment, consumer rights, and privacy.
+
+Plain-language versions are obtained through a combination of expert annotation by legal professionals and crowdsourcing with layperson validation. Each pair in the dataset is annotated with metadata indicating clause type, jurisdiction, and complexity level. To ensure high quality, we implement a two-step verification process: initial simplification is performed by annotators, followed by review from domain experts who assess preservation of meaning and legal enforceability.
+
+The final LSB contains 5,000 clause pairs, split into training (70\%), validation (15\%), and test (15\%) subsets. We release accompanying annotation guidelines to support reproducibility and extension by future researchers.
+
+\subsection{Controllable Generation Pipeline}
+
+Our technical contribution centers on a \textbf{controllable LLM-based simplification framework} that integrates domain-specific constraints to guide the generation process. The pipeline consists of the following stages:
+
+\begin{enumerate}
+    \item \textbf{Preprocessing:} Legal clauses are tokenized and normalized to reduce linguistic variability. Jurisdictional markers and clause types are identified using rule-based tagging.
+    \item \textbf{Constraint Encoding:} Domain constraints—including mandatory terminology retention, prohibition of ambiguity introduction, and preservation of factual content—are encoded as control tokens or prompts appended to input sequences.
+    \item \textbf{LLM Fine-Tuning:} We fine-tune an open-source transformer-based language model (e.g., GPT-3 or Llama-2) on the LSB dataset. Training objectives balance standard cross-entropy loss with auxiliary losses for constraint adherence.
+    \item \textbf{Simplification Generation:} For each input clause, the fine-tuned model generates candidate simplifications conditioned on encoded constraints. Beam search or nucleus sampling is employed to promote diversity while filtering outputs violating domain rules.
+    \item \textbf{Post-processing:} Generated simplifications undergo automated checks for prohibited terms, unsupported claims, or structural errors. Outputs failing these checks are discarded or flagged for manual review.
+\end{enumerate}
+
+This pipeline supports user-configurable parameters such as target reading level (e.g., Flesch-Kincaid grade), degree of paraphrasing allowed, and strictness of legal constraint enforcement. These controls enable customization for different use cases in public legal aid.
+
+\subsection{Evaluation Metrics}
+
+We propose a suite of automatic metrics tailored for legal document simplification:
+
+\begin{itemize}
+    \item \textbf{Semantic Fidelity:} Assessed via BERTScore~\cite{zhang2019bertscore} between original clauses and generated simplifications.
+    \item \textbf{Readability:} Measured using Flesch Reading Ease~\cite{kincaid1975flesch}, SMOG Index~\cite{mc1969smog}, and syntactic complexity reduction ratios.
+    \item \textbf{Factual Accuracy:} Evaluated using entailment models trained on legal text pairs; outputs are checked for contradiction or omission relative to source clauses.
+    \item \textbf{Legal Validity:} A custom classifier determines whether essential legal elements (e.g., conditions, obligations) are preserved post-simplification.
+\end{itemize}
+
+Additionally, we conduct human evaluations involving both legal experts and laypersons. Experts rate semantic fidelity and validity on a Likert scale; laypersons assess comprehensibility and perceived trustworthiness.
+
+\subsection{Ethical Guidelines for Deployment}
+
+Recognizing the potential risks associated with automated simplification in sensitive domains, we outline deployment guidelines based on our findings:
+
+\begin{enumerate}
+    \item All simplified outputs must be accompanied by disclaimers regarding non-substitutability for professional advice.
+    \item Models are restricted from generating simplifications for high-risk clauses (e.g., indemnities, waivers) without expert oversight.
+    \item Regular audits are recommended to monitor model drift or bias introduction over time.
+\end{enumerate}
+
+These guidelines inform practical use in public-facing platforms and contribute to ongoing discussions about responsible AI in law.
+
+\subsection{User Study Protocol}
+
+To further validate effectiveness in real-world settings, we design a user study involving 100 participants recruited from diverse educational backgrounds. Participants are randomly assigned original or simplified clauses from the test set and asked comprehension questions assessing their understanding of obligations, rights, and limitations expressed in each clause.
+
+Comprehension scores, subjective ratings of clarity, and qualitative feedback are collected. Analysis compares outcomes across demographic groups to identify accessibility improvements enabled by our approach.
+
+\subsection{Summary}
+
+In summary, our methodology combines dataset creation, controllable LLM-driven simplification with embedded domain constraints, rigorous automatic/human evaluation protocols, ethical deployment standards, and empirical measurement via user studies. This comprehensive approach establishes a foundation for reliable legal document simplification that balances accessibility with fidelity—a crucial step towards democratizing access to legal information.
+

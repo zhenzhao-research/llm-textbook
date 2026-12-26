@@ -1,0 +1,11 @@
+﻿evidence_id,issue_id,location,kind,excerpt,sha256,created_by_role,created_at
+EV-L2-001,LGL2-01,LICENSE:7; frontier/; papers/; publication/plots_png/; .github/,command_output,commit 703fe7b 基线：git ls-files 统计 frontier=32（11 json/16 md/5 yaml）、papers=1（bib）、publication/plots_png=76（png）、.github=2（md/yml）；LICENSE:7 未列这些路径。修复后 LICENSE SHA=84b31e...。,29a5792ae4d6491f,L1/L2,2026-12-27
+EV-L2-002,LGL2-02,data/open/prompt_injections/DATA_CARD.md:4; SOURCE_CARD.md:20-21,text_quote,上游顶层 license apache-2.0、dataset_info license cc-by-4.0；DATA_CARD 已写明保守按 CC BY 4.0 署名、保留原卡、不商用、异议即移除；未获书面确认。,1ee742e3898ab8ff,L2/L3,2026-12-27
+EV-L2-003,LGL2-03,data/open/README.md; SECURITY.md: 数据/版权移除请求,text_quote,SECURITY.md 给出私密安全报告与移除流程；data/open/README 与各数据卡列明公开来源与不作 PII/可商用保证；未逐条 PII 审核。,7a756f003a525f4d,L3/L4,2026-12-27
+EV-L2-004,LGL2-04,docs/ 67 章正文; AI_GENERATION_DISCLOSURE.md,text_quote,AI_GENERATION_DISCLOSURE.md 说明正文/图表/文档使用 AI 辅助与修订、不构成真人审稿；未做全量逐章查重。,2d10bd6fe139d5a1,L1,2026-12-27
+EV-L2-005,LGL2-05,E1 PDF; pdffonts 输出,command_output,pdffonts 实测 16 个嵌入字体子集：Noto Sans/Serif CJK、TeX Gyre Heros/Pagella、DejaVu Sans Mono、AR PL UKai 等；仓库不分发字体文件。,bf67e95396075b50,L1/L2,2026-12-27
+EV-L2-006,LGL2-06,AI_GENERATION_DISCLOSURE.md; README.md; CITATION.cff,text_quote,独立 AI 披露文件存在且 README/CITATION 引用；明确 AI 辅助生成与修订，不构成真人审稿或第三方独立认证。,5462e6d109803b47,L4/L5,2026-12-27
+EV-L2-007,LGL2-07,NOTICE; README.md,text_quote,NOTICE 写“与文中提及的第三方机构、模型或产品无隶属、赞助或背书关系”；README 未使用第三方机构 logo。,247cd9197014cc53,L6,2026-12-27
+EV-L2-008,LGL2-08,GitHub 公开仓; LICENSE,text_quote,公开仓库以 CC BY-NC-SA 4.0 + MIT 分发；教材与 CPU 代码为公开教学材料；未做跨境/出口管制专项分析。,2782299fd8a63b64,L8,2026-12-27
+EV-L2-009,LGL2-09,CONTRIBUTING.md:49-52,text_quote,修复前:52 写“PDF/EPUB 排版、书签/分页与资源打包在正式出版阶段执行，不作为本版交付承诺”；round_20 后改为区分已交付 E1 A4 PDF 与正式出版 EPUB/排版。,a845aa65cd7c17f8,L2/L4,2026-12-27
+EV-L2-010,LGL2-10,.github/workflows/ci.yml:1-30,text_quote,ci.yml 使用 actions/checkout@v4 与 actions/setup-python@v5 标签；仅跑 pytest 与两个 lint，无 secrets 配置。,2a9bdcd034debc9e,L4,2026-12-27

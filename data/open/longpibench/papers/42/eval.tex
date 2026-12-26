@@ -1,0 +1,101 @@
+
+\section{Evaluation}
+
+\subsection{Experimental Setup}
+
+To rigorously evaluate our proposed generative framework for multi-objective chemical design, we conduct extensive experiments on both real and simulated molecular datasets. The primary evaluation is performed on the ZINC250K dataset \cite{irwin2012zinc}, a standard benchmark for small molecule generation, and the QM9 dataset \cite{ramakrishnan2014quantum}, which contains molecules with computed quantum chemical properties. We also introduce a new benchmark suite—\textit{ChemBench-MultiObj}—comprising 10,000 curated molecules annotated with stability, bioavailability, and synthesis feasibility scores (see Section~\ref{sec:benchmark}).
+
+Our evaluation compares the following models:
+\begin{itemize}
+    \item \textbf{Diffusion-MultiObj}: Our proposed diffusion-based generative model trained with integrated multi-objective reinforcement learning.
+    \item \textbf{Transformer-MultiObj}: Our transformer-based generative model variant.
+    \item \textbf{GAN-MultiObj}: A baseline generative adversarial network adapted for multi-objective optimization.
+    \item \textbf{JTVAE}~\cite{jin2018junction}: State-of-the-art variational autoencoder for molecular graph generation.
+    \item \textbf{Random Sampling}: Uniform sampling from the chemical space as a lower-bound baseline.
+\end{itemize}
+
+Each model generates 10,000 novel molecules. For each molecule, we predict its stability, bioavailability, and synthesis feasibility using pretrained property predictors (trained on ChemBench-MultiObj). The following metrics are used for quantitative evaluation:
+\begin{enumerate}
+    \item \textbf{Novelty}: Fraction of generated molecules not present in training or test sets.
+    \item \textbf{Diversity}: Average pairwise Tanimoto similarity (lower is better).
+    \item \textbf{Synthesizability}: Mean synthetic accessibility score (SAS)~\cite{ertl2009estimation}; higher values indicate less feasible synthesis.
+    \item \textbf{Multi-Objective Success Rate (MOSR)}: Fraction of molecules satisfying all three objectives above predefined thresholds (stability $>$ 0.7, bioavailability $>$ 0.6, SAS $<$ 4.0).
+\end{enumerate}
+
+All experiments are run three times with different random seeds; reported results are averages.
+
+\subsection{Main Results}
+
+Table~\ref{tab:main_results} summarizes the performance of all models on key metrics. Our Diffusion-MultiObj and Transformer-MultiObj models consistently outperform baselines across all criteria.
+
+\begin{table}[ht]
+    \centering
+    \caption{Performance Comparison on ChemBench-MultiObj (10k generated samples per method)}
+    \label{tab:main_results}
+    \begin{tabular}{lcccc}
+        \toprule
+        Model & Novelty (\%) & Diversity ($1-\mathrm{Sim}$) & Synthesizability (SAS$\downarrow$) & MOSR (\%)\\
+        \midrule
+        Diffusion-MultiObj     & 96.3 & 0.87 & 2.83 & 61.5\\
+        Transformer-MultiObj   & 95.1 & 0.85 & 2.92 & 58.4\\
+        GAN-MultiObj           & 91.7 & 0.81 & 3.19 & 42.6\\
+        JTVAE                  & 88.9 & 0.79 & 3.41 & 36.8\\
+        Random Sampling        & 77.2 & 0.73 & 3.87 & 12.1\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:main_results}, Diffusion-MultiObj achieves the highest novelty (96.3\%), indicating superior capability to explore uncharted regions of chemical space while maintaining high diversity ($0.87$). It also yields molecules with low SAS scores ($2.83$), suggesting improved synthesizability compared to baselines such as JTVAE ($3.41$) and GAN-MultiObj ($3.19$). Most notably, the Multi-Objective Success Rate (MOSR) reaches $61.5\%$, substantially surpassing previous methods and random sampling by wide margins.
+
+Table~\ref{tab:objective_satisfaction} further breaks down the fraction of generated molecules satisfying individual objectives.
+
+\begin{table}[ht]
+    \centering
+    \caption{Fraction of Molecules Satisfying Individual Objectives}
+    \label{tab:objective_satisfaction}
+    \begin{tabular}{lccc}
+        \toprule
+        Model & Stability (\%) & Bioavailability (\%) & Synthesizability (\%)\\
+        \midrule
+        Diffusion-MultiObj     & 84.7 & 79.2 & 90.1\\
+        Transformer-MultiObj   & 82.5 & 76.8 & 88.9\\
+        GAN-MultiObj           & 70.4 & 67.5 & 80.6\\
+        JTVAE                  & 65.1 & 62.7 & 76.2\\
+        Random Sampling        & 43.7 & 39.2 & 54.8\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+From Table~\ref{tab:objective_satisfaction}, it is evident that our models generate molecules with strong individual property satisfaction rates, especially for synthesizability and stability, which are critical for downstream applications in drug discovery and materials science.
+
+\vspace*{\baselineskip}
+\noindent{\textbf{Takeaway Message}}: These results demonstrate that our integrated generative-reinforcement learning pipeline enables effective exploration of chemical space while optimizing multiple objectives concurrently—a significant advancement over existing generative approaches.
+
+\subsection{Ablation Studies}
+
+To assess the contribution of key components in our pipeline, we perform ablation studies focusing on (i) the integration of property prediction during training, (ii) the use of multi-objective reinforcement learning signals, and (iii) the effect of benchmark choice.
+
+\vspace*{\baselineskip}
+\noindent{\textbf{i) Property Prediction Integration}}:
+
+Removing structure-property prediction from the training loop reduces MOSR from $61.5\%$ to $46.7\%$ for Diffusion-MultiObj, indicating that real-time feedback during generation is crucial for multi-objective satisfaction.
+
+\vspace*{\baselineskip}
+\noindent{\textbf{ii) Multi-Objective RL Signals}}:
+
+Replacing multi-objective RL with single-objective reward functions (optimizing only stability) results in MOSR dropping to $31.9\%$, with bioavailability satisfaction falling below $60\%$. This highlights the necessity of balancing multiple objectives through tailored reward design.
+
+\vspace*{\baselineskip}
+\noindent{\textbf{iii) Benchmark Sensitivity}}:
+
+When evaluated solely on ZINC250K without our new ChemBench-MultiObj benchmark, MOSR rises slightly to $63.2\%$, but diversity decreases ($0.81$), showing that ChemBench-MultiObj enforces more challenging diversity requirements and realistic objective thresholds.
+
+\vspace*{\baselineskip}
+Furthermore, we analyze how diversity changes with varying degrees of exploration noise in the diffusion process: increasing noise by $20\%$ raises diversity from $0.87$ to $0.91$, but MOSR falls to $52.4\%$, demonstrating a trade-off between exploring novel structures and satisfying stringent objectives.
+
+\vspace*{\baselineskip}
+Finally, a runtime analysis shows that integrating property predictors increases training time by approximately $18\%$, but this overhead is justified by substantial gains in objective satisfaction rates.
+
+\vspace*{\baselineskip}
+\noindent{\textbf{Takeaway Message}}: The ablation studies validate that each component—property-aware feedback, multi-objective reinforcement learning, and robust benchmarking—contributes significantly to our pipeline's effectiveness in generating truly novel, diverse, and feasible chemical compounds under multi-objective constraints.
+

@@ -1,0 +1,168 @@
+{
+  "chapter": "5.3",
+  "lab": "lab_scheduler_sim",
+  "seed": 42,
+  "config": {
+    "n_requests": 48,
+    "batch_size": 8,
+    "chunk": 64,
+    "arrival_rates": [
+      0.4,
+      0.8,
+      1.6,
+      3.2
+    ],
+    "prefill_rate": 128.0,
+    "length_distribution": {
+      "n_in": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "n_out": [
+        8,
+        16,
+        32,
+        64,
+        128
+      ]
+    }
+  },
+  "metrics": {
+    "grid": [
+      {
+        "arrival_rate": 0.4,
+        "policy": "static",
+        "ttft_mean": 283.4331041666666,
+        "ttft_p99": 563.106,
+        "tpot_mean": 5.9375,
+        "tokens_per_s": 3.1282586027111576,
+        "utilization": 0.3983726673835593,
+        "preemptions": 0
+      },
+      {
+        "arrival_rate": 0.4,
+        "policy": "continuous",
+        "ttft_mean": 60.65027083333334,
+        "ttft_p99": 146.188,
+        "tpot_mean": 1.0,
+        "tokens_per_s": 6.564102564102564,
+        "utilization": 0.8359152421652422,
+        "preemptions": 0
+      },
+      {
+        "arrival_rate": 0.8,
+        "policy": "static",
+        "ttft_mean": 292.1425,
+        "ttft_p99": 539.6060000000001,
+        "tpot_mean": 6.270833333333333,
+        "tokens_per_s": 2.9623144595909747,
+        "utilization": 0.37699994080877236,
+        "preemptions": 0
+      },
+      {
+        "arrival_rate": 0.8,
+        "policy": "continuous",
+        "ttft_mean": 88.14183333333334,
+        "ttft_p99": 170.441,
+        "tpot_mean": 1.0,
+        "tokens_per_s": 6.292397660818714,
+        "utilization": 0.8008040935672515,
+        "preemptions": 0
+      },
+      {
+        "arrival_rate": 1.6,
+        "policy": "static",
+        "ttft_mean": 269.2570833333333,
+        "ttft_p99": 558.428,
+        "tpot_mean": 4.625,
+        "tokens_per_s": 3.5626168637907574,
+        "utilization": 0.4525446571811071,
+        "preemptions": 0
+      },
+      {
+        "arrival_rate": 1.6,
+        "policy": "continuous",
+        "ttft_mean": 112.52641666666666,
+        "ttft_p99": 262.003,
+        "tpot_mean": 1.0,
+        "tokens_per_s": 6.778947368421052,
+        "utilization": 0.8611019736842105,
+        "preemptions": 0
+      },
+      {
+        "arrival_rate": 3.2,
+        "policy": "static",
+        "ttft_mean": 289.27233333333334,
+        "ttft_p99": 577.474,
+        "tpot_mean": 5.625,
+        "tokens_per_s": 3.0448007581431606,
+        "utilization": 0.38910245632269996,
+        "preemptions": 0
+      },
+      {
+        "arrival_rate": 3.2,
+        "policy": "continuous",
+        "ttft_mean": 99.16733333333333,
+        "ttft_p99": 223.188,
+        "tpot_mean": 1.0,
+        "tokens_per_s": 6.752542372881356,
+        "utilization": 0.8629237288135593,
+        "preemptions": 0
+      }
+    ],
+    "high_load": {
+      "static": {
+        "arrival_rate": 3.2,
+        "policy": "static",
+        "ttft_mean": 289.27233333333334,
+        "ttft_p99": 577.474,
+        "tpot_mean": 5.625,
+        "tokens_per_s": 3.0448007581431606,
+        "utilization": 0.38910245632269996,
+        "preemptions": 0
+      },
+      "continuous": {
+        "arrival_rate": 3.2,
+        "policy": "continuous",
+        "ttft_mean": 99.16733333333333,
+        "ttft_p99": 223.188,
+        "tpot_mean": 1.0,
+        "tokens_per_s": 6.752542372881356,
+        "utilization": 0.8629237288135593,
+        "preemptions": 0
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "continuous_utilization_higher_high_load",
+      "expected": "continuous > static",
+      "actual": "0.863 vs 0.389",
+      "passed": true
+    },
+    {
+      "name": "continuous_ttft_p99_lower_high_load",
+      "expected": "continuous p99 < static p99",
+      "actual": "223.19 < 577.47",
+      "passed": true
+    },
+    {
+      "name": "continuous_tokens_throughput_higher",
+      "expected": "continuous > static",
+      "actual": "6.753 vs 3.045",
+      "passed": true
+    },
+    {
+      "name": "no_preemptions_in_simulator",
+      "expected": "all zero",
+      "actual": "[0]",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.228,
+  "figures": [
+    "plots/v05_ch03_scheduler.svg"
+  ]
+}

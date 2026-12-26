@@ -1,0 +1,1588 @@
+{
+  "checked_at": "2026-12-26",
+  "rows": 134,
+  "arxiv_entries": 132,
+  "unique_ids": 131,
+  "fetched": 131,
+  "arxiv_ok": 132,
+  "arxiv_issues": [],
+  "nonarxiv": [
+    {
+      "chapter": "5.1",
+      "bibkey": "aws2026elasticache",
+      "book_title": "Announcing distributed KV caching for self-hosted LLMs with Amazon ElastiCache",
+      "url": "https://aws.amazon.com/blogs/database/announcing-distributed-kv-caching-for-self-hosted-llms-with-amazon-elasticache/",
+      "status": 200,
+      "final_url": "https://aws.amazon.com/blogs/database/announcing-distributed-kv-caching-for-self-hosted-llms-with-amazon-elasticache/"
+    },
+    {
+      "chapter": "8.1",
+      "bibkey": "aiindex2026",
+      "book_title": "The AI Index 2026 Annual Report (Chapter 2: Technical Performance)",
+      "url": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf",
+      "status": 200,
+      "final_url": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf"
+    }
+  ],
+  "meta": {
+    "2601.04411": {
+      "title": "Rate or Fate? RLV$^\\varepsilon$R: Reinforcement Learning with Verifiable Noisy Rewards",
+      "published": "2026-01-07",
+      "authors": [
+        "Ali Rad",
+        "Khashayar Filom",
+        "Darioush Keivan",
+        "Peyman Mohajerin Esfahani",
+        "Ehsan Kamalinejad"
+      ]
+    },
+    "2602.22437": {
+      "title": "veScale-FSDP: Flexible and High-Performance FSDP at Scale",
+      "published": "2026-02-25",
+      "authors": [
+        "Zezhou Wang",
+        "Youjie Li",
+        "Zhiqi Lin",
+        "Jiacheng Yang",
+        "Cong Xie",
+        "Guanyu Feng",
+        "Zheng Zhong",
+        "Ziyue Huang",
+        "Hongyu Zhu",
+        "Zhi Zhang",
+        "Yanghua Peng",
+        "Xin Liu"
+      ]
+    },
+    "2608.03089": {
+      "title": "Scalable Frequency- and Length-Aware Subdocument Deduplication for Large Language Model Pretraining",
+      "published": "2026-08-04",
+      "authors": [
+        "Hai Wang",
+        "Chenhao Wang",
+        "Qifeng Cai",
+        "Yixiu Liu",
+        "Miao Peng",
+        "Nuo Chen",
+        "Yuanlin Tu",
+        "Chengcheng Xu",
+        "Feng Zhang"
+      ]
+    },
+    "2610.20456": {
+      "title": "The COUNT: Counting N-grams Unlocks Scaling on Host Memory and Training-Free Adaptation",
+      "published": "2026-10-14",
+      "authors": [
+        "Ian Magnusson",
+        "Noah A. Smith",
+        "Pang Wei Koh"
+      ]
+    },
+    "2611.24000": {
+      "title": "A Mechanistic Analysis of In-Context Learning and Out-of-Context Hallucination",
+      "published": "2026-11-18",
+      "authors": [
+        "Tianxiang Chen",
+        "Jingyuan Zhou",
+        "Guoyao Yang",
+        "Kaidi Yang"
+      ]
+    },
+    "2611.37952": {
+      "title": "Native Position Reindexing for Sparse Attention",
+      "published": "2026-11-27",
+      "authors": [
+        "Lei Zhu",
+        "Zexuan Qiu",
+        "Zhiwei Li",
+        "Zhongwei Wan",
+        "Tong Che",
+        "Huayang Li",
+        "Tian Liang",
+        "Hao Gu",
+        "Zhijiang Guo",
+        "Irwin King",
+        "Leo Liang"
+      ]
+    },
+    "2612.02061": {
+      "title": "Generative Curation Yields Bigger and Better Data for Pretraining LLMs",
+      "published": "2026-12-01",
+      "authors": [
+        "Michael J. Ryan",
+        "William Held",
+        "Suhas Kotha",
+        "Yejin Choi",
+        "Diyi Yang",
+        "Percy Liang"
+      ]
+    },
+    "2605.22981": {
+      "title": "Memorization Dynamics of Fill-in-the-Middle Pretraining",
+      "published": "2026-05-21",
+      "authors": [
+        "Tobias von Arx",
+        "Tanguy Dieudonné"
+      ]
+    },
+    "2607.25271": {
+      "title": "Bridging Compute- and Data-Optimal Pretraining",
+      "published": "2026-07-28",
+      "authors": [
+        "Tian Qin",
+        "Kimia Hamidieh",
+        "David Alvarez-Melis"
+      ]
+    },
+    "2610.42147": {
+      "title": "Latent Sparse Attention: Towards Subquadratic Ultra-Long Context Attention",
+      "published": "2026-10-30",
+      "authors": [
+        "Ales Kubicek",
+        "Andrea Caciolai",
+        "Liangzu Peng",
+        "Sukrit Sumant",
+        "Benjamin Hoover",
+        "Fraser Greenlee",
+        "Ruairidh M. Battleday",
+        "Radim Urban",
+        "Torsten Hoefler",
+        "James C. R. Whittington"
+      ]
+    },
+    "2610.21681": {
+      "title": "Data Strategies for Large Language Models: A Unified Perspective on the Training Lifecycle",
+      "published": "2026-10-15",
+      "authors": [
+        "Yuanjian Xu",
+        "Jianing Hao",
+        "Tianze Sun",
+        "Yongyao Duan",
+        "Sam Chen",
+        "Jinyi Han",
+        "Wanbo Zhang",
+        "Yuxuan Sun",
+        "Guang Zhang",
+        "Zhong Li"
+      ]
+    },
+    "2601.04301": {
+      "title": "Quantifying the Effect of Test Set Contamination on Generative Evaluations",
+      "published": "2026-01-07",
+      "authors": [
+        "Rylan Schaeffer",
+        "Joshua Kazdan",
+        "Baber Abbasi",
+        "Ken Ziyu Liu",
+        "Brando Miranda",
+        "Ahmed Ahmed",
+        "Fazl Berez",
+        "Abhay Puri",
+        "Stella Biderman",
+        "Niloofar Mireshghallah",
+        "Sanmi Koyejo"
+      ]
+    },
+    "2601.20276": {
+      "title": "Beyond the Needle's Illusion: Decoupled Evaluation of Evidence Access and Use under Semantic Interference at 326M-Token Scale",
+      "published": "2026-01-28",
+      "authors": [
+        "Tianwei Lin",
+        "Zuyi Zhou",
+        "Xinda Zhao",
+        "Chenke Wang",
+        "Xiaohong Li",
+        "Yu Chen",
+        "Chuanrui Hu",
+        "Jian Pei",
+        "Yafeng Deng"
+      ]
+    },
+    "2605.11689": {
+      "title": "Slicing and Dicing: Configuring Optimal Mixtures of Experts",
+      "published": "2026-05-12",
+      "authors": [
+        "Margaret Li",
+        "Sneha Kudugunta",
+        "Danielle Rothermel",
+        "Luke Zettlemoyer"
+      ]
+    },
+    "2603.10301": {
+      "title": "What do near-optimal learning rate schedules look like?",
+      "published": "2026-03-11",
+      "authors": [
+        "Hiroki Naganuma",
+        "Atish Agarwala",
+        "Priya Kasimbeg",
+        "George E. Dahl"
+      ]
+    },
+    "2606.27359": {
+      "title": "When are likely answers right? On Sequence Probability and Correctness in LLMs",
+      "published": "2026-06-25",
+      "authors": [
+        "Johannes Zenn",
+        "Jonas Geiping"
+      ]
+    },
+    "2611.23093": {
+      "title": "What's in a Tree ? Hierarchical $n$-gram models as controlled approximators of language",
+      "published": "2026-11-17",
+      "authors": [
+        "Aritra Das",
+        "Francesco Cagnetta",
+        "Darshil Doshi",
+        "Victor V. Albert",
+        "Maissam Barkeshli",
+        "Andrey Gromov"
+      ]
+    },
+    "2610.17202": {
+      "title": "MLAfication: Efficiently Enabling High-Fidelity MLA for Modern LLMs",
+      "published": "2026-10-12",
+      "authors": [
+        "Zile Wang",
+        "Zhide Xie",
+        "Tao Ji"
+      ]
+    },
+    "2612.04818": {
+      "title": "Hybrid-Recast: Converting Qwen3 to a GQA-Mamba2 Hybrid",
+      "published": "2026-12-03",
+      "authors": [
+        "Chaoquan Lin",
+        "Peixiang Tan",
+        "Yihua Yu",
+        "Meiqing Zhang"
+      ]
+    },
+    "2612.17604": {
+      "title": "Starved by Attention: Mitigating Silent Expert Death in Sparse MoEs via Transient Language-Modeling Auxiliary Loss",
+      "published": "2026-12-10",
+      "authors": [
+        "Hongye Jin",
+        "Linwei Li",
+        "Xiaotian Han",
+        "Xin Liu",
+        "Haoyang Wen",
+        "Sha Li",
+        "Chia-Yuan Chang",
+        "Qingyu Yin",
+        "Tuo Zhao",
+        "Binxuan Huang"
+      ]
+    },
+    "2612.34444": {
+      "title": "On the Long-Range Decay of RoPE Inner Products",
+      "published": "2026-12-21",
+      "authors": [
+        "Or Zilberman",
+        "Saharon Rosset"
+      ]
+    },
+    "2601.13260": {
+      "title": "Stop Taking Tokenizers for Granted: They Are Core Design Decisions in Large Language Models",
+      "published": "2026-01-19",
+      "authors": [
+        "Sawsan Alqahtani",
+        "Mir Tafseer Nayeem",
+        "Md Tahmid Rahman Laskar",
+        "Tasnim Mohiuddin",
+        "M Saiful Bari"
+      ]
+    },
+    "2605.17398": {
+      "title": "MiniGPT: Rebuilding GPT from First Principles",
+      "published": "2026-05-17",
+      "authors": [
+        "Jibin Joseph"
+      ]
+    },
+    "2607.15232": {
+      "title": "In-Place Tokenizer Expansion for Pre-trained LLMs",
+      "published": "2026-07-16",
+      "authors": [
+        "Jimmy T. H. Smith",
+        "Tarek Dakhran",
+        "Alberto Cabrera",
+        "Simon S. Lee",
+        "Paul Pak",
+        "Aditya Tadimeti",
+        "Tim Seyde",
+        "Maxime Labonne",
+        "Alexander Amini",
+        "Mathias Lechner"
+      ]
+    },
+    "2602.10408": {
+      "title": "Gated Normalization Removal and Scale Anchoring in Pre-Norm Transformers",
+      "published": "2026-02-11",
+      "authors": [
+        "Andrei Kanavalau",
+        "Carmen Amo Alonso",
+        "Sanjay Lall"
+      ]
+    },
+    "2609.25081": {
+      "title": "ufakzeka-1: Building and Evaluating a 151M-Parameter Turkish Language Model from Scratch",
+      "published": "2026-09-18",
+      "authors": [
+        "Sait Furkan Teke"
+      ]
+    },
+    "2611.11761": {
+      "title": "BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation",
+      "published": "2026-11-09",
+      "authors": [
+        "Payman Behnam",
+        "Debopam Sanyal",
+        "Pranav Ponnusamy",
+        "Kusum Meda Ravi",
+        "Pranav Sastry",
+        "Mani Chandana Bandaru",
+        "Alind Khare",
+        "Myungjin Lee",
+        "Alexey Tumanov"
+      ]
+    },
+    "2610.29348": {
+      "title": "Data Schedules and Learning Rate Schedules Should Be Designed Together",
+      "published": "2026-10-21",
+      "authors": [
+        "Haodong Wen",
+        "Kairong Luo",
+        "Tingkai Yan",
+        "Wenguang Chen",
+        "Kaifeng Lyu"
+      ]
+    },
+    "2611.32057": {
+      "title": "Generalized Tensor Parallelism: Powering Trillion-Parameter LLM Training at 10+ EFLOP/s",
+      "published": "2026-11-24",
+      "authors": [
+        "Shiqing Fan",
+        "Deepak Narayanan",
+        "Jimmy Zhang",
+        "Jiangfei Duan",
+        "Prajwal Singhania",
+        "Haoran Zhang",
+        "Wanying Wang",
+        "Philip Monk",
+        "Xuwen Chen",
+        "Liangyu Zhao",
+        "Jared Casper",
+        "Jun Yang",
+        "Mohammad Shoeybi",
+        "Bryan Catanzaro",
+        "Vijay Anand Korthikanti"
+      ]
+    },
+    "2610.38331": {
+      "title": "Multi-Token Prediction Done Right",
+      "published": "2026-10-28",
+      "authors": [
+        "Jayden Teoh"
+      ]
+    },
+    "2607.21005": {
+      "title": "Weight-Norm Criticality: A Mechanism for Loss Spikes Induced by the Normalization and Weight Decay",
+      "published": "2026-07-23",
+      "authors": [
+        "Xiaolong Li",
+        "Zhangchen Zhou",
+        "Zhi-Qin John Xu"
+      ]
+    },
+    "2612.13256": {
+      "title": "A Randomized Framework for Validating Benchmark Contamination Claims",
+      "published": "2026-12-08",
+      "authors": [
+        "Amine Lbath",
+        "Massih-Reza Amini"
+      ]
+    },
+    "2612.07395": {
+      "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+      "published": "2026-12-04",
+      "authors": [
+        "Xunhao Lai",
+        "Vito Zhang",
+        "Yufeng Yang",
+        "Weiqi Xu",
+        "Xiaoyu He",
+        "Xiaolong Li",
+        "Yanxi Wu",
+        "Haichao Zhu",
+        "Qingliang Zhang",
+        "Da Chen",
+        "Zihang Ma",
+        "Xingyi Han",
+        "Yulong Ao",
+        "Songquan Zhu",
+        "Jinkai Hu",
+        "Zhaowu Pan",
+        "Zekun Li",
+        "Jiayao Li",
+        "Ziyao Ren",
+        "Simin Xiong",
+        "Jingkai Zhou",
+        "Haohai Sun",
+        "Pengyu Zhao"
+      ]
+    },
+    "2604.01411": {
+      "title": "Test-Time Scaling Makes Overtraining Compute-Optimal",
+      "published": "2026-04-01",
+      "authors": [
+        "Nicholas Roberts",
+        "Sungjun Cho",
+        "Zhiqi Gao",
+        "Tzu-Heng Huang",
+        "Albert Wu",
+        "Gabriel Orlanski",
+        "Avi Trost",
+        "Kelly Buchanan",
+        "Aws Albarghouthi",
+        "Frederic Sala"
+      ]
+    },
+    "2604.00920": {
+      "title": "GPT-NL Public Corpus: A Permissively Licensed, Dutch-First Dataset for LLM Pre-training",
+      "published": "2026-04-01",
+      "authors": [
+        "Jesse van Oort",
+        "Frank Brinkkemper",
+        "Erik de Graaf",
+        "Bram Vanroy",
+        "Saskia Lensink"
+      ]
+    },
+    "2602.12413": {
+      "title": "Soft Contamination Means Benchmarks Test Shallow Generalization",
+      "published": "2026-02-12",
+      "authors": [
+        "Ari Spiesberger",
+        "Juan J. Vazquez",
+        "Nicky Pochinkov",
+        "Tomáš Gavenčiak",
+        "Peli Grietzer",
+        "Gavin Leech",
+        "Nandi Schoots"
+      ]
+    },
+    "2608.14797": {
+      "title": "Beyond Tokens: A Survey on Decoding Methods for Large Language and Vision-Language Models",
+      "published": "2026-08-14",
+      "authors": [
+        "Haoran Wang",
+        "Xiongxiao Xu",
+        "Philip S. Yu",
+        "Kai Shu"
+      ]
+    },
+    "2605.12969": {
+      "title": "Revisiting Reinforcement Learning with Verifiable Rewards from a Contrastive Perspective",
+      "published": "2026-05-13",
+      "authors": [
+        "Feng Zhang",
+        "Xinhong Ma",
+        "Ziqiang Dong",
+        "Xi Leng",
+        "Jianfei Zhao",
+        "Xin Sun",
+        "Yang Yang",
+        "Guanjun Jiang"
+      ]
+    },
+    "2611.12729": {
+      "title": "KiteNorm: Variance Regularisation for Stable and Scalable Post-LN Transformers",
+      "published": "2026-11-09",
+      "authors": [
+        "Leon A. Trochelmann",
+        "Sajad Movahedi",
+        "Shiwei Liu",
+        "Antonio Orvieto"
+      ]
+    },
+    "2612.38356": {
+      "title": "Atrium: Toward Oracle-Level KV Cache Management",
+      "published": "2026-12-23",
+      "authors": [
+        "Yangmin Li",
+        "Mingyuan Ma",
+        "Zheyu Fu",
+        "Yueying Li",
+        "Pantea Zardoshti",
+        "Balaram Buddharaju",
+        "Patrice Castonguay",
+        "Kaixi Matteo Chen",
+        "Pietro Cicotti",
+        "Kaunil Dhruv",
+        "Akhil Goel",
+        "Jacob Hinkle",
+        "Grace Ho",
+        "Peiheng Hu",
+        "Po-Han Huang",
+        "Chien-Chun Hung",
+        "Wonchan Lee",
+        "Kyle Liang",
+        "Julien Lin",
+        "Simeng Liu",
+        "Liqiang Lu",
+        "Ashwin Nanjappa",
+        "Zachary Patel",
+        "Rohith Reddy Rachala",
+        "Rajasi Saha",
+        "Alex Settle",
+        "Fan Shi",
+        "Iman Tabrizian",
+        "Jun Wan",
+        "Shu Wang",
+        "Xiao Wang",
+        "Yiqi Xue",
+        "Shu-Hao Yeh",
+        "Dongfeng Yu",
+        "Chulian Zhang",
+        "Guiju Zhang",
+        "Octi Zhang",
+        "Yanxin Zhang"
+      ]
+    },
+    "2606.21795": {
+      "title": "Discretizing Reward Models",
+      "published": "2026-06-19",
+      "authors": [
+        "Vijay Viswanathan",
+        "Shiqi Wang",
+        "Devamanyu Hazarika",
+        "Chirag Nagpal",
+        "Tongshuang Wu",
+        "Graham Neubig",
+        "Yuning Mao"
+      ]
+    },
+    "2604.21018": {
+      "title": "Adaptive Test-Time Compute Allocation with Evolving In-Context Demonstrations",
+      "published": "2026-04-22",
+      "authors": [
+        "Bowen Zuo",
+        "Dongruo Zhou",
+        "Yinglun Zhu"
+      ]
+    },
+    "2606.31087": {
+      "title": "When Reranking Hurts: Uncertainty-Based Gating for Few-Shot Reranking",
+      "published": "2026-06-30",
+      "authors": [
+        "Orian Dabod",
+        "Amir DN Cohen",
+        "Gabriel Stanovsky"
+      ]
+    },
+    "2609.03079": {
+      "title": "LeanStream: A Speculate-and-Refine Streaming Framework for Efficient on-Device LLM Inference",
+      "published": "2026-09-02",
+      "authors": [
+        "Renyuan Liu",
+        "Yuyang Leng",
+        "Kaiyan Liu",
+        "Yuzhou Zhong",
+        "Shaohan Hu",
+        " Chun-Fu",
+        " Chen",
+        "Peijun Zhao",
+        "Heechul Yun",
+        "Shuochao Yao"
+      ]
+    },
+    "2611.26514": {
+      "title": "Hybrid Retrieval for Government Scheme Search in English and Marathi",
+      "published": "2026-11-19",
+      "authors": [
+        "Aishwarya Gunjal",
+        "Kanchan Khemnar",
+        "Pawan Poojary",
+        "Pranav Kulkarni",
+        "Raviraj Joshi",
+        "Manish Khodaskar"
+      ]
+    },
+    "2601.11822": {
+      "title": "RAPID-Serve: Resource-efficient and Accelerated P/D Intra-GPU Disaggregation",
+      "published": "2026-01-16",
+      "authors": [
+        "Amna Masood",
+        "Pratishtha Gaur",
+        "Nuwan Jayasena"
+      ]
+    },
+    "2604.05467": {
+      "title": "CUE-R: Beyond the Final Answer in Retrieval-Augmented Generation",
+      "published": "2026-04-07",
+      "authors": [
+        "Siddharth Jain",
+        "Venkat Narayan Vedam"
+      ]
+    },
+    "2605.20744": {
+      "title": "Hack-Verifiable Environments: Towards Evaluating Reward Hacking at Scale",
+      "published": "2026-05-20",
+      "authors": [
+        "Amit Roth",
+        "Ankur Samanta",
+        "Matan Halevy",
+        "Yoav Levine",
+        "Yonathan Efroni"
+      ]
+    },
+    "2605.18822": {
+      "title": "Hybrid-LoRA: Bridging Full Fine-Tuning and Low-Rank Adaptation for Post-Training",
+      "published": "2026-05-12",
+      "authors": [
+        "Chengqian Zhang",
+        "Wei Zhu",
+        "Kyumin Lee"
+      ]
+    },
+    "2601.21839": {
+      "title": "Test-Time Compute Games",
+      "published": "2026-01-29",
+      "authors": [
+        "Ander Artola Velasco",
+        "Dimitrios Rontogiannis",
+        "Stratis Tsirtsis",
+        "Manuel Gomez-Rodriguez"
+      ]
+    },
+    "2612.17570": {
+      "title": "Evaluating Parallelism Strategies in LLM Inference via Performance Modeling and Benchmarking",
+      "published": "2026-12-10",
+      "authors": [
+        "Prajwal Singhania",
+        "Emir Gencer",
+        "Abhinav Bhatele"
+      ]
+    },
+    "2607.08690": {
+      "title": "A Practical Investigation of Training-free Relaxed Speculative Decoding",
+      "published": "2026-07-09",
+      "authors": [
+        "Guoxuan Xia",
+        "Luka Ribar",
+        "Paul Balanca"
+      ]
+    },
+    "2612.19709": {
+      "title": "Your KV Cache Quantizer Forgot to Subtract the Mean: Pre-RoPE Offset Removal with PRO-KV",
+      "published": "2026-12-12",
+      "authors": [
+        "Riyas Mohamed Wazir Mohamed",
+        "Yutong Gou",
+        "Jifan Shi",
+        "Cheng Long"
+      ]
+    },
+    "2612.26652": {
+      "title": "The Calibration Forward Is Part of the Artifact: Build Nondeterminism and Calibration-Execution Sensitivity in Weight-Only LLM Quantization",
+      "published": "2026-12-16",
+      "authors": [
+        "Chunyang Zhao"
+      ]
+    },
+    "2612.27311": {
+      "title": "EvoServe: Evolving LLM Inference Serving Systems through Recursive Self-Improvement",
+      "published": "2026-12-16",
+      "authors": [
+        "Daili Hua",
+        "Guoqing Jiang",
+        "Liwei Chen",
+        "Zhiheng Qin",
+        "Xuanping Li",
+        "Wentao Zhang"
+      ]
+    },
+    "2612.36450": {
+      "title": "SFFS: Sparse FlashAttention with FP8 Softmax",
+      "published": "2026-12-22",
+      "authors": [
+        "Hui Dong",
+        "Haowei Wen",
+        "Yanzhao Li",
+        "Zhiyuan Zhang",
+        "Mingen Zheng",
+        "Hui Wang"
+      ]
+    },
+    "2605.01280": {
+      "title": "Position: LLM Serving Needs Mathematical Optimization and Algorithmic Foundations, Not Just Heuristics",
+      "published": "2026-05-02",
+      "authors": [
+        "Zijie Zhou"
+      ]
+    },
+    "2604.08577": {
+      "title": "Distributionally Robust Token Optimization in RLHF",
+      "published": "2026-03-27",
+      "authors": [
+        "Yeping Jin",
+        "Jiaming Hu",
+        "Ioannis Ch. Paschalidis"
+      ]
+    },
+    "2603.26469": {
+      "title": "UNIFERENCE: A Discrete Event Simulation Framework for Developing Distributed AI Models",
+      "published": "2026-03-27",
+      "authors": [
+        "Doğaç Eldenk",
+        "Stephen Xia"
+      ]
+    },
+    "2604.14164": {
+      "title": "How to Fine-Tune a Reasoning Model? A Teacher-Student Cooperation Framework to Synthesize Student-Consistent SFT Data",
+      "published": "2026-03-23",
+      "authors": [
+        "Zixian Huang",
+        "Kaichen Yang",
+        "Xu Huang",
+        "Feiyang Hao",
+        "Qiming Ge",
+        "Bowen Li",
+        "He Du",
+        "Kai Chen",
+        "Qipeng Guo"
+      ]
+    },
+    "2607.08700": {
+      "title": "Do You Need a Frontier Model as a Citation Verifier? Benchmarking Rubric LLMs for Deep-Research Source Attribution",
+      "published": "2026-07-09",
+      "authors": [
+        "Ethan Leung",
+        "Elias Lumer",
+        "Corey Feld",
+        "Austin Huber",
+        "Vamse Kumar Subbiah",
+        "Kevin Paul"
+      ]
+    },
+    "2611.00464": {
+      "title": "Compression Technique Interactions in Small Language Models: A Factorial Ablation Study",
+      "published": "2026-10-30",
+      "authors": [
+        "Bhushit Nema",
+        "Siddharth Krishnamurthy",
+        "Anjali Kadiyala"
+      ]
+    },
+    "2611.02583": {
+      "title": "BasisKV: Value Latents for Communication and Key Routing",
+      "published": "2026-11-02",
+      "authors": [
+        "Lixun Zhang",
+        "Zishan Shao",
+        "Kangning Cui",
+        "Yu Liang",
+        "Fan Yang",
+        "Yiran Chen"
+      ]
+    },
+    "2610.00814": {
+      "title": "Training-Aware Target Coverage for Synthetic Data Selection",
+      "published": "2026-09-30",
+      "authors": [
+        "Yang Ba",
+        "Michelle V. Mancenido",
+        "Rong Pan"
+      ]
+    },
+    "2611.11232": {
+      "title": "TLRS-DPO: Token-Level Risk Scoring for Better Direct Preference Optimization",
+      "published": "2026-11-08",
+      "authors": [
+        "Suxin Ji",
+        "Hungtao Wan"
+      ]
+    },
+    "2610.33969": {
+      "title": "\"High-Quality\" Data for Early-Stage Instruction Tuning: An Empirical Study of Data Quality Metrics",
+      "published": "2026-10-25",
+      "authors": [
+        "Vladimir Necula",
+        "David Gvadzabia",
+        "Sofia Serrano"
+      ]
+    },
+    "2611.02766": {
+      "title": "EffComp: Efficient Prompt Compression via Hybrid Reinforcement & Supervised Learning",
+      "published": "2026-11-02",
+      "authors": [
+        "Romtham Tungsununtham",
+        "Piyawat Lertvittayakumjorn",
+        "Atiwong Suchato",
+        "Peerapon Vateekul"
+      ]
+    },
+    "2602.16719": {
+      "title": "GPU-Accelerated Algorithms for Graph Vector Search: Taxonomy, Empirical Study, and Research Directions",
+      "published": "2026-02-10",
+      "authors": [
+        "Yaowen Liu",
+        "Xuejia Chen",
+        "Anxin Tian",
+        "Haoyang Li",
+        "Qinbin Li",
+        "Xin Zhang",
+        "Alexander Zhou",
+        "Chen Jason Zhang",
+        "Qing Li",
+        "Lei Chen"
+      ]
+    },
+    "2603.02631": {
+      "title": "Cross-Family Speculative Prefill: Training-Free Long-Context Compression with Small Draft Models",
+      "published": "2026-03-03",
+      "authors": [
+        "Shubhangi Upasani",
+        "Ravi Shanker Raju",
+        "Bo Li",
+        "Mengmeng Ji",
+        "John Long",
+        "Chen Wu",
+        "Urmish Thakker",
+        "Guangtao Wang"
+      ]
+    },
+    "2603.03251": {
+      "title": "Speculative Speculative Decoding",
+      "published": "2026-03-03",
+      "authors": [
+        "Tanishq Kumar",
+        "Tri Dao",
+        "Avner May"
+      ]
+    },
+    "2612.26201": {
+      "title": "A Roofline Analysis of Communication in Distributed LLM Inference",
+      "published": "2026-12-16",
+      "authors": [
+        "Quanfeng Lv",
+        "He Kong",
+        "Kefan Ruan",
+        "Kai Ma",
+        "Jingguo Ge",
+        "Bowei Dai"
+      ]
+    },
+    "2612.01982": {
+      "title": "Evaluating Sparse, Dense, and Hybrid Retrieval-Augmented Generation for Sinhala Question Answering",
+      "published": "2026-12-01",
+      "authors": [
+        "Aneegha Thithiesha Mahabaduge",
+        "Nisansa de Silva"
+      ]
+    },
+    "2607.08057": {
+      "title": "Towards Efficient Large Language Model Serving: A Survey on System-Aware KV Cache Optimization",
+      "published": "2026-07-09",
+      "authors": [
+        "Jiantong Jiang",
+        "Peiyu Yang",
+        "Rui Zhang",
+        "Feng Liu"
+      ]
+    },
+    "2601.09361": {
+      "title": "GeoRA: Geometry-Aware Low-Rank Adaptation for RLVR",
+      "published": "2026-01-14",
+      "authors": [
+        "Jiaying Zhang",
+        "Lei Shi",
+        "Jiguo Li",
+        "Jun Xu",
+        "Jiuchong Gao",
+        "Jinghua Hao",
+        "Renqing He"
+      ]
+    },
+    "2606.23001": {
+      "title": "EnerInfer: Energy-Aware On-Device LLM Inference",
+      "published": "2026-06-22",
+      "authors": [
+        "Bohua Zou",
+        "Nian Liu",
+        "Binqi Sun",
+        "Matteo Mascherin",
+        "Debayan Roy",
+        "Yutao Liu",
+        "Yu Peng",
+        "Ning Jia",
+        "Haibo Chen"
+      ]
+    },
+    "2609.02273": {
+      "title": "CoMerge: Conflict-Driven Preference Optimization for Multi-Task Model Merging",
+      "published": "2026-09-02",
+      "authors": [
+        "Mingjie Zheng",
+        "Zihao Chen",
+        "Wenqing Chen",
+        "Weile Yuan",
+        "Zhixuan Chu",
+        "Jianxing Yu",
+        "Zibin Zheng"
+      ]
+    },
+    "2603.07084": {
+      "title": "Countdown-Code: A Testbed for Studying The Emergence and Generalization of Reward Hacking in RLVR",
+      "published": "2026-03-07",
+      "authors": [
+        "Muhammad Khalifa",
+        "Zohaib Khan",
+        "Omer Tafveez",
+        "Hao Peng",
+        "Lu Wang"
+      ]
+    },
+    "2607.03248": {
+      "title": "Unbiased Alignment for Large Language Models with Noisy Preferences",
+      "published": "2026-07-03",
+      "authors": [
+        "Jialiang Wang",
+        "Xianming Liu",
+        "Xiong Zhou",
+        "Hui Liu",
+        "Haoliang Li"
+      ]
+    },
+    "2605.19049": {
+      "title": "KVBuffer: IO-aware Serving for Linear Attention",
+      "published": "2026-05-18",
+      "authors": [
+        "Longwei Zou",
+        "Lin Zhong"
+      ]
+    },
+    "2611.22234": {
+      "title": "The Fragility of Reasoning-Importance Attribution for Pruning Language Models",
+      "published": "2026-11-17",
+      "authors": [
+        "Himanshu Mishra"
+      ]
+    },
+    "2605.07984": {
+      "title": "Where's the Plan? Locating Latent Planning in Language Models with Lightweight Mechanistic Interventions",
+      "published": "2026-05-08",
+      "authors": [
+        "Nicole Ma",
+        "Nick Rui"
+      ]
+    },
+    "2606.25410": {
+      "title": "DFMU: Data-Frugal Machine Unlearning",
+      "published": "2026-06-24",
+      "authors": [
+        "Sajith U",
+        "Prateek Keserwani"
+      ]
+    },
+    "2510.21314": {
+      "title": "A Convergence Analysis of Adaptive Optimizers under Floating-point Quantization",
+      "published": "2025-10-24",
+      "authors": [
+        "Xuan Tang",
+        "Jichu Li",
+        "Difan Zou"
+      ]
+    },
+    "2605.05682": {
+      "title": "PersonaTeaming: Supporting Persona-Driven Red-Teaming for Generative AI",
+      "published": "2026-05-07",
+      "authors": [
+        "Wesley Hanwen Deng",
+        "Mingxi Yan",
+        "Sunnie S. Y. Kim",
+        "Akshita Jha",
+        "Lauren Wilcox",
+        "Kenneth Holstein",
+        "Motahhare Eslami",
+        "Leon A. Gatys"
+      ]
+    },
+    "2607.25297": {
+      "title": "Hybrid Analysis for Secure MCP Tool Use in LLM Agents",
+      "published": "2026-07-28",
+      "authors": [
+        "Ping He",
+        "Yuexiang Xie",
+        "Yaliang Li",
+        "Shouling Ji"
+      ]
+    },
+    "2611.33725": {
+      "title": "VTK-Bench: A Diagnostic Benchmark for Distinguishing Language Priors and Text Modal Bias in Visual Language Models",
+      "published": "2026-11-25",
+      "authors": [
+        "Yao Lu",
+        "Yuhang Zheng",
+        "Yaxin Gao",
+        "Zhe Tang",
+        "Zhaowei Zhu",
+        "Jiaheng Wei",
+        "Yunhao Wang",
+        "Shanqing Yu",
+        "Qi Xuan"
+      ]
+    },
+    "2611.13186": {
+      "title": "Prediction-Powered LLM Ranking with Adaptively Collected Human Feedback",
+      "published": "2026-11-09",
+      "authors": [
+        "Gabriel Sargent",
+        "Will Wei Sun",
+        "Zhengwu Zhang",
+        "Yufeng Liu"
+      ]
+    },
+    "2511.05480": {
+      "title": "On Flow Matching KL Divergence",
+      "published": "2025-11-07",
+      "authors": [
+        "Maojiang Su",
+        "Jerry Yao-Chieh Hu",
+        "Sophia Pi",
+        "Han Liu"
+      ]
+    },
+    "2601.13518": {
+      "title": "AgenticRed: Evolving Agentic Systems for Red-Teaming",
+      "published": "2026-01-20",
+      "authors": [
+        "Jiayi Yuan",
+        "Jonathan Nöther",
+        "Natasha Jaques",
+        "Goran Radanović"
+      ]
+    },
+    "2608.03782": {
+      "title": "KnowHal: A Knowledge-Driven Benchmark for Comprehensive Multimodal Hallucination Evaluation",
+      "published": "2026-08-04",
+      "authors": [
+        "Ruihan Li",
+        "Jiyang Tan",
+        "Kailin Jiang",
+        "Huining Li",
+        "Hengyang Lu",
+        "Yu Huang",
+        "Qian Li",
+        "Yuntao Du"
+      ]
+    },
+    "2608.10758": {
+      "title": "Where To Look? : Causal Tracing of Vision Encoders in VLM",
+      "published": "2026-08-11",
+      "authors": [
+        "Naren Kumar S",
+        "Tirth Bhatt",
+        "Mayank Singh"
+      ]
+    },
+    "2610.04961": {
+      "title": "Building LLM Agent Systems the Deep Learning Way: From Modular Design to Architecture Search",
+      "published": "2026-10-04",
+      "authors": [
+        "Tao Feng",
+        "Pengrui Han",
+        "Zhongjie Dai",
+        "Jiaxuan You"
+      ]
+    },
+    "2611.11861": {
+      "title": "Scaling Adaptive Prompt Injection Attacks with Agent Swarms",
+      "published": "2026-11-09",
+      "authors": [
+        "Alexey Kurakin",
+        "Vishal Karande",
+        "Alex Bie",
+        "Chongyang Shi",
+        "Shuang Song",
+        "Saeed Mahloujifar",
+        "Abdullatif Köksal",
+        "Jamie Hayes",
+        "Juliette Pluto",
+        "Yinghao Sun",
+        "Kamalika Chaudhuri"
+      ]
+    },
+    "2606.19704": {
+      "title": "Beyond Static Leaderboards: Predictive Validity for the Evaluation of LLM Agents",
+      "published": "2026-06-18",
+      "authors": [
+        "Dhaval C. Patel",
+        "Kaoutar El Maghraoui",
+        "Shuxin Lin",
+        "Yusheng Li",
+        "Tianjun Feng",
+        "Chun-Yi Tsai",
+        "Yihan Sun",
+        "Wei Alexander Xin",
+        "Akshat Bhandari",
+        "Tanisha Rathod",
+        "Aaron Fan",
+        "Sanskruti Vijay Shejwal",
+        "Tomas Pasiecznik",
+        "Sagar Chethan Kumar",
+        "Tanmay Agarwal",
+        "Rohith Kanathur",
+        "Sam Colman",
+        "Amaan Sheikh",
+        "Dev Bahl",
+        "Ann Li",
+        "Krish Veera",
+        "Alimurtaza Mustafa Merchant",
+        "Shambhawi Baswaraj Bhure",
+        "Sajal Kumar Goyla",
+        "Chengrui Li",
+        "Kirthana Natarajan",
+        "Rui Li",
+        "Thomas Ajai",
+        "Rujing Li",
+        "Vivek G. Iyer",
+        "Sanjaii Vijayakumar",
+        "Yitong Bai",
+        "Ayal Yakobe",
+        "Darief Maes",
+        "Yassine Jebbouri",
+        "Tianyang Xu",
+        "Thai Quoc On",
+        "Vera Mazeeva",
+        "Winston Li",
+        "Yuval Shemla",
+        "Yeshitha Bhuvanesh",
+        "Rushin Bhatt",
+        "Siddharth Chethan Gowda",
+        "Alisha Vinod",
+        "Caroline Cahill",
+        "Shriya Aishani Rachakonda",
+        "Yunfeng Chen",
+        "Aryaman Agrawal",
+        "Aman Upganlawar",
+        "Mao Le Jonathan Ang",
+        "Yubin Sally Go",
+        "Madhav Rajkondawar",
+        "Yang-Jung Chen",
+        "Trisha Maturi",
+        "Ananya Kapoor",
+        "Andrew Li",
+        "Shrey Arora",
+        "Mana Abbaszadeh",
+        "Shen Li",
+        "Charles Xu",
+        "Byeolah Kwon"
+      ]
+    },
+    "2612.12103": {
+      "title": "Severity, Tests, Confidence Intervals, and Power Intervals",
+      "published": "2026-12-07",
+      "authors": [
+        "Jose D. Perezgonzalez"
+      ]
+    },
+    "2611.31237": {
+      "title": "Let Vision-Language Models Generate Images through Their Representations",
+      "published": "2026-11-23",
+      "authors": [
+        "JB Kim",
+        "Byungwoo Jeon",
+        "Kyungmin Lee",
+        "Hyeonmo Kang",
+        "Cheonbok Park",
+        "Shinyoung Joo",
+        "Jinwoo Shin",
+        "Jeonghoon Kim"
+      ]
+    },
+    "2606.09800": {
+      "title": "FASE: Fast Adaptive Semantic Entropy for Code Quality",
+      "published": "2026-06-08",
+      "authors": [
+        "Shizhe Lin",
+        "Ladan Tahvildari"
+      ]
+    },
+    "2511.07843": {
+      "title": "DP-AdamW: Investigating Decoupled Weight Decay and Bias Correction in Private Deep Learning",
+      "published": "2025-11-11",
+      "authors": [
+        "Jay Chooi",
+        "Kevin Cong",
+        "Russell Li",
+        "Lillian Sun"
+      ]
+    },
+    "2606.26422": {
+      "title": "Estimating Uncertainty in Classifier Performance with Applications to Large Language Models and Nested Data",
+      "published": "2026-06-24",
+      "authors": [
+        "Kylie Anglin"
+      ]
+    },
+    "2608.28411": {
+      "title": "LongPIBench: A Long-Context Benchmark for Prompt Injection",
+      "published": "2026-08-28",
+      "authors": [
+        "Yupei Liu",
+        "Yuqi Jia",
+        "Neil Zhenqiang Gong",
+        "Jinyuan Jia"
+      ]
+    },
+    "2609.38764": {
+      "title": "Lasting Effects of Abstract Pretraining Beyond Perplexity",
+      "published": "2026-09-30",
+      "authors": [
+        "Zachary Shinnick",
+        "Hemanth Saratchandran",
+        "Damien Teney",
+        "Anton van den Hengel"
+      ]
+    },
+    "2610.12851": {
+      "title": "Universal Bounds for Self-Normalized Kullback-Leibler Estimation",
+      "published": "2026-10-09",
+      "authors": [
+        "Buu Phan",
+        "Lester Mackey",
+        "David Alvarez-Melis"
+      ]
+    },
+    "2604.02182": {
+      "title": "ViT-Explainer: An Interactive Walkthrough of the Vision Transformer Pipeline",
+      "published": "2026-04-02",
+      "authors": [
+        "Juan Manuel Hernandez",
+        "Mariana Fernandez-Espinosa",
+        "Denis Parra",
+        "Diego Gomez-Zara"
+      ]
+    },
+    "2611.12042": {
+      "title": "Four-Step Text-Bearing Image Generation via Distillation with Local Response Regularization and Teacher-Guided Training",
+      "published": "2026-11-09",
+      "authors": [
+        "Kairui Wen",
+        "Sheng Ye",
+        "Yong-Jin Liu"
+      ]
+    },
+    "2604.27883": {
+      "title": "Decoupled Descent: Exact Test Error Tracking Via Approximate Message Passing",
+      "published": "2026-04-30",
+      "authors": [
+        "Max Lovig"
+      ]
+    },
+    "2602.19241": {
+      "title": "Scaling Laws for Precision in High-Dimensional Linear Regression",
+      "published": "2026-02-22",
+      "authors": [
+        "Dechen Zhang",
+        "Xuan Tang",
+        "Yingyu Liang",
+        "Difan Zou"
+      ]
+    },
+    "2605.16386": {
+      "title": "Auditing Multimodal LLM Raters: Central Tendency Bias in Clinical Ordinal Scoring",
+      "published": "2026-05-11",
+      "authors": [
+        "Jiaqing Zhang",
+        "Sandeep Elluri",
+        "Bhanu Cherukuvada",
+        "Yonah Joffe",
+        "Jessica Sena",
+        "Miguel Contreras",
+        "Scott Siegel",
+        "Subhash Nerella",
+        "Catherine Price",
+        "Parisa Rashidi"
+      ]
+    },
+    "2605.31324": {
+      "title": "Inconsistency-Aware Minimization: Improving Generalization with Unlabeled Data",
+      "published": "2026-05-29",
+      "authors": [
+        "Hee-Sung Kim",
+        "Hyeonseong Kim",
+        "Sungyoon Lee"
+      ]
+    },
+    "2606.02220": {
+      "title": "SiamCTC: Learning Speech Representations through Monotonic Temporal Alignment",
+      "published": "2026-06-01",
+      "authors": [
+        "SooHwan Eom",
+        "Mark Hasegawa-Johnson",
+        "Chang D. Yoo"
+      ]
+    },
+    "2605.31183": {
+      "title": "Steering LLMs? Actually, Sparse Autoencoders can outperform simple baselines",
+      "published": "2026-05-29",
+      "authors": [
+        "Mikkel Godsk Jørgensen",
+        "Lars Kai Hansen"
+      ]
+    },
+    "2610.36458": {
+      "title": "A Simple Presentation of Robust Membership Inference Attacks",
+      "published": "2026-10-27",
+      "authors": [
+        "Renaud Gaucher",
+        "Ephraim Linder",
+        "Adam Smith",
+        "Jonathan Ullman",
+        "Lydia Zakynthinou"
+      ]
+    },
+    "2610.40109": {
+      "title": "Coupled Guidance for Flow Matching",
+      "published": "2026-10-29",
+      "authors": [
+        "Mateo Clémente",
+        "Léo Maxime Brunswic",
+        "Rui Heng Yang",
+        "Amir Rasouli"
+      ]
+    },
+    "2508.04105": {
+      "title": "Towards Transparent AI Grading: Semantic Entropy as a Signal for Human-AI Disagreement",
+      "published": "2025-08-06",
+      "authors": [
+        "Karrtik Iyer",
+        "Manikandan Ravikiran",
+        "Prasanna Pendse",
+        "Shayan Mohanty"
+      ]
+    },
+    "2601.09954": {
+      "title": "The Spatial Blindspot of Vision-Language Models",
+      "published": "2026-01-15",
+      "authors": [
+        "Nahid Alam",
+        "Leema Krishna Murali",
+        "Siddhant Bharadwaj",
+        "Patrick Liu",
+        "Timothy Chung",
+        "Drishti Sharma",
+        "Akshata A",
+        "Kranthi Kiran",
+        "Wesley Tam",
+        "Bala Krishna S Vegesna"
+      ]
+    },
+    "2602.10934": {
+      "title": "MOSS-Audio-Tokenizer: Scaling Audio Tokenizers for Future Audio Foundation Models",
+      "published": "2026-02-11",
+      "authors": [
+        "Yitian Gong",
+        "Kuangwei Chen",
+        "Zhaoye Fei",
+        "Xiaogui Yang",
+        "Ke Chen",
+        "Yang Wang",
+        "Kexin Huang",
+        "Mingshu Chen",
+        "Ruixiao Li",
+        "Qingyuan Cheng",
+        "Shimin Li",
+        "Xipeng Qiu"
+      ]
+    },
+    "2606.03746": {
+      "title": "Qwen-Image-Flash: Rethinking the Training Recipe for Few-Step Distillation",
+      "published": "2026-06-02",
+      "authors": [
+        "Tianhe Wu",
+        "Zikai Zhou",
+        "Kun Yan",
+        "Kaiyuan Gao",
+        "Lihan Jiang",
+        "Jiahao Li",
+        "Jie Zhang",
+        "Ningyuan Tang",
+        "Shengming Yin",
+        "Xiaoyue Chen",
+        "Xiao Xu",
+        "Yilei Chen",
+        "Yuxiang Chen",
+        "Yan Shu",
+        "Yixian Xu",
+        "Yanran Zhang",
+        "Zihao Liu",
+        "Zhendong Wang",
+        "Zekai Zhang",
+        "Deqing Li",
+        "Liang Peng",
+        "Yi Wang",
+        "Zeke Xie",
+        "Jingren Zhou",
+        "Bo Zheng",
+        "Chenfei Wu"
+      ]
+    },
+    "2611.11526": {
+      "title": "A Stability Analysis of AdamW: Unstable Equilibria and Non-Convergence",
+      "published": "2026-11-08",
+      "authors": [
+        "Baiyu Su",
+        "Lizhang Chen",
+        "Qiang Liu"
+      ]
+    },
+    "2605.27946": {
+      "title": "Is Backpropagation Optimal? When Synthetic Gradients Improve Sample Efficiency",
+      "published": "2026-05-27",
+      "authors": [
+        "Yibo Jacky Zhang",
+        "Zeyu Tang",
+        "Sanmi Koyejo"
+      ]
+    },
+    "2608.08961": {
+      "title": "Gradient Under Microscope: Benchmarking Resource Utilization of Memory-Efficient Gradient Computation Methods",
+      "published": "2026-08-09",
+      "authors": [
+        "Sarthak Mahapatra",
+        "Zihan Zhou",
+        "Khatoon Khedri",
+        "Mehdi Hosseinzadeh",
+        "Reza Rawassizadeh"
+      ]
+    },
+    "2609.37315": {
+      "title": "Do Agent Benchmarks Do What They Say? An Executable-Contract Audit of Tool-Using Agent Environments",
+      "published": "2026-09-29",
+      "authors": [
+        "Rohith Reddy Bellibatlu",
+        "Zichong Wang",
+        "Anyu Pan",
+        "Wenbin Zhang"
+      ]
+    },
+    "2509.23292": {
+      "title": "Learning How to Use Tools, Not Just When: Pattern-Aware Tool-Integrated Reasoning",
+      "published": "2025-09-27",
+      "authors": [
+        "Ningning Xu",
+        "Yuxuan Jiang",
+        "Shubhashis Roy Dipta",
+        "Hengyuan Zhang"
+      ]
+    },
+    "2605.14240": {
+      "title": "Paraphrasing Attack Resilience of Various AI-Generated Text Detection Methods",
+      "published": "2026-05-14",
+      "authors": [
+        "Andrii Shportko",
+        "Inessa Verbitsky"
+      ]
+    },
+    "2607.06401": {
+      "title": "A Definition and Roadmap for World Models",
+      "published": "2026-07-07",
+      "authors": [
+        "Xinyuan Chen",
+        "Haoyu Guo",
+        "Shi Guo",
+        "Bingqi Jiang",
+        "Chunhua Shen",
+        "Xing Shen",
+        "Tianfan Xue",
+        "Yufei Xue",
+        "Mulin Yu",
+        "Weinan Zhang",
+        "Bin Zhao",
+        "Bowen Zhou",
+        "Ming Zhou"
+      ]
+    },
+    "2602.16733": {
+      "title": "Scaling Reproducibility: An AI-Assisted Workflow for Large-Scale Replication and Reanalysis",
+      "published": "2026-02-17",
+      "authors": [
+        "Yiqing Xu",
+        "Leo Yang Yang"
+      ]
+    },
+    "2609.09865": {
+      "title": "Keep Evaluation Fair: Detecting Data Leakage in Code Generation Benchmarks via Membership Inference Attacks",
+      "published": "2026-09-09",
+      "authors": [
+        "Dongdong Zhao",
+        "Jian Chen",
+        "Guancheng Lin",
+        "Jianwen Xiang",
+        "Jacky Wai Keung",
+        "Xiao Yu"
+      ]
+    },
+    "2510.19492": {
+      "title": "Machine Text Detectors are Membership Inference Attacks",
+      "published": "2025-10-22",
+      "authors": [
+        "Ryuto Koike",
+        "Liam Dugan",
+        "Masahiro Kaneko",
+        "Chris Callison-Burch",
+        "Naoaki Okazaki"
+      ]
+    },
+    "2606.16974": {
+      "title": "The Shift Toward Open and Reproducible AI Research",
+      "published": "2026-06-15",
+      "authors": [
+        "Kevin L Coakley",
+        "Thijs Snelleman",
+        "Holger Hoos",
+        "Odd Erik Gundersen"
+      ]
+    },
+    "2611.09048": {
+      "title": "LeanDojo-v2: A Comprehensive Library for AI-Assisted Theorem Proving in Lean",
+      "published": "2026-11-06",
+      "authors": [
+        "Ryan Hsiang",
+        "William Adkisson",
+        "Robert Joseph George",
+        "Anima Anandkumar"
+      ]
+    },
+    "2604.27723": {
+      "title": "Optimized Deferral for Imbalanced Settings",
+      "published": "2026-04-30",
+      "authors": [
+        "Corinna Cortes",
+        "Anqi Mao",
+        "Mehryar Mohri",
+        "Yutao Zhong"
+      ]
+    },
+    "2602.21189": {
+      "title": "Prompt Interference in LLM Post-Training: Why Pass@k Optimization Can Degrade Pass@1",
+      "published": "2026-02-24",
+      "authors": [
+        "Anas Barakat",
+        "Souradip Chakraborty",
+        "Khushbu Pahwa",
+        "Amrit Singh Bedi"
+      ]
+    },
+    "2612.19729": {
+      "title": "Resource-Bounded Adaptive AI for Fraud Detection: Prevalence-Aware Retraining under Delayed Supervision",
+      "published": "2026-12-12",
+      "authors": [
+        "Balaji Kothandaraman"
+      ]
+    }
+  }
+}

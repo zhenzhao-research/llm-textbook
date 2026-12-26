@@ -1,0 +1,45 @@
+{
+    "name": "Evelyn Carter",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Physics Research Intern",
+            "organization": "Quantum Innovations Laboratory",
+            "job_duties": "Assisted senior researchers in conducting experiments related to quantum entanglement and photon measurement. Analyzed experimental data using Python and MATLAB, contributing to the refinement of data collection techniques. Prepared laboratory equipment and ensured compliance with safety protocols during high-voltage tests. Collaborated with a multidisciplinary team to design simulations of quantum phenomena. Presented findings at weekly group meetings, receiving constructive feedback for further improvements."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Physics Teaching Assistant Intern",
+            "organization": "University of Northbridge Department of Physics",
+            "job_duties": "Supported undergraduate physics courses by assisting professors during lectures and laboratory sessions. Provided one-on-one tutoring for students struggling with classical mechanics and electromagnetism concepts. Helped develop problem sets and graded assignments, ensuring fair assessment and timely feedback. Organized review workshops before exams, improving student performance through targeted practice sessions. Facilitated group discussions on recent developments in physics, fostering engagement among students."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Physics",
+            "institution": "University of Northbridge",
+            "main_courses": [
+                "Quantum Mechanics",
+                "Classical Mechanics",
+                "Electromagnetism",
+                "Statistical Physics",
+                "Solid State Physics",
+                "Computational Physics"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Data Analysis",
+        "Experimental Design",
+        "Scientific Communication",
+        "Python Programming",
+        "MATLAB",
+        "Team Collaboration",
+        "Laboratory Safety Protocols"
+    ]
+}

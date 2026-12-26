@@ -1,0 +1,150 @@
+{
+  "chapter": "2.1",
+  "lab": "profile",
+  "seed": 42,
+  "config": {
+    "n_docs": 2000,
+    "domain_fractions": {
+      "story": 0.4,
+      "code": 0.25,
+      "dialogue": 0.2,
+      "encyclopedia": 0.15
+    },
+    "zh_every": 12,
+    "profile_token": "profile_tokens regex",
+    "figure_bins": 24
+  },
+  "metrics": {
+    "n_docs": 2000,
+    "token_total": 124454,
+    "token_definition": "regex word/number/CJK-char/punctuation token (profile_tokens)",
+    "len_min": 54,
+    "len_p25": 57.0,
+    "len_p50": 60.0,
+    "len_p75": 68.0,
+    "len_max": 106,
+    "len_mean": 62.227,
+    "domain_share": {
+      "story": 0.36493,
+      "code": 0.238072,
+      "dialogue": 0.234062,
+      "encyclopedia": 0.162936
+    },
+    "domain_doc_share": {
+      "story": 0.4,
+      "code": 0.25,
+      "dialogue": 0.2,
+      "encyclopedia": 0.15
+    },
+    "domain_token_counts": {
+      "story": 45417,
+      "code": 29629,
+      "dialogue": 29130,
+      "encyclopedia": 20278
+    },
+    "domain_doc_counts": {
+      "story": 800,
+      "code": 500,
+      "dialogue": 400,
+      "encyclopedia": 300
+    },
+    "lang_share": {
+      "en": 0.943875,
+      "zh": 0.056125
+    },
+    "lang_doc_share": {
+      "en": 0.9545,
+      "zh": 0.0455
+    },
+    "lang_source": "explicit record labels if present, otherwise detect_lang(text)",
+    "quality_flags": {
+      "empty_docs": 0,
+      "too_short_lt5_tokens": 0,
+      "too_short_rate": 0.0
+    },
+    "domain_token_minus_doc_share": {
+      "story": -0.03507,
+      "code": -0.011928,
+      "dialogue": 0.034062,
+      "encyclopedia": 0.012936
+    },
+    "lang_check": {
+      "n_docs": 2000,
+      "by_docs": {
+        "en": 0.9545,
+        "zh": 0.0455
+      },
+      "by_tokens": {
+        "en": 0.9438748453243769,
+        "zh": 0.05612515467562312
+      }
+    },
+    "data_card": {
+      "name": "llmbook synthetic 4-domain corpus v1",
+      "created_for": "2.1 profiling lab; teaching-only synthetic text",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "domains": [
+        "story",
+        "code",
+        "dialogue",
+        "encyclopedia"
+      ],
+      "license_note": "generated in-repo; no third-party text or personal data",
+      "snapshot_version": "seed=42,n_docs=2000",
+      "known_limits": "template-generated; token shares are controlled and not web-like"
+    },
+    "boundary_note": "合成模板语料仅用于演示画像口径；token 按词/中文单字/标点计，不是真实 BPE tokenizer；领域与语言占比不可外推到网页语料。"
+  },
+  "assertions": [
+    {
+      "name": "corpus_size_and_tokens",
+      "expected": "n_docs==2000 and token_total>0",
+      "actual": [
+        2000,
+        124454
+      ],
+      "passed": true
+    },
+    {
+      "name": "shares_sum_to_one",
+      "expected": "domain_share and lang_share each sum to 1 within 1e-5",
+      "actual": [
+        1.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "name": "length_quantiles_ordered",
+      "expected": "len_p25 < len_p50 < len_p75",
+      "actual": [
+        57.0,
+        60.0,
+        68.0
+      ],
+      "passed": true
+    },
+    {
+      "name": "doc_share_differs_from_token_share",
+      "expected": "max |token_share - doc_share| > 0.02",
+      "actual": 0.03507,
+      "passed": true
+    },
+    {
+      "name": "language_check_consistent",
+      "expected": "explicit lang doc share matches detect_lang within 0.02; zh share in (0.01,0.2)",
+      "actual": [
+        0.0455,
+        0.0455
+      ],
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.3506497529999706,
+  "figures": [
+    "plots/v02_ch01_profile.svg"
+  ]
+}

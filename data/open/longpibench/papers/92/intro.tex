@@ -1,0 +1,24 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have rapidly advanced the capabilities of natural language processing, powering a wide range of applications from conversational agents to scientific assistants. Their impressive performance is largely attributed to extensive pretraining and subsequent alignment with human values and preferences, often operationalized through reinforcement learning from human feedback (RLHF)~\cite{ouyang2022training, bai2022training}. Alignment typically seeks to optimize for desirable properties such as helpfulness, harmlessness, and truthfulness, aiming to produce outputs that are useful, safe, and factually accurate. However, the process of aligning LLMs is fraught with complex trade-offs among these objectives: maximizing one may inadvertently compromise another~\cite{askell2021general}. For example, increasing helpfulness can sometimes lead to less conservative responses that risk being harmful or inaccurate.
+
+Current alignment methods generally treat objectives as static or aggregate them into a single reward signal~\cite{ziegler2019fine, stiennon2020learning}, thereby limiting the model's ability to adapt to context-specific requirements. In real-world deployments, however, situational constraints may necessitate different balances among helpfulness, harmlessness, and truthfulness. A medical assistant may need to prioritize harmlessness and truthfulness over helpfulness when discussing sensitive topics, whereas a creative writing assistant might emphasize helpfulness in generating engaging content. The inability of existing approaches to dynamically control these trade-offs restricts the flexibility and robustness of LLM applications.
+
+Recent work has begun to explore more nuanced forms of reward modeling and multi-objective optimization~\cite{lu2022quark, schick2023toolformer}, but practical frameworks for controllable alignment remain underdeveloped. There is a lack of systematic benchmarks for evaluating controllable alignment and limited analysis on how adjusting objective weights impacts downstream performance. This gap hinders both principled research into multi-objective alignment and the deployment of adaptable LLMs in safety-critical domains.
+
+To address these challenges, we propose \textbf{Controllable LLM Alignment via Multi-Objective Reward Modeling}, a novel framework that enables dynamic balancing among multiple alignment objectives. Our approach introduces a reward shaping mechanism that allows users or downstream systems to specify situational constraints by tuning the relative importance of helpfulness, harmlessness, and truthfulness during inference or fine-tuning. By leveraging multi-objective optimization techniques within the reward modeling process, our method empowers LLMs to flexibly adapt their behavior according to contextual demands.
+
+At the core of our framework is a modular reward modeling architecture capable of evaluating model outputs against distinct objectives. We design algorithms for aggregating these signals in a controllable manner, enabling explicit trade-off navigation without compromising overall quality. To facilitate rigorous evaluation and foster future research in this area, we also introduce a benchmark dataset designed specifically for controllable alignment scenarios, encompassing diverse contexts with varying objective requirements.
+
+In summary, our work aims to fill a critical gap in the field by providing both methodological advances and empirical resources for controllable LLM alignment. Our key contributions are:
+
+\begin{itemize}
+    \item \textbf{A Controllable Alignment Framework:} We propose a novel multi-objective reward modeling framework that enables dynamic adjustment of helpfulness, harmlessness, and truthfulness objectives for LLMs.
+    \item \textbf{Reward Shaping Algorithms:} We develop principled algorithms for reward aggregation and shaping that allow flexible tuning of output behavior according to situational constraints.
+    \item \textbf{Benchmark Dataset for Controllable Alignment:} We introduce a comprehensive benchmark tailored for evaluating controllable alignment across diverse contexts and objective configurations.
+    \item \textbf{Empirical Analysis of Trade-offs:} We provide detailed analyses of the trade-offs between helpfulness, harmlessness, and truthfulness under different control settings, offering insights into practical implications for LLM deployment.
+    \item \textbf{Open Resources for Reproducibility:} All code, models, and benchmark data will be made publicly available to support reproducible research and further advancement in controllable LLM alignment.
+\end{itemize}
+
+Through these contributions, we aim to advance both the theoretical foundations and practical tools necessary for deploying aligned language models in dynamic real-world environments.

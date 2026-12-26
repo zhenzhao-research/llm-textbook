@@ -1,0 +1,1084 @@
+{
+  "lab": "b49_compression_pilot",
+  "seed": 49,
+  "n_anchors": 1,
+  "chapters": [
+    "3.5"
+  ],
+  "probes": {
+    "nema2026compression": {
+      "anchor_id": "nema2026compression",
+      "chapter": "3.5",
+      "short": "Compression Technique Interactions in Small Language Models: A Factorial Ablation Study",
+      "title": "Small-model compression factorial slice on SmolLM2-135M (CPU)",
+      "provenance": {
+        "model_id": "HuggingFaceTB/SmolLM2-135M",
+        "model_revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+        "model_license": "Apache-2.0",
+        "model_dir": "~/models/smollm2-135m",
+        "model_files_sha256": {
+          "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+          "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+          "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+        },
+        "model_params": 134515008,
+        "model_config": {
+          "num_hidden_layers": 30,
+          "hidden_size": 576,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "vocab_size": 49152,
+          "tie_word_embeddings": true
+        },
+        "linear_stats": {
+          "linear_weight_numel": 106168320,
+          "linear_out_channels": 155520,
+          "nf4_block_count": 1658880,
+          "linear_zero_numel": 0,
+          "linear_zero_fraction": 0.0
+        },
+        "nominal_weight_mb": {
+          "bf16_linear_weights_mb": 212.337,
+          "int8_per_channel_linear_weights_mb": 106.79,
+          "nf4_b64_linear_weights_mb": 59.72,
+          "dense_fp32_torch_tensor_mb": 424.673,
+          "nominal_linear_weights_mb": 212.337
+        },
+        "data": {
+          "path": "data/open/wikitext2/train_first8000_raw.txt",
+          "license": "CC BY-SA 3.0",
+          "sha256": "4d71c04cf575d8d837fe71fcb4d3e3d07934ac851f75dd94752e6fe114889f5b",
+          "lines_kept": 3777,
+          "train_lines": 3021,
+          "test_lines": 756,
+          "filter": "len(line.strip()) >= 40",
+          "split": "first 80% train / last 20% test",
+          "train_tokens": 430156,
+          "test_tokens": 105258,
+          "train_blocks": 24,
+          "eval_blocks": 16,
+          "seq_len": 128,
+          "train_tokens_used": 3072,
+          "eval_tokens_used": 2048,
+          "tokenization": "per-line tokenization + EOS id 0 between lines; no extra bos"
+        }
+      },
+      "configs": {
+        "baseline_fp32": {
+          "name": "baseline_fp32",
+          "ops": [],
+          "lora": null,
+          "apply_details": [],
+          "prune_threshold_detail": null,
+          "ppl": 24.071732,
+          "mean_nll": 3.181038,
+          "per_block_loss": [
+            2.407304,
+            3.354836,
+            3.292333,
+            3.255277,
+            3.404196,
+            2.662679,
+            3.565754,
+            3.680883,
+            3.028672,
+            3.227473,
+            2.762011,
+            3.13421,
+            3.150026,
+            2.956291,
+            3.692449,
+            3.322217
+          ],
+          "zero_fraction": 0.0,
+          "linear_zero_numel": 0,
+          "nominal_weight_mb": {
+            "bf16_linear_weights_mb": 212.337,
+            "int8_per_channel_linear_weights_mb": 106.79,
+            "nf4_b64_linear_weights_mb": 59.72,
+            "dense_fp32_torch_tensor_mb": 424.673,
+            "nominal_linear_weights_mb": 212.337
+          },
+          "eval_seconds": 5.456,
+          "runtime_sec": 5.524,
+          "lora_applied": false,
+          "delta_ppl_vs_base": 0.0,
+          "delta_pct_vs_base": 0.0
+        },
+        "int8_per_channel": {
+          "name": "int8_per_channel",
+          "ops": [
+            "int8_channel"
+          ],
+          "lora": null,
+          "apply_details": [
+            {
+              "op": "int8_channel",
+              "detail": "per-output-channel symmetric weight-only fake quant"
+            }
+          ],
+          "prune_threshold_detail": null,
+          "ppl": 24.531915,
+          "mean_nll": 3.199975,
+          "per_block_loss": [
+            2.460269,
+            3.363371,
+            3.306542,
+            3.276564,
+            3.432809,
+            2.682875,
+            3.579007,
+            3.665756,
+            3.044451,
+            3.252773,
+            2.775855,
+            3.160438,
+            3.156364,
+            2.951234,
+            3.736812,
+            3.35448
+          ],
+          "zero_fraction": 0.012355,
+          "linear_zero_numel": 1311725,
+          "nominal_weight_mb": {
+            "bf16_linear_weights_mb": 212.337,
+            "int8_per_channel_linear_weights_mb": 106.79,
+            "nf4_b64_linear_weights_mb": 59.72,
+            "dense_fp32_torch_tensor_mb": 424.673,
+            "nominal_linear_weights_mb": 106.79
+          },
+          "eval_seconds": 5.406,
+          "runtime_sec": 6.383,
+          "lora_applied": false,
+          "delta_ppl_vs_base": 0.460183,
+          "delta_pct_vs_base": 1.912
+        },
+        "int8_dynamic_cpu": {
+          "name": "int8_dynamic_cpu",
+          "ops": [
+            "int8_dynamic"
+          ],
+          "lora": null,
+          "apply_details": [
+            {
+              "op": "int8_dynamic",
+              "detail": "PyTorch CPU dynamic INT8 per-tensor incl. activation quant"
+            }
+          ],
+          "prune_threshold_detail": null,
+          "ppl": 74.935214,
+          "mean_nll": 4.316624,
+          "per_block_loss": [
+            3.317662,
+            4.460163,
+            4.448672,
+            4.322891,
+            4.563947,
+            3.928104,
+            4.796233,
+            4.632385,
+            3.719984,
+            4.630243,
+            3.789604,
+            4.293761,
+            4.424574,
+            4.308825,
+            5.111485,
+            4.317448
+          ],
+          "zero_fraction": null,
+          "linear_zero_numel": null,
+          "nominal_weight_mb": {
+            "bf16_linear_weights_mb": 212.337,
+            "int8_per_channel_linear_weights_mb": 106.79,
+            "nf4_b64_linear_weights_mb": 59.72,
+            "dense_fp32_torch_tensor_mb": 424.673,
+            "nominal_linear_weights_mb": 106.79
+          },
+          "eval_seconds": 2.727,
+          "runtime_sec": 4.815,
+          "lora_applied": false,
+          "delta_ppl_vs_base": 50.863482,
+          "delta_pct_vs_base": 211.3
+        },
+        "prune25_l1": {
+          "name": "prune25_l1",
+          "ops": [
+            "prune25_l1"
+          ],
+          "lora": null,
+          "apply_details": [
+            {
+              "op": "prune25_l1",
+              "detail": "global L1 unstructured 25% prune; |w| threshold=0.0544434"
+            }
+          ],
+          "prune_threshold_detail": "global L1 unstructured 25% prune; |w| threshold=0.0544434",
+          "ppl": 40.443347,
+          "mean_nll": 3.699902,
+          "per_block_loss": [
+            2.861314,
+            3.921209,
+            3.821728,
+            3.917468,
+            3.850058,
+            3.19644,
+            4.099329,
+            4.108367,
+            3.339379,
+            3.771122,
+            3.181348,
+            3.590847,
+            3.943658,
+            3.514383,
+            4.257378,
+            3.824405
+          ],
+          "zero_fraction": 0.250612,
+          "linear_zero_numel": 26607084,
+          "nominal_weight_mb": {
+            "bf16_linear_weights_mb": 212.337,
+            "int8_per_channel_linear_weights_mb": 106.79,
+            "nf4_b64_linear_weights_mb": 59.72,
+            "dense_fp32_torch_tensor_mb": 424.673,
+            "nominal_linear_weights_mb": 212.337
+          },
+          "eval_seconds": 4.07,
+          "runtime_sec": 10.739,
+          "lora_applied": false,
+          "delta_ppl_vs_base": 16.371615,
+          "delta_pct_vs_base": 68.012
+        },
+        "nf4_b64": {
+          "name": "nf4_b64",
+          "ops": [
+            "nf4_b64"
+          ],
+          "lora": null,
+          "apply_details": [
+            {
+              "op": "nf4_b64",
+              "detail": "blockwise NF4 codebook fake quant, block=64, absmax fp32"
+            }
+          ],
+          "prune_threshold_detail": null,
+          "ppl": 32.415054,
+          "mean_nll": 3.478623,
+          "per_block_loss": [
+            2.595557,
+            3.653064,
+            3.570282,
+            3.638479,
+            3.569945,
+            2.967258,
+            3.84493,
+            3.934775,
+            3.345751,
+            3.575379,
+            3.034311,
+            3.329593,
+            3.439702,
+            3.35384,
+            4.106476,
+            3.698625
+          ],
+          "zero_fraction": 0.096055,
+          "linear_zero_numel": 10197997,
+          "nominal_weight_mb": {
+            "bf16_linear_weights_mb": 212.337,
+            "int8_per_channel_linear_weights_mb": 106.79,
+            "nf4_b64_linear_weights_mb": 59.72,
+            "dense_fp32_torch_tensor_mb": 424.673,
+            "nominal_linear_weights_mb": 59.72
+          },
+          "eval_seconds": 4.132,
+          "runtime_sec": 5.364,
+          "lora_applied": false,
+          "delta_ppl_vs_base": 8.343322,
+          "delta_pct_vs_base": 34.66
+        },
+        "nf4_then_prune25": {
+          "name": "nf4_then_prune25",
+          "ops": [
+            "nf4_b64",
+            "prune25_l1"
+          ],
+          "lora": null,
+          "apply_details": [
+            {
+              "op": "nf4_b64",
+              "detail": "blockwise NF4 codebook fake quant, block=64, absmax fp32"
+            },
+            {
+              "op": "prune25_l1",
+              "detail": "global L1 unstructured 25% prune; |w| threshold=0.051927"
+            }
+          ],
+          "prune_threshold_detail": "global L1 unstructured 25% prune; |w| threshold=0.051927",
+          "ppl": 54.253751,
+          "mean_nll": 3.993672,
+          "per_block_loss": [
+            3.212349,
+            4.05595,
+            4.098487,
+            4.223592,
+            4.123615,
+            3.479151,
+            4.402041,
+            4.222841,
+            3.652299,
+            4.254931,
+            3.452858,
+            3.834627,
+            4.165987,
+            3.845583,
+            4.592439,
+            4.282003
+          ],
+          "zero_fraction": 0.250614,
+          "linear_zero_numel": 26607273,
+          "nominal_weight_mb": {
+            "bf16_linear_weights_mb": 212.337,
+            "int8_per_channel_linear_weights_mb": 106.79,
+            "nf4_b64_linear_weights_mb": 59.72,
+            "dense_fp32_torch_tensor_mb": 424.673,
+            "nominal_linear_weights_mb": 59.72
+          },
+          "eval_seconds": 4.084,
+          "runtime_sec": 11.654,
+          "lora_applied": false,
+          "delta_ppl_vs_base": 30.182019,
+          "delta_pct_vs_base": 125.384
+        },
+        "prune25_then_nf4": {
+          "name": "prune25_then_nf4",
+          "ops": [
+            "prune25_l1",
+            "nf4_b64"
+          ],
+          "lora": null,
+          "apply_details": [
+            {
+              "op": "prune25_l1",
+              "detail": "global L1 unstructured 25% prune; |w| threshold=0.0544434"
+            },
+            {
+              "op": "nf4_b64",
+              "detail": "blockwise NF4 codebook fake quant, block=64, absmax fp32"
+            }
+          ],
+          "prune_threshold_detail": "global L1 unstructured 25% prune; |w| threshold=0.0544434",
+          "ppl": 55.537993,
+          "mean_nll": 4.017067,
+          "per_block_loss": [
+            3.136232,
+            4.105763,
+            4.071004,
+            4.269315,
+            4.097478,
+            3.497224,
+            4.380865,
+            4.456049,
+            3.603896,
+            4.329822,
+            3.500466,
+            3.768566,
+            4.25418,
+            3.897558,
+            4.698391,
+            4.206267
+          ],
+          "zero_fraction": 0.250757,
+          "linear_zero_numel": 26622499,
+          "nominal_weight_mb": {
+            "bf16_linear_weights_mb": 212.337,
+            "int8_per_channel_linear_weights_mb": 106.79,
+            "nf4_b64_linear_weights_mb": 59.72,
+            "dense_fp32_torch_tensor_mb": 424.673,
+            "nominal_linear_weights_mb": 59.72
+          },
+          "eval_seconds": 4.266,
+          "runtime_sec": 10.871,
+          "lora_applied": false,
+          "delta_ppl_vs_base": 31.466261,
+          "delta_pct_vs_base": 130.719
+        },
+        "int8_channel_then_prune25": {
+          "name": "int8_channel_then_prune25",
+          "ops": [
+            "int8_channel",
+            "prune25_l1"
+          ],
+          "lora": null,
+          "apply_details": [
+            {
+              "op": "int8_channel",
+              "detail": "per-output-channel symmetric weight-only fake quant"
+            },
+            {
+              "op": "prune25_l1",
+              "detail": "global L1 unstructured 25% prune; |w| threshold=0.0544414"
+            }
+          ],
+          "prune_threshold_detail": "global L1 unstructured 25% prune; |w| threshold=0.0544414",
+          "ppl": 40.541544,
+          "mean_nll": 3.702327,
+          "per_block_loss": [
+            2.859227,
+            3.899019,
+            3.838022,
+            3.923565,
+            3.856596,
+            3.204378,
+            4.099113,
+            4.08133,
+            3.314634,
+            3.776708,
+            3.184846,
+            3.621253,
+            3.95189,
+            3.538421,
+            4.26518,
+            3.823056
+          ],
+          "zero_fraction": 0.250119,
+          "linear_zero_numel": 26554756,
+          "nominal_weight_mb": {
+            "bf16_linear_weights_mb": 212.337,
+            "int8_per_channel_linear_weights_mb": 106.79,
+            "nf4_b64_linear_weights_mb": 59.72,
+            "dense_fp32_torch_tensor_mb": 424.673,
+            "nominal_linear_weights_mb": 106.79
+          },
+          "eval_seconds": 4.231,
+          "runtime_sec": 10.211,
+          "lora_applied": false,
+          "delta_ppl_vs_base": 16.469812,
+          "delta_pct_vs_base": 68.42
+        },
+        "prune25_then_int8_channel": {
+          "name": "prune25_then_int8_channel",
+          "ops": [
+            "prune25_l1",
+            "int8_channel"
+          ],
+          "lora": null,
+          "apply_details": [
+            {
+              "op": "prune25_l1",
+              "detail": "global L1 unstructured 25% prune; |w| threshold=0.0544434"
+            },
+            {
+              "op": "int8_channel",
+              "detail": "per-output-channel symmetric weight-only fake quant"
+            }
+          ],
+          "prune_threshold_detail": "global L1 unstructured 25% prune; |w| threshold=0.0544434",
+          "ppl": 40.389251,
+          "mean_nll": 3.698564,
+          "per_block_loss": [
+            2.867733,
+            3.908225,
+            3.816859,
+            3.916066,
+            3.848183,
+            3.178349,
+            4.097056,
+            4.09853,
+            3.347602,
+            3.766186,
+            3.17998,
+            3.598218,
+            3.958463,
+            3.510553,
+            4.261916,
+            3.8231
+          ],
+          "zero_fraction": 0.250612,
+          "linear_zero_numel": 26607084,
+          "nominal_weight_mb": {
+            "bf16_linear_weights_mb": 212.337,
+            "int8_per_channel_linear_weights_mb": 106.79,
+            "nf4_b64_linear_weights_mb": 59.72,
+            "dense_fp32_torch_tensor_mb": 424.673,
+            "nominal_linear_weights_mb": 106.79
+          },
+          "eval_seconds": 4.235,
+          "runtime_sec": 10.086,
+          "lora_applied": false,
+          "delta_ppl_vs_base": 16.317519,
+          "delta_pct_vs_base": 67.787
+        },
+        "lora_only_fp32": {
+          "name": "lora_only_fp32",
+          "ops": [],
+          "lora": {
+            "r": 8,
+            "alpha": 16,
+            "target_modules": [
+              "q_proj",
+              "k_proj",
+              "v_proj",
+              "o_proj",
+              "gate_proj",
+              "up_proj",
+              "down_proj"
+            ],
+            "steps": 6,
+            "batch": 4,
+            "seq_len": 128,
+            "lr": 0.0003,
+            "seed": 49,
+            "trainable_params": 2442240,
+            "adapter_fp32_mb": 9.769,
+            "train_losses": [
+              3.905586,
+              3.974714,
+              4.162233,
+              3.879656,
+              3.83708,
+              3.622518
+            ],
+            "final_train_loss": 3.622518
+          },
+          "apply_details": [],
+          "prune_threshold_detail": null,
+          "ppl": 23.285013,
+          "mean_nll": 3.14781,
+          "per_block_loss": [
+            2.410039,
+            3.277021,
+            3.270712,
+            3.207587,
+            3.367798,
+            2.642855,
+            3.516684,
+            3.618523,
+            3.013121,
+            3.192236,
+            2.74462,
+            3.104185,
+            3.118268,
+            2.939644,
+            3.631494,
+            3.310172
+          ],
+          "zero_fraction": 0.0,
+          "linear_zero_numel": 0,
+          "nominal_weight_mb": {
+            "bf16_linear_weights_mb": 212.337,
+            "int8_per_channel_linear_weights_mb": 106.79,
+            "nf4_b64_linear_weights_mb": 59.72,
+            "dense_fp32_torch_tensor_mb": 424.673,
+            "nominal_linear_weights_mb": 212.337
+          },
+          "eval_seconds": 5.163,
+          "runtime_sec": 23.033,
+          "lora_applied": true,
+          "delta_ppl_vs_base": -0.786719,
+          "delta_pct_vs_base": -3.268
+        },
+        "prune25_then_lora": {
+          "name": "prune25_then_lora",
+          "ops": [
+            "prune25_l1"
+          ],
+          "lora": {
+            "r": 8,
+            "alpha": 16,
+            "target_modules": [
+              "q_proj",
+              "k_proj",
+              "v_proj",
+              "o_proj",
+              "gate_proj",
+              "up_proj",
+              "down_proj"
+            ],
+            "steps": 6,
+            "batch": 4,
+            "seq_len": 128,
+            "lr": 0.0003,
+            "seed": 49,
+            "trainable_params": 2442240,
+            "adapter_fp32_mb": 9.769,
+            "train_losses": [
+              4.375589,
+              4.418514,
+              4.485415,
+              4.358014,
+              4.328858,
+              4.016712
+            ],
+            "final_train_loss": 4.016712
+          },
+          "apply_details": [
+            {
+              "op": "prune25_l1",
+              "detail": "global L1 unstructured 25% prune; |w| threshold=0.0544434"
+            }
+          ],
+          "prune_threshold_detail": "global L1 unstructured 25% prune; |w| threshold=0.0544434",
+          "ppl": 36.706345,
+          "mean_nll": 3.60295,
+          "per_block_loss": [
+            2.803021,
+            3.816715,
+            3.751363,
+            3.817122,
+            3.733694,
+            3.092392,
+            3.993877,
+            3.999276,
+            3.277064,
+            3.659795,
+            3.119969,
+            3.507133,
+            3.832145,
+            3.396008,
+            4.116396,
+            3.731224
+          ],
+          "zero_fraction": 0.250612,
+          "linear_zero_numel": 26607084,
+          "nominal_weight_mb": {
+            "bf16_linear_weights_mb": 212.337,
+            "int8_per_channel_linear_weights_mb": 106.79,
+            "nf4_b64_linear_weights_mb": 59.72,
+            "dense_fp32_torch_tensor_mb": 424.673,
+            "nominal_linear_weights_mb": 212.337
+          },
+          "eval_seconds": 5.078,
+          "runtime_sec": 26.206,
+          "lora_applied": true,
+          "delta_ppl_vs_base": 12.634613,
+          "delta_pct_vs_base": 52.487
+        },
+        "nf4_then_lora": {
+          "name": "nf4_then_lora",
+          "ops": [
+            "nf4_b64"
+          ],
+          "lora": {
+            "r": 8,
+            "alpha": 16,
+            "target_modules": [
+              "q_proj",
+              "k_proj",
+              "v_proj",
+              "o_proj",
+              "gate_proj",
+              "up_proj",
+              "down_proj"
+            ],
+            "steps": 6,
+            "batch": 4,
+            "seq_len": 128,
+            "lr": 0.0003,
+            "seed": 49,
+            "trainable_params": 2442240,
+            "adapter_fp32_mb": 9.769,
+            "train_losses": [
+              4.208684,
+              4.167025,
+              4.382582,
+              4.145866,
+              3.972487,
+              3.848045
+            ],
+            "final_train_loss": 3.848045
+          },
+          "apply_details": [
+            {
+              "op": "nf4_b64",
+              "detail": "blockwise NF4 codebook fake quant, block=64, absmax fp32"
+            }
+          ],
+          "prune_threshold_detail": null,
+          "ppl": 30.568777,
+          "mean_nll": 3.419979,
+          "per_block_loss": [
+            2.573828,
+            3.561923,
+            3.517663,
+            3.56295,
+            3.510599,
+            2.912243,
+            3.772161,
+            3.860124,
+            3.31339,
+            3.492332,
+            2.994497,
+            3.295594,
+            3.389662,
+            3.295377,
+            4.014945,
+            3.652378
+          ],
+          "zero_fraction": 0.096055,
+          "linear_zero_numel": 10197997,
+          "nominal_weight_mb": {
+            "bf16_linear_weights_mb": 212.337,
+            "int8_per_channel_linear_weights_mb": 106.79,
+            "nf4_b64_linear_weights_mb": 59.72,
+            "dense_fp32_torch_tensor_mb": 424.673,
+            "nominal_linear_weights_mb": 59.72
+          },
+          "eval_seconds": 5.137,
+          "runtime_sec": 21.301,
+          "lora_applied": true,
+          "delta_ppl_vs_base": 6.497045,
+          "delta_pct_vs_base": 26.99
+        },
+        "nf4_then_prune25_then_lora": {
+          "name": "nf4_then_prune25_then_lora",
+          "ops": [
+            "nf4_b64",
+            "prune25_l1"
+          ],
+          "lora": {
+            "r": 8,
+            "alpha": 16,
+            "target_modules": [
+              "q_proj",
+              "k_proj",
+              "v_proj",
+              "o_proj",
+              "gate_proj",
+              "up_proj",
+              "down_proj"
+            ],
+            "steps": 6,
+            "batch": 4,
+            "seq_len": 128,
+            "lr": 0.0003,
+            "seed": 49,
+            "trainable_params": 2442240,
+            "adapter_fp32_mb": 9.769,
+            "train_losses": [
+              4.737774,
+              4.643252,
+              4.819516,
+              4.600213,
+              4.479611,
+              4.214452
+            ],
+            "final_train_loss": 4.214452
+          },
+          "apply_details": [
+            {
+              "op": "nf4_b64",
+              "detail": "blockwise NF4 codebook fake quant, block=64, absmax fp32"
+            },
+            {
+              "op": "prune25_l1",
+              "detail": "global L1 unstructured 25% prune; |w| threshold=0.051927"
+            }
+          ],
+          "prune_threshold_detail": "global L1 unstructured 25% prune; |w| threshold=0.051927",
+          "ppl": 46.21618,
+          "mean_nll": 3.83333,
+          "per_block_loss": [
+            3.085384,
+            3.906894,
+            3.974511,
+            4.039225,
+            3.939964,
+            3.303176,
+            4.236625,
+            4.078735,
+            3.538789,
+            4.047814,
+            3.334436,
+            3.689038,
+            4.00284,
+            3.667243,
+            4.394305,
+            4.094302
+          ],
+          "zero_fraction": 0.250614,
+          "linear_zero_numel": 26607273,
+          "nominal_weight_mb": {
+            "bf16_linear_weights_mb": 212.337,
+            "int8_per_channel_linear_weights_mb": 106.79,
+            "nf4_b64_linear_weights_mb": 59.72,
+            "dense_fp32_torch_tensor_mb": 424.673,
+            "nominal_linear_weights_mb": 59.72
+          },
+          "eval_seconds": 5.192,
+          "runtime_sec": 27.621,
+          "lora_applied": true,
+          "delta_ppl_vs_base": 22.144448,
+          "delta_pct_vs_base": 91.994
+        },
+        "prune25_then_nf4_then_lora": {
+          "name": "prune25_then_nf4_then_lora",
+          "ops": [
+            "prune25_l1",
+            "nf4_b64"
+          ],
+          "lora": {
+            "r": 8,
+            "alpha": 16,
+            "target_modules": [
+              "q_proj",
+              "k_proj",
+              "v_proj",
+              "o_proj",
+              "gate_proj",
+              "up_proj",
+              "down_proj"
+            ],
+            "steps": 6,
+            "batch": 4,
+            "seq_len": 128,
+            "lr": 0.0003,
+            "seed": 49,
+            "trainable_params": 2442240,
+            "adapter_fp32_mb": 9.769,
+            "train_losses": [
+              4.696437,
+              4.648324,
+              4.817475,
+              4.613937,
+              4.537421,
+              4.210385
+            ],
+            "final_train_loss": 4.210385
+          },
+          "apply_details": [
+            {
+              "op": "prune25_l1",
+              "detail": "global L1 unstructured 25% prune; |w| threshold=0.0544434"
+            },
+            {
+              "op": "nf4_b64",
+              "detail": "blockwise NF4 codebook fake quant, block=64, absmax fp32"
+            }
+          ],
+          "prune_threshold_detail": "global L1 unstructured 25% prune; |w| threshold=0.0544434",
+          "ppl": 47.164757,
+          "mean_nll": 3.853647,
+          "per_block_loss": [
+            3.006794,
+            3.933815,
+            3.954399,
+            4.095253,
+            3.919815,
+            3.324193,
+            4.212658,
+            4.260895,
+            3.488417,
+            4.12444,
+            3.374588,
+            3.637566,
+            4.088727,
+            3.712003,
+            4.491721,
+            4.033066
+          ],
+          "zero_fraction": 0.250757,
+          "linear_zero_numel": 26622499,
+          "nominal_weight_mb": {
+            "bf16_linear_weights_mb": 212.337,
+            "int8_per_channel_linear_weights_mb": 106.79,
+            "nf4_b64_linear_weights_mb": 59.72,
+            "dense_fp32_torch_tensor_mb": 424.673,
+            "nominal_linear_weights_mb": 59.72
+          },
+          "eval_seconds": 5.41,
+          "runtime_sec": 28.682,
+          "lora_applied": true,
+          "delta_ppl_vs_base": 23.093025,
+          "delta_pct_vs_base": 95.934
+        }
+      },
+      "derived": {
+        "baseline_ppl": 24.071732,
+        "order_nf4_prune": {
+          "nf4_then_prune25": 54.253751,
+          "prune25_then_nf4": 55.537993,
+          "abs_diff": 1.284242,
+          "rel_diff_pct": 2.312
+        },
+        "order_int8_prune": {
+          "int8_channel_then_prune25": 40.541544,
+          "prune25_then_int8_channel": 40.389251,
+          "abs_diff": 0.152293
+        },
+        "lora_only_gain_pct": 3.268,
+        "lora_controls": {
+          "prune25_then_lora": {
+            "compressed_base": "prune25_l1",
+            "ppl_compressed_base": 40.443347,
+            "ppl_compressed_plus_lora": 36.706345,
+            "ppl_reduction_vs_base": 3.737002,
+            "ppl_reduction_pct_vs_base": 9.24,
+            "gap_vs_lora_only_ppl": 13.421332,
+            "gap_vs_lora_only_pct": 57.639,
+            "still_above_fp32_baseline": true
+          },
+          "nf4_then_lora": {
+            "compressed_base": "nf4_b64",
+            "ppl_compressed_base": 32.415054,
+            "ppl_compressed_plus_lora": 30.568777,
+            "ppl_reduction_vs_base": 1.846277,
+            "ppl_reduction_pct_vs_base": 5.696,
+            "gap_vs_lora_only_ppl": 7.283764,
+            "gap_vs_lora_only_pct": 31.281,
+            "still_above_fp32_baseline": true
+          },
+          "nf4_then_prune25_then_lora": {
+            "compressed_base": "nf4_then_prune25",
+            "ppl_compressed_base": 54.253751,
+            "ppl_compressed_plus_lora": 46.21618,
+            "ppl_reduction_vs_base": 8.037571,
+            "ppl_reduction_pct_vs_base": 14.815,
+            "gap_vs_lora_only_ppl": 22.931167,
+            "gap_vs_lora_only_pct": 98.48,
+            "still_above_fp32_baseline": true
+          },
+          "prune25_then_nf4_then_lora": {
+            "compressed_base": "prune25_then_nf4",
+            "ppl_compressed_base": 55.537993,
+            "ppl_compressed_plus_lora": 47.164757,
+            "ppl_reduction_vs_base": 8.373236,
+            "ppl_reduction_pct_vs_base": 15.077,
+            "gap_vs_lora_only_ppl": 23.879744,
+            "gap_vs_lora_only_pct": 102.554,
+            "still_above_fp32_baseline": true
+          }
+        }
+      },
+      "assertions": [
+        {
+          "name": "model_and_data_provenance",
+          "passed": true,
+          "detail": {
+            "model_params": 134515008,
+            "lines": [
+              3021,
+              756
+            ],
+            "tokens": [
+              430156,
+              105258
+            ],
+            "linear_weight_numel": 106168320,
+            "linear_zero_fraction": 0.0
+          }
+        },
+        {
+          "name": "baseline_ppl_sanity",
+          "passed": true,
+          "detail": {
+            "baseline_ppl": 24.071732,
+            "expected_band": [
+              15.0,
+              30.0
+            ]
+          }
+        },
+        {
+          "name": "int8_per_channel_near_lossless_relative_to_nf4_and_prune",
+          "passed": true,
+          "detail": {
+            "int8_per_channel_delta_pct": 1.912,
+            "int8_dynamic_delta_pct": 211.3,
+            "nf4_delta_pct": 34.66,
+            "prune25_delta_pct": 68.012
+          }
+        },
+        {
+          "name": "nf4_plus_prune_materially_worse_and_order_sensitive",
+          "passed": true,
+          "detail": {
+            "nf4_then_prune25": 54.253751,
+            "prune25_then_nf4": 55.537993,
+            "nf4": 32.415054,
+            "prune25": 40.443347,
+            "order_abs_diff": 1.284242,
+            "order_rel_diff_pct": 2.312
+          }
+        },
+        {
+          "name": "int8_plus_prune_stays_close_to_prune_alone",
+          "passed": true,
+          "detail": {
+            "prune25": 40.443347,
+            "int8_then_prune25": 40.541544,
+            "prune25_then_int8": 40.389251,
+            "order_abs_diff": 0.152293
+          }
+        },
+        {
+          "name": "lora_only_is_a_modest_control",
+          "passed": true,
+          "detail": {
+            "lora_only_ppl": 23.285013,
+            "lora_only_gain_pct": 3.268,
+            "lora_only_trainable_params": 2442240
+          }
+        },
+        {
+          "name": "lora_recovery_improves_compressed_but_residual_gap_persists",
+          "passed": true,
+          "detail": {
+            "lora_controls": {
+              "prune25_then_lora": {
+                "compressed_base": "prune25_l1",
+                "ppl_compressed_base": 40.443347,
+                "ppl_compressed_plus_lora": 36.706345,
+                "ppl_reduction_vs_base": 3.737002,
+                "ppl_reduction_pct_vs_base": 9.24,
+                "gap_vs_lora_only_ppl": 13.421332,
+                "gap_vs_lora_only_pct": 57.639,
+                "still_above_fp32_baseline": true
+              },
+              "nf4_then_lora": {
+                "compressed_base": "nf4_b64",
+                "ppl_compressed_base": 32.415054,
+                "ppl_compressed_plus_lora": 30.568777,
+                "ppl_reduction_vs_base": 1.846277,
+                "ppl_reduction_pct_vs_base": 5.696,
+                "gap_vs_lora_only_ppl": 7.283764,
+                "gap_vs_lora_only_pct": 31.281,
+                "still_above_fp32_baseline": true
+              },
+              "nf4_then_prune25_then_lora": {
+                "compressed_base": "nf4_then_prune25",
+                "ppl_compressed_base": 54.253751,
+                "ppl_compressed_plus_lora": 46.21618,
+                "ppl_reduction_vs_base": 8.037571,
+                "ppl_reduction_pct_vs_base": 14.815,
+                "gap_vs_lora_only_ppl": 22.931167,
+                "gap_vs_lora_only_pct": 98.48,
+                "still_above_fp32_baseline": true
+              },
+              "prune25_then_nf4_then_lora": {
+                "compressed_base": "prune25_then_nf4",
+                "ppl_compressed_base": 55.537993,
+                "ppl_compressed_plus_lora": 47.164757,
+                "ppl_reduction_vs_base": 8.373236,
+                "ppl_reduction_pct_vs_base": 15.077,
+                "gap_vs_lora_only_ppl": 23.879744,
+                "gap_vs_lora_only_pct": 102.554,
+                "still_above_fp32_baseline": true
+              }
+            },
+            "lora_only_gain_pct": 3.268
+          }
+        }
+      ],
+      "boundary": "B49 用真实开源权重 SmolLM2-135M（Apache-2.0，134.5M）做 14 配置 CPU 压缩交互切面：INT8 按通道 fake quant、PyTorch 动态 INT8、NF4 block=64 fake quant、25% 全局 L1 非结构化剪枝、量化/剪枝顺序与 6 步 LoRA 对照；评测只有 WikiText-2 节选 2,048 token 的 PPL。不是原论文 2.7B–7B、72+48 配置的全量复现；不是 benchmark 准确率或真实显存/时延测量；非结构化剪枝在稠密张量中不节省存储/计算；数据卡见 data/open/smollm2_135m/DATA_CARD.md。",
+      "runtime_sec": 207.829
+    }
+  },
+  "assertions_total": 7,
+  "assertions_passed": 7,
+  "part_runtime_sec": {
+    "nema2026compression": 207.829
+  },
+  "runtime_sec": 207.829,
+  "boundary_note": "B49 加载 SmolLM2-135M 开源权重 + WikiText-2 节选，在 CPU 上做 3.5 nema2026compression 的压缩技术因子消融小切面；权重不进入仓库，数据卡见 data/open/smollm2_135m/DATA_CARD.md；不是论文全量复现或真实部署收益。"
+}

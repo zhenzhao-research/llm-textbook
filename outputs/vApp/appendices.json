@@ -1,0 +1,102 @@
+{
+  "appendix": "A-I",
+  "date": "2026-12-25",
+  "chapters": 67,
+  "exercises": 619,
+  "anchors": 134,
+  "unique_works": 133,
+  "unique_bibkeys": 133,
+  "cross_chapter_reuse": 1,
+  "bib_entries": 133,
+  "duplicate_works": 0,
+  "duplicate_bibkeys": 0,
+  "chapter_exercise_gaps": [],
+  "files": [
+    {
+      "path": "docs/appendices/A_symbols_glossary.md",
+      "chars": 6237,
+      "lines": 132,
+      "contains_tbd": false
+    },
+    {
+      "path": "docs/appendices/B_paper_map.md",
+      "chars": 26305,
+      "lines": 218,
+      "contains_tbd": false
+    },
+    {
+      "path": "docs/appendices/C_diagnostic_test.md",
+      "chars": 2674,
+      "lines": 69,
+      "contains_tbd": false
+    },
+    {
+      "path": "docs/appendices/D_exercise_answers.md",
+      "chars": 163663,
+      "lines": 1046,
+      "contains_tbd": false
+    },
+    {
+      "path": "docs/appendices/E_troubleshooting.md",
+      "chars": 2676,
+      "lines": 58,
+      "contains_tbd": false
+    },
+    {
+      "path": "docs/appendices/F_templates.md",
+      "chars": 2960,
+      "lines": 72,
+      "contains_tbd": false
+    },
+    {
+      "path": "docs/appendices/G_engineering_schedule.md",
+      "chars": 2589,
+      "lines": 53,
+      "contains_tbd": false
+    }
+  ],
+  "static_appendices": [
+    {
+      "path": "docs/appendices/I_cross_chapter_problems.md",
+      "chars": 51941,
+      "lines": 703,
+      "static": true,
+      "questions": 22
+    }
+  ],
+  "assertions": [
+    {
+      "name": "all_appendix_files_written",
+      "passed": true
+    },
+    {
+      "name": "static_appendix_i_present",
+      "passed": true
+    },
+    {
+      "name": "all_chapters_present",
+      "passed": true
+    },
+    {
+      "name": "no_placeholders",
+      "passed": true
+    },
+    {
+      "name": "exercise_count_ge_402",
+      "passed": true
+    },
+    {
+      "name": "anchors_ge_134",
+      "passed": true
+    },
+    {
+      "name": "no_duplicate_works_by_title",
+      "passed": true
+    },
+    {
+      "name": "works_match_bib_entries",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.0
+}

@@ -1,0 +1,77 @@
+
+\section{Methodology}
+
+In this section, we describe the methodology adopted for generating, evaluating, and deploying synthetic datasets representing rare scientific phenomena. Our approach is designed to address the challenges associated with data scarcity in domains such as seismology (earthquakes) and astroparticle physics (cosmic rays), where rare events are difficult to capture experimentally. The proposed framework integrates advanced generative modeling techniques, domain-specific evaluation metrics, and a safety-aware data generation protocol to ensure the realism, diversity, and utility of synthetic samples.
+
+\subsection{Overview}
+
+Our method consists of three primary components: (1) construction and training of generative models tailored to rare scientific events; (2) rigorous evaluation of generated samples using both general-purpose and domain-specific metrics; and (3) a safe synthetic data generation methodology that incorporates statistical validation and safeguards against unrealistic or misleading artifacts. Figure~\ref{fig:framework} illustrates the overall workflow.
+
+\subsection{Generative Model Design}
+
+We employ state-of-the-art deep generative models capable of capturing the complex distributions underlying rare event datasets. Specifically, we experiment with conditional Generative Adversarial Networks (cGANs), Variational Autoencoders (VAEs), and diffusion models, each augmented with domain-specific conditioning signals (e.g., physical parameters or sensor configurations).
+
+Given a limited real dataset $\mathcal{D}_{real}$ comprising observations of rare phenomena, we preprocess the data to extract relevant features and metadata. The generative model $G_\theta$ is trained to approximate the true data distribution $P_{data}$ by optimizing an adversarial or reconstruction loss:
+
+\begin{equation}
+    \min_{\theta} \mathcal{L}_{gen}(G_\theta; \mathcal{D}_{real})
+\end{equation}
+
+For cGANs, the generator receives auxiliary inputs representing event context (e.g., magnitude for earthquakes) to enable controlled synthesis. For VAEs and diffusion models, latent space regularization is enforced to encourage diversity while maintaining fidelity.
+
+To address class imbalance inherent in rare event datasets, we implement oversampling strategies during training and apply curriculum learning to progressively introduce rarer cases.
+
+\subsection{Synthetic Dataset Generation}
+
+After training, we sample from $G_\theta$ to generate a synthetic dataset $\mathcal{D}_{syn}$ targeting the desired range of rare event properties. To ensure representativeness, sampling is guided by a mixture of prior distributions inferred from $\mathcal{D}_{real}$ and expert-defined constraints reflecting plausible physical scenarios.
+
+The generation process includes rejection sampling based on physical plausibility checks and statistical outlier detection. Samples failing these criteria are discarded to prevent contamination of downstream analyses.
+
+\subsection{Domain-Specific Evaluation Metrics}
+
+We propose a suite of evaluation metrics tailored to scientific domains characterized by rare events:
+
+\begin{itemize}
+    \item \textbf{Statistical Fidelity}: We compute summary statistics (mean, variance, higher moments) for key observables in both $\mathcal{D}_{real}$ and $\mathcal{D}_{syn}$. Kolmogorov–Smirnov tests and Earth Mover’s Distance are used to quantify distributional similarity.
+    \item \textbf{Physical Realism}: For each domain, we define invariants or conservation laws (e.g., energy conservation for cosmic ray showers) that must be respected. Generated samples are checked for compliance.
+    \item \textbf{Event Diversity}: Shannon entropy and coverage metrics assess whether $\mathcal{D}_{syn}$ captures the full spectrum of event types present in $\mathcal{D}_{real}$.
+    \item \textbf{Training Robustness}: We train scientific AI models on mixed real-synthetic datasets and evaluate generalization performance on held-out real rare events.
+\end{itemize}
+
+These metrics provide a multi-faceted assessment beyond standard image-based evaluations common in generic generative modeling literature.
+
+\subsection{Safety-Aware Synthetic Data Generation}
+
+To mitigate risks associated with synthetic data deployment—such as propagation of spurious correlations or physically impossible scenarios—we introduce a safety-aware generation protocol:
+
+\begin{enumerate}
+    \item \textbf{Domain Expert Review}: A subset of generated samples is periodically reviewed by domain experts using visualization tools.
+    \item \textbf{Automated Outlier Detection}: Anomaly detection algorithms flag samples deviating significantly from known physical bounds.
+    \item \textbf{Traceability}: Each synthetic sample retains provenance metadata linking it back to source distributions and generation parameters.
+    \item \textbf{Robustness Testing}: Downstream AI models trained on synthetic data are stress-tested using adversarially perturbed inputs and edge-case scenarios.
+\end{enumerate}
+
+This protocol aims to ensure that synthetic datasets enhance model robustness without introducing artifacts detrimental to scientific inference.
+
+\subsection{Experimental Setup}
+
+We conduct experiments on two representative domains: earthquake seismograms and cosmic ray detector signals. For each domain:
+
+\begin{itemize}
+    \item The real dataset ($\sim$1k--10k samples per domain) is split into training, validation, and test subsets.
+    \item Generative models are trained using cross-validation with hyperparameter tuning for optimal fidelity-diversity tradeoff.
+    \item Evaluation metrics are computed for both unconditional generation (random sampling) and conditional generation (specified event properties).
+    \item User studies involving domain scientists assess interpretability and practical utility of generated samples.
+\end{itemize}
+
+All experiments are conducted under reproducible protocols with code made available upon acceptance.
+
+\subsection{Implementation Details}
+
+Models are implemented using PyTorch~\citep{paszke2019pytorch}, with training performed on NVIDIA GPUs. Feature engineering pipelines leverage open-source scientific libraries specific to each domain. Statistical analyses use Scipy~\citep{virtanen2020scipy} and custom metric modules.
+
+Hyperparameters—including latent dimensionality, conditioning variables, learning rates, and batch sizes—are selected via grid search based on validation set performance across all proposed metrics.
+
+\subsection{Summary}
+
+Our methodology provides a principled approach for generating high-quality synthetic datasets tailored to rare scientific phenomena. By integrating advanced generative modeling with domain-informed evaluation and safety protocols, we aim to facilitate robust scientific AI applications where real data is scarce.

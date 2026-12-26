@@ -1,0 +1,415 @@
+[
+  {
+    "chapter": "9.1",
+    "doc": "docs/volumes/v09/ch01.md",
+    "chapter_class": "B",
+    "freshness": "FAST",
+    "anchors": [
+      {
+        "bibkey": "cortes2026deferral",
+        "title": "Optimized Deferral for Imbalanced Settings",
+        "authors": "Cortes, Corinna; Mao, Anqi; Mohri, Mehryar; Zhong, Yutao",
+        "author_list": [
+          "Cortes, Corinna",
+          "Mao, Anqi",
+          "Mohri, Mehryar",
+          "Zhong, Yutao"
+        ],
+        "published": "2026-04-30",
+        "venue": "arXiv:2604.27723",
+        "url": "https://arxiv.org/abs/2604.27723",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "共识",
+        "reading": "instructor",
+        "relation": "把两阶段 learning-to-defer 在专家不平衡下建成输入-专家域上的代价敏感学习，给出 margin 损失、理论保证与 MILD 算法，并在图像分类与 LLM 路由上验证；直接对应 9.1 Lab 的“容量有限时按不确定性把样本转人工”的路由设定，也提醒人工容量与专家质量分布不平衡会让朴素路由偏向多数专家。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 9 责任人（B25 由主笔执行）",
+        "primary_class": "cs.LG",
+        "keywords": [
+          "frontier",
+          "learning-to-defer",
+          "cost-sensitive",
+          "human-routing",
+          "imbalanced"
+        ]
+      },
+      {
+        "bibkey": "kothandaraman2026paar",
+        "title": "Resource-Bounded Adaptive AI for Fraud Detection: Prevalence-Aware Retraining under Delayed Supervision",
+        "authors": "Kothandaraman, Balaji",
+        "author_list": [
+          "Kothandaraman, Balaji"
+        ],
+        "published": "2026-12-12",
+        "venue": "arXiv:2612.19729",
+        "url": "https://arxiv.org/abs/2612.19729",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "extension",
+        "relation": "在 100 万笔 BAF 与 175 万笔 FDH 合成欺诈数据上研究标签延迟下是否重训：原始 AP 触发在延迟反馈下常失效，按验证集 prevalence 标准化后触发信号才显现，PAAR 启发式在保留大部分 AP 的同时减少更新次数；直接呼应 9.1 Lab 的标签延迟、先验偏移与成本口径，但作者强调结论仅限其月度重放的合成设定。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 9 责任人（B25 由主笔执行）",
+        "primary_class": "cs.AI",
+        "keywords": [
+          "frontier",
+          "fraud-detection",
+          "label-delay",
+          "prevalence-shift",
+          "retraining"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": "9.2",
+    "doc": "docs/volumes/v09/ch02.md",
+    "chapter_class": "B",
+    "freshness": "FAST",
+    "anchors": [
+      {
+        "bibkey": "shportko2026paraphrase",
+        "title": "Paraphrasing Attack Resilience of Various AI-Generated Text Detection Methods",
+        "authors": "Shportko, Andrii; Verbitsky, Inessa",
+        "author_list": [
+          "Shportko, Andrii",
+          "Verbitsky, Inessa"
+        ],
+        "published": "2026-05-14",
+        "venue": "arXiv:2605.14240",
+        "url": "https://arxiv.org/abs/2605.14240",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "instructor",
+        "relation": "系统比较微调 RoBERTa、Binoculars、文本特征分析及其集成在改写攻击下的鲁棒性，发现含 Binoculars 的集成原始最强但受攻击损失最大，提出性能-鲁棒性两难；直接支撑 9.2 Lab 的改写三档攻击与鲁棒性差 G 的测量，说明高 AUROC 不等于抗改写。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 9 责任人（B25 由主笔执行）",
+        "primary_class": "cs.LG",
+        "keywords": [
+          "frontier",
+          "paraphrase-attack",
+          "machine-text-detection",
+          "robustness-gap",
+          "ensemble"
+        ]
+      },
+      {
+        "bibkey": "koike2025detectormia",
+        "title": "Machine Text Detectors are Membership Inference Attacks",
+        "authors": "Koike, Ryuto; Dugan, Liam; Kaneko, Masahiro; Callison-Burch, Chris; Okazaki, Naoaki",
+        "author_list": [
+          "Koike, Ryuto",
+          "Dugan, Liam",
+          "Kaneko, Masahiro",
+          "Callison-Burch, Chris",
+          "Okazaki, Naoaki"
+        ],
+        "published": "2025-10-22",
+        "venue": "arXiv:2510.19492",
+        "url": "https://arxiv.org/abs/2510.19492",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "extension",
+        "relation": "理论上证明机器文本检测与成员推断攻击的最优指标相同，实验显示跨任务性能强相关（ρ≈0.7），并发布统一评测套件 MINT；作为 9.2 的延伸：统计式检测器与成员推断共享信号，解释为何改写会同时破坏两类方法，也提示检测评测需要跨任务对照。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 9 责任人（B25 由主笔执行）",
+        "primary_class": "cs.CL",
+        "keywords": [
+          "frontier",
+          "membership-inference",
+          "machine-text-detection",
+          "transferability",
+          "evaluation"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": "9.3",
+    "doc": "docs/volumes/v09/ch03.md",
+    "chapter_class": "B",
+    "freshness": "FAST",
+    "anchors": [
+      {
+        "bibkey": "barakat2026passk",
+        "title": "Prompt Interference in LLM Post-Training: Why Pass@k Optimization Can Degrade Pass@1",
+        "authors": "Barakat, Anas; Chakraborty, Souradip; Pahwa, Khushbu; Bedi, Amrit Singh",
+        "author_list": [
+          "Barakat, Anas",
+          "Chakraborty, Souradip",
+          "Pahwa, Khushbu",
+          "Bedi, Amrit Singh"
+        ],
+        "published": "2026-02-24",
+        "venue": "arXiv:2602.21189",
+        "url": "https://arxiv.org/abs/2602.21189",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "instructor",
+        "relation": "从 prompt 间干扰导致的梯度冲突解释为何直接优化 pass@k 会降低 pass@1，并给出何时发生降级的理论刻画与数学/代码任务实验；直接支撑 9.3“pass@1 与 pass@k 是不同口径、不能只看一个”的核心论点，也说明采样预算与单次可用率需分开报告。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 9 责任人（B25 由主笔执行）",
+        "primary_class": "cs.LG",
+        "keywords": [
+          "frontier",
+          "pass-at-k",
+          "pass-at-1",
+          "post-training",
+          "prompt-interference"
+        ]
+      },
+      {
+        "bibkey": "zhao2026cgmia",
+        "title": "Keep Evaluation Fair: Detecting Data Leakage in Code Generation Benchmarks via Membership Inference Attacks",
+        "authors": "Zhao, Dongdong; Chen, Jian; Lin, Guancheng; Xiang, Jianwen; Keung, Jacky Wai; Yu, Xiao",
+        "author_list": [
+          "Zhao, Dongdong",
+          "Chen, Jian",
+          "Lin, Guancheng",
+          "Xiang, Jianwen",
+          "Keung, Jacky Wai",
+          "Yu, Xiao"
+        ],
+        "published": "2026-09-09",
+        "venue": "arXiv:2609.09865",
+        "url": "https://arxiv.org/abs/2609.09865",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "extension",
+        "relation": "提出面向代码生成评测的 CGMIA 泄漏检测：抽取 CodeBLEU、编辑距离、单元测试通过率与困惑度等专家特征加 CodeBERT 语义特征做成员推断，在 8 个基准上多数情形优于 8 种现有方法；作为 9.3 选读：pass@k 分数必须配合污染/泄漏检查才能当作模型能力证据，与卷 8.1 呼应。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 9 责任人（B25 由主笔执行）",
+        "primary_class": "cs.SE",
+        "keywords": [
+          "frontier",
+          "code-generation",
+          "benchmark-leakage",
+          "membership-inference",
+          "evaluation"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": "9.4",
+    "doc": "docs/volumes/v09/ch04.md",
+    "chapter_class": "B",
+    "freshness": "FAST",
+    "anchors": [
+      {
+        "bibkey": "xu2025patternaware",
+        "title": "Learning How to Use Tools, Not Just When: Pattern-Aware Tool-Integrated Reasoning",
+        "authors": "Xu, Ningning; Jiang, Yuxuan; Dipta, Shubhashis Roy; Zhang, Hengyuan",
+        "author_list": [
+          "Xu, Ningning",
+          "Jiang, Yuxuan",
+          "Dipta, Shubhashis Roy",
+          "Zhang, Hengyuan"
+        ],
+        "published": "2025-09-27",
+        "venue": "arXiv:2509.23292",
+        "url": "https://arxiv.org/abs/2509.23292",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "instructor",
+        "relation": "区分工具调用中的 calculator 模式（直接用代码算）与 algorithmic 模式（把问题编码为程序），指出仅研究“何时调工具”不够、模式选错会让正确推理也失败；呼应 9.4 Lab 的工具选择与核对步骤：工具输出必须回传核对，不能把调用本身当结论。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 9 责任人（B25 由主笔执行）",
+        "primary_class": "cs.AI",
+        "keywords": [
+          "frontier",
+          "tool-integrated-reasoning",
+          "tool-use",
+          "pattern-aware",
+          "math"
+        ]
+      },
+      {
+        "bibkey": "hsiang2026leandojov2",
+        "title": "LeanDojo-v2: A Comprehensive Library for AI-Assisted Theorem Proving in Lean",
+        "authors": "Hsiang, Ryan; Adkisson, William; George, Robert Joseph; Anandkumar, Anima",
+        "author_list": [
+          "Hsiang, Ryan",
+          "Adkisson, William",
+          "George, Robert Joseph",
+          "Anandkumar, Anima"
+        ],
+        "published": "2026-11-06",
+        "venue": "arXiv:2611.09048",
+        "url": "https://arxiv.org/abs/2611.09048",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "共识",
+        "reading": "extension",
+        "relation": "把仓库数据抽取、LLM 微调、证明搜索、AI 补全与 Lean 证明辅助统一为一个库并配 Lean4Code 界面；作为 9.4 形式化证明流程的选读工程入口：检查器只判证明项是否合法、不判命题是否重要，工具链可降门槛但不替代人工选命题与证据判断。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 9 责任人（B25 由主笔执行）",
+        "primary_class": "cs.LG",
+        "keywords": [
+          "frontier",
+          "formal-theorem-proving",
+          "lean",
+          "tooling",
+          "proof-search"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": "9.5",
+    "doc": "docs/volumes/v09/ch05.md",
+    "chapter_class": "B",
+    "freshness": "FAST",
+    "anchors": [
+      {
+        "bibkey": "velasco2026ttcgames",
+        "title": "Test-Time Compute Games",
+        "authors": "Velasco, Ander Artola; Rontogiannis, Dimitrios; Tsirtsis, Stratis; Gomez-Rodriguez, Manuel",
+        "author_list": [
+          "Velasco, Ander Artola",
+          "Rontogiannis, Dimitrios",
+          "Tsirtsis, Stratis",
+          "Gomez-Rodriguez, Manuel"
+        ],
+        "published": "2026-01-29",
+        "venue": "arXiv:2601.21839",
+        "url": "https://arxiv.org/abs/2601.21839",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "instructor",
+        "relation": "指出按 test-time compute 计费的 LLM 服务市场中，提供商有经济激励过度增加推理计算，即使对输出质量提升很小；提出反向二价拍卖机制并以 Llama/Qwen/DeepSeek-R1 蒸馏模型实验；为 9.5“推理 Scaling 的收益边际递减且受成本与激励影响”提供可引用的争议性证据。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 9 责任人（B25 由主笔执行）",
+        "primary_class": "cs.CY",
+        "keywords": [
+          "frontier",
+          "test-time-compute",
+          "inference-scaling",
+          "mechanism-design",
+          "cost"
+        ]
+      },
+      {
+        "bibkey": "chen2026worldmodelroadmap",
+        "title": "A Definition and Roadmap for World Models",
+        "authors": "Chen, Xinyuan; Guo, Haoyu; Guo, Shi; Jiang, Bingqi; Shen, Chunhua; Shen, Xing; Xue, Tianfan; Xue, Yufei; Yu, Mulin; Zhang, Weinan; Zhao, Bin; Zhou, Bowen; Zhou, Ming",
+        "author_list": [
+          "Chen, Xinyuan",
+          "Guo, Haoyu",
+          "Guo, Shi",
+          "Jiang, Bingqi",
+          "Shen, Chunhua",
+          "Shen, Xing",
+          "Xue, Tianfan",
+          "Xue, Yufei",
+          "Yu, Mulin",
+          "Zhang, Weinan",
+          "Zhao, Bin",
+          "Zhou, Bowen",
+          "Zhou, Ming"
+        ],
+        "published": "2026-07-07",
+        "venue": "arXiv:2607.06401",
+        "url": "https://arxiv.org/abs/2607.06401",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "extension",
+        "relation": "58 页技术报告指出世界模型在定义、应预测什么、如何构建上尚无共识，给出科学定义、关键技术讨论与分阶段路线图；作为 9.5 World Models 卡片“可能被推翻/争议”状态的直接依据：概念热度高不等于已形成共识，需等可证伪评测与独立复现。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 9 责任人（B25 由主笔执行）",
+        "primary_class": "cs.AI",
+        "keywords": [
+          "frontier",
+          "world-models",
+          "definition",
+          "roadmap",
+          "open-problems"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": "9.6",
+    "doc": "docs/volumes/v09/ch06.md",
+    "chapter_class": "B",
+    "freshness": "FAST",
+    "anchors": [
+      {
+        "bibkey": "xu2026scalingrepro",
+        "title": "Scaling Reproducibility: An AI-Assisted Workflow for Large-Scale Replication and Reanalysis",
+        "authors": "Xu, Yiqing; Yang, Leo Yang",
+        "author_list": [
+          "Xu, Yiqing",
+          "Yang, Leo Yang"
+        ],
+        "published": "2026-02-17",
+        "venue": "arXiv:2602.16733",
+        "url": "https://arxiv.org/abs/2602.16733",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "instructor",
+        "relation": "用 AI 辅助工作流对 384 篇政治学实证论文做全流程复制（重建环境、执行代码、比对回归表），发现期刊核验要求与数据归档要求使完全/基本可复现比例从 20.8% 升到 82.5%；直接支撑 9.6“复现清单不能只写代码，必须包含环境、数据、命令与结果比对”的论点。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 9 责任人（B25 由主笔执行）",
+        "primary_class": "econ.EM",
+        "keywords": [
+          "frontier",
+          "computational-reproducibility",
+          "replication",
+          "ai-assisted",
+          "workflow"
+        ]
+      },
+      {
+        "bibkey": "coakley2026openairepro",
+        "title": "The Shift Toward Open and Reproducible AI Research",
+        "authors": "Coakley, Kevin L; Snelleman, Thijs; Hoos, Holger; Gundersen, Odd Erik",
+        "author_list": [
+          "Coakley, Kevin L",
+          "Snelleman, Thijs",
+          "Hoos, Holger",
+          "Gundersen, Odd Erik"
+        ],
+        "published": "2026-06-15",
+        "venue": "arXiv:2606.16974",
+        "url": "https://arxiv.org/abs/2606.16974",
+        "retrieved_at": "2026-12-25",
+        "evidence_tier": "B",
+        "kind": "preprint",
+        "status": "争议",
+        "reading": "extension",
+        "relation": "分析 5 个顶级 AI 会议 10 年 56,800 篇论文的文档实践：同时共享代码与数据的论文从 11% 增至 64%，据文档实践推断可复现比例从 28% 升至 64%，但改进早于复现清单推行，说明是开放科学运动而非清单的直接效果；作为 9.6 选读：清单必要但不充分，复现仍须实际重跑验证。",
+        "verified_at": "2026-12-25",
+        "verified_by": "卷 9 责任人（B25 由主笔执行）",
+        "primary_class": "cs.AI",
+        "keywords": [
+          "frontier",
+          "reproducibility",
+          "documentation",
+          "open-science",
+          "checklist"
+        ]
+      }
+    ]
+  }
+]

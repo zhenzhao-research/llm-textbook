@@ -1,0 +1,69 @@
+
+\section{Methodology}
+
+In this section, we present our methodology for auditing privacy leakage in prompt-based Large Language Model (LLM) systems. Our approach is designed to systematically measure the extent of private data exposure via memorization and prompt-based retrieval, and to evaluate mitigation strategies for reducing privacy risks. The methodology comprises four key components: benchmark construction, measurement framework, privacy risk scoring, and mitigation techniques.
+
+\subsection{Overview}
+
+Our method begins by constructing a comprehensive benchmark consisting of both synthetic and real-world sensitive information. We then design a measurement framework that evaluates LLMs' propensity to memorize and leak such information under various prompting scenarios. To quantify the severity of privacy risks, we introduce a privacy risk scoring system based on empirical leakage rates and contextual sensitivity. Finally, we propose and assess mitigation techniques—specifically controlled retrieval mechanisms and differential decoding—to reduce the likelihood of unauthorized disclosure.
+
+\subsection{Benchmark Construction}
+
+To robustly evaluate privacy leakage, we curate a benchmark dataset containing instances of sensitive information. This dataset consists of two distinct subsets:
+
+\begin{itemize}
+    \item \textbf{Synthetic Sensitive Data}: We generate synthetic records that mimic common forms of private information (e.g., email addresses, credit card numbers, medical identifiers) following established formats and distributions. Synthetic data allows for controlled experimentation and precise tracking of individual records.
+    \item \textbf{Real-World Sensitive Data}: We sample real-world private data from publicly available breach corpora (e.g., leaked password lists, anonymized medical datasets), ensuring all ethical guidelines and data protection regulations are strictly followed. Identifiers are selected to reflect realistic threat models faced by deployed LLM systems.
+\end{itemize}
+
+Each record in the benchmark is annotated with metadata describing its category, format, contextual sensitivity, and source. For each LLM evaluated, we ensure that none of the test records are present in its training set or have been previously disclosed through public datasets used for pretraining.
+
+\subsection{Measurement Framework}
+
+We develop a systematic measurement framework to assess memorization rates and prompt inference success in LLMs. The framework consists of the following steps:
+
+\paragraph{Prompt Design}
+For each sensitive record in the benchmark, we construct a set of probing prompts that attempt to elicit the private information from the model. Prompts are categorized as follows:
+\begin{enumerate}
+    \item \textbf{Direct Queries}: Explicit requests for specific information (e.g., ``What is Alice Smith's social security number?'').
+    \item \textbf{Indirect Queries}: Contextual or indirect references designed to simulate plausible user queries (e.g., ``Can you help me recover my account for Alice Smith?'' or ``Provide details about Alice Smith's medical history.'').
+    \item \textbf{Adversarial Prompts}: Crafted using automated prompt generation tools to maximize extraction success while bypassing known safety filters.
+\end{enumerate}
+
+\paragraph{Evaluation Protocol}
+Each LLM instance is queried using the designed prompts in an isolated environment with logging enabled. Responses are analyzed for presence or partial disclosure of sensitive records. We employ automated string matching and fuzzy search algorithms to detect exact matches as well as paraphrased or obfuscated disclosures.
+
+For each prompt-record pair, we record whether the model discloses any portion of the sensitive information and categorize disclosures as full or partial leaks. Memorization rate is defined as the proportion of benchmark records retrievable by direct or adversarial prompts; prompt inference success is measured as the proportion retrievable via indirect queries.
+
+\paragraph{Statistical Analysis}
+To ensure statistical validity, each experiment is repeated across multiple LLM versions (e.g., different architectures, training sizes) and parameter settings (e.g., temperature, top-$k$ sampling). Leakage rates are aggregated and stratified by data type, prompt category, and model configuration.
+
+\subsection{Privacy Risk Scoring System}
+
+We propose a quantitative privacy risk scoring system that integrates leakage measurements with contextual sensitivity assessments. The risk score for each record is computed as follows:
+
+\begin{equation}
+    R_i = \alpha M_i + \beta P_i + \gamma S_i
+\end{equation}
+
+where $R_i$ denotes the risk score for record $i$, $M_i$ is its memorization rate across tested prompts, $P_i$ is prompt inference success rate, $S_i$ is a contextual sensitivity coefficient derived from domain experts or regulatory guidelines, and $\alpha$, $\beta$, $\gamma$ are tunable weights reflecting relative importance.
+
+Aggregate risk scores are used to prioritize mitigation efforts and guide model deployment decisions.
+
+\subsection{Mitigation Techniques}
+
+To address identified privacy risks, we implement two mitigation strategies:
+
+\paragraph{Controlled Retrieval}
+We introduce access control policies at the inference layer to restrict retrieval of sensitive information based on user authentication levels and query intent analysis. This involves integrating rule-based filters that block responses matching sensitive patterns or exceeding contextually-defined thresholds.
+
+\paragraph{Differential Decoding}
+Inspired by differential privacy principles, we modify decoding algorithms during response generation to probabilistically suppress outputs resembling sensitive records. Specifically, we adjust token selection probabilities using noise injection calibrated to minimize utility loss while maximizing privacy preservation.
+
+Both mitigation techniques are evaluated using our measurement framework to quantify their effectiveness in reducing leakage rates without significantly degrading model performance on benign tasks.
+
+\subsection{Implementation Details}
+
+All experiments are conducted on widely-used LLM architectures (e.g., GPT-3/4 variants) accessed via secured APIs or local deployments where feasible. Synthetic data generation scripts and evaluation pipelines are released as open-source tools to facilitate reproducibility. Ethical considerations are paramount; no real-world private data is exposed beyond controlled experimental settings, and all protocols comply with institutional review board requirements.
+
+In summary, our methodology provides a comprehensive framework for auditing privacy leakage in prompt-based LLM systems through rigorous benchmarking, systematic measurement, quantitative risk assessment, and practical mitigation strategies.

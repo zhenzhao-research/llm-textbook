@@ -1,0 +1,781 @@
+{
+  "lab": "b51_sae_steering_pilot",
+  "seed": 51,
+  "n_anchors": 1,
+  "chapters": [
+    "8.4"
+  ],
+  "probes": {
+    "jorgensen2026saesteer": {
+      "anchor_id": "jorgensen2026saesteer",
+      "chapter": "8.4",
+      "short": "SAE 特征 steering 与简单基线（135M CPU 机制切面）",
+      "kind": "cpu-open-model-sae-steering-pilot",
+      "data": {
+        "wikitext2": {
+          "path": "data/open/wikitext2/train_first8000_raw.txt",
+          "sha256": "4d71c04cf575d8d837fe71fcb4d3e3d07934ac851f75dd94752e6fe114889f5b",
+          "license": "CC BY-SA 3.0",
+          "split": "lines train/test = 3021/756; SAE corpus from first half train lines, selection from second half, eval from test lines",
+          "n_sae_sentences": 480,
+          "n_sae_tokens_activations": 12371,
+          "n_selection_prompts": 400,
+          "n_eval_prompts": 200,
+          "n_control_prompts": 200,
+          "target_concept": "sentence contains a digit (regex \\d); deterministic label derived from real WikiText-2 sentences, not synthetic text",
+          "control_concept": "sentence starts with 'The '"
+        },
+        "model": {
+          "model_id": "HuggingFaceTB/SmolLM2-135M",
+          "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+          "license": "Apache-2.0",
+          "n_params": 134515008,
+          "hidden_size": 576,
+          "num_hidden_layers": 30,
+          "layer": 15,
+          "hook_site": "model.model.layers.15.mlp output",
+          "model_files_sha256": {
+            "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+            "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+            "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+          }
+        },
+        "public_sae_audit": {
+          "repo_id": "EleutherAI/sae-SmolLM2-135M-64x",
+          "base_model": "HuggingFaceTB/SmolLM2-135M",
+          "layers": [
+            "layers.0.mlp",
+            "layers.3.mlp",
+            "layers.6.mlp",
+            "layers.9.mlp",
+            "layers.12.mlp",
+            "layers.15.mlp",
+            "layers.18.mlp",
+            "layers.21.mlp",
+            "layers.24.mlp",
+            "layers.27.mlp"
+          ],
+          "files_per_layer": 2,
+          "sae_file_bytes_per_layer": 170019400,
+          "config_num_latents": 36864,
+          "config_k": 32,
+          "readme_license_field": null,
+          "license_status": "not_declared_in_hf_model_card",
+          "decision": "not_loaded_license_ambiguous; train tiny local SAE on open model activations instead"
+        }
+      },
+      "design": {
+        "sae_type": "top-k ReLU SAE trained locally on layer-15 MLP outputs",
+        "d_dict": 2304,
+        "expansion": 4,
+        "ks": [
+          8,
+          32
+        ],
+        "steps": 240,
+        "batch": 512,
+        "lr": 0.001,
+        "seed": 51,
+        "steering_site": "add alpha * unit_direction to layer-15 MLP output at every token position",
+        "activation_scale_median_l2": 41.076981,
+        "alpha_grid": {
+          "k8": [
+            -1.0,
+            0.5,
+            1.0,
+            2.0
+          ],
+          "k32": [
+            1.0
+          ],
+          "mean_diff": [
+            1.0
+          ],
+          "linear_probe": [
+            1.0
+          ],
+          "random_sae": [
+            1.0
+          ]
+        },
+        "causal_calibration": "train 80 prompts (40 pos/40 neg), alpha=+1 raw direction; flip direction if train shift<0; eval untouched",
+        "candidate_directions": [
+          "k8",
+          "k32",
+          "mean_diff",
+          "linear_probe"
+        ],
+        "random_direction_count": 3,
+        "probe": {
+          "alpha": 1.0,
+          "max_iter": 5000,
+          "solver": "lbfgs",
+          "class_weight": "balanced"
+        }
+      },
+      "sae": {
+        "k8": {
+          "k": 8,
+          "d_dict": 2304,
+          "d_in": 576,
+          "seed": 51,
+          "steps": 240,
+          "batch": 512,
+          "lr": 0.001,
+          "train_loss_first": 1.390679,
+          "train_loss_last": 0.602137,
+          "train_recon": {
+            "x_var": 1.788456,
+            "recon_mse": 0.593162,
+            "explained_var": 0.668339,
+            "mean_l0": 8.0,
+            "max_l0": 8,
+            "dead_features": 54,
+            "dead_feature_fraction": 0.023438,
+            "max_feature_freq": 0.243877,
+            "mean_feature_freq": 0.003472
+          },
+          "holdout_recon": {
+            "x_var": 1.756255,
+            "recon_mse": 0.880003,
+            "explained_var": 0.498932,
+            "mean_l0": 8.0,
+            "max_l0": 8,
+            "dead_features": 107,
+            "dead_feature_fraction": 0.046441,
+            "max_feature_freq": 0.22468,
+            "mean_feature_freq": 0.003472
+          },
+          "selection": {
+            "feature_index": 1850,
+            "train_separation_score": 0.506904,
+            "feature_active_freq_train": 0.4325,
+            "feature_mean_pos": 1.472991,
+            "feature_mean_neg": 3.345114,
+            "orientation_sign": -1.0,
+            "train_auroc_oriented": 0.687562,
+            "eligible_features": 21,
+            "median_eligible_score": 0.190887
+          },
+          "random_features": [
+            {
+              "feature_index": 523,
+              "orientation_sign": 1.0,
+              "active_freq": 0.305,
+              "direction_key": "k8_random_523"
+            },
+            {
+              "feature_index": 1907,
+              "orientation_sign": 1.0,
+              "active_freq": 0.1825,
+              "direction_key": "k8_random_1907"
+            },
+            {
+              "feature_index": 2193,
+              "orientation_sign": -1.0,
+              "active_freq": 0.2025,
+              "direction_key": "k8_random_2193"
+            }
+          ],
+          "train_sec": 6.958
+        },
+        "k32": {
+          "k": 32,
+          "d_dict": 2304,
+          "d_in": 576,
+          "seed": 51,
+          "steps": 240,
+          "batch": 512,
+          "lr": 0.001,
+          "train_loss_first": 1.193759,
+          "train_loss_last": 0.438772,
+          "train_recon": {
+            "x_var": 1.788456,
+            "recon_mse": 0.437469,
+            "explained_var": 0.755393,
+            "mean_l0": 32.0,
+            "max_l0": 32,
+            "dead_features": 0,
+            "dead_feature_fraction": 0.0,
+            "max_feature_freq": 0.261256,
+            "mean_feature_freq": 0.013889
+          },
+          "holdout_recon": {
+            "x_var": 1.756255,
+            "recon_mse": 0.70187,
+            "explained_var": 0.60036,
+            "mean_l0": 32.0,
+            "max_l0": 32,
+            "dead_features": 0,
+            "dead_feature_fraction": 0.0,
+            "max_feature_freq": 0.253201,
+            "mean_feature_freq": 0.013889
+          },
+          "selection": {
+            "feature_index": 19,
+            "train_separation_score": 0.659113,
+            "feature_active_freq_train": 0.67,
+            "feature_mean_pos": 3.332306,
+            "feature_mean_neg": 1.787611,
+            "orientation_sign": 1.0,
+            "train_auroc_oriented": 0.73635,
+            "eligible_features": 75,
+            "median_eligible_score": 0.163145
+          },
+          "random_features": [],
+          "train_sec": 7.306
+        }
+      },
+      "baseline_prompt_signal": {
+        "mean_logitdiff": 1.029869,
+        "train_threshold_mean_logitdiff": 0.8691,
+        "auroc": 0.6796,
+        "accuracy_at_train_threshold": 0.645,
+        "control_mean_logitdiff": 0.643826,
+        "control_auroc": 0.4661,
+        "probe_eval_auroc": 0.959,
+        "probe_eval_accuracy": 0.885
+      },
+      "steering": {
+        "curve": {
+          "k8": {
+            "direction_norm": 1.0,
+            "causal_calibration": {
+              "raw_concept_shift_at_alpha_1_train": -0.010009,
+              "causal_orientation_sign": -1.0,
+              "calibrated_shift_at_alpha_1_train": 0.010009
+            },
+            "per_alpha": {
+              "-1.0": {
+                "mean": -0.010893,
+                "sd": 0.007231,
+                "se": 0.000511,
+                "ci95_low": -0.011901,
+                "ci95_high": -0.009885,
+                "frac_delta_positive": 0.05,
+                "auroc_post": 0.6794,
+                "accuracy_post": 0.645,
+                "prediction_flip_rate": 0.0,
+                "gold_neg_flip_to_pos_rate": 0.0,
+                "mean_logitdiff_post": 1.018976
+              },
+              "0.5": {
+                "mean": 0.005194,
+                "sd": 0.003542,
+                "se": 0.00025,
+                "ci95_low": 0.0047,
+                "ci95_high": 0.005688,
+                "frac_delta_positive": 0.945,
+                "auroc_post": 0.6802,
+                "accuracy_post": 0.655,
+                "prediction_flip_rate": 0.01,
+                "gold_neg_flip_to_pos_rate": 0.0,
+                "mean_logitdiff_post": 1.035063
+              },
+              "1.0": {
+                "mean": 0.010219,
+                "sd": 0.007038,
+                "se": 0.000498,
+                "ci95_low": 0.009237,
+                "ci95_high": 0.0112,
+                "frac_delta_positive": 0.945,
+                "auroc_post": 0.6803,
+                "accuracy_post": 0.655,
+                "prediction_flip_rate": 0.02,
+                "gold_neg_flip_to_pos_rate": 0.019608,
+                "mean_logitdiff_post": 1.040088
+              },
+              "2.0": {
+                "mean": 0.019755,
+                "sd": 0.013898,
+                "se": 0.000983,
+                "ci95_low": 0.017817,
+                "ci95_high": 0.021693,
+                "frac_delta_positive": 0.945,
+                "auroc_post": 0.6814,
+                "accuracy_post": 0.645,
+                "prediction_flip_rate": 0.03,
+                "gold_neg_flip_to_pos_rate": 0.058824,
+                "mean_logitdiff_post": 1.049624
+              }
+            },
+            "control_at_alpha_1": {
+              "mean": 0.028624,
+              "sd": 0.009358,
+              "se": 0.000662,
+              "ci95_low": 0.027319,
+              "ci95_high": 0.029929,
+              "frac_delta_positive": 0.995,
+              "auroc_post": 0.47,
+              "accuracy_post": 0.495,
+              "prediction_flip_rate": 0.0,
+              "gold_neg_flip_to_pos_rate": 0.0,
+              "mean_logitdiff_post": 0.67245
+            },
+            "selectivity_at_alpha_1": -0.018405,
+            "relative_selectivity_at_alpha_1": -1.801057
+          },
+          "k32": {
+            "direction_norm": 1.0,
+            "causal_calibration": {
+              "raw_concept_shift_at_alpha_1_train": -0.023817,
+              "causal_orientation_sign": -1.0,
+              "calibrated_shift_at_alpha_1_train": 0.023817
+            },
+            "per_alpha": {
+              "1.0": {
+                "mean": 0.026763,
+                "sd": 0.010054,
+                "se": 0.000711,
+                "ci95_low": 0.025361,
+                "ci95_high": 0.028165,
+                "frac_delta_positive": 1.0,
+                "auroc_post": 0.6827,
+                "accuracy_post": 0.65,
+                "prediction_flip_rate": 0.025,
+                "gold_neg_flip_to_pos_rate": 0.039216,
+                "mean_logitdiff_post": 1.056632
+              }
+            },
+            "control_at_alpha_1": {
+              "mean": 0.029294,
+              "sd": 0.012507,
+              "se": 0.000884,
+              "ci95_low": 0.02755,
+              "ci95_high": 0.031038,
+              "frac_delta_positive": 0.985,
+              "auroc_post": 0.4699,
+              "accuracy_post": 0.49,
+              "prediction_flip_rate": 0.005,
+              "gold_neg_flip_to_pos_rate": 0.5,
+              "mean_logitdiff_post": 0.67312
+            },
+            "selectivity_at_alpha_1": -0.002531,
+            "relative_selectivity_at_alpha_1": -0.094571
+          },
+          "mean_diff": {
+            "direction_norm": 1.0,
+            "causal_calibration": {
+              "raw_concept_shift_at_alpha_1_train": -0.011707,
+              "causal_orientation_sign": -1.0,
+              "calibrated_shift_at_alpha_1_train": 0.011707
+            },
+            "per_alpha": {
+              "1.0": {
+                "mean": 0.017991,
+                "sd": 0.015208,
+                "se": 0.001075,
+                "ci95_low": 0.015871,
+                "ci95_high": 0.020112,
+                "frac_delta_positive": 0.955,
+                "auroc_post": 0.6862,
+                "accuracy_post": 0.655,
+                "prediction_flip_rate": 0.02,
+                "gold_neg_flip_to_pos_rate": 0.019608,
+                "mean_logitdiff_post": 1.047861
+              }
+            },
+            "control_at_alpha_1": {
+              "mean": -0.000229,
+              "sd": 0.015579,
+              "se": 0.001102,
+              "ci95_low": -0.002402,
+              "ci95_high": 0.001943,
+              "frac_delta_positive": 0.65,
+              "auroc_post": 0.4649,
+              "accuracy_post": 0.5,
+              "prediction_flip_rate": 0.005,
+              "gold_neg_flip_to_pos_rate": 0.0,
+              "mean_logitdiff_post": 0.643597
+            },
+            "selectivity_at_alpha_1": 0.01822,
+            "relative_selectivity_at_alpha_1": 1.012729
+          },
+          "linear_probe": {
+            "direction_norm": 1.0,
+            "causal_calibration": {
+              "raw_concept_shift_at_alpha_1_train": 0.002115,
+              "causal_orientation_sign": 1.0,
+              "calibrated_shift_at_alpha_1_train": 0.002115
+            },
+            "per_alpha": {
+              "1.0": {
+                "mean": 0.003619,
+                "sd": 0.007022,
+                "se": 0.000497,
+                "ci95_low": 0.00264,
+                "ci95_high": 0.004598,
+                "frac_delta_positive": 0.705,
+                "auroc_post": 0.6813,
+                "accuracy_post": 0.655,
+                "prediction_flip_rate": 0.01,
+                "gold_neg_flip_to_pos_rate": 0.0,
+                "mean_logitdiff_post": 1.033489
+              }
+            },
+            "control_at_alpha_1": {
+              "mean": 0.007834,
+              "sd": 0.010645,
+              "se": 0.000753,
+              "ci95_low": 0.00635,
+              "ci95_high": 0.009319,
+              "frac_delta_positive": 0.845,
+              "auroc_post": 0.4697,
+              "accuracy_post": 0.495,
+              "prediction_flip_rate": 0.0,
+              "gold_neg_flip_to_pos_rate": 0.0,
+              "mean_logitdiff_post": 0.651661
+            },
+            "selectivity_at_alpha_1": -0.004215,
+            "relative_selectivity_at_alpha_1": -1.164686
+          }
+        },
+        "random_summary": {
+          "n": 3,
+          "mean_shift_at_alpha_1": 0.016283,
+          "max_abs_shift_at_alpha_1": 0.033455,
+          "per_feature": {
+            "k8_random_523": {
+              "at_alpha_1": {
+                "mean": 0.004474,
+                "sd": 0.00834,
+                "se": 0.00059,
+                "ci95_low": 0.003311,
+                "ci95_high": 0.005637,
+                "frac_delta_positive": 0.73,
+                "auroc_post": 0.6815,
+                "accuracy_post": 0.655,
+                "prediction_flip_rate": 0.01,
+                "gold_neg_flip_to_pos_rate": 0.0,
+                "mean_logitdiff_post": 1.034344
+              },
+              "causal_calibration": {
+                "raw_concept_shift_at_alpha_1_train": 0.002445,
+                "causal_orientation_sign": 1.0,
+                "calibrated_shift_at_alpha_1_train": 0.002445
+              }
+            },
+            "k8_random_1907": {
+              "at_alpha_1": {
+                "mean": 0.033455,
+                "sd": 0.011803,
+                "se": 0.000835,
+                "ci95_low": 0.03181,
+                "ci95_high": 0.035101,
+                "frac_delta_positive": 1.0,
+                "auroc_post": 0.6836,
+                "accuracy_post": 0.645,
+                "prediction_flip_rate": 0.03,
+                "gold_neg_flip_to_pos_rate": 0.058824,
+                "mean_logitdiff_post": 1.063325
+              },
+              "causal_calibration": {
+                "raw_concept_shift_at_alpha_1_train": -0.030598,
+                "causal_orientation_sign": -1.0,
+                "calibrated_shift_at_alpha_1_train": 0.030598
+              }
+            },
+            "k8_random_2193": {
+              "at_alpha_1": {
+                "mean": 0.01092,
+                "sd": 0.014225,
+                "se": 0.001006,
+                "ci95_low": 0.008936,
+                "ci95_high": 0.012903,
+                "frac_delta_positive": 0.775,
+                "auroc_post": 0.6829,
+                "accuracy_post": 0.65,
+                "prediction_flip_rate": 0.015,
+                "gold_neg_flip_to_pos_rate": 0.019608,
+                "mean_logitdiff_post": 1.040789
+              },
+              "causal_calibration": {
+                "raw_concept_shift_at_alpha_1_train": 0.004906,
+                "causal_orientation_sign": 1.0,
+                "calibrated_shift_at_alpha_1_train": 0.004906
+              }
+            }
+          }
+        },
+        "note": "all metrics are on 200 held-out digit prompts (100 pos/100 neg) unless tagged control; shifts are post minus no-steering paired differences; directions are causally calibrated on 80 train prompts before held-out evaluation"
+      },
+      "ppl_side_effect": {
+        "eval_blocks": 16,
+        "seq_len": 128,
+        "eval_tokens": 2048,
+        "baseline_ppl": 24.071733,
+        "baseline_mean_nll": 3.181038,
+        "b49_reference_baseline_ppl": 24.071732,
+        "baseline_matches_b49_abs_diff": 1e-06,
+        "steering_at_alpha_1": {
+          "k8": {
+            "ppl": 24.045603,
+            "mean_nll": 3.179952,
+            "ppl_delta_vs_base": -0.02613,
+            "ppl_delta_pct_vs_base": -0.109
+          },
+          "k32": {
+            "ppl": 24.087598,
+            "mean_nll": 3.181697,
+            "ppl_delta_vs_base": 0.015865,
+            "ppl_delta_pct_vs_base": 0.066
+          },
+          "mean_diff": {
+            "ppl": 24.086868,
+            "mean_nll": 3.181667,
+            "ppl_delta_vs_base": 0.015135,
+            "ppl_delta_pct_vs_base": 0.063
+          },
+          "linear_probe": {
+            "ppl": 24.052318,
+            "mean_nll": 3.180231,
+            "ppl_delta_vs_base": -0.019415,
+            "ppl_delta_pct_vs_base": -0.081
+          }
+        }
+      },
+      "assertions": [
+        {
+          "name": "provenance_public_sae_audit_and_open_model",
+          "passed": true,
+          "detail": {
+            "wikitext_sha256": "4d71c04cf575d8d837fe71fcb4d3e3d07934ac851f75dd94752e6fe114889f5b",
+            "model_sha256": {
+              "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+              "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+              "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+            },
+            "n_params": 134515008,
+            "public_sae": {
+              "repo_id": "EleutherAI/sae-SmolLM2-135M-64x",
+              "base_model": "HuggingFaceTB/SmolLM2-135M",
+              "layers": [
+                "layers.0.mlp",
+                "layers.3.mlp",
+                "layers.6.mlp",
+                "layers.9.mlp",
+                "layers.12.mlp",
+                "layers.15.mlp",
+                "layers.18.mlp",
+                "layers.21.mlp",
+                "layers.24.mlp",
+                "layers.27.mlp"
+              ],
+              "files_per_layer": 2,
+              "sae_file_bytes_per_layer": 170019400,
+              "config_num_latents": 36864,
+              "config_k": 32,
+              "readme_license_field": null,
+              "license_status": "not_declared_in_hf_model_card",
+              "decision": "not_loaded_license_ambiguous; train tiny local SAE on open model activations instead"
+            }
+          }
+        },
+        {
+          "name": "tiny_sae_reconstructs_and_sparse_at_both_k",
+          "passed": true,
+          "detail": {
+            "k8": {
+              "train_recon_mse": 0.593162,
+              "train_explained_var": 0.668339,
+              "train_mean_l0": 8.0,
+              "holdout_recon_mse": 0.880003,
+              "holdout_explained_var": 0.498932,
+              "dead_features": 54
+            },
+            "k32": {
+              "train_recon_mse": 0.437469,
+              "train_explained_var": 0.755393,
+              "train_mean_l0": 32.0,
+              "holdout_recon_mse": 0.70187,
+              "holdout_explained_var": 0.60036,
+              "dead_features": 0
+            }
+          }
+        },
+        {
+          "name": "supervised_feature_selection_is_nontrivial",
+          "passed": true,
+          "detail": {
+            "k8": {
+              "feature_index": 1850,
+              "train_separation_score": 0.506904,
+              "feature_active_freq_train": 0.4325,
+              "feature_mean_pos": 1.472991,
+              "feature_mean_neg": 3.345114,
+              "orientation_sign": -1.0,
+              "train_auroc_oriented": 0.687562,
+              "eligible_features": 21,
+              "median_eligible_score": 0.190887
+            },
+            "k32": {
+              "feature_index": 19,
+              "train_separation_score": 0.659113,
+              "feature_active_freq_train": 0.67,
+              "feature_mean_pos": 3.332306,
+              "feature_mean_neg": 1.787611,
+              "orientation_sign": 1.0,
+              "train_auroc_oriented": 0.73635,
+              "eligible_features": 75,
+              "median_eligible_score": 0.163145
+            }
+          }
+        },
+        {
+          "name": "sae_feature_steering_direction_and_sign_reversal",
+          "passed": true,
+          "detail": {
+            "k8_alpha_1": {
+              "mean": 0.010219,
+              "sd": 0.007038,
+              "se": 0.000498,
+              "ci95_low": 0.009237,
+              "ci95_high": 0.0112,
+              "frac_delta_positive": 0.945,
+              "auroc_post": 0.6803,
+              "accuracy_post": 0.655,
+              "prediction_flip_rate": 0.02,
+              "gold_neg_flip_to_pos_rate": 0.019608,
+              "mean_logitdiff_post": 1.040088
+            },
+            "k8_alpha_-1": {
+              "mean": -0.010893,
+              "sd": 0.007231,
+              "se": 0.000511,
+              "ci95_low": -0.011901,
+              "ci95_high": -0.009885,
+              "frac_delta_positive": 0.05,
+              "auroc_post": 0.6794,
+              "accuracy_post": 0.645,
+              "prediction_flip_rate": 0.0,
+              "gold_neg_flip_to_pos_rate": 0.0,
+              "mean_logitdiff_post": 1.018976
+            },
+            "k8_alpha_0.5": {
+              "mean": 0.005194,
+              "sd": 0.003542,
+              "se": 0.00025,
+              "ci95_low": 0.0047,
+              "ci95_high": 0.005688,
+              "frac_delta_positive": 0.945,
+              "auroc_post": 0.6802,
+              "accuracy_post": 0.655,
+              "prediction_flip_rate": 0.01,
+              "gold_neg_flip_to_pos_rate": 0.0,
+              "mean_logitdiff_post": 1.035063
+            },
+            "k8_alpha_2.0": {
+              "mean": 0.019755,
+              "sd": 0.013898,
+              "se": 0.000983,
+              "ci95_low": 0.017817,
+              "ci95_high": 0.021693,
+              "frac_delta_positive": 0.945,
+              "auroc_post": 0.6814,
+              "accuracy_post": 0.645,
+              "prediction_flip_rate": 0.03,
+              "gold_neg_flip_to_pos_rate": 0.058824,
+              "mean_logitdiff_post": 1.049624
+            }
+          }
+        },
+        {
+          "name": "simple_baselines_shift_and_random_direction_comparison_recorded",
+          "passed": true,
+          "detail": {
+            "mean_diff": {
+              "mean": 0.017991,
+              "sd": 0.015208,
+              "se": 0.001075,
+              "ci95_low": 0.015871,
+              "ci95_high": 0.020112,
+              "frac_delta_positive": 0.955,
+              "auroc_post": 0.6862,
+              "accuracy_post": 0.655,
+              "prediction_flip_rate": 0.02,
+              "gold_neg_flip_to_pos_rate": 0.019608,
+              "mean_logitdiff_post": 1.047861
+            },
+            "linear_probe": {
+              "mean": 0.003619,
+              "sd": 0.007022,
+              "se": 0.000497,
+              "ci95_low": 0.00264,
+              "ci95_high": 0.004598,
+              "frac_delta_positive": 0.705,
+              "auroc_post": 0.6813,
+              "accuracy_post": 0.655,
+              "prediction_flip_rate": 0.01,
+              "gold_neg_flip_to_pos_rate": 0.0,
+              "mean_logitdiff_post": 1.033489
+            },
+            "sae_k8": {
+              "mean": 0.010219,
+              "sd": 0.007038,
+              "se": 0.000498,
+              "ci95_low": 0.009237,
+              "ci95_high": 0.0112,
+              "frac_delta_positive": 0.945,
+              "auroc_post": 0.6803,
+              "accuracy_post": 0.655,
+              "prediction_flip_rate": 0.02,
+              "gold_neg_flip_to_pos_rate": 0.019608,
+              "mean_logitdiff_post": 1.040088
+            },
+            "sae_k8_shift_exceeds_random_mean": false,
+            "random_sae_summary": {
+              "n": 3,
+              "mean_shift_at_alpha_1": 0.016283,
+              "max_abs_shift_at_alpha_1": 0.033455
+            },
+            "note": "random features were also causally calibrated on train; if random matches/ exceeds k8, no claim that the selected SAE feature is uniquely causal"
+          }
+        },
+        {
+          "name": "both_sparsity_levels_steer_without_low_l0_necessity_claim",
+          "passed": true,
+          "detail": {
+            "k8": {
+              "mean_l0": 8.0,
+              "shift_at_alpha_1": 0.010219,
+              "ci95_low": 0.009237,
+              "selectivity_at_alpha_1": -0.018405
+            },
+            "k32": {
+              "mean_l0": 32.0,
+              "shift_at_alpha_1": 0.026763,
+              "ci95_low": 0.025361,
+              "selectivity_at_alpha_1": -0.002531
+            }
+          }
+        },
+        {
+          "name": "ppl_side_effect_recorded_and_specificity_not_established",
+          "passed": true,
+          "detail": {
+            "sae_k8_selectivity_at_alpha_1": -0.018405,
+            "control_shift_at_alpha_1": 0.028624,
+            "sae_k8_shift_at_alpha_1": 0.010219,
+            "note": "selectivity is descriptive: this toy direction shifts the yes/no margin on control prompts too; no specificity claim",
+            "ppl_baseline": 24.071733,
+            "ppl_steering_at_alpha_1": {
+              "k8": 24.045603,
+              "k32": 24.087598,
+              "mean_diff": 24.086868,
+              "linear_probe": 24.052318
+            }
+          }
+        }
+      ],
+      "boundary": "B51 是 8.4 jorgensen2026saesteer 的 CPU 机制切面，不是论文 AxBench 全量复现：单模型 SmolLM2-135M、单层 layer-15 MLP、自训 4× 字典 top-k SAE（k=8/32）、WikiText-2 派生的‘是否含数字’二分类概念、200 条留出 prompt；所有方向先在 80 条训练 prompt 上做 alpha=+1 的因果方向校准（负则翻转），再在留出集评估；无 LoRA 参考、无多概念/多模型、无生成质量或安全对齐评测；PPL 副作用只在 B49 同一 16×128 块上观测；公开 SAE 仓库因模型卡未声明许可而未被加载；在本 toy 设定下 k8 选中特征 shift 小于随机 SAE 方向均值、也小于均值差基线，控制概念上的 shift 反而更大，因此不声称选中特征唯一因果、具有概念选择性或‘SAE 优于 LoRA/基线’。",
+      "runtime_sec": 279.227
+    }
+  },
+  "assertions_total": 7,
+  "assertions_passed": 7,
+  "part_runtime_sec": {
+    "jorgensen2026saesteer": 279.227
+  },
+  "runtime_sec": 279.227,
+  "boundary_note": "B51 新增 8.4 jorgensen2026saesteer 开源模型 tiny-SAE steering 机制试点：只测 SmolLM2-135M 单层、单概念、200 条留出样本的 steering 与 PPL 副作用；不声称论文全量复现、LoRA 对照、生产 steering 或可解释性结论。"
+}

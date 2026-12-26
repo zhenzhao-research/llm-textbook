@@ -1,0 +1,85 @@
+
+\section{Method}
+
+\subsection{Overview}
+
+We propose a novel framework for the generative design of chemical compounds that simultaneously optimizes multiple objectives relevant to drug and material discovery, including chemical stability, bioavailability, and synthesis feasibility. Our approach leverages state-of-the-art generative models—specifically, diffusion-based and transformer-based architectures—augmented by structure-property prediction networks and reinforcement learning (RL) for multi-objective optimization. To rigorously evaluate our method, we introduce a new benchmark dataset and protocol focused on chemical novelty, diversity, and synthesizability.
+
+\subsection{Generative Model Architecture}
+
+Our framework is instantiated with two classes of generative models: (1) \textbf{Diffusion Models} and (2) \textbf{Transformer-Based Models}. Both are designed to operate over molecular representations such as SMILES strings or molecular graphs.
+
+\paragraph{Diffusion Model.} The diffusion model is trained to denoise molecular structures from corrupted versions, effectively learning the data distribution of feasible chemical compounds. The forward process gradually adds noise to the molecular representation, while the reverse process learns to reconstruct valid molecules conditioned on target properties.
+
+\paragraph{Transformer-Based Model.} The transformer model employs an encoder-decoder architecture where the input is a set of desired property constraints and the output is a sequence representing the chemical structure. Attention mechanisms facilitate learning complex dependencies between substructures and properties.
+
+\subsection{Multi-Objective Optimization via Reinforcement Learning}
+
+To ensure generated compounds satisfy multiple objectives, we integrate reinforcement learning into the generative process. We define a reward function $R(x)$ for each generated molecule $x$ as follows:
+
+\begin{equation}
+    R(x) = \lambda_1 S(x) + \lambda_2 B(x) + \lambda_3 F(x)
+\end{equation}
+
+where $S(x)$ denotes stability score, $B(x)$ denotes bioavailability prediction, $F(x)$ denotes synthesis feasibility score, and $\lambda_i$ are tunable hyperparameters balancing each objective.
+
+During training, molecules sampled from the generative model are evaluated by pretrained structure-property predictors for each objective. The RL agent updates model parameters via policy gradients (e.g., REINFORCE or PPO), maximizing expected reward over batches of generated samples. This encourages generation of molecules that jointly optimize all target properties.
+
+\subsection{Structure-Property Prediction Networks}
+
+To accurately estimate each objective, we employ specialized neural predictors:
+
+\begin{itemize}
+    \item \textbf{Stability Predictor:} A graph neural network (GNN) trained on experimental stability measurements.
+    \item \textbf{Bioavailability Predictor:} A transformer-based regression model leveraging ADME datasets.
+    \item \textbf{Synthesis Feasibility Predictor:} A classifier trained on retrosynthetic accessibility data.
+\end{itemize}
+
+Each predictor is pretrained using supervised learning on curated datasets (see Section~\ref{sec:datasets}), then fixed during RL fine-tuning to provide unbiased rewards.
+
+\subsection{Benchmark Dataset and Evaluation Protocol}
+
+To assess novelty, diversity, and synthesizability, we construct a benchmark dataset comprising:
+
+\begin{itemize}
+    \item A curated set of reference compounds from ChEMBL, ZINC, and proprietary synthesis databases.
+    \item Annotated property labels for stability, bioavailability, and synthetic accessibility.
+    \item Partitioned splits for training, validation, and test evaluation.
+\end{itemize}
+
+Generated molecules are evaluated against this benchmark using the following metrics:
+
+\begin{enumerate}
+    \item \textbf{Novelty:} Fraction of generated molecules not present in reference sets.
+    \item \textbf{Diversity:} Pairwise Tanimoto similarity distribution among generated samples.
+    \item \textbf{Synthesizability:} Average score from retrosynthetic analysis tools (e.g., SCScore).
+    \item \textbf{Multi-Objective Satisfaction Rate:} Proportion of generated molecules exceeding predefined thresholds for all objectives.
+\end{enumerate}
+
+Additionally, we perform ablation studies comparing diffusion versus transformer generators, RL versus supervised fine-tuning, and different reward weighting schemes.
+
+\subsection{Training Pipeline}
+
+The overall pipeline proceeds as follows:
+
+\begin{enumerate}
+    \item Pretrain structure-property predictors using labeled datasets.
+    \item Initialize generative model weights via unsupervised learning on molecular corpora.
+    \item Fine-tune the generative model using RL with multi-objective reward feedback from predictors.
+    \item Sample batches of molecules conditioned on desired property targets.
+    \item Evaluate generated molecules using benchmark metrics; iterate model development based on evaluation results.
+\end{enumerate}
+
+Hyperparameters are selected via grid search over validation splits. Training is performed on NVIDIA V100 GPUs; code will be released upon publication.
+
+\subsection{Implementation Details}
+
+All models are implemented in PyTorch. Molecular representations are encoded as graphs using RDKit and as SMILES sequences for transformer inputs. Structure-property predictors utilize standard GNN layers (GCN/GIN) or transformer blocks with positional encodings. For RL optimization, we use Adam with initial learning rate $10^{-4}$; policy gradient updates use batch sizes of 128 molecules per iteration.
+
+Data preprocessing includes canonicalization of SMILES strings and removal of duplicates or invalid structures. For synthesis feasibility scoring, we integrate open-source retrosynthesis tools and expert annotations.
+
+\subsection{Ethical Considerations}
+
+We ensure compliance with chemical safety standards by filtering generated compounds against known toxicophores and controlled substances lists. All datasets used are publicly available or licensed for research purposes.
+
+This methodology establishes a rigorous platform for AI-driven compound design with robust multi-objective control and benchmarking capabilities.

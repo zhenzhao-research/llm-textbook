@@ -1,0 +1,183 @@
+{
+  "chapter": "9.2",
+  "lab": "machine_text_detector_evasion",
+  "seed": 92,
+  "config": {
+    "n_texts": 1000,
+    "n_human": 500,
+    "n_machine": 500,
+    "n_train": 700,
+    "n_test": 300,
+    "human_mix": {
+      "informal": 250,
+      "formal": 150,
+      "long": 100
+    },
+    "attack_levels": [
+      "synonym",
+      "reorder",
+      "noise"
+    ],
+    "threshold": 0.5,
+    "feature_names": [
+      "log_len",
+      "uniq_ratio",
+      "char_entropy",
+      "bigram_repeat",
+      "punct_ratio",
+      "digit_ratio",
+      "comma_density",
+      "max_char_freq",
+      "avg_clause_len",
+      "marker_count",
+      "discourse_order"
+    ]
+  },
+  "metrics_before": {
+    "AUROC": 1.0,
+    "F1": 0.9966329966329966,
+    "accuracy": 0.9966666666666667,
+    "precision": 1.0,
+    "recall": 0.9932885906040269,
+    "TP": 148.0,
+    "FP": 0.0,
+    "FN": 1.0,
+    "TN": 151.0
+  },
+  "metrics_after": {
+    "synonym": {
+      "AUROC": 0.882261433841504,
+      "F1": 0.0,
+      "accuracy": 0.5033333333333333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "TP": 0.0,
+      "FP": 0.0,
+      "FN": 149.0,
+      "TN": 151.0,
+      "machine_recall": 0.0
+    },
+    "reorder": {
+      "AUROC": 0.860838259478199,
+      "F1": 0.0,
+      "accuracy": 0.5033333333333333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "TP": 0.0,
+      "FP": 0.0,
+      "FN": 149.0,
+      "TN": 151.0,
+      "machine_recall": 0.0
+    },
+    "noise": {
+      "AUROC": 0.5622027645673141,
+      "F1": 0.0,
+      "accuracy": 0.5033333333333333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "TP": 0.0,
+      "FP": 0.0,
+      "FN": 149.0,
+      "TN": 151.0,
+      "machine_recall": 0.0
+    }
+  },
+  "robustness_gap": {
+    "synonym": {
+      "gap_AUROC": 0.11773856615849598,
+      "relative_gap_AUROC": 0.11773856615849598,
+      "gap_F1": 0.9966329966329966,
+      "relative_gap_F1": 1.0,
+      "gap_accuracy": 0.4933333333333334,
+      "relative_gap_accuracy": 0.4949832775919733
+    },
+    "reorder": {
+      "gap_AUROC": 0.13916174052180097,
+      "relative_gap_AUROC": 0.13916174052180097,
+      "gap_F1": 0.9966329966329966,
+      "relative_gap_F1": 1.0,
+      "gap_accuracy": 0.4933333333333334,
+      "relative_gap_accuracy": 0.4949832775919733
+    },
+    "noise": {
+      "gap_AUROC": 0.4377972354326859,
+      "relative_gap_AUROC": 0.4377972354326859,
+      "gap_F1": 0.9966329966329966,
+      "relative_gap_F1": 1.0,
+      "gap_accuracy": 0.4933333333333334,
+      "relative_gap_accuracy": 0.4949832775919733
+    }
+  },
+  "feature_importance": {
+    "log_len": 1.132223393443291,
+    "uniq_ratio": -0.5583710379025303,
+    "char_entropy": 1.0257680762664922,
+    "bigram_repeat": -0.37189482804161234,
+    "punct_ratio": -0.0951382804607815,
+    "digit_ratio": 0.0,
+    "comma_density": 0.3654892505903361,
+    "max_char_freq": -0.5932117488693341,
+    "avg_clause_len": -1.5999306307911494,
+    "marker_count": 2.4436688423208994,
+    "discourse_order": -0.36641398536877473
+  },
+  "top_features": [
+    {
+      "feature": "marker_count",
+      "coef": 2.4436688423208994
+    },
+    {
+      "feature": "avg_clause_len",
+      "coef": -1.5999306307911494
+    },
+    {
+      "feature": "log_len",
+      "coef": 1.132223393443291
+    },
+    {
+      "feature": "char_entropy",
+      "coef": 1.0257680762664922
+    },
+    {
+      "feature": "max_char_freq",
+      "coef": -0.5932117488693341
+    }
+  ],
+  "sequence_signal": {
+    "AUROC": 1.0,
+    "human_mean_cv": 0.6512394419401639,
+    "bot_mean_cv": 0.061077467780052894,
+    "n_per_class": 400
+  },
+  "assertions": [
+    {
+      "name": "statistical_detector_strong_in_distribution",
+      "expected": "同分布测试集上统计特征检测器 AUROC > 0.95 且 F1 > 0.90",
+      "actual": "AUROC=1.000, F1=0.997, acc=0.997, pos_recall=0.993",
+      "passed": true
+    },
+    {
+      "name": "synonym_attack_collapses_thresholded_detector",
+      "expected": "同义词替换后 AUROC 至少下降 0.05，F1@0.5 下降超过 0.50",
+      "actual": "AUROC 1.000->0.882 (gap 0.118); F1 0.997->0.000; machine recall 0.993->0.000",
+      "passed": true
+    },
+    {
+      "name": "attacks_degrade_monotonically",
+      "expected": "AUROC 衰减按 synonym < reorder < noise 单调增大，噪声档 gap_AUROC ≥ 0.25",
+      "actual": "AUROC clean=1.000 > syn=0.882 > reorder=0.861 > noise=0.562; noise gap=0.438",
+      "passed": true
+    },
+    {
+      "name": "sequence_signal_is_complementary",
+      "expected": "行为间隔序列检测 AUROC > 0.90，且脚本变异系数 < 0.2、真人 > 0.4",
+      "actual": "seq AUROC=1.000; human mean CV=0.651, bot mean CV=0.061",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.502,
+  "artifacts": [
+    "outputs/v09/ch02.json",
+    "plots/v09_ch02_adversarial.svg"
+  ]
+}

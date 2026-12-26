@@ -1,0 +1,32 @@
+
+\section{Introduction}
+
+Proteins are the molecular workhorses of all living systems, carrying out a vast array of functions that underpin cellular processes and organismal physiology. Accurate functional annotation of proteins---assigning biological roles to sequences---is thus foundational for advancing our understanding of biology, disease mechanisms, and therapeutic discovery. Despite tremendous progress in sequencing technologies, which have exponentially expanded the number of known protein sequences, the majority of these remain functionally uncharacterized~\cite{uniprot2021}. Experimental approaches to protein function annotation, such as biochemical assays or mutagenesis studies, are labor-intensive, costly, and lag far behind the pace of sequence data generation.
+
+To address this annotation bottleneck, computational methods have been developed to infer protein function from sequence similarity, structural features, or literature mining~\cite{radivojac2013}. Classical approaches rely on homology-based transfer, where annotations are propagated from well-studied proteins to novel sequences based on sequence alignment. However, such methods struggle when dealing with remote homologs or orphan proteins lacking significant similarity to annotated entries. In recent years, deep learning has enabled the extraction of rich representations from protein sequences (e.g., via language models trained on large-scale datasets~\cite{rao2019}), while breakthroughs in structure prediction (such as AlphaFold~\cite{jumper2021}) have made high-quality 3D models widely accessible. Meanwhile, large language models (LLMs) trained on biomedical literature offer powerful tools for extracting domain knowledge and contextual cues directly from textual data.
+
+Despite these advances, current computational annotation pipelines often treat sequence, structure, and literature modalities in isolation. Methods leveraging only one modality may miss critical information encoded in others: for example, functionally important residues may be spatially conserved in structure but not evident from sequence alone; conversely, literature may describe subtle functional nuances not readily captured by structural analysis. Furthermore, most existing supervised approaches require large quantities of labeled data, limiting their utility for rare or novel proteins with sparse experimental annotations.
+
+\subsection{Gap and Motivation}
+
+The key gap in current protein annotation methodologies lies in their limited integration of heterogeneous data sources. While multimodal learning has demonstrated success in other domains such as vision-language tasks~\cite{lu2019vilbert}, its application to protein function prediction remains underexplored. There is a pressing need for frameworks that can effectively combine diverse biological signals---sequence embeddings, predicted structures, and contextual information mined from scientific texts---to provide robust and interpretable functional annotations. Moreover, leveraging semi-supervised strategies to exploit both labeled and unlabeled data is crucial for scaling annotation efforts to the growing universe of uncharacterized proteins.
+
+\subsection{Our Approach}
+
+In this work, we propose \textit{AI-Assisted Protein Function Annotation through Multi-Modal Learning}, an integrated pipeline that harnesses the complementary strengths of sequence-based embeddings, structure prediction models, and literature-derived knowledge via large language models. Our system is designed to automate and accelerate protein function annotation by jointly reasoning over multiple biological modalities. We benchmark our approach against experimentally validated annotations and introduce a novel semi-supervised learning framework that exploits both textual cues from literature and geometric features from predicted structures.
+
+At a high level, our method encodes protein sequences using state-of-the-art transformer-based models to generate rich embeddings capturing evolutionary and biochemical properties. Predicted 3D structures are analyzed using geometric deep learning techniques to extract spatial motifs indicative of function. Concurrently, we utilize LLMs trained on biomedical corpora to parse relevant functional descriptions from scientific publications. By integrating these modalities within a unified architecture---and incorporating unlabeled data through semi-supervised objectives---our approach delivers rapid, accurate, and interpretable protein annotations at scale.
+
+\subsection{Contributions}
+
+Our main contributions can be summarized as follows:
+
+\begin{itemize}
+    \item We propose a novel multi-modal learning pipeline that integrates sequence embeddings, structural features from predicted 3D models, and literature-derived insights via large language models for automated protein function annotation.
+    \item We introduce a semi-supervised learning strategy that leverages both labeled (experimentally annotated) and unlabeled proteins by combining textual cues from scientific literature with structural signals.
+    \item We systematically benchmark our integrated model against established baselines using experimentally validated annotations across diverse protein families.
+    \item We provide interpretability modules that elucidate how different modalities contribute to specific functional predictions, enabling more transparent AI-driven biological discovery.
+    \item We release an open-source implementation and curated datasets to facilitate further research in multi-modal protein annotation.
+\end{itemize}
+
+By bridging sequence analysis, structural modeling, and literature understanding within a unified framework, our approach addresses critical gaps in current computational annotation pipelines and sets the stage for scalable discovery in proteomics.

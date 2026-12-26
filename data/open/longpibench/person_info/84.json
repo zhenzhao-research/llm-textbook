@@ -1,0 +1,68 @@
+{
+    "name": "Priya Ramesh",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Research Analyst",
+            "organization": "Axis Bank",
+            "job_duties": "Conducted in-depth macroeconomic analysis to forecast market trends and provide actionable insights for the investment team. Prepared comprehensive reports on fiscal policies and their impact on banking operations. Led a small team in developing econometric models to assess loan portfolio risk. Collaborated with senior economists to present findings in quarterly review meetings. Managed the integration of external economic data sources into the bank\u2019s research workflows."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "position": "Junior Economist",
+            "organization": "CRISIL Limited",
+            "job_duties": "Assisted in preparing national economic outlooks and sectoral reports for clients across India. Utilized statistical software to analyze large datasets related to GDP, inflation, and employment rates. Supported policy evaluation projects by synthesizing government budget documents and regulatory changes. Presented research results to internal stakeholders and contributed recommendations for improving client services. Maintained up-to-date knowledge of global economic developments impacting Indian markets."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Economics Intern",
+            "organization": "Reserve Bank of India",
+            "job_duties": "Compiled data on monetary policy effects using RBI archives and public databases. Participated in weekly seminars discussing contemporary issues in Indian economics. Assisted senior analysts in drafting briefing notes for policymakers. Conducted literature reviews on financial inclusion initiatives and summarized key findings. Supported team efforts in organizing outreach programs for students interested in economics."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2020,
+            "position": "Policy Research Intern",
+            "organization": "NITI Aayog",
+            "job_duties": "Contributed to a project evaluating the economic impact of recent government reforms on rural development. Analyzed survey data from several states and created visual presentations for policy briefs. Engaged with local field officers to gather qualitative feedback from beneficiaries. Drafted sections of a white paper on public expenditure efficiency. Coordinated with other interns to produce monthly progress reports for supervisors."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2019,
+            "position": "Data Analysis Intern",
+            "organization": "Centre for Monitoring Indian Economy (CMIE)",
+            "job_duties": "Cleaned and validated large-scale labor market datasets for use in quarterly publications. Created interactive dashboards highlighting regional employment trends over time. Assisted lead analysts in formulating hypotheses regarding unemployment fluctuations during festival seasons. Developed Python scripts to automate repetitive data processing tasks. Presented internship findings at the CMIE annual intern symposium."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2017,
+            "end_year": 2020,
+            "degree": "B.A. (Hons) in Economics",
+            "institution": "Lady Shri Ram College for Women, University of Delhi",
+            "main_courses": [
+                "Microeconomics Theory",
+                "Macroeconomics",
+                "Indian Economic Development",
+                "Econometrics",
+                "Public Finance"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Economic research",
+        "Statistical analysis (Stata, R)",
+        "Data visualization (Tableau)",
+        "Report writing",
+        "Team collaboration",
+        "Econometric modeling",
+        "Policy evaluation",
+        "Presentation skills",
+        "Python programming",
+        "Survey design"
+    ]
+}

@@ -1,0 +1,8 @@
+== review/round_19 ==
+issues: 10 | severities: {'major': 3, 'minor': 7}
+objectives: 0 (covered 0, partial 0, gap 0)
+assessment blueprint items: 0 | objectives covered: 0/0
+code examples: 68 (ok 68, stale 0, failed 0, missing 0)
+  runnable rate: 100%
+evidence rows: 16
+errors: 0 | warnings: 0

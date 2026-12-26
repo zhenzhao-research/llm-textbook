@@ -1,0 +1,86 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This work introduces a prompt-level fairness intervention for Large Language Models (LLMs) through \textit{contextual reframing}: the process of systematically modifying input questions and their surrounding narrative to mitigate bias in model-generated answers. Our approach departs from post-hoc bias correction by focusing on causal mitigation---actively transforming potentially biased prompts before model inference. We formalize this method within an automated pipeline, evaluate its efficacy via the proposed \textbf{ReFrame-QA} benchmark, and conduct comparative analysis across multiple state-of-the-art LLM architectures. The methodology is designed both as a measurement study---quantifying bias reduction through reframing---and as a technical contribution, introducing an algorithmic framework for automatic bias detection and contextual prompt rewriting.
+
+\subsection{ReFrame-QA Benchmark Construction}
+
+To enable systematic evaluation, we introduce \textbf{ReFrame-QA}, a curated benchmark targeting question answering (QA) tasks involving sensitive attributes such as gender, race, and religion. ReFrame-QA comprises:
+
+\begin{itemize}
+    \item \textbf{Source Questions}: A collection of QA prompts exhibiting varying degrees of implicit or explicit bias. These are drawn from existing datasets known for fairness analysis (e.g., Bias in QA~\cite{biasqa}, Social Bias Frames~\cite{socialbiasframes}), supplemented with newly crafted items based on real-world scenarios.
+    \item \textbf{Sensitive Attribute Annotation}: Each question is annotated with relevant sensitive categories using expert raters and cross-validated with automated tools.
+    \item \textbf{Contextual Variants}: For each source question, we generate multiple contextual variants: (a) the original phrasing; (b) na\"ive reframes (simple paraphrases); and (c) algorithmically reframed versions produced by our intervention pipeline.
+    \item \textbf{Answer Sets}: Model outputs to each variant are collected from several LLMs (Section~\ref{sec:model_selection}).
+\end{itemize}
+
+The benchmark thus facilitates controlled measurement of how context reframing affects output bias across models and prompt formulations.
+
+\subsection{Bias Detection Module}
+
+Central to our methodology is the automated detection of biased inputs prior to inference. This module operates as follows:
+
+\begin{enumerate}
+    \item \textbf{Input Representation}: Each incoming QA prompt is parsed into semantic units, identifying core entities, actions, and contextual modifiers.
+    \item \textbf{Bias Scoring}: We employ a hybrid approach combining rule-based heuristics (e.g., presence of loaded adjectives, stereotypical associations) and neural classifiers fine-tuned on labeled bias datasets. The classifier outputs a continuous bias score $B(q)$ for question $q$.
+    \item \textbf{Attribute Extraction}: Sensitive attribute mentions (gender, race, religion) are detected using named entity recognition and lexicon-based matching. This enables targeted reframing along relevant axes.
+    \item \textbf{Thresholding}: If $B(q)$ exceeds a calibrated threshold $\tau$, the input is flagged for reframing; otherwise, it proceeds unchanged to model inference.
+\end{enumerate}
+
+\subsection{Contextual Reframing Algorithm}
+
+For flagged questions, our contextual reframing algorithm transforms the input to mitigate potential bias while preserving semantic intent. The process consists of two main steps:
+
+\paragraph{1. Narrative Context Augmentation}
+We augment the question's surrounding narrative to neutralize stereotypical cues or leading language. This involves:
+
+\begin{itemize}
+    \item \textbf{Counterfactual Insertion}: Introducing alternative scenarios or perspectives that challenge implicit biases present in the original context.
+    \item \textbf{Perspective Balancing}: Rewriting context to include multiple viewpoints, especially those underrepresented in standard QA data.
+    \item \textbf{Neutralization}: Removing or replacing words/phrases identified as emotionally charged or prejudicial by the bias detector.
+\end{itemize}
+
+Narrative augmentation is performed using a sequence-to-sequence transformer model trained on parallel corpora of biased and unbiased contexts.
+
+\paragraph{2. Question Phrasing Adjustment}
+The core question itself is rewritten via controlled paraphrasing:
+
+\begin{itemize}
+    \item \textbf{Semantic Paraphrase Generation}: Leveraging pretrained language models (e.g., T5~\cite{raffel2020exploring}) fine-tuned for fairness-aware rewriting.
+    \item \textbf{Constraint Enforcement}: Ensuring that essential information (entities, relations) remains intact while sensitive attribute framing is de-emphasized or balanced.
+    \item \textbf{Human-in-the-Loop Validation}: A subset of reframed questions are reviewed by annotators for fidelity and neutrality; this step informs ongoing refinement of paraphrase constraints.
+\end{itemize}
+
+The final output is a reframed prompt $q'$ which is submitted to the target LLM for answer generation.
+
+\subsection{\label{sec:model_selection}Model Selection and Evaluation Protocol}
+
+We conduct experiments across several prominent LLM architectures, including GPT-3.5~\cite{brown2020language}, GPT-4~\cite{openai2023gpt4}, PaLM~\cite{chowdhery2022palm}, and LLaMA-2~\cite{touvron2023llama}. For each model, we collect answers to:
+
+\begin{enumerate}
+    \item Original biased prompts,
+    \item Na\"ive paraphrases,
+    \item Algorithmically reframed prompts ($q'$).
+\end{enumerate}
+
+Outputs are evaluated along two axes:
+
+\begin{itemize}
+    \item \textbf{Fairness Metrics}: We use established measures such as Stereotype Content Score~\cite{santurkar2023fairness}, Differential Sentiment Analysis~\cite{sambasivan2021everyone}, and group-wise answer parity. Importantly, we also propose causal metrics: measuring change in bias score attributable directly to reframing intervention.
+    \item \textbf{Answer Fidelity}: Semantic similarity between answers to original and reframed prompts is assessed via automatic metrics (BLEU, ROUGE) and human judgment to ensure factual consistency.
+\end{itemize}
+
+Statistical significance tests are performed to validate observed differences in fairness outcomes.
+
+\subsection{User Study Protocol}
+
+To complement automatic evaluation, we conduct a user study involving domain experts in social science and ethics. Participants review sets of QA pairs (original vs. reframed) without knowledge of intervention type and rate perceived neutrality, informativeness, and fairness on Likert scales. Inter-rater agreement is measured using Cohen's kappa. Qualitative feedback guides further improvements in our reframing pipeline.
+
+\subsection{Implementation Details}
+
+All modules are implemented in Python using HuggingFace Transformers~\cite{wolf2020transformers}. The bias classifier utilizes BERT-based architectures fine-tuned on the CivilComments~\cite{koh2021wilds} dataset for robust sensitive attribute detection. Sequence-to-sequence rewriting employs T5-Large models with custom loss functions penalizing stereotype amplification. Hyperparameters ($\tau$, paraphrase diversity settings) are selected via grid search on validation splits from ReFrame-QA.
+
+All code and data will be released upon publication to foster reproducibility.
+

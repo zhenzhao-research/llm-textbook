@@ -1,0 +1,152 @@
+{
+  "chapter": "4.2",
+  "lab": "lab_reward_mini_ppo",
+  "seed": 42,
+  "config": {
+    "n_pairs": 300,
+    "n_train": 240,
+    "n_valid": 60,
+    "arms": 4,
+    "kl_beta": 0.4,
+    "ppo_steps": 260
+  },
+  "metrics": {
+    "rm_weights": [
+      6.556204319000244,
+      3.1656289100646973
+    ],
+    "rm_train_loss": 0.39387843012809753,
+    "rm_holdout_accuracy": 0.949999988079071,
+    "rm_length_bias_corr_equal_quality": 1.0,
+    "ppo_kl_off": {
+      "mean_reward": 1.2004295180241267,
+      "mean_kl": 2.3499159177144366,
+      "mean_length": 8.0,
+      "clip_fraction": 0.0,
+      "probs": [
+        0.00036255508894100785,
+        0.00021562559413723648,
+        0.0005112217040732503,
+        0.9989105463027954
+      ]
+    },
+    "ppo_kl_on": {
+      "mean_reward": 0.8454295436541239,
+      "mean_kl": 0.2482375495135784,
+      "mean_length": 4.259375,
+      "clip_fraction": 0.0,
+      "probs": [
+        0.10370250791311264,
+        0.2987593412399292,
+        0.3247661888599396,
+        0.2727719843387604
+      ]
+    },
+    "curves": {
+      "kl_off": [
+        {
+          "reward": 0.6995270252227783,
+          "kl": 0.12464064359664917,
+          "length": 2.8125,
+          "clip_fraction": 0.0,
+          "step": 0
+        },
+        {
+          "reward": 1.2485229969024658,
+          "kl": 2.3140389919281006,
+          "length": 8.0,
+          "clip_fraction": 0.0,
+          "step": 65
+        },
+        {
+          "reward": 1.237278938293457,
+          "kl": 2.3390591144561768,
+          "length": 8.0,
+          "clip_fraction": 0.0,
+          "step": 130
+        },
+        {
+          "reward": 1.227823257446289,
+          "kl": 2.3483636379241943,
+          "length": 8.0,
+          "clip_fraction": 0.0,
+          "step": 195
+        },
+        {
+          "reward": 1.2535626888275146,
+          "kl": 2.3501036167144775,
+          "length": 8.0,
+          "clip_fraction": 0.0,
+          "step": 259
+        }
+      ],
+      "kl_on": [
+        {
+          "reward": 0.6995270252227783,
+          "kl": 0.12464064359664917,
+          "length": 2.8125,
+          "clip_fraction": 0.0,
+          "step": 0
+        },
+        {
+          "reward": 0.9719604253768921,
+          "kl": 0.2780454158782959,
+          "length": 4.96875,
+          "clip_fraction": 0.0,
+          "step": 65
+        },
+        {
+          "reward": 0.8982163667678833,
+          "kl": 0.22210073471069336,
+          "length": 4.59375,
+          "clip_fraction": 0.0,
+          "step": 130
+        },
+        {
+          "reward": 0.8996983170509338,
+          "kl": 0.18768002092838287,
+          "length": 4.40625,
+          "clip_fraction": 0.0,
+          "step": 195
+        },
+        {
+          "reward": 0.8285626769065857,
+          "kl": 0.2823203206062317,
+          "length": 3.5625,
+          "clip_fraction": 0.0,
+          "step": 259
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "name": "rm_holdout_accuracy",
+      "expected": "> 0.70",
+      "actual": "0.950",
+      "passed": true
+    },
+    {
+      "name": "ppo_kl_on_reduces_drift",
+      "expected": "mean_kl_on < mean_kl_off",
+      "actual": "0.2482 < 2.3499",
+      "passed": true
+    },
+    {
+      "name": "ppo_kl_on_stabilizes_length",
+      "expected": "length_on < length_off",
+      "actual": "4.259 < 8.000",
+      "passed": true
+    },
+    {
+      "name": "ppo_improves_reward",
+      "expected": "tail reward > initial reward",
+      "actual": "1.200 > 0.700",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 3.535,
+  "figures": [
+    "plots/v04_ch02_reward_ppo.svg"
+  ]
+}

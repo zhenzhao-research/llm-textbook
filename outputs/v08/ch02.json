@@ -1,0 +1,223 @@
+{
+  "chapter": "8.2",
+  "lab": "ci_paired_tests_passk",
+  "seed": 42,
+  "config": {
+    "n": 200,
+    "bootstrap_B": 2000,
+    "permutation_B": 10000,
+    "n_candidates": 200,
+    "k_grid": [
+      1,
+      5,
+      10,
+      20,
+      50
+    ],
+    "pvals_3": [
+      0.001,
+      0.04,
+      0.03
+    ],
+    "pvals_5": [
+      0.004,
+      0.008,
+      0.03,
+      0.2,
+      0.65
+    ]
+  },
+  "metrics": {
+    "acc_a": 0.7,
+    "acc_b": 0.6,
+    "wilson_a": [
+      0.6332093162728074,
+      0.7592525531762859
+    ],
+    "wilson_b": [
+      0.53083672039262,
+      0.6653942143319266
+    ],
+    "bootstrap_a": [
+      0.635,
+      0.765
+    ],
+    "bootstrap_paired_diff": [
+      0.04,
+      0.165
+    ],
+    "mcnemar": {
+      "n01": 30,
+      "n10": 10,
+      "stat": 9.025,
+      "p_value": 0.0022214337732293643
+    },
+    "paired_permutation": {
+      "abs_mean_diff": 0.1,
+      "p_value": 0.0031996800319968005
+    },
+    "holm_3": [
+      true,
+      false,
+      false
+    ],
+    "bh_3": [
+      true,
+      true,
+      true
+    ],
+    "holm_5": [
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "bh_5": [
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "width_by_n": [
+      {
+        "n": 50,
+        "k": 35,
+        "lo": 0.562496495355466,
+        "hi": 0.8089644649911906,
+        "width": 0.2464679696357246
+      },
+      {
+        "n": 100,
+        "k": 70,
+        "lo": 0.6041514536665332,
+        "hi": 0.7810511470506724,
+        "width": 0.17689969338413913
+      },
+      {
+        "n": 200,
+        "k": 140,
+        "lo": 0.6332093162728074,
+        "hi": 0.7592525531762859,
+        "width": 0.12604323690347852
+      },
+      {
+        "n": 400,
+        "k": 280,
+        "lo": 0.6533627542224784,
+        "hi": 0.7428323280438028,
+        "width": 0.08946957382132448
+      },
+      {
+        "n": 800,
+        "k": 560,
+        "lo": 0.6673507315859194,
+        "hi": 0.7307377179318101,
+        "width": 0.06338698634589068
+      }
+    ],
+    "pass_at_k_curves": {
+      "10": [
+        0.050000000000000044,
+        0.22828446073733422,
+        0.40854786608141713,
+        0.660225623763214,
+        0.9479063705959571
+      ],
+      "50": [
+        0.25,
+        0.7666870346193357,
+        0.9479063705959571,
+        0.9977494791566975,
+        0.9999999556499078
+      ],
+      "100": [
+        0.5,
+        0.9703083947657067,
+        0.9992289739372822,
+        0.9999996678312922,
+        1.0
+      ]
+    },
+    "passk_k10_sd": [
+      {
+        "c": 10,
+        "n": 200,
+        "k": 10,
+        "estimate": 0.40854786608141713,
+        "bootstrap_sd": 0.09739271107291336
+      },
+      {
+        "c": 50,
+        "n": 200,
+        "k": 10,
+        "estimate": 0.9479063705959571,
+        "bootstrap_sd": 0.024261431408663853
+      },
+      {
+        "c": 100,
+        "n": 200,
+        "k": 10,
+        "estimate": 0.9992289739372822,
+        "bootstrap_sd": 0.0007420888533379297
+      }
+    ],
+    "sample_size_table": [
+      {
+        "h": 0.05,
+        "p": 0.5,
+        "alpha": 0.05,
+        "n": 385
+      },
+      {
+        "h": 0.03,
+        "p": 0.5,
+        "alpha": 0.05,
+        "n": 1068
+      },
+      {
+        "h": 0.05,
+        "p": 0.9,
+        "alpha": 0.05,
+        "n": 139
+      },
+      {
+        "h": 0.02,
+        "p": 0.5,
+        "alpha": 0.05,
+        "n": 2401
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "name": "wilson_in_bounds_and_narrows",
+      "expected": "intervals in [0,1]; width(800) < width(50)",
+      "actual": "A [0.633,0.759], B [0.531,0.665], width50=0.246->width800=0.063",
+      "passed": true
+    },
+    {
+      "name": "paired_tests_agree_direction",
+      "expected": "McNemar p<0.05 and permutation p<0.05; paired diff CI excludes 0",
+      "actual": "McNemar stat=9.03, p=2.22e-03; permutation p=3.20e-03; diff CI [0.040,0.165]; acc 0.700 vs 0.600",
+      "passed": true
+    },
+    {
+      "name": "multiple_comparison_rules",
+      "expected": "Holm([.001,.04,.03])=[T,F,F]; BH=[T,T,T]; Holm5=[T,T,F,F,F]? BH5=[T,T,T,F,F]",
+      "actual": "holm3=[True, False, False], bh3=[True, True, True], holm5=[True, True, False, False, False], bh5=[True, True, True, False, False]",
+      "passed": true
+    },
+    {
+      "name": "pass_at_k_and_sample_size",
+      "expected": "monotone in k; pass@1 = c/n; required n(h=.05,p=.5)=385",
+      "actual": "curves=[0.25, 0.7666870346193357, 0.9479063705959571, 0.9977494791566975, 0.9999999556499078], sd@10=[0.0974, 0.0243, 0.0007], n(h=.05)=385",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.441,
+  "figures": [
+    "plots/v08_ch02_stats.svg"
+  ]
+}

@@ -1,0 +1,21 @@
+
+\section{Related Work}
+
+\subsection{Agent-Based Modeling for Policy Simulation}
+
+Agent-based modeling (ABM) has long been established as a powerful tool for simulating complex social and economic systems, enabling researchers to analyze emergent phenomena arising from individual agent interactions~\cite{epstein2006generative, tesfatsion2006agent}. ABMs have been extensively applied to the study of public policy impacts, ranging from epidemiological interventions~\cite{ajelli2010comparing} to economic reforms~\cite{gilbert2008agent}. These models facilitate exploration of counterfactual scenarios and allow for granular examination of heterogeneous agent behaviors. However, traditional ABMs often rely on handcrafted rules and domain-specific assumptions that may limit scalability and adaptability to new contexts~\cite{macal2010tutorial}. While recent work has explored data-driven approaches for parameterizing agents~\cite{yang2021data}, there remains a gap in integrating flexible reasoning capabilities and generating interpretable explanations of simulated outcomes.
+
+\subsection{Large Language Models in Social Science and Decision Support}
+
+The advent of large language models (LLMs) has spurred research into their application for social science analysis and decision support~\cite{horton2023large, argyle2023out}. LLMs demonstrate remarkable abilities in synthesizing information, reasoning about hypothetical scenarios, and generating coherent narratives. Recent studies have employed LLMs to forecast policy effects by leveraging natural language descriptions and external knowledge bases~\cite{wu2023language, peng2023instruction}. Furthermore, LLMs have shown promise in augmenting simulation environments through the dynamic generation of agent behaviors or scenario constraints~\cite{park2023generative}. Despite these advances, existing works primarily focus on short-term predictions or qualitative analyses, lacking integration with quantitative simulation frameworks that can project long-term outcomes. Moreover, questions remain regarding the transparency and reliability of LLM-generated explanations in high-stakes public decision-making contexts.
+
+\subsection{Causal Reasoning and Interpretability in AI Systems}
+
+Interpretability and causal reasoning are critical for deploying AI systems in domains where decisions bear significant societal consequences~\cite{doshi2017towards}. Causal inference techniques such as structural causal models~\cite{pearl2009causality} have been used to elucidate relationships between policy interventions and observed outcomes. In simulation-based policy analysis, efforts have been made to generate counterfactual explanations and trace causal pathways using both statistical methods and symbolic reasoning~\cite{karimi2021survey}. More recently, research has begun to explore how LLMs can support causal reasoning tasks by synthesizing narrative explanations or mapping causal graphs from textual input~\cite{qin2023large}. Nonetheless, a unified framework that combines the rigorous causal modeling capabilities of ABMs with the interpretability afforded by LLM-generated narratives remains an open challenge.
+
+\subsection{Benchmarks and Frameworks for Transparent Policy Simulation}
+
+The development of standardized benchmarks is essential for evaluating the accuracy, robustness, and transparency of policy simulation systems~\cite{hendrycks2021measuring}. Existing benchmarks in economic forecasting typically focus on time series prediction or macroeconomic indicator estimation~\cite{gao2022forecasting}, while social policy simulations lack widely adopted metrics for assessing scenario validity and explanation quality. Frameworks for transparent AI use in public decision-making have emphasized explainable interfaces, auditability, and stakeholder engagement~\cite{kalkman2019responsible}. However, few works systematically combine quantitative simulation accuracy with interpretable narrative generation or provide comprehensive evaluation protocols tailored to policy contexts. This paper addresses these gaps by proposing a benchmark for policy simulation accuracy and a framework for transparent integration of LLM reasoning within agent-based models.
+
+
+

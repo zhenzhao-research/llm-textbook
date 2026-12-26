@@ -1,0 +1,435 @@
+{
+  "chapter": "3.6",
+  "lab": "roofline_mfu",
+  "seed": 42,
+  "config": {
+    "vocab_size": 32000,
+    "d_model": 768,
+    "n_layer": 12,
+    "n_head": 12,
+    "d_ff": 3072,
+    "max_seq_len": 1024,
+    "dtype_bytes": 2,
+    "params": 137822976,
+    "train_configs": [
+      [
+        1,
+        128
+      ],
+      [
+        1,
+        1024
+      ],
+      [
+        8,
+        512
+      ],
+      [
+        32,
+        1024
+      ],
+      [
+        64,
+        1024
+      ]
+    ],
+    "headline_train": [
+      8,
+      512
+    ],
+    "decode_batches": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "decode_context": 64,
+    "cpu_bench": {
+      "bandwidth_gb": 0.05,
+      "matmul_shape": 128,
+      "repeat": 3
+    }
+  },
+  "hardware": {
+    "source": "bench_cpu_bandwidth + bench_cpu_matmul on current CPU host (shared VM)",
+    "bw_gbps_peak": 24.40960488697651,
+    "bw_gbps_median": 24.31875861502543,
+    "peak_tflops": 0.12671996173817102,
+    "median_tflops": 0.06476989358394286,
+    "bw_bytes_per_s": 24409604886.97651,
+    "peak_flops": 126719961738.17102,
+    "ridge_point": 5.191397498030832,
+    "cpu_bench_raw": {
+      "bandwidth": {
+        "gb": 0.05,
+        "bytes": 50000000,
+        "repeat": 3,
+        "samples_gbps": [
+          24.40960488697651,
+          23.972651997749928,
+          24.31875861502543
+        ],
+        "median_gbps": 24.31875861502543,
+        "peak_gbps": 24.40960488697651
+      },
+      "matmul": {
+        "shape": 128,
+        "repeat": 3,
+        "flops_per_matmul": 4194304.0,
+        "samples_tflops": [
+          0.048083274123451085,
+          0.12671996173817102,
+          0.06476989358394286
+        ],
+        "median_tflops": 0.06476989358394286,
+        "peak_tflops": 0.12671996173817102
+      }
+    },
+    "measured_matmul_mfu_median_over_peak": 0.5111262084956316
+  },
+  "metrics": {
+    "ai": 1338.3386319782926,
+    "bound": "compute",
+    "mfu": 1.0,
+    "est_time_s": 28.559554805088396,
+    "mem_weights": 275645952,
+    "mem_activations": 2428502016,
+    "mem_weights_MB": 275.645952,
+    "mem_activations_MB": 2428.502016,
+    "headline_train": {
+      "batch": 8,
+      "seq_len": 512
+    },
+    "training_configs": [
+      {
+        "batch": 1,
+        "seq_len": 128,
+        "ai": 319.1051905540203,
+        "bound": "compute",
+        "ridge_point": 5.191397498030832,
+        "mfu": 1.0,
+        "est_time_s": 0.8495897837978141,
+        "train_flops": 107659984896.0,
+        "bytes_moved": 337380864.0,
+        "mem_weights_bytes": 275645952,
+        "mem_activations_bytes": 61734912,
+        "flops_per_token": 841093632.0,
+        "compute_time_s": 0.8495897837978141,
+        "memory_time_s": 0.013821643798093843
+      },
+      {
+        "batch": 1,
+        "seq_len": 1024,
+        "ai": 931.3017733368002,
+        "bound": "compute",
+        "ridge_point": 5.191397498030832,
+        "mfu": 1.0,
+        "est_time_s": 7.597449275791547,
+        "train_flops": 962748481536.0,
+        "bytes_moved": 1033766400.0,
+        "mem_weights_bytes": 275645952,
+        "mem_activations_bytes": 758120448,
+        "flops_per_token": 940184064.0,
+        "compute_time_s": 7.597449275791547,
+        "memory_time_s": 0.04235080431603198
+      },
+      {
+        "batch": 8,
+        "seq_len": 512,
+        "ai": 1338.3386319782926,
+        "bound": "compute",
+        "ridge_point": 5.191397498030832,
+        "mfu": 1.0,
+        "est_time_s": 28.559554805088396,
+        "train_flops": 3619065692160.0,
+        "bytes_moved": 2704147968.0,
+        "mem_weights_bytes": 275645952,
+        "mem_activations_bytes": 2428502016,
+        "flops_per_token": 883560960.0,
+        "compute_time_s": 28.559554805088396,
+        "memory_time_s": 0.11078212779440645
+      },
+      {
+        "batch": 32,
+        "seq_len": 1024,
+        "ai": 1255.6479813953406,
+        "bound": "compute",
+        "ridge_point": 5.191397498030832,
+        "mfu": 1.0,
+        "est_time_s": 243.1183768253295,
+        "train_flops": 30807951409152.0,
+        "bytes_moved": 24535500288.0,
+        "mem_weights_bytes": 275645952,
+        "mem_activations_bytes": 24259854336,
+        "flops_per_token": 940184064.0,
+        "compute_time_s": 243.1183768253295,
+        "memory_time_s": 1.005157617323444
+      },
+      {
+        "batch": 64,
+        "seq_len": 1024,
+        "ai": 1262.7411624138133,
+        "bound": "compute",
+        "ridge_point": 5.191397498030832,
+        "mfu": 1.0,
+        "est_time_s": 486.236753650659,
+        "train_flops": 61615902818304.0,
+        "bytes_moved": 48795354624.0,
+        "mem_weights_bytes": 275645952,
+        "mem_activations_bytes": 48519708672,
+        "flops_per_token": 940184064.0,
+        "compute_time_s": 486.236753650659,
+        "memory_time_s": 1.9990227146214175
+      }
+    ],
+    "decode_sweep": [
+      {
+        "batch": 1,
+        "context_len": 64,
+        "ai": 0.991513483946893,
+        "bound": "memory",
+        "mfu": 0.19099163266210836,
+        "est_time_s": 0.011389174437162922,
+        "decode_flops": 275645952.0,
+        "mem_weights_bytes": 275645952,
+        "mem_kv_bytes": 2359296,
+        "bytes_moved": 278005248.0,
+        "ridge_point": 5.191397498030832
+      },
+      {
+        "batch": 2,
+        "context_len": 64,
+        "ai": 1.9663395953519716,
+        "bound": "memory",
+        "mfu": 0.3787688375043196,
+        "est_time_s": 0.011485828848855541,
+        "decode_flops": 551291904.0,
+        "mem_weights_bytes": 275645952,
+        "mem_kv_bytes": 4718592,
+        "bytes_moved": 280364544.0,
+        "ridge_point": 5.191397498030832
+      },
+      {
+        "batch": 4,
+        "context_len": 64,
+        "ai": 3.867586920329093,
+        "bound": "memory",
+        "mfu": 0.7449991879443101,
+        "est_time_s": 0.01167913767224078,
+        "decode_flops": 1102583808.0,
+        "mem_weights_bytes": 275645952,
+        "mem_kv_bytes": 9437184,
+        "bytes_moved": 285083136.0,
+        "ridge_point": 5.191397498030832
+      },
+      {
+        "batch": 8,
+        "context_len": 64,
+        "ai": 7.487319095673942,
+        "bound": "compute",
+        "mfu": 1.0,
+        "est_time_s": 0.017401896163418362,
+        "decode_flops": 2205167616.0,
+        "mem_weights_bytes": 275645952,
+        "mem_kv_bytes": 18874368,
+        "bytes_moved": 294520320.0,
+        "ridge_point": 5.191397498030832
+      },
+      {
+        "batch": 16,
+        "context_len": 64,
+        "ai": 14.072782344032582,
+        "bound": "compute",
+        "mfu": 1.0,
+        "est_time_s": 0.034803792326836724,
+        "decode_flops": 4410335232.0,
+        "mem_weights_bytes": 275645952,
+        "mem_kv_bytes": 37748736,
+        "bytes_moved": 313394688.0,
+        "ridge_point": 5.191397498030832
+      },
+      {
+        "batch": 32,
+        "context_len": 64,
+        "ai": 25.119850924504284,
+        "bound": "compute",
+        "mfu": 1.0,
+        "est_time_s": 0.06960758465367345,
+        "decode_flops": 8820670464.0,
+        "mem_weights_bytes": 275645952,
+        "mem_kv_bytes": 75497472,
+        "bytes_moved": 351143424.0,
+        "ridge_point": 5.191397498030832
+      },
+      {
+        "batch": 64,
+        "context_len": 64,
+        "ai": 41.34939030317431,
+        "bound": "compute",
+        "mfu": 1.0,
+        "est_time_s": 0.1392151693073469,
+        "decode_flops": 17641340928.0,
+        "mem_weights_bytes": 275645952,
+        "mem_kv_bytes": 150994944,
+        "bytes_moved": 426640896.0,
+        "ridge_point": 5.191397498030832
+      },
+      {
+        "batch": 128,
+        "context_len": 64,
+        "ai": 61.08118543336923,
+        "bound": "compute",
+        "mfu": 1.0,
+        "est_time_s": 0.2784303386146938,
+        "decode_flops": 35282681856.0,
+        "mem_weights_bytes": 275645952,
+        "mem_kv_bytes": 301989888,
+        "bytes_moved": 577635840.0,
+        "ridge_point": 5.191397498030832
+      }
+    ],
+    "decode_b1": {
+      "batch": 1,
+      "context_len": 64,
+      "ai": 0.991513483946893,
+      "bound": "memory",
+      "mfu": 0.19099163266210836,
+      "est_time_s": 0.011389174437162922,
+      "decode_flops": 275645952.0,
+      "mem_weights_bytes": 275645952,
+      "mem_kv_bytes": 2359296,
+      "bytes_moved": 278005248.0,
+      "ridge_point": 5.191397498030832
+    },
+    "decode_b64": {
+      "batch": 64,
+      "context_len": 64,
+      "ai": 41.34939030317431,
+      "bound": "compute",
+      "mfu": 1.0,
+      "est_time_s": 0.1392151693073469,
+      "decode_flops": 17641340928.0,
+      "mem_weights_bytes": 275645952,
+      "mem_kv_bytes": 150994944,
+      "bytes_moved": 426640896.0,
+      "ridge_point": 5.191397498030832
+    },
+    "decode_b128": {
+      "batch": 128,
+      "context_len": 64,
+      "ai": 61.08118543336923,
+      "bound": "compute",
+      "mfu": 1.0,
+      "est_time_s": 0.2784303386146938,
+      "decode_flops": 35282681856.0,
+      "mem_weights_bytes": 275645952,
+      "mem_kv_bytes": 301989888,
+      "bytes_moved": 577635840.0,
+      "ridge_point": 5.191397498030832
+    },
+    "ridge_point": 5.191397498030832,
+    "boundary_note": "CPU 实测只标定当前共享云主机（numpy 带宽 + torch fp32 方阵乘峰值），不是 GPU 性能；峰值采样受调度噪声影响，故同时保留 median。训练时间/内存是解析估算，未实际训练；激活口径沿用 2.6 的 saved-for-backward 近似，未计优化器状态/通信/碎片；MFU 是 roofline 可达上界而非实测 MFU。",
+    "formula_notes": {
+      "training_flops": "3*B*(2*P*T + 4*L*T^2*d)",
+      "training_bytes": "P*dtype_bytes + saved_activations",
+      "decode_flops": "2*P*B",
+      "decode_bytes": "P*dtype_bytes + 2*B*L*T*h*d_head*dtype_bytes",
+      "roofline": "attainable = min(peak_flops, bw*AI); MFU_bound = attainable/peak_flops"
+    }
+  },
+  "assertions": [
+    {
+      "name": "cpu_bench_positive_and_consistent",
+      "expected": "bandwidth and matmul peaks positive, peak >= median",
+      "actual": {
+        "bw_peak_gbps": 24.40960488697651,
+        "bw_median_gbps": 24.31875861502543,
+        "peak_tflops": 0.12671996173817102,
+        "median_tflops": 0.06476989358394286
+      },
+      "passed": true
+    },
+    {
+      "name": "roofline_ridge_and_side_classification",
+      "expected": "AI<ridge => memory & MFU<1; AI==ridge => compute & MFU=1",
+      "actual": {
+        "ridge": 5.191397498030832,
+        "below": "memory",
+        "at_ridge": "compute",
+        "below_mfu": 0.5,
+        "ridge_mfu": 1.0
+      },
+      "passed": true
+    },
+    {
+      "name": "headline_training_estimate_matches_closed_form",
+      "expected": "AI>ridge, compute-bound, MFU=1; est_time == compute_time > memory_time",
+      "actual": {
+        "ai": 1338.3386319782926,
+        "ridge": 5.191397498030832,
+        "bound": "compute",
+        "mfu": 1.0,
+        "est_time_s": 28.559554805088396
+      },
+      "passed": true
+    },
+    {
+      "name": "decode_batch_sweep_crosses_ridge",
+      "expected": "batch=1 memory-bound (MFU<1), batch=128 compute-bound (MFU=1), AI increasing",
+      "actual": {
+        "b1": {
+          "batch": 1,
+          "context_len": 64,
+          "ai": 0.991513483946893,
+          "bound": "memory",
+          "mfu": 0.19099163266210836,
+          "est_time_s": 0.011389174437162922,
+          "decode_flops": 275645952.0,
+          "mem_weights_bytes": 275645952,
+          "mem_kv_bytes": 2359296,
+          "bytes_moved": 278005248.0,
+          "ridge_point": 5.191397498030832
+        },
+        "b64": {
+          "batch": 128,
+          "context_len": 64,
+          "ai": 61.08118543336923,
+          "bound": "compute",
+          "mfu": 1.0,
+          "est_time_s": 0.2784303386146938,
+          "decode_flops": 35282681856.0,
+          "mem_weights_bytes": 275645952,
+          "mem_kv_bytes": 301989888,
+          "bytes_moved": 577635840.0,
+          "ridge_point": 5.191397498030832
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "memory_closed_forms",
+      "expected": "weight_bytes=2e6; recompute activation=1/4; kv formula; io formula",
+      "actual": {
+        "weight": 2000000,
+        "act_recompute_bytes": 9728,
+        "kv": 4096,
+        "io_tiled": 163840
+      },
+      "passed": true
+    },
+    {
+      "name": "invalid_inputs_rejected",
+      "expected": "estimate_intensity(bytes=0) and roofline_bound(ai<0) raise ValueError",
+      "actual": 2,
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.06787874800011195,
+  "figures": [
+    "plots/v03_ch06_roofline.svg"
+  ]
+}

@@ -1,0 +1,24 @@
+
+\section{Related Work}
+
+Modeling human trust in AI systems is a multidisciplinary endeavor, drawing from fields such as human-computer interaction, social psychology, and machine learning. In this section, we review prior research along four dimensions: (1) trust calibration in AI systems, (2) explanation generation and interpretability, (3) uncertainty communication and transparency cues, and (4) LLMs as simulation tools for behavioral modeling.
+
+\subsection{Trust Calibration in AI Systems}
+
+Trust calibration refers to the alignment of user trust with the true reliability of an AI system~\cite{lee2004trust, hoff2015trust}. Miscalibration can result in under-reliance or over-reliance on automated systems, potentially leading to suboptimal decision-making or safety risks~\cite{schaefer2016meta}. Early work focused on identifying factors influencing trust formation, such as perceived competence, predictability, and intent~\cite{muir1994trust}. More recent studies have examined dynamic trust calibration in interactive settings~\cite{yin2019understanding}, highlighting the importance of adaptive system behavior and feedback. However, empirical approaches to measuring trust often require costly human subject studies. Our work addresses this gap by leveraging large language models (LLMs) as simulated proxies for human participants, enabling scalable experimentation on trust calibration mechanisms.
+
+\subsection{Explanation Generation and Interpretability}
+
+Explanations are widely recognized as critical for fostering appropriate levels of user trust in AI systems~\cite{doshi2017towards, miller2019explanation}. Various explanation styles---including feature-based rationales~\cite{ribeiro2016should}, counterfactual reasoning~\cite{wachter2017counterfactual}, and example-based explanations~\cite{cai2019human}---have been explored to improve users' understanding of model predictions. Empirical studies demonstrate that explanation quality affects not only immediate trust but also longer-term reliance and calibration~\cite{lai2020chicago}. Nevertheless, systematic evaluations linking specific explanation strategies to quantitative trust outcomes remain limited. Our study contributes a dataset mapping explanation styles to user trust behaviors, both through LLM-based simulations and validation with real participants.
+
+\subsection{Uncertainty Communication and System Transparency}
+
+The manner in which AI systems communicate uncertainty has significant implications for user trust calibration~\cite{begoli2019need}. Methods such as confidence scores~\cite{zhang2020effect}, probabilistic outputs~\cite{kulesza2013too}, and visual uncertainty cues~\cite{sutton2022uncertainty} have been proposed to help users gauge the reliability of automated decisions. Transparency features---such as revealing model limitations or decision boundaries---can further modulate user expectations and foster more calibrated trust~\cite{dodge2019explaining}. However, striking the right balance between informativeness and cognitive overload remains an open challenge. Existing literature often focuses on isolated aspects of uncertainty or transparency without integrating them into holistic experimental protocols. Our approach jointly examines these factors within a simulation framework to elucidate their combined effects on trust calibration.
+
+\subsection{Large Language Models as Behavioral Simulators}
+
+Recent advances in LLMs have enabled their use as synthetic participants for simulating human reasoning and decision-making processes~\cite{argyle2023out}, including in domains such as moral judgment~\cite{jiang2023characterizing} and social cognition~\cite{park2023generative}. These models can emulate diverse demographic profiles and response patterns at scale, facilitating rapid prototyping of behavioral experiments prior to costly real-world deployments. While concerns regarding fidelity and ecological validity persist~\cite{shiffrin2023large}, preliminary evidence suggests that LLMs can capture salient aspects of human attitudes toward AI explanations and uncertainty cues~\cite{miotto2023using}. Our work builds upon this paradigm by systematically validating LLM-simulated results against data from actual user studies, thereby advancing methodological rigor in simulation-based research on trust calibration.
+
+\vspace{-0.5em}
+In summary, our research synthesizes insights from prior work on trust calibration, explainability, uncertainty communication, and LLM-based behavioral modeling. By bridging these areas through a novel simulation-driven experimental protocol validated with human subjects, we offer new perspectives on the interplay between interpretability techniques and social psychological factors underlying user trust in AI.
+

@@ -1,0 +1,194 @@
+{
+  "chapter": "0.2",
+  "lab": "prob_info_sampling",
+  "seed": 42,
+  "V": 20,
+  "config": {
+    "V": 20,
+    "seq_len": 64,
+    "T_grid": [
+      0.5,
+      1.0,
+      1.5
+    ],
+    "top_p_grid": [
+      0.9,
+      1.0
+    ],
+    "n_samples": 1000
+  },
+  "metrics": {
+    "entropy_p": 2.573946000122553,
+    "entropy_q": 2.99532016969774,
+    "ce_pq": 2.9859540139105123,
+    "kl_pq": 0.4120080138079584,
+    "kl_qp": 0.3222383180408586,
+    "perplexity": 19.805387841877014,
+    "sample_perplexity_q": 19.81754972010454,
+    "hand_3d": {
+      "entropy": 0.6931471805599453,
+      "cross_entropy": 1.0986122886651097,
+      "kl": 0.4054651081071644
+    },
+    "samples": [
+      11,
+      2,
+      14,
+      8,
+      0,
+      19,
+      11,
+      12,
+      0,
+      2,
+      1,
+      17,
+      6,
+      13,
+      2,
+      0,
+      3,
+      0,
+      13,
+      6,
+      11,
+      1,
+      18,
+      16,
+      11,
+      0,
+      2,
+      0,
+      0,
+      8,
+      10,
+      18,
+      1,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      7,
+      2,
+      13,
+      9,
+      1,
+      13,
+      12,
+      1,
+      1,
+      8,
+      0,
+      0,
+      0,
+      12,
+      7,
+      9,
+      11,
+      2,
+      4,
+      0,
+      0,
+      7,
+      2,
+      4,
+      11
+    ],
+    "empirical_kl_by_temp": [
+      {
+        "T": 0.5,
+        "top_p": 0.9,
+        "empirical_kl": 2.06774,
+        "n_used_tokens": 5,
+        "argmax_freq": 0.58
+      },
+      {
+        "T": 0.5,
+        "top_p": 1.0,
+        "empirical_kl": 0.41446,
+        "n_used_tokens": 20,
+        "argmax_freq": 0.535
+      },
+      {
+        "T": 1.0,
+        "top_p": 0.9,
+        "empirical_kl": 0.38497,
+        "n_used_tokens": 17,
+        "argmax_freq": 0.279
+      },
+      {
+        "T": 1.0,
+        "top_p": 1.0,
+        "empirical_kl": 0.0091,
+        "n_used_tokens": 20,
+        "argmax_freq": 0.247
+      },
+      {
+        "T": 1.5,
+        "top_p": 0.9,
+        "empirical_kl": 0.30277,
+        "n_used_tokens": 18,
+        "argmax_freq": 0.171
+      },
+      {
+        "T": 1.5,
+        "top_p": 1.0,
+        "empirical_kl": 0.04767,
+        "n_used_tokens": 20,
+        "argmax_freq": 0.173
+      }
+    ],
+    "entropy_curve": [
+      0.7966041083435833,
+      1.131194889346193,
+      1.496445678390129,
+      1.8325897747676572,
+      2.1045394080278985,
+      2.3103841025217657,
+      2.462247936306501,
+      2.573946000137553,
+      2.656787293400554,
+      2.7190595834200364,
+      2.7665938089614768,
+      2.8034471352438293,
+      2.832450648058572,
+      2.855598907638613,
+      2.8743150662872776,
+      2.889628780104703,
+      2.9022955944567146,
+      2.9128776140040724
+    ]
+  },
+  "assertions": [
+    {
+      "name": "ce_kl_identity_and_nonneg",
+      "expected": "H(p,q)=H(p)+KL(p||q), KL>=0, KL asymmetric",
+      "actual": "ce=2.985954, H+KL=2.985954, kl_pq=0.4120, kl_qp=0.3222",
+      "passed": true
+    },
+    {
+      "name": "hand_example_3d",
+      "expected": "H=ln2≈0.6931, CE=ln3≈1.0986, KL=ln1.5≈0.4055",
+      "actual": "H=0.6931, CE=1.0986, KL=0.4055",
+      "passed": true
+    },
+    {
+      "name": "perplexity_equals_exp_ce",
+      "expected": "PPL=exp(CE)≈exp(2.3)≈9.97 on synthetic; sample PPL finite",
+      "actual": "exp(ce_pq)=19.805, sample_ppl=19.818",
+      "passed": true
+    },
+    {
+      "name": "sampling_temp_top_p",
+      "expected": "KL lowest at T=1; T=1.5 top_p=0.9 uses fewer tokens than top_p=1.0",
+      "actual": "kl T.5=0.4145, T1=0.0091, T1.5=0.0477; used@1.5 18 vs 20",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.416,
+  "figures": [
+    "plots/v00_ch02_prob.svg"
+  ]
+}

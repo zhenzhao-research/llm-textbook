@@ -1,0 +1,51 @@
+{
+    "name": "Haruka Yamamoto",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Economics Research Intern",
+            "organization": "Mitsubishi UFJ Research and Consulting",
+            "job_duties": "Assisted senior economists in analyzing the impact of fiscal policy changes on regional economic growth using econometric models. Collected, cleaned, and organized large datasets from government and financial sources for use in economic forecasts. Prepared visualizations and summary reports to communicate research findings to non-technical stakeholders. Collaborated with a team to conduct literature reviews and synthesize recent academic developments relevant to Japan's macroeconomic trends. Presented preliminary research outcomes in weekly meetings and received feedback for further refinement."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.A. in Economics",
+            "institution": "University of Tokyo",
+            "main_courses": [
+                "Advanced Econometrics",
+                "Macroeconomic Theory",
+                "Development Economics",
+                "International Finance",
+                "Japanese Economic Policy"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.A. in Economics",
+            "institution": "Keio University",
+            "main_courses": [
+                "Microeconomic Analysis",
+                "Statistics for Economics",
+                "Public Finance",
+                "Labor Economics",
+                "Economic History of Japan"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Statistical analysis (Stata, R)",
+        "Data visualization (Tableau, Excel)",
+        "Economic modeling",
+        "Literature review",
+        "Japanese (native)",
+        "English (fluent)",
+        "Team collaboration",
+        "Report writing"
+    ]
+}

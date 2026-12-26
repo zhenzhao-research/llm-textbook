@@ -1,0 +1,24 @@
+
+\section{Introduction}
+
+Peer review stands as a cornerstone of scientific progress, serving as the primary mechanism for quality assurance and gatekeeping in academic publishing. By subjecting manuscripts to evaluation by domain experts, peer review is intended to ensure the validity, rigor, and novelty of published research. However, despite its central role in scholarly communication, peer review remains fraught with persistent challenges: biases (both conscious and unconscious), inconsistencies across reviewers, variable levels of constructiveness, and occasional misalignment between review arguments and the underlying scientific evidence. These issues can undermine fairness, transparency, and ultimately the credibility of scientific evaluation processes.
+
+Recent years have seen growing concern about these limitations, prompting calls for reform and innovation in how peer review is conducted and assessed~\cite{lee2013bias, squazzoni2020peer}. Traditional approaches to analyzing peer review quality have relied on manual audits or limited rule-based heuristics, which scale poorly and struggle to capture the nuanced argumentation present in review texts. Moreover, there is a notable lack of large-scale, systematically labeled datasets that enable rigorous study of review characteristics and their impact on publication outcomes.
+
+With the advent of large language models (LLMs) such as GPT-4~\cite{openai2023gpt4}, BERT~\cite{devlin2019bert}, and their derivatives, natural language understanding has undergone a transformative leap. LLMs demonstrate remarkable capabilities in semantic analysis, argument mining, and even evaluative reasoning within complex textual domains. Their potential to automatically analyze vast corpora of peer reviews—extracting patterns of bias, inconsistency, or low constructiveness—remains largely untapped. While some preliminary efforts have applied machine learning to aspects of peer review analysis~\cite{kang2018dataset}, comprehensive frameworks leveraging state-of-the-art LLMs for both dataset creation and predictive modeling are scarce.
+
+This research aims to address this gap by proposing an LLM-based framework for systematic analysis and quality assessment of scientific peer reviews. Our system utilizes advanced natural-language understanding to evaluate not only the linguistic features but also the argumentative structure and evidential alignment present in review texts. By assembling a large labeled dataset of peer reviews from multiple scientific domains—including explicit annotations regarding bias, consistency, constructiveness, and argumentation quality—we enable robust training and evaluation of predictive models for review quality.
+
+Specifically, our approach involves three key components: (1) data collection and annotation of peer review texts at scale; (2) development of an LLM-powered model capable of predicting multiple dimensions of review quality; and (3) analytical studies that uncover systemic patterns impacting fairness and transparency in the scientific evaluation process. Our findings offer actionable insights into improving peer review practices—such as reviewer guidelines or automated feedback systems—and contribute valuable resources for future research in scholarly communication.
+
+Our main contributions are summarized as follows:
+\begin{itemize}
+    \item We introduce a large-scale labeled dataset of scientific peer reviews annotated for bias, consistency, constructiveness, argumentation quality, and alignment with scientific evidence.
+    \item We develop an LLM-based model that predicts multiple facets of peer review quality using advanced natural language understanding techniques.
+    \item We conduct comprehensive analyses identifying patterns of bias, inconsistency, and low constructiveness across disciplines and venues.
+    \item We provide actionable insights into mechanisms for enhancing fairness and transparency in scientific evaluation processes.
+    \item We release our dataset and models to foster further research on automated peer review analysis.
+\end{itemize}
+
+By bridging advances in LLMs with critical needs in scholarly evaluation, our work lays the foundation for more equitable, rigorous, and transparent peer review systems.
+

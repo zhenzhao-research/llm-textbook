@@ -1,0 +1,194 @@
+{
+  "chapter": "5.4",
+  "lab": "lab_distributed_inference",
+  "seed": 42,
+  "config": {
+    "n_layers": 48,
+    "d_model": 4096,
+    "params": 4831838208,
+    "dtype_bytes": 2,
+    "batch": 8,
+    "seq_len": 1,
+    "kv_bytes": 6291456,
+    "world_sizes": [
+      2,
+      4,
+      8
+    ]
+  },
+  "metrics": {
+    "runs": [
+      {
+        "config": {
+          "n_layers": 48,
+          "d_model": 4096,
+          "params": 4831838208,
+          "dtype_bytes": 2,
+          "batch": 8,
+          "seq_len": 1,
+          "kv_bytes": 6291456.0,
+          "world_size": 2
+        },
+        "strategies": {
+          "tp": {
+            "parallel_degree": 2,
+            "mem_per_replica": 5028257464.32,
+            "mem_per_replica_gb": 5.028257464319999,
+            "comm_bytes_per_step": 6291456.0,
+            "efficiency_proxy": 0.9986996098829649
+          },
+          "pp": {
+            "parallel_degree": 2,
+            "mem_per_replica": 4931620700.16,
+            "mem_per_replica_gb": 4.93162070016,
+            "comm_bytes_per_step": 131072.0,
+            "efficiency_proxy": 0.7499847415213721
+          },
+          "replica": {
+            "parallel_degree": 2,
+            "mem_per_replica": 9863241400.32,
+            "mem_per_replica_gb": 9.86324140032,
+            "comm_bytes_per_step": 0.0,
+            "efficiency_proxy": 1.0
+          }
+        },
+        "kv_transfer_all_replicas": {
+          "replicas": 2.0,
+          "kv_bytes": 6291456.0,
+          "kv_bytes_transferred": 6291456.0,
+          "transfer_ratio_to_one_replica": 1.0
+        },
+        "world_size": 2,
+        "ep_comm_bytes_per_step": 3145728.0
+      },
+      {
+        "config": {
+          "n_layers": 48,
+          "d_model": 4096,
+          "params": 4831838208,
+          "dtype_bytes": 2,
+          "batch": 8,
+          "seq_len": 1,
+          "kv_bytes": 6291456.0,
+          "world_size": 4
+        },
+        "strategies": {
+          "tp": {
+            "parallel_degree": 4,
+            "mem_per_replica": 2610765496.32,
+            "mem_per_replica_gb": 2.61076549632,
+            "comm_bytes_per_step": 9437184.0,
+            "efficiency_proxy": 0.9961089494163424
+          },
+          "pp": {
+            "parallel_degree": 4,
+            "mem_per_replica": 2514128732.16,
+            "mem_per_replica_gb": 2.5141287321599997,
+            "comm_bytes_per_step": 393216.0,
+            "efficiency_proxy": 0.6249364281790996
+          },
+          "replica": {
+            "parallel_degree": 4,
+            "mem_per_replica": 9863241400.32,
+            "mem_per_replica_gb": 9.86324140032,
+            "comm_bytes_per_step": 0.0,
+            "efficiency_proxy": 1.0
+          }
+        },
+        "kv_transfer_all_replicas": {
+          "replicas": 4.0,
+          "kv_bytes": 6291456.0,
+          "kv_bytes_transferred": 18874368.0,
+          "transfer_ratio_to_one_replica": 3.0
+        },
+        "world_size": 4,
+        "ep_comm_bytes_per_step": 4718592.0
+      },
+      {
+        "config": {
+          "n_layers": 48,
+          "d_model": 4096,
+          "params": 4831838208,
+          "dtype_bytes": 2,
+          "batch": 8,
+          "seq_len": 1,
+          "kv_bytes": 6291456.0,
+          "world_size": 8
+        },
+        "strategies": {
+          "tp": {
+            "parallel_degree": 8,
+            "mem_per_replica": 1402019512.32,
+            "mem_per_replica_gb": 1.4020195123199999,
+            "comm_bytes_per_step": 11010048.0,
+            "efficiency_proxy": 0.990967741935484
+          },
+          "pp": {
+            "parallel_degree": 8,
+            "mem_per_replica": 1305382748.16,
+            "mem_per_replica_gb": 1.30538274816,
+            "comm_bytes_per_step": 917504.0,
+            "efficiency_proxy": 0.5622597767067293
+          },
+          "replica": {
+            "parallel_degree": 8,
+            "mem_per_replica": 9863241400.32,
+            "mem_per_replica_gb": 9.86324140032,
+            "comm_bytes_per_step": 0.0,
+            "efficiency_proxy": 1.0
+          }
+        },
+        "kv_transfer_all_replicas": {
+          "replicas": 8.0,
+          "kv_bytes": 6291456.0,
+          "kv_bytes_transferred": 44040192.0,
+          "transfer_ratio_to_one_replica": 7.0
+        },
+        "world_size": 8,
+        "ep_comm_bytes_per_step": 5505024.0
+      }
+    ],
+    "tp_comm_world8": {
+      "activation_bytes": 65536.0,
+      "allreduce_per_layer": 114688.0,
+      "comm_bytes_per_step": 11010048.0,
+      "comm_gb_per_step": 0.011010048
+    },
+    "kv_transfer_world8": {
+      "replicas": 8.0,
+      "kv_bytes": 6291456.0,
+      "kv_bytes_transferred": 44040192.0,
+      "transfer_ratio_to_one_replica": 7.0
+    }
+  },
+  "assertions": [
+    {
+      "name": "tp_reduces_memory",
+      "expected": "tp mem < replica mem",
+      "actual": "1.402 < 9.863",
+      "passed": true
+    },
+    {
+      "name": "tp_comm_grows_with_degree",
+      "expected": "ws8 > ws2",
+      "actual": "11010048 > 6291456",
+      "passed": true
+    },
+    {
+      "name": "pp_efficiency_proxy_below_one",
+      "expected": "< 1.0",
+      "actual": "0.562",
+      "passed": true
+    },
+    {
+      "name": "kv_transfer_scales_with_replicas",
+      "expected": "ratio == ws-1",
+      "actual": "7.0",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.324,
+  "figures": [
+    "plots/v05_ch04_parallel.svg"
+  ]
+}

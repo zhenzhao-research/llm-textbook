@@ -1,0 +1,50 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+In this study, we propose a comprehensive framework for interpretable phishing email detection leveraging large language models (LLMs). Our approach not only aims to achieve state-of-the-art performance in identifying phishing intent within emails but also focuses on generating coherent, human-understandable explanations that highlight deceptive cues. The methodology consists of three principal components: (1) a detection module powered by fine-tuned LLMs, (2) an explanation generation mechanism designed to produce transparent rationales for model decisions, and (3) a rigorous evaluation protocol encompassing both quantitative benchmarks and user studies to assess the accuracy and educational value of AI-generated explanations.
+
+\subsection{Phishing Detection Model}
+
+We adopt a transformer-based architecture, specifically utilizing variants of pretrained LLMs such as GPT-4 and Llama-2, which are further fine-tuned on annotated phishing datasets. The input to the model is the raw text of an email, including headers and body content. The detection task is formulated as a binary classification problem: given an email $e$, the model outputs a probability $p_{\text{phish}}$ that $e$ is a phishing attempt.
+
+To enhance domain-specific performance, we employ supervised fine-tuning using curated datasets containing labeled phishing and legitimate emails. We utilize publicly available corpora such as the Nazario Phishing Corpus, the Enron Email Dataset, and the APWG Phishing Email Dataset. These datasets are preprocessed to remove duplicates, normalize text encoding, and anonymize sensitive information. Data augmentation techniques, such as paraphrasing and adversarial example generation, are applied to increase the diversity and robustness of training samples.
+
+The fine-tuning objective combines cross-entropy loss for classification with auxiliary regularization terms that encourage the model to focus on known phishing indicators (e.g., suspicious URLs, urgent language). Attention visualization tools are used during training to monitor whether the model attends to semantically meaningful cues associated with phishing attempts.
+
+\subsection{Explanation Generation Mechanism}
+
+A central contribution of our work is the integration of explanation generation into the phishing detection pipeline. For each email classified as phishing or benign, the model generates a natural-language explanation detailing the key features or cues that led to its decision. To accomplish this, we design a multi-task learning framework where the LLM is jointly trained for both classification and explanation tasks.
+
+Formally, given an input email $e$, the model produces two outputs: $(y_{\text{class}}, y_{\text{exp}})$ where $y_{\text{class}} \in \{\text{phishing}, \text{benign}\}$ is the predicted label and $y_{\text{exp}}$ is a textual rationale. Explanation targets are constructed using expert-written annotations from existing datasets when available; otherwise, explanations are generated via prompt engineering and manual curation.
+
+We implement explanation generation through conditional text generation: after predicting $y_{\text{class}}$, the model receives a prompt inquiring ``Why did you classify this email as [phishing/benign]?'' and generates $y_{\text{exp}}$. During training, teacher-forcing is employed using reference explanations. During inference, beam search decoding ensures fluency and informativeness of output rationales.
+
+To ensure that explanations are faithful (i.e., grounded in actual model reasoning), we experiment with attention attribution methods such as Integrated Gradients and Layer-wise Relevance Propagation. Generated explanations are automatically checked for consistency with detected features using rule-based heuristics and semantic similarity scoring.
+
+\subsection{Evaluation Protocol}
+
+Our evaluation protocol consists of two main components: quantitative benchmarking of detection accuracy and qualitative assessment of explanation utility via user studies.
+
+\paragraph{Detection Accuracy Benchmarking}
+
+We benchmark our detection module against established baselines including BERT-based classifiers, Random Forests with engineered features, and traditional spam filters. Metrics reported include precision, recall, F1-score, ROC-AUC, and confusion matrices across all test sets. Ablation studies are conducted to measure the impact of various architectural choices (e.g., size of LLM backbone, use of auxiliary losses).
+
+\paragraph{Explanation Quality Assessment}
+
+To evaluate explanation quality, we conduct both automated metrics analysis (e.g., BLEU score against reference explanations, faithfulness via feature overlap) and human-centered studies. For human evaluation, we recruit participants with varying levels of cybersecurity expertise who are presented with emails alongside model-generated explanations.
+
+Participants complete comprehension tasks where they rate each explanation on criteria including clarity, helpfulness in identifying phishing cues, trustworthiness of model decisions, and educational value. We also measure time-to-understanding for each email-explanation pair. Statistical analysis (ANOVA, paired t-tests) is performed to compare our method against baseline explanation systems such as rule-based templates and post-hoc feature attribution visualizations.
+
+\subsection{Implementation Details}
+
+All experiments are implemented using PyTorch and HuggingFace Transformers libraries. Fine-tuning is performed on NVIDIA A100 GPUs with early stopping based on validation loss. Hyperparameters (learning rate, batch size) are optimized via grid search on held-out data splits. All code and experimental protocols will be made publicly available for reproducibility upon publication.
+
+\subsection{Ethical Considerations}
+
+User studies are conducted in accordance with institutional review board guidelines; informed consent is obtained from all participants. Sensitive data in email corpora is anonymized prior to analysis. Explanations generated by models are reviewed for potential bias or misinformation before dissemination.
+
+\subsection{Summary}
+
+By combining high-performance phishing detection with interpretable explanation generation and thorough evaluation—including real-world user studies—our methodology aims to advance transparent AI-driven cybersecurity tools that not only protect users but also educate them about online threats.

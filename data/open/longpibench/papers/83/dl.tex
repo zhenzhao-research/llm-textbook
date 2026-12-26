@@ -1,0 +1,34 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+Our research addresses the critical challenge of adversarial prompt injection in large language model (LLM)-based agents, particularly within multi-agent and retrieval-augmented systems. Through the development of a detection and mitigation framework that integrates both static prompt analysis and dynamic response verification, we provide a comprehensive approach to safeguarding LLM deployments from sophisticated injection attacks.
+
+A key takeaway from our work is the demonstrated effectiveness of combining static and dynamic techniques. Static prompt analysis enables early identification of suspicious input patterns before execution, leveraging heuristics and learned representations of known attack vectors. Meanwhile, dynamic response verification examines agent outputs for indicators of manipulation or policy violation, enabling real-time intervention even against previously unseen or adaptive attacks. This dual-layered strategy significantly reduces false negatives compared to approaches relying solely on one modality.
+
+We further contribute a benchmark dataset encompassing diverse injection attack scenarios tailored for multi-agent and retrieval-augmented settings. This resource not only facilitates standardized evaluation but also exposes unique vulnerabilities arising from agent collaboration and external knowledge integration. Our experiments show that context segmentation---partitioning conversational history and retrieved documents---can localize and isolate adversarial influence, while safety re-ranking effectively filters candidate responses based on risk assessment metrics.
+
+The empirical results indicate that our framework improves detection accuracy and mitigation robustness relative to baseline defenses. Notably, our methods maintain low overheads, preserving the efficiency necessary for practical deployment in real-world agent systems. These findings underscore the necessity of layered security mechanisms that adapt to evolving threat landscapes in open-ended LLM applications.
+
+Beyond technical contributions, our study highlights broader implications for trustworthy AI deployment. As LLM-based agents become increasingly autonomous and interconnected, the potential impact of prompt injection escalates---from privacy breaches to misaligned decision-making. Our proposed framework offers a blueprint for proactive risk management, supporting safer integration of LLMs into sensitive domains such as healthcare, finance, and critical infrastructure.
+
+\subsection{Limitations}
+
+While our framework advances the state-of-the-art in adversarial prompt injection detection and mitigation, several limitations remain that warrant discussion.
+
+First, the generalizability of our detection models is inherently constrained by the diversity of attack strategies represented in the benchmark dataset. Novel or highly obfuscated injection techniques may evade static analysis or bypass dynamic verification if they do not manifest recognizable artifacts. Continuous updating of benchmarks and defense mechanisms will be essential as attackers innovate.
+
+Second, context segmentation and safety re-ranking rely on accurate modeling of conversational boundaries and risk profiles. In complex multi-agent dialogues or when integrating heterogeneous external sources, segmentation errors may lead to incomplete isolation or over-filtering of benign content. Future work could explore adaptive segmentation algorithms that better capture semantic relationships across contexts.
+
+Third, while our methods introduce minimal computational overhead in controlled settings, scalability remains an open question for large-scale deployments with high-frequency interactions or extensive retrieval augmentation. Real-time processing requirements may necessitate optimization or hardware acceleration to ensure responsiveness without compromising detection efficacy.
+
+Fourth, our framework assumes access to agent prompts and responses at inference time. In privacy-sensitive or federated environments, such access may be restricted, limiting the applicability of certain defense modules. Research into privacy-preserving detection mechanisms or decentralized mitigation strategies would broaden deployment options.
+
+Finally, although we focus on English-language prompts and datasets, linguistic diversity presents additional challenges for cross-lingual robustness. Injection tactics exploiting translation ambiguities or cultural context gaps may require tailored defenses not covered by our current implementation.
+
+\subsection{Future Directions}
+
+Building on these findings and limitations, future research should prioritize (1) expanding the benchmark with more varied attack scenarios including cross-lingual and multimodal injections; (2) developing adaptive defense algorithms capable of self-updating in response to emerging threats; (3) investigating privacy-preserving frameworks for distributed agent systems; and (4) evaluating long-term resilience under adversarial co-evolution dynamics.
+
+In summary, this work establishes foundational tools for adversarial prompt injection detection in LLM-based agents but also opens avenues for continued innovation towards secure, scalable, and trustworthy AI systems.

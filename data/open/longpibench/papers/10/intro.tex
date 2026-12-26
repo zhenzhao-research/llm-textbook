@@ -1,0 +1,46 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have revolutionized the field of natural language processing, demonstrating remarkable capabilities in understanding, generating, and interacting through human-like text~\cite{brown2020language,openai2023gpt4}. These models underpin a wide array of applications, from virtual assistants to educational tutors and customer service bots. As LLM-powered systems become increasingly integrated into everyday life, their ability to deliver personalized, context-aware interactions over extended periods has emerged as a critical requirement for user satisfaction and task effectiveness~\cite{xu2022longterm,park2023generative}.
+
+\subsection{Background and Motivation}
+
+Personalization in conversational AI hinges on the system's capacity to retain and recall user-specific information across multiple sessions, adapting its responses and behavior to individual preferences, histories, and goals~\cite{madotto2020continual}. Achieving this level of persistent personalization necessitates robust long-term memory mechanisms within LLMs. While recent advancements have enabled short-term contextual awareness—where models can reference earlier turns within a single session—true long-term dependency remains an open challenge. In practice, most deployed LLMs either rely on limited context windows or ephemeral memory architectures that struggle to maintain coherence over prolonged interactions.
+
+Several approaches have been proposed to augment LLM memory, including external memory modules~\cite{ramaswamy2023memorizing}, retrieval-augmented generation~\cite{lewis2020retrieval}, and fine-tuning strategies targeting continual learning~\cite{de2021continual}. Despite these efforts, systematic evaluation of long-term retention, recall accuracy, adaptation speed to evolving user data, and the risk of catastrophic forgetting is sparse. Existing benchmarks typically focus on one-off tasks or synthetic datasets that do not reflect the nuanced requirements of multi-session personalized dialogue. Furthermore, the persistent storage of user data for personalization raises significant privacy concerns, necessitating careful consideration of data protection mechanisms alongside memory design.
+
+As conversational AI agents transition from single-turn utilities to lifelong companions and collaborators, there is a pressing need for comprehensive frameworks that rigorously evaluate their long-term memory capabilities under realistic conditions. Such frameworks should quantify not only the model's ability to maintain contextual consistency but also its resilience to forgetting previously acquired information and its agility in adapting to new user inputs—all while ensuring robust privacy guarantees.
+
+\subsection{Gap in Current Research}
+
+Despite growing interest in long-term personalization for LLMs, several critical gaps remain unaddressed:
+
+\begin{itemize}
+    \item \textbf{Lack of standardized benchmarks:} There is no widely adopted benchmark for evaluating long-term dependency in LLM memory within the context of personalized interaction. Existing datasets are either too simplistic or fail to capture the complexity of evolving user-model relationships.
+    \item \textbf{Insufficient metrics:} Current evaluation protocols inadequately measure key aspects such as contextual consistency across sessions, forgetting rate of previously learned information, and speed of adaptation to new user data.
+    \item \textbf{Privacy considerations:} Most research overlooks the privacy implications of storing persistent user data for personalization. Effective strategies for privacy-preserving memory remain underexplored.
+    \item \textbf{Realistic multi-session simulation:} There is a paucity of tools or protocols capable of simulating extended multi-session interactions that mirror real-world usage patterns.
+\end{itemize}
+
+These gaps hinder progress toward developing conversational agents that can truly engage users over time in a coherent, adaptive, and privacy-respecting manner.
+
+\subsection{Our Approach}
+
+To address these challenges, we propose a comprehensive study focused on evaluating long-term dependency in LLM memory for personalized interaction. Our work introduces a novel benchmark framework designed specifically for multi-session dialogue scenarios where persistent personalization is essential. The benchmark simulates extended conversations between users and AI agents, systematically tracking how well the model retains individual-specific facts, adapts to changing user profiles, and manages the trade-off between personalization and privacy.
+
+Central to our approach is the development of new metrics tailored to assess ``long-term coherence''—the degree to which an LLM maintains consistent knowledge about a user across sessions without succumbing to catastrophic forgetting or excessive rigidity. We further investigate privacy-preserving memory architectures that enable effective personalization while minimizing risks associated with sensitive data storage.
+
+\subsection{Contributions}
+
+Our work makes several key contributions toward advancing the evaluation and development of long-term personalized conversational AI:
+
+\begin{itemize}
+    \item \textbf{A Benchmark Framework:} We introduce a publicly available benchmark for evaluating long-term dependency in LLM memory under multi-session personalized interaction scenarios. The framework includes simulated chat protocols reflecting realistic user behaviors over time.
+    \item \textbf{Novel Metrics for Long-Term Coherence:} We define quantitative metrics capturing contextual consistency across sessions, forgetting rate of user-specific information, and adaptation speed in response to evolving user data.
+    \item \textbf{Evaluation Protocols and Dataset:} Our study provides reproducible evaluation protocols along with an annotated dataset specifically designed for assessing long-term coherence in conversational AI.
+    \item \textbf{Privacy-Preserving Memory Strategies:} We explore and empirically analyze methods for balancing persistent personalization with strong privacy guarantees, including differential privacy-based storage techniques.
+    \item \textbf{Comprehensive Analysis:} Through extensive experimentation with state-of-the-art LLMs, we present insights into current model limitations regarding long-term retention and adaptation, highlighting avenues for future research.
+\end{itemize}
+
+By addressing these foundational challenges in both evaluation methodology and system design, our research aims to accelerate progress toward conversational AI systems capable of sustained personalized engagement—grounded in rigorous assessment practices and principled privacy protection.
+

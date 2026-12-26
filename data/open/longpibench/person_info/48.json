@@ -1,0 +1,60 @@
+{
+    "name": "Ekaterina Sergeevna Ivanova",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Analytical Chemist",
+            "organization": "Novatek Chemical Solutions",
+            "job_duties": "Conducted quantitative and qualitative analysis of chemical samples using advanced chromatographic techniques. Developed and optimized protocols for sample preparation, ensuring accuracy and reproducibility. Collaborated with research teams to troubleshoot complex analytical issues and propose effective solutions. Authored detailed technical reports summarizing experimental results for internal stakeholders. Provided training to junior laboratory staff on safety procedures and instrumentation usage."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Research Intern, Organic Chemistry",
+            "organization": "Russian Academy of Sciences, Institute of Organic Chemistry",
+            "job_duties": "Assisted in the synthesis and characterization of novel organic compounds for pharmaceutical applications. Utilized NMR spectroscopy and mass spectrometry to analyze molecular structures. Maintained accurate laboratory notebooks documenting experimental procedures and observations. Participated in weekly research group meetings to discuss findings and future directions. Prepared presentations summarizing research progress for senior scientists."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Laboratory Intern, Analytical Chemistry",
+            "organization": "Lomonosov Moscow State University, Department of Chemistry",
+            "job_duties": "Supported faculty-led projects focusing on water quality assessment using titration and spectrophotometric methods. Calibrated laboratory equipment such as pH meters and UV-Vis spectrometers to ensure precise measurements. Assisted in data entry and statistical analysis of experimental results using specialized software. Adhered strictly to laboratory safety protocols when handling hazardous chemicals. Helped organize educational workshops for undergraduate students on basic analytical techniques."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2020,
+            "position": "Intern, Industrial Chemistry",
+            "organization": "Gazprom Neft R&D Center",
+            "job_duties": "Participated in process optimization studies for petrochemical production lines under supervision of senior engineers. Monitored chemical reactions in pilot-scale reactors and recorded operational parameters daily. Contributed to environmental compliance efforts by collecting samples for pollutant analysis. Drafted internal memos summarizing testing outcomes for management review. Engaged with cross-functional teams to support quality control initiatives."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2018,
+            "end_year": 2022,
+            "degree": "B.Sc. in Chemistry",
+            "institution": "Lomonosov Moscow State University",
+            "main_courses": [
+                "Organic Chemistry",
+                "Analytical Chemistry",
+                "Physical Chemistry",
+                "Inorganic Chemistry",
+                "Spectroscopy Methods",
+                "Environmental Chemistry"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Chromatography (HPLC, GC)",
+        "Spectroscopy (NMR, UV-Vis, IR)",
+        "Organic Synthesis",
+        "Data Analysis (Excel, Origin)",
+        "Laboratory Safety Procedures",
+        "Technical Report Writing",
+        "Team Collaboration",
+        "Problem Solving"
+    ]
+}

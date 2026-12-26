@@ -1,0 +1,35 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Takeaways}
+
+Our study demonstrates the substantial potential of large language models (LLMs) in advancing accessibility for individuals with disabilities. By designing LLM-powered assistants tailored to specific needs—such as simplified text generation for dyslexic readers and spoken command interpretation for motor-impaired users—we have shown that contemporary AI systems can meaningfully bridge communication barriers. Empirical evaluations on our newly proposed accessibility benchmark indicate notable improvements in usability, comprehension, and user satisfaction compared to baseline approaches. Furthermore, our work introduces a set of design principles for inclusive AI interfaces, emphasizing transparency, adaptivity, and personalization as key factors in creating equitable digital experiences.
+
+A critical insight emerging from our deployment studies is the importance of fairness across diverse user groups. Our analyses reveal that while LLMs are generally robust, disparities persist in performance depending on linguistic complexity, cultural context, and individual interaction modalities. These findings underscore the necessity for ongoing refinement of both model architectures and interface designs to ensure consistent accessibility gains.
+
+\subsection{Limitations}
+
+Despite these promising results, several limitations must be acknowledged. First, our evaluation is constrained by the scope of disabilities addressed: we primarily focus on dyslexia and motor impairments, leaving out other crucial domains such as visual or auditory impairments. While the underlying framework is extensible, further work is needed to assess generalizability across a broader spectrum of accessibility challenges.
+
+Second, although our benchmark incorporates real-world usage scenarios, it is limited by sample size and demographic diversity. Recruitment constraints resulted in underrepresentation of certain age groups, socio-economic backgrounds, and non-English speakers. This may affect the external validity of our findings, particularly regarding cross-cultural applicability and inclusivity for marginalized communities.
+
+Third, current LLMs exhibit known biases and failure modes that could exacerbate inequities if unaddressed. For example, simplification algorithms may inadvertently omit critical information or reinforce stereotypes when interacting with content about disability. Although our fairness audits identify some disparities, comprehensive mitigation strategies remain an open problem.
+
+Fourth, system latency and resource requirements pose practical challenges for deployment in low-resource settings or on assistive devices with limited computational capacity. While cloud-based solutions partially alleviate these issues, they introduce privacy concerns due to data transmission and storage. Our study does not fully explore privacy-preserving techniques or edge inference optimizations.
+
+Finally, our assessment largely relies on subjective metrics (e.g., perceived usefulness), which—while valuable—may not capture long-term impacts on autonomy or quality of life. Objective measures such as sustained engagement or educational outcomes warrant further investigation.
+
+\subsection{Future Research Directions}
+
+To address these limitations and build upon our findings, we propose several avenues for future research:
+
+\begin{itemize}
+    \item \textbf{Expanding Scope}: Extend the system to support additional disabilities (e.g., visual impairment via image captioning; hearing impairment via real-time transcription), and develop benchmarks that reflect a wider range of accessibility needs.
+    \item \textbf{Diverse User Studies}: Conduct larger-scale user studies encompassing varied demographics and languages to ensure global relevance and identify culturally-specific requirements.
+    \item \textbf{Bias Mitigation}: Investigate advanced methods for detecting and mitigating biases in LLM outputs related to disability representation, including adversarial training and participatory design approaches.
+    \item \textbf{Privacy-Preserving Deployment}: Explore federated learning or differential privacy techniques to protect sensitive user data during interaction with AI assistants.
+    \item \textbf{Objective Impact Assessment}: Incorporate longitudinal studies measuring objective outcomes such as academic performance, workplace productivity, or independent living metrics.
+    \item \textbf{Resource Optimization}: Develop lightweight models or compression strategies suitable for deployment on resource-constrained assistive technologies.
+\end{itemize}
+
+In conclusion, while LLM-powered accessibility assistants represent a significant advancement toward inclusive technology design, careful attention to fairness, privacy, scalability, and comprehensive evaluation is essential for realizing their full potential in diverse real-world contexts.

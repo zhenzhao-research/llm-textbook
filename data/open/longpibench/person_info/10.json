@@ -1,0 +1,68 @@
+{
+    "name": "Rohan Kumar Singh",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Mathematical Analyst",
+            "organization": "Numerix Analytics Pvt. Ltd.",
+            "job_duties": "Developed advanced mathematical models for financial risk assessment, utilizing stochastic calculus and probability theory. Collaborated with software engineers to implement algorithms into production systems, improving computational efficiency by 20%. Led a team of junior analysts in conducting quantitative research and preparing technical reports for stakeholders. Regularly presented findings to clients, ensuring clear communication of complex mathematical concepts. Contributed to the design and execution of workshops on data-driven decision-making for internal staff."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2022,
+            "position": "Research Intern (Applied Mathematics)",
+            "organization": "Indian Statistical Institute, Kolkata",
+            "job_duties": "Assisted senior researchers in formulating and testing mathematical models for epidemiological studies. Conducted literature reviews and synthesized relevant theoretical frameworks in applied probability. Programmed simulations using Python and MATLAB to analyze model behaviors under varying conditions. Prepared detailed documentation of experimental results for publication and presentation purposes. Participated in weekly seminars, actively engaging in discussions on emerging trends in mathematical research."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2021,
+            "degree": "M.Sc. in Mathematics",
+            "institution": "Indian Institute of Technology Bombay",
+            "main_courses": [
+                "Real Analysis",
+                "Abstract Algebra",
+                "Numerical Methods",
+                "Probability Theory",
+                "Mathematical Modelling"
+            ]
+        },
+        {
+            "start_year": 2016,
+            "end_year": 2019,
+            "degree": "B.Sc. in Mathematics",
+            "institution": "University of Delhi",
+            "main_courses": [
+                "Linear Algebra",
+                "Calculus",
+                "Discrete Mathematics",
+                "Statistics",
+                "Differential Equations"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "A Stochastic Approach to Risk Quantification in Financial Portfolios",
+            "venue": "Journal of Mathematical Finance"
+        },
+        {
+            "year": 2022,
+            "paper_title": "Modeling Disease Spread Using Differential Equations: An Indian Case Study",
+            "venue": "International Conference on Applied Mathematics"
+        }
+    ],
+    "skills": [
+        "Statistical Analysis",
+        "Mathematical Modeling",
+        "Python Programming",
+        "MATLAB",
+        "Data Visualization",
+        "Problem Solving",
+        "Technical Writing"
+    ]
+}

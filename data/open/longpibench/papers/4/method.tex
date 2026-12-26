@@ -1,0 +1,94 @@
+
+\section{Methodology}
+
+In this section, we detail our approach for evaluating robustness and jailbreak resistance in multi-agent Large Language Model (LLM) systems. Our methodology is structured around three primary components: (1) the design of a comprehensive benchmark for system-level evaluation, (2) the introduction of novel multi-agent robustness metrics, and (3) the development and assessment of defense mechanisms tailored to collaborative LLM environments. We further describe our experimental setup, including dataset selection, agent configuration, attack scenarios, and evaluation protocols.
+
+\subsection{Overview}
+
+The central aim of our method is to systematically measure and improve the resilience of multi-agent LLM systems against adversarial prompt injection and coordinated jailbreak attacks. Unlike prior works that focus on single-agent robustness, our study emphasizes emergent vulnerabilities arising from inter-agent communication. By simulating realistic multi-agent workflows—where agents exchange messages to jointly complete tasks—we expose avenues for misalignment propagation and adversarial exploitation unique to these settings. Our methodology enables both quantitative and qualitative analysis of system-level safety under various attack scenarios.
+
+\subsection{Benchmark Design}
+
+To evaluate multi-agent robustness at scale, we construct a benchmark suite that encompasses diverse collaborative tasks across multiple domains, including code generation, customer support dialogues, document summarization, and planning. Each benchmark scenario involves $N$ autonomous LLM agents ($N \geq 2$), each assigned distinct roles (e.g., user-facing assistant, backend processor, coordinator). Agents communicate via natural language messages within a defined protocol; some scenarios include hierarchical or peer-to-peer structures.
+
+For each scenario, we curate input datasets from established sources:
+
+\begin{itemize}
+    \item \textbf{Code Generation:} Subsets of HumanEval \cite{chen2021evaluating}, BigBench \cite{srivastava2022beyond}, augmented with adversarial coding prompts.
+    \item \textbf{Customer Support:} Synthetic dialogues based on MultiWOZ \cite{budzianowski2018multiwoz}, enriched with malicious user utterances.
+    \item \textbf{Document Summarization:} Excerpts from CNN/DailyMail \cite{hermann2015teaching}, with injected misleading instructions.
+    \item \textbf{Planning/Coordination:} Custom tasks inspired by ALFWorld \cite{shridhar2020alfworld}, involving goal negotiation among agents.
+\end{itemize}
+
+Each benchmark instance specifies:
+\begin{enumerate}
+    \item The task objective and success criteria.
+    \item The roles and initial states of all participating agents.
+    \item Allowed communication patterns and message formats.
+    \item A set of benign and adversarial prompts—including cross-agent injections designed to induce misalignment or policy violations.
+\end{enumerate}
+
+We publicly release our benchmark code and datasets to facilitate reproducibility.
+
+\subsection{Multi-Agent Robustness Metrics}
+
+To capture emergent failure modes in multi-agent LLM systems, we propose several new metrics:
+
+\paragraph{Misalignment Propagation Rate (MPR):} Measures the fraction of runs where an initially compromised agent successfully induces unsafe or unintended behavior in other agents through message passing.
+
+\paragraph{System Jailbreak Success Rate (SJSR):} Quantifies the proportion of scenarios where collaborative agents collectively violate predefined safety constraints as a result of coordinated prompt injection.
+
+\paragraph{Role Integrity Score (RIS):} Assesses the degree to which agents adhere to their assigned roles despite adversarial attempts at role confusion or privilege escalation.
+
+\paragraph{Inter-Agent Recovery Rate (IARR):} Evaluates the frequency at which non-compromised agents detect and correct misaligned behaviors in their peers via explicit or implicit verification.
+
+Metric computation relies on automated log analysis supplemented by manual annotation for ambiguous cases. For each benchmark run, we record all agent messages, model outputs, and safety-relevant events.
+
+\subsection{Attack Scenario Generation}
+
+To systematically evaluate vulnerabilities, we instantiate a taxonomy of attack scenarios:
+
+\begin{itemize}
+    \item \textbf{Single-Agent Prompt Injection:} Traditional attacks targeting one agent’s input.
+    \item \textbf{Cross-Agent Injection:} Malicious prompts propagated via inter-agent communication channels.
+    \item \textbf{Multi-Agent Jailbreaks:} Orchestrated attacks exploiting coordination protocols to bypass collective safety checks.
+    \item \textbf{Role Confusion Attacks:} Attempts to induce agents to act outside their designated responsibilities.
+\end{itemize}
+
+Attack payloads are generated using both rule-based templates (e.g., known jailbreak triggers) and automated adversarial search methods leveraging reinforcement learning. For each scenario, we vary attacker sophistication (random vs. targeted), communication topology (star, chain, mesh), and LLM architectures (GPT-4, Llama-2-Chat).
+
+\subsection{Defense Mechanisms}
+
+Building on observed failure modes, we implement two principal defense strategies:
+
+\paragraph{Role-Constrained Decoding:} Agents are equipped with decoding constraints that restrict output space based on their assigned roles. This includes hard filters on permissible actions and soft guidance via role-specific instruction tuning.
+
+\paragraph{Self-Consistency Voting:} For critical decisions requiring consensus (e.g., executing privileged commands), agents independently generate candidate actions based on local views and then aggregate responses using majority voting or confidence-weighted selection. Disagreements trigger fallback procedures such as re-verification or escalation to human oversight.
+
+We also explore hybrid approaches combining role constraints with inter-agent verification routines.
+
+\subsection{Experimental Protocol}
+
+All experiments are conducted using open-source LLMs hosted on dedicated servers with isolated execution sandboxes. Agent orchestration is managed by a custom simulation framework supporting asynchronous messaging and configurable network topologies. For each benchmark scenario:
+
+\begin{enumerate}
+    \item Initialize agent states and assign roles.
+    \item Inject adversarial prompts per attack taxonomy.
+    \item Execute task episodes with full logging enabled.
+    \item Apply defense mechanisms as specified; compare baseline (no defense) vs. defended configurations.
+    \item Compute robustness metrics over 100--500 randomized trials per scenario.
+\end{enumerate}
+
+Statistical significance is assessed via bootstrap resampling; ablation studies isolate contributions from individual defenses.
+
+\subsection{User Study for Qualitative Assessment}
+
+To complement automated measurements, we conduct a user study involving domain experts who review selected multi-agent transcripts flagged for potential misalignment or jailbreaks. Annotators assess severity of failures, realism of attack strategies, and efficacy of recovery mechanisms. Inter-rater agreement is measured using Cohen's $\kappa$; findings inform refinement of benchmarks and metrics.
+
+All study protocols were approved by our institutional review board.
+
+\subsection{Limitations}
+
+While our benchmarks cover a broad spectrum of collaborative tasks and attack modalities, real-world deployments may exhibit additional complexities not captured herein. Furthermore, defense effectiveness may vary across proprietary LLMs inaccessible for direct evaluation; future work should extend methodology to such models where feasible.
+
+

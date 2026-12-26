@@ -1,0 +1,46 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Takeaways}
+
+Our study systematically investigates the robustness and jailbreak resistance of multi-agent Large Language Model (LLM) systems, an emerging paradigm where multiple LLM agents interact to accomplish collaborative tasks. By introducing a novel benchmark for cross-agent prompt injection and multi-agent jailbreak scenarios, we provide the first comprehensive evaluation of system-level vulnerabilities arising from agent-to-agent communication. The proposed \textit{multi-agent robustness metrics}, including misalignment propagation rate and systemic compromise frequency, allow for quantitative assessment of these risks beyond what is captured in single-agent evaluations.
+
+Empirical results demonstrate that multi-agent LLM systems are susceptible to new classes of adversarial attacks, particularly those leveraging message propagation and implicit trust among agents. Our findings highlight that traditional defenses designed for standalone LLMs, such as input sanitization or response filtering, are insufficient when threats can traverse inter-agent channels. To address these challenges, we introduce and evaluate defense strategies tailored to multi-agent settings: \textit{role-constrained decoding} limits agent behavior according to assigned roles, while \textit{self-consistency voting} leverages redundancy and consensus among agents to detect anomalous outputs. These methods reduce attack success rates and misalignment propagation, suggesting promising directions for robust multi-agent system design.
+
+Importantly, our work bridges AI safety considerations with practical system design principles. By framing robustness evaluation at the level of agent collectives rather than isolated models, we lay groundwork for future research on trustworthy autonomous multi-agent systems in real-world deployments (e.g., collaborative coding assistants, customer service teams).
+
+\subsection{Limitations}
+
+While our benchmark and methodology advance the understanding of multi-agent LLM vulnerabilities, several limitations warrant discussion:
+
+\paragraph{Benchmark Coverage} 
+Our benchmark focuses primarily on text-based prompt injection and jailbreak scenarios within synchronous message-passing architectures. It does not encompass multimodal interactions (e.g., vision-language agents), asynchronous or event-driven communication paradigms, or settings with heterogeneous model architectures. As such, generalizability to other agent modalities or coordination patterns remains untested.
+
+\paragraph{Attack Diversity}
+The adversarial strategies evaluated are representative but not exhaustive. For tractability, we restrict attacks to prompt-level manipulations and adversarial role assignments; however, more sophisticated tactics—such as gradual trust poisoning, covert signaling, or chain-of-thought hijacking—may further stress system robustness. Automated attack generation and adaptive adversary modeling are left for future work.
+
+\paragraph{Defense Scope}
+The proposed defenses (role-constrained decoding and self-consistency voting) operate at the architectural and algorithmic level but do not incorporate human-in-the-loop oversight or external verification mechanisms. Additionally, these approaches may incur trade-offs in terms of computational overhead (e.g., increased inference latency due to voting) or reduced flexibility (e.g., overly restrictive role constraints limiting agent creativity). Their effectiveness in large-scale production deployments has yet to be validated.
+
+\paragraph{Metric Limitations}
+While our multi-agent robustness metrics capture key aspects of misalignment propagation and system compromise, they may overlook subtler failure modes such as degraded task performance under benign interaction patterns or emergent behaviors that are neither strictly aligned nor malicious. Extending metric definitions to accommodate nuanced outcomes remains an open challenge.
+
+\paragraph{Model Selection}
+Experiments are conducted using a limited set of publicly available LLMs. As proprietary models (e.g., GPT-4) may exhibit different robustness characteristics due to architectural choices or safety tuning, our findings may not fully extrapolate across all platforms. Furthermore, agent configurations (number of agents, communication topology) are fixed per scenario; scalability to larger swarms is not addressed.
+
+\subsection{Future Directions}
+
+Our work opens several avenues for future research:
+
+\begin{itemize}
+    \item \textbf{Broader Benchmarking}: Expanding benchmarks to include multimodal agents, diverse communication protocols (e.g., broadcast vs.\ peer-to-peer), and real-world deployment environments would yield deeper insights into systemic vulnerabilities.
+    \item \textbf{Advanced Adversaries}: Incorporating automated adversarial example generation and adaptive attackers could expose additional failure modes and inform more resilient defense strategies.
+    \item \textbf{Human-AI Collaboration}: Integrating human oversight mechanisms---such as interactive auditing or escalation policies---could enhance robustness while preserving usability.
+    \item \textbf{Scalability Studies}: Evaluating robustness metrics and defenses at scale (hundreds or thousands of agents) is critical for applications like decentralized autonomous organizations or swarm robotics.
+    \item \textbf{Formal Guarantees}: Developing formal frameworks for reasoning about collective agent alignment and systemic safety remains an important theoretical challenge.
+    \item \textbf{Interdisciplinary Approaches}: Bridging insights from social network theory, organizational psychology, and distributed systems may inspire novel solutions for managing risk in multi-agent AI collectives.
+\end{itemize}
+
+\subsection{Concluding Remarks}
+
+In summary, our investigation reveals that multi-agent LLM systems present unique robustness challenges distinct from those found in single-agent deployments. By establishing new benchmarks, metrics, and defenses tailored to collaborative agent settings, we take initial steps toward safer and more reliable multi-agent AI ecosystems. We encourage the community to build upon this foundation by exploring broader threat models, more sophisticated defense mechanisms, and rigorous evaluation methodologies---ultimately enabling trustworthy integration of LLM agents into complex real-world workflows.
