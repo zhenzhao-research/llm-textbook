@@ -2,7 +2,7 @@
 Copyright (c) 2026 赵震
 
 本仓库包含第三方数据与引用：
-- 数据集许可与出处：见 data/open/README.md 及各目录 DATA_CARD.md；第三方数据不由本书重新许可。
+- 数据集许可与出处：见 `data/open/README.md` 及各目录 `DATA_CARD.md`；`data/scaling_points_chinchilla.csv` 与 `data/scaling_published_coefficients.csv` 的依据与许可边界见 `data/README.md`（Hoffmann 2022 / Epoch AI replication；不重新许可上游）。
 - prompt-injections 的上游 metadata 存在 Apache-2.0 / CC-BY-4.0 两处标注；本仓库按更严格的 CC BY 4.0 署名口径分发并保留原数据卡，权利人如有异议可按 data/open/prompt_injections/DATA_CARD.md 的通道联系移除。
 - 论文引用：papers/bibliography.bib；仅作学术引用，不改变原论文版权。
 - 模型权重：不随仓库分发；使用须遵守各自模型许可。

@@ -1,0 +1,7 @@
+== gate_runner: round_21 | Stage 9 ==
+decision: PASS（模拟） | blocking_open 0 | major_open 0
+  [PASS] manifest_complete: OK
+  [PASS] evidence_complete: OK
+  [PASS] code_runnable: ok 68 | failed 0 | missing 0 | stale 0
+wrote: /home/user/Doubao/chats/38461897580526082/llm-textbook/review/round_21/outputs/gate_decision_stage9.md
+appended: /home/user/Doubao/chats/38461897580526082/llm-textbook/review/round_21/decision_log.csv

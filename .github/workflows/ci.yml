@@ -31,3 +31,6 @@ jobs:
 
       - name: Lint frontier anchors
         run: python tools/lint_frontier.py --scope all
+
+      - name: Lint specs
+        run: python tools/lint_specs.py

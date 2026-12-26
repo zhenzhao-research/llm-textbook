@@ -1,3 +1,12 @@
+## v2.3-B72-E1-GitHub-复核3（2026-12-27，round_21 独立复评；正文不改）
+
+- **教材审稿团 round_21（模拟）**：新开 100 个模拟专家席位（T1–T16 每角色 6 席 + 4 复核席），对 commit `d45915e` 的 GitHub 发布版做独立复评；首轮 CONDITIONAL（1 major + 2 minor），修复后 PASS（模拟）；3 项全部 verified。未重审 67 章正文，沿用 round_18（3 minor open）。
+- **round_21 问题**：TB-9-001（major）`data/scaling_points_chinchilla.csv`（244 数据行）与 `data/scaling_published_coefficients.csv`（15 数据行）落在 LICENSE 第 1 节“data/ 文档与数据卡”和第 3 节“`data/open/` 第三方数据集”之间的许可空白区，NOTICE/CITATION 也只指向 `data/open/`；TB-9-002（minor）CI 只跑 pytest、lint_chapters、lint_frontier，未跑 `tools/lint_specs.py`；TB-9-003（minor）新增 round_21/legal round_03 后轮次索引仍停在 20 轮 / round_20 / legal round_02。
+- **修复**：新增 `data/README.md`（两份 scaling CSV 的来源、字段、行数、许可边界与上游指引）；`LICENSE` 第 1 节纳入 `data/README.md`、第 3 节明确项目整理部分 CC BY-NC-SA 4.0、不重新许可上游；`NOTICE`、`LICENSES/README.md`、`CITATION.cff` 同步；`.github/workflows/ci.yml` 增加 `python tools/lint_specs.py`；README、CITATION、`review/README.md`、`legal/README.md`、`docs/PACKAGE_MAP.md`、`docs/README_DETAILED.md`、`docs/RELEASE_v2.3-B72-E1.md`、`tools/build_package_map.py` 同步到 round_21/legal round_03。
+- **模拟外部顶级法务团队 round_03**：`legal/round_03/`（8 个角色 32 席，**非真实律师、不构成法律意见**）独立复核；11 项问题（0 blocking；high 2、medium 3、low 6；4 mitigated、3 mitigated_residual_risk、4 accepted_residual）；新发现 LGL3-01（high，scaling CSV 许可空白，已随 round_21 修复）与 LGL3-02（medium，上游 Hoffmann 2022/Epoch AI replication 条款未核实，披露为残余）等；结论 `CLEARED FOR PUBLIC OPEN-SOURCE RELEASE WITH DISCLOSURES（模拟）`。
+- **发布资产**：E1 zip 重打：`d898f5d34b56f6392bfa2ecfa617bb01a382526c88df8bef255cc9c30be4359f`，39,189,203 字节；包内 `LICENSE`（SHA `c1d685e7...`）、`NOTICE`（SHA `9d93cb7f...`）、`LICENSES/README.md` 与 `README_交付清单.md` 同步 round_21/legal round_03；`SHA256SUMS.txt` 仍 95 行，校验通过；PDF（`0530a0f6...`）与全本正文（`063adc7b...`）未改；顶层与 `dist/` SHA 已更新。
+- **复验**：pytest 415 passed；lint_chapters 6/6、lint_frontier 1550/1550、lint_specs 13/13；round_21 validate/gate 0 errors、PASS（模拟）。
+
 ## v2.3-B72-E1-GitHub-复核2（2026-12-27，round_20 独立复评；正文不改）
 
 - **教材审稿团 round_20（模拟）**：新开 100 个模拟专家席位（T1–T16 每角色 6 席 + 4 复核席），对 commit `703fe7b` 的 GitHub 发布版做独立复评；首轮 CONDITIONAL（1 major + 2 minor），修复后 PASS（模拟）；3 项全部 verified。未重审 67 章正文，沿用 round_18（3 minor open）。

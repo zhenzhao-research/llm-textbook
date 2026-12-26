@@ -4,7 +4,7 @@ Copyright (c) 2026 赵震（大模型教科书项目，v2.3-B72-E1）
 
 ## 1. 正文、插图、习题、附录、教师用书与审稿文档
 
-适用目录/文件：`book/`、`docs/`（除其中引用的第三方文本）、`plots/` 中由本项目生成的 SVG 与 PNG、`publication/` 中的文档、模板、图像与生成的 LaTeX（`*.tex`、`*.latex`、`plots_png/`，不含 `*.py`）、`frontier/`、`papers/`、`review/`、`legal/`、`reports/`、`outputs/`、`logs/`、`data/` 下的文档与数据卡（不含第三方数据集）、`.github/`、`README.md`、`CHANGELOG.md`、`CITATION.cff`、`NOTICE`、`CONTRIBUTING.md`、`SECURITY.md`、`AI_GENERATION_DISCLOSURE.md`、`pyproject.toml`、`requirements-lock.txt`、`LICENSES/README.md`、`B*_REPORT.md` 及其他非代码文档。
+适用目录/文件：`book/`、`docs/`（除其中引用的第三方文本）、`plots/` 中由本项目生成的 SVG 与 PNG、`publication/` 中的文档、模板、图像与生成的 LaTeX（`*.tex`、`*.latex`、`plots_png/`，不含 `*.py`）、`frontier/`、`papers/`、`review/`、`legal/`、`reports/`、`outputs/`、`logs/`、`data/` 下的文档与数据卡（含 `data/README.md`；不含第三方数据集）、`.github/`、`README.md`、`CHANGELOG.md`、`CITATION.cff`、`NOTICE`、`CONTRIBUTING.md`、`SECURITY.md`、`AI_GENERATION_DISCLOSURE.md`、`pyproject.toml`、`requirements-lock.txt`、`LICENSES/README.md`、`B*_REPORT.md` 及其他非代码文档。
 
 许可：**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International（CC BY-NC-SA 4.0）**
 - 许可全文：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
@@ -20,6 +20,7 @@ Copyright (c) 2026 赵震（大模型教科书项目，v2.3-B72-E1）
 ## 3. 第三方数据、模型与引用
 
 - `data/open/` 下的数据集（UCI Adult/Bank/SMS、WikiText-2 节选、HC3、CODS 2025 榜单切片、LongPIBench、prompt-injections、SmolLM2-135M 数据卡等）遵循各自来源许可，详见 `data/open/README.md` 与各子目录的 `DATA_CARD.md` / `README.md`；**不由本书的 CC BY-NC-SA 4.0 或 MIT 重新许可**。
+- `data/scaling_points_chinchilla.csv` 与 `data/scaling_published_coefficients.csv` 是依据 Hoffmann 等（2022）与 Epoch AI replication（arXiv:2404.10102）等公开材料整理的教学数据表，来源与字段说明见 CSV 及 `data/README.md`；本项目新增的整理、注释与选取部分按 CC BY-NC-SA 4.0 提供，**不重新许可上游论文或第三方数据**，上游条款更严格时以上游为准。
 - 模型权重（SmolLM2-135M、Qwen2.5-1.5B、T5-base、NLI DeBERTa 等）不随本仓库分发；使用需遵守各自模型卡/许可。
 - 论文引用与 BibTeX 仅为学术引用，不改变原论文版权；论文标题保留原题大小写。
 

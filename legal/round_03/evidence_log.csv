@@ -1,0 +1,12 @@
+evidence_id,issue_id,stage,location,kind,excerpt,sha256,created_by_role,verified_by_role,created_at
+EV-L3-001,LGL3-01,9,"LICENSE:7,23; NOTICE:5; data/README.md",command_output,LICENSE 第 3 节新增 data/scaling_*.csv 归属；data/README.md（245/16 行说明）记录 Hoffmann2022 与 Epoch AI replication；新 LICENSE SHA c1d685e7…、NOTICE SHA 9d93cb7f…、E1 zip d898f5d3…。,bee7ee3f43107eb3,L2,L8（模拟）,2026-12-27
+EV-L3-002,LGL3-02,9,data/README.md,text_quote,data/README.md 写明两份 scaling CSV 为依据 Hoffmann2022/Epoch AI replication(arXiv:2404.10102) 整理，项目新增整理/注释按 CC BY-NC-SA 4.0，不重新许可上游，上游条款更严格时以上游为准。,7afcf53e981c2447,L2,L7（模拟）,2026-12-27
+EV-L3-003,LGL3-03,9,data/open/prompt_injections/DATA_CARD.md; NOTICE:6,text_quote,DATA_CARD 仍记录上游 Apache-2.0/CC-BY-4.0 冲突；NOTICE 按更严格 CC BY 4.0 署名并保留移除通道；无上游书面确认文件。,59dbd87e82b5239e,L2/L3,L8（模拟）,2026-12-27
+EV-L3-004,LGL3-04,9,SECURITY.md; data/open/README.md,text_quote,SECURITY.md/data/open/README 提供私密报告与移除/脱敏更新流程；未逐条做 PII 审核。,388f624a20be7de3,L3/L7,L8（模拟）,2026-12-27
+EV-L3-005,LGL3-05,9,docs/ 67 章正文,command_output,round_18/round_21 均未重审 67 章正文；README 与 release 声明非正式出版、保留模拟审稿。,5f4710d35889f29c,L1,L8（模拟）,2026-12-27
+EV-L3-006,LGL3-06,9,E1 PDF 字体,command_output,E1 PDF 嵌入 16 个字体子集（Noto CJK、TeX Gyre、DejaVu、AR PL UKai 等）；仓库不分发字体文件。,02a8d43623ddaa1a,L1/L2,L8（模拟）,2026-12-27
+EV-L3-007,LGL3-07,9,AI_GENERATION_DISCLOSURE.md; README,text_quote,AI_GENERATION_DISCLOSURE.md 独立存在并被 README/CITATION 引用；境内平台需按规则配置 AI 标识。,46ab8386efe0faa9,L4/L5,L8（模拟）,2026-12-27
+EV-L3-008,LGL3-08,9,NOTICE:4-12,text_quote,NOTICE 保留“与文中提及的第三方机构、模型或产品无隶属、赞助或背书关系”；本轮更新 scaling data 说明未改变非隶属口径。,83d090b487910292,L6,L8（模拟）,2026-12-27
+EV-L3-009,LGL3-09,9,GitHub 公开仓,command_output,仓库未见模型权重/密钥；公开教材与 CPU 代码未见受控技术；未做跨境/出口管制专项。,9cdb7d0586ab86d7,L8,L8（模拟）,2026-12-27
+EV-L3-010,LGL3-10,9,.github/workflows/ci.yml,text_quote,ci.yml 使用 actions/checkout@v4 与 actions/setup-python@v5；无显式 permissions；本轮已加 Lint specs 步骤。,62c5634f78c70401,L4,L8（模拟）,2026-12-27
+EV-L3-011,LGL3-11,9,CONTRIBUTING.md:52; docs/RELEASE_v2.3-B72-E1.md,text_quote,CONTRIBUTING.md 当前文本区分已交付 E1 A4 PDF 与正式出版阶段 EPUB/书签分页；RELEASE 资产表与 E1 一致。,9adbd11758c824b0,L2/L4,L8（模拟）,2026-12-27
