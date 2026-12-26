@@ -1,4 +1,6 @@
 > **说明**：这是项目的详细版记录（含 B0–B72 演进、构建与验证口径）。GitHub 首页见仓库根目录 `README.md`；电子教学版说明见 `docs/EDITION_E1_20261227.md`。
+>
+> **GitHub 版口径（2026-12-27）**：GitHub `book/大模型教科书_v2.3_全本阅读版.md` 的 SHA-256 为 `bdeb1641dbe3689b0188e1bc4e8c64ec8e3fe89c4df06306f513cfd093fa97cb`；本文档下文出现的 `063adc7b6bc08b0b952d0d4f0fa6fda1f2a4d45f8ba4252ead5aa9422aef99b7` 是交付包/审稿记录的规范版口径，两者仅差 2 行合并说明（仓库名 `大模型教科书_B0` → `llm-textbook`）与 76 张图链接（`../plots/`）；章节正文一致，详见 `book/README.md`。
 
 # 大模型教科书（v2.3-B72）
 

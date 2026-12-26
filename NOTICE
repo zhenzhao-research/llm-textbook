@@ -1,9 +1,11 @@
-大模型教科书（v2.3-B58）
+大模型教科书（v2.3-B72-E1）
 Copyright (c) 2026 赵震
 
 本仓库包含第三方数据与引用：
-- 数据集许可与出处：见 data/open/README.md 及各目录 DATA_CARD.md。
+- 数据集许可与出处：见 data/open/README.md 及各目录 DATA_CARD.md；第三方数据不由本书重新许可。
+- prompt-injections 的上游 metadata 存在 Apache-2.0 / CC-BY-4.0 两处标注；本仓库按更严格的 CC BY 4.0 署名口径分发并保留原数据卡，权利人如有异议可按 data/open/prompt_injections/DATA_CARD.md 的通道联系移除。
 - 论文引用：papers/bibliography.bib；仅作学术引用，不改变原论文版权。
 - 模型权重：不随仓库分发；使用须遵守各自模型许可。
 
 正文/文档：CC BY-NC-SA 4.0；代码：MIT。详见 LICENSE 与 LICENSES/。
+本仓库与文中提及的第三方机构、模型或产品无隶属、赞助或背书关系；相关名称仅用于指称、学术引用与教学说明。

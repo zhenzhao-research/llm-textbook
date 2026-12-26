@@ -11,9 +11,15 @@
 | `book_e1.tex` | 用当前模板生成的 LaTeX 源（5,025,547 字节，SHA-256 `5daedffda43ce9c6240447deb7efe3868b4c2b6217b891d893eb867c4b065d5d`），供核对 |
 | `book_e1_chapters.txt` | `book_e1.tex` 的章节目录元数据 |
 | `plots_png/` | 76 张图的 PNG 版本（由 `plots/` 的 SVG 转换） |
-| `convert_svgs.py` | 从 `plots/` SVG 生成 `plots_png/` 的辅助脚本 |
+| `convert_svgs.py` | 从 `plots/` SVG 生成 `plots_png/` 的**可选**辅助脚本；需要 `playwright` 与 Chromium（可用 `CHROMIUM_BIN` 指定，默认 `/usr/local/bin/chromium`） |
 
 > `publication/` 只做排版，不改正文事实、公式或题号。**B72 原出版版 PDF 不放在这里**。
+
+## 可选依赖
+
+- 重新生成 LaTeX 需要 **Pandoc**；编译 PDF 需要 **XeLaTeX** 与系统字体（见下）。
+- `convert_svgs.py` 是可选工具，不在 `requirements-lock.txt` 中：`pip install playwright` 后准备 Chromium，并设置 `CHROMIUM_BIN`（未设置时优先用 `/usr/local/bin/chromium`，否则用 Playwright 自带 Chromium）。
+- 只读/只核对 `book_e1.tex` 与 PDF 时不需要上述可选依赖。
 
 ## 重新生成 LaTeX
 

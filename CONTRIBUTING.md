@@ -26,6 +26,10 @@ python tools/build_chapter_contracts.py
 python tools/embed_figures.py
 ```
 
+## 贡献许可
+
+提交 PR、补丁或其他贡献即表示你同意：代码类贡献按 MIT License 进入本仓库，文档、图表、习题与审稿类贡献按 CC BY-NC-SA 4.0 进入本仓库（与 `LICENSE` 的分层一致）；你确认有权提交该内容。第三方材料请单独注明来源与许可，不得提交未获许可的数据、模型权重或大段转载文本。
+
 ## 模拟与真实证据边界
 
 - 不得把 `docs/validation/simulated/` 的模拟结果写成真人试读、教师试讲或第三方机构报告。

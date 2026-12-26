@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """将 plots/ 下全部 SVG 用 Chromium 精确渲染为 publication/plots_png/ 高分辨率 PNG。"""
-import sys, time
+import os, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -15,7 +15,10 @@ if len(sys.argv) > 1:
 
 t0 = time.time()
 with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path="/usr/local/bin/chromium", args=["--no-sandbox"])
+    exe = os.environ.get("CHROMIUM_BIN")
+    if not exe and Path("/usr/local/bin/chromium").exists():
+        exe = "/usr/local/bin/chromium"
+    browser = p.chromium.launch(executable_path=exe, args=["--no-sandbox"]) if exe else p.chromium.launch(args=["--no-sandbox"])
     ctx = browser.new_context(viewport={"width": 1400, "height": 900}, device_scale_factor=3)
     page = ctx.new_page()
     done = 0

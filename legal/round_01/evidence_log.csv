@@ -1,0 +1,13 @@
+﻿evidence_id,issue_id,location,kind,excerpt,sha256,created_by_role,created_at
+EV-L-001,LGL-01,LICENSE:7; NOTICE:1,text_quote,LICENSE 适用目录已覆盖 book/、docs/、plots/、review/、legal/、reports/、outputs/、logs/、publication/*.tex、data/ 文档与 AI_GENERATION_DISCLOSURE.md；publication/*.py 列入 MIT；NOTICE 版本为 v2.3-B72-E1。,7294d0343f839bc9,L1/L2,2026-12-27
+EV-L-002,LGL-02,data/open/prompt_injections/DATA_CARD.md:4; SOURCE_CARD.md:1-20,text_quote,上游顶层 license: apache-2.0 与 dataset_info.license: cc-by-4.0 并存；本仓库写明按更严格 CC BY 4.0 署名口径分发、保留原卡、权利人异议即移除；未取得上游书面确认。,6fd183e6b2d2f542,L2/L3,2026-12-27
+EV-L-003,LGL-03,CONTRIBUTING.md:29-31,text_quote,提交 PR/贡献即同意代码 MIT、文档/图表/习题/审稿 CC BY-NC-SA 4.0 入站，并确认有权提交；第三方材料不得未授权提交。,db48c88facf97de5,L2/L8,2026-12-27
+EV-L-004,LGL-04,AI_GENERATION_DISCLOSURE.md; README.md:13,text_quote,新增独立 AI 辅助生成与审阅披露：模拟审稿、模拟法务、模拟读者非真人；境内平台发布应按规则完成 AI 生成内容标识。,cb29ac8c7f3548c5,L4/L5,2026-12-27
+EV-L-005,LGL-05,NOTICE 末尾; README.md,text_quote,NOTICE 写明与第三方机构/模型/产品无隶属、赞助或背书关系；未使用第三方 logo；第三方名称仅作指称/引用/教学。,4bbf15663125b80d,L6,2026-12-27
+EV-L-006,LGL-06,SECURITY.md; data/open/README.md:15,text_quote,已写私密安全报告/Issue 移除通道：发现真实个人数据、敏感信息或版权/许可异议，核实后移除或脱敏并更新数据卡与 SHA；公开数据未逐条 PII 审核。,be22c2c221d04bce,L3/L4/L7,2026-12-27
+EV-L-007,LGL-07,LICENSE:7-12; docs/EDITION_E1_20261227.md,text_quote,正文/图表/文档为作者原创与 AI 辅助；引用论文与数据卡保留来源；未做全量相似性检测，正式出版前需真实律师与查重。,2e020ace36c13448,L1,2026-12-27
+EV-L-008,LGL-08,pdffonts E1 PDF 输出,command_output,PDF 嵌入字体子集：Noto Sans/Serif CJK、TeX Gyre Pagella/Heros、DejaVu Sans Mono、AR PL UKai CN；仓库不单独分发字体文件；字体许可在正式出版前复核。,e4810c28101fff13,L1/L2,2026-12-27
+EV-L-009,LGL-09,data/open/prompt_injections/DATA_CARD.md 安全边界,text_quote,提示注入数据仅离线教学分类，不执行/不转发指令，不连接副作用的工具或账户；属防御性双用途数据，保留边界说明。,73b84b9f52982470,L4,2026-12-27
+EV-L-010,LGL-10,全仓文本扫描（排除二进制/审稿/法务）,command_output,"2,357 个文本文件扫描：无 PRIVATE KEY 模式；公开数据之外仅测试夹具 user12@example.org 一处邮箱；公开数据 UCI SMS、LongPIBench、HC3 含邮箱样式文本（公开/合成数据，未逐条 PII 审核）。",c23c2b0467b5ab1b,L8/L3,2026-12-27
+EV-L-011,LGL-11,papers/bibliography.bib; LICENSE:25,text_quote,论文引用以 BibTeX 记录；LICENSE 写明引用不改变原论文版权，论文标题保留原题大小写；第三方名称仅指称使用。,91d05ec402497b8c,L6,2026-12-27
+EV-L-012,LGL-12,LICENSE:27-29; data/open/README.md,text_quote,LICENSE 第 4 节按现状提供、不附带明示/默示担保、不构成医疗/法律/投资/合规意见；README 与法务报告保留模拟/非法律意见限定。,55295aadcd8c75e4,L5/L7,2026-12-27

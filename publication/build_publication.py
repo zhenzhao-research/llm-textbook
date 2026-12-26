@@ -19,7 +19,13 @@ from pathlib import Path
 _HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("BOOK_ROOT", str(_HERE.parent)))
 PUB = _HERE
-FULL_MD = Path(os.environ.get("BOOK_MD", str(ROOT / "book" / "大模型教科书_v2.3_全本阅读版.md")))
+_DEFAULT_MDS = [
+    ROOT / "book" / "大模型教科书_v2.3_全本阅读版.md",
+    ROOT / "大模型教科书_v2.3_全本阅读版.md",
+]
+FULL_MD = Path(os.environ["BOOK_MD"]) if os.environ.get("BOOK_MD") else next(
+    (p for p in _DEFAULT_MDS if p.exists()), _DEFAULT_MDS[0]
+)
 PLOTS_PNG = PUB / "plots_png"
 TEMPLATE = PUB / "book_template.tex"
 WRAPPER = PUB / "body_wrapper.latex"

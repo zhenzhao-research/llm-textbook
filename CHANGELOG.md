@@ -1,3 +1,12 @@
+## v2.3-B72-E1-GitHub（2026-12-27，发布结构整理；正文不改）
+
+- **教材审稿团 round_19（模拟）**：100 个模拟专家席位审 GitHub 发布结构（32 个审读单元）；首轮 CONDITIONAL（3 major：干净环境依赖缺失、E1 zip 构建说明/脚本过期、LICENSE/NOTICE 过期），修复后 PASS（模拟）；3 major + 7 minor 全部关闭。正文未重审，沿用 round_18（3 minor open）。
+- **模拟外部顶级法务团队**：`legal/round_01/`（8 个角色 32 席，**非真实律师、不构成法律意见**）；识别并处理许可范围/NOTICE 版本、第三方数据署名、贡献许可、AI 披露、平台/隐私/跨境等风险；无 blocking，需真实律师在正式出版/商用前复核。
+- **依赖与许可**：`requirements-lock.txt`/`pyproject.toml` 补齐 pandas、scikit-learn、transformers、peft、huggingface_hub、safetensors、tokenizers、pyarrow；`LICENSE` 补 `book/`、`reports/`、`publication/`、`outputs/`、`legal/` 等适用目录与 `publication/*.py` MIT；`NOTICE` 升到 `v2.3-B72-E1`；`CONTRIBUTING.md` 增加贡献许可段。
+- **数据合规**：`data/open/prompt_injections/DATA_CARD.md` 与 `data/open/README.md` 写明上游 Apache-2.0/CC-BY-4.0 冲突、按更严格 CC BY 4.0 署名口径分发、保留原卡、权利人异议即移除。
+- **发布资产**：E1 zip 重打（`727143f7788be0820e7d12dfe94e79fcec498bffebb25b5f2d26b0d9e8745491`，39,183,230 字节）；包内 `README_构建说明.md` 修正 `book_e1.tex` 哈希，构建脚本/许可快照与仓库同步；PDF（`0530a0f6...`）与全本正文（`063adc7b...`）未改。顶层与 `dist/` SHA 文件已更新。
+- **复验**：pytest 415 passed；lint_chapters 6/6、lint_frontier 1550/1550、lint_specs 13/13；仓库内 `build_publication.py` 与包内重建 `book_e1.tex` 均与 `5daedffd...` 逐字节一致；`pytest --collect-only` 在屏蔽可选包 llama_cpp/playwright 后 415 collected。README/`review/README.md`/`docs/PACKAGE_MAP.md` 已同步 round_19 与 `legal/`。
+
 ## v2.3-B72-E1（2026-12-27，电子教学版；正文不改）
 
 - **电子教学版（非正式出版）**：在 B72 全本与正文不变的前提下，仅改封面、版本页、页眉、封底、PDF 元数据与文件名；页面数保持 1,518；正文 LaTeX 与 PDF 正文文本经比对与 B72 一致。
