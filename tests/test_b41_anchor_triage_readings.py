@@ -55,7 +55,7 @@ def test_b41_anchor_levels_and_full_triage():
     # 表头 + 53 行逐条记录
     assert md.count("| `") >= 52
     levels_md = (ROOT / "frontier/ANCHOR_LEVELS.md").read_text(encoding="utf-8")
-    assert "B52" in levels_md and "`frontier/ANCHOR_TRIAGE.md`" in levels_md
+    assert "已进 CPU Lab 84 行" in levels_md and "`frontier/ANCHOR_TRIAGE.md`" in levels_md
 
 
 def test_b41_eight_new_probes_and_boundaries():

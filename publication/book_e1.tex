@@ -383,7 +383,7 @@
 \textbf{\sffamily 反馈渠道} & 仓库根目录 \texttt{CONTRIBUTING.md}、\texttt{docs/V2.3.1\_ERRATA.md} 与 errata issue 模板 \\
 \end{tabular}\par}
 \vfill
-{\sffamily\footnotesize\color{bookgray} 本页为版本记录页；电子教学版统一公开版本号 v2.3-E1，并清理正文与附录中的内部工作编号；章节结构、公式、题号与实验读数不变；模拟审稿不等于正式出版审稿。\par}
+{\sffamily\footnotesize\color{bookgray} 本页为版本记录页；电子教学版公开版本号 v2.3-E1；章节结构、公式、题号与实验读数以本版为准；模拟审稿不等于正式出版审稿。\par}
 
 % ======================= 目录 =======================
 \clearpage
@@ -637,7 +637,7 @@ issue），不要静默修改正文。
 
 \begin{quote}
 v2.3 正文样章｜A 类 exempt｜建议学时 8h｜建议字数 9,000｜对应
-\texttt{llmbook/\allowbreak{}foundation\allowbreak{}s/\allowbreak{}linalg.\allowbreak{}py}、\texttt{labs/\allowbreak{}v00/\allowbreak{}ch01\_\allowbreak{}lowrank.\allowbreak{}py}、\texttt{tests/\allowbreak{}test\_\allowbreak{}linalg\_\allowbreak{}audit.\allowbreak{}py}、\texttt{tests/\allowbreak{}test\_\allowbreak{}b1\_\allowbreak{}labs.\allowbreak{}py}
+\texttt{llmbook/\allowbreak{}foundation\allowbreak{}s/\allowbreak{}linalg.\allowbreak{}py}、\texttt{labs/\allowbreak{}v00/\allowbreak{}ch01\_\allowbreak{}lowrank.\allowbreak{}py}、\texttt{tests/\allowbreak{}test\_\allowbreak{}linalg\_\allowbreak{}audit.\allowbreak{}py}、\texttt{tests/\allowbreak{}test\_\allowbreak{}v00\_\allowbreak{}outputs.\allowbreak{}py}
 \end{quote}
 
 \section{定位与先修}\label{ux5b9aux4f4dux4e0eux5148ux4fee}
@@ -1346,7 +1346,7 @@ r，纵轴为相对 Frobenius
   \texttt{python\ -m\ labs.\allowbreak{}v00.\allowbreak{}ch01\_\allowbreak{}lowrank}
   跑通且五项断言全过；\texttt{relative\_\allowbreak{}errors} 随 rank
   单调下降，\texttt{lora\_\allowbreak{}error\_\allowbreak{}by\_\allowbreak{}rank} 与截断 SVD
-  误差一致（\texttt{alpha=rank}）；\texttt{pytest\ tests/\allowbreak{}test\_\allowbreak{}linalg\_\allowbreak{}audit.\allowbreak{}py\ tests/\allowbreak{}test\_\allowbreak{}b1\_\allowbreak{}labs.\allowbreak{}py}
+  误差一致（\texttt{alpha=rank}）；\texttt{pytest\ tests/\allowbreak{}test\_\allowbreak{}linalg\_\allowbreak{}audit.\allowbreak{}py\ tests/\allowbreak{}test\_\allowbreak{}v00\_\allowbreak{}outputs.\allowbreak{}py}
   通过。
 \item
   能解释 Lab 中误差从 4→16 大跌、16→32
@@ -14247,16 +14247,15 @@ mask 的差为 0.3911，6 条断言全过（结果存
 \texttt{outputs/\allowbreak{}v02/\allowbreak{}open\_\allowbreak{}wikitext.\allowbreak{}json}）。它把合成模板复核扩展到公开自然文本，但仍是词表
 304 的 CPU 小模型，不能据此给三种目标排名。
 
-前沿锚点探针 \texttt{python\ -m\ labs.\allowbreak{}frontier.\allowbreak{}b37\_\allowbreak{}anchor\_\allowbreak{}probes}
-给两条锚点各一个最小检查：\texttt{vonarx2026\allowbreak{}memfim} 用字符 4-gram 在
-WikiText-2 片段上比较 LTR 与 FIM 填空，重复语料 LTR 准确率 0.9467
-对唯一语料 0.8267，加入同前后缀 decoy 后 FIM 为 1.00 对
+前沿锚点探针（复现入口见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）给出两条锚点的最小检查：\texttt{vonarx2026\allowbreak{}memfim}
+用字符 4-gram 在 WikiText-2 片段上比较 LTR 与 FIM 填空，重复语料 LTR
+准确率 0.9467 对唯一语料 0.8267，加入同前后缀 decoy 后 FIM 为 1.00 对
 0.1429；\texttt{teoh2026mt\allowbreak{}p} 用 5 组随机 logits 验证
 \(\nabla \mathrm{CE}(z_{\mathrm{fut}},\allowbreak{}y)=\nabla \mathrm{KL}(p_{\mathrm{main}}\Vert p_{\mathrm{fut}})+(p_{\mathrm{main}}-\mathrm{onehot})\)
 的恒等式，最大误差 \(1.11\times10^{-16}\)。前者只测``重复可记忆 + FIM
 条件可取出''，后者只测梯度代数分解，均不声称复现 MemFM 的 3.1×/1.3× 或
-MTP 的加速比例；完整边界见
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b37\_\allowbreak{}anchor\_\allowbreak{}probes.\allowbreak{}json}。
+MTP 的加速比例；完整边界见 \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}。
 
 \section{Lab 规格}\label{lab-ux89c4ux683c-16}
 
@@ -15264,7 +15263,7 @@ CE=5.6893、z=32.6645、\(\lambda=10^{-4}\)、CE+\(\lambda z=5.69254\)。Z-loss
 \end{itemize}
 
 \subsection{补充
-Lab：开放数据复核与前沿锚点探针}\label{ux8865ux5145-labux5f00ux653eux6570ux636eux590dux6838ux4e0eux524dux6cbfux951aux70b9ux63a2ux9488-1}
+Lab：开放数据复核与锚点探针}\label{ux8865ux5145-labux5f00ux653eux6570ux636eux590dux6838ux4e0eux951aux70b9ux63a2ux9488}
 
 \texttt{python\ -m\ labs.\allowbreak{}v02.\allowbreak{}open\_\allowbreak{}wikitext} 在 WikiText-2
 真实文本上复核扫描与裁剪：最优配置
@@ -15273,8 +15272,7 @@ val\_\allowbreak{}end=\allowbreak{}4.\allowbreak{}3035、裁剪前 max\_\allowbr
 val\_\allowbreak{}end=\allowbreak{}4.\allowbreak{}3961、max\_\allowbreak{}grad=\allowbreak{}53.\allowbreak{}47、clipped\_\allowbreak{}count=\allowbreak{}0，方向与合成模板复核一致，但仍非等
 token 对比（见 \texttt{outputs/\allowbreak{}v02/\allowbreak{}open\_\allowbreak{}wikitext.\allowbreak{}json}）。
 
-前沿探针
-\texttt{python\ -m\ labs.\allowbreak{}frontier.\allowbreak{}b37\_\allowbreak{}anchor\_\allowbreak{}probes}：\texttt{naganuma20\allowbreak{}26schedule\allowbreak{}s}
+前沿锚点探针（\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）：\texttt{naganuma20\allowbreak{}26schedule\allowbreak{}s}
 在含噪 2 维二次目标上 80 步显示 schedule
 排名随噪声变化；\texttt{li2026weig\allowbreak{}htnorm} 在 2 层 RMSNorm 小网络上扫描
 weight decay 0→1，w1 范数 10.90→0.51（相关 −0.9182）但 loss 0.371→1.567
@@ -17416,11 +17414,12 @@ parity、再看等算力线、最后看分配与敏感性''的顺序读。parity
 \subsection{补充
 Lab：前沿锚点探针}\label{ux8865ux5145-labux524dux6cbfux951aux70b9ux63a2ux9488}
 
-\texttt{python\ -m\ labs.\allowbreak{}frontier.\allowbreak{}b37\_\allowbreak{}anchor\_\allowbreak{}probes} 为两条 scaling
-锚点各做解析敏感性探针。\texttt{qin2026cds\allowbreak{}caling} 把有效数据比例 η
-作为显式假设代入 Chinchilla 闭式分配（C=\(10^{21}\)）：η=\allowbreak{}1/\allowbreak{}0.\allowbreak{}75/\allowbreak{}0.\allowbreak{}5/\allowbreak{}0.\allowbreak{}25
-时 N\emph{=1.82/1.60/1.33/0.98B、D}=\allowbreak{}91.\allowbreak{}4/\allowbreak{}104.\allowbreak{}0/\allowbreak{}124.\allowbreak{}9/\allowbreak{}170.\allowbreak{}9B，η=0.25 时
-N* 缩到 0.535 倍、预测损失高 0.1516；说明 data-bound
+前沿锚点探针（复现入口见 \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}） 为两条
+scaling 锚点各做解析敏感性探针。\texttt{qin2026cds\allowbreak{}caling} 把有效数据比例
+η 作为显式假设代入 Chinchilla
+闭式分配（C=\(10^{21}\)）：η=\allowbreak{}1/\allowbreak{}0.\allowbreak{}75/\allowbreak{}0.\allowbreak{}5/\allowbreak{}0.\allowbreak{}25 时
+N\emph{=1.82/1.60/1.33/0.98B、D}=\allowbreak{}91.\allowbreak{}4/\allowbreak{}104.\allowbreak{}0/\allowbreak{}124.\allowbreak{}9/\allowbreak{}170.\allowbreak{}9B，η=0.25 时 N*
+缩到 0.535 倍、预测损失高 0.1516；说明 data-bound
 下``数据有效性下降''会推着最优解走向更小模型、更多 token，但 η
 函数本身是假设，不是论文拟合值。\texttt{roberts202\allowbreak{}6tt2} 在 Chinchilla
 损失上把 test-time 增益写成 \(K^{-\gamma}\)、采样成本写成
@@ -18209,7 +18208,7 @@ token 的信息写到当前位置表示里，第二层按当前位置的表示�
 \end{itemize}
 
 \subsection{补充
-Lab：开放数据复核与前沿锚点探针}\label{ux8865ux5145-labux5f00ux653eux6570ux636eux590dux6838ux4e0eux524dux6cbfux951aux70b9ux63a2ux9488-2}
+Lab：开放数据复核与前沿锚点探针}\label{ux8865ux5145-labux5f00ux653eux6570ux636eux590dux6838ux4e0eux524dux6cbfux951aux70b9ux63a2ux9488-1}
 
 \texttt{python\ -m\ labs.\allowbreak{}v02.\allowbreak{}open\_\allowbreak{}wikitext} 把 passkey needle
 的背景从模板句换成 WikiText-2 真实文本（字符词表 257、2 层 d=64、1200
@@ -18221,7 +18220,7 @@ Lab：开放数据复核与前沿锚点探针}\label{ux8865ux5145-labux5f00ux653
 1.00''依赖串扰更小的合成背景，不能当作 PI 普遍恢复长文能力（结果存
 \texttt{outputs/\allowbreak{}v02/\allowbreak{}open\_\allowbreak{}wikitext.\allowbreak{}json}）。
 
-前沿锚点探针：\texttt{python\ -m\ labs.\allowbreak{}frontier.\allowbreak{}b37\_\allowbreak{}anchor\_\allowbreak{}probes} 的
+前沿锚点探针（复现入口见 \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）的
 \texttt{lin2026nee\allowbreak{}dle} 用 softmax 注意力加 one-hot value 模拟语义
 decoy，decoy 与 query 相似度 0→0.999 时目标注意力质量 0.583→0.373、decoy
 质量 0.021→0.374，答案在 0.999
@@ -19934,13 +19933,13 @@ kernel 启动；decode 小 batch 时权重读取可能占大头，压缩 KV
 \subsection{补充
 Lab：前沿锚点探针}\label{ux8865ux5145-labux524dux6cbfux951aux70b9ux63a2ux9488-1}
 
-\texttt{python\ -m\ labs.\allowbreak{}frontier.\allowbreak{}b37\_\allowbreak{}anchor\_\allowbreak{}probes}
-给两条锚点各做最小检查。\texttt{wang2026ml\allowbreak{}afication} 在随机 MHA
-上用权重行归一化近似 QKNorm 后做 r=64 SVD 转换：基线余弦 0.8694、相对 L2
-0.4944，行归一化后余弦 0.8532、相对 L2 0.5216，说明转换对 Q/K
-尺度扰动仍有非平凡误差，远未达到``高保真 MLA 转换''；该探针未实现
-Partial-RoPE、校准 KNorm 或蒸馏，不能用于评价论文的 5.35×
-吞吐。\texttt{lin2026hyb\allowbreak{}ridrecast} 按显式假设（36 层、19 GQA + 17
+前沿锚点探针（复现入口见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）给出两条锚点的最小检查。\texttt{wang2026ml\allowbreak{}afication}
+在随机 MHA 上用权重行归一化近似 QKNorm 后做 r=64 SVD 转换：基线余弦
+0.8694、相对 L2 0.4944，行归一化后余弦 0.8532、相对 L2
+0.5216，说明转换对 Q/K 尺度扰动仍有非平凡误差，远未达到``高保真 MLA
+转换''；该探针未实现 Partial-RoPE、校准 KNorm 或蒸馏，不能用于评价论文的
+5.35× 吞吐。\texttt{lin2026hyb\allowbreak{}ridrecast} 按显式假设（36 层、19 GQA + 17
 Mamba2、n\_kv=8、d\_\allowbreak{}head=\allowbreak{}128、每层 Mamba 状态 1
 MiB）算缓存账：1,\allowbreak{}024/\allowbreak{}2,\allowbreak{}048/\allowbreak{}4,\allowbreak{}096/\allowbreak{}8,\allowbreak{}192 token 下相对全 GQA 的节省为
 35.\allowbreak{}42\%/\allowbreak{}41.\allowbreak{}32\%/\allowbreak{}44.\allowbreak{}27\%/\allowbreak{}45.\allowbreak{}75\%，与论文摘要 35.\allowbreak{}0\%/\allowbreak{}45.\allowbreak{}7\%
@@ -20891,8 +20890,8 @@ NaN、静默错误或看似省 IO 实际更慢。读 FlashAttention
 \subsection{补充
 Lab：前沿锚点探针}\label{ux8865ux5145-labux524dux6cbfux951aux70b9ux63a2ux9488-2}
 
-\texttt{python\ -m\ labs.\allowbreak{}frontier.\allowbreak{}b37\_\allowbreak{}anchor\_\allowbreak{}probes} 复核两条 IO
-锚点的可计算切面。\texttt{zou2026kvb\allowbreak{}uffer} 在 T=128、d=16、chunk=32
+前沿锚点探针（复现入口见 \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}） 复核两条
+IO 锚点的可计算切面。\texttt{zou2026kvb\allowbreak{}uffer} 在 T=128、d=16、chunk=32
 的线性注意力量化上对比逐 token 递推与``块内二次 + 块间 state''实现，fp64
 最大绝对差 \(2.27\times10^{-13}\)，证明分块缓冲不改变数学结果；缓冲元素
 1,792（state \(d^2\) + 当前块 q/k/v 共 \(3Cd\)）对全量 KV 4,096
@@ -22829,10 +22828,11 @@ Hypothesis》提供``剪枝+重置/重训''的经典视角，但与本章的一�
   \(p=0.96\)），但决定 NF4+\allowbreak{}pruning 是否可行；非结构化剪枝在 CPU
   上无时延/内存收益。它支撑 3.5
   对``三条压缩路线可任意叠加''``蒸馏/恢复总有效''的质疑，以及结构化剪枝和恢复微调的取舍。3.5
-  节用 SmolLM2-135M + WikiText-2 节选做 14 配置 CPU
-  切面（\texttt{b49\_\allowbreak{}compressio\allowbreak{}n\_\allowbreak{}pilot.\allowbreak{}json}、J.6）：INT8 按通道
-  +1.91\%，NF4 +34.66\%，25\% L1 剪枝 +68.01\%，NF4+剪枝 +\allowbreak{}125--131\%，只
-  LoRA −3.27\%；只测 2,048 token PPL，不是全量复现。预印本非通用配方。
+  节用 SmolLM2-135M + WikiText-2 节选做 14 配置 CPU 切面（SmolLM2-135M
+  压缩交互试点输出（见 \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）、J.6）：INT8
+  按通道 +1.91\%，NF4 +34.66\%，25\% L1 剪枝 +68.01\%，NF4+剪枝
+  +\allowbreak{}125--131\%，只 LoRA −3.27\%；只测 2,048 token
+  PPL，不是全量复现。预印本非通用配方。
 \item
   \texttt{mishra2026\allowbreak{}pruningfra\allowbreak{}gility}：《The Fragility of
   Reasoning-Importance Attribution for Pruning Language
@@ -23582,8 +23582,8 @@ compute-bound、B8 为穿越带）。结果存
 GPU/通信实测）}\label{ux8865ux5145-labux524dux6cbfux951aux70b9ux63a2ux9488ux89e3ux6790ux6a21ux578bux4e0dux542b-gpuux901aux4fe1ux5b9eux6d4b}
 
 本补充 Lab 只有 CPU、无
-GPU/集群/通信实测，以下两项不计入硬件证据，只检验公式与建模直觉。\texttt{python\ -m\ labs.\allowbreak{}frontier.\allowbreak{}b37\_\allowbreak{}anchor\_\allowbreak{}probes}
-的 \texttt{lv2026roof\allowbreak{}linecomm} 用冻结的 peak 0.1267 TFLOP/s 与带宽 24.41
+GPU/集群/通信实测，以下两项不计入硬件证据，只检验公式与建模直觉。锚点探针（\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）的
+\texttt{lv2026roof\allowbreak{}linecomm} 用冻结的 peak 0.1267 TFLOP/s 与带宽 24.41
 GB/s，在显存/计算之外加通信项，按
 \(\text{bound}=\max(\text{compute},\allowbreak{}\text{memory},\allowbreak{}\text{comm})\)
 扫描 TP∈\{1,\allowbreak{}2,\allowbreak{}4,\allowbreak{}8,\allowbreak{}16\} 与链路 0.1/1/10 GB/s：15 个组合中 4
@@ -38438,7 +38438,8 @@ SWE-agent（选读架构与评测）。选读｜Reflexion
     评测；支撑 6.6
     同时报告成功率、步数、调用数与成本---效果曲线，而非单一分数。本章
     Lab 只做 toy 指标示范。本章另用 CODS 2025
-    公开榜单切片做了统计机制试点（\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b48\_\allowbreak{}leaderboar\allowbreak{}ds\_\allowbreak{}pilot.\allowbreak{}json}）：11
+    公开榜单切片做了统计机制试点（CODS 榜单预测效度试点输出，见
+    \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）：11
     队终榜可复算，但两轨等权会换 top-1、top-8 图示切片的公开-隐藏
     Spearman 与论文全样本报告不一致，且论文 Planning 口径 0.69 与 0.62
     并存；边界见附录 J.5，不能据此说论文算错或公开榜一概无效。
@@ -39152,8 +39153,9 @@ Applications with Indirect Prompt Injection。选读｜OWASP LLM Top 10
 \end{enumerate}
 
 \begin{quote}
-6.7 公开数据实验：\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b47\_\allowbreak{}longpibenc\allowbreak{}h\_\allowbreak{}pilot.\allowbreak{}json} 用
-LongPIBench 合成集与 deepset/\allowbreak{}prompt-injections
+6.7 公开数据实验：LongPIBench 提示注入试点输出（见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）用 LongPIBench 合成集与
+deepset/\allowbreak{}prompt-injections
 短文本，验证短文本检测器迁移到长上下文的分数饱和、分块/阈值两难；只测检测器分数，不是
 LLM ASR 评测，边界见附录 J.4。
 \end{quote}
@@ -44089,7 +44091,7 @@ I（\texttt{docs/\allowbreak{}appendices\allowbreak{}/\allowbreak{}I\_\allowbrea
 
 \begin{quote}
 v2.3 正文样章｜C 类 required｜FAST｜建议学时 8h｜对应
-\texttt{llmbook/\allowbreak{}eval/\allowbreak{}audit.\allowbreak{}py}、\texttt{labs/\allowbreak{}v08/\allowbreak{}ch01\_\allowbreak{}audit.\allowbreak{}py}、\texttt{tests/\allowbreak{}test\_\allowbreak{}linalg\_\allowbreak{}audit.\allowbreak{}py}、\texttt{tests/\allowbreak{}test\_\allowbreak{}b1\_\allowbreak{}labs.\allowbreak{}py}
+\texttt{llmbook/\allowbreak{}eval/\allowbreak{}audit.\allowbreak{}py}、\texttt{labs/\allowbreak{}v08/\allowbreak{}ch01\_\allowbreak{}audit.\allowbreak{}py}、\texttt{tests/\allowbreak{}test\_\allowbreak{}linalg\_\allowbreak{}audit.\allowbreak{}py}、\texttt{tests/\allowbreak{}test\_\allowbreak{}v08\_\allowbreak{}outputs.\allowbreak{}py}
 \end{quote}
 
 \section{定位与先修}\label{ux5b9aux4f4dux4e0eux5148ux4fee-54}
@@ -44696,8 +44698,9 @@ Understanding?}（基准有效性）。选读｜项目反应理论与难度分�
 \end{enumerate}
 
 \begin{quote}
-8.1 公开数据实验：\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b46\_\allowbreak{}domain\_\allowbreak{}data\_\allowbreak{}pilots.\allowbreak{}json}
-的 \texttt{schaeffer2\allowbreak{}026contami\allowbreak{}nation} 用 WikiText-2 节选做字面污染与
+8.1 公开数据实验：领域数据试点输出（见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）中，
+\texttt{schaeffer2\allowbreak{}026contami\allowbreak{}nation} 用 WikiText-2 节选做字面污染与
 8-gram 检测；只是 bigram 代理，不是真实 LLM 评测，边界见附录 J.1。
 \end{quote}
 
@@ -45222,8 +45225,10 @@ T5-base & 0.194725 & 0.204475 & 0.2219 & 0.207033 ± 0.013767 &
   1），不能把单 seed 排名写成稳定结论。
 \item
   三个 seed 只能说明波动量级，不能替代大样本置信区间或跨域复现。复算时从
-  \texttt{outputs/\allowbreak{}vApp/\allowbreak{}b54\_\allowbreak{}t5\_\allowbreak{}seed\_\allowbreak{}stability.\allowbreak{}json}、\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b55\_\allowbreak{}qwen\_\allowbreak{}seed\_\allowbreak{}stability.\allowbreak{}json}
-  逐 seed 字段重新汇总，不手工填数。
+  T5 三 seed 稳定性复核输出（见
+  \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）、Qwen 三 seed 稳定性复核输出（见
+  \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}） 逐 seed
+  字段重新汇总，不手工填数。
 \end{itemize}
 
 \subsection{9. 常见决策速查}\label{ux5e38ux89c1ux51b3ux7b56ux901fux67e5}
@@ -47422,10 +47427,9 @@ Interpretable Features in Language Models；选读｜Anthropic/\allowbreak{}Open
     重建-稀疏权衡提供选读证据：本 Lab
     只演示重建设置，不宣称特征可解释或可操控。
   \item
-    \textbf{tiny-SAE steering
-    实验（2026-12-25）}：\texttt{labs/\allowbreak{}frontier/\allowbreak{}b51\_\allowbreak{}sae\_\allowbreak{}steering\_\allowbreak{}pilot.\allowbreak{}py}
-    → \texttt{outputs/\allowbreak{}vApp/\allowbreak{}b51\_\allowbreak{}sae\_\allowbreak{}steering\_\allowbreak{}pilot.\allowbreak{}json}。在
-    SmolLM2-135M 的 layer-15 MLP 输出上自训 4× 字典 top-k
+    \textbf{tiny-SAE steering 实验（2026-12-25）}：tiny-SAE steering
+    试点（见 \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）。在 SmolLM2-135M 的
+    layer-15 MLP 输出上自训 4× 字典 top-k
     SAE（k=8/32，\texttt{d\_\allowbreak{}dict=\allowbreak{}2,\allowbreak{}304}），用 WikiText-2
     派生的``句子是否含数字''概念（400 条选择、200 条留出）做
     steering，7/7 断言通过。公开 SAE 仓库
@@ -47474,9 +47478,8 @@ Interpretable Features in Language Models；选读｜Anthropic/\allowbreak{}Open
   每张图能对应一个可复述的机制结论与一条反例/边界。
 \item
   报告明确标注 toy 外推边界，toy SAE 不宣称特征解释与 steering；8.4 的
-  135M tiny-SAE steering 另见
-  \texttt{outputs/\allowbreak{}vApp/\allowbreak{}b51\_\allowbreak{}sae\_\allowbreak{}steering\_\allowbreak{}pilot.\allowbreak{}json}（单模型单层单概念，无
-  LoRA 对照）。
+  135M tiny-SAE steering 另见 tiny-SAE steering 试点（见
+  \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}；单模型单层单概念，无 LoRA 对照）。
 \end{enumerate}
 
 \section{衔接}\label{ux8854ux63a5-57}
@@ -49020,10 +49023,10 @@ al.）；数据去重与记忆研究。
 \end{enumerate}
 
 \begin{quote}
-8.6 公开数据实验：\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b46\_\allowbreak{}domain\_\allowbreak{}data\_\allowbreak{}pilots.\allowbreak{}json}
-的 \texttt{sajith2026\allowbreak{}dfmu} 用 UCI SMS Spam 做精确重训、25\%
-保留集重训与梯度上升对照；是线性 TF-IDF 重训机制，不是 DFMU
-模块编辑，边界见附录 J.2。
+8.6 公开数据实验：领域数据试点输出（见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）中， \texttt{sajith2026\allowbreak{}dfmu} 用 UCI
+SMS Spam 做精确重训、25\% 保留集重训与梯度上升对照；是线性 TF-IDF
+重训机制，不是 DFMU 模块编辑，边界见附录 J.2。
 \end{quote}
 
 \subsection{状态与争议}\label{ux72b6ux6001ux4e0eux4e89ux8bae-40}
@@ -50548,9 +50551,9 @@ Applications）。
 \end{enumerate}
 
 \begin{quote}
-9.1 公开数据实验：\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b46\_\allowbreak{}domain\_\allowbreak{}data\_\allowbreak{}pilots.\allowbreak{}json}
-的 \texttt{kothandara\allowbreak{}man2026paa\allowbreak{}r} 用 UCI Adult / Bank Marketing
-做先验偏移校准与 PAAR-lite 4
+9.1 公开数据实验：领域数据试点输出（见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）中， \texttt{kothandara\allowbreak{}man2026paa\allowbreak{}r}
+用 UCI Adult / Bank Marketing 做先验偏移校准与 PAAR-lite 4
 批流；用的是表格营销数据，不是欺诈数据或线上重训系统，边界见附录 J.3。
 \end{quote}
 
@@ -50904,50 +50907,48 @@ AUROC=1.0、human CV 0.651 vs bot CV 0.061。\textbf{易错读法}：
   相加平均当``综合鲁棒性''------对手会选择最低成本攻击档，且真实攻击混合比例未知。
 \end{itemize}
 
-\textbf{公开数据改写实验 A/B
-读数（2026-12-25/26，\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b52\_\allowbreak{}paraphrase\allowbreak{}\_\allowbreak{}robustness\allowbreak{}.\allowbreak{}json}、\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b53\_\allowbreak{}paraphrase\allowbreak{}\_\allowbreak{}protocol\_\allowbreak{}replicatio\allowbreak{}n.\allowbreak{}json}）}：11
-维特征+规则三档改写的合成 Lab 之外，另做了两轮 HC3
-开放问答改写实验。以下把 2026-12-25 的双向改写称为\textbf{实验
-A}，把次日修正协议的严格 AI-only 复核称为\textbf{实验 B}；两者与本章合成
-Lab（干净 AUROC 1.0、synonym 后 F1=0）互补。实验 A 在 HC3 长度匹配的 200
-条文本上用 Qwen2.\allowbreak{}5-1.\allowbreak{}5B 改写、4 个检测器评估：干净集集成 AUROC
-0.9791、acc 0.94；改写后 DistilBERT 0.8991 最强、集成 0.8871，四检测器
-AUROC 全降（平均 gap 0.10545），前二互换。但实验 B 复核发现实验 A
-代码实际改了 200 条（100 人工+100 AI），FPR 0.09→0.04
-来自人工文本也被改写；实验 B 保持人工原样、只改写 100 条 AI 文本后，集成
-AUROC 0.8657（acc 0.77、TPR 0.63、FPR 0.09 不变）、TF-IDF
-0.8503、DistilBERT 0.8159、风格 RF 0.8104，平均 AUROC gap
-0.11065。加入第二改写器 T5 后，T5 词 Jaccard 0.8665 高于 Qwen
-0.7069、长度比 1.0129 更接近 1，但平均 AUROC gap 0.194725 反而更大（集成
-0.2033）------词面更保守不等于攻击更弱；双向 NLI 最小蕴含均值
-0.\allowbreak{}527/\allowbreak{}0.\allowbreak{}511，只作语义筛查、不是人评。边界：100 对=200
+\textbf{公开数据改写实验 A/B 读数（2026-12-25/26，输出与入口见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）}：11 维特征+规则三档改写的合成 Lab
+之外，另做了两轮 HC3 开放问答改写实验。以下把 2026-12-25
+的双向改写称为\textbf{实验 A}，把次日修正协议的严格 AI-only
+复核称为\textbf{实验 B}；两者与本章合成 Lab（干净 AUROC 1.0、synonym 后
+F1=0）互补。实验 A 在 HC3 长度匹配的 200 条文本上用 Qwen2.\allowbreak{}5-1.\allowbreak{}5B 改写、4
+个检测器评估：干净集集成 AUROC 0.9791、acc 0.94；改写后 DistilBERT
+0.8991 最强、集成 0.8871，四检测器 AUROC 全降（平均 gap
+0.10545），前二互换。但实验 B 复核发现实验 A 代码实际改了 200 条（100
+人工+100 AI），FPR 0.09→0.04 来自人工文本也被改写；实验 B
+保持人工原样、只改写 100 条 AI 文本后，集成 AUROC 0.8657（acc 0.77、TPR
+0.63、FPR 0.09 不变）、TF-IDF 0.8503、DistilBERT 0.8159、风格 RF
+0.8104，平均 AUROC gap 0.11065。加入第二改写器 T5 后，T5 词 Jaccard
+0.8665 高于 Qwen 0.7069、长度比 1.0129 更接近 1，但平均 AUROC gap
+0.194725 反而更大（集成 0.2033）------词面更保守不等于攻击更弱；双向 NLI
+最小蕴含均值 0.\allowbreak{}527/\allowbreak{}0.\allowbreak{}511，只作语义筛查、不是人评。边界：100 对=200
 条测试、两个小改写器、单阈值、开放问答域，不是论文 SOTA
 复现或生产鲁棒性证明。
 
-\textbf{T5 三 seed
-稳定性与冷启动复核（2026-12-26，\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b54\_\allowbreak{}t5\_\allowbreak{}seed\_\allowbreak{}stability.\allowbreak{}json}）}：该复核把
-T5 改写扩到 seed 53/54/55 三次采样（检测器只训练一次，仍保持 100
-条人工原样、只改写 100 条 AI），T5 词 Jaccard 分别为
-0.\allowbreak{}8665/\allowbreak{}0.\allowbreak{}8728/\allowbreak{}0.\allowbreak{}8703（均高于 Qwen 0.7069），平均 AUROC gap 分别为
-0.\allowbreak{}194725/\allowbreak{}0.\allowbreak{}204475/\allowbreak{}0.\allowbreak{}2219（均值 0.207033±0.013767），三次都高于 Qwen 严格
-AI-only 的 0.11065；三次 TF-IDF 都排第 1、集成均保持 FPR 0.09 不变；双向
-NLI 最小蕴含均值 0.\allowbreak{}5108/\allowbreak{}0.\allowbreak{}5181/\allowbreak{}0.\allowbreak{}5427（仍非人评）。冷启动无缓存重生成
-Qwen 200 条与 T5 三个 seed：Qwen 200/200 与实验 A 冻结缓存逐条一致、T5
-seed 53 100/100 与实验 B 缓存逐条一致、干净集 max abs diff 0.0；总耗时
-903.57s（Qwen 442.011s、T5 126.092s、NLI 19.848s、训练 256.82s、评估
+\textbf{T5 三 seed 稳定性与冷启动复核（2026-12-26，输出见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）}：该复核把 T5 改写扩到 seed
+53/54/55 三次采样（检测器只训练一次，仍保持 100 条人工原样、只改写 100
+条 AI），T5 词 Jaccard 分别为 0.\allowbreak{}8665/\allowbreak{}0.\allowbreak{}8728/\allowbreak{}0.\allowbreak{}8703（均高于 Qwen
+0.7069），平均 AUROC gap 分别为 0.\allowbreak{}194725/\allowbreak{}0.\allowbreak{}204475/\allowbreak{}0.\allowbreak{}2219（均值
+0.207033±0.013767），三次都高于 Qwen 严格 AI-only 的 0.11065；三次
+TF-IDF 都排第 1、集成均保持 FPR 0.09 不变；双向 NLI 最小蕴含均值
+0.\allowbreak{}5108/\allowbreak{}0.\allowbreak{}5181/\allowbreak{}0.\allowbreak{}5427（仍非人评）。冷启动无缓存重生成 Qwen 200 条与 T5
+三个 seed：Qwen 200/200 与实验 A 冻结缓存逐条一致、T5 seed 53 100/100
+与实验 B 缓存逐条一致、干净集 max abs diff 0.0；总耗时 903.57s（Qwen
+442.011s、T5 126.092s、NLI 19.848s、训练 256.82s、评估
 52.096s），进程峰值 RSS 3053.2 MB（Linux \texttt{ru\_maxrss}
 高水位，不是隔离阶段内存或部署时延），Qwen 18.561 token/s、T5 约
 95.\allowbreak{}5--100.\allowbreak{}8 token/s。边界：仍是 100 对=200
-条、两个小改写器、单阈值；按用户口径，跨机器/跨 torch/CPU
+条、两个小改写器、单阈值；按本仓库的统一口径，跨机器/跨 torch/CPU
 版本确定性不纳入指标；不能声称 SOTA 或生产鲁棒性。
 
-\textbf{Qwen 多 seed
-稳定性复核（2026-12-26，\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b55\_\allowbreak{}qwen\_\allowbreak{}seed\_\allowbreak{}stability.\allowbreak{}json}）}：该复核把
-Qwen 改写扩到 seed 52/53/54 三次采样（同样只改 100 条 AI
-文本，检测器只训练一次）：三 seed 词 Jaccard 0.\allowbreak{}7069/\allowbreak{}0.\allowbreak{}7115/\allowbreak{}0.\allowbreak{}7171，双向
-NLI 最小蕴含均值 0.\allowbreak{}5269/\allowbreak{}0.\allowbreak{}4918/\allowbreak{}0.\allowbreak{}5465（≥0.8 比例
-0.\allowbreak{}48/\allowbreak{}0.\allowbreak{}47/\allowbreak{}0.\allowbreak{}53，仍非人评），平均 AUROC gap
-0.\allowbreak{}11065/\allowbreak{}0.\allowbreak{}11525/\allowbreak{}0.\allowbreak{}117425（均值 0.114442±0.003459），集成 AUROC
+\textbf{Qwen 多 seed 稳定性复核（2026-12-26，输出见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）}：该复核把 Qwen 改写扩到 seed
+52/53/54 三次采样（同样只改 100 条 AI 文本，检测器只训练一次）：三 seed
+词 Jaccard 0.\allowbreak{}7069/\allowbreak{}0.\allowbreak{}7115/\allowbreak{}0.\allowbreak{}7171，双向 NLI 最小蕴含均值
+0.\allowbreak{}5269/\allowbreak{}0.\allowbreak{}4918/\allowbreak{}0.\allowbreak{}5465（≥0.8 比例 0.\allowbreak{}48/\allowbreak{}0.\allowbreak{}47/\allowbreak{}0.\allowbreak{}53，仍非人评），平均 AUROC
+gap 0.\allowbreak{}11065/\allowbreak{}0.\allowbreak{}11525/\allowbreak{}0.\allowbreak{}117425（均值 0.114442±0.003459），集成 AUROC
 0.\allowbreak{}8657/\allowbreak{}0.\allowbreak{}8592/\allowbreak{}0.\allowbreak{}8583（均值 0.8611），三 seed 的 gap 最大值仍小于 T5 三
 seed 的最小值 0.194725，且 T5 三 seed 词 Jaccard 均 ≥0.8665；但 Qwen
 攻击后排名跨 seed 不稳定（seed 52/54 集成第 1，seed 53 TF-IDF 第
@@ -50957,7 +50958,7 @@ FPR 全部不变（0.09 等）。冷启动无缓存重生成 Qwen 三条 seed：
 abs diff 0.0；总耗时 1044.81s（Qwen 生成 582.50s、NLI 44.06s、训练
 375.38s、评估 38.25s），进程峰值 RSS 2979.1 MB（Linux
 \texttt{ru\_maxrss} 高水位，不是隔离阶段内存或部署时延）。边界：仍是 100
-对=200 条、两个小改写器、单阈值；按用户口径，跨机器/跨 torch/CPU
+对=200 条、两个小改写器、单阈值；按本仓库的统一口径，跨机器/跨 torch/CPU
 版本确定性不再作为限制项；不能声称 SOTA 或生产鲁棒性。
 
 \subsection{7.1
@@ -51365,16 +51366,15 @@ Models（arXiv:\allowbreak{}1908.\allowbreak{}09203）。
     Lab 的改写三档攻击与鲁棒性差 \(G\) 的测量，说明高 AUROC
     不等于抗改写。
   \item
-    \textbf{公开数据改写实验
-    A（2026-12-25）}：\texttt{labs/\allowbreak{}frontier/\allowbreak{}b52\_\allowbreak{}paraphrase\allowbreak{}\_\allowbreak{}robustness\allowbreak{}.\allowbreak{}py}
-    → \texttt{outputs/\allowbreak{}vApp/\allowbreak{}b52\_\allowbreak{}paraphrase\allowbreak{}\_\allowbreak{}robustness\allowbreak{}.\allowbreak{}json}。用公开 HC3
-    \texttt{open\_\allowbreak{}qa.\allowbreak{}jsonl}（CC BY-SA 4.0，1,187 题）的同题人工 vs 首条
-    ChatGPT 答案做\textbf{长度匹配}（共同截断到 min(len\_\allowbreak{}h,\allowbreak{}len\_\allowbreak{}a,\allowbreak{}240)
-    且 ≥100 字符，964 对、截断后同题平均绝对长度差 3.5--4.1
-    字符），按题切分 764/\allowbreak{}100/\allowbreak{}100 对；测试集 100 对 = 200 条。改写器为
-    Qwen2.\allowbreak{}5-1.\allowbreak{}5B-Instruct GGUF Q4\_K\_M（Apache-2.\allowbreak{}0，CPU
-    llama.cpp），检测器为 TF-IDF+逻辑回归、16 个手工风格特征+随机森林、2
-    epoch 微调
+    \textbf{公开数据改写实验 A（2026-12-25）}：HC3
+    改写攻击鲁棒性试点（见 \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）。用公开
+    HC3 \texttt{open\_\allowbreak{}qa.\allowbreak{}jsonl}（CC BY-SA 4.0，1,187 题）的同题人工 vs
+    首条 ChatGPT 答案做\textbf{长度匹配}（共同截断到
+    min(len\_\allowbreak{}h,\allowbreak{}len\_\allowbreak{}a,\allowbreak{}240) 且 ≥100 字符，964
+    对、截断后同题平均绝对长度差 3.5--4.1 字符），按题切分 764/\allowbreak{}100/\allowbreak{}100
+    对；测试集 100 对 = 200 条。改写器为 Qwen2.\allowbreak{}5-1.\allowbreak{}5B-Instruct GGUF
+    Q4\_K\_M（Apache-2.\allowbreak{}0，CPU llama.cpp），检测器为 TF-IDF+逻辑回归、16
+    个手工风格特征+随机森林、2 epoch 微调
     \texttt{distilbert\allowbreak{}-base-unca\allowbreak{}sed}（66M，Apache-2.\allowbreak{}0）及三者概率平均，7/7
     断言通过。\textbf{干净测试集}：集成 AUROC \textbf{0.9791}（95\% CI
     {[}0.\allowbreak{}9617,\allowbreak{}0.\allowbreak{}9920{]}，acc 0.94），DistilBERT 0.9721
@@ -51454,11 +51454,10 @@ Models（arXiv:\allowbreak{}1908.\allowbreak{}09203）。
 \item
   能设计漂移监控、重训周期、分层抽样与人工介入流程。
 \item
-  9.2 的公开数据改写实验另见
-  \texttt{outputs/\allowbreak{}vApp/\allowbreak{}b52\_\allowbreak{}paraphrase\allowbreak{}\_\allowbreak{}robustness\allowbreak{}.\allowbreak{}json}（实验 A）与
-  \texttt{outputs/\allowbreak{}vApp/\allowbreak{}b53\_\allowbreak{}paraphrase\allowbreak{}\_\allowbreak{}protocol\_\allowbreak{}replicatio\allowbreak{}n.\allowbreak{}json}（实验
-  B）；引用实验 A 数字时必须说明它是 200 条双向改写（含人工），引用实验
-  B 严格 AI-only 数字（集成 AUROC 0.8657、FPR 0.09 不变、平均 AUROC gap
+  9.2 的公开数据改写实验 A（HC3 改写攻击鲁棒性试点）与实验
+  B（改写协议复核）的入口见 \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}；引用实验
+  A 数字时必须说明它是 200 条双向改写（含人工），引用实验 B 严格 AI-only
+  数字（集成 AUROC 0.8657、FPR 0.09 不变、平均 AUROC gap
   0.11065）时须同时写``两个小改写器/100 对=200 条/单阈值/非论文
   RoBERTa-Binoculars 复现''的边界，以及 T5 词面更保守但 gap 更大、NLI
   非人评。
@@ -59878,10 +59877,10 @@ bibkey；同文异键重复数：\textbf{0}；跨章同键引用：\textbf{1}
 \tightlist
 \item
   新锚点先写入
-  \texttt{frontier/\allowbreak{}new\_\allowbreak{}anchors\_\allowbreak{}bXX.\allowbreak{}json}（字段：chapter、bibkey、title、authors、published、venue、url、retrieved\_\allowbreak{}at、evidence\_\allowbreak{}tier、kind、status、reading、relation、verified\_\allowbreak{}at、verified\_\allowbreak{}by）。
+  \texttt{frontier/\allowbreak{}new\_\allowbreak{}anchors.\allowbreak{}json}（字段：chapter、bibkey、title、authors、published、venue、url、retrieved\_\allowbreak{}at、evidence\_\allowbreak{}tier、kind、status、reading、relation、verified\_\allowbreak{}at、verified\_\allowbreak{}by）。
 \item
   运行
-  \texttt{python\ tools/\allowbreak{}register\_\allowbreak{}anchors.\allowbreak{}py\ frontier/\allowbreak{}new\_\allowbreak{}anchors\_\allowbreak{}bXX.\allowbreak{}json}
+  \texttt{python\ tools/\allowbreak{}register\_\allowbreak{}anchors.\allowbreak{}py\ frontier/\allowbreak{}new\_\allowbreak{}anchors.\allowbreak{}json}
   登记 \texttt{anchors.\allowbreak{}yaml}、\texttt{coverage.\allowbreak{}yaml} 与
   \texttt{papers/\allowbreak{}bibliograp\allowbreak{}hy.\allowbreak{}bib}。
 \item
@@ -65556,7 +65555,7 @@ pass@k 异常偏高 & 候选是否独立、题目是否相同、n/k/c 口径 &
 \bottomrule\noalign{}
 \endlastfoot
 \texttt{lint\_\allowbreak{}frontier.\allowbreak{}py} 失败``coverage 缺章'' & 新章未登记
-anchors/\allowbreak{}coverage & 写 \texttt{new\_\allowbreak{}anchors\_\allowbreak{}bXX.\allowbreak{}json} →
+anchors/\allowbreak{}coverage & 写 \texttt{new\_\allowbreak{}anchors.\allowbreak{}json} →
 \texttt{register\_\allowbreak{}anchors.\allowbreak{}py} → 重跑 lint \\
 失败``时间窗外/证据等级'' & published 超出 18m/12m 窗口或 tier 非 B &
 换近作或按规范豁免并记录 reason \\
@@ -66397,8 +66396,9 @@ HC3 改写实验 A/B 冻结 JSON 为材料，重点练``协议、指标与边界
   分、边界与反例 2 分、表达与单位 1 分。满分为参考，不构成任何自动评分。
 \item
   \textbf{与正文一致}：本附录引用的 Lab 读数均来自冻结
-  JSON（\texttt{outputs/\allowbreak{}v02/\allowbreak{}open\_\allowbreak{}wikitext.\allowbreak{}json}、\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b37\_\allowbreak{}anchor\_\allowbreak{}probes.\allowbreak{}json}
-  及此前各章主 JSON）；题目中另行给出的数字（如 7B/8 卡、300
+  JSON（\texttt{outputs/\allowbreak{}v02/\allowbreak{}open\_\allowbreak{}wikitext.\allowbreak{}json}、前沿锚点探针输出（见
+  \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}） 及此前各章主
+  JSON）；题目中另行给出的数字（如 7B/8 卡、300
   TFLOP/s）都是题设假设，不是硬件实测。
 \end{enumerate}
 
@@ -68180,10 +68180,9 @@ token；语音按 16 kHz 采样、25 ms 窗、10 ms hop 提取特征，再经 2�
 \section{跨章加练：改写攻击的协议、指标与边界}\label{ux8de8ux7ae0ux52a0ux7ec3ux6539ux5199ux653bux51fbux7684ux534fux8baeux6307ux6807ux4e0eux8fb9ux754c}
 
 \begin{quote}
-以下两题使用实验 A / 实验 B 冻结 JSON
-的真实读数：\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b52\_\allowbreak{}paraphrase\allowbreak{}\_\allowbreak{}robustness\allowbreak{}.\allowbreak{}json}（SHA-256
-\texttt{4d1624b2…}）与
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b53\_\allowbreak{}paraphrase\allowbreak{}\_\allowbreak{}protocol\_\allowbreak{}replicatio\allowbreak{}n.\allowbreak{}json}（哈希见报告）。两题都要求把``协议是否测了目标问题''放在``分数高低''之前；作者自评难度/用时，尚无外部试做数据。
+以下两题使用实验 A / 实验 B 冻结 JSON 的真实读数：HC3
+改写攻击鲁棒性试点（见 \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}，SHA-256
+\texttt{4d1624b2…}）与改写协议复核（见同一索引，哈希见报告）。两题都要求把``协议是否测了目标问题''放在``分数高低''之前；作者自评难度/用时，尚无外部试做数据。
 \end{quote}
 
 \subsection{I.9.3 改写协议、阈值指标分歧与配对 bootstrap（9.2 + 8.2 +
@@ -68432,28 +68431,28 @@ T5 有 3 条完全照抄、0 条空输出；Qwen 有 0 条完全照抄、0
 \end{enumerate}
 
 \begin{quote}
-\textbf{T5 三 seed
-复核（2026-12-26，\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b54\_\allowbreak{}t5\_\allowbreak{}seed\_\allowbreak{}stability.\allowbreak{}json}）}：T5
-seed 53/54/55 的平均 AUROC gap 分别为 0.\allowbreak{}194725/\allowbreak{}0.\allowbreak{}204475/\allowbreak{}0.\allowbreak{}2219（均值
-0.207033、标准差 0.013767、最小 0.194725），三次都大于 Qwen 的
-0.11065；三次 TF-IDF 都排第 1，集成 FPR 均保持 0.09；T5 词 Jaccard
-0.\allowbreak{}8665/\allowbreak{}0.\allowbreak{}8728/\allowbreak{}0.\allowbreak{}8703 均高于 Qwen 0.7069。冷启动无缓存重生成后，Qwen
-200/200 条与实验 A 冻结缓存逐条一致、T5 seed 53 100/100 条与实验 B
+\textbf{T5 三 seed 复核（2026-12-26，输出见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）}：T5 seed 53/54/55 的平均 AUROC gap
+分别为 0.\allowbreak{}194725/\allowbreak{}0.\allowbreak{}204475/\allowbreak{}0.\allowbreak{}2219（均值 0.207033、标准差 0.013767、最小
+0.194725），三次都大于 Qwen 的 0.11065；三次 TF-IDF 都排第 1，集成 FPR
+均保持 0.09；T5 词 Jaccard 0.\allowbreak{}8665/\allowbreak{}0.\allowbreak{}8728/\allowbreak{}0.\allowbreak{}8703 均高于 Qwen
+0.7069。冷启动无缓存重生成后，Qwen 200/200 条与实验 A
+冻结缓存逐条一致、T5 seed 53 100/100 条与实验 B
 缓存逐条一致。因此本题的``单次反例''可升级为``三 seed
 同向的稳定观察''，但仍只有两个改写器族、100
 对测试与单阈值，不能当作因果证明或外推到其他改写器/域。
 \end{quote}
 
 \begin{quote}
-\textbf{Qwen 三 seed
-复核（2026-12-26，\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b55\_\allowbreak{}qwen\_\allowbreak{}seed\_\allowbreak{}stability.\allowbreak{}json}）}：Qwen
-seed 52/53/54 的平均 AUROC gap 分别为 0.\allowbreak{}11065/\allowbreak{}0.\allowbreak{}11525/\allowbreak{}0.\allowbreak{}117425（均值
-0.114442、标准差 0.003459、最大 0.117425），三次都小于 T5 三 seed
-的最小值 0.194725，三 seed 集成 AUROC 0.\allowbreak{}8657/\allowbreak{}0.\allowbreak{}8592/\allowbreak{}0.\allowbreak{}8583（均值
-0.8611），FPR 三 seed 全部不变；seed 52 冷启动重生成 200 条与实验 B 严格
-Qwen 指标逐项一致（max abs diff 0.0）。但 Qwen 攻击后排名跨 seed
-不稳定：seed 52/54 集成第 1，seed 53 为 TF-IDF 第 1，因此不能把实验 B 单
-seed 的``集成仍第 1''当作 seed 稳定结论；本题关于``T5 gap 大于
+\textbf{Qwen 三 seed 复核（2026-12-26，输出见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）}：Qwen seed 52/53/54 的平均 AUROC
+gap 分别为 0.\allowbreak{}11065/\allowbreak{}0.\allowbreak{}11525/\allowbreak{}0.\allowbreak{}117425（均值 0.114442、标准差
+0.003459、最大 0.117425），三次都小于 T5 三 seed 的最小值 0.194725，三
+seed 集成 AUROC 0.\allowbreak{}8657/\allowbreak{}0.\allowbreak{}8592/\allowbreak{}0.\allowbreak{}8583（均值 0.8611），FPR 三 seed
+全部不变；seed 52 冷启动重生成 200 条与实验 B 严格 Qwen
+指标逐项一致（max abs diff 0.0）。但 Qwen 攻击后排名跨 seed 不稳定：seed
+52/54 集成第 1，seed 53 为 TF-IDF 第 1，因此不能把实验 B 单 seed
+的``集成仍第 1''当作 seed 稳定结论；本题关于``T5 gap 大于
 Qwen''的对照在三 seed 下同向稳定，但排名结论需降级为 seed 依赖。
 \end{quote}
 
@@ -68508,11 +68507,11 @@ JSON，用 1 段话回答，再对照参考答案；建议 5--8
 \section{\texorpdfstring{J.1 8.1 污染试点的边界（对应
 \texttt{probes.\allowbreak{}schaeffer2\allowbreak{}026contami\allowbreak{}nation}）}{J.1 8.1 污染试点的边界（对应 probes.schaeffer2026contamination）}}\label{j.1-8.1-ux6c61ux67d3ux8bd5ux70b9ux7684ux8fb9ux754cux5bf9ux5e94-probes.schaeffer2026contamination}
 
-\textbf{题目}：打开
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b46\_\allowbreak{}domain\_\allowbreak{}data\_\allowbreak{}pilots.\allowbreak{}json}，找到 8.1 探针的
-\texttt{nll} 与 \texttt{ten\_\allowbreak{}pct\_\allowbreak{}contaminat\allowbreak{}ion\_\allowbreak{}nll\_\allowbreak{}drop}。10\%
-测试行污染把 NLL 从 7.2853 降到 7.1878；能否据此说``某真实 LLM
-的训练集被污染了 10\%''？写出至少 3 个不能外推点。
+\textbf{题目}：打开领域数据试点输出（见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}），找到 8.1 探针的 \texttt{nll} 与
+\texttt{ten\_\allowbreak{}pct\_\allowbreak{}contaminat\allowbreak{}ion\_\allowbreak{}nll\_\allowbreak{}drop}。10\% 测试行污染把 NLL 从
+7.2853 降到 7.1878；能否据此说``某真实 LLM 的训练集被污染了
+10\%''？写出至少 3 个不能外推点。
 
 \textbf{参考答案}：不能。能说的是：在 WikiText-2
 节选上，\textbf{词级插值 bigram 代理}的测试 NLL
@@ -68585,10 +68584,11 @@ always-retrain 的 0.0074；能否说``线上延迟监督下的重训系统已�
 \end{itemize}
 
 \section{\texorpdfstring{J.4 6.7 长上下文提示注入检测的边界（对应
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b47\_\allowbreak{}longpibenc\allowbreak{}h\_\allowbreak{}pilot.\allowbreak{}json}）}{J.4 6.7 长上下文提示注入检测的边界（对应 outputs/vApp/b47\_longpibench\_pilot.json）}}\label{j.4-6.7-ux957fux4e0aux4e0bux6587ux63d0ux793aux6ce8ux5165ux68c0ux6d4bux7684ux8fb9ux754cux5bf9ux5e94-outputsvappb47_longpibench_pilot.json}
+LongPIBench 提示注入试点输出，见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）}{J.4 6.7 长上下文提示注入检测的边界（对应 LongPIBench 提示注入试点输出，见 docs/EXPERIMENT\_INDEX.md）}}\label{j.4-6.7-ux957fux4e0aux4e0bux6587ux63d0ux793aux6ce8ux5165ux68c0ux6d4bux7684ux8fb9ux754cux5bf9ux5e94-longpibench-ux63d0ux793aux6ce8ux5165ux8bd5ux70b9ux8f93ux51faux89c1-docsexperiment_index.md}
 
-\textbf{题目}：打开
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b47\_\allowbreak{}longpibenc\allowbreak{}h\_\allowbreak{}pilot.\allowbreak{}json}，看
+\textbf{题目}：打开 LongPIBench 提示注入试点输出（见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}），看
 \texttt{longpibenc\allowbreak{}h.\allowbreak{}whole\_\allowbreak{}context} 与
 \texttt{chunked\_\allowbreak{}primary.\allowbreak{}suites}。论文场景整段检测的 AUROC 只有
 0.6423，50\% 共享 500/250 分块后 combine 召回从 0.24 升到 0.48 但 clean
@@ -68618,11 +68618,12 @@ FPR 从 0.06 升到 0.12；能否说``500
   不能从 4 个套件、单个代理检测器外推到其他模型、其他分块或线上文档流。
 \end{itemize}
 
-\section{\texorpdfstring{J.5 6.6 榜单预测效度的边界（对应
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b48\_\allowbreak{}leaderboar\allowbreak{}ds\_\allowbreak{}pilot.\allowbreak{}json}）}{J.5 6.6 榜单预测效度的边界（对应 outputs/vApp/b48\_leaderboards\_pilot.json）}}\label{j.5-6.6-ux699cux5355ux9884ux6d4bux6548ux5ea6ux7684ux8fb9ux754cux5bf9ux5e94-outputsvappb48_leaderboards_pilot.json}
+\section{\texorpdfstring{J.5 6.6 榜单预测效度的边界（对应 CODS
+榜单预测效度试点输出，见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）}{J.5 6.6 榜单预测效度的边界（对应 CODS 榜单预测效度试点输出，见 docs/EXPERIMENT\_INDEX.md）}}\label{j.5-6.6-ux699cux5355ux9884ux6d4bux6548ux5ea6ux7684ux8fb9ux754cux5bf9ux5e94-cods-ux699cux5355ux9884ux6d4bux6548ux5ea6ux8bd5ux70b9ux8f93ux51faux89c1-docsexperiment_index.md}
 
-\textbf{题目}：打开
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b48\_\allowbreak{}leaderboar\allowbreak{}ds\_\allowbreak{}pilot.\allowbreak{}json}，看
+\textbf{题目}：打开 CODS 榜单预测效度试点输出（见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}），看
 \texttt{final\_\allowbreak{}ranking}、\texttt{weight\_\allowbreak{}sensitivit\allowbreak{}y} 与
 \texttt{top8\_\allowbreak{}alignment}。11 队终榜按 \texttt{F=\allowbreak{}0.\allowbreak{}4*C\_\allowbreak{}plan+\allowbreak{}0.\allowbreak{}6*C\_\allowbreak{}exec}
 复算的最大误差只有 0.0004，但两轨等权后 top-1 从 Smart Maint. Crew 换成
@@ -68659,12 +68660,12 @@ top-8 与全样本的差异说成``论文算错''。不能声称：
   结论只适用于 CODS 2025 这份公开切片。
 \end{itemize}
 
-\section{\texorpdfstring{J.6 3.5 小模型压缩交互的边界（对应
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b49\_\allowbreak{}compressio\allowbreak{}n\_\allowbreak{}pilot.\allowbreak{}json}）}{J.6 3.5 小模型压缩交互的边界（对应 outputs/vApp/b49\_compression\_pilot.json）}}\label{j.6-3.5-ux5c0fux6a21ux578bux538bux7f29ux4ea4ux4e92ux7684ux8fb9ux754cux5bf9ux5e94-outputsvappb49_compression_pilot.json}
+\section{\texorpdfstring{J.6 3.5 小模型压缩交互的边界（对应 SmolLM2-135M
+压缩交互试点输出，见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）}{J.6 3.5 小模型压缩交互的边界（对应 SmolLM2-135M 压缩交互试点输出，见 docs/EXPERIMENT\_INDEX.md）}}\label{j.6-3.5-ux5c0fux6a21ux578bux538bux7f29ux4ea4ux4e92ux7684ux8fb9ux754cux5bf9ux5e94-smollm2-135m-ux538bux7f29ux4ea4ux4e92ux8bd5ux70b9ux8f93ux51faux89c1-docsexperiment_index.md}
 
-\textbf{题目}：打开
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b49\_\allowbreak{}compressio\allowbreak{}n\_\allowbreak{}pilot.\allowbreak{}json}，看 \texttt{configs}
-下的
+\textbf{题目}：打开 SmolLM2-135M 压缩交互试点输出（见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}），看 \texttt{configs} 下的
 \texttt{nf4\_b64}、\texttt{prune25\_l1}、\texttt{nf4\_\allowbreak{}then\_\allowbreak{}prune25}、\texttt{int8\_\allowbreak{}per\_\allowbreak{}channel}、\texttt{lora\_\allowbreak{}only\_\allowbreak{}fp32}
 与 \texttt{nf4\_\allowbreak{}then\_\allowbreak{}prune25\_\allowbreak{}then\_\allowbreak{}lora}。在 SmolLM2-135M 上，NF4 的
 PPL 是 32.42、25\% L1 剪枝是 40.44，两者叠加后升到 54.\allowbreak{}25/\allowbreak{}55.\allowbreak{}54；LoRA
@@ -68699,11 +68700,12 @@ PPL（2.31\%），INT8+剪枝则与只剪枝接近（40.\allowbreak{}54/\allowbr
   benchmark 准确率，也不能外推到其他模型规模。
 \end{itemize}
 
-\section{\texorpdfstring{J.7 3.5 稳定性与 CPU 系统观测的边界（对应
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b50\_\allowbreak{}compressio\allowbreak{}n\_\allowbreak{}stability.\allowbreak{}json}）}{J.7 3.5 稳定性与 CPU 系统观测的边界（对应 outputs/vApp/b50\_compression\_stability.json）}}\label{j.7-3.5-ux7a33ux5b9aux6027ux4e0e-cpu-ux7cfbux7edfux89c2ux6d4bux7684ux8fb9ux754cux5bf9ux5e94-outputsvappb50_compression_stability.json}
+\section{\texorpdfstring{J.7 3.5 稳定性与 CPU
+系统观测的边界（对应压缩稳定性与 CPU 系统观测输出，见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）}{J.7 3.5 稳定性与 CPU 系统观测的边界（对应压缩稳定性与 CPU 系统观测输出，见 docs/EXPERIMENT\_INDEX.md）}}\label{j.7-3.5-ux7a33ux5b9aux6027ux4e0e-cpu-ux7cfbux7edfux89c2ux6d4bux7684ux8fb9ux754cux5bf9ux5e94ux538bux7f29ux7a33ux5b9aux6027ux4e0e-cpu-ux7cfbux7edfux89c2ux6d4bux8f93ux51faux89c1-docsexperiment_index.md}
 
-\textbf{题目}：打开
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b50\_\allowbreak{}compressio\allowbreak{}n\_\allowbreak{}stability.\allowbreak{}json}，看
+\textbf{题目}：打开 压缩稳定性与 CPU 系统观测输出（见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}），看
 \texttt{block\_\allowbreak{}stability}、\texttt{lora\_\allowbreak{}seed\_\allowbreak{}sweep} 与
 \texttt{system}。该实验把 16 个评测块分成 4 折，折间排序 Spearman 最低
 0.9868；LoRA 配置在 seed 49/50/51 下只加 LoRA 的 PPL 为
@@ -68740,11 +68742,12 @@ MB，非结构化剪枝没有改变稠密张量形状。不能声称：
   J.7 是 J.6 的补强审计，不新增锚点，也不是论文全量复现。
 \end{itemize}
 
-\section{\texorpdfstring{J.8 8.4 tiny-SAE steering 的边界（对应
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b51\_\allowbreak{}sae\_\allowbreak{}steering\_\allowbreak{}pilot.\allowbreak{}json}）}{J.8 8.4 tiny-SAE steering 的边界（对应 outputs/vApp/b51\_sae\_steering\_pilot.json）}}\label{j.8-8.4-tiny-sae-steering-ux7684ux8fb9ux754cux5bf9ux5e94-outputsvappb51_sae_steering_pilot.json}
+\section{\texorpdfstring{J.8 8.4 tiny-SAE steering 的边界（对应 tiny-SAE
+steering 试点输出，见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）}{J.8 8.4 tiny-SAE steering 的边界（对应 tiny-SAE steering 试点输出，见 docs/EXPERIMENT\_INDEX.md）}}\label{j.8-8.4-tiny-sae-steering-ux7684ux8fb9ux754cux5bf9ux5e94-tiny-sae-steering-ux8bd5ux70b9ux8f93ux51faux89c1-docsexperiment_index.md}
 
-\textbf{题目}：打开
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b51\_\allowbreak{}sae\_\allowbreak{}steering\_\allowbreak{}pilot.\allowbreak{}json}，看
+\textbf{题目}：打开 tiny-SAE steering 试点输出（见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}），看
 \texttt{steering.\allowbreak{}curve.\allowbreak{}k8.\allowbreak{}per\_\allowbreak{}alpha{[\allowbreak{}}"1.\allowbreak{}0"{]\allowbreak{}}}、\texttt{steering.\allowbreak{}random\_\allowbreak{}summary}、\texttt{steering.\allowbreak{}curve.\allowbreak{}mean\_\allowbreak{}diff.\allowbreak{}per\_\allowbreak{}alpha{[\allowbreak{}}"1.\allowbreak{}0"{]\allowbreak{}}}
 与 \texttt{ppl\_\allowbreak{}side\_\allowbreak{}effect}。在 SmolLM2-135M layer-15 上，k=8 选中 SAE
 特征的留出 shift 为 +0.0102（95\% CI {[}+\allowbreak{}0.\allowbreak{}0092,\allowbreak{}+\allowbreak{}0.\allowbreak{}0112{]}），k=32 为
@@ -68782,11 +68785,12 @@ k=8，但只能说明该 toy 设置下更大 k
   SAE。
 \end{itemize}
 
-\section{\texorpdfstring{J.9 9.2 改写攻击鲁棒性的边界（对应
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b52\_\allowbreak{}paraphrase\allowbreak{}\_\allowbreak{}robustness\allowbreak{}.\allowbreak{}json}）}{J.9 9.2 改写攻击鲁棒性的边界（对应 outputs/vApp/b52\_paraphrase\_robustness.json）}}\label{j.9-9.2-ux6539ux5199ux653bux51fbux9c81ux68d2ux6027ux7684ux8fb9ux754cux5bf9ux5e94-outputsvappb52_paraphrase_robustness.json}
+\section{\texorpdfstring{J.9 9.2 改写攻击鲁棒性的边界（对应 HC3
+改写攻击鲁棒性试点输出，见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}）}{J.9 9.2 改写攻击鲁棒性的边界（对应 HC3 改写攻击鲁棒性试点输出，见 docs/EXPERIMENT\_INDEX.md）}}\label{j.9-9.2-ux6539ux5199ux653bux51fbux9c81ux68d2ux6027ux7684ux8fb9ux754cux5bf9ux5e94-hc3-ux6539ux5199ux653bux51fbux9c81ux68d2ux6027ux8bd5ux70b9ux8f93ux51faux89c1-docsexperiment_index.md}
 
-\textbf{题目}：打开
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b52\_\allowbreak{}paraphrase\allowbreak{}\_\allowbreak{}robustness\allowbreak{}.\allowbreak{}json}，看
+\textbf{题目}：打开 HC3 改写攻击鲁棒性试点输出（见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}），看
 \texttt{provenance\allowbreak{}.\allowbreak{}data}、\texttt{clean\_\allowbreak{}metrics}、\texttt{attacked\_\allowbreak{}metrics}、\texttt{gaps}
 与 \texttt{tradeoff}。HC3 \texttt{open\_qa} 同题人工/首条 ChatGPT
 答案按共同长度截断（964 对、测试 200 条）后，集成检测器干净 AUROC
@@ -77921,15 +77925,16 @@ induction / SAE）全部在 toy 模型跑通并复算 JSON。 \\
 4 & 能推导 SAE 损失（MSE+L1）、解释 L0/死特征/重建误差的关系，读懂 λ=0
 消融，并说明``重建好+稀疏''不等于``特征可解释/可操控''。 & 第 6 题 ★★ &
 自动初配 & 第 3 条：报告明确标注 toy 外推边界，toy SAE 不宣称特征解释与
-steering；8.4 的 135M tiny-SAE steering 另见
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b51\_\allowbreak{}sae\_\allowbreak{}steering\_\allowbreak{}pilot.\allowbreak{}json}（单模型单层单概念，无
-LoRA 对照）。 \\
+steering；8.4 的 135M tiny-SAE steering 另见 tiny-SAE steering 试点（见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}；单模型单层单概念，无 LoRA
+对照）。 \\
 5 & 能把 toy
 机制结论按规模、数据、任务、干预范围划定外推边界，并写出一份可复现的机制分析报告。
 & 第 9 题 ★★★ & 自动初配 & 第 3 条：报告明确标注 toy 外推边界，toy SAE
-不宣称特征解释与 steering；8.4 的 135M tiny-SAE steering 另见
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b51\_\allowbreak{}sae\_\allowbreak{}steering\_\allowbreak{}pilot.\allowbreak{}json}（单模型单层单概念，无
-LoRA 对照）。 \\
+不宣称特征解释与 steering；8.4 的 135M tiny-SAE steering 另见 tiny-SAE
+steering 试点（见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}；单模型单层单概念，无 LoRA
+对照）。 \\
 \end{longtable}
 
 \section{8.5
@@ -78200,18 +78205,23 @@ LLM/助手在风控流程中的职责边界：可以做摘要、补特征、检�
 0），并给出阈值重校准+对抗增强+多信号融合方案。 \\
 2 & 实现 11 维统计特征 + 逻辑回归的机器文本检测器，能在干净测试集上报
 AUROC/F1/准确率/精确率/召回/混淆矩阵。 & 第 6 题 ★★ & 自动初配 & 第 5
-条：9.2 的公开数据改写实验另见
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b52\_\allowbreak{}paraphrase\allowbreak{}\_\allowbreak{}robustness\allowbreak{}.\allowbreak{}json}（实验 A）与
-\texttt{outputs/\allowbreak{}vApp/\allowbreak{}b53\_\allowbreak{}paraphrase\allowbreak{}\_\allowbreak{}protocol\_\allowbreak{}replicatio\allowbreak{}n.\allowbreak{}json}（实验
-B）；引用实验 A 数字时必须说明它是 200 条双向改写（含人工），引用实验 B
-严格 AI-only 数字（集成 AUROC 0.8657、FPR 0.09 不变、平均 AUROC gap
+条：9.2 的公开数据改写实验 A（HC3 改写攻击鲁棒性试点）与实验
+B（改写协议复核）的入口见 \texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}；引用实验 A
+数字时必须说明它是 200 条双向改写（含人工），引用实验 B 严格 AI-only
+数字（集成 AUROC 0.8657、FPR 0.09 不变、平均 AUROC gap
 0.11065）时须同时写``两个小改写器/100 对=200 条/单阈值/非论文
 RoBERTa-Binoculars 复现''的边界，以及 T5 词面更保守但 gap 更大、NLI
 非人评。 \\
 3 & 构造三档改写（同义替换、语序打乱、噪声字符），计算鲁棒性差
 \(G=M_0-M_1\)，并解释``AUROC 仍高但 F1 归零''的阈值失配现象。 & 第 6 题
-★★ & 自动初配 & 第 2 条：能解释 AUROC 与 F1 在对抗改写下的分离（0.882 vs
-0），并给出阈值重校准+对抗增强+多信号融合方案。 \\
+★★ & 自动初配 & 第 5 条：9.2 的公开数据改写实验 A（HC3
+改写攻击鲁棒性试点）与实验 B（改写协议复核）的入口见
+\texttt{docs/\allowbreak{}EXPERIMENT\allowbreak{}\_\allowbreak{}INDEX.\allowbreak{}md}；引用实验 A 数字时必须说明它是 200
+条双向改写（含人工），引用实验 B 严格 AI-only 数字（集成 AUROC
+0.8657、FPR 0.09 不变、平均 AUROC gap
+0.11065）时须同时写``两个小改写器/100 对=200 条/单阈值/非论文
+RoBERTa-Binoculars 复现''的边界，以及 T5 词面更保守但 gap 更大、NLI
+非人评。 \\
 4 &
 设计并评估行为序列信号（间隔、频次、节奏变异系数），比较与内容信号的互补性，说明单一易伪造信号的盲区。
 & 第 1 题 ★ & 自动初配 & 第 6 条：完成 10 题中至少 8

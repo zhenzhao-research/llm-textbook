@@ -1,7 +1,7 @@
 schema: llmbook.readings_manifest.v1
-revision: B45
+revision: v2.3-E1
 updated_at: "2026-12-25"
-note: "正文关键数字 vs 冻结 JSON 的轻量自动一致性门禁；B45 扩到 101 条/67 章（全书每章至少 1 条），仍只覆盖已登记读数，不声称覆盖全书每个数字。"
+note: "正文关键数字 vs 冻结 JSON 的轻量自动一致性门禁；当前覆盖 101 条正文读数/67 章（每章至少 1 条），只覆盖已登记读数，不声称覆盖全书每个数字。"
 entries:
   - {id: 2.5_open_wikitext_val_end, file: docs/volumes/v02/ch05.md, json: outputs/v02/open_wikitext.json, path: metrics.stability.best.val_end, fmt: ".4f"}
   - {id: 2.5_open_wikitext_clip_grad, file: docs/volumes/v02/ch05.md, json: outputs/v02/open_wikitext.json, path: metrics.stability.spike_probe.clip.max_grad_norm, fmt: ".2f"}

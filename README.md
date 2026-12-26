@@ -44,8 +44,8 @@ python -m pytest -q
 
 阅读入口：
 
-1. 想先读全书：`book/大模型教科书_v2.3_全本阅读版.md`（26,090 行、3,930,879 字节，SHA-256 `28ec64006e084868bb3b8b88a15a10f64f5e5b323de3d5cf0df33e66bb1b794c`）
-2. 想看电子教学版 PDF：见 GitHub Releases 的 `v2.3-E1` 资产（不放进 git 历史；A4、1,502 页、20,325,354 字节，SHA-256 `55a3de3bffbcc65b09b965f419b2b7d92bf4c58f1840c769a508074220f4e1ce`）
+1. 想先读全书：`book/大模型教科书_v2.3_全本阅读版.md`（26,090 行、3,931,767 字节，SHA-256 `4c62165804d3d602ac504013c4f0b2096d5a6afb20f5763def18b6651d48a03b`）
+2. 想看电子教学版 PDF：见 GitHub Releases 的 `v2.3-E1` 资产（不放进 git 历史；A4、1,502 页、20,325,445 字节，SHA-256 `1e08c968748c69ad5b53acf16a4b4343c0681924529483ea2e301e661194b2d0`）
 3. 想按章读 + 跑代码：`docs/PACKAGE_MAP.md` 有 67 章的正文 → 模块 → Lab → 输出 → 图 对照表
 4. 想备课/教学：`docs/teacher_guide.md`、`docs/chapter_contracts.md`、`docs/appendices/`
 5. 想了解版本与边界：`docs/EDITION_E1_20261227.md`、`docs/RELEASE_v2.3-E1.md`、`docs/README_DETAILED.md`
@@ -57,9 +57,9 @@ python -m pytest -q
 ├── README.md                     本文件（GitHub 首页）
 ├── book/                         全本阅读版 Markdown（与 v2.3-E1 PDF 正文一致）
 ├── docs/                         章节源文件、附录、教师用书、契约、规范、模拟验证
-├── reports/                      历史项目报告（审计材料，含内部批次编号，不是教材正文）
+├── reports/                      历史项目报告（审计归档，不是教材正文）
 ├── publication/                  E1 排版构建脚本、模板、图 PNG 与生成的 LaTeX
-├── review/                       模拟审稿包（审计材料，含内部轮次编号）
+├── review/                       模拟审稿记录（模拟流程，非真实同行评审）
 ├── legal/                        模拟法务审阅（审计材料，非真实律师、非法律意见）
 ├── llmbook/                      16 个子包的可复用 CPU 参考实现
 ├── labs/                         68 个章节 Lab + 前沿/公开数据试点
@@ -85,7 +85,7 @@ python -m pytest -q
 |---|---|
 | 公开版本 | `v2.3-E1`（2026-12-27，电子教学版） |
 | 正文 | 67 章、68 个 CPU Lab、10 个卷末项目、619 道原习题、8 册 256 道补充练习册、76 张 SVG、134 条前沿锚点 |
-| 本版说明 | 统一公开版本号 v2.3-E1，并清理正文与附录中的内部工作编号；章节结构、公式、题号与实验读数不变 |
+| 本版说明 | 公开版本号 v2.3-E1；67 章正文、68 个 CPU Lab、10 个卷末项目、附录 A–J、教师用书与 8 册补充练习册同版发布 |
 | 测试 | 415 项通过（`python -m pytest -q`） |
 | 审稿与法务 | `review/` 22 轮模拟审稿；`legal/` 4 轮模拟法务（8 角色 32 席）；均为模拟流程，非真实同行评审或律师意见，详见 `review/README.md` 与 `legal/README.md` |
 | 模拟读者 | 1000 名合成读者；理解 0.8953 / 五点 4.1159 / 推荐 8.5470（**模拟，非实测**） |
@@ -121,8 +121,8 @@ python -m pytest -q
 - 版本说明：`docs/EDITION_E1_20261227.md`
 - 发布说明（资产与哈希）：`docs/RELEASE_v2.3-E1.md`
 - 包与文件地图：`docs/PACKAGE_MAP.md`
-- 详细项目记录（历史过程材料，含内部编号，仅审计参考）：`docs/README_DETAILED.md`
-- 版本记录（历史过程材料，含内部编号，仅审计参考）：`CHANGELOG.md`
+- 详细文档索引与维护说明：`docs/README_DETAILED.md`
+- 版本记录：`CHANGELOG.md`
 - 已知勘误：`docs/V2.3.1_ERRATA.md`
 - 模拟审稿说明：`review/README.md`
 - 模拟法务审阅：`legal/README.md`（**非真实律师、不构成法律意见**）

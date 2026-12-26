@@ -3,7 +3,7 @@
 ## 版头
 
 - 截至日期：2026-12
-- 负责人：卷 3 责任人（B1.4–B1.6 由主笔执行）
+- 负责人：卷 3 责任人
 - 上次更新：2026-12-25
 - 下次复核：2027-03-25（3.1、3.3 为 FAST，90 天窗口）；2027-06-23（3.2、3.4、3.5、3.6 为 STABLE，180 天窗口）
 - 版次冻结日 F：终审后填
@@ -16,7 +16,7 @@
 - 3.4 量化：`mohamed2026prokv`（arXiv:2612.19709，2026-12-12，B）指出 KV cache 量化崩溃的一个具体来源：key 上存在所有 token 共享的大偏移，量化范围被它吃掉；PRO-KV 从请求 prompt 估一个均值，在 RoPE 之前减去并在之后精确加回，无需训练、校准或改 cache 格式；摘要报告在 6 个模型族、最长 256K 上下文恢复精度，Qwen3-4B 在 TurboQuant 下 AIME 从 1 题升到 38/60，而 RoPE 后再减均值可能更差。`zhao2026calibrationforward`（arXiv:2612.26652，2026-12-16，B）挑战“PTQ 是 (base model, calibration data, hyperparameters) 的确定映射”：Llama-3.1-8B-Instruct 的 GPTQ W4A16 校准前向在默认 PyTorch SDPA 下因异构长度样本选择不同 cuDNN attention kernel，跨进程非 bitwise 可复现；摘要报告 224 个 packed tensor 中 221 个不同、130K single-needle 在 .20–.80 间波动而 PPL 只差 0.012，主张把 calibration execution/backend/stream 纳入 artifact recipe。
 - 3.5 蒸馏与剪枝：`nema2026compression`（arXiv:2611.00464，2026-10-30，B）用 4 个 2.7B–7B SLM、72 个压缩配置加 48 个顺序分析做因子消融：摘要报告 INT8 量化几乎无损（<0.5% 准确率降），NF4+L1 magnitude pruning 在全部 16 个组合中崩溃，LoRA 恢复最多降 97% 困惑度且对照显示恢复主要来自 LoRA 适配本身而非蒸馏信号；可行配置间压缩顺序不显著（ANOVA p=0.96），但决定 NF4+pruning 是否可行；非结构化剪枝在 CPU 上无时延/内存收益。`mishra2026pruningfragility`（arXiv:2611.22234，2026-11-17，B）检验“reasoning importance 可被忠实测量”的假设：在 4 个小 reasoning 模型上，按最终答案 token 打分会饱和（NLL 1e-4–1e-3），用于指导头剪枝相对按 reasoning token 打分损失 27.6/32.2 个准确率点，而困惑度几乎不动甚至在 7B 反向；单神经元效应在测量噪声附近，组效应与成员效应求和符号在 90% 组中相反，可复现重要性需约 100 个神经元粒度；reasoning-specific 重要性不可从通用重要性分离。
 - 3.6 性能建模：`lv2026rooflinecomm`（arXiv:2612.26201，2026-12-16，B）把经典 compute-memory roofline 扩展为计算/显存/网络通信联合模型：从 tensor 切分、通信模式与数据依赖推导资源需求；摘要报告对 Llama-8B 投影，加入 collective communication 后性能上限收紧 5.1–10.4×，把实测达到上限的比例从 7–15% 修正到约 74%，MoE dispatch 的 stage barrier 所需带宽可至少是单遍内存核算全重叠的 3 倍，GLM/DeepSeek 路由 trace 中位因子 5.07/4.56。`singhania2026parallelism`（arXiv:2612.17570，2026-12-10，B）在两台 TOP500 超算上系统评测多节点 LLM 推理的 tensor/pipeline/data/expert 并行组合，覆盖 dense 与 MoE 及多种 workload，并提出基于 KV-cache 容量与通信代价的性能模型解释吞吐/时延瓶颈；该工作为系统实测与性能建模，不是本章闭式的直接验证。
-- 本卷 B1.4 登记 3.1 一条章、2 条锚点；B1.5 登记 3.2–3.4 三章、6 条锚点；B1.6 登记 3.5–3.6 两章、4 条锚点。全卷 6 章共 12 条锚点（全为 B 级预印本/会议论文，均在 18 个月与 12 个月窗口内；核对日 2026-12-25，18m: 2025-06-25..2026-12-25，12m: 2025-12-25..2026-12-25）；全库覆盖 25/67 章、50 条锚点。
+- 全卷 6 章共 12 条锚点（全为 B 级预印本/会议论文，均在 18 个月与 12 个月窗口内；核对日 2026-12-25，18m: 2025-06-25..2026-12-25，12m: 2025-12-25..2026-12-25）。
 
 ## 3 个争议
 
@@ -41,11 +41,11 @@
 - `mishra2026pruningfragility` 的 NLL 1e-4–1e-3 饱和、27.6/32.2 准确率点损失、90% 组符号相反、约 100 神经元粒度均为预印本报告；3.5 Lab 只用 magnitude 准则与 teacher loss，不实现 reasoning token 归因、组效应/成员效应或任务准确率评测。
 - `lv2026rooflinecomm` 的 5.1–10.4× 收紧、7–15%→约 74%、3× stage barrier 带宽、5.07/4.56 路由中位因子均为预印本摘要报告，未独立复现；3.6 Lab/卷 3 项目均不建模通信、并行或 MoE 路由，CPU 标定（0.1794 TFLOP/s、9.23 GB/s、脊点 19.42、median/peak 0.2659）只针对当前共享云主机且每次重跑会波动；`mfu` 是可达上界非实测 MFU。
 - `singhania2026parallelism` 的 TOP500 多节点并行实验/性能模型为预印本报告；3.6 不执行分布式推理、不验证 tp/pp/dp/ep 组合，卷 3 项目的 7B 方案用假设的 A100-80GB 级参考参数（312 TFLOP/s、2039 GB/s、80GB）与 40% MFU 假设做解析预算，不是实测集群结果。
-- `coverage.yaml` 中 3.1–3.6 为 B 类 required；3.1（FAST）、3.3（FAST）最近核验 2026-12-25，3.2/3.4/3.5/3.6（STABLE）最近核验 2026-12-25；全库覆盖 25/67 章、50 条锚点，`lint_frontier.py --scope all` 仍因未覆盖全部 67 章而预期失败，不是内容错误。
+- `coverage.yaml` 中 3.1–3.6 为 B 类 required；3.1（FAST）、3.3（FAST）最近核验 2026-12-25，3.2/3.4/3.5/3.6（STABLE）最近核验 2026-12-25。
 
 ## 豁免说明
 
-本卷无豁免章：3.1–3.6 均为 required、B 类（3.1 与 3.3 为 FAST，其余为 STABLE），均已登记 2 条 B 级锚点并通过 `lint_frontier.py` 逐章检查；卷 3 其余章节将在后续批次按 `coverage.yaml` 补齐。全库 `--scope all` 当前仍因 coverage 25/67 而预期失败；0.1 的豁免归卷 0、有效期至 2027-06-30，不在本卷范围。
+本卷无豁免章：3.1–3.6 均为 required、B 类（3.1 与 3.3 为 FAST，其余为 STABLE），均已登记 2 条 B 级锚点并通过 `lint_frontier.py` 逐章检查；0.1 的豁免归卷 0、有效期至 2027-06-30，不在本卷范围。
 
 ## 本卷学生延伸阅读 3–5 条
 

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llmbook"
-version = "2.3.72"
-description = "《大模型教科书》v2.3-B72 配套代码与 Labs（CPU-only）"
+version = "2.3.1"
+description = "《大模型教科书》v2.3 配套代码与 Labs（CPU-only）"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "numpy==2.5.5",
@@ -33,5 +33,5 @@ pythonpath = ["."]
 testpaths = ["tests"]
 addopts = "-ra"
 markers = [
-  "fast: B0 快速 CPU 测试",
+  "fast: 快速 CPU 测试",
 ]

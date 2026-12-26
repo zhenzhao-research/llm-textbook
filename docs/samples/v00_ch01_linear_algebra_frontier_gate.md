@@ -1,6 +1,6 @@
 # 0.1 线性代数与低秩结构（前沿门禁小样）
 
-> v2.3 正文样章｜A 类 exempt｜建议学时 8h｜建议字数 9,000｜对应 `llmbook/foundations/linalg.py`、`labs/v00/ch01_lowrank.py`、`tests/test_linalg_audit.py`、`tests/test_b1_labs.py`
+> v2.3 正文样章｜A 类 exempt｜建议学时 8h｜建议字数 9,000｜对应 `llmbook/foundations/linalg.py`、`labs/v00/ch01_lowrank.py`、`tests/test_linalg_audit.py`、`tests/test_v00_outputs.py`
 
 ## 定位与先修
 
@@ -264,7 +264,7 @@ Lab 的入口命令是 `python -m labs.v00.ch01_lowrank`，固定随机种子 42
 ## 章末验收
 
 1. 能默写截断 SVD 表达式、Eckart–Young 误差式、解释方差式与 LoRA 参数计数，并区分 Frobenius 误差与谱范数误差。
-2. `python -m labs.v00.ch01_lowrank` 跑通且五项断言全过；`relative_errors` 随 rank 单调下降，`lora_error_by_rank` 与截断 SVD 误差一致（`alpha=rank`）；`pytest tests/test_linalg_audit.py tests/test_b1_labs.py` 通过。
+2. `python -m labs.v00.ch01_lowrank` 跑通且五项断言全过；`relative_errors` 随 rank 单调下降，`lora_error_by_rank` 与截断 SVD 误差一致（`alpha=rank`）；`pytest tests/test_linalg_audit.py tests/test_v00_outputs.py` 通过。
 3. 能解释 Lab 中误差从 4→16 大跌、16→32 趋缓的原因，并把解释方差与误差平方换算核对。
 4. 能说出本章工具被 1.3、1.4、3.2、4.7、7.1、8.4 哪些章复用，并各举一个具体公式或场景。
 5. 能复述 0.1 的豁免理由、批准信息与复查日期 `2027-06-30`，说明为什么没有为凑数加入 LoRA 应用近作。

@@ -115,6 +115,7 @@ def main() -> None:
         "- 图表索引：`docs/figures_index.md`（76/76 张 SVG 的 alt/图注核对）",
         "- 写作规范：`docs/STYLEGUIDE.md`（v2.3-E1）",
         "- 符号表：`docs/SYMBOLS.md`（v2.3-E1）",
+        "- 实验复现索引：`docs/EXPERIMENT_INDEX.md`（前沿与公开数据实验的脚本入口与输出）",
         "- 已知勘误：`docs/V2.3.1_ERRATA.md`",
         "- 审查说明：`review/README.md`（模拟审稿）；`legal/README.md`（模拟法务，不构成法律意见）",
         "",
@@ -122,7 +123,7 @@ def main() -> None:
         "",
         "- Python 3.12.11（`requires-python >=3.12,<3.13`）；numpy 2.5.5、scipy 1.17.1、matplotlib 3.11.0、torch 2.16.0（CPU）、pytest 9.2.0、PyYAML 6.0.3、sympy 1.14.0、pandas 2.2.3、scikit-learn 1.10.0、transformers 4.57.6、peft 0.22.0、huggingface_hub 0.36.0、safetensors 0.8.0、tokenizers 0.22.2、pyarrow 27.0.0；锁定见 `requirements-lock.txt` 与 `pyproject.toml`。可选 `playwright`+Chromium 仅用于 `publication/convert_svgs.py`。",
         "- 不需要 GPU、不需要网络；需要公开数据的 Lab 仅使用 `data/open/` 已登记的本地数据或用户缓存模型，模型权重不进仓库。",
-        "- 复现口径：同一台云主机、同一依赖版本、固定 seed 下稳定；跨机器/跨 torch/CPU 版本按用户口径忽略。",
+        "- 复现口径：同一台云主机、同一依赖版本、固定 seed 下稳定；跨机器/跨 torch/CPU 版本不纳入指标。",
     ]
     (ROOT / "docs/PACKAGE_MAP.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("wrote docs/PACKAGE_MAP.md", counts)

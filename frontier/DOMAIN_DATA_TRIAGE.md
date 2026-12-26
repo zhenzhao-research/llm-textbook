@@ -1,4 +1,4 @@
-# 领域数据锚点三档资源分诊表（B52）
+# 领域数据锚点三档资源分诊表
 
 > 对象：剩余 30 条 `needs_domain_data` 锚点（均为 `literature_anchor_not_in_lab`）。分档只表示进入 Lab 的资源门槛，不表示论文质量、重要性或已完成验证。
 
@@ -10,7 +10,7 @@
 | `needs_open_model` | 需开源预训练模型/权重 | 18 | 数据可公开，但机制验证需要加载开源模型权重、生成器或检索/嵌入模型；CPU 可能慢跑或需 GPU。 | 先核实模型许可、体量与 CPU 可行性；优先选小模型做明确标注的机制切面。 |
 | `needs_private_or_large` | 需私有、受控或大规模数据/算力 | 12 | 依赖私有/敏感数据、人工评分、大规模语料/训练算力或高门槛工具链。 | 保留文献锚点；等有许可数据或算力预算再评估，不用合成结果冒充领域证据。 |
 
-合计 30 条 / 30 个唯一 bibkey。B47 已把 `liu2026longpibench` 用公开数据试点移入 Lab，B48 已把 `patel2026leaderboards` 用 CODS 2025 公开榜单切片移入 Lab，B49 已把 `nema2026compression` 用 SmolLM2-135M + WikiText-2 节选移入 Lab；其余锚点分档与下一步均为作者单人机械归类，无第二人复核。
+合计 30 条 / 30 个唯一 bibkey。此前已通过公开数据或开源小模型试点把 `liu2026longpibench`、`patel2026leaderboards`、`nema2026compression`、`jorgensen2026saesteer` 与 `shportko2026paraphrase` 移入 Lab；其余锚点分档与下一步均为作者单人机械归类，无第二人复核。
 
 ## 2. 逐条分诊
 

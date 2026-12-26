@@ -212,6 +212,6 @@
 
 ## B.4 维护流程
 
-1. 新锚点先写入 `frontier/new_anchors_bXX.json`（字段：chapter、bibkey、title、authors、published、venue、url、retrieved_at、evidence_tier、kind、status、reading、relation、verified_at、verified_by）。
-2. 运行 `python tools/register_anchors.py frontier/new_anchors_bXX.json` 登记 `anchors.yaml`、`coverage.yaml` 与 `papers/bibliography.bib`。
+1. 新锚点先写入 `frontier/new_anchors.json`（字段：chapter、bibkey、title、authors、published、venue、url、retrieved_at、evidence_tier、kind、status、reading、relation、verified_at、verified_by）。
+2. 运行 `python tools/register_anchors.py frontier/new_anchors.json` 登记 `anchors.yaml`、`coverage.yaml` 与 `papers/bibliography.bib`。
 3. 先跑 `python tools/lint_frontier.py --chapter X`，再重跑本脚生成附录 B；所有计数以本页面与 JSON 元数据为准。

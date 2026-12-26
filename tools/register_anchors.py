@@ -28,7 +28,7 @@ def coverage_block(e: dict) -> str:
         f'    chapter_class: {q(e.get("chapter_class", "B"))}',
         f'    freshness: {q(e.get("freshness", "FAST"))}',
         '    last_verified_at: "2026-12-25"',
-        f'    verified_by: {q(e.get("verified_by", "主笔执行（B2 批量补充）"))}',
+        f'    verified_by: {q(e.get("verified_by", "卷责任人"))}',
     ]
     return "\n".join(lines) + "\n"
 

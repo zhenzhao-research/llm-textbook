@@ -14,7 +14,7 @@
 | 测试文件 | 63 个 `test_*.py` | `tests/` |
 | 输出 JSON | 122 个（含章节 Lab、前沿试点、附录/复现/审计） | `outputs/` |
 | 插图 | 76 个 SVG | `plots/` |
-| 工具脚本 | 26 个 | `tools/` |
+| 工具脚本 | 25 个 | `tools/` |
 | 文献库 | 133 条 BibTeX | `papers/bibliography.bib` |
 | 前沿锚点 | 134 条 / 133 篇唯一作品 | `frontier/anchors.yaml`、`docs/appendices/B_paper_map.md` |
 | 审稿与法务 | 模拟审稿包与模拟法务复核（全部为模拟，非真实评审或法律意见） | `review/`、`legal/` |
@@ -77,7 +77,7 @@ llm-textbook/
 | 3.3 | `docs/volumes/v03/ch03.md` | `llmbook/nn/attention.py`、`llmbook/perf/memory.py`、`labs/v03/ch03_flash_attention.py` | — | `outputs/v03/ch03.json`；`plots/v03_ch03_flash_attention.svg` |
 | 3.4 | `docs/volumes/v03/ch04.md` | `llmbook/nn/quant.py`、`labs/v03/ch04_quantization.py` | — | `outputs/v03/ch04.json`；`plots/v03_ch04_quantization.svg` |
 | 3.5 | `docs/volumes/v03/ch05.md` | `llmbook/nn/distill.py`、`labs/v03/ch05_distill_prune.py` | `python -m labs.v03.ch05_distill_prune` | `outputs/v03/ch05.json`；`plots/v03_ch05_distill_prune.svg` |
-| 3.6 | `docs/volumes/v03/ch06.md` | `llmbook/perf/roofline.py`、`llmbook/perf/memory.py`、`labs/v03/ch06_roofline.py` | `python -m labs.frontier.b37_anchor_probes`、`python -m labs.v03.ch06_roofline` | `outputs/v03/ch06.json`、`outputs/v03/ch06_calibration_sensitivity.json`、`outputs/v03/ch06_calibration_stability.json`；`plots/v03_ch06_roofline.svg` |
+| 3.6 | `docs/volumes/v03/ch06.md` | `llmbook/perf/roofline.py`、`llmbook/perf/memory.py`、`labs/v03/ch06_roofline.py` | `python -m labs.v03.ch06_roofline` | `outputs/v03/ch06.json`、`outputs/v03/ch06_calibration_sensitivity.json`、`outputs/v03/ch06_calibration_stability.json`；`plots/v03_ch06_roofline.svg` |
 | 4.1 | `docs/volumes/v04/ch01.md` | `llmbook/posttrain/sft.py`、`labs/v04/ch01_sft.py` | `python -m labs.v04.ch01_sft` | `outputs/v04/ch01.json`；`plots/v04_ch01_sft_curves.svg` |
 | 4.2 | `docs/volumes/v04/ch02.md` | `llmbook/posttrain/ppo.py`、`labs/v04/ch02_reward_ppo.py` | `python -m labs.v04.ch02_reward_ppo` | `outputs/v04/ch02.json`；`plots/v04_ch02_reward_ppo.svg` |
 | 4.3 | `docs/volumes/v04/ch03.md` | `llmbook/posttrain/dpo.py`、`labs/v04/ch03_dpo.py` | `python -m labs.v04.ch03_dpo` | `outputs/v04/ch03.json`；`plots/v04_ch03_dpo_beta.svg` |
@@ -127,6 +127,7 @@ llm-textbook/
 - 图表索引：`docs/figures_index.md`（76/76 张 SVG 的 alt/图注核对）
 - 写作规范：`docs/STYLEGUIDE.md`（v2.3-E1）
 - 符号表：`docs/SYMBOLS.md`（v2.3-E1）
+- 实验复现索引：`docs/EXPERIMENT_INDEX.md`（前沿与公开数据实验的脚本入口与输出）
 - 已知勘误：`docs/V2.3.1_ERRATA.md`
 - 审查说明：`review/README.md`（模拟审稿）；`legal/README.md`（模拟法务，不构成法律意见）
 
@@ -134,4 +135,4 @@ llm-textbook/
 
 - Python 3.12.11（`requires-python >=3.12,<3.13`）；numpy 2.5.5、scipy 1.17.1、matplotlib 3.11.0、torch 2.16.0（CPU）、pytest 9.2.0、PyYAML 6.0.3、sympy 1.14.0、pandas 2.2.3、scikit-learn 1.10.0、transformers 4.57.6、peft 0.22.0、huggingface_hub 0.36.0、safetensors 0.8.0、tokenizers 0.22.2、pyarrow 27.0.0；锁定见 `requirements-lock.txt` 与 `pyproject.toml`。可选 `playwright`+Chromium 仅用于 `publication/convert_svgs.py`。
 - 不需要 GPU、不需要网络；需要公开数据的 Lab 仅使用 `data/open/` 已登记的本地数据或用户缓存模型，模型权重不进仓库。
-- 复现口径：同一台云主机、同一依赖版本、固定 seed 下稳定；跨机器/跨 torch/CPU 版本按用户口径忽略。
+- 复现口径：同一台云主机、同一依赖版本、固定 seed 下稳定；跨机器/跨 torch/CPU 版本不纳入指标。

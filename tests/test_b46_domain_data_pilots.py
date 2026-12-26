@@ -151,10 +151,10 @@ def test_b46_anchor_levels_three_domain_anchors_moved_into_lab():
             assert r["level"] == "cpu_mechanism_probe"
             assert r["probe_json"].startswith(f"outputs/vApp/b46_domain_data_pilots.json#probes.{r['anchor_id']}")
     md = (ROOT / "frontier/ANCHOR_LEVELS.md").read_text(encoding="utf-8")
-    assert "B52" in md and "84 行" in md and "83 个唯一锚点" in md and "50 条未进" in md
-    assert "B46 3 条" in md
+    assert "已进 CPU Lab 84 行" in md and "83 个唯一锚点" in md and "50 条为文献锚点" in md
+    assert "领域数据试点 3 条" in md
     triage_md = (ROOT / "frontier/ANCHOR_TRIAGE.md").read_text(encoding="utf-8")
-    assert "B52" in triage_md and triage_md.count("| `") >= 50
+    assert "未进 Lab 的 50 行文献锚点" in triage_md and triage_md.count("| `") >= 50
     for aid in b46_ids:
         assert aid not in triage_md
     assert "30" in triage_md and "needs_domain_data" in triage_md
@@ -164,7 +164,7 @@ def test_b46_priority_and_readings_unchanged():
     p = load("outputs/vApp/anchor_priority.json")
     assert p["n_remaining_cpu_rows"] == 0 and p["candidates"] == []
     md = (ROOT / "frontier/ANCHOR_PRIORITY.md").read_text(encoding="utf-8")
-    assert "B52" in md and "50 条文献锚点" in md and "30 领域数据" in md
+    assert "50 条文献锚点" in md and "30 领域数据" in md
     manifest = (ROOT / "frontier/readings_manifest.yaml").read_text(encoding="utf-8")
     # B46/B47 不改正文读数；读数门禁仍为 B45 的 101 条/67 章，后续修订需同步升级。
-    assert "revision: B45" in manifest and "101 条/67 章" in manifest
+    assert "revision: v2.3-E1" in manifest and "101 条正文读数/67 章" in manifest

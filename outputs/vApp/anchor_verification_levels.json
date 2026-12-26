@@ -64,7 +64,7 @@
   },
   "definition": {
     "cpu_mechanism_probe": "CPU 小规模/公开数据/解析探针，只验证机制切面，不声称复现论文全量结果。",
-    "analytic_probe_no_hardware": "解析/闭式模型探针，按 B39/B40 口径不计入硬件证据，不含 GPU/通信实测。",
+    "analytic_probe_no_hardware": "解析/闭式模型探针，不计入硬件证据，不含 GPU/通信实测。",
     "literature_anchor_not_in_lab": "仅论文地图/正文锚点，尚未进入 Lab；不能标为已验证。",
     "triage_categories": {
       "cpu_probe_candidate": {
@@ -79,7 +79,7 @@
       },
       "needs_hardware_or_cluster": {
         "label": "需真实硬件/集群/线上系统",
-        "meaning": "需要 GPU、集群、端侧设备或线上服务环境；按用户 B39/B40 口径可不计入指标。",
+        "meaning": "需要 GPU、集群、端侧设备或线上服务环境；当前不计入 CPU 证据指标。",
         "next_step": "保留文献锚点与边界说明；不把 CPU 解析或模拟结果包装成硬件实测。"
       },
       "survey_or_position": {
@@ -1436,7 +1436,7 @@
       "title": "Compression Technique Interactions in Small Language Models: A Factorial Ablation Study",
       "level": "cpu_mechanism_probe",
       "probe_json": "outputs/vApp/b49_compression_pilot.json#probes.nema2026compression",
-      "boundary": "B49 用真实开源权重 SmolLM2-135M（Apache-2.0，134.5M）做 14 配置 CPU 压缩交互切面：INT8 按通道 fake quant、PyTorch 动态 INT8、NF4 block=64 fake quant、25% 全局 L1 非结构化剪枝、量化/剪枝顺序与 6 步 LoRA 对照；评测只有 WikiText-2 节选 2,048 token 的 PPL。不是原论文 2.7B–7B、72+48 配置的全量复现；不是 benchmark 准确率或真实显存/时延测量；非结构化剪枝在稠密张量中不节省存储/计算；数据卡见 data/open/smollm2_135m/DATA_CARD.md。",
+      "boundary": "SmolLM2-135M 压缩交互试点 用真实开源权重 SmolLM2-135M（Apache-2.0，134.5M）做 14 配置 CPU 压缩交互切面：INT8 按通道 fake quant、PyTorch 动态 INT8、NF4 block=64 fake quant、25% 全局 L1 非结构化剪枝、量化/剪枝顺序与 6 步 LoRA 对照；评测只有 WikiText-2 节选 2,048 token 的 PPL。不是原论文 2.7B–7B、72+48 配置的全量复现；不是 benchmark 准确率或真实显存/时延测量；非结构化剪枝在稠密张量中不节省存储/计算；数据卡见 data/open/smollm2_135m/DATA_CARD.md。",
       "evidence_tier": "B",
       "triage_category": null,
       "triage_label": null,
@@ -1468,7 +1468,7 @@
       "title": "A Roofline Analysis of Communication in Distributed LLM Inference",
       "level": "analytic_probe_no_hardware",
       "probe_json": "outputs/vApp/b37_anchor_probes.json#probes.lv2026rooflinecomm",
-      "boundary": "解析 roofline 模型，使用 3.6 已冻结的 peak/mem_bw 读数与显式链路带宽假设；按 B39 口径这不是 GPU/通信实测，不计入硬件证据，也不能声称复现论文的 5.1-10.4x 拟合。",
+      "boundary": "解析 roofline 模型，使用 3.6 已冻结的 peak/mem_bw 读数与显式链路带宽假设；按 统一口径这不是 GPU/通信实测，不计入硬件证据，也不能声称复现论文的 5.1-10.4x 拟合。",
       "evidence_tier": "B",
       "triage_category": null,
       "triage_label": null,
@@ -2540,7 +2540,7 @@
       "title": "Steering LLMs? Actually, Sparse Autoencoders can outperform simple baselines",
       "level": "cpu_mechanism_probe",
       "probe_json": "outputs/vApp/b51_sae_steering_pilot.json#probes.jorgensen2026saesteer",
-      "boundary": "B51 是 8.4 jorgensen2026saesteer 的 CPU 机制切面，不是论文 AxBench 全量复现：单模型 SmolLM2-135M、单层 layer-15 MLP、自训 4× 字典 top-k SAE（k=8/32）、WikiText-2 派生的‘是否含数字’二分类概念、200 条留出 prompt；所有方向先在 80 条训练 prompt 上做 alpha=+1 的因果方向校准（负则翻转），再在留出集评估；无 LoRA 参考、无多概念/多模型、无生成质量或安全对齐评测；PPL 副作用只在 B49 同一 16×128 块上观测；公开 SAE 仓库因模型卡未声明许可而未被加载；在本 toy 设定下 k8 选中特征 shift 小于随机 SAE 方向均值、也小于均值差基线，控制概念上的 shift 反而更大，因此不声称选中特征唯一因果、具有概念选择性或‘SAE 优于 LoRA/基线’。",
+      "boundary": "tiny-SAE steering 试点 是 8.4 jorgensen2026saesteer 的 CPU 机制切面，不是论文 AxBench 全量复现：单模型 SmolLM2-135M、单层 layer-15 MLP、自训 4× 字典 top-k SAE（k=8/32）、WikiText-2 派生的‘是否含数字’二分类概念、200 条留出 prompt；所有方向先在 80 条训练 prompt 上做 alpha=+1 的因果方向校准（负则翻转），再在留出集评估；无 LoRA 参考、无多概念/多模型、无生成质量或安全对齐评测；PPL 副作用只在 SmolLM2-135M 压缩交互试点 同一 16×128 块上观测；公开 SAE 仓库因模型卡未声明许可而未被加载；在本 toy 设定下 k8 选中特征 shift 小于随机 SAE 方向均值、也小于均值差基线，控制概念上的 shift 反而更大，因此不声称选中特征唯一因果、具有概念选择性或‘SAE 优于 LoRA/基线’。",
       "evidence_tier": "B",
       "triage_category": null,
       "triage_label": null,
@@ -2684,7 +2684,7 @@
       "title": "Paraphrasing Attack Resilience of Various AI-Generated Text Detection Methods",
       "level": "cpu_mechanism_probe",
       "probe_json": "outputs/vApp/b52_paraphrase_robustness.json#probes.shportko2026paraphrase",
-      "boundary": "B52 是 9.2 shportko2026paraphrase 的长度匹配 HC3 open_qa 机制试点：1,187 题每题取人工答案与第 1 条 ChatGPT 答案，截断到共同长度（上限 240 字符、下限 100，964 对有效），按题切分 764/100/100 对；再取测试集 100 对=200 条文本（100 人工/100 AI）。改写器为 Qwen2.5-1.5B-Instruct GGUF Q4_K_M（Apache-2.0，revision 91cad511…），用 llama.cpp CPU 逐条改写；检测器为 TF-IDF+逻辑回归、手工风格特征+随机森林、2 epoch 微调的 distilbert-base-uncased（66M）与三者概率平均，不是论文的 RoBERTa/Binoculars 或 8 个 LLM judge 全量复现，也没有 ASR/人评语义保持验证。改写只测一次攻击、单一 1.5B 改写器和维基/开放问答域；同题人工/AI 答案共享问题上下文，长度匹配减少了长度线索但未消除主题与风格分布差；不能声称 SOTA 检测器结论、生产鲁棒性或所有改写攻击下的排名。",
+      "boundary": "HC3 改写攻击鲁棒性试点 是 9.2 shportko2026paraphrase 的长度匹配 HC3 open_qa 机制试点：1,187 题每题取人工答案与第 1 条 ChatGPT 答案，截断到共同长度（上限 240 字符、下限 100，964 对有效），按题切分 764/100/100 对；再取测试集 100 对=200 条文本（100 人工/100 AI）。改写器为 Qwen2.5-1.5B-Instruct GGUF Q4_K_M（Apache-2.0，revision 91cad511…），用 llama.cpp CPU 逐条改写；检测器为 TF-IDF+逻辑回归、手工风格特征+随机森林、2 epoch 微调的 distilbert-base-uncased（66M）与三者概率平均，不是论文的 RoBERTa/Binoculars 或 8 个 LLM judge 全量复现，也没有 ASR/人评语义保持验证。改写只测一次攻击、单一 1.5B 改写器和维基/开放问答域；同题人工/AI 答案共享问题上下文，长度匹配减少了长度线索但未消除主题与风格分布差；不能声称 SOTA 检测器结论、生产鲁棒性或所有改写攻击下的排名。",
       "evidence_tier": "B",
       "triage_category": null,
       "triage_label": null,
@@ -2839,5 +2839,5 @@
       "domain_next_action": "可考虑 OpenAlex 公开元数据，但体量大且偏描述统计；保留观察"
     }
   ],
-  "note": "84/134 行锚点已进 CPU Lab（83 个唯一锚点，83 条探针；B37 14 条 + B41 8 条 + B42 12 条 + B43 12 条 + B44 14 条 + B45 15 条 + B46 3 条 + B47 1 条 + B48 1 条 + B49 1 条 + B51 1 条 + B52 1 条）；其余 50 行（50 个唯一 bibkey）已逐条分诊，其中仍有 0 行/0 个唯一 CPU 候选未实现；剩余 30 条 needs_domain_data 已按公开小集/需开源模型/需私有或大规模三档分诊（{'public_small_probe': 0, 'needs_open_model': 18, 'needs_private_or_large': 12}）；不把候选、领域数据需求或硬件需求写成已验证。"
+  "note": "84/134 行锚点已进 CPU Lab（83 个唯一锚点，83 条探针；前沿锚点探针 I 14 条 + 前沿锚点探针 II 8 条 + 前沿锚点探针 III 12 条 + 前沿锚点探针 IV 12 条 + 前沿锚点探针 V 14 条 + 前沿锚点探针 VI 15 条 + 领域数据试点 3 条 + LongPIBench 提示注入试点 1 条 + CODS 榜单预测效度试点 1 条 + SmolLM2-135M 压缩交互试点 1 条 + tiny-SAE steering 试点 1 条 + HC3 改写攻击鲁棒性试点 1 条）；其余 50 行（50 个唯一 bibkey）已逐条分诊，其中仍有 0 行/0 个唯一 CPU 候选未实现；剩余 30 条 needs_domain_data 已按公开小集/需开源模型/需私有或大规模三档分诊（{'public_small_probe': 0, 'needs_open_model': 18, 'needs_private_or_large': 12}）；不把候选、领域数据需求或硬件需求写成已验证。"
 }

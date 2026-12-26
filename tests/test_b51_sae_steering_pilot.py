@@ -162,13 +162,13 @@ def test_b51_ledger_and_docs_synced():
     }
     assert d["probe_sources"][-1] == "outputs/vApp/b52_paraphrase_robustness.json"
     triage = yaml.safe_load((ROOT / "frontier/anchor_triage.yaml").read_text(encoding="utf-8"))
-    assert triage["anchors"][KEY]["resolved_in"] == "B51"
+    assert triage["anchors"][KEY]["resolved_in"] == "已进 Lab"
     domain = yaml.safe_load((ROOT / "frontier/domain_data_triage.yaml").read_text(encoding="utf-8"))
     assert KEY not in domain["anchors"]
     assert domain["counts_expected"]["needs_open_model"] == 18
     j = (ROOT / "docs/appendices/J_lab_boundary_questions.md").read_text(encoding="utf-8")
     assert "## J.8 8.4 tiny-SAE steering" in j and "第 17–23 节" in j
     schema = (ROOT / "docs/OUTPUT_SCHEMA.md").read_text(encoding="utf-8")
-    assert "## 22. B51 tiny-SAE steering" in schema
+    assert "## 7. 前沿与公开数据实验输出" in schema and "tiny-SAE steering" in schema
     readme = (ROOT / "docs/README_DETAILED.md").read_text(encoding="utf-8")
-    assert "B55" in readme and "120 个 JSON" in readme
+    assert "EXPERIMENT_INDEX.md" in readme and "v2.3-E1" in readme

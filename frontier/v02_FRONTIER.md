@@ -3,7 +3,7 @@
 ## 版头
 
 - 截至日期：2026-12
-- 负责人：卷 2 责任人（B1.4 由主笔执行）
+- 负责人：卷 2 责任人
 - 上次更新：2026-12-25
 - 下次复核：2027-06-23（2.1–2.8：2.7 为 FAST 90 天、其余为 STABLE 180 天窗口）
 - 版次冻结日 F：终审后填
@@ -48,11 +48,11 @@
 - `roberts2026tt2` 的 Train-to-Test scaling laws 依赖八个下游任务、pass@k 与具体 test-time 采样预算，最优点移向 overtraining 的幅度会随推理次数与计费方式变化；2.7 仅作推理感知边界，不改写 Chinchilla 训练侧拟合。
 - `lin2026needle` 的 EMB-S 与 64K–326M token 结论来自其特定参考语料与解码/评测协议，尚未见独立复现；2.8 Lab 是 64→512 字符合成 passkey 探针，不复现 326M 规模，也不把良性 NIAH 当通用长文能力。
 - `chen2026iclhallucination` 的角色效应分解与阈值式交互为预印本机制分析，模型族与探针范围有限；2.8 只借用“表示不等于使用”的边界，未在 Lab 做机制可解释性验证。
-- `coverage.yaml` 中 2.7 为 B 类 required/FAST、2.8 为 B 类 required/STABLE，2.4–2.6 为 B 类 required/STABLE，最近核验均为 2026-12-25；全库覆盖 20/67 章，`lint_frontier.py --scope all` 最近一次 609/845、首个失败 `coverage_covers_all_67` present=20/67，仍属未覆盖全部 67 章的预期失败，不是内容错误。
+- `coverage.yaml` 中 2.7 为 B 类 required/FAST、2.8 为 B 类 required/STABLE，2.4–2.6 为 B 类 required/STABLE，最近核验均为 2026-12-25。
 
 ## 豁免说明
 
-本卷无豁免章：2.1–2.8 均为 required、B 类（2.7 为 FAST，其余 STABLE），已各登记 2 条 A/B 级锚点（共 16 条；全库 40 条）并通过 `lint_frontier.py --chapter` 检查。本卷其余章节将在后续批次按 `coverage.yaml` 补齐；当前 `--scope all` 仍因未覆盖全部 67 章而预期失败。
+本卷无豁免章：2.1–2.8 均为 required、B 类（2.7 为 FAST，其余 STABLE），已各登记 2 条 A/B 级锚点（共 16 条）并通过 `lint_frontier.py --chapter` 检查。
 
 ## 本卷学生延伸阅读 3–5 条
 

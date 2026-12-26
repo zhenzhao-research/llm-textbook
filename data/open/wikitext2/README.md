@@ -9,13 +9,13 @@
 - License: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0), per dataset card.
 - Note: this file is a deterministic excerpt for offline CPU teaching labs; attribution and share-alike terms follow the source dataset.
 
-## 用途与边界（B40 补充）
+## 用途与边界
 
 - 仅用于离线 CPU 教学 Lab 的确定性复核（分词/CLM/MLM/FIM/packing/稳定性/裁剪）；不用于训练或发布通用模型。
 - 本仓库**未做全量 PII、毒性、偏见、版权逐条扫描或法务级许可审核**；WikiText-2 源自维基百科文本，节选中可能包含人名、日期、地名、争议性表述或攻击性语言。Lab 只统计语言建模损失，不将其输出视为内容安全结论。
 - 若需再分发或用于产品/对外材料，请保留来源、节选 SHA-256、CC BY-SA 3.0 署名与相同方式共享条款，并自行完成 PII/内容合规与法律复核。
 
-## 固定 200 段启发式抽检（B41 补充）
+## 固定 200 段启发式抽检
 
 - 脚本：`python tools/audit_wikitext_sample.py`；输出：`outputs/vApp/wikitext_sample_audit.json`。
 - 抽样规则：按原文行序取长度 ≥120 字符的前 200 行（确定性，无随机），共 149,290 字符。

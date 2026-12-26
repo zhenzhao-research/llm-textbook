@@ -128,7 +128,7 @@ def test_b47_open_datasets_hashes_and_cards():
     for n in ("4f61ecb038e9c3fb77e21034b22511b523772cdd", "apache-2.0", "cc-by-4.0", "546", "116"):
         assert n in pi, n
     readme = (ROOT / "data/open/README.md").read_text(encoding="utf-8")
-    for n in ("B47", "LongPIBench", "prompt_injections", "b47_open_data_audit.json"):
+    for n in ("LongPIBench", "prompt_injections", "审计记录包含行列"):
         assert n in readme, n
 
 
@@ -201,11 +201,8 @@ def test_b47_domain_data_triage_complete_and_consistent():
     assert B47_ANCHOR not in anchors and "patel2026leaderboards" not in anchors
     at_text = (ROOT / "frontier/anchor_triage.yaml").read_text(encoding="utf-8")
     assert B47_ANCHOR in at_text
-    assert "resolved_in: B47" in at_text
-    assert "outputs/vApp/b47_longpibench_pilot.json" in at_text
+    assert "resolved_in: 已进 Lab" in at_text
     assert "patel2026leaderboards" in at_text
-    assert "resolved_in: B48" in at_text
-    assert "outputs/vApp/b48_leaderboards_pilot.json" in at_text
 
 
 def test_b47_anchor_levels_and_priority_updated():
@@ -255,16 +252,16 @@ def test_b47_anchor_levels_and_priority_updated():
                 "public_small_probe", "needs_open_model", "needs_private_or_large"
             }
     md = (ROOT / "frontier/ANCHOR_LEVELS.md").read_text(encoding="utf-8")
-    assert "B52" in md and "84 行" in md and "83 个唯一锚点" in md and "50 条未进" in md
+    assert "已进 CPU Lab 84 行" in md and "83 个唯一锚点" in md and "50 条为文献锚点" in md
     triage_md = (ROOT / "frontier/ANCHOR_TRIAGE.md").read_text(encoding="utf-8")
-    assert "B52" in triage_md and triage_md.count("| `") >= 50
+    assert "未进 Lab 的 50 行文献锚点" in triage_md and triage_md.count("| `") >= 50
     assert B47_ANCHOR not in triage_md and "patel2026leaderboards" not in triage_md
     assert "30" in triage_md and "needs_domain_data" in triage_md
 
     p = load("outputs/vApp/anchor_priority.json")
     assert p["n_remaining_cpu_rows"] == 0 and p["candidates"] == []
     pmd = (ROOT / "frontier/ANCHOR_PRIORITY.md").read_text(encoding="utf-8")
-    assert "B52" in pmd and "50 条文献锚点" in pmd and "30 领域数据" in pmd
+    assert "50 条文献锚点" in pmd and "30 领域数据" in pmd
 
 
 def test_b47_depth_red_lines_appendix_j_and_chapter_links():
@@ -273,7 +270,7 @@ def test_b47_depth_red_lines_appendix_j_and_chapter_links():
         cwd=ROOT, capture_output=True, text=True, check=True,
     ).stdout
     assert "SPECIAL: PASS" in out
-    assert "[PASS] docs/volumes/v03/ch05.md <= 9000: 8983 (margin 17)" in out
+    assert "[PASS] docs/volumes/v03/ch05.md <= 9000: 8992 (margin 8)" in out
     assert re.search(r"\[PASS\] docs/volumes/v04/ch07\.md >= 8000: \d+ \(margin \d+\)", out)
     assert "below_target=0" in out
     # 正文新增引用句没把 3.5/4.7 推过红线
@@ -281,7 +278,7 @@ def test_b47_depth_red_lines_appendix_j_and_chapter_links():
     import audit_depth  # noqa: E402
     c35 = audit_depth.cjk((ROOT / "docs/volumes/v03/ch05.md").read_text(encoding="utf-8"))
     c47 = audit_depth.cjk((ROOT / "docs/volumes/v04/ch07.md").read_text(encoding="utf-8"))
-    assert c35 == 8983 and c47 >= 8000
+    assert c35 == 8992 and c47 >= 8000
 
     j = (ROOT / "docs/appendices/J_lab_boundary_questions.md").read_text(encoding="utf-8")
     for n in ("J.1", "J.2", "J.3", "J.4", "J.5", "0.0975", "0.0013", "0.0076", "0.6541", "145.53",
@@ -290,11 +287,11 @@ def test_b47_depth_red_lines_appendix_j_and_chapter_links():
     assert "尚无外部试做数据" in j or "未做外部读者试做" in j
 
     links = {
-        "docs/samples/v08_ch01_eval_validity_frontier_gate.md": ["b46_domain_data_pilots.json", "J.1"],
-        "docs/volumes/v08/ch06.md": ["b46_domain_data_pilots.json", "J.2"],
-        "docs/volumes/v09/ch01.md": ["b46_domain_data_pilots.json", "J.3"],
-        "docs/volumes/v06/ch07.md": ["b47_longpibench_pilot.json", "J.4"],
-        "docs/volumes/v06/ch06.md": ["b48_leaderboards_pilot.json", "J.5"],
+        "docs/samples/v08_ch01_eval_validity_frontier_gate.md": ["领域数据试点输出", "J.1"],
+        "docs/volumes/v08/ch06.md": ["领域数据试点输出", "J.2"],
+        "docs/volumes/v09/ch01.md": ["领域数据试点输出", "J.3"],
+        "docs/volumes/v06/ch07.md": ["LongPIBench 提示注入试点输出", "J.4"],
+        "docs/volumes/v06/ch06.md": ["CODS 榜单预测效度试点输出", "J.5"],
     }
     for rel, needles in links.items():
         text = (ROOT / rel).read_text(encoding="utf-8")

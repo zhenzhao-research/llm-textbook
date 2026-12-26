@@ -102,7 +102,7 @@ def test_b42_anchor_levels_current_and_remaining_triage():
     assert b42_ids <= probed
     assert len(probed) == 83
     md = (ROOT / "frontier/ANCHOR_LEVELS.md").read_text(encoding="utf-8")
-    assert "B46" in md and "84 行已进" in md and "50 条未进" in md
+    assert "已进 CPU Lab 84 行" in md and "83 个唯一锚点" in md and "50 条为文献锚点" in md
     assert "50 条为文献锚点" in md
     triage_md = (ROOT / "frontier/ANCHOR_TRIAGE.md").read_text(encoding="utf-8")
     assert triage_md.count("| `") >= 50
@@ -137,4 +137,5 @@ def test_b42_readings_manifest_current_expansion():
     assert r["n_checks"] == 101 and r["n_checks_passed"] == 101
     assert r["n_stale_checks"] == 18 and r["n_stale_passed"] == 18
     assert len({c["file"] for c in r["checks"]}) == 67
-    assert "101 条/67 章" in (ROOT / "frontier/readings_manifest.yaml").read_text(encoding="utf-8")
+    manifest = (ROOT / "frontier/readings_manifest.yaml").read_text(encoding="utf-8")
+    assert "revision: v2.3-E1" in manifest and "101 条正文读数/67 章" in manifest

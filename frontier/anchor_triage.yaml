@@ -1,6 +1,6 @@
 schema: llmbook.anchor_triage.v1
 checked_at: '2026-12-25'
-definition: B41 初始对 112 行/111 个唯一未进 Lab 锚点逐条分诊；同一 bibkey 在多个章复用（velasco2026ttcgame）时沿用同一分类；CPU 候选已在 B42–B45 兑现、领域数据锚点在 B46/B47/B48/B49 用公开数据或开源小模型试点（见 resolved_in），原始分类保留作审计轨迹。B47 对剩余 34 条 needs_domain_data 另做三档资源分诊（frontier/domain_data_triage.yaml）。
+definition: "对未进入 Lab 的文献锚点按“所需资源”逐条分诊；同一 bibkey 在多个章复用时沿用同一分类。已通过公开数据或开源小模型试点进入 Lab 的锚点标记为已进 Lab；领域数据锚点另做三档资源分诊（frontier/domain_data_triage.yaml）。"
 categories:
   cpu_probe_candidate:
     label: 可 CPU 最小验证候选
@@ -12,7 +12,7 @@ categories:
     next_step: 先记录所需数据、许可与评测协议，再决定是否引入；不得用合成结果冒充领域证据。
   needs_hardware_or_cluster:
     label: 需真实硬件/集群/线上系统
-    meaning: 需要 GPU、集群、端侧设备或线上服务环境；按用户 B39/B40 口径可不计入指标。
+    meaning: 需要 GPU、集群、端侧设备或线上服务环境；当前不计入 CPU 证据指标。
     next_step: 保留文献锚点与边界说明；不把 CPU 解析或模拟结果包装成硬件实测。
   survey_or_position:
     label: 综述/立场/报告，不做直接探针
@@ -87,8 +87,7 @@ anchors:
     category: cpu_probe_candidate
   jorgensen2026saesteer:
     category: needs_domain_data
-    resolved_in: B51
-    pilot_json: outputs/vApp/b51_sae_steering_pilot.json#probes.jorgensen2026saesteer
+    resolved_in: 已进 Lab
   joseph2026minigpt:
     category: cpu_probe_candidate
   kanavalau2026tapernorm:
@@ -101,8 +100,7 @@ anchors:
     category: needs_domain_data
   kothandaraman2026paar:
     category: needs_domain_data
-    resolved_in: B46
-    pilot_json: outputs/vApp/b46_domain_data_pilots.json#probes.kothandaraman2026paar
+    resolved_in: 已进 Lab
   kubicek2026lsa:
     category: cpu_probe_candidate
   kumar2026specspec:
@@ -129,8 +127,7 @@ anchors:
     category: needs_hardware_or_cluster
   liu2026longpibench:
     category: needs_domain_data
-    resolved_in: B47
-    pilot_json: outputs/vApp/b47_longpibench_pilot.json#probes.liu2026longpibench
+    resolved_in: 已进 Lab
   lovig2026decoupled:
     category: cpu_probe_candidate
   lu2026vtkbench:
@@ -151,12 +148,10 @@ anchors:
     category: needs_domain_data
   nema2026compression:
     category: needs_domain_data
-    resolved_in: B49
-    pilot_json: outputs/vApp/b49_compression_pilot.json#probes.nema2026compression
+    resolved_in: 已进 Lab
   patel2026leaderboards:
     category: needs_domain_data
-    resolved_in: B48
-    pilot_json: outputs/vApp/b48_leaderboards_pilot.json#probes.patel2026leaderboards
+    resolved_in: 已进 Lab
   perezgonzalez2026severity:
     category: cpu_probe_candidate
   phan2026klbounds:
@@ -171,20 +166,17 @@ anchors:
     category: needs_domain_data
   sajith2026dfmu:
     category: needs_domain_data
-    resolved_in: B46
-    pilot_json: outputs/vApp/b46_domain_data_pilots.json#probes.sajith2026dfmu
+    resolved_in: 已进 Lab
   sargent2026pprank:
     category: cpu_probe_candidate
   schaeffer2026contamination:
     category: needs_domain_data
-    resolved_in: B46
-    pilot_json: outputs/vApp/b46_domain_data_pilots.json#probes.schaeffer2026contamination
+    resolved_in: 已进 Lab
   shinnick2026beyondppl:
     category: cpu_probe_candidate
   shportko2026paraphrase:
     category: needs_domain_data
-    resolved_in: B52
-    pilot_json: outputs/vApp/b52_paraphrase_robustness.json#probes.shportko2026paraphrase
+    resolved_in: 已进 Lab
   spiesberger2026softcontam:
     category: cpu_probe_candidate
   su2025flowkl:

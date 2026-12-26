@@ -46,7 +46,7 @@
 
 ## 5. 代码、实验与可复现
 
-- 只用 CPU，不依赖 GPU/集群/通信实测；按用户口径，无 GPU/集群/通信实测项不计入指标。公开数据优先，不允许模拟/合成数据冒充真实业务数据。
+- 只用 CPU，不依赖 GPU/集群/通信实测；无 GPU/集群/通信实测项不计入指标。公开数据优先，不允许模拟/合成数据冒充真实业务数据。
 - 固定 `seed`；单章 Lab ≤10 分钟；输出经 `write_json` 写到 `outputs/vNN/chMM.json`，顶层含 `chapter/seed/config/metrics/assertions/runtime_sec`；断言含 `name/expected/actual/passed`。
 - 同一台云主机、同一 Python/依赖版本下稳定复现；跨机器/跨 torch/CPU 版本确定性不纳入指标。
 - 图由 Lab 生成到 `plots/`；正文数值必须来自最近一次输出或冻结 JSON，改代码后重跑并同步正文、附录 D 与契约。
@@ -54,6 +54,6 @@
 ## 6. 文档体系与修订闭环
 
 - 前言/阅读指南：`docs/00_front_matter.md`；章节契约：`docs/chapter_contracts.md`（`python tools/build_chapter_contracts.py`）；教师用书：`docs/teacher_guide.md`（`python tools/build_teacher_guide.py`）；包地图：`docs/PACKAGE_MAP.md`（`python tools/build_package_map.py`）；附录 D：`python tools/build_appendices.py`。
-- 勘误：追加到 `docs/V2.3.1_ERRATA.md`（历史文件名保留；当前版本以 `docs/V2.3.1_ERRATA.md` 顶部说明为准），并同步 `CHANGELOG.md`；不静默改历史报告旧读数。
+- 勘误：追加到 `docs/V2.3.1_ERRATA.md`（历史文件名保留；当前版本以该文件顶部说明为准），并同步 `CHANGELOG.md`；不静默改历史报告旧读数。
 - 审稿包：每轮新建 `review/round_NN/`，不得复用上一轮“已修复”结论；模拟角色必须标 `is_simulated=true`，不得冒充真人读者、教师试讲或第三方机构。
 - 许可：正文/插图/附录/审稿文档 CC BY-NC-SA 4.0；代码 MIT；第三方数据/模型各自许可（见 `LICENSE`、`NOTICE`、`data/open/README.md`）。

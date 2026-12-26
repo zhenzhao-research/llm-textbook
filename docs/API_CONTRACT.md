@@ -1,4 +1,4 @@
-# API 契约（v2.3.1 / B25 全库收口）
+# API 契约（v2.3-E1）
 
 本文件是正文、Lab、测试与 `llmbook` 包之间的接口合同。签名以本文件为准；正文若出现不一致，改正文不改实现（除非先改本文件并重跑测试）。
 
@@ -8,7 +8,6 @@
 - 张量默认 `torch.float32`（RoPE 对 `float64` 输入保留 `float64` 计算路径）；不依赖 GPU，不下载数据。
 - 形状记号：`B`=batch，`n`=序列长度，`h`=头数，`d_h`=每头维度，`d_model`=模型宽度。
 - 随机性：所有 Lab 固定 `seed=42`；库函数不自行设随机种子。
-- B0 与 v2.3 规划的偏差：见文末 §12。
 
 ## 1. `llmbook.config`
 
@@ -181,49 +180,40 @@ write_json(path: str | os.PathLike[str], data: dict) -> str
 
 | 入口 | 输出 | 备注 |
 |---|---|---|
-| `python -m labs.v00.ch01_lowrank` | `outputs/v00/ch01.json` | 2 张 SVG；B1.0 新增 |
+| `python -m labs.v00.ch01_lowrank` | `outputs/v00/ch01.json` | 2 张 SVG |
 | `python -m labs.vH.h01_rl_prelim` | `outputs/vH/h01_rl_prelim.json` | 无图 |
-| `python -m labs.v01.ch01_ngram` | `outputs/v01/ch01.json` | 1 张 SVG；B1.1 新增 |
-| `python -m labs.v01.ch02_bpe` | `outputs/v01/ch02.json` | 1 张 SVG + 规则 JSON；B1.1 新增 |
+| `python -m labs.v01.ch01_ngram` | `outputs/v01/ch01.json` | 1 张 SVG |
+| `python -m labs.v01.ch02_bpe` | `outputs/v01/ch02.json` | 1 张 SVG + 规则 JSON |
 | `python -m labs.v01.ch03_attention` | `outputs/v01/ch03.json` | 2 张 SVG |
-| `python -m labs.v01.ch04_rope` | `outputs/v01/ch04.json` | 2 张 SVG；B1.1 新增 |
-| `python -m labs.v01.ch05_block` | `outputs/v01/ch05.json` | 1 张 SVG；B1.1 新增 |
-| `python -m labs.v01.ch06_train_gpt` | `outputs/v01/ch06.json` | 1 张 SVG + checkpoint/分词器；B1.1 新增 |
-| `python -m labs.v01.ch07_decoding` | `outputs/v01/ch07.json` | 1 张 SVG；B1.1 新增 |
-| `python -m labs.v02.ch01_profile` | `outputs/v02/ch01.json` | 1 张 SVG；B1.2 新增 |
-| `python -m labs.v02.ch02_dedup` | `outputs/v02/ch02.json` | 1 张 SVG；B1.2 新增 |
-| `python -m labs.v02.ch03_mix` | `outputs/v02/ch03.json` | 1 张 SVG；B1.2 新增 |
-| `python -m labs.v02.ch04_objectives` | `outputs/v02/ch04.json` | 1 张 SVG；B1.3 新增 |
-| `python -m labs.v02.ch05_stability` | `outputs/v02/ch05.json` | 1 张 SVG；B1.3 新增 |
-| `python -m labs.v02.ch06_distributed` | `outputs/v02/ch06.json` | 1 张 SVG；B1.3 新增（含 CPU Gloo 2 进程 DDP） |
+| `python -m labs.v01.ch04_rope` | `outputs/v01/ch04.json` | 2 张 SVG |
+| `python -m labs.v01.ch05_block` | `outputs/v01/ch05.json` | 1 张 SVG |
+| `python -m labs.v01.ch06_train_gpt` | `outputs/v01/ch06.json` | 1 张 SVG + checkpoint/分词器 |
+| `python -m labs.v01.ch07_decoding` | `outputs/v01/ch07.json` | 1 张 SVG |
+| `python -m labs.v02.ch01_profile` | `outputs/v02/ch01.json` | 1 张 SVG |
+| `python -m labs.v02.ch02_dedup` | `outputs/v02/ch02.json` | 1 张 SVG |
+| `python -m labs.v02.ch03_mix` | `outputs/v02/ch03.json` | 1 张 SVG |
+| `python -m labs.v02.ch04_objectives` | `outputs/v02/ch04.json` | 1 张 SVG |
+| `python -m labs.v02.ch05_stability` | `outputs/v02/ch05.json` | 1 张 SVG |
+| `python -m labs.v02.ch06_distributed` | `outputs/v02/ch06.json` | 1 张 SVG；含 CPU Gloo 2 进程 DDP |
 | `python -m labs.v04.ch04_bandit` | `outputs/v04/ch04_bandit.json` | 1 张 SVG |
-| `python -m labs.v04.ch04_rlvr` | `outputs/v04/ch04_rlvr.json` | 1 张 SVG；B1.0 起为两位数加减、2-token 答案 |
+| `python -m labs.v04.ch04_rlvr` | `outputs/v04/ch04_rlvr.json` | 1 张 SVG；两位数加减、2-token 答案 |
 | `python -m labs.v05.ch01_inference` | `outputs/v05/ch01.json` | 1 张 SVG |
-| `python -m labs.v08.ch01_audit` | `outputs/v08/ch01.json` | 1 张 SVG；B1.0 新增 |
+| `python -m labs.v08.ch01_audit` | `outputs/v08/ch01.json` | 1 张 SVG |
 
 ## 10. 工具
 
 - `python tools/lint_specs.py [--plan PATH] [--json]`：13 项结构检查；默认读取仓库内 `docs/大模型教科书编写总规划_v2.3_前沿覆盖修订版.md`。
-- `python tools/lint_frontier.py [--scope b0|all] [--chapter X.Y] [--as-of YYYY-MM-DD] [--json]`：B0 scope 122 项检查；`all` 要求 67 章 coverage 完整（当前 17/67，B1.3 仍预期失败；最近一次 549/800 通过）。
+- `python tools/lint_frontier.py [--scope b0|all] [--chapter X.Y] [--as-of YYYY-MM-DD] [--json]`：`--scope b0` 检查基线章；`--scope all` 要求 67 章 coverage 完整并逐章检查（当前 67/67 章完整）。
 
 ## 11. 测试
 
-`pytest -q` 覆盖：`test_attention.py`（形状、mask、softmax 梯度、gradcheck、RoPE）、`test_grpo.py`（优势、loss、KL、熵）、`test_kvcache_roofline.py`（KV、FLOPs、roofline、估算器、bench 参数校验）、`test_linalg_audit.py`（SVD、LoRA、污染、基准卡）、`test_frontier_lint.py`（B0 正例与 6 类反例）、`test_b1_labs.py`（0.1 lowrank、8.1 audit、4.4 两位数解析与题库）；B1.1 新增 `test_ngram.py`、`test_tokenizer.py`、`test_block_gpt.py`、`test_trainer_sampling.py`（B1.1 合计 21 项）；B1.2 新增 `test_data_pipeline.py`（14 项）与 `test_v02_outputs.py`（4 项）；B1.3 新增 `test_b13_components.py`（18 项）并把 `test_v02_outputs.py` 扩到 8 项（新增 2.4–2.6 输出 4 项），全库 109 项。
+`pytest -q` 覆盖：公共 API 的形状、数值与梯度测试，Lab 输出与契约校验，前沿 lint 正反例，公开数据审计与端到端脚本；当前基线 415 项全部通过（以实际运行结果为准）。
 
-## 12. B0 与 v2.3 规划的差异清单（B1.0 已固化为 v2.3.1 勘误）
+## 12. 公开版接口说明
 
-> 已回写为 `docs/V2.3.1_ERRATA.md`（E1–E6）；本清单保留作历史底稿，B1 起以勘误文件为唯一口径。
+本版接口统一以 `v2.3-E1` 为准：GRPO Lab（4.4）、低秩 Lab（0.1）与评测审计 Lab（8.1）均已随正文提交，接口示例见 §1–§11 与 §13–§18。历史草案的接口差异已合并进当前实现与测试，不再单列。
 
-1. 1.3 的 `MultiHeadAttention.forward` 用 `mask="causal"`，没有 `causal=True` 参数；`ScaledDotProductAttention` 保留 `is_causal=True`。
-2. 5.1 的估算器参数名是 `B`（输出字段 `batch`），且位于 `llmbook/perf/roofline.py`；`roofline()` 位于 `llmbook/perf/flops.py`。
-3. 4.4 的库函数命名为 `grpo_advantages/grpo_loss/kl_penalty/grpo_token_loss/categorical_entropy`，不像规划示例中的 `sample_group/verify_arithmetic` 等放在 Lab 内。
-4. 4.4 Lab B 的 B0 任务缩微为一位数加法模 4（80 训练/20 留出，\(B=8,G=4,400\) 步，`beta=0.05`），不是规划中的两位数加减；B1.0 已扩回两位数加减并保持 `grpo_*` API 与 JSON schema。
-5. 0.1、8.1 在 B0 只交库函数、单测与门禁小样，没有独立 Lab 脚本与 JSON；B1.0 已补 `labs/v00/ch01_lowrank.py`、`labs/v08/ch01_audit.py` 与对应输出。
-6. 1.3 缩放对照采用“查询/键对齐的自匹配序列”，未用独立随机 Q/K，以保证教学方向稳定；正文已注明该构造边界。
-
-> B1.0 收口状态：E4、E5 已关闭；E1、E2、E3、E6 继续冻结，变更记录见 `docs/V2.3.1_ERRATA.md`。
-
-## 13. B1.1 卷 1 新增模块（1.2、1.4、1.5、1.6、1.7）
+## 13. 卷 1 模块（1.2、1.4、1.5、1.6、1.7）
 
 ### 13.1 `llmbook.tokenizer.bpe`（1.2）
 
@@ -339,7 +329,7 @@ sequence_logprob(model, tokens, prompt_len) -> float
 - `greedy_decode` 返回 `prompt + 新 token`（含结束 EOS），`max_len` 是**最多新生成 token 数**；`beam_search` 用累计 logprob（可除以 `L^length_penalty`）排序并保留 `beam_size` 条，返回最佳序列（含 prompt 与可能的 EOS）；`length_penalty<0` 抛 `ValueError`。
 - `sequence_logprob` 返回从 `prompt_len` 起后缀的条件对数概率之和，`prompt_len` 必须在 `[1,len(tokens)]`。
 
-## 14. B1.2 卷 2 数据模块（2.1–2.3）
+## 14. 卷 2 数据模块（2.1–2.3）
 
 `llmbook/data/` 全部为纯 CPU、纯标准库（`synthetic/profile/clean/dedup/mix`），不导入 torch、不联网、不读外部数据；画像 token 是正则口径，不是 BPE token。所有函数固定输入时确定性可复现。
 
@@ -407,7 +397,7 @@ minhash_dedup(texts: list[str], num_perm: int = 64, threshold: float = 0.8,
 - `shingles` 先转小写并折叠空白，再取字符 \(n\)-gram 集合；`n<1` 抛 `ValueError`；`n` 大于文本长度时退化为整串单元素（空串为空集）。
 - `jaccard`：两个空集返回 1.0，其余返回 `|A∩B|/|A∪B|`。
 - `minhash_signature`：`blake2b` 哈希加 splitmix64 生成的仿射置换，最小哈希取模 \(2^{61}-1\)；空文本（empty shingle）返回全 0 元组；`num_perm<1` 抛 `ValueError`。
-- `minhash_groups`：按 `bands` 分桶生成候选对，精确 `jaccard` 复核 `>=threshold` 后并查集合并；只返回 size≥2 的组，组内索引升序、组间按首索引升序；组数不作下限保证（B1.2 合成数据实测 76 组）。
+- `minhash_groups`：按 `bands` 分桶生成候选对，精确 `jaccard` 复核 `>=threshold` 后并查集合并；只返回 size≥2 的组，组内索引升序、组间按首索引升序；组数不作下限保证（合成数据实测 76 组）。
 - `minhash_dedup`：返回与输入等长 keep 布尔列表；每组只保留组内索引最小的文档，其余为 `False`；代表元按当前输入顺序，调用方需自行保持确定性输入顺序。
 
 ### 14.5 `llmbook.data.mix`（2.3）
@@ -425,22 +415,22 @@ mix_datasets(domains: dict[str, list[str]], weights: dict[str, float],
 - `allocate_counts`：最大余数法，合计严格等于 `n_total`；`n_total<0` 抛 `ValueError`；余数并列时按领域名升序取。
 - `mix_datasets`：按配额对每个领域有放回抽取 `rng.randrange`，再整体 `rng.shuffle`；输出只含文本、保留重复副本；某领域分配正配额但列表为空时抛 `ValueError`；`n_docs=None` 时为各领域文档数之和；`n_docs=0` 返回空列表。
 
-### 14.6 B1.2 Lab 辅助与 JSON 口径
+### 14.6 卷 2 数据模块 Lab 辅助与 JSON 口径
 
 - `labs/v02/ch01_profile.py`：输出 `outputs/v02/ch01.json`（`lab="profile"`），5 条断言；数据配置与 `generate_corpus` 默认一致。
 - `labs/v02/ch02_dedup.py`：输出 `outputs/v02/ch02.json`（`lab="dedup"`），7 条断言；配置 `minhash={num_perm:64, bands:16, rows:4, threshold:0.8, shingle_n:5}`，污染 `{n:8, threshold:0.5}`；token 统计为 `profile_tokens`。
-- `labs/v02/ch03_mix.py`：输出 `outputs/v02/ch03.json`（`lab="mix"`），6 条断言；内部 `eval_tokens(model, tokens, seq_len=48)` 为不重叠窗口平均 CE；`val_loss` 是四领域验证文本拼接后的 token 加权损失（非宏平均）；训练复用 `Trainer.train_epoch(max_steps=STEP)`，无 `train_few_steps` 公开函数（见 `docs/V2.3.1_ERRATA.md` E13）。
+- `labs/v02/ch03_mix.py`：输出 `outputs/v02/ch03.json`（`lab="mix"`），6 条断言；内部 `eval_tokens(model, tokens, seq_len=48)` 为不重叠窗口平均 CE；`val_loss` 是四领域验证文本拼接后的 token 加权损失（非宏平均）；训练复用 `Trainer.train_epoch(max_steps=STEP)`，无 `train_few_steps` 公开函数。
 - 三个 Lab 的 JSON 顶层均满足 `chapter/seed/config/metrics/assertions/runtime_sec`，均有 `figures`（1 张 SVG）。
 
-### 14.7 B1.2 规划差异（已写入 `docs/V2.3.1_ERRATA.md` E11–E14）
+### 14.7 卷 2 数据模块实现口径
 
-- `build_profile` 规划写 `list[str]`，实际同时接受 `list[str] | list[dict]`（E11）。
-- `flag_contamination` 规划写 `flag_contamination(train, bench, threshold)`；实际为 `flag_contamination(train, bench, threshold=0.5, n=8)`（E11）。
-- 2.3 规划写 `train_few_steps(tokens, model, steps) -> dict`；实际 Lab 直接复用 `Trainer.train_epoch(max_steps=80)` 与 `eval_tokens`（E13）。
-- 2.2 必读规划稿写“Shin 等（2020）· 去重使训练数据更优”；按原文核验为 Lee 等（2022），正文与论文地图已更正（E12）。
+- `build_profile` 规划写 `list[str]`，实际同时接受 `list[str] | list[dict]`。
+- `flag_contamination` 规划写 `flag_contamination(train, bench, threshold)`；实际为 `flag_contamination(train, bench, threshold=0.5, n=8)`。
+- 2.3 规划写 `train_few_steps(tokens, model, steps) -> dict`；实际 Lab 直接复用 `Trainer.train_epoch(max_steps=80)` 与 `eval_tokens`。
+- 2.2 必读规划稿写“Shin 等（2020）· 去重使训练数据更优”；按原文核验为 Lee 等（2022），正文与论文地图已更正。
 
 
-## 15. B1.3 新增模块（2.4–2.6）
+## 15. 卷 2 稳定、目标与分布式模块（2.4–2.6）
 
 ### 15.1 `llmbook.train.objectives`（2.4）
 
@@ -495,11 +485,11 @@ launch_ddp_demo(n_procs: int = 2) -> dict
 - 通用：`config` 接受 `GPTConfig` 或具同名字段的 dict/对象；`parallel/strategy` 键：`dp,tp,pp,sp,ep`（默认 1）、`zero_stage ∈ 0..3`（默认 0）、`fsdp: bool`（True 等价 `zero_stage=3`）、`mp`（默认 False）、`micro_batch_size`/`batch_size`（互为首选/别名）、`grad_accum`、`seq_len`、`recompute`、`moe_frac`、`n_moe_layers`、`weight_bytes/grad_bytes/master_bytes/activation_bytes` 覆盖；`zero_stage=3` 且 `dp=1` 不切分。`ep>1` 必须 `moe_frac>0`，否则 `ValueError`；`world_size=dp*tp*pp*ep`。
 - `exact_param_count(config)`：`param_count(cfg) + 2*d_model*n_layer`（block norm gain），不含偏置。
 - `estimate_memory`：静态字节 = `P_eff*(b_w/s_w + b_g/s_g + (8+b_m)/s_o)`（`s_*` 按 stage 沿 dp 分片：stage0 1/1/1，stage1 1/1/dp，stage2 1/dp/dp，stage3 dp/dp/dp；`b_m=0` 时无 master）；`P_eff=param_count_effective(P,tp,pp,ep,moe_frac)`；激活用 §2.6 Lab 公式（`recompute` 乘 0.25）；stage3 且 `dp>1` 加 `max_layer_params*weight_bytes`，`max_layer_params=max(1,P_eff/max(1,L/pp))`。返回必须含 `param_count_formula/block_norm_gains/total_params/effective_params_before_dp/parallel/world_size/bytes_per_param/breakdown_bytes/breakdown_mb/static_bytes/total_bytes/static_mb/total_mb/total_gb/formulas/assumptions`；`breakdown_bytes` 六键 `weight_bytes/gradient_bytes/optimizer_state_bytes/master_weight_bytes/activation_bytes/zero3_all_gather_peak_bytes`，分项和严格等于 `total_bytes`。
-- `estimate_traffic`：`gradient_tensor_bytes_per_rank = P_eff*b_g`；`ring_factor=max(0,(dp-1)/dp)`；`components_bytes` 固定 8 键：`gradient_allreduce_bytes`、`gradient_reduce_scatter_bytes`、`param_all_gather_bytes`、`param_all_gather_forward_bytes`、`param_all_gather_backward_bytes`、`tp_allreduce_bytes`、`pp_boundary_bytes`、`ep_all_to_all_bytes`（仅对应策略的非零项计入）。闭式：DDP/stage0 DP `2S(Nd-1)/Nd`；stage1/2 `2S(Nd-1)/Nd` 拆 reduce-scatter/all-gather 各半；stage3 前向 all-gather + 反向 all-gather + reduce-scatter 各 `S(Nd-1)/Nd`；TP `8*L*B*T*d*b_a*acts*((tp-1)/tp)*ga`；PP `2*B*T*d*b_a*((pp-1)/pp)*ga`；EP `2*B*T*d*b_a*((ep-1)/ep)*n_moe_layers*ga`。DP 项不乘 `grad_accum`，TP/PP/EP 乘 `grad_accum`（教学简化，见 E17）。返回 `parallel/world_size/gradient_tensor_bytes_per_rank/ring_factor/components_bytes/components_gb/per_rank_total_bytes/per_rank_total_gb/cluster_total_bytes/cluster_total_gb/formulas/assumptions`。
+- `estimate_traffic`：`gradient_tensor_bytes_per_rank = P_eff*b_g`；`ring_factor=max(0,(dp-1)/dp)`；`components_bytes` 固定 8 键：`gradient_allreduce_bytes`、`gradient_reduce_scatter_bytes`、`param_all_gather_bytes`、`param_all_gather_forward_bytes`、`param_all_gather_backward_bytes`、`tp_allreduce_bytes`、`pp_boundary_bytes`、`ep_all_to_all_bytes`（仅对应策略的非零项计入）。闭式：DDP/stage0 DP `2S(Nd-1)/Nd`；stage1/2 `2S(Nd-1)/Nd` 拆 reduce-scatter/all-gather 各半；stage3 前向 all-gather + 反向 all-gather + reduce-scatter 各 `S(Nd-1)/Nd`；TP `8*L*B*T*d*b_a*acts*((tp-1)/tp)*ga`；PP `2*B*T*d*b_a*((pp-1)/pp)*ga`；EP `2*B*T*d*b_a*((ep-1)/ep)*n_moe_layers*ga`。DP 项不乘 `grad_accum`，TP/PP/EP 乘 `grad_accum`（教学简化）。返回 `parallel/world_size/gradient_tensor_bytes_per_rank/ring_factor/components_bytes/components_gb/per_rank_total_bytes/per_rank_total_gb/cluster_total_bytes/cluster_total_gb/formulas/assumptions`。
 - `launch_ddp_demo(n_procs=2)`：仅 2/3/4 且整除 12，否则 `ValueError`；`GLOBAL_BATCH=12`，每 rank `12/n_procs` 条，模型 `Linear(4,12)-ReLU-Linear(12,3)`（99 参数），初始种子 1234、batch 种子 49，SGD lr=0.1 一步；用 `torch.multiprocessing.start_processes`（有 `fork` 用 `fork`，否则 `spawn`）+ `init_method=file://` + Gloo 进程组 + `torch.nn.parallel.DistributedDataParallel`，各进程 `torch.set_num_threads(1)`；与单进程全批量比较，返回 `n_procs/global_batch/local_batch/single_loss/rank0_local_loss/single_grad_norm/ddp_grad_norm/ddp_grad_max_diff/ddp_update_max_diff/rank_param_max_diff/tolerance/passed/runtime_sec`。容差 `1e-6`；仅 CPU 数值一致性演示，不测吞吐/不跑 TP/PP/ZeRO/FSDP。
 - 模块导出：`llmbook.train.__init__` 导出 `mask_clm, mask_mlm, mask_fim, collate_masked_examples, loss_on_targets, pack_sequences, packing_leakage_check, build_schedule, train_with_accum, detect_spike, z_loss`；`llmbook.perf.__init__` 导出 `exact_param_count, estimate_memory, estimate_traffic, launch_ddp_demo`（以实际 `__init__.py` 为准）。
 
-### 15.4 B1.3 Lab 与 JSON 口径
+### 15.4 卷 2 稳定、目标与分布式模块 Lab 与 JSON 口径
 
 - `labs/v02/ch04_objectives.py` → `outputs/v02/ch04.json`，6 条断言；无位置编码 `ObjectiveModel`（`use_rope=False`）隔离 mask/packing 效应；CLM 5.7304→3.9711（256 目标），MLM 5.7345→3.7036（48 目标，20% mask-only），FIM 5.7546→3.5858（72 目标，PSM，P=16/C=9/S=8，33-token 样本），packing 长度 `[12,16,10]`、`max_len=40`、1 行、35 目标、`leakage_free=True`、块对角/仅因果 mask logits 最大差 8.94e-8/0.4612，runtime 4.491s。
 - `labs/v02/ch05_stability.py` → `outputs/v02/ch05.json`，6 条断言；6 组 lr×accum 扫描（lr 1e-3/3e-3/1e-2 × accum 1/4，micro_batch=4，seq=32，steps=40，warmup=8，cosine，clip=1.0，2 层 d=48 模型）、spike 注入（坏步 20，随机标签+25× loss_scale，clip=1.0 vs 不裁剪）、调度曲线与 z_loss 探针；runtime 13.359s。
@@ -507,7 +497,7 @@ launch_ddp_demo(n_procs: int = 2) -> dict
 - 三个 Lab 的 JSON 顶层均满足 §1.1 且各带 1 张 SVG（`plots/v02_ch04_objectives.svg`、`v02_ch05_stability.svg`、`v02_ch06_distributed.svg`）。
 
 
-## 16. B1.4 新增模块（2.7、2.8、3.1）
+## 16. 卷 2 Scaling Laws、长上下文与卷 3 MoE（2.7、2.8、3.1）
 
 ### 16.1 `llmbook.perf.scaling`（2.7）
 
@@ -545,7 +535,7 @@ needle_eval(text: str, needle: str, positions: Iterable[float], *,
 - `rope_apply`：输入 `x` 形状 `[B,n,h,d_h]`，`d_h` 偶数，`pos` 长度等于 `n`，`factor` 为正有限数；默认 `mode="pi"` 使用 `pos/factor`，`mode="ntk"` 保持位置并把 base 改为 `base * factor ** (d_h/(d_h-2))`（要求 `d_h>2`）；其余 mode 抛 `ValueError`；仅旋转 Q/K，保持范数与相对位置差结构。
 - `interpolate_pos`：返回 `pos * (L_train/L_target)`，`L_train/L_target` 须为正整数，支持标量/序列/Tensor，输出 float32 Tensor；目标长度大于训练长度时压缩位置间距且单调。
 - `needle_eval`：不修改原文本；对 `positions` 中每个 `[0,1]` 相对位置把 `needle` 吸附到最近空白/句末边界并插入，再追加 `query`；返回 `needle/query/positions/instances/n`，每条 instance 含 `relative_pos/insert_index/prompt/answer`；若传 `predict`，增加 `prediction`，若同时给 `target`，增加 `correct`（子串匹配）与顶层 `accuracy_by_position`。空文本/空 needle/空 positions/越界位置抛 `ValueError`。
-- `MiniGPT.forward(input_ids, positions=None)`：`input_ids` 为 `[B,T]` 且 `1<=T<=max_seq_len`；`positions` 可选一维长度 T（默认 `arange(T)`），逐 block 传入 RoPE；不传时与非 B1.4 行为一致（默认测试覆盖）。返回 logits `[B,T,V]`；`positions` 形状不符抛 `ValueError`。
+- `MiniGPT.forward(input_ids, positions=None)`：`input_ids` 为 `[B,T]` 且 `1<=T<=max_seq_len`；`positions` 可选一维长度 T（默认 `arange(T)`），逐 block 传入 RoPE；不传时与前述版本行为一致（默认测试覆盖）。返回 logits `[B,T,V]`；`positions` 形状不符抛 `ValueError`。
 
 ### 16.3 `llmbook.nn.moe`（3.1）
 
@@ -566,14 +556,14 @@ MoELayer.param_counts() -> dict
 - `forward(x, capacity_factor=None)`：`x` 可为 `[B,T,d]` 或 `[N,d]`；`probs=softmax(router(x))`，`idx/weight` 由 `route`，`aux_loss` 由 `load_balance_loss`；有效容量因子 `cf = self.capacity_factor if capacity_factor is None else float(capacity_factor)`，`cf=None` 不截断，否则 `cap=max(1, ceil(cf*N*k/E))`；被接受的 assignment 经对应 SwiGLU 专家后按 `weight` 加权 `index_add` 回原位置，被丢弃位置输出 0；返回 `(out, stats)`，`stats` 含 `num_experts/top_k/tokens/assignments/capacity_factor/capacity/kept_assignments/dropped_assignments/overflow_tokens/capacity_overflow/overflow_rate/tokens_per_expert_raw/tokens_per_expert_kept/utilization/raw_utilization/experts_used_raw/experts_used/entropy/assignment_entropy/router_entropy/router_entropy_normalized/load_balance_loss/active_params/total_params/active_ratio/param_counts`（`entropy` 为保留 assignment 的归一化熵，`capacity_overflow` 与 `dropped_assignments` 同值）。`last_aux_loss` 保存可微 tensor 供训练回路加 `aux_weight*model.last_aux_loss`，不写入 JSON。
 - 模块导出：`llmbook.perf.__init__` 导出 `load_points, fit_powerlaw, predict_loss, compute_allocation, bootstrap_fit, bootstrap_band, load_published_coefficients`；`llmbook.nn.__init__` 导出 `rope_apply, interpolate_pos, needle_eval, route, capacity_mask, load_balance_loss, MoELayer`（以实际 `__init__.py` 为准）。
 
-### 16.4 B1.4 Lab 与 JSON 口径
+### 16.4 卷 2 后三章 Lab 与 JSON 口径
 
 - `labs/v02/ch07_scaling.py` → `outputs/v02/ch07.json`（`lab="scaling"`），6 条断言；`seed=42`，`l_inf=1.69`，比例过滤 `[1,100]`，预算 `[1e19,1e21,1e23,1e25]`，`n_boot=30`；数据点 CSV 244 行、主拟合 208 点、敏感性全点 244 点；`source_notes` 披露出处/数字化误差/过滤规则，`extrapolation_range.first_extrapolated_budget=1e23`；4 格 SVG `plots/v02_ch07_scaling.svg`。
 - `labs/v02/ch08_longctx.py` → `outputs/v02/ch08.json`（`lab="long_context"`），5 条断言；`seed=42`；模型字符词表 42、2 层 d=64/4 头/d_ff=128/max_seq_len=512、84,928 参数；训练 64 字符、1,200 步、batch 24；评测长度 64/128/256/384/512 × 相对位置 0.05/0.25/0.5/0.75/0.95 × 10 个数字；输出含 `rope_check/interp_mapping/needle_by_position/degradation_note/training/boundary_note`；SVG `plots/v02_ch08_longctx.svg`。
 - `labs/v03/ch01_moe.py` → `outputs/v03/ch01.json`（`lab="moe"`），6 条断言；`seed=42`；合成 `batch=8, seq_len=32, d_model=128, ffn_dim=256`，扫描 E=4/8 × k=1/2 用 `capacity_factor=1.0` 与偏斜压力路由器，两层 MoE 栈（E=4, k=2, 120 步, AdamW lr=3e-3, wd=0, clip=1.0）比较 `aux_weight=0/0.05`，栈前向用 `capacity_factor=None`；输出含 `scan/experts_used/entropy/capacity_overflow/active_params/total_params/headline/balanced_vs_unbalanced/component_checks/param_formula/stress_router_note/boundary_note`；SVG `plots/v03_ch01_moe.svg`。
-- 三个 Lab 的 JSON 顶层均满足 §1.1；B1.4 的 `runtime_sec` 实测约 1.573 / 27.952 / 6.145 秒。
+- 三个 Lab 的 JSON 顶层均满足 §1.1；这三个 Lab 的 `runtime_sec` 实测约 1.573 / 27.952 / 6.145 秒。
 
-## 17. B1.5 / B1.6 新增模块（3.2–3.6 与卷 3 项目）
+## 17. 卷 3 架构模块与卷 3 项目（3.2–3.6）
 
 ### 17.1 `llmbook.nn.mla`（3.2）
 
@@ -631,7 +621,7 @@ count_parameters(model: nn.Module) -> int
 - `distill_loss`：logits `[B,T,V]` 同形、labels `[B,T]`；`T>0`、`alpha∈[0,1]`（bool 拒绝）；CE 只在 `labels!=-100` 位置计，KL 对所有位置计；`T^2·KL(student||teacher)`（`sum exp(s_logp)*(s_logp-t_logp)` 后 token 平均），teacher 端 no_grad。
 - `prune_heads`：要求 `model.blocks`、每 block `use_rope=True`；`ratio∈[0,1)`（bool 拒绝），`criterion∈{"magnitude","random"}`；每层 `n_prune=min(h-1,round(h*ratio))`；magnitude 分数 `||W_q||_F+||W_k||_F+||W_v||_F+||W_o_col||_F`，random 用局部 seeded generator；用 `PrunedRotaryMultiHeadAttention` 真正缩小 Q/K/V 行与 O 列；至少留 1 头；`model.cfg.n_head` 不更新。返回 `criterion/ratio_requested/params_before/params_after/layers[{layer,heads_before,heads_after,kept_heads,pruned_heads}]/note`。
 - `prune_ffn_channels`：仅 `SwiGLU`；`ratio∈[0,1)`，至少留 1 通道；magnitude 分数 gate/up 行 L2 + down 列 L2；原地替换 SwiGLU 并同步切 gate/up 行与 down 列；返回 `criterion/ratio_requested/params_before/params_after/layers[{layer,channels_before,channels_after,kept_channels,pruned_channels}]`。
-- `count_parameters`：`sum(p.numel() for p in model.parameters())`，计入每 block 的 RMSNorm 权重；与 `param_count(cfg)` 相差 `2dL`（见 E26）。
+- `count_parameters`：`sum(p.numel() for p in model.parameters())`，计入每 block 的 RMSNorm 权重；与 `param_count(cfg)` 相差 `2dL`。
 
 ### 17.5 `llmbook.perf.memory` 与 `llmbook.perf.roofline`（3.6）
 
@@ -657,19 +647,18 @@ count_io(tile: int, n_tiles: int, *, seq_len: int | None = None, n_heads: int = 
 - `weight_bytes`：`P·b`（正整数）；`kv_bytes`：`2·B·L·T·h·d_h·b_w`（返回含 `bytes` 等字段）；`activation_bytes`：`elements=L*(B*T*(8d+4d_ff)+B*h*T²)+2*B*T*d`，`recompute=True` 乘 0.25，返回 `elements/bytes/formula` 等；`count_io`：单层虚拟 HBM，`naive=Q+K+V+O+4hT²b`、`tiled=Q+O+n_tiles*(K+V)`、`Q=K=V=O=T·h·d_h·b`，校验 `ceil(T/tile)=n_tiles`。
 - 导出：`llmbook.perf.__init__` 已导出上述 8 个函数（以及 `bench_cpu_bandwidth/bench_cpu_matmul/inference_estimate` 等既有项）；`llmbook.nn.__init__` 已导出 `tiled_attention/GroupedQueryAttention/MLAAttention/mha_kv_bytes/gqa_kv_bytes/quantize_tensor/dequantize_tensor/gptq_quantize/distill_loss/prune_heads/prune_ffn_channels/count_parameters`。
 
-### 17.6 B1.5/B1.6 Lab 与卷 3 项目入口
+### 17.6 卷 3 Lab 与项目入口
 
 - `labs/v03/ch02_attention_variants.py` → `outputs/v03/ch02.json`，`lab="attention_variants"`，6 条断言；配置 B=4,T=128,d=128,h=8，比较 MHA、GQA-g4/g2、MQA、MLA rank 8/16/32/64/128；headline MLA-r64（KV 65,536 B、ratio 0.25、cosine 0.8436、max_abs_err 1.3615）；SVG `plots/v03_ch02_attention_variants.svg`。
 - `labs/v03/ch03_flash_attention.py` → `outputs/v03/ch03.json`，`lab="flash_attention"`，6 条断言；B=2,H=4,T=64,d_head=16,fp32，tile 4/8/16/32/64，headline tile=16（naive/tiled IO 655,360/327,680 B、ratio 2.0、max_abs_err 4.768e-7、online vs two-pass 1.788e-7）；SVG `plots/v03_ch03_flash_attention.svg`。
 - `labs/v03/ch04_quantization.py` → `outputs/v03/ch04.json`，`lab="quantization"`，6 条断言；权重 `[256,256]`、校准 256×256、测试独立 X_test；headline 4-bit sym group64（MSE 0.011618、cos 0.994298、bytes_ratio 0.25）；top-level GPTQ residual 1.583 vs naive 44.825（structured calibration），random calibration 只存于 `metrics.gptq.random_calibration`；SVG `plots/v03_ch04_quantization.svg`。
 - `labs/v03/ch05_distill_prune.py` → `outputs/v03/ch05.json`，`lab="distill_prune"`，6 条断言；V=32、4 模式、block/seq=24、batch 16；教师 2L d64 h4 dff128（84,288 参数）、学生 1L d32 h4 dff64（11,360 参数）；蒸馏教师 0.113140、监督学生 0.135814、蒸馏学生 0.114154；剪 25% 头（4→3，kept [1,2,3]）+25% FFN（64→48），参数 11,360→8,800、pruned_ratio 0.22535；剪后 0.130548→恢复 0.114992；SVG `plots/v03_ch05_distill_prune.svg`。
 - `labs/v03/ch06_roofline.py` → `outputs/v03/ch06.json`，`lab="roofline_mfu"`，6 条断言；12 层 d=768/12 头/d_ff=3072/V=32000 配置 P=137,822,976；CPU 标定峰值/median 与 ridge；训练 5 配置 + decode B=1..128/context=64；headline 训练 B=8,T=512（AI 1338.34、compute、MFU 1.0、est_time 20.177s）；SVG `plots/v03_ch06_roofline.svg`。
-- `projects/v03_7b_design/run_project.py`：卷 3 项目，复用 `llmbook` 模块，输出 `projects/v03_7b_design/results.json` 与 `figure.svg`；7.11B 配置、假设 A100-80GB 级参数、1T tokens 训练预算、8 路 FSDP 显存账、MHA/GQA-g4/MLA-r512 推理 KV 与 roofline 对比；9 条断言；报告 `REPORT.md`（≤2 页）与复核 `REVIEW.md`（自检 95/100，非独立第三方）。详见 E27 与 `docs/OUTPUT_SCHEMA.md` §10。
+- `projects/v03_7b_design/run_project.py`：卷 3 项目，复用 `llmbook` 模块，输出 `projects/v03_7b_design/results.json` 与 `figure.svg`；7.11B 配置、假设 A100-80GB 级参数、1T tokens 训练预算、8 路 FSDP 显存账、MHA/GQA-g4/MLA-r512 推理 KV 与 roofline 对比；9 条断言；报告 `REPORT.md`（≤2 页）与复核 `REVIEW.md`（自检 95/100，非独立第三方）。详见 `docs/OUTPUT_SCHEMA.md` §10。
 
-<!-- FINAL_B25 -->
-## 18. B2–B25 全量公共 API 索引（自动生成）
+## 18. 全量公共 API 索引（自动生成）
 
-本节补齐 B2–B25 新增的 `llmbook` 模块公共符号；冻结签名的详细语义见各章 Lab、单测与源文件 docstring。`domain` 六个模块与 9.1–9.6 一一对应。
+本节列出 `llmbook` 模块公共符号；冻结签名的详细语义见各章 Lab、单测与源文件 docstring。`domain` 六个模块与 9.1–9.6 一一对应。
 
 | 子包 | 文件 | 公共类/函数 |
 |---|---|---|

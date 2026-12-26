@@ -183,15 +183,15 @@ def test_b52_ledger_and_docs_synced():
     }
     assert d["probe_sources"][-1] == "outputs/vApp/b52_paraphrase_robustness.json"
     triage = yaml.safe_load((ROOT / "frontier/anchor_triage.yaml").read_text(encoding="utf-8"))
-    assert triage["anchors"][KEY]["resolved_in"] == "B52"
+    assert triage["anchors"][KEY]["resolved_in"] == "已进 Lab"
     domain = yaml.safe_load((ROOT / "frontier/domain_data_triage.yaml").read_text(encoding="utf-8"))
     assert KEY not in domain["anchors"]
     assert domain["counts_expected"]["needs_open_model"] == 18
     j = (ROOT / "docs/appendices/J_lab_boundary_questions.md").read_text(encoding="utf-8")
     assert "## J.9 9.2 改写攻击鲁棒性" in j and "累计 **9 道**" in j
     schema = (ROOT / "docs/OUTPUT_SCHEMA.md").read_text(encoding="utf-8")
-    assert "## 23. B52 改写攻击鲁棒性" in schema
-    readme = (ROOT / "docs/README_DETAILED.md").read_text(encoding="utf-8")
-    assert "B52 9.2 HC3 改写攻击鲁棒性试点" in readme and "120 个 JSON" in readme
+    assert "## 7. 前沿与公开数据实验输出" in schema and "HC3 改写攻击鲁棒性" in schema
+    index = (ROOT / "docs/EXPERIMENT_INDEX.md").read_text(encoding="utf-8")
+    assert "HC3 改写攻击鲁棒性试点" in index and "9.2" in index
     ch = (ROOT / "docs/volumes/v09/ch02.md").read_text(encoding="utf-8")
     assert "改写实验 A" in ch and "shportko2026paraphrase" in ch

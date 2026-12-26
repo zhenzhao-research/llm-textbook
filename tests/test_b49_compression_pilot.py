@@ -163,14 +163,14 @@ def test_b49_data_model_card_and_registry():
         "134,515,008",
         "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
         "4d71c04cf575d8d837fe71fcb4d3e3d07934ac851f75dd94752e6fe114889f5b",
-        "不进入 Git 仓库/交付 zip",
+        "不进入 Git 仓库 / 交付 zip",
         "不是论文全量复现",
         "fake quant",
         "稠密张量",
     ):
         assert needle in card, needle
     readme = (ROOT / "data/open/README.md").read_text(encoding="utf-8")
-    for needle in ("B49", "smollm2_135m", "SmolLM2-135M", "Apache-2.0", "270 MB"):
+    for needle in ("smollm2_135m", "SmolLM2-135M", "Apache-2.0", "270 MB"):
         assert needle in readme, needle
     d = load("outputs/vApp/b49_compression_pilot.json")
     sf = MODEL_CACHE / "model.safetensors"
@@ -212,27 +212,24 @@ def test_b49_ledger_updated():
     assert len(lit) == 50 and B49_ANCHOR not in {r["anchor_id"] for r in lit}
 
     at = yaml.safe_load((ROOT / "frontier/anchor_triage.yaml").read_text(encoding="utf-8"))
-    assert at["anchors"][B49_ANCHOR]["resolved_in"] == "B49"
-    assert at["anchors"][B49_ANCHOR]["pilot_json"] == (
-        "outputs/vApp/b49_compression_pilot.json#probes.nema2026compression"
-    )
+    assert at["anchors"][B49_ANCHOR]["resolved_in"] == "已进 Lab"
     md = (ROOT / "frontier/ANCHOR_LEVELS.md").read_text(encoding="utf-8")
-    assert "B52" in md and "84 行" in md and "83 个唯一锚点" in md and "50 条未进" in md
+    assert "已进 CPU Lab 84 行" in md and "83 个唯一锚点" in md and "50 条为文献锚点" in md
     triage_md = (ROOT / "frontier/ANCHOR_TRIAGE.md").read_text(encoding="utf-8")
     assert triage_md.count("| `") >= 50 and B49_ANCHOR not in triage_md
     dom_md = (ROOT / "frontier/DOMAIN_DATA_TRIAGE.md").read_text(encoding="utf-8")
     assert "合计 30 条" in dom_md and f"| `{B49_ANCHOR}` |" not in dom_md
     prio = (ROOT / "frontier/ANCHOR_PRIORITY.md").read_text(encoding="utf-8")
-    assert "B52" in prio and "50 条文献锚点" in prio and "30 领域数据" in prio
+    assert "50 条文献锚点" in prio and "30 领域数据" in prio
 
 
 def test_b49_appendix_j6_and_chapter_link():
     j = (ROOT / "docs/appendices/J_lab_boundary_questions.md").read_text(encoding="utf-8")
     for needle in (
-        "J.6", "b49_compression_pilot.json", "24.07", "24.53", "32.42", "40.44",
+        "J.6", "SmolLM2-135M 压缩交互试点输出", "24.07", "24.53", "32.42", "40.44",
         "54.25", "55.54", "46.22", "47.16", "3.27", "98.5", "102.6", "尚无外部试做数据",
     ):
         assert needle in j, needle
     ch = (ROOT / "docs/volumes/v03/ch05.md").read_text(encoding="utf-8")
-    for needle in ("b49_compression_pilot.json", "J.6", "SmolLM2-135M", "不是全量复现", "2,048 token"):
+    for needle in ("SmolLM2-135M 压缩交互试点输出", "J.6", "SmolLM2-135M", "不是全量复现", "2,048 token"):
         assert needle in ch, needle

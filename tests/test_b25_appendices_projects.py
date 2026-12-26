@@ -76,6 +76,7 @@ def test_docs_final_markers():
                 "docs/PACKAGE_MAP.md", "docs/SYMBOLS.md", "docs/V2.3.1_ERRATA.md",
                 "frontier/OWNERS.md"):
         assert (ROOT / rel).exists(), rel
-    assert "<!-- FINAL_B25 -->" in (ROOT / "docs/API_CONTRACT.md").read_text(encoding="utf-8")
-    assert "B27" in (ROOT / "docs/README_DETAILED.md").read_text(encoding="utf-8")
+    assert "# API 契约（v2.3-E1）" in (ROOT / "docs/API_CONTRACT.md").read_text(encoding="utf-8")
+    readme_detailed = (ROOT / "docs/README_DETAILED.md").read_text(encoding="utf-8")
+    assert "v2.3-E1" in readme_detailed and "EXPERIMENT_INDEX.md" in readme_detailed
     assert "本卷无强近作章：0.1" in (ROOT / "frontier/v00_FRONTIER.md").read_text(encoding="utf-8")

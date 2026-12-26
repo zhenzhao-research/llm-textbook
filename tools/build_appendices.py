@@ -337,8 +337,8 @@ def build_B() -> tuple[str, int, int, int, int, int]:
         f"总计 **{len(chapters)}** 章、**{total_anchors}** 条前沿锚点，去重后 **{len(seen_work)}** 篇唯一作品、**{len(seen)}** 个唯一 bibkey；同文异键重复数：**{len(dup)}**；跨章同键引用：**{len(reuse)}** 处（主属优先章已在表中先出现；9.5 复用 4.5 主属的 `velasco2026ttcgame`）。",
         "若同一作品需在多章出现，其它章只保留作者（年份）·题名并在章末“前沿锚点”注明主属章，不再占用该章 2 条锚点名额。", "",
         "## B.4 维护流程", "",
-        "1. 新锚点先写入 `frontier/new_anchors_bXX.json`（字段：chapter、bibkey、title、authors、published、venue、url、retrieved_at、evidence_tier、kind、status、reading、relation、verified_at、verified_by）。",
-        "2. 运行 `python tools/register_anchors.py frontier/new_anchors_bXX.json` 登记 `anchors.yaml`、`coverage.yaml` 与 `papers/bibliography.bib`。",
+        "1. 新锚点先写入 `frontier/new_anchors.json`（字段：chapter、bibkey、title、authors、published、venue、url、retrieved_at、evidence_tier、kind、status、reading、relation、verified_at、verified_by）。",
+        "2. 运行 `python tools/register_anchors.py frontier/new_anchors.json` 登记 `anchors.yaml`、`coverage.yaml` 与 `papers/bibliography.bib`。",
         "3. 先跑 `python tools/lint_frontier.py --chapter X`，再重跑本脚生成附录 B；所有计数以本页面与 JSON 元数据为准。", "",
     ]
     bib_entries = len(re.findall(r"(?m)^@", (ROOT / "papers/bibliography.bib").read_text(encoding="utf-8")))
@@ -489,7 +489,7 @@ def build_E() -> str:
 
 | 症状 | 原因 | 修复 |
 |---|---|---|
-| `lint_frontier.py` 失败“coverage 缺章” | 新章未登记 anchors/coverage | 写 `new_anchors_bXX.json` → `register_anchors.py` → 重跑 lint |
+| `lint_frontier.py` 失败“coverage 缺章” | 新章未登记 anchors/coverage | 写 `new_anchors.json` → `register_anchors.py` → 重跑 lint |
 | 失败“时间窗外/证据等级” | published 超出 18m/12m 窗口或 tier 非 B | 换近作或按规范豁免并记录 reason |
 | 渲染缺“论文地图”或 H2 数不对 | 章 md 不是 10 个固定 H2 | 对照模板补齐，跑 `render_chapters.py --chapters ...` 重生成 |
 | JSON 断言失败 | 随机种子/阈值/数据变化 | 不硬编码绕过；检查改动是否合理，更新实现并记录 |

@@ -190,7 +190,7 @@
   ],
   "assertions_total": 4,
   "assertions_passed": 4,
-  "runtime_sec": 1.3477,
+  "runtime_sec": 1.5086,
   "notes": [
     "Bank 的未知值以字符串 unknown 表示，不是 NaN；本审计单列 unknown_marker_cells。",
     "SMS 按原始物理行解析以避免 CSV 引号/换行折叠，得到 5,574 行；重复按 label+text 完全相同计。",

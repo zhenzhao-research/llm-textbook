@@ -143,4 +143,5 @@ def test_b53_protocol_comparison_and_docs_synced():
     ai = (ROOT / "docs/appendices/I_cross_chapter_problems.md").read_text(encoding="utf-8")
     assert "I.9.3" in ai and "I.9.4" in ai and "跨章加练 2 题" in ai
     schema = (ROOT / "docs/OUTPUT_SCHEMA.md").read_text(encoding="utf-8")
-    assert "## 24. B53" in schema
+    index = (ROOT / "docs/EXPERIMENT_INDEX.md").read_text(encoding="utf-8")
+    assert "改写协议复核（严格 AI-only）" in index and "T5 / NLI 扩展" in index

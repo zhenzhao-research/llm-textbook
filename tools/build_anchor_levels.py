@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""锚点可验证等级与分诊台账：合并 B37/B41–B52 CPU/公开数据/开源模型探针，并对未进 Lab 的文献锚点逐条分诊。"""
+"""锚点可验证等级与分诊台账：合并前沿/公开数据/开源模型实验探针，并对未进 Lab 的文献锚点逐条分诊。"""
 from __future__ import annotations
 
 import json
@@ -31,13 +31,19 @@ PROBE_SOURCES = [
     ROOT / "outputs/vApp/b51_sae_steering_pilot.json",
     ROOT / "outputs/vApp/b52_paraphrase_robustness.json",
 ]
-SRC_LABELS = {"b37_anchor_probes.json": "B37", "b41_anchor_probes.json": "B41",
-              "b42_anchor_probes.json": "B42", "b43_anchor_probes.json": "B43",
-              "b44_anchor_probes.json": "B44", "b45_anchor_probes.json": "B45",
-              "b46_domain_data_pilots.json": "B46", "b47_longpibench_pilot.json": "B47",
-              "b48_leaderboards_pilot.json": "B48", "b49_compression_pilot.json": "B49",
-              "b51_sae_steering_pilot.json": "B51",
-              "b52_paraphrase_robustness.json": "B52"}
+SRC_LABELS = {"b37_anchor_probes.json": "前沿锚点探针 I",
+              "b41_anchor_probes.json": "前沿锚点探针 II",
+              "b42_anchor_probes.json": "前沿锚点探针 III",
+              "b43_anchor_probes.json": "前沿锚点探针 IV",
+              "b44_anchor_probes.json": "前沿锚点探针 V",
+              "b45_anchor_probes.json": "前沿锚点探针 VI",
+              "b46_domain_data_pilots.json": "领域数据试点",
+              "b47_longpibench_pilot.json": "LongPIBench 提示注入试点",
+              "b48_leaderboards_pilot.json": "CODS 榜单预测效度试点",
+              "b49_compression_pilot.json": "SmolLM2-135M 压缩交互试点",
+              "b51_sae_steering_pilot.json": "tiny-SAE steering 试点",
+              "b52_paraphrase_robustness.json": "HC3 改写攻击鲁棒性试点"}
+
 OUT_JSON = ROOT / "outputs/vApp/anchor_verification_levels.json"
 OUT_MD = ROOT / "frontier/ANCHOR_LEVELS.md"
 OUT_TRIAGE_MD = ROOT / "frontier/ANCHOR_TRIAGE.md"
@@ -48,6 +54,26 @@ DOMAIN_TRIAGE = ROOT / "frontier/domain_data_triage.yaml"
 def _short(text: str, n: int = 110) -> str:
     text = (text or "").replace("|", "\\|").replace("\n", " ")
     return text if len(text) <= n else text[: n - 1] + "…"
+
+
+_BOUNDARY_LABELS = {
+    "B39": "统一口径", "B40": "统一口径",
+    "B46": "领域数据试点", "B47": "LongPIBench 提示注入试点",
+    "B48": "CODS 榜单预测效度试点", "B49": "SmolLM2-135M 压缩交互试点",
+    "B50": "压缩稳定性实验", "B51": "tiny-SAE steering 试点",
+    "B52": "HC3 改写攻击鲁棒性试点", "B53": "改写协议复核",
+    "B54": "T5 三 seed 稳定性复核", "B55": "Qwen 三 seed 稳定性复核",
+}
+
+
+def _clean_boundary(text: str) -> str:
+    import re
+    text = text or ""
+    for k, v in _BOUNDARY_LABELS.items():
+        text = re.sub(rf"\b{k}\b", v, text)
+    text = text.replace("统一口径 口径", "统一口径").replace("按统一口径", "按统一口径")
+    return text
+
 
 
 def main() -> dict[str, Any]:
@@ -73,7 +99,7 @@ def main() -> dict[str, Any]:
             probes[aid] = probe
             probe_source[aid] = rel
             src_counts[SRC_LABELS.get(src.name, src.stem)] += 1
-    src_summary = " + ".join(f"{label} {src_counts[label]} 条" for label in ("B37", "B41", "B42", "B43", "B44", "B45", "B46", "B47", "B48", "B49", "B51", "B52") if src_counts.get(label))
+    src_summary = " + ".join(f"{label} {src_counts[label]} 条" for label in SRC_LABELS.values() if src_counts.get(label))
 
     chapters: list[dict[str, Any]] = []
     rows: list[dict[str, Any]] = []
@@ -91,7 +117,7 @@ def main() -> dict[str, Any]:
                     "title": a.get("title", ""),
                     "level": level,
                     "probe_json": f"{probe_source[aid]}#probes.{aid}",
-                    "boundary": p.get("boundary", ""),
+                    "boundary": _clean_boundary(p.get("boundary", "")),
                     "evidence_tier": a.get("evidence_tier"),
                     "triage_category": None,
                     "triage_label": None,
@@ -189,7 +215,7 @@ def main() -> dict[str, Any]:
         },
         "definition": {
             "cpu_mechanism_probe": "CPU 小规模/公开数据/解析探针，只验证机制切面，不声称复现论文全量结果。",
-            "analytic_probe_no_hardware": "解析/闭式模型探针，按 B39/B40 口径不计入硬件证据，不含 GPU/通信实测。",
+            "analytic_probe_no_hardware": "解析/闭式模型探针，不计入硬件证据，不含 GPU/通信实测。",
             "literature_anchor_not_in_lab": "仅论文地图/正文锚点，尚未进入 Lab；不能标为已验证。",
             "triage_categories": {
                 k: {"label": v["label"], "meaning": v["meaning"], "next_step": v["next_step"]}
@@ -209,7 +235,7 @@ def main() -> dict[str, Any]:
     write_json(OUT_JSON, data)
 
     lines = [
-        "# 前沿锚点可验证等级台账（B52）",
+        "# 前沿锚点可验证等级台账",
         "",
         f"> 统计口径：{len(rows)} 条锚点 / 133 篇唯一作品；已进 CPU Lab {probed_rows} 行（{probed_unique} 个唯一锚点；{src_summary}），"
         f"其中 {levels['cpu_mechanism_probe']} 行 CPU 机制探针、{levels['analytic_probe_no_hardware']} 行为解析探针（不计硬件证据）；"
@@ -253,7 +279,7 @@ def main() -> dict[str, Any]:
         "",
         f"分诊明细共 {sum(triage_counts.values())} 行（{len(triage_unique)} 个唯一 bibkey）；`velasco2026ttcgame` 在 4.5/9.5 两行复用，均已计入已进 Lab；完整逐条表见 `frontier/ANCHOR_TRIAGE.md` 与 `outputs/vApp/anchor_verification_levels.json`。",
         "",
-        "### 3.1 领域数据锚点三档分诊（B47–B52）",
+        "### 3.1 领域数据锚点三档分诊",
         "",
         "| 档位 | 标签 | 条数 | 含义 | 下一步 |",
         "|---|---|---:|---|---|",
@@ -280,7 +306,7 @@ def main() -> dict[str, Any]:
         "",
         f"1. **可 CPU 最小验证候选**：补小规模/合成/解析探针，明确输入、指标与 `boundary`，进入 `labs/frontier/` 与 `outputs/vApp/`；目前还剩 {triage_counts.get('cpu_probe_candidate', 0)} 行/{cpu_unique} 个唯一候选，不表示已完成。",
         "2. **需领域数据**：标注所需数据与许可；优先用公开真实小数据集做机制试点，试点后把锚点移入已进 Lab 并记录边界，无数据时仅保留文献锚点，不硬造实验。",
-        "3. **需真实硬件/集群**：按用户 B39/B40 口径可不计入指标，但不得用解析模型冒充硬件实测。",
+        "3. **需真实硬件/集群**：不计入 CPU 证据指标，但不得用解析模型冒充硬件实测。",
         "4. **综述/立场/报告**：没有可直接复算的核心机制，保留为论文地图与观察项。",
         "",
         "完整逐条记录见 `outputs/vApp/anchor_verification_levels.json`、`frontier/ANCHOR_TRIAGE.md` 与 `frontier/DOMAIN_DATA_TRIAGE.md`。",
@@ -289,7 +315,7 @@ def main() -> dict[str, Any]:
     OUT_MD.write_text("\n".join(lines), encoding="utf-8")
 
     tlines = [
-        "# 前沿文献锚点逐条分诊表（B52 剩余未进 Lab）",
+        "# 前沿文献锚点逐条分诊表",
         "",
         f"> 对象：未进 Lab 的 {levels['literature_anchor_not_in_lab']} 行文献锚点（{len(triage_unique)} 个唯一 bibkey）。本表只做分诊与下一步建议，不把候选写成已验证。",
         "",
@@ -325,7 +351,7 @@ def main() -> dict[str, Any]:
     OUT_TRIAGE_MD.write_text("\n".join(tlines), encoding="utf-8")
 
     dlines = [
-        "# 领域数据锚点三档资源分诊表（B52）",
+        "# 领域数据锚点三档资源分诊表",
         "",
         f"> 对象：剩余 {len(domain_rows)} 条 `needs_domain_data` 锚点（均为 `literature_anchor_not_in_lab`）。"
         "分档只表示进入 Lab 的资源门槛，不表示论文质量、重要性或已完成验证。",
@@ -341,7 +367,7 @@ def main() -> dict[str, Any]:
         )
     dlines += [
         "",
-        f"合计 {len(domain_rows)} 条 / {len(domain_ids)} 个唯一 bibkey。B47 已把 `liu2026longpibench` 用公开数据试点移入 Lab，B48 已把 `patel2026leaderboards` 用 CODS 2025 公开榜单切片移入 Lab，B49 已把 `nema2026compression` 用 SmolLM2-135M + WikiText-2 节选移入 Lab；"
+        f"合计 {len(domain_rows)} 条 / {len(domain_ids)} 个唯一 bibkey。此前已通过公开数据或开源小模型试点把 `liu2026longpibench`、`patel2026leaderboards`、`nema2026compression`、`jorgensen2026saesteer` 与 `shportko2026paraphrase` 移入 Lab；"
         "其余锚点分档与下一步均为作者单人机械归类，无第二人复核。",
         "",
         "## 2. 逐条分诊",

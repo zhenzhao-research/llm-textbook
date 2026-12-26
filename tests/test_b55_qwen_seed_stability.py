@@ -180,13 +180,13 @@ def test_b55_docs_and_counts_synced():
     ch = (ROOT / "docs/volumes/v09/ch02.md").read_text(encoding="utf-8")
     assert "Qwen 多 seed 稳定性复核" in ch and "0.1144" in ch and "1044.81" in ch
     schema = (ROOT / "docs/OUTPUT_SCHEMA.md").read_text(encoding="utf-8")
-    assert "## 26. B55" in schema
-    readme = (ROOT / "docs/README_DETAILED.md").read_text(encoding="utf-8")
-    assert "B55" in readme and "120 个 JSON" in readme and "55 个测试文件" in readme and "391 项" in readme
+    assert "## 7. 前沿与公开数据实验输出" in schema
+    index = (ROOT / "docs/EXPERIMENT_INDEX.md").read_text(encoding="utf-8")
+    assert "Qwen 三 seed 稳定性复核" in index
     dopen = (ROOT / "data/open/README.md").read_text(encoding="utf-8")
     card = (ROOT / "data/open/hc3/DATA_CARD.md").read_text(encoding="utf-8")
-    assert "B55" in dopen and "B55" in card
+    assert "HC3" in dopen and "seed 52/53/54" in card
     ai = (ROOT / "docs/appendices/I_cross_chapter_problems.md").read_text(encoding="utf-8")
     assert "实验 B" in ai
     val = (ROOT / "docs/validation/README.md").read_text(encoding="utf-8")
-    assert "B55" in val and "0/1000" in val and "0 家联系" in val
+    assert "0/1000" in val and "0 家联系" in val

@@ -44,7 +44,7 @@
 
 | 症状 | 原因 | 修复 |
 |---|---|---|
-| `lint_frontier.py` 失败“coverage 缺章” | 新章未登记 anchors/coverage | 写 `new_anchors_bXX.json` → `register_anchors.py` → 重跑 lint |
+| `lint_frontier.py` 失败“coverage 缺章” | 新章未登记 anchors/coverage | 写 `new_anchors.json` → `register_anchors.py` → 重跑 lint |
 | 失败“时间窗外/证据等级” | published 超出 18m/12m 窗口或 tier 非 B | 换近作或按规范豁免并记录 reason |
 | 渲染缺“论文地图”或 H2 数不对 | 章 md 不是 10 个固定 H2 | 对照模板补齐，跑 `render_chapters.py --chapters ...` 重生成 |
 | JSON 断言失败 | 随机种子/阈值/数据变化 | 不硬编码绕过；检查改动是否合理，更新实现并记录 |

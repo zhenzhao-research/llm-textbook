@@ -20,7 +20,7 @@
     },
     {
       "path": "docs/appendices/B_paper_map.md",
-      "chars": 26297,
+      "chars": 26289,
       "lines": 218,
       "contains_tbd": false
     },
@@ -38,7 +38,7 @@
     },
     {
       "path": "docs/appendices/E_troubleshooting.md",
-      "chars": 2668,
+      "chars": 2664,
       "lines": 58,
       "contains_tbd": false
     },
@@ -58,7 +58,7 @@
   "static_appendices": [
     {
       "path": "docs/appendices/I_cross_chapter_problems.md",
-      "chars": 52196,
+      "chars": 52126,
       "lines": 796,
       "static": true,
       "questions": 22

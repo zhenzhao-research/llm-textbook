@@ -150,7 +150,7 @@ def test_b48_data_hashes_shapes_and_card():
     ):
         assert needle in card, needle
     readme = (ROOT / "data/open/README.md").read_text(encoding="utf-8")
-    for needle in ("B48", "cods2025_leaderboard", "2605.08518", "Apache-2.0"):
+    for needle in ("cods2025_leaderboard", "2605.08518", "0.69", "Apache-2.0"):
         assert needle in readme, needle
 
 
@@ -184,25 +184,22 @@ def test_b48_domain_triage_and_ledger_updated():
     assert len(lit) == 50 and B48_ANCHOR not in {r["anchor_id"] for r in lit}
 
     at = yaml.safe_load((ROOT / "frontier/anchor_triage.yaml").read_text(encoding="utf-8"))
-    assert at["anchors"][B48_ANCHOR]["resolved_in"] == "B48"
-    assert at["anchors"][B48_ANCHOR]["pilot_json"] == (
-        "outputs/vApp/b48_leaderboards_pilot.json#probes.patel2026leaderboards"
-    )
+    assert at["anchors"][B48_ANCHOR]["resolved_in"] == "已进 Lab"
     md = (ROOT / "frontier/ANCHOR_LEVELS.md").read_text(encoding="utf-8")
-    assert "B52" in md and "84 行" in md and "83 个唯一锚点" in md and "50 条未进" in md
+    assert "已进 CPU Lab 84 行" in md and "83 个唯一锚点" in md and "50 条为文献锚点" in md
     triage_md = (ROOT / "frontier/ANCHOR_TRIAGE.md").read_text(encoding="utf-8")
     assert triage_md.count("| `") >= 50 and B48_ANCHOR not in triage_md
     dom_md = (ROOT / "frontier/DOMAIN_DATA_TRIAGE.md").read_text(encoding="utf-8")
     assert "合计 30 条" in dom_md and f"| `{B48_ANCHOR}` |" not in dom_md
     prio = (ROOT / "frontier/ANCHOR_PRIORITY.md").read_text(encoding="utf-8")
-    assert "B52" in prio and "50 条文献锚点" in prio and "30 领域数据" in prio
+    assert "50 条文献锚点" in prio and "30 领域数据" in prio
 
 
 def test_b48_appendix_j5_and_chapter_link():
     j = (ROOT / "docs/appendices/J_lab_boundary_questions.md").read_text(encoding="utf-8")
-    for needle in ("J.5", "0.0004", "0.398", "0.1307", "0.7518", "0.3563", "b48_leaderboards_pilot.json"):
+    for needle in ("J.5", "0.0004", "0.398", "0.1307", "0.7518", "0.3563", "CODS 榜单预测效度试点输出"):
         assert needle in j, needle
     assert "尚无外部试做数据" in j
     ch = (ROOT / "docs/volumes/v06/ch06.md").read_text(encoding="utf-8")
-    for needle in ("b48_leaderboards_pilot.json", "J.5", "CODS 2025", "0.69", "0.62"):
+    for needle in ("CODS 榜单预测效度试点输出", "J.5", "CODS 2025", "0.69", "0.62"):
         assert needle in ch, needle

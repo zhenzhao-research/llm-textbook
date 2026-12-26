@@ -112,7 +112,7 @@ def test_b39_frontier_anchor_probes_all_fourteen():
     }
     for chapter, ids in expected.items():
         t = (ROOT / files[chapter]).read_text(encoding="utf-8")
-        assert "### 补充 Lab" in t and "labs.frontier.b37_anchor_probes" in t
+        assert "### 补充 Lab" in t and "锚点探针" in t and "docs/EXPERIMENT_INDEX.md" in t
         for pid in ids:
             assert pid in t, (chapter, pid)
     body6 = (ROOT / "docs/volumes/v03/ch06.md").read_text(encoding="utf-8")

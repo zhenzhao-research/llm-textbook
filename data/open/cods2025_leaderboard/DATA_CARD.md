@@ -1,4 +1,4 @@
-# 数据卡：CODS 2025 AssetOpsBench 公开榜单切片（B48）
+# 数据卡：CODS 2025 AssetOpsBench 公开榜单切片
 
 ## 1. 一句话
 
@@ -46,7 +46,7 @@
 
 1. 从 arXiv HTML/PDF 抽取 Table 3、Table 4、Table 13、Appendix F.4，人工核对行名与数值；`final_teams.csv` 的 11 行 `F` 与 `0.4*C_plan+0.6*C_exec` 逐一核对（最大绝对误差 0.0004，来自论文三位小数四舍五入）。
 2. `top8_public_hidden.csv` 从 pinned commit 的 `generate_leaderboard.py` 数组直接转录；源脚本 SHA-256 已记录；数组顺序未改。
-3. `submission_log_summary.csv` 由源 CSV 用 pandas 聚合，未写回任何用户名/队伍名；聚合口径见 `labs/frontier/b48_leaderboards_pilot.py` 的 `audit_submission_log`（仅对本目录汇总表复算，不联网、不读取源 CSV）。
+3. `submission_log_summary.csv` 由源 CSV 用 pandas 聚合，未写回任何用户名/队伍名；聚合口径见 `docs/EXPERIMENT_INDEX.md` 中榜单预测效度试点的 `audit_submission_log`（仅对本目录汇总表复算，不联网、不读取源 CSV）。
 4. 许可核验：论文 arXiv 页面标注 CC BY 4.0；仓库顶层 `LICENSE` 为 Apache-2.0；两者都允许再分发与改编，需保留署名与许可说明。本目录没有从 Codabench 平台抓取任何登录后才能访问的内容。
 
 ## 6. 已知限制与不能声称

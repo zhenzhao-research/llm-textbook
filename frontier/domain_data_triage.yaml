@@ -1,14 +1,11 @@
 schema: llmbook.domain_data_triage.v1
 checked_at: '2026-12-25'
 definition: >-
-  B47 对 6.7 liu2026longpibench 用公开 LongPIBench + deepset/prompt-injections 完成 CPU 机制试点后，
-  对剩余 34 条 needs_domain_data 锚点按“所需资源”做三档机械分诊。B48 将 patel2026leaderboards
-  用 CODS 2025 公开榜单切片移入 Lab（6.6）；B49 将 nema2026compression 用 SmolLM2-135M 开源权重 +
-  WikiText-2 节选移入 Lab（3.5）；B51 将 jorgensen2026saesteer 用 SmolLM2-135M 开源权重 +
-  WikiText-2 派生概念做 tiny-SAE steering 机制试点后移入 Lab（8.4）；B52 将 shportko2026paraphrase
-  用公开 HC3 open_qa 长度匹配切片、Qwen2.5-1.5B-Instruct 改写器与 TF-IDF/风格特征/DistilBERT 检测器
-  做 CPU 改写攻击鲁棒性试点后移入 Lab（9.2），剩余 30 条。分档只表示进入
-  Lab 的门槛，不表示论文质量、重要性或已完成验证；剩余 30 条仍是 literature_anchor_not_in_lab。
+  对剩余 30 条 needs_domain_data 锚点按“所需资源”做三档机械分诊。此前的公开数据与开源小模型试点已将
+  liu2026longpibench（6.7，LongPIBench + deepset/prompt-injections）、patel2026leaderboards（6.6，CODS 2025）、
+  nema2026compression（3.5，SmolLM2-135M + WikiText-2 节选）、jorgensen2026saesteer（8.4，tiny-SAE steering）与
+  shportko2026paraphrase（9.2，HC3 open_qa + Qwen2.5-1.5B 改写器）移入 Lab。分档只表示进入 Lab 的门槛，
+  不表示论文质量、重要性或已完成验证；剩余 30 条仍是 literature_anchor_not_in_lab。
 tiers:
   public_small_probe:
     label: 公开小数据集可试点

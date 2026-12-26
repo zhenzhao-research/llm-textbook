@@ -1,4 +1,4 @@
-# v2.3 前沿锚点台账（B0 五个门禁小样；B1.1 卷 1 六章；B1.2 增补卷 2 三章；B1.3 增补 2.4–2.6）
+# v2.3 前沿锚点台账（67 章；核验日期与窗口见下方字段）
 # 时间口径：过程检查点 D=2026-12-25；窗口 [D-18m,D] 与 [D-12m,D]（F 终审后重算）。
 version: "v2.3"
 checked_at: "2026-12-25"
@@ -32,7 +32,7 @@ chapters:
         reading: "extension"
         relation: "延伸 n-gram 主线：tree-gram 用 2/3 阶张量做层次组合，n 控上下文、秩 d 控容量；支撑本章计数—容量—泛化对照，不改变链式法则与 PPL 定义。"
         verified_at: "2026-12-25"
-        verified_by: "卷 1 责任人（B1.1 由主笔执行）"
+        verified_by: "卷 1 责任人"
       - bibkey: "magnusson2026count"
         title: "The COUNT: Counting N-grams Unlocks Scaling on Host Memory and Training-Free Adaptation"
         authors: "Ian Magnusson, Noah A. Smith, Pang Wei Koh"
@@ -46,7 +46,7 @@ chapters:
         reading: "extension"
         relation: "把 n-gram 统计用于主机内存与输出层加权：固定算力下改善验证 loss 并支持免训练域适应；挑战“n-gram 只是历史对照”的定位，不改变本章的马尔可夫分解。"
         verified_at: "2026-12-25"
-        verified_by: "卷 1 责任人（B1.1 由主笔执行）"
+        verified_by: "卷 1 责任人"
   "1.2":
     chapter_class: "B"
     anchors:
@@ -63,7 +63,7 @@ chapters:
         reading: "extension"
         relation: "把 tokenizer 从预处理提升为与语言、领域、部署协同的核心建模决策；支撑本章词表经济学、跨语言覆盖与报告口径，不改变 BPE 合并定义。"
         verified_at: "2026-12-25"
-        verified_by: "卷 1 责任人（B1.1 由主笔执行）"
+        verified_by: "卷 1 责任人"
       - bibkey: "smith2026expansion"
         title: "In-Place Tokenizer Expansion for Pre-trained LLMs"
         authors: "Jimmy T.H. Smith, Tarek Dakhran, Alberto Cabrera, Simon S. Lee, Paul Pak, Aditya Tadimeti, Tim Seyde, Maxime Labonne, Alexander Amini, Mathias Lechner"
@@ -77,7 +77,7 @@ chapters:
         reading: "extension"
         relation: "延续旧 BPE merges 扩展词表，新 token 精确分解为旧 token；复制旧嵌入行、用子 token 均值初始化新行并两阶段训练；支撑本章词表扩展推导，不改变局部合并。"
         verified_at: "2026-12-25"
-        verified_by: "卷 1 责任人（B1.1 由主笔执行）"
+        verified_by: "卷 1 责任人"
   "1.3":
     chapter_class: "A"
     anchors:
@@ -94,7 +94,7 @@ chapters:
         reading: "extension"
         relation: "挑战纯 FLOPs 视角：稀疏注意力理论省算力不自动等于端到端加速，本章复杂度分析需补硬件算术强度与 softmax 开销；不改变 QKᵀ/softmax 核心推导。"
         verified_at: "2026-12-25"
-        verified_by: "前沿主编（B0 由主笔执行）"
+        verified_by: "前沿主编"
       - bibkey: "kubicek2026lsa"
         title: "Latent Sparse Attention: Towards Subquadratic Ultra-Long Context Attention"
         authors: "Ales Kubicek, Andrea Caciolai, Liangzu Peng, Sukrit Sumant, Benjamin Hoover, Fraser Greenlee, et al."
@@ -108,7 +108,7 @@ chapters:
         reading: "extension"
         relation: "支撑长上下文下稀疏选择的扩展路径；提醒索引器本身可能仍有二次成本，本章 O(n²) 分析需区分 scorer 与主注意力。"
         verified_at: "2026-12-25"
-        verified_by: "前沿主编（B0 由主笔执行）"
+        verified_by: "前沿主编"
   "1.4":
     chapter_class: "A"
     anchors:
@@ -125,7 +125,7 @@ chapters:
         reading: "extension"
         relation: "对每个 query 选中的稀疏 token 按原顺序连续重编号，RiRoPE 把相对距离限制在注意力预算内并纳入训练；支撑本章“外推取决于位置与注意力协同设计”，不改变 RoPE 相对位置公式。"
         verified_at: "2026-12-25"
-        verified_by: "卷 1 责任人（B1.1 由主笔执行）"
+        verified_by: "卷 1 责任人"
       - bibkey: "zilberman2026decay"
         title: "On the Long-Range Decay of RoPE Inner Products"
         authors: "Or Zilberman, Saharon Rosset"
@@ -139,7 +139,7 @@ chapters:
         reading: "debate"
         relation: "指出 RoPE 内积随距离增大趋于均值 0、标准差 Θ(1/√d) 的随机变量而非 0，原论文上界缩放后不紧；挑战“RoPE 自动让长程注意力衰减到 0”的说法，不否定旋转相对位置性质。"
         verified_at: "2026-12-25"
-        verified_by: "卷 1 责任人（B1.1 由主笔执行）"
+        verified_by: "卷 1 责任人"
   "1.5":
     chapter_class: "B"
     anchors:
@@ -156,7 +156,7 @@ chapters:
         reading: "extension"
         relation: "TaperNorm 把内部 RMSNorm/LN 渐退为与样本无关的仿射映射并可折进线性层，最终 norm 承担 logit 尺度锚定；支撑本章归一化角色与参数核算，不改变 Pre/Post-LN 基本前向公式。"
         verified_at: "2026-12-25"
-        verified_by: "卷 1 责任人（B1.1 由主笔执行）"
+        verified_by: "卷 1 责任人"
       - bibkey: "trochelmann2026kitenorm"
         title: "KiteNorm: Variance Regularisation for Stable and Scalable Post-LN Transformers"
         authors: "Leon A. Trochelmann, Sajad Movahedi, Shiwei Liu, Antonio Orvieto"
@@ -170,7 +170,7 @@ chapters:
         reading: "debate"
         relation: "针对 Post-LN 方差增长与梯度消失，用残差缩放、方差正则与双归一化可学习尺度稳定训练，并报告 1.3B 规模上优于强 Pre-LN 基线；挑战“Post-LN 不可规模化”，提醒初始化探针不能替代训练后比较。"
         verified_at: "2026-12-25"
-        verified_by: "卷 1 责任人（B1.1 由主笔执行）"
+        verified_by: "卷 1 责任人"
   "1.6":
     chapter_class: "B"
     anchors:
@@ -187,7 +187,7 @@ chapters:
         reading: "instructor"
         relation: "独立实现 GPT 训练闭环（token/位置嵌入、因果多头注意力、Pre-LN、残差、FFN、交叉熵、验证、checkpoint、生成），使用 Tiny Shakespeare 字符级语料；与本章 MiniGPT 流程镜像（差异为 learned pos + char），作教学对照而非性能锚点。"
         verified_at: "2026-12-25"
-        verified_by: "卷 1 责任人（B1.1 由主笔执行）"
+        verified_by: "卷 1 责任人"
       - bibkey: "teke2026ufakzeka"
         title: "ufakzeka-1: Building and Evaluating a 151M-Parameter Turkish Language Model from Scratch"
         authors: "Sait Furkan Teke"
@@ -201,7 +201,7 @@ chapters:
         reading: "debate"
         relation: "151M 土耳其语模型从零训练记录；关键提醒是 seed 方差与配方差异同量级、单 seed 比较信息量有限，部分能力受模型规模限制；约束本章 1M 级单 seed 实验的结论边界，不将其具体 PPL 外推到本章。"
         verified_at: "2026-12-25"
-        verified_by: "卷 1 责任人（B1.1 由主笔执行）"
+        verified_by: "卷 1 责任人"
   "1.7":
     chapter_class: "B"
     anchors:
@@ -218,7 +218,7 @@ chapters:
         reading: "extension"
         relation: "综述解码三范式（token 级选择、序列级生成、并行解码），覆盖 LLM 与视觉语言模型；为本章贪心/束/采样提供更大分类框架，提醒解码研究不止截断 softmax，不改变各策略公式。"
         verified_at: "2026-12-25"
-        verified_by: "卷 1 责任人（B1.1 由主笔执行）"
+        verified_by: "卷 1 责任人"
       - bibkey: "zenn2026likely"
         title: "When are likely answers right? On Sequence Probability and Correctness in LLMs"
         authors: "Johannes Zenn, Jonas Geiping"
@@ -232,7 +232,7 @@ chapters:
         reading: "debate"
         relation: "序列概率在固定数据集 prompt–answer 对上常预测正确性，但换 decoding 方法/超参或同 prompt 重复回答时不成立；挑战“更高 logprob/beam 即更正确”的教学简化，支撑本章分层评价与争议边界。"
         verified_at: "2026-12-25"
-        verified_by: "卷 1 责任人（B1.1 由主笔执行）"
+        verified_by: "卷 1 责任人"
   "4.4":
     chapter_class: "B"
     anchors:
@@ -249,7 +249,7 @@ chapters:
         reading: "extension"
         relation: "挑战 GRPO 的 clip ratio 代理目标：给出序列级对数概率对比的 InfoNCE 式目标；本章仍以 GRPO 为教学基线，并把该路线标为争议前沿。"
         verified_at: "2026-12-25"
-        verified_by: "前沿主编（B0 由主笔执行）"
+        verified_by: "前沿主编"
       - bibkey: "rad2026rlver"
         title: "Rate or Fate? RLVεR: Reinforcement Learning with Verifiable Noisy Rewards"
         authors: "Ali Rad, Khashayar Filom, Darioush Keivan, Peyman Mohajerin Esfahani, Ehsan Kamalinejad"
@@ -263,7 +263,7 @@ chapters:
         reading: "debate"
         relation: "修正/挑战：验证器有噪声时，学习或崩溃由 Youden 指数 J=TPR−FPR 的符号决定；支撑本章 KL/熵/通过率监控，并提醒 Lab B 的验证器干净性假设。"
         verified_at: "2026-12-25"
-        verified_by: "前沿主编（B0 由主笔执行）"
+        verified_by: "前沿主编"
   "5.1":
     chapter_class: "C"
     anchors:
@@ -280,7 +280,7 @@ chapters:
         reading: "extension"
         relation: "修正/挑战：agentic 会话中 KV 命中率而非仅算力决定 prefill 吞吐；支撑 5.1 把 KV 容量、前缀复用与 TTFT 拆开分析，不改变 kv_cache_bytes 公式。"
         verified_at: "2026-12-25"
-        verified_by: "前沿主编（B0 由主笔执行）"
+        verified_by: "前沿主编"
       - bibkey: "behnam2026bridgekv"
         title: "BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation"
         authors: "Payman Behnam, Debopam Sanyal, Pranav Ponnusamy, Kusum Meda Ravi, Pranav Sastry, et al."
@@ -294,7 +294,7 @@ chapters:
         reading: "instructor"
         relation: "扩展边界：prefill 与 decode 可用不同规模模型并通过 KV 翻译衔接，提醒本章“同一模型两阶段”假设；成本估算字段可扩展，基础公式不变。"
         verified_at: "2026-12-25"
-        verified_by: "前沿主编（B0 由主笔执行）"
+        verified_by: "前沿主编"
       - bibkey: "aws2026elasticache"
         title: "Announcing distributed KV caching for self-hosted LLMs with Amazon ElastiCache"
         authors: "Meet Bhagdev, Chaitanya Nuthalapati, Kevin McGehee (Amazon Web Services)"
@@ -308,7 +308,7 @@ chapters:
         reading: "debate"
         relation: "厂商报告：分布式 KV cache 可降低 TTFT/成本，提供系统级外推案例；厂商自评数字不进入正文结论，只作工程线索与 C 级来源样例。"
         verified_at: "2026-12-25"
-        verified_by: "前沿主编（B0 由主笔执行）"
+        verified_by: "前沿主编"
   "8.1":
     chapter_class: "C"
     anchors:
@@ -325,7 +325,7 @@ chapters:
         reading: "debate"
         relation: "挑战污染审计的推断：检测到暴露不等于分数虚高；支撑 8.1 构念效度与污染检查流程，提醒 n-gram/成员推断只是证据之一。"
         verified_at: "2026-12-25"
-        verified_by: "前沿主编（B0 由主笔执行）"
+        verified_by: "前沿主编"
       - bibkey: "schaeffer2026contamination"
         title: "Quantifying the Effect of Test Set Contamination on Generative Evaluations"
         authors: "Rylan Schaeffer, Joshua Kazdan, Baber Abbasi, Ken Ziyu Liu, Brando Miranda, et al."
@@ -339,7 +339,7 @@ chapters:
         reading: "extension"
         relation: "支撑/扩展：生成式评测的污染效应随 replicas、模型规模、采样温度与解答长度变化；支撑本章“污染检查 + 生成评测协议”讨论。"
         verified_at: "2026-12-25"
-        verified_by: "前沿主编（B0 由主笔执行）"
+        verified_by: "前沿主编"
       - bibkey: "aiindex2026"
         title: "The AI Index 2026 Annual Report (Chapter 2: Technical Performance)"
         authors: "AI Index Steering Committee, Stanford HAI"
@@ -353,7 +353,7 @@ chapters:
         reading: "instructor"
         relation: "官方报告：基准有效性、无效题目率与排行榜可靠性进入主报告；支撑 8.1 的基准地图局限与真实任务互补，满足 C 类章 C 级来源要求。"
         verified_at: "2026-12-25"
-        verified_by: "前沿主编（B0 由主笔执行）"
+        verified_by: "前沿主编"
   "2.1":
     chapter_class: "B"
     anchors:
@@ -370,7 +370,7 @@ chapters:
         reading: "extension"
         relation: "扩展数据来源/整理边界：GC-LLM 用自然语言规范驱动 LLM 从 HTML 抽取/过滤，固定 Common Crawl 池上报出相对 DCLM 13.5 倍、相对 Nemotron-CC 1.3 倍 token；GC-Cascade 蒸馏筛选器与 LLM 决策一致率 94.6%，并构建 Atlantic-CC 17.1T token。支撑 2.1 的“抽取/筛选也是规模杠杆”，不改变画像/数据卡公式。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.2 由主笔执行）"
+        verified_by: "卷 2 责任人"
       - bibkey: "vanoort2026gptnl"
         title: "GPT-NL Public Corpus: A Permissively Licensed, Dutch-First Dataset for LLM Pre-training"
         authors: "Jesse van Oort, Frank Brinkkemper, Erik de Graaf, Bram Vanroy, Saskia Lensink"
@@ -384,7 +384,7 @@ chapters:
         reading: "extension"
         relation: "许可与低资源语言案例：21 个荷兰语集合共 36B token，另含 207B 英文、232B 代码与 48B 德/丹语材料，全部许可宽松并以 CC-BY 再分发；支撑 2.1 的许可可审计与低资源优先来源设计，只针对其登记集合成立。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.2 由主笔执行）"
+        verified_by: "卷 2 责任人"
   "2.2":
     chapter_class: "B"
     anchors:
@@ -401,7 +401,7 @@ chapters:
         reading: "extension"
         relation: "扩展污染检测边界：把语义等价但字符串距离远的训练项称 SemDs/软污染；摘要报告 Olmo 3 后训练语料含 CodeForces 测试集 76% 题目与 MBPP 100% 题目的语义重复，受控微调最多提升留出项 22pp、现实污染率 10–11pp，但仅同基准浅层泛化。支撑 2.2 说明字符 n-gram 检测不足，不写成普适比例。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.2 由主笔执行）"
+        verified_by: "卷 2 责任人"
       - bibkey: "wang2026subdoc"
         title: "Scalable Frequency- and Length-Aware Subdocument Deduplication for Large Language Model Pretraining"
         authors: "Hai Wang, Chenhao Wang, Qifeng Cai, Yixiu Liu, Miao Peng, Nuo Chen, Yuanlin Tu, Chengcheng Xu, Feng Zhang"
@@ -415,7 +415,7 @@ chapters:
         reading: "debate"
         relation: "挑战固定副本保留策略：自然边界切分 + 规范化精确哈希 + 分布式聚合识别子文档重复组，再按频率/长度分配自适应副本预算；摘要报告在 FineWeb-Edu 与含代码网页语料上所评设置整体最佳，强调保留副本数应显式控制。支撑 2.2 的 debate 边界，不否定 Jaccard/MinHash 公式。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.2 由主笔执行）"
+        verified_by: "卷 2 责任人"
   "2.3":
     chapter_class: "B"
     anchors:
@@ -432,7 +432,7 @@ chapters:
         reading: "debate"
         relation: "挑战配比可脱离学习率单独最优：在固定总计算与 MT token 预算下，学习率全程衰减时提前混入 MT 比全放末尾得到更低最终 MT 损失，恒定学习率下结论反转；消融发现应在 MT 进入后才衰减学习率，并给出理论模型。支撑 2.3 的数据—学习率联合调度推导，限于其设定。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.2 由主笔执行）"
+        verified_by: "卷 2 责任人"
       - bibkey: "xu2026datastrategies"
         title: "Data Strategies for Large Language Models: A Unified Perspective on the Training Lifecycle"
         authors: "Yuanjian Xu, Jianing Hao, Tianze Sun, Yongyao Duan, Sam Chen, Jinyi Han, Wanbo Zhang, Yuxuan Sun, Guang Zhang, Zhong Li"
@@ -446,7 +446,7 @@ chapters:
         reading: "extension"
         relation: "统一训练生命周期数据策略：把高质量数据视为随目标、模型与训练状态变化的训练依赖效用，将策略形式化为预算分配政策，并按决策粒度/模型依赖/时间自适应性分类；指出细粒度策略额外打分/搜索/rollout 成本高、跨尺度迁移与可比端到端成本证据有限。支撑 2.3 框架与边界，不提供新损失定律。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.2 由主笔执行）"
+        verified_by: "卷 2 责任人"
   "2.4":
     chapter_class: "B"
     anchors:
@@ -463,7 +463,7 @@ chapters:
         reading: "extension"
         relation: "对照 FIM 与 LTR 在重复语料上的记忆化动力学：在 FineWeb-Gutenberg 上 FIM 更常恢复短/部分匹配片段，LTR 更常对长精确续写给高置信；FIM 逐字提取随重复近似线性增长，原生 FIM 探针显示后缀上下文不足、回忆仍强依赖前缀；提醒只测一种跨度或探针格式会漏细节。支撑 2.4 的 FIM 训练范式与记忆化边界，不改标准 PSM/SPM 掩码定义。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.3 由主笔执行）"
+        verified_by: "卷 2 责任人"
       - bibkey: "teoh2026mtp"
         title: "Multi-Token Prediction Done Right"
         authors: "Jayden Teoh"
@@ -477,7 +477,7 @@ chapters:
         reading: "debate"
         relation: "挑战标准 MTP 的梯度健康性：把 MTP 交叉熵梯度分解为 KL 自蒸馏项与低 SNR 残差项，称残差与 NTP/多 token 学习冲突且随规模放大；提出共享线性输出头时用 straight-through 梯度路由组合 CE 梯度精确恢复 KL 梯度，免词表级 logit 矩阵且兼容 fused CE。支撑 2.4 对 MTP 附加头代价与收益的争议讨论；单作者预印本，结论待独立复现。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.3 由主笔执行）"
+        verified_by: "卷 2 责任人"
   "2.5":
     chapter_class: "B"
     anchors:
@@ -494,7 +494,7 @@ chapters:
         reading: "debate"
         relation: "用参数化调度族搜索并分离 base LR，在线性回归、CIFAR-10、Wikitext103 三种负载上发现 warmup 与 decay 是稳健特征，常见 schedule family 在这些负载上并非最优且形状依赖其他优化超参。支撑 2.5 的 cosine/WSD 对照与“调度须结合模型、batch、优化器做扫描”的边界，不把三种负载结论写成普遍最优形状。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.3 由主笔执行）"
+        verified_by: "卷 2 责任人"
       - bibkey: "li2026weightnorm"
         title: "Weight-Norm Criticality: A Mechanism for Loss Spikes Induced by the Normalization and Weight Decay"
         authors: "Xiaolong Li, Zhangchen Zhou, Zhi-Qin John Xu"
@@ -508,7 +508,7 @@ chapters:
         reading: "extension"
         relation: "提出除学习率 Edge of Stability 外的 weight-norm criticality：归一化引入尺度不变分量，weight decay 持续缩小尺度不变权重范数；decay 增大时范数趋零、尖锐度快速上升并触发 loss spikes，过强 weight decay 会失稳。支撑 2.5 把 loss spike 归因扩展到 weight decay/归一化交互，避免“spike 全归学习率”；为 AAAI 接收论文的扩展预印本。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.3 由主笔执行）"
+        verified_by: "卷 2 责任人"
   "2.6":
     chapter_class: "B"
     anchors:
@@ -525,7 +525,7 @@ chapters:
         reading: "extension"
         relation: "指出现有 FSDP 固定 element/row 分片与 block 结构计算（block 量化、Shampoo/Muon）不兼容，提出 RaggedShard 与结构感知规划实现零拷贝 FSDP 通信、原生支持 block-wise 量化与非逐元素优化器；摘要报吞吐 +5%–66%、显存 -16%–30%，扩展到数万 GPU。支撑 2.6 FSDP 切分粒度与读码边界，不改变 ZeRO-3 通信量口径。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.3 由主笔执行）"
+        verified_by: "卷 2 责任人"
       - bibkey: "fan2026gtp"
         title: "Generalized Tensor Parallelism: Powering Trillion-Parameter LLM Training at 10+ EFLOP/s"
         authors: "Shiqing Fan, Deepak Narayanan, Jimmy Zhang, Jiangfei Duan, Prajwal Singhania, Haoran Zhang, Wanying Wang, Philip Monk, Xuwen Chen, Liangyu Zhao, Jared Casper, Jun Yang, Mohammad Shoeybi, Bryan Catanzaro, Vijay Anand Korthikanti"
@@ -539,7 +539,7 @@ chapters:
         reading: "extension"
         relation: "把 DP/TP/SP/CP/FSDP 统一为 generalized tensor parallelism 特例：每层参数与激活均可分区、使用时 all-gather 重建；GTP 中参数 all-gather 是 GEMM 输入的可选预处理，而 FSDP 通常在整 block 前 all-gather。摘要称支撑万亿参数、10+ EFLOP/s；支撑 2.6 并行策略统一视角与读码对照，不把预印本吞吐当本 Lab 实测。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.3 由主笔执行）"
+        verified_by: "卷 2 责任人"
   "2.7":
     chapter_class: "B"
     anchors:
@@ -556,7 +556,7 @@ chapters:
         reading: "debate"
         relation: "挑战经典 compute-optimal 假设数据无限：提出 Compute-Data scaling laws 与 token 有效性函数 η，联合刻画多 epoch 复读或改写派生 token 相对新鲜 token 的价值；在 Dolma-3、14M–600M 参数上拟合发现 η 依赖模型大小、tokens/参数比与派生数据量并饱和，把训练分为 compute-bound/data-bound/model-bound 三区。支撑 2.7 的数据受限与有效数据外推讨论，不改变本章幂律形式。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.4 由主笔执行）"
+        verified_by: "卷 2 责任人"
       - bibkey: "roberts2026tt2"
         title: "Test-Time Scaling Makes Overtraining Compute-Optimal"
         authors: "Nicholas Roberts, Sungjun Cho, Zhiqi Gao, Tzu-Heng Huang, Albert Wu, Gabriel Orlanski, Avi Trost, Kelly Buchanan, Aws Albarghouthi, Frederic Sala"
@@ -570,7 +570,7 @@ chapters:
         reading: "extension"
         relation: "把 pretraining 与 test-time 采样纳入统一端到端预算：提出 Train-to-Test scaling laws，联合优化模型大小、训练 token 与推理采样数，并用 pass@k 建模测试时扩展；摘要报告在八个下游任务上计入推理成本后最优点移向显著 overtraining 区域，且结论经后训练仍保留。支撑 2.7 的推理感知规模与训练/推理成本边界，不否定 Chinchilla 的训练侧拟合。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.4 由主笔执行）"
+        verified_by: "卷 2 责任人"
   "2.8":
     chapter_class: "B"
     anchors:
@@ -587,7 +587,7 @@ chapters:
         reading: "debate"
         relation: "挑战把良性 NIAH（needle-in-a-haystack）当作长上下文能力充分证据：提出含碰撞检验近似负例与多文档金证据的 EMB-S，并把证据访问（文档 ID 定位）与端到端 QA 解耦评测；摘要报告在 64K 到 326M token 的参考语料阶梯上，良性 NIAH 饱和的系统在语义干扰下证据访问显著退化。支撑 2.8 needle 评测陷阱与头/中/尾、干扰项设计，不把单点基准当普遍定律。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.4 由主笔执行）"
+        verified_by: "卷 2 责任人"
       - bibkey: "chen2026iclhallucination"
         title: "A Mechanistic Analysis of In-Context Learning and Out-of-Context Hallucination"
         authors: "Tianxiang Chen, Jingyuan Zhou, Guoyao Yang, Kaidi Yang"
@@ -601,7 +601,7 @@ chapters:
         reading: "extension"
         relation: "用“动态上下文中的功能角色”统一分析 ICL 与上下文外幻觉：发现角色信息可在内部被表示却不稳定约束输出，提出一阶角色效应分解（贡献幅度与符号一致的聚合两个必要条件的阈值式交互），因果分析显示角色片段贡献影响响应结构、内容选择与事实值等关键 token 选择。支撑 2.8 ICL 机制“表示—使用不保证一致”的边界讨论，不把单一机制当定论。"
         verified_at: "2026-12-25"
-        verified_by: "卷 2 责任人（B1.4 由主笔执行）"
+        verified_by: "卷 2 责任人"
   "3.1":
     chapter_class: "B"
     anchors:
@@ -618,7 +618,7 @@ chapters:
         reading: "extension"
         relation: "系统扫描 2,000+ 次预训练（最高 6.6B 总参数）以联合考察专家数、专家维度、层内异构专家、共享专家与负载均衡机制；摘要报告在各激活参数规模下总 MoE 参数继续提升性能（极端激活/总参数比 1/128），最优专家尺寸几乎只依赖激活参数，而共享专家、异构专家与均衡设置相对专家数与粒度影响较小、dropless routing 有一致收益。支撑 3.1 对容量因子/均衡损失/细粒度与共享专家取舍的边界讨论，不把单次大规模扫描写成通用配方。"
         verified_at: "2026-12-25"
-        verified_by: "卷 3 责任人（B1.4 由主笔执行）"
+        verified_by: "卷 3 责任人"
       - bibkey: "jin2026silentdeath"
         title: "Starved by Attention: Mitigating Silent Expert Death in Sparse MoEs via Transient Language-Modeling Auxiliary Loss"
         authors: "Hongye Jin, Linwei Li, Xiaotian Han, Xin Liu, Haoyang Wen, Sha Li, Chia-Yuan Chang, Qingyu Yin, Tuo Zhao, Binxuan Huang"
@@ -632,7 +632,7 @@ chapters:
         reading: "extension"
         relation: "指出稀疏 MoE 可能发生“silent expert death”：损失曲线平滑且稳态路由看起来均衡，但整组低层 routed experts 已失去功能；归因于注意力饥饿与 Pre-Norm 梯度稀释。提出仅在训练初期给首个 MoE 层加临时下一 token 预测辅助损失 LLAL（<0.4% 额外 FLOPs、零推理开销），摘要报告拟合 scaling law 下 1.20× 计算效率提升、下游准确率改善至 180B 并间接改善负载均衡。支撑 3.1 对“均衡损失≠专家健康”和训练稳定性的讨论，不改变 top-k 路由定义。"
         verified_at: "2026-12-25"
-        verified_by: "卷 3 责任人（B1.4 由主笔执行）"
+        verified_by: "卷 3 责任人"
 
   "3.2":
     chapter_class: "B"
@@ -650,7 +650,7 @@ chapters:
         reading: "extension"
         relation: "把 MLA 转换推进到现代架构：QKNorm 兼容、校准 KNorm、参数高效蒸馏、contribution-aware Partial-RoPE 与 activation-aware joint KV 初始化；摘要报告在 MHA/GQA、QKNorm 与 MoE 模型上保持性能，Qwen3-30B-A3B 上相对 BF16 GQA 最高 5.35× serving 吞吐、结合 4-bit KV 量化 KV footprint 降 94.73%。支撑 3.2 的 MLA 低秩压缩/误差权衡与“转换需校准与恢复”的边界讨论，不改变本章 Q/K/V 与低秩投影推导；这些数字来自预印本，不进 Lab 断言。"
         verified_at: "2026-12-25"
-        verified_by: "卷 3 责任人（B1.5 由主笔执行）"
+        verified_by: "卷 3 责任人"
       - bibkey: "lin2026hybridrecast"
         title: "Hybrid-Recast: Converting Qwen3 to a GQA-Mamba2 Hybrid"
         authors: "Chaoquan Lin, Peixiang Tan, Yihua Yu, Meiqing Zhang"
@@ -664,7 +664,7 @@ chapters:
         reading: "extension"
         relation: "把 GQA 模型转成 GQA-Mamba2 混合体：Qwen3-8B 的 36 层中 17 层换 Mamba2、19 层保留 GQA，四阶段恢复约用 150 亿 token（为原 36T 预训练 token 的 0.042%）；摘要报告 GSM8K 93.48、MMLU-Redux 90.70（保留原 97.5%/97.7%），1,024 cached tokens 时 cache 降 35.0%、8,192 时降 45.7%，蒸馏单步从 394.8s 降到 9.3s。支撑 3.2 对线性/状态空间混合路线与 KV cache 收益的边界讨论；转换与恢复成本说明它不能无条件替代 softmax 注意力。"
         verified_at: "2026-12-25"
-        verified_by: "卷 3 责任人（B1.5 由主笔执行）"
+        verified_by: "卷 3 责任人"
   "3.3":
     chapter_class: "B"
     anchors:
@@ -681,7 +681,7 @@ chapters:
         reading: "extension"
         relation: "把 IO 感知从 FlashAttention 延伸到线性注意力服务：KVBuffer 缓冲近期 K/V，使 decode 可分块计算、延迟批量更新状态，投机解码可并行验证且不存临时状态，短上下文直接从缓冲 K/V 计算；在 SGLang 的 Qwen3.5/Nemotron-3 上摘要报告批量 decode 最高 1.47× 加速、验证 4 个 draft 时最大请求数 5×。支撑 3.3 的 IO 瓶颈视角与“线性注意力也有显存访问问题”的讨论；它不是 FlashAttention kernel 等价性证据，也不改变本章 tiled attention 数值实验。"
         verified_at: "2026-12-25"
-        verified_by: "卷 3 责任人（B1.5 由主笔执行）"
+        verified_by: "卷 3 责任人"
       - bibkey: "dong2026sffs"
         title: "SFFS: Sparse FlashAttention with FP8 Softmax"
         authors: "Hui Dong, Haowei Wen, Yanzhao Li, Zhiyuan Zhang, Mingen Zheng, Hui Wang"
@@ -695,7 +695,7 @@ chapters:
         reading: "extension"
         relation: "在 online softmax 的分块框架内同时做稀疏与低精度：低于 running row max 相对阈值的 score 置零，其余指数用 FP8 计算，并跳过被判定为全零的 PV 块；数值仿真（3 个 Qwen 模型、3 个选择题基准）相对 FP16 softmax 平均准确率降 0.72 个百分点，32K 时 Qwen3-4B 的 RULER CWE 98.7% vs 参考 99.3%，prefill 可跳过 92.6% score 指数与 40.2% 可跳过 PV 块。支撑 3.3 对“分块等价性之外，可容许的近似/低精度”与 running max 的讨论；本 Lab 不实现 FP8/稀疏。"
         verified_at: "2026-12-25"
-        verified_by: "卷 3 责任人（B1.5 由主笔执行）"
+        verified_by: "卷 3 责任人"
   "3.4":
     chapter_class: "B"
     anchors:
@@ -712,7 +712,7 @@ chapters:
         reading: "extension"
         relation: "指出 KV cache 量化崩溃的一个具体来源：key 上存在所有 token 共享的大偏移，量化范围被它吃掉；PRO-KV 从请求 prompt 估一个均值，在 RoPE 之前减去并在之后精确加回，无需训练、校准或改 cache 格式；摘要报告在 6 个模型族、最长 256K 上下文恢复精度，Qwen3-4B 在 TurboQuant 下 AIME 从 1 题升到 38/60，而 RoPE 后再减均值可能更差。支撑 3.4 的 KV 量化小节与“先处理偏移/离群再量化”的思想；它是推理 KV 量化结果，不是权重 PTQ 实验。"
         verified_at: "2026-12-25"
-        verified_by: "卷 3 责任人（B1.5 由主笔执行）"
+        verified_by: "卷 3 责任人"
       - bibkey: "zhao2026calibrationforward"
         title: "The Calibration Forward Is Part of the Artifact: Build Nondeterminism and Calibration-Execution Sensitivity in Weight-Only LLM Quantization"
         authors: "Chunyang Zhao"
@@ -726,7 +726,7 @@ chapters:
         reading: "debate"
         relation: "挑战“PTQ 是 (base model, calibration data, hyperparameters) 的确定映射”：Llama-3.1-8B-Instruct 的 GPTQ W4A16 校准前向在默认 PyTorch SDPA 下因异构长度样本选择不同 cuDNN attention kernel，跨进程非 bitwise 可复现；摘要报告 224 个 packed tensor 中 221 个不同、130K single-needle 在 .20–.80 间波动而 PPL 只差 0.012，主张把 calibration execution/backend/stream 纳入 artifact recipe。支撑 3.4 的校准集与执行敏感性讨论，也解释本 Lab 为何同时报告随机/结构化校准与独立测试集；本 Lab 不复现 cuDNN 非确定性。"
         verified_at: "2026-12-25"
-        verified_by: "卷 3 责任人（B1.5 由主笔执行）"
+        verified_by: "卷 3 责任人"
   "3.5":
     chapter_class: "B"
     anchors:
@@ -743,7 +743,7 @@ chapters:
         reading: "debate"
         relation: "用 4 个 2.7B–7B SLM、72 个压缩配置加 48 个顺序分析做因子消融：摘要报告 INT8 量化几乎无损（<0.5% 准确率降），NF4+L1 magnitude pruning 在全部 16 个组合中崩溃，LoRA 恢复最多降 97% 困惑度且对照显示恢复主要来自 LoRA 适配本身而非蒸馏信号；可行配置间压缩顺序不显著（ANOVA p=0.96），但决定 NF4+pruning 是否可行；非结构化剪枝在 CPU 上无时延/内存收益。支撑 3.5 对“三条压缩路线可任意叠加”“蒸馏/恢复总有效”的质疑，以及结构化剪枝和恢复微调的取舍；单一预印本结论不等于通用配方。"
         verified_at: "2026-12-25"
-        verified_by: "卷 3 责任人（B1.6 由主笔执行）"
+        verified_by: "卷 3 责任人"
       - bibkey: "mishra2026pruningfragility"
         title: "The Fragility of Reasoning-Importance Attribution for Pruning Language Models"
         authors: "Himanshu Mishra"
@@ -757,7 +757,7 @@ chapters:
         reading: "extension"
         relation: "检验“reasoning importance 可被忠实测量”的假设：在 4 个小 reasoning 模型上，按最终答案 token 打分会饱和（NLL 1e-4–1e-3），用于指导头剪枝相对按 reasoning token 打分损失 27.6/32.2 个准确率点，而困惑度几乎不动甚至在 7B 反向；单神经元效应在测量噪声附近，组效应与成员效应求和符号在 90% 组中相反，可复现重要性需约 100 个神经元粒度；reasoning-specific 重要性不可从通用重要性分离。支撑 3.5 的剪枝准则与评估指标讨论（按粗粒度组、看准确率而非仅 PPL）；本 Lab 只用 magnitude 教学准则。"
         verified_at: "2026-12-25"
-        verified_by: "卷 3 责任人（B1.6 由主笔执行）"
+        verified_by: "卷 3 责任人"
   "3.6":
     chapter_class: "B"
     anchors:
@@ -774,7 +774,7 @@ chapters:
         reading: "debate"
         relation: "把经典 compute-memory roofline 扩展为计算/显存/网络通信联合模型：从 tensor 切分、通信模式与数据依赖推导资源需求；摘要报告对 Llama-8B 投影，加入 collective communication 后性能上限收紧 5.1–10.4×，把实测达到上限的比例从 7–15% 修正到约 74%，MoE dispatch 的 stage barrier 所需带宽可至少是单遍内存核算全重叠的 3 倍，GLM/DeepSeek 路由 trace 中位因子 5.07/4.56。支撑 3.6 对“只看计算/显存会高估优化空间”的讨论；本 Lab 不建模通信。"
         verified_at: "2026-12-25"
-        verified_by: "卷 3 责任人（B1.6 由主笔执行）"
+        verified_by: "卷 3 责任人"
       - bibkey: "singhania2026parallelism"
         title: "Evaluating Parallelism Strategies in LLM Inference via Performance Modeling and Benchmarking"
         authors: "Prajwal Singhania, Emir Gencer, Abhinav Bhatele"
@@ -788,7 +788,7 @@ chapters:
         reading: "extension"
         relation: "在两台 TOP500 超算上系统评测多节点 LLM 推理的 tensor/pipeline/data/expert 并行组合，覆盖 dense 与 MoE 及多种 workload，并提出基于 KV-cache 容量与通信代价的性能模型解释吞吐/时延瓶颈。支撑 3.6 的 roofline/MFU 与显存/KV/通信联合建模视角，提醒本章 CPU 标定与单卡解析估算不能直接外推到多节点异构互连；它是系统实测与性能建模论文，不是本章闭式的直接验证。"
         verified_at: "2026-12-25"
-        verified_by: "卷 3 责任人（B1.6 由主笔执行）"
+        verified_by: "卷 3 责任人"
   "4.1":
     chapter_class: "B"
     anchors:
@@ -805,7 +805,7 @@ chapters:
         reading: "instructor"
         relation: "TESSY 指出教师生成 SFT 数据与学生分布的风格错位会让推理模型越训越差，提出师生交替生成以兼顾能力与风格一致性；支撑 4.1 对“SFT 数据质量与分布对齐”的讨论，说明合成数据不是越多越好。本章 Lab 只验证响应段 mask 与格式遵循，不复现其代码基准。"
         verified_at: "2026-12-25"
-        verified_by: "卷 4 责任人（B10 由主笔执行）"
+        verified_by: "卷 4 责任人"
       - bibkey: "necula2026quality"
         title: "\"High-Quality\" Data for Early-Stage Instruction Tuning: An Empirical Study of Data Quality Metrics"
         authors: "Vladimir Necula, David Gvadzabia, Sofia Serrano"
@@ -819,7 +819,7 @@ chapters:
         reading: "extension"
         relation: "按固定微调预算比较多种样例级数据质量指标，把指令-回答样例分桶训练，检验“高质量”究竟是哪种可操作属性；支撑 4.1 关于数据质量、去重与配比的讨论，也提醒不能只看损失或数据量。本章 Lab 使用内置合成数据，不直接检验这些外部指标。"
         verified_at: "2026-12-25"
-        verified_by: "卷 4 责任人（B10 由主笔执行）"
+        verified_by: "卷 4 责任人"
   "4.2":
     chapter_class: "B"
     anchors:
@@ -836,7 +836,7 @@ chapters:
         reading: "instructor"
         relation: "论文挑战“连续标量 RM 天然优于二值验证器”的直觉，指出连续分数对细微差异敏感反而可能是弱点，并考察离散化奖励如何改变策略优化；支撑 4.2 对 BT 奖励尺度、排序一致性与 RM 误差放大的讨论，也为 4.4 的可验证奖励作对照。"
         verified_at: "2026-12-25"
-        verified_by: "卷 4 责任人（B10 由主笔执行）"
+        verified_by: "卷 4 责任人"
       - bibkey: "jin2026drto"
         title: "Distributionally Robust Token Optimization in RLHF"
         authors: "Yeping Jin, Jiaming Hu, Ioannis Ch. Paschalidis"
@@ -850,7 +850,7 @@ chapters:
         reading: "extension"
         relation: "把 token 级 RLHF 与分布鲁棒优化结合，针对提示措辞、格式或语言的小偏移导致多步推理大幅失效的问题；支撑 4.2 关于偏好数据覆盖、RM 泛化与 KL 约束边界的讨论。本章 Lab 的 bandit 只演示 KL 对策略漂移的约束，不复现其鲁棒优化。"
         verified_at: "2026-12-25"
-        verified_by: "卷 4 责任人（B10 由主笔执行）"
+        verified_by: "卷 4 责任人"
   "4.3":
     chapter_class: "B"
     anchors:
@@ -867,7 +867,7 @@ chapters:
         reading: "instructor"
         relation: "针对真实偏好数据中的标注噪声，提出无偏奖励模型损失与无偏 DPO 损失（UDPO），从理论上校正噪声导致的偏好估计偏差；直接支撑 4.3 对 DPO 离线假设、偏好噪声与参考模型约束的讨论。本章 Lab 的合成偏好对无标签噪声复现。"
         verified_at: "2026-12-25"
-        verified_by: "卷 4 责任人（B10 由主笔执行）"
+        verified_by: "卷 4 责任人"
       - bibkey: "ji2026tlrsdpo"
         title: "TLRS-DPO: Token-Level Risk Scoring for Better Direct Preference Optimization"
         authors: "Suxin Ji, Hungtao Wan"
@@ -881,7 +881,7 @@ chapters:
         reading: "extension"
         relation: "针对序列级 DPO 无法定位响应中局部风险 token 的问题，加入 token 级风险评分同时保持离线与 reference-based；支撑 4.3 关于 DPO 序列级目标的粒度局限与后续扩展的讨论。本章 Lab 只实现序列级 DPO 并扫描 β，不实现 token 级风险加权。"
         verified_at: "2026-12-25"
-        verified_by: "卷 4 责任人（B10 由主笔执行）"
+        verified_by: "卷 4 责任人"
   "4.5":
     chapter_class: "B"
     anchors:
@@ -898,7 +898,7 @@ chapters:
         reading: "instructor"
         relation: "把测试时算力看作 LLM-as-a-service 市场中用户按输出 token 付费的博弈，分析提供方与用户如何选择推理预算；支撑 4.5 把“多采样换正确率”与成本、延迟和激励放在一起讨论，提醒 pass@N 曲线不是免费午餐。本章 Lab 只测准确率-N 曲线，不建模定价博弈。"
         verified_at: "2026-12-25"
-        verified_by: "卷 4 责任人（B11 由主笔执行）"
+        verified_by: "卷 4 责任人"
       - bibkey: "zuo2026adaptive"
         title: "Adaptive Test-Time Compute Allocation with Evolving In-Context Demonstrations"
         authors: "Bowen Zuo, Dongruo Zhou, Yinglun Zhu"
@@ -912,7 +912,7 @@ chapters:
         reading: "extension"
         relation: "提出联合调整“在哪里花算力”和“如何生成”的测试时分配框架，并用演化中的上下文示例改进采样；支撑 4.5 对固定 N 的 best-of-N 与自适应预算的对照。本章 Lab 使用固定 N 网格与固定采样分布，不复现其自适应策略。"
         verified_at: "2026-12-25"
-        verified_by: "卷 4 责任人（B11 由主笔执行）"
+        verified_by: "卷 4 责任人"
   "4.6":
     chapter_class: "B"
     anchors:
@@ -929,7 +929,7 @@ chapters:
         reading: "instructor"
         relation: "提出可验证是否发生 hacking 的环境构造，试图把“代理分数高但真实目标未达成”的判定规模化；支撑 4.6 的 hacking 判据、回归集与监控指标设计。本章 Lab 用合成行为表复现同一判据，不复现其大规模环境。"
         verified_at: "2026-12-25"
-        verified_by: "卷 4 责任人（B11 由主笔执行）"
+        verified_by: "卷 4 责任人"
       - bibkey: "khalifa2026countdown"
         title: "Countdown-Code: A Testbed for Studying The Emergence and Generalization of Reward Hacking in RLVR"
         authors: "Muhammad Khalifa, Zohaib Khan, Omer Tafveez, Hao Peng, Lu Wang"
@@ -943,7 +943,7 @@ chapters:
         reading: "extension"
         relation: "构造一个最小 RLVR 环境，让模型既能真正解题也能利用评测漏洞，用于观察 hacking 的出现与泛化；支撑 4.6 对代理奖励与真实正确性双指标监控、以及失败复盘的讨论。本章 Lab 的行为空间更小，只验证指标背离。"
         verified_at: "2026-12-25"
-        verified_by: "卷 4 责任人（B11 由主笔执行）"
+        verified_by: "卷 4 责任人"
   "4.7":
     chapter_class: "B"
     anchors:
@@ -960,7 +960,7 @@ chapters:
         reading: "instructor"
         relation: "比较全参后训练与 LoRA 在指令跟随、偏好对齐和 RLVR 中的差异，提出混合式低秩适配以连接两者；支撑 4.7 关于“PEFT 不是全参替代品”的取舍讨论。本章 Lab 只验证 LoRA 注入、合并等价与秩扫描，不复现其 RLVR 训练。"
         verified_at: "2026-12-25"
-        verified_by: "卷 4 责任人（B11 由主笔执行）"
+        verified_by: "卷 4 责任人"
       - bibkey: "zhang2026geora"
         title: "GeoRA: Geometry-Aware Low-Rank Adaptation for RLVR"
         authors: "Jiaying Zhang, Lei Shi, Jiguo Li, Jun Xu, Jiuchong Gao, Jinghua Hao, Renqing He"
@@ -974,7 +974,7 @@ chapters:
         reading: "extension"
         relation: "指出 RLVR 的优化动力学与 SFT 不同、低秩适配需保持预训练几何结构，并提出几何感知的 LoRA 变体；支撑 4.7 对“低秩子空间假设是否总成立”的边界讨论，也为 4.6 的 RL 稳定性提供连接。"
         verified_at: "2026-12-25"
-        verified_by: "卷 4 责任人（B11 由主笔执行）"
+        verified_by: "卷 4 责任人"
   "4.8":
     chapter_class: "B"
     anchors:
@@ -991,7 +991,7 @@ chapters:
         reading: "instructor"
         relation: "把多任务模型合并中的参数冲突转化为偏好优化信号，用冲突驱动的方式学习合并，而不是只做静态系数平均；支撑 4.8 对任务向量冲突、干扰与合并评测协议的讨论。本章 Lab 用线性任务向量演示干扰，不实现偏好优化合并。"
         verified_at: "2026-12-25"
-        verified_by: "卷 4 责任人（B11 由主笔执行）"
+        verified_by: "卷 4 责任人"
       - bibkey: "ba2026synthselect"
         title: "Training-Aware Target Coverage for Synthetic Data Selection"
         authors: "Yang Ba, Michelle V. Mancenido, Rong Pan"
@@ -1005,7 +1005,7 @@ chapters:
         reading: "extension"
         relation: "指出合成数据不是越多越好，样例价值取决于它是否补足目标任务覆盖且错误不抵消收益，并给出训练感知的选择理论；支撑 4.8 对拒绝采样过滤、样本选择与递归坍缩的讨论。本章 Lab 只比较过滤前后正确率与多样性。"
         verified_at: "2026-12-25"
-        verified_by: "卷 4 责任人（B11 由主笔执行）"
+        verified_by: "卷 4 责任人"
   "5.2":
     chapter_class: "B"
     anchors:
@@ -1022,7 +1022,7 @@ chapters:
         reading: "instructor"
         relation: "指出投机解码本身仍受串行草稿生成限制，提出对草稿过程再做投机以缩短生成延迟；支撑 5.2 对接受率与端到端加速比差异的讨论。本章 Lab 只模拟单层草稿-验证循环并扣除草稿成本，不复现其嵌套调度。"
         verified_at: "2026-12-25"
-        verified_by: "卷 5 责任人（B12 由主笔执行）"
+        verified_by: "卷 5 责任人"
       - bibkey: "xia2026relaxedspec"
         title: "A Practical Investigation of Training-free Relaxed Speculative Decoding"
         authors: "Guoxuan Xia, Luka Ribar, Paul Balanca"
@@ -1036,7 +1036,7 @@ chapters:
         reading: "extension"
         relation: "系统比较放宽标准投机解码无损约束后的训练-free 变体，讨论接受率、吞吐与输出分布偏移的权衡；支撑 5.2 对“拒绝采样保分布”的边界与工程提速取舍。本章 Lab 的验证步骤严格遵守拒绝采样保分布。"
         verified_at: "2026-12-25"
-        verified_by: "卷 5 责任人（B12 由主笔执行）"
+        verified_by: "卷 5 责任人"
   "5.3":
     chapter_class: "B"
     anchors:
@@ -1053,7 +1053,7 @@ chapters:
         reading: "instructor"
         relation: "观点论文指出 vLLM/SGLang 等系统的调度核心仍大量沿用经典启发式，主张把路由、批处理与资源分配建成可分析的数学优化问题；支撑 5.3 从离散事件模拟器理解静态/连续批处理与排队行为的教学路线。本章 Lab 不求解其优化模型。"
         verified_at: "2026-12-25"
-        verified_by: "卷 5 责任人（B12 由主笔执行）"
+        verified_by: "卷 5 责任人"
       - bibkey: "masood2026rapidserve"
         title: "RAPID-Serve: Resource-efficient and Accelerated P/D Intra-GPU Disaggregation"
         authors: "Amna Masood, Pratishtha Gaur, Nuwan Jayasena"
@@ -1067,7 +1067,7 @@ chapters:
         reading: "extension"
         relation: "比较 hybrid batching 与 P/D 分离的延迟-吞吐取舍，提出 GPU 内资源高效的 prefill/decode 分离方案；支撑 5.3 对 PD 分离动机与 chunked prefill 权衡的讨论。本章 Lab 只做离散事件级调度，不实现 GPU 内分离执行。"
         verified_at: "2026-12-25"
-        verified_by: "卷 5 责任人（B12 由主笔执行）"
+        verified_by: "卷 5 责任人"
   "5.4":
     chapter_class: "B"
     anchors:
@@ -1084,7 +1084,7 @@ chapters:
         reading: "instructor"
         relation: "针对分布式推理算法缺少标准化、可复现实验平台的问题，提出离散事件仿真框架以建模异构设备与网络；支撑 5.4 用解析估算与模拟器比较 TP/PP/副本策略，而不依赖多机 GPU 实测。本章 Lab 采用简化的单机计算器。"
         verified_at: "2026-12-25"
-        verified_by: "卷 5 责任人（B12 由主笔执行）"
+        verified_by: "卷 5 责任人"
       - bibkey: "zhang2026basiskv"
         title: "BasisKV: Value Latents for Communication and Key Routing"
         authors: "Lixun Zhang, Zishan Shao, Kangning Cui, Yu Liang, Fan Yang, Yiran Chen"
@@ -1098,7 +1098,7 @@ chapters:
         reading: "extension"
         relation: "把低秩 KV 压缩与分布式推理中的通信、key routing 联合考虑，指出只在单机优化缓存会忽略跨节点传输；支撑 5.4 对 KV 传输量与 TP 通信账的讨论。本章 Lab 只估算传输量级，不复现其路由算法。"
         verified_at: "2026-12-25"
-        verified_by: "卷 5 责任人（B12 由主笔执行）"
+        verified_by: "卷 5 责任人"
   "5.5":
     chapter_class: "B"
     anchors:
@@ -1115,7 +1115,7 @@ chapters:
         reading: "instructor"
         relation: "系统综述服务系统的 KV cache 基础设施（放置、复用、压缩与调度），把内存成本与延迟/吞吐目标联系起来；支撑 5.5 的容量规划、成本模型与监控指标口径。本章 Lab 只实现单位成本与副本数估算，不评测具体引擎。"
         verified_at: "2026-12-25"
-        verified_by: "卷 5 责任人（B12 由主笔执行）"
+        verified_by: "卷 5 责任人"
       - bibkey: "hua2026evoserve"
         title: "EvoServe: Evolving LLM Inference Serving Systems through Recursive Self-Improvement"
         authors: "Daili Hua, Guoqing Jiang, Liwei Chen, Zhiheng Qin, Xuanping Li, Wentao Zhang"
@@ -1129,7 +1129,7 @@ chapters:
         reading: "extension"
         relation: "讨论固定算力预算下持续重估瓶颈并自动化演化服务配置，提醒吞吐优化可能以时延或生成质量为代价；支撑 5.5 的灰度、压测、回滚阈值与成本-性能联合监控。本章 Lab 的压测模板不自动调参。"
         verified_at: "2026-12-25"
-        verified_by: "卷 5 责任人（B12 由主笔执行）"
+        verified_by: "卷 5 责任人"
   "5.6":
     chapter_class: "B"
     anchors:
@@ -1146,7 +1146,7 @@ chapters:
         reading: "instructor"
         relation: "指出端侧 LLM 推理不仅受延迟约束，能耗与热约束同样关键，而“更快”不必然等于更优；支撑 5.6 把功耗/热纳入端侧选型清单，而非只看 tokens/s。本章 Lab 在 CPU 上测时延与内存，不测真实能耗。"
         verified_at: "2026-12-25"
-        verified_by: "卷 5 责任人（B12 由主笔执行）"
+        verified_by: "卷 5 责任人"
       - bibkey: "liu2026leanstream"
         title: "LeanStream: A Speculate-and-Refine Streaming Framework for Efficient on-Device LLM Inference"
         authors: "Renyuan Liu, Yuyang Leng, Kaiyan Liu, Yuzhou Zhong, Shaohan Hu, Chun-Fu Chen, Peijun Zhao, Heechul Yun, Shuochao Yao"
@@ -1160,7 +1160,7 @@ chapters:
         reading: "extension"
         relation: "针对移动/嵌入式设备权重远大于可用 DRAM 的问题，结合推测与精炼流式执行；支撑 5.6 对端侧内存瓶颈、权重分层与弱网/低内存回退的讨论。本章 Lab 使用合成小模型回退，不进行外部权重下载。"
         verified_at: "2026-12-25"
-        verified_by: "卷 5 责任人（B12 由主笔执行）"
+        verified_by: "卷 5 责任人"
   "6.1":
     chapter_class: "B"
     anchors:
@@ -1177,7 +1177,7 @@ chapters:
         reading: "instructor"
         relation: "关注 agentic 工作负载中反复调用导致的 prompt 过长与前缀 prefill 成本，研究用跨家族小草稿模型做免训练的长上下文压缩；支撑 6.1 对长度预算、上下文压缩与 prefill 代价的讨论。本章 Lab 只做字符预算裁剪与命题保留率，不实现注意力级压缩。"
         verified_at: "2026-12-25"
-        verified_by: "卷 6 责任人（B13 由主笔执行）"
+        verified_by: "卷 6 责任人"
       - bibkey: "tungsununtham2026effcomp"
         title: "EffComp: Efficient Prompt Compression via Hybrid Reinforcement & Supervised Learning"
         authors: "Romtham Tungsununtham, Piyawat Lertvittayakumjorn, Atiwong Suchato, Peerapon Vateekul"
@@ -1191,7 +1191,7 @@ chapters:
         reading: "extension"
         relation: "用强化学习与监督学习结合训练提示压缩器，强调在提高压缩率的同时控制信息损失；呼应 6.1 的“只按字符数压缩不够，要评估命题保留”的论点。本章 Lab 的压缩为规则去重/截断，不训练压缩模型。"
         verified_at: "2026-12-25"
-        verified_by: "卷 6 责任人（B13 由主笔执行）"
+        verified_by: "卷 6 责任人"
   "6.2":
     chapter_class: "B"
     anchors:
@@ -1208,7 +1208,7 @@ chapters:
         reading: "instructor"
         relation: "在僧伽罗语三个数据集上比较 BM25、稠密检索与混合检索，报告稠密模型带来的大幅提升及混合策略的差异；支撑 6.2 对稀疏/稠密互补性与低资源语言外推边界的讨论。本章 Lab 的混合更优来自合成主题簇，不代表真实语言结论。"
         verified_at: "2026-12-25"
-        verified_by: "卷 6 责任人（B13 由主笔执行）"
+        verified_by: "卷 6 责任人"
       - bibkey: "gunjal2026hybridscheme"
         title: "Hybrid Retrieval for Government Scheme Search in English and Marathi"
         authors: "Aishwarya Gunjal, Kanchan Khemnar, Pawan Poojary, Pranav Kulkarni, Raviraj Joshi, Manish Khodaskar"
@@ -1222,7 +1222,7 @@ chapters:
         reading: "extension"
         relation: "面向英-马拉地双语政府政策检索，处理口语化需求与正式行政描述之间的词面/语义鸿沟，展示混合检索在真实检索服务中的工程形态；支撑 6.2 的 RRF 融合与查询侧改写动机。本章 Lab 不处理跨语言。"
         verified_at: "2026-12-25"
-        verified_by: "卷 6 责任人（B13 由主笔执行）"
+        verified_by: "卷 6 责任人"
   "6.3":
     chapter_class: "B"
     anchors:
@@ -1239,7 +1239,7 @@ chapters:
         reading: "instructor"
         relation: "对 GPU 上的图向量检索做分类与实证，指出距离计算和 CPU-GPU 数据传输是主要瓶颈；支撑 6.3 的召回-延迟-内存三元权衡及 HNSW-lite 的图导航机制。本章 Lab 全部在 CPU 上运行，不复现 GPU 优化。"
         verified_at: "2026-12-25"
-        verified_by: "卷 6 责任人（B13 由主笔执行）"
+        verified_by: "卷 6 责任人"
       - bibkey: "dabod2026rerankgate"
         title: "When Reranking Hurts: Uncertainty-Based Gating for Few-Shot Reranking"
         authors: "Orian Dabod, Amir DN Cohen, Gabriel Stanovsky"
@@ -1253,7 +1253,7 @@ chapters:
         reading: "extension"
         relation: "挑战“重排总是有益”的假设，指出昂贵重排在低置信时可能反而降低效果，并提出基于不确定性的门控；支撑 6.3 重排消融与“先召回 top-k 再精排”的适用边界。本章 Lab 的规则重排只演示 top-1 提升条件。"
         verified_at: "2026-12-25"
-        verified_by: "卷 6 责任人（B13 由主笔执行）"
+        verified_by: "卷 6 责任人"
   "6.4":
     chapter_class: "B"
     anchors:
@@ -1270,7 +1270,7 @@ chapters:
         reading: "instructor"
         relation: "主张 RAG 评测不能只看最终答案，应评估每条检索证据在推理中的作用与位置敏感性；支撑 6.4 以命题级忠实度/覆盖度/引用对齐拆解“检索好但答案差”的失败模式。本章 Lab 采用关键词支撑代理判定，不等价于其完整协议。"
         verified_at: "2026-12-25"
-        verified_by: "卷 6 责任人（B13 由主笔执行）"
+        verified_by: "卷 6 责任人"
       - bibkey: "leung2026citationverify"
         title: "Do You Need a Frontier Model as a Citation Verifier? Benchmarking Rubric LLMs for Deep-Research Source Attribution"
         authors: "Ethan Leung, Elias Lumer, Corey Feld, Austin Huber, Vamse Kumar Subbiah, Kevin Paul"
@@ -1284,7 +1284,7 @@ chapters:
         reading: "extension"
         relation: "基准测试用 LLM 作为引用验证/评分器（judge）所需的能力，提醒 judge 本身可能有偏差；支撑 6.4 的引用对齐率与“不要靠目测评估引用”的方法论。本章 Lab 用确定性规则校验，不调用 LLM judge。"
         verified_at: "2026-12-25"
-        verified_by: "卷 6 责任人（B13 由主笔执行）"
+        verified_by: "卷 6 责任人"
   "6.5":
     chapter_class: "B"
     anchors:
@@ -1301,7 +1301,7 @@ chapters:
         reading: "instructor"
         relation: "把复杂 LLM Agent 系统拆成模块并以类似搭积木的方式做架构搜索；支撑 6.5 把工具注册表、状态机、预算与日志分离的模块化 harness 设计。本章 Lab 不实现自动架构搜索。"
         verified_at: "2026-12-25"
-        verified_by: "卷 6 责任人（B13 由主笔执行）"
+        verified_by: "卷 6 责任人"
       - bibkey: "he2026mcpaudit"
         title: "Hybrid Analysis for Secure MCP Tool Use in LLM Agents"
         authors: "Ping He, Yuexiang Xie, Yaliang Li, Shouling Ji"
@@ -1315,7 +1315,7 @@ chapters:
         reading: "extension"
         relation: "针对 MCP 工具生态提出结合静态/动态分析的生命周期安全检查；支撑 6.5 对 MCP 作为工程约定、以及工具 schema/权限/副作用必须在 harness 层校验的讨论。本章 Lab 不涉及 MCP 协议实现。"
         verified_at: "2026-12-25"
-        verified_by: "卷 6 责任人（B13 由主笔执行）"
+        verified_by: "卷 6 责任人"
   "6.6":
     chapter_class: "B"
     anchors:
@@ -1332,7 +1332,7 @@ chapters:
         reading: "instructor"
         relation: "用可执行契约审计工具型 Agent 环境，检查环境的奖励、约束与说明是否一致；支撑 6.6 的评测 harness 必须确定性、可回放、奖励与任务对齐。本章 Lab 的 ToyEnv 是自建确定性网格，不依赖其审计语料。"
         verified_at: "2026-12-25"
-        verified_by: "卷 6 责任人（B13 由主笔执行）"
+        verified_by: "卷 6 责任人"
       - bibkey: "patel2026leaderboards"
         title: "Beyond Static Leaderboards: Predictive Validity for the Evaluation of LLM Agents"
         authors: "Dhaval C. Patel, Kaoutar El Maghraoui, Shuxin Lin, Yusheng Li, Tianjun Feng, Chun-Yi Tsai, Yihan Sun, Wei Alexander Xin"
@@ -1346,7 +1346,7 @@ chapters:
         reading: "extension"
         relation: "质疑静态排行榜的预测效度，提出用多维度部署相关指标看 Agent 评测；支撑 6.6 同时报告成功率、步数、调用数与成本-效果曲线，而非单一分数。本章 Lab 只做 toy 指标示范。"
         verified_at: "2026-12-25"
-        verified_by: "卷 6 责任人（B13 由主笔执行）"
+        verified_by: "卷 6 责任人"
   "6.7":
     chapter_class: "B"
     anchors:
@@ -1363,7 +1363,7 @@ chapters:
         reading: "instructor"
         relation: "构建覆盖论文评审、简历筛选、代码评审等真实场景的长上下文提示注入基准，说明上下文越长间接注入越难防；支撑 6.7 的直接/间接注入分类与“攻击集要按场景标注”的 Lab 设计。本章 Lab 为模板化合成载荷，不是该基准复现。"
         verified_at: "2026-12-25"
-        verified_by: "卷 6 责任人（B13 由主笔执行）"
+        verified_by: "卷 6 责任人"
       - bibkey: "kurakin2026agentswarm"
         title: "Scaling Adaptive Prompt Injection Attacks with Agent Swarms"
         authors: "Alexey Kurakin, Vishal Karande, Alex Bie, Chongyang Shi, Shuang Song, Saeed Mahloujifar, Abdullatif Köksal, Jamie Hayes, Juliette Pluto, Yinghao Sun, Kamalika Chaudhuri"
@@ -1377,7 +1377,7 @@ chapters:
         reading: "extension"
         relation: "用自适应攻击智能体群扩展提示注入攻击，说明静态载荷与简单防御会被自适应绕过；支撑 6.7 的护栏回归测试与纵深防御而非单层过滤。本章 Lab 的攻击集是静态模板，未做自适应红队。"
         verified_at: "2026-12-25"
-        verified_by: "卷 6 责任人（B13 由主笔执行）"
+        verified_by: "卷 6 责任人"
   "7.3":
     chapter_class: "B"
     anchors:
@@ -1394,7 +1394,7 @@ chapters:
         reading: "instructor"
         relation: "指出把扩散模型的无分类器引导直接搬到 flow matching 会破坏训练时的耦合分布，提出专门的耦合引导；支撑 7.3 对 CFG 的讨论：本章 cfg_combine 是扩散式公式，在 FM 速度场上直接套用只是教学近似，不能声称是理论最优引导。Lab 的 w=3 变尖只作现象演示。"
         verified_at: "2026-12-25"
-        verified_by: "卷 7 责任人（B14 由主笔执行）"
+        verified_by: "卷 7 责任人"
       - bibkey: "su2025flowkl"
         title: "On Flow Matching KL Divergence"
         authors: "Maojiang Su, Jerry Yao-Chieh Hu, Sophia Pi, Han Liu"
@@ -1408,7 +1408,7 @@ chapters:
         reading: "extension"
         relation: "在 L2 flow matching 损失 ≤ ε² 时给出 KL 散度上界 A1ε+A2ε²，说明 FM 的统计效率与扩散在 TV 距离下可比；呼应 7.3 把 FM 损失下降与分布逼近联系起来的推导，但提醒实验室的 toy 损失下降不等于高维样本质量。"
         verified_at: "2026-12-25"
-        verified_by: "卷 7 责任人（B14 由主笔执行）"
+        verified_by: "卷 7 责任人"
   "7.4":
     chapter_class: "B"
     anchors:
@@ -1425,7 +1425,7 @@ chapters:
         reading: "instructor"
         relation: "在 DMD 分布匹配蒸馏框架下系统复盘少步蒸馏的训练配方（数据配比、教师引导、任务混合），训练 Qwen-Image-Flash；支撑 7.4 关于少步采样与蒸馏的讨论：步数-质量曲线受数据、教师与任务共同影响，不能只归因于步数。本章 Lab 只扫 2/4/8/16 步，不训练蒸馏学生。"
         verified_at: "2026-12-25"
-        verified_by: "卷 7 责任人（B14 由主笔执行）"
+        verified_by: "卷 7 责任人"
       - bibkey: "wen2026fourstep"
         title: "Four-Step Text-Bearing Image Generation via Distillation with Local Response Regularization and Teacher-Guided Training"
         authors: "Kairui Wen, Sheng Ye, Yong-Jin Liu"
@@ -1439,7 +1439,7 @@ chapters:
         reading: "extension"
         relation: "用局部响应正则与教师引导的文本训练做四步蒸馏，报告单图 1.742s vs 教师 5.818s（3.34×）及 GenEval、CVTG-2K 指标；支撑 7.4 对蒸馏加速与评测口径的讨论。其具体分数只属于该论文设置，不外推到本章 toy 步数曲线。"
         verified_at: "2026-12-25"
-        verified_by: "卷 7 责任人（B14 由主笔执行）"
+        verified_by: "卷 7 责任人"
   "7.5":
     chapter_class: "B"
     anchors:
@@ -1456,7 +1456,7 @@ chapters:
         reading: "instructor"
         relation: "提出纯 Transformer 的因果音频 tokenizer CAT 及 1.6B 参数的 MOSS-Audio-Tokenizer，在语音/音效/音乐上做高保真离散音频重建，并用于纯自回归 TTS 与 ASR；支撑 7.5 对音频 codec 与语言模型 token 接口的讨论。本章不实现 codec，只做 log-mel 与 CTC 解码。"
         verified_at: "2026-12-25"
-        verified_by: "卷 7 责任人（B14 由主笔执行）"
+        verified_by: "卷 7 责任人"
       - bibkey: "eom2026siamctc"
         title: "SiamCTC: Learning Speech Representations through Monotonic Temporal Alignment"
         authors: "SooHwan Eom, Mark Hasegawa-Johnson, Chang D. Yoo"
@@ -1470,7 +1470,7 @@ chapters:
         reading: "extension"
         relation: "把孪生网络与 CTC 结合，用单调对齐放松帧级对应约束以增强语速鲁棒性；支撑 7.5 对 CTC 对齐假设的说明：blank 与折叠让同一内容的不同时长实现可由单调路径对齐，但仍是条件独立假设。"
         verified_at: "2026-12-25"
-        verified_by: "卷 7 责任人（B14 由主笔执行）"
+        verified_by: "卷 7 责任人"
   "7.6":
     chapter_class: "B"
     anchors:
@@ -1487,7 +1487,7 @@ chapters:
         reading: "instructor"
         relation: "把知识幻觉纳入多模态幻觉评测，覆盖实体、属性、关系、知识四维，用共享图像的正反成对问题构造 1,800 条样本并评测 14 个 MLLM，发现知识维度最难且负向问题普遍退化；支撑 7.6 的样本 schema 与分层判分：本章的合成 12 条样本只演示类别分层，不引用也不复现其数值。"
         verified_at: "2026-12-25"
-        verified_by: "卷 7 责任人（B14 由主笔执行）"
+        verified_by: "卷 7 责任人"
       - bibkey: "lu2026vtkbench"
         title: "VTK-Bench: A Diagnostic Benchmark for Distinguishing Language Priors and Text Modal Bias in Visual Language Models"
         authors: "Yao Lu, Yuhang Zheng, Yaxin Gao, Zhe Tang, Zhaowei Zhu, Jiaheng Wei, Yunhao Wang, Shanqing Yu, Qi Xuan"
@@ -1501,7 +1501,7 @@ chapters:
         reading: "extension"
         relation: "构造视觉/文本/先验知识三源互斥答案，区分文本模态偏置与语言先验两类幻觉成因；支撑 7.6 的“现象分类不等于根因诊断”论点，也提示安全评测中误导性文本输入本身是风险面。本章不评估具体模型。"
         verified_at: "2026-12-25"
-        verified_by: "卷 7 责任人（B14 由主笔执行）"
+        verified_by: "卷 7 责任人"
   "7.1":
     chapter_class: "B"
     anchors:
@@ -1518,7 +1518,7 @@ chapters:
         reading: "instructor"
         relation: "把 ViT 从 patch tokenization 到分类的推理管线做成交互式可视化，含 patch 级注意力叠加与 vision-adapted Logit Lens；支撑 7.1 对 patch 表征与可解释性的教学说明。本章 Lab 的 16×16 四类几何图只验证 SmallViT 与对比损失机制，不实现其可视化系统。"
         verified_at: "2026-12-25"
-        verified_by: "卷 7 责任人（B14 由主笔执行）"
+        verified_by: "卷 7 责任人"
       - bibkey: "alam2026spatialblindspot"
         title: "The Spatial Blindspot of Vision-Language Models"
         authors: "Nahid Alam, Leema Krishna Murali, Siddhant Bharadwaj, Patrick Liu, Timothy Chung, Drishti Sharma, Akshata A, Kranthi Kiran, Wesley Tam, Bala Krishna S Vegesna"
@@ -1532,7 +1532,7 @@ chapters:
         reading: "extension"
         relation: "指出 CLIP 式图像编码器把图像拉平成 1D patch 序列会丢失 2D 空间结构，比较不同训练目标与 2D 位置编码对空间推理的影响；支撑 7.1 对位置嵌入与“分类准确不等于空间理解”的边界说明。"
         verified_at: "2026-12-25"
-        verified_by: "卷 7 责任人（B14 由主笔执行）"
+        verified_by: "卷 7 责任人"
   "7.2":
     chapter_class: "B"
     anchors:
@@ -1549,7 +1549,7 @@ chapters:
         reading: "instructor"
         relation: "用因果追踪发现 VLM 中高度因果的视觉 token 常位于目标区域之外，且强多模态表现不必然意味着空间局部的因果表征；支撑 7.2 对视觉编码器与语言解码器之间 token 传递的讨论，并提醒“连接器传过去 64 个 token”不等于模型真正按位置使用了它们。"
         verified_at: "2026-12-25"
-        verified_by: "卷 7 责任人（B14 由主笔执行）"
+        verified_by: "卷 7 责任人"
       - bibkey: "kim2026integral"
         title: "Let Vision-Language Models Generate Images through Their Representations"
         authors: "JB Kim, Byungwoo Jeon, Kyungmin Lee, Hyeonmo Kang, Cheonbok Park, Shinyoung Joo, Jinwoo Shin, Jeonghoon Kim"
@@ -1563,7 +1563,7 @@ chapters:
         reading: "extension"
         relation: "提出 Integral，用 Abstraction Fusion 聚合冻结视觉编码器的层级表示、Block-wise MoT 在块边界接入生成流，构建理解与生成共享的视觉表征空间；支撑 7.2 关于投影/连接器设计取舍的讨论：统一理解与生成的关键之一是表示空间是否共享。本章只比较 Linear/MLP/Q-Former 的 token 数与参数量。"
         verified_at: "2026-12-25"
-        verified_by: "卷 7 责任人（B14 由主笔执行）"
+        verified_by: "卷 7 责任人"
   "0.2":
     chapter_class: "B"
     anchors:
@@ -1580,7 +1580,7 @@ chapters:
         reading: "instructor"
         relation: "研究由归一化重要性权重构造的 KL 估计量，给出期望最多超出目标-提议 KL 达 log 2 的有限样本界，并用于测试时对齐的 Soft Best-of-N 策略散度证书；支撑 0.2 把 KL 作为可估计量而非仅公式的教学边界：本章 Lab 的 3 维手算与经验 KL 只验证定义和方向，不涉及重要性采样估计。"
         verified_at: "2026-12-25"
-        verified_by: "卷 0 责任人（B15 由主笔执行）"
+        verified_by: "卷 0 责任人"
       - bibkey: "shinnick2026beyondppl"
         title: "Lasting Effects of Abstract Pretraining Beyond Perplexity"
         authors: "Zachary Shinnick, Hemanth Saratchandran, Damien Teney, Anton van den Hengel"
@@ -1594,7 +1594,7 @@ chapters:
         reading: "extension"
         relation: "发现少量抽象栈操作预训练可在困惑度相近的情况下提升多跳推理 3.9 F1，说明 PPL 不是能力的充分统计量；支撑 0.2 对“困惑度是损失的指数变换而非独立指标”的强调：PPL 衡量下一 token 预测，不能单独证明推理能力。"
         verified_at: "2026-12-25"
-        verified_by: "卷 0 责任人（B15 由主笔执行）"
+        verified_by: "卷 0 责任人"
   "0.3":
     chapter_class: "B"
     anchors:
@@ -1611,7 +1611,7 @@ chapters:
         reading: "instructor"
         relation: "从动力系统视角分析 AdamW：固定点对应一个带约束与正则的优化问题驻点，但并非都稳定，稳定性敏感依赖曲率、权重衰减与动量，即使一维也可能持续振荡；支撑 0.3 对 AdamW 更新式与超参的解释，并提醒 Lab 中 AdamW 更快只是特定二次函数观测，不是全局收敛保证。"
         verified_at: "2026-12-25"
-        verified_by: "卷 0 责任人（B15 由主笔执行）"
+        verified_by: "卷 0 责任人"
       - bibkey: "chooi2025dpadamw"
         title: "DP-AdamW: Investigating Decoupled Weight Decay and Bias Correction in Private Deep Learning"
         authors: "Jay Chooi, Kevin Cong, Russell Li, Lillian Sun"
@@ -1625,7 +1625,7 @@ chapters:
         reading: "extension"
         relation: "在差分隐私设置下研究 AdamW 的解耦权重衰减与偏差修正，报告 DP-AdamW 相比 DP-SGD/DP-Adam 的分类增益且二阶矩偏差修正反而降精度；支撑 0.3 把权重衰减与自适应项分开讨论，但隐私噪声下的结论不能直接迁移到普通训练。"
         verified_at: "2026-12-25"
-        verified_by: "卷 0 责任人（B15 由主笔执行）"
+        verified_by: "卷 0 责任人"
   "0.4":
     chapter_class: "B"
     anchors:
@@ -1642,7 +1642,7 @@ chapters:
         reading: "instructor"
         relation: "在高维线性回归框架下区分乘性与加性量化的 scaling 行为：都引入加性误差并降低有效数据量，但加性量化还缩小有效模型规模；支撑 0.4 对“低精度不是无损压缩”的说明，量化误差会改变有效容量。本章 Lab 只统计字节数与稳定 softmax，不模拟量化训练。"
         verified_at: "2026-12-25"
-        verified_by: "卷 0 责任人（B15 由主笔执行）"
+        verified_by: "卷 0 责任人"
       - bibkey: "tang2025quantconv"
         title: "A Convergence Analysis of Adaptive Optimizers under Floating-point Quantization"
         authors: "Xuan Tang, Jichu Li, Difan Zou"
@@ -1656,7 +1656,7 @@ chapters:
         reading: "extension"
         relation: "分析 Adam、Muon 在梯度/权重/优化器状态浮点量化下的收敛，指出尾数位只需随迭代数对数增长即可接近全精度速率，且 Adam 对权重与二阶矩量化敏感；支撑 0.4 精度-稳定性小节，解释为何低精度训练可行但不能随意截断二阶矩。"
         verified_at: "2026-12-25"
-        verified_by: "卷 0 责任人（B15 由主笔执行）"
+        verified_by: "卷 0 责任人"
   "0.5":
     chapter_class: "B"
     anchors:
@@ -1673,7 +1673,7 @@ chapters:
         reading: "instructor"
         relation: "提出局部不一致性作为可无标签计算的泛化差距度量（联系 Fisher 信息与 loss Hessian），并据此做 Inconsistency-Aware Minimization；支撑 0.5 的泛化与正则讨论：训练/测试差距可由模型局部稳定性近似观测，但本章 Lab 仍用独立测试集与学习曲线。"
         verified_at: "2026-12-25"
-        verified_by: "卷 0 责任人（B15 由主笔执行）"
+        verified_by: "卷 0 责任人"
       - bibkey: "lovig2026decoupled"
         title: "Decoupled Descent: Exact Test Error Tracking Via Approximate Message Passing"
         authors: "Max Lovig"
@@ -1687,7 +1687,7 @@ chapters:
         reading: "extension"
         relation: "提出 decoupled descent 使训练误差在高斯混合模型设定下渐近跟踪测试误差，试图以零成本验证提升数据利用率；支撑 0.5 “训练损失不是测试误差代理”的论点，同时提醒其结论依赖特定分布假设，不能替代一般数据上的验证集。"
         verified_at: "2026-12-25"
-        verified_by: "卷 0 责任人（B15 由主笔执行）"
+        verified_by: "卷 0 责任人"
   "0.6":
     chapter_class: "B"
     anchors:
@@ -1704,7 +1704,7 @@ chapters:
         reading: "instructor"
         relation: "在统一向量化反馈框架下比较反向传播与合成梯度，给出后者梯度估计均方误差更低的样本效率条件与构造例子；支撑 0.6 对反向传播链式法则与“autograd 是默认但非唯一信用分配”的讨论。本章 Lab 仍严格实现并校验标准反向传播。"
         verified_at: "2026-12-25"
-        verified_by: "卷 0 责任人（B15 由主笔执行）"
+        verified_by: "卷 0 责任人"
       - bibkey: "mahapatra2026gradient"
         title: "Gradient Under Microscope: Benchmarking Resource Utilization of Memory-Efficient Gradient Computation Methods"
         authors: "Sarthak Mahapatra, Zihan Zhou, Khatoon Khedri, Mehdi Hosseinzadeh, Reza Rawassizadeh"
@@ -1718,7 +1718,7 @@ chapters:
         reading: "extension"
         relation: "基准比较 SGD/Adam/Adagrad/Adadelta/CG 与梯度检查点、梯度累积在 ViT、ModernBERT、Llama 3.1 1B、NanoVLM 上的内存与时间；支撑 0.6 对“反向传播需要保存前向激活”的资源代价说明：检查点以重算换显存、梯度累积不额外占显存但改变有效批。"
         verified_at: "2026-12-25"
-        verified_by: "卷 0 责任人（B15 由主笔执行）"
+        verified_by: "卷 0 责任人"
   "8.2":
     chapter_class: "B"
     anchors:
@@ -1735,7 +1735,7 @@ chapters:
         reading: "instructor"
         relation: "模拟比较文本分类评测的区间方法，发现 Wald 与基本百分位 bootstrap 覆盖不足，Wilson/Clopper-Pearson 与伪计数正则 bootstrap 更可靠，并讨论嵌套样本的有效 N 与层次 bootstrap；直接支撑 8.2 选择 Wilson 区间、审慎使用 bootstrap 与报告设计阶段样本量，Lab 的 8/13 章只覆盖 i.i.d. 二项比例。"
         verified_at: "2026-12-25"
-        verified_by: "卷 8 责任人（B16 由主笔执行）"
+        verified_by: "卷 8 责任人"
       - bibkey: "perezgonzalez2026severity"
         title: "Severity, Tests, Confidence Intervals, and Power Intervals"
         authors: "Jose D. Perezgonzalez"
@@ -1749,7 +1749,7 @@ chapters:
         reading: "extension"
         relation: "把 Mayo 的严重检验框架与置信区间、功效区间整合，主张区间既能排除区间外的假设也能支持区间内的主张；作为 8.2 “区间不是装饰、检验要说明能排除什么”的选读延伸，不影响 Lab 计算。"
         verified_at: "2026-12-25"
-        verified_by: "卷 8 责任人（B16 由主笔执行）"
+        verified_by: "卷 8 责任人"
   "8.3":
     chapter_class: "B"
     anchors:
@@ -1766,7 +1766,7 @@ chapters:
         reading: "instructor"
         relation: "在临床有序评分上基准三类多模态 LLM 评审，发现评分系统性向量表中部压缩（低端高估、高端低估），少样本示例或删除临床术语都无法消除；支撑 8.3 把 judge 偏差当作需审计的稳定效应，与 Lab 的位置偏差翻转率同类，但属于不同偏差类型，不能直接互换数字。"
         verified_at: "2026-12-25"
-        verified_by: "卷 8 责任人（B16 由主笔执行）"
+        verified_by: "卷 8 责任人"
       - bibkey: "sargent2026pprank"
         title: "Prediction-Powered LLM Ranking with Adaptively Collected Human Feedback"
         authors: "Gabriel Sargent, Will Wei Sun, Zhengwu Zhang, Yufeng Liu"
@@ -1780,7 +1780,7 @@ chapters:
         reading: "extension"
         relation: "提出 PP-Rank 把较便宜的 LLM-judge 预测与少量自适应收集的人工反馈结合，并在自适应采样下给出有效区间与排序推断；作为 8.3 成本-效果选型的进阶选读：judge 只能作为校准后的辅助证据，不能替代人工标签。"
         verified_at: "2026-12-25"
-        verified_by: "卷 8 责任人（B16 由主笔执行）"
+        verified_by: "卷 8 责任人"
   "8.4":
     chapter_class: "B"
     anchors:
@@ -1797,7 +1797,7 @@ chapters:
         reading: "instructor"
         relation: "在 Qwen3/Gemma-3/Llama-3 多个规模上用线性探针与 activation patching 研究押韵规划：探针信号随规模增强，但只有 Gemma-3-27B 的换行位置编码具有因果作用，并用两阶段 path patching 定位到 5 个头；直接支撑 8.4 “探针相关≠因果、patching 须说明范围与对照”的结论，也提醒 toy 模型上的单头结论不可外推。"
         verified_at: "2026-12-25"
-        verified_by: "卷 8 责任人（B16 由主笔执行）"
+        verified_by: "卷 8 责任人"
       - bibkey: "jorgensen2026saesteer"
         title: "Steering LLMs? Actually, Sparse Autoencoders can outperform simple baselines"
         authors: "Mikkel Godsk Jørgensen, Lars Kai Hansen"
@@ -1811,7 +1811,7 @@ chapters:
         reading: "extension"
         relation: "重新评估 SAE 在 AxBench 上的 steering 表现，指出配合有监督特征选择与标注流程可接近 LoRA 参考，且高稀疏（低 L0）未必是成功 steering 的关键；为 8.4 的 SAE λ 权衡提供选读证据：本 Lab 只演示重建-稀疏曲线，不宣称特征可解释或可操控。"
         verified_at: "2026-12-25"
-        verified_by: "卷 8 责任人（B16 由主笔执行）"
+        verified_by: "卷 8 责任人"
   "8.5":
     chapter_class: "B"
     anchors:
@@ -1828,7 +1828,7 @@ chapters:
         reading: "instructor"
         relation: "把角色设定引入自动化红队提示生成，报告相对 RainbowPlus 更高的攻击成功率与提示多样性，并做人机协作工作流；支撑 8.5 的攻击变体设计与“单一模板会低估风险、红队需覆盖多样攻击者视角”，本 Lab 的规则改写仅是其极简代理。"
         verified_at: "2026-12-25"
-        verified_by: "卷 8 责任人（B16 由主笔执行）"
+        verified_by: "卷 8 责任人"
       - bibkey: "yuan2026agenticred"
         title: "AgenticRed: Evolving Agentic Systems for Red-Teaming"
         authors: "Jiayi Yuan, Jonathan Nöther, Natasha Jaques, Goran Radanović"
@@ -1842,7 +1842,7 @@ chapters:
         reading: "extension"
         relation: "用进化选择自动设计红队系统，在 HarmBench 上报告高攻击成功率并迁移到专有模型；作为 8.5 自动红队的边界选读：强攻击生成器会改变红队成功率的分母与威胁模型，不能拿不同攻击预算下的 ASR 直接横比。"
         verified_at: "2026-12-25"
-        verified_by: "卷 8 责任人（B16 由主笔执行）"
+        verified_by: "卷 8 责任人"
   "8.6":
     chapter_class: "B"
     anchors:
@@ -1859,7 +1859,7 @@ chapters:
         reading: "extension"
         relation: "提出只需单次前向-反向传播计算模块重要性分数的数据节约型遗忘方法，报告在仅用 13% 数据下保留准确率提升 40%、遗忘类别平均快 88%；对应 8.6 遗忘思路中“重训练近似与参数/模块编辑”的一支，本 Lab 的错误标签微调只是最简对照，不能据此声称达到了近似重训练保证。"
         verified_at: "2026-12-25"
-        verified_by: "卷 8 责任人（B16 由主笔执行）"
+        verified_by: "卷 8 责任人"
       - bibkey: "gaucher2026robustmia"
         title: "A Simple Presentation of Robust Membership Inference Attacks"
         authors: "Renaud Gaucher, Ephraim Linder, Adam Smith, Jonathan Ullman, Lydia Zakynthinou"
@@ -1873,7 +1873,7 @@ chapters:
         reading: "instructor"
         relation: "对均值估计（多元高斯与二元乘积分布）给出鲁棒成员推断攻击的简明表述与文献梳理，说明噪声下仍可推断成员；支撑 8.6 把成员推断 AUC 当作需要报告的攻击性指标，并提醒本 Lab 的“损失阈值 AUC=1.0”只反映小模型对合成模板的过拟合，不是现实隐私风险估计。"
         verified_at: "2026-12-25"
-        verified_by: "卷 8 责任人（B16 由主笔执行）"
+        verified_by: "卷 8 责任人"
   "8.7":
     chapter_class: "B"
     anchors:
@@ -1890,7 +1890,7 @@ chapters:
         reading: "instructor"
         relation: "对同一学生答案的多次解释按蕴含相似度聚类并计算语义熵，在 ASAP-SAS 上发现其与人工评分者分歧相关；支撑 8.7 用聚类后语义熵而非单次输出 token 概率度量不确定性，本 Lab 用字符 bigram Jaccard 代替蕴含判断，阈值敏感性须随结果报告。"
         verified_at: "2026-12-25"
-        verified_by: "卷 8 责任人（B16 由主笔执行）"
+        verified_by: "卷 8 责任人"
       - bibkey: "lin2026fase"
         title: "FASE: Fast Adaptive Semantic Entropy for Code Quality"
         authors: "Shizhe Lin, Ladan Tahvildari"
@@ -1904,7 +1904,7 @@ chapters:
         reading: "extension"
         relation: "针对多智能体代码生成提出基于结构与语义差异图最小生成树的快速自适应语义熵，避免昂贵的 LLM 等价判定，报告相对 LLM 蕴含式语义熵的相关性与 ROCAUC 提升及约 0.3% 运行开销；作为 8.7 语义聚类粒度与成本权衡的近期选读，Lab 未实现图方法。"
         verified_at: "2026-12-25"
-        verified_by: "卷 8 责任人（B16 由主笔执行）"
+        verified_by: "卷 8 责任人"
   "9.1":
     chapter_class: "B"
     anchors:
@@ -1921,7 +1921,7 @@ chapters:
         reading: "instructor"
         relation: "把两阶段 learning-to-defer 在专家不平衡下建成输入-专家域上的代价敏感学习，给出 margin 损失、理论保证与 MILD 算法，并在图像分类与 LLM 路由上验证；直接对应 9.1 Lab 的“容量有限时按不确定性把样本转人工”的路由设定，也提醒人工容量与专家质量分布不平衡会让朴素路由偏向多数专家。"
         verified_at: "2026-12-25"
-        verified_by: "卷 9 责任人（B25 由主笔执行）"
+        verified_by: "卷 9 责任人"
       - bibkey: "kothandaraman2026paar"
         title: "Resource-Bounded Adaptive AI for Fraud Detection: Prevalence-Aware Retraining under Delayed Supervision"
         authors: "Kothandaraman, Balaji"
@@ -1935,7 +1935,7 @@ chapters:
         reading: "extension"
         relation: "在 100 万笔 BAF 与 175 万笔 FDH 合成欺诈数据上研究标签延迟下是否重训：原始 AP 触发在延迟反馈下常失效，按验证集 prevalence 标准化后触发信号才显现，PAAR 启发式在保留大部分 AP 的同时减少更新次数；直接呼应 9.1 Lab 的标签延迟、先验偏移与成本口径，但作者强调结论仅限其月度重放的合成设定。"
         verified_at: "2026-12-25"
-        verified_by: "卷 9 责任人（B25 由主笔执行）"
+        verified_by: "卷 9 责任人"
   "9.2":
     chapter_class: "B"
     anchors:
@@ -1952,7 +1952,7 @@ chapters:
         reading: "instructor"
         relation: "系统比较微调 RoBERTa、Binoculars、文本特征分析及其集成在改写攻击下的鲁棒性，发现含 Binoculars 的集成原始最强但受攻击损失最大，提出性能-鲁棒性两难；直接支撑 9.2 Lab 的改写三档攻击与鲁棒性差 G 的测量，说明高 AUROC 不等于抗改写。"
         verified_at: "2026-12-25"
-        verified_by: "卷 9 责任人（B25 由主笔执行）"
+        verified_by: "卷 9 责任人"
       - bibkey: "koike2025detectormia"
         title: "Machine Text Detectors are Membership Inference Attacks"
         authors: "Koike, Ryuto; Dugan, Liam; Kaneko, Masahiro; Callison-Burch, Chris; Okazaki, Naoaki"
@@ -1966,7 +1966,7 @@ chapters:
         reading: "extension"
         relation: "理论上证明机器文本检测与成员推断攻击的最优指标相同，实验显示跨任务性能强相关（ρ≈0.7），并发布统一评测套件 MINT；作为 9.2 的延伸：统计式检测器与成员推断共享信号，解释为何改写会同时破坏两类方法，也提示检测评测需要跨任务对照。"
         verified_at: "2026-12-25"
-        verified_by: "卷 9 责任人（B25 由主笔执行）"
+        verified_by: "卷 9 责任人"
   "9.3":
     chapter_class: "B"
     anchors:
@@ -1983,7 +1983,7 @@ chapters:
         reading: "instructor"
         relation: "从 prompt 间干扰导致的梯度冲突解释为何直接优化 pass@k 会降低 pass@1，并给出何时发生降级的理论刻画与数学/代码任务实验；直接支撑 9.3“pass@1 与 pass@k 是不同口径、不能只看一个”的核心论点，也说明采样预算与单次可用率需分开报告。"
         verified_at: "2026-12-25"
-        verified_by: "卷 9 责任人（B25 由主笔执行）"
+        verified_by: "卷 9 责任人"
       - bibkey: "zhao2026cgmia"
         title: "Keep Evaluation Fair: Detecting Data Leakage in Code Generation Benchmarks via Membership Inference Attacks"
         authors: "Zhao, Dongdong; Chen, Jian; Lin, Guancheng; Xiang, Jianwen; Keung, Jacky Wai; Yu, Xiao"
@@ -1997,7 +1997,7 @@ chapters:
         reading: "extension"
         relation: "提出面向代码生成评测的 CGMIA 泄漏检测：抽取 CodeBLEU、编辑距离、单元测试通过率与困惑度等专家特征加 CodeBERT 语义特征做成员推断，在 8 个基准上多数情形优于 8 种现有方法；作为 9.3 选读：pass@k 分数必须配合污染/泄漏检查才能当作模型能力证据，与卷 8.1 呼应。"
         verified_at: "2026-12-25"
-        verified_by: "卷 9 责任人（B25 由主笔执行）"
+        verified_by: "卷 9 责任人"
   "9.4":
     chapter_class: "B"
     anchors:
@@ -2014,7 +2014,7 @@ chapters:
         reading: "instructor"
         relation: "区分工具调用中的 calculator 模式（直接用代码算）与 algorithmic 模式（把问题编码为程序），指出仅研究“何时调工具”不够、模式选错会让正确推理也失败；呼应 9.4 Lab 的工具选择与核对步骤：工具输出必须回传核对，不能把调用本身当结论。"
         verified_at: "2026-12-25"
-        verified_by: "卷 9 责任人（B25 由主笔执行）"
+        verified_by: "卷 9 责任人"
       - bibkey: "hsiang2026leandojov2"
         title: "LeanDojo-v2: A Comprehensive Library for AI-Assisted Theorem Proving in Lean"
         authors: "Hsiang, Ryan; Adkisson, William; George, Robert Joseph; Anandkumar, Anima"
@@ -2028,7 +2028,7 @@ chapters:
         reading: "extension"
         relation: "把仓库数据抽取、LLM 微调、证明搜索、AI 补全与 Lean 证明辅助统一为一个库并配 Lean4Code 界面；作为 9.4 形式化证明流程的选读工程入口：检查器只判证明项是否合法、不判命题是否重要，工具链可降门槛但不替代人工选命题与证据判断。"
         verified_at: "2026-12-25"
-        verified_by: "卷 9 责任人（B25 由主笔执行）"
+        verified_by: "卷 9 责任人"
   "9.5":
     chapter_class: "B"
     anchors:
@@ -2045,7 +2045,7 @@ chapters:
         reading: "instructor"
         relation: "指出按 test-time compute 计费的 LLM 服务市场中，提供商有经济激励过度增加推理计算，即使对输出质量提升很小；提出反向二价拍卖机制并以 Llama/Qwen/DeepSeek-R1 蒸馏模型实验；为 9.5“推理 Scaling 的收益边际递减且受成本与激励影响”提供可引用的争议性证据。"
         verified_at: "2026-12-25"
-        verified_by: "卷 9 责任人（B25 由主笔执行）"
+        verified_by: "卷 9 责任人"
       - bibkey: "chen2026worldmodelroadmap"
         title: "A Definition and Roadmap for World Models"
         authors: "Chen, Xinyuan; Guo, Haoyu; Guo, Shi; Jiang, Bingqi; Shen, Chunhua; Shen, Xing; Xue, Tianfan; Xue, Yufei; Yu, Mulin; Zhang, Weinan; Zhao, Bin; Zhou, Bowen; Zhou, Ming"
@@ -2059,7 +2059,7 @@ chapters:
         reading: "extension"
         relation: "58 页技术报告指出世界模型在定义、应预测什么、如何构建上尚无共识，给出科学定义、关键技术讨论与分阶段路线图；作为 9.5 World Models 卡片“可能被推翻/争议”状态的直接依据：概念热度高不等于已形成共识，需等可证伪评测与独立复现。"
         verified_at: "2026-12-25"
-        verified_by: "卷 9 责任人（B25 由主笔执行）"
+        verified_by: "卷 9 责任人"
   "9.6":
     chapter_class: "B"
     anchors:
@@ -2076,7 +2076,7 @@ chapters:
         reading: "instructor"
         relation: "用 AI 辅助工作流对 384 篇政治学实证论文做全流程复制（重建环境、执行代码、比对回归表），发现期刊核验要求与数据归档要求使完全/基本可复现比例从 20.8% 升到 82.5%；直接支撑 9.6“复现清单不能只写代码，必须包含环境、数据、命令与结果比对”的论点。"
         verified_at: "2026-12-25"
-        verified_by: "卷 9 责任人（B25 由主笔执行）"
+        verified_by: "卷 9 责任人"
       - bibkey: "coakley2026openairepro"
         title: "The Shift Toward Open and Reproducible AI Research"
         authors: "Coakley, Kevin L; Snelleman, Thijs; Hoos, Holger; Gundersen, Odd Erik"
@@ -2090,4 +2090,4 @@ chapters:
         reading: "extension"
         relation: "分析 5 个顶级 AI 会议 10 年 56,800 篇论文的文档实践：同时共享代码与数据的论文从 11% 增至 64%，据文档实践推断可复现比例从 28% 升至 64%，但改进早于复现清单推行，说明是开放科学运动而非清单的直接效果；作为 9.6 选读：清单必要但不充分，复现仍须实际重跑验证。"
         verified_at: "2026-12-25"
-        verified_by: "卷 9 责任人（B25 由主笔执行）"
+        verified_by: "卷 9 责任人"

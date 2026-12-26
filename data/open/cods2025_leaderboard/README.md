@@ -1,4 +1,4 @@
-# `data/open/cods2025_leaderboard`（B48）
+# `data/open/cods2025_leaderboard`
 
 CODS 2025 AssetOpsBench Challenge 公开榜单切片，供 `6.6 patel2026leaderboards` 的 CPU 机制试点使用：
 
@@ -10,4 +10,4 @@ CODS 2025 AssetOpsBench Challenge 公开榜单切片，供 `6.6 patel2026leaderb
 
 来源、许可、字段口径、SHA-256 与不能声称的边界见 `DATA_CARD.md`。**本目录不是比赛全量原始数据，也没有每队公开/隐藏分数对。**
 
-快速复算：`python -m labs.frontier.b48_leaderboards_pilot` → `outputs/vApp/b48_leaderboards_pilot.json`。
+快速复算：按 `docs/EXPERIMENT_INDEX.md` 的“CODS 榜单预测效度试点”运行。

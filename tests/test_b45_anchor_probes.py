@@ -119,9 +119,9 @@ def test_b45_anchor_levels_all_cpu_candidates_cleared():
         if r["anchor_id"] in b45_ids:
             assert r["probe_json"].startswith(f"outputs/vApp/b45_anchor_probes.json#probes.{r['anchor_id']}")
     md = (ROOT / "frontier/ANCHOR_LEVELS.md").read_text(encoding="utf-8")
-    assert "B52" in md and "84 行" in md and "83 个唯一锚点" in md and "50 条未进" in md
+    assert "已进 CPU Lab 84 行" in md and "83 个唯一锚点" in md and "50 条为文献锚点" in md
     triage_md = (ROOT / "frontier/ANCHOR_TRIAGE.md").read_text(encoding="utf-8")
-    assert "B52" in triage_md and triage_md.count("| `") >= 50
+    assert "未进 Lab 的 50 行文献锚点" in triage_md and triage_md.count("| `") >= 50
     for aid in b45_ids:
         assert aid not in triage_md
 
@@ -163,4 +163,4 @@ def test_b45_readings_manifest_covers_all_67_chapters():
     all_chapters |= {str(p) for p in (ROOT / "docs/samples").glob("v[0-9][0-9]_*.md")}
     assert {str((ROOT / f).resolve()) for f in files} == {str(Path(f).resolve()) for f in all_chapters}
     manifest = (ROOT / "frontier/readings_manifest.yaml").read_text(encoding="utf-8")
-    assert "revision: B45" in manifest and "101 条/67 章" in manifest
+    assert "revision: v2.3-E1" in manifest and "101 条正文读数/67 章" in manifest

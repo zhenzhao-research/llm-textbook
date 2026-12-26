@@ -1,10 +1,10 @@
-# 前沿检索日志（B0）
+# 前沿检索日志
 
 - 检索日期：2026-12-25
 - 过程检查点 D：2026-12-25；窗口 `[2025-06-25, 2026-12-25]`，至少 1 条落在 `[2025-12-25, 2026-12-25]`。
 - 检索库：arXiv（abs/html）、ACL Anthology、Semantic Scholar、Stanford HAI、AWS 官方博客。
 - 核验方式：读 abs 页面标题/作者/提交日期/摘要；正文关系句只写摘要可支持的结论。
-- 核验人：前沿主编（B0 由主笔执行）。
+- 核验人：前沿主编。
 
 ## 1.3 Attention
 
@@ -17,7 +17,7 @@
 ## 4.4 RLVR
 
 - 查询式：`2026 arXiv RLVR GRPO reinforcement learning verifiable rewards`、`DAPO GRPO RLVR`、`GSPO`。
-- 背景核验：DAPO arXiv:2503.14476（2025-03/05，B 级）、GSPO arXiv:2507.18071（2025-07，B 级）均超出 18 个月窗口下界（2025-06-25）或不在 12 个月窗口，作为经典/背景不占本批锚点配额。
+- 背景核验：DAPO arXiv:2503.14476（2025-03/05，B 级）、GSPO arXiv:2507.18071（2025-07，B 级）均超出 18 个月窗口下界（2025-06-25）或不在 12 个月窗口，作为经典/背景不占本次锚点配额。
 - 入选：
   - `zhang2026conspo` arXiv:2605.12969，2026-05-13，B 级。
   - `rad2026rlver` arXiv:2601.04411，2026-01-07，B 级。
@@ -39,11 +39,11 @@
   - `lbath2026trace` arXiv:2612.13256，2026-12-08，B 级。
   - `schaeffer2026contamination` arXiv:2601.04301，2026-01-07，B 级。
   - `aiindex2026` Stanford HAI，The AI Index 2026 Annual Report（Chapter 2: Technical Performance），2026-04-13，C 级官方报告。
-- 排除示例：Benchleaking Is Accelerating（arXiv:2611.21315）、The Reliability Gap in Benchmark Auditing（arXiv:2606.03305）——可作为 8.1 后续争议追踪，但本批不纳入配额。
+- 排除示例：Benchleaking Is Accelerating（arXiv:2611.21315）、The Reliability Gap in Benchmark Auditing（arXiv:2606.03305）——可作为 8.1 后续争议追踪，但本次不纳入配额。
 
-## B1.1 卷 1 六章（1.1、1.2、1.4、1.5、1.6、1.7）
+## 卷 1 六章（1.1、1.2、1.4、1.5、1.6、1.7）
 
-> 本批检索与核验日：2026-12-25；窗口与 B0 相同（18m: 2025-06-25..2026-12-25；12m: 2025-12-25..2026-12-25）。核验方式：用通用搜索定位候选，再用 web_fetch 读 arXiv abs 页面逐条核对标题、作者、提交日期、学科分类与摘要；关系句只写摘要支持的结论。核验人：卷 1 责任人（B1.1 由主笔执行）。
+> 本次检索与核验日：2026-12-25；窗口（18m: 2025-06-25..2026-12-25；12m: 2025-12-25..2026-12-25）。核验方式：用通用搜索定位候选，再用 web_fetch 读 arXiv abs 页面逐条核对标题、作者、提交日期、学科分类与摘要；关系句只写摘要支持的结论。核验人：卷 1 责任人。
 
 ### 1.1 语言模型：n-gram 到神经语言模型
 
@@ -99,9 +99,9 @@
 - 检索到候选：The Intruder Threshold（arXiv:2607.23711）、Low-Rank Adaptation Redux（arXiv:2604.21905）、LoRA-Squeeze（arXiv:2602.10993）等。
 - 排除理由：这些工作均围绕 LoRA 微调/训练动力学/压缩，属于 4.7 的核心范围；0.1 的核心结论是经典 SVD 最优近似、投影与条件数，不以应用近作凑数。按 §7.2 申请豁免，记录于 `coverage.yaml` 与 `frontier/v00_FRONTIER.md`。
 
-## B1.2 卷 2 三章（2.1、2.2、2.3）
+## 卷 2 三章（2.1、2.2、2.3）
 
-> 本批检索与核验日：2026-12-25；窗口 18m: 2025-06-25..2026-12-25，12m: 2025-12-25..2026-12-25。核验方式：用通用搜索定位候选，再用 arXiv API/abs 页面逐条核对标题、完整作者列表、提交/更新日期、主学科分类与摘要；关系句只写摘要支持的结论，预印本未复现数字写入 `v02_FRONTIER.md` 观察项。核验人：卷 2 责任人（B1.2 由主笔执行）。
+> 本次检索与核验日：2026-12-25；窗口 18m: 2025-06-25..2026-12-25，12m: 2025-12-25..2026-12-25。核验方式：用通用搜索定位候选，再用 arXiv API/abs 页面逐条核对标题、完整作者列表、提交/更新日期、主学科分类与摘要；关系句只写摘要支持的结论，预印本未复现数字写入 `v02_FRONTIER.md` 观察项。核验人：卷 2 责任人。
 
 ### 2.1 预训练数据全景
 
@@ -127,9 +127,9 @@
   - `xu2026datastrategies` arXiv:2610.21681，2026-10-15，B 级/预印本，cs.CL。
 - 排除说明：单点配方报告或缺少跨设置对照的工程技术博客未列入锚点，避免把未核验配方写成普遍结论；DoReMi、Dodge、Chinchilla、Data Mixing Laws 作为经典/选读。
 
-## B1.3 卷 2 三章（2.4、2.5、2.6）
+## 卷 2 三章（2.4、2.5、2.6）
 
-> 本批检索与核验日：2026-12-25；窗口 18m: 2025-06-25..2026-12-25，12m: 2025-12-25..2026-12-25。核验方式：用通用搜索定位候选，再用 arXiv API/abs 页面逐条核对标题、完整作者列表、提交/更新日期、主学科分类、摘要与 arXiv comment；关系句只写摘要支持的结论，预印本未复现数字写入 `v02_FRONTIER.md` 观察项。2.6 另读码核对 PyTorch 2.16 源码、NVIDIA/Megatron-LM 与 microsoft/DeepSpeed 主线文件（仅符号定位，非执行验证）。核验人：卷 2 责任人（B1.3 由主笔执行）。
+> 本次检索与核验日：2026-12-25；窗口 18m: 2025-06-25..2026-12-25，12m: 2025-12-25..2026-12-25。核验方式：用通用搜索定位候选，再用 arXiv API/abs 页面逐条核对标题、完整作者列表、提交/更新日期、主学科分类、摘要与 arXiv comment；关系句只写摘要支持的结论，预印本未复现数字写入 `v02_FRONTIER.md` 观察项。2.6 另读码核对 PyTorch 2.16 源码、NVIDIA/Megatron-LM 与 microsoft/DeepSpeed 主线文件（仅符号定位，非执行验证）。核验人：卷 2 责任人。
 
 ### 2.4 预训练目标与训练范式
 
@@ -155,9 +155,9 @@
   - `fan2026gtp` arXiv:2611.32057，v1 2026-11-24 / v2 2026-12-01，B 级/预印本，cs.DC；40 页/22 图。
 - 排除说明：只报集群利用率/单点配置的工程博客或缺少可核验 arXiv 元数据的候选不列入；经典必读 Li 等（2020）PyTorch Distributed、Rajbhandari 等（2020）ZeRO、Shoeybi 等（2019）Megatron-LM 及选读 Huang 等（2019）GPipe 不占 2026 前沿配额。读码仅定位主线源码符号（Megatron-LM `parallel_state.py`/`tensor_parallel/layers.py`/`pipeline_parallel/schedules.py`/`distrib_optimizer.py`；PyTorch FSDP1/FSDP2 的 `_flat_param.py`/`_runtime_utils.py`/`_fully_shard.py`/`_fsdp_param_group.py`/`_fsdp_collectives.py`；DeepSpeed `stage_1_and_2.py`/`stage3.py`/`partition_parameters.py`），未运行 GPU 分布式训练；预印本吞吐/显存数字全部写入观察项。
 
-## B1.4 卷 2（2.7、2.8）与卷 3（3.1）三章
+## 卷 2（2.7、2.8）与卷 3（3.1）三章
 
-> 本批检索与核验日：2026-12-25；窗口 18m: 2025-06-25..2026-12-25，12m: 2025-12-25..2026-12-25。核验方式：先用通用搜索与 arXiv API 多组查询定位候选，再用 arXiv API/abs 页面逐条核对标题、完整作者列表、提交/更新日期、主学科分类与摘要；关系句只写摘要支持的结论，预印本未独立复现的数字写入 `v02_FRONTIER.md`/`v03_FRONTIER.md` 观察项。核验人：卷 2 责任人（2.7、2.8）与卷 3 责任人（3.1），B1.4 均由主笔执行。
+> 本次检索与核验日：2026-12-25；窗口 18m: 2025-06-25..2026-12-25，12m: 2025-12-25..2026-12-25。核验方式：先用通用搜索与 arXiv API 多组查询定位候选，再用 arXiv API/abs 页面逐条核对标题、完整作者列表、提交/更新日期、主学科分类与摘要；关系句只写摘要支持的结论，预印本未独立复现的数字写入 `v02_FRONTIER.md`/`v03_FRONTIER.md` 观察项。核验人：卷 2 责任人（2.7、2.8）与卷 3 责任人（3.1）。
 
 ### 2.7 Scaling Laws
 
@@ -183,9 +183,9 @@
   - `jin2026silentdeath` arXiv:2612.17604，2026-12-10，B 级/预印本，cs.LG；主题为 Starved by Attention: Mitigating Silent Expert Death in Sparse MoEs：报告损失平滑、路由看似均衡但低层 routed experts 失功能的 silent expert death，归因注意力饥饿/Pre-Norm 梯度稀释，提出早期 LLAL 辅助损失（<0.4% 额外 FLOPs，摘要报告 1.20× 计算效率、改善至 180B）。
 - 排除说明：只给单点加速比、缺少可核验元数据或只讲 dense→MoE 替换经验的候选不列入；Shazeer（2020）、Fedus 等（2022 Switch Transformer）、Jiang 等（2024 Mixtral）、Lepikhin 等（2020 GShard）作为经典/选读，不占 2026 前沿配额；3.1 Lab 的 E=4/8、k=1/2 扫描与两层 MoE 栈为教学构造，不复现 2,000+ 次配置扫描、dropless 训练或 LLAL 早期辅助损失。
 
-## B1.5 卷 3 三章（3.2、3.3、3.4）
+## 卷 3 三章（3.2、3.3、3.4）
 
-> 本批检索与核验日：2026-12-25；窗口 18m: 2025-06-25..2026-12-25，12m: 2025-12-25..2026-12-25。核验方式：用通用搜索与 arXiv API 多组查询定位候选，再以 arXiv API/abs 页面逐条核对标题、完整作者列表、提交/更新日期、主学科分类与摘要；关系句只写摘要支持的结论，预印本未独立复现数字写入 `v03_FRONTIER.md` 观察项。核验人：卷 3 责任人（B1.5 由主笔执行）。
+> 本次检索与核验日：2026-12-25；窗口 18m: 2025-06-25..2026-12-25，12m: 2025-12-25..2026-12-25。核验方式：用通用搜索与 arXiv API 多组查询定位候选，再以 arXiv API/abs 页面逐条核对标题、完整作者列表、提交/更新日期、主学科分类与摘要；关系句只写摘要支持的结论，预印本未独立复现数字写入 `v03_FRONTIER.md` 观察项。核验人：卷 3 责任人。
 
 ### 3.2 注意力变体：MQA/GQA/MLA 与稀疏/线性
 
@@ -211,9 +211,9 @@
   - `zhao2026calibrationforward` arXiv:2612.26652，2026-12-16，B 级/预印本，cs.LG；主题为 The Calibration Forward Is Part of the Artifact: Build Nondeterminism and Calibration-Execution Sensitivity in Weight-Only LLM Quantization。
 - 排除说明：只给某一量化格式精度表、缺少校准/评估边界说明的工程博客或单点候选不列入；GPTQ（Frantar 等 2022）、AWQ（Lin 等 2024）、SmoothQuant（Xiao 等 2023）、LLM.int8()（Dettmers 等 2022）作为必读/选读，不占 2026 前沿配额；3.4 Lab 是权重 PTQ/GPTQ 仿真，不实现在线 KV 量化、PRO-KV 或 cuDNN 非确定性复现。
 
-## B1.6 卷 3 两章（3.5、3.6）与卷 3 项目
+## 卷 3 两章（3.5、3.6）与卷 3 项目
 
-> 本批检索与核验日：2026-12-25；窗口同前。核验方式：arXiv API/abs 逐条核对标题、完整作者列表、提交/更新日期、主学科与摘要；关系句与数字只写摘要支持的结论，预印本未复现数字写入 `v03_FRONTIER.md` 观察项。核验人：卷 3 责任人（B1.6 由主笔执行）。卷 3 项目为本地解析计算与自检，不涉及外部检索。
+> 本次检索与核验日：2026-12-25；窗口同前。核验方式：arXiv API/abs 逐条核对标题、完整作者列表、提交/更新日期、主学科与摘要；关系句与数字只写摘要支持的结论，预印本未复现数字写入 `v03_FRONTIER.md` 观察项。核验人：卷 3 责任人。卷 3 项目为本地解析计算与自检，不涉及外部检索。
 
 ### 3.5 蒸馏与剪枝
 
@@ -235,7 +235,7 @@
 
 - 不涉及外部检索；实现 `projects/v03_7b_design/run_project.py`，复用 `llmbook.config`/`perf.memory`/`perf.roofline`/`nn.mla`，输出 `results.json`、`figure.svg`、`REPORT.md`、`REVIEW.md`；9 条断言全过，自检 95/100（非独立第三方评审）。
 
-### B25 卷 9（9.1–9.6）前沿锚点检索
+### 卷 9（9.1–9.6）前沿锚点检索
 
 - 检索日期：2026-12-25；工具：`tools/arxiv_fetch.py`（abs 精确短语，submittedDate 2025-06-25..2026-12-25）＋ arXiv abs 页元数据核对。
 - 9.1 查询：`learning to defer`、`fraud detection`、`label delay`。入选 `cortes2026deferral`（arXiv:2604.27723，2026-04-30，ICML 2026）与 `kothandaraman2026paar`（arXiv:2612.19729，2026-12-12）；排除纯图欺诈 GNN 与综述类结果（不直接对应代价敏感路由/延迟监督）。

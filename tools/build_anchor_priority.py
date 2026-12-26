@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""按章生成剩余 CPU 候选锚点的优先级表（B52）。
+"""按章生成剩余 CPU 候选锚点的优先级表（v2.3-E1）。
 
 输入：outputs/vApp/anchor_verification_levels.json（先运行 tools/build_anchor_levels.py）
 输出：outputs/vApp/anchor_priority.json + frontier/ANCHOR_PRIORITY.md
@@ -86,15 +86,15 @@ def main() -> dict[str, Any]:
         "rules": PRIORITY_MEANING,
         "chapters": chapter_rows,
         "candidates": candidate_rows,
-        "note": ("B52 后剩余 CPU 候选按章优先级表；P0/P1/P2 只由“该章是否已有锚点进 Lab”"
+        "note": ("当前剩余 CPU 候选按章优先级表；P0/P1/P2 只由“该章是否已有锚点进 Lab”"
                  "和少量服务/立场类例外机械推导，不表示论文重要性或已完成验证。"),
     }
     write_json(OUT_JSON, data)
 
     lines = [
-        "# 剩余 CPU 候选锚点按章优先级表（B52）",
+        "# 剩余 CPU 候选锚点按章优先级表",
         "",
-        f"> 对象：B52 后仍未进 Lab 的 {len(candidate_rows)} 行 CPU 候选（{len(by_chapter)} 章）。"
+        f"> 对象：当前仍未进 Lab 的 {len(candidate_rows)} 行 CPU 候选（{len(by_chapter)} 章）。"
         "优先级只按覆盖缺口机械划分，不代表论文质量或重要性。",
         "",
         "## 1. 规则与统计",
@@ -128,9 +128,9 @@ def main() -> dict[str, Any]:
     if not candidate_rows:
         tc = levels["triage_counts"]
         lines.append(
-            f"| — | — | — | B52 后已补完全部 CPU 候选；剩余 {levels['n_literature_anchors']} 条文献锚点为 "
+            f"| — | — | — | 已补完全部 CPU 候选；剩余 {levels['n_literature_anchors']} 条文献锚点为 "
             f"{tc.get('needs_domain_data', 0)} 领域数据 + {tc.get('needs_hardware_or_cluster', 0)} 硬件/集群 + "
-            f"{tc.get('survey_or_position', 0)} 综述/立场，按用户口径不计入 CPU 指标 |"
+            f"{tc.get('survey_or_position', 0)} 综述/立场，不计入 CPU 指标 |"
         )
     for r in candidate_rows:
         title = r["title"].replace("|", "\\|")
