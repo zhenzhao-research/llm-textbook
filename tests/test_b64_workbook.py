@@ -32,7 +32,7 @@ def test_b64_workbook_has_four_sections_and_32_questions():
 
 
 def test_b64_full_book_includes_workbook():
-    book = (ROOT.parent / "大模型教科书_v2.3_全本阅读版.md").read_text(encoding="utf-8")
+    book = (ROOT / "book" / "大模型教科书_v2.3_全本阅读版.md").read_text(encoding="utf-8")
     assert "# 大模型教科书（v2.3-B72）全本阅读版" in book
     assert "**B64 补充练习册**" in book
     assert "# B64 薄弱章自测详解：3.5 / 4.4 / 5.1 / 6.7" in book
