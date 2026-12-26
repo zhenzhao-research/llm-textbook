@@ -1,0 +1,57 @@
+{
+  "pack": "legal/round_02",
+  "date": "2026-12-27",
+  "project": "大模型教科书 v2.3-B72-E1 GitHub 发布版（独立复核）",
+  "scope": [
+    "LICENSE",
+    "NOTICE",
+    "LICENSES/",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "AI_GENERATION_DISCLOSURE.md",
+    "CITATION.cff",
+    "data/open/",
+    "publication/",
+    "review/",
+    "legal/",
+    "dist/ 与 E1 Release zip"
+  ],
+  "is_simulated": true,
+  "disclaimer": "本审阅为模拟外部顶级法务团队（同一模型分角色），不是真实律师审阅，不构成法律意见，不产生律师—客户关系；正式出版、商用或对外维权前须由具备资质的真实律师复核。",
+  "team": {
+    "roles": 8,
+    "seats": 32,
+    "structure": "8 roles × 4 seats"
+  },
+  "baseline_commit": "703fe7ba384fc3e12e36fe607057b80eaab0b5c8",
+  "review_type": "simulated external legal review, round_02 independent re-review",
+  "status": "cleared_for_public_open_source_with_disclosures",
+  "artifacts": [
+    "legal_manifest.json",
+    "panel_roster.csv",
+    "legal_review_report.md",
+    "issue_log.csv",
+    "evidence_log.csv",
+    "sources.md",
+    "roles/L1.md..L8.md",
+    "outputs/legal_decision.md"
+  ],
+  "issue_counts": {
+    "total": 10,
+    "blocking": 0,
+    "high": 2,
+    "medium": 2,
+    "low": 6,
+    "mitigated": 4,
+    "mitigated_residual_risk": 2,
+    "accepted_residual": 4
+  },
+  "decision": "CLEARED FOR PUBLIC OPEN-SOURCE RELEASE WITH DISCLOSURES (simulated; not legal advice)",
+  "final_assets": {
+    "e1_pdf_sha256": "0530a0f6d409b18d2bd5ae423155fd92f0c1a5844b60535bb067a649a54bb4f8",
+    "e1_zip_sha256": "1f5faffea895d27045cb4122c3ce61c660e25cce84b07a6f2439b5b92e4c3548",
+    "license_sha256": "84b31ebec9e2afdbd92886ee266fc072520791ceea9dc9fb034b390429b8b704",
+    "notice_sha256": "2084565c46735d53046c8301775c69c6c30e3211fc801b68e2895dca02a272a7"
+  }
+}

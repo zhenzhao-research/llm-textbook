@@ -1,3 +1,12 @@
+## v2.3-B72-E1-GitHub-复核2（2026-12-27，round_20 独立复评；正文不改）
+
+- **教材审稿团 round_20（模拟）**：新开 100 个模拟专家席位（T1–T16 每角色 6 席 + 4 复核席），对 commit `703fe7b` 的 GitHub 发布版做独立复评；首轮 CONDITIONAL（1 major + 2 minor），修复后 PASS（模拟）；3 项全部 verified。未重审 67 章正文，沿用 round_18（3 minor open）。
+- **round_20 问题**：TB-9-001（major）LICENSE 第 7 行适用文件漏 `frontier/`（32 tracked）、`papers/`（1 bib）、`publication/plots_png/`（76 PNG）、`.github/`（2）与 `pyproject.toml`/`requirements-lock.txt` 等配置元数据；TB-9-002（minor）`CONTRIBUTING.md:52` 仍写 PDF 不作为本版交付承诺，与已交付 E1 PDF 冲突；TB-9-003（minor）README/CITATION 将 1000 名模拟读者与 round_18/19 席位并列、未说明 B71 独立模拟来源，且轮次索引需同步到 round_20。
+- **修复**：`LICENSE` 第 1 节补全 `frontier/`、`papers/`、`publication/plots_png/`、`*.latex`、`.github/`、`pyproject.toml`、`requirements-lock.txt`；`CONTRIBUTING.md` 区分已交付 E1 A4 PDF 与正式出版 EPUB/排版；`README.md`、`CITATION.cff` 明确 round_18–round_20 每轮 100 席 + B71 1000 名模拟读者；`review/README.md`、`docs/PACKAGE_MAP.md`、`tools/build_package_map.py`、`docs/README_DETAILED.md`、`docs/RELEASE_v2.3-B72-E1.md` 同步 round_20 与 legal round_02。
+- **模拟外部顶级法务团队 round_02**：`legal/round_02/`（8 个角色 32 席，**非真实律师、不构成法律意见**）独立复核；10 项问题（0 blocking；high 2、medium 2、low 6；4 mitigated、2 mitigated_residual_risk、4 accepted_residual）；新发现 LGL2-01（high，LICENSE 适用文件缺口，已随 round_20 修复）与 LGL2-09（low，CONTRIBUTING PDF 口径，已随 round_20 修复）；结论 `CLEARED FOR PUBLIC OPEN-SOURCE RELEASE WITH DISCLOSURES（模拟）`。
+- **发布资产**：E1 zip 重打：`1f5faffea895d27045cb4122c3ce61c660e25cce84b07a6f2439b5b92e4c3548`，39,183,311 字节；包内 `LICENSE`/`README_交付清单.md` 同步 round_20/legal round_02 并纳入 `SHA256SUMS.txt`（95 行，不含交付清单与 SHA 文件自身；全部校验通过）；PDF（`0530a0f6...`）与全本正文（`063adc7b...`）未改；顶层与 `dist/` SHA 已更新。
+- **复验**：pytest 415 passed；lint_chapters 6/6、lint_frontier 1550/1550、lint_specs 13/13；round_20 validate/gate 0 errors、PASS（模拟）；仓库内与包内 `build_publication.py` 重建 `book_e1.tex` 哈希仍为 `5daedffd...`。
+
 ## v2.3-B72-E1-GitHub（2026-12-27，发布结构整理；正文不改）
 
 - **教材审稿团 round_19（模拟）**：100 个模拟专家席位审 GitHub 发布结构（32 个审读单元）；首轮 CONDITIONAL（3 major：干净环境依赖缺失、E1 zip 构建说明/脚本过期、LICENSE/NOTICE 过期），修复后 PASS（模拟）；3 major + 7 minor 全部关闭。正文未重审，沿用 round_18（3 minor open）。

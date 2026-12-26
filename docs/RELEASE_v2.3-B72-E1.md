@@ -8,11 +8,11 @@
 | 资产 | 大小 | SHA-256 |
 |---|---:|---|
 | `大模型教科书_v2.3-B72-E1_电子教学版_A4.pdf` | 20,364,632 字节 | `0530a0f6d409b18d2bd5ae423155fd92f0c1a5844b60535bb067a649a54bb4f8` |
-| `大模型教科书_v2.3-B72-E1_电子教学版_20261227.zip` | 39,183,230 字节 | `727143f7788be0820e7d12dfe94e79fcec498bffebb25b5f2d26b0d9e8745491` |
+| `大模型教科书_v2.3-B72-E1_电子教学版_20261227.zip` | 39,183,311 字节 | `1f5faffea895d27045cb4122c3ce61c660e25cce84b07a6f2439b5b92e4c3548` |
 
 PDF 为 A4，1,518 页；元数据标题为“大模型教科书（v2.3-B72-E1）电子教学版（模拟审稿，非正式审稿结论）”。
 
-完整 zip 包含：电子教学版 PDF、全本阅读版 Markdown、说明与许可、构建脚本与源、交付清单与 SHA256SUMS。**2026-12-27 发布前审阅后重打**：更新包内 `LICENSE`/`NOTICE`/`LICENSES/README.md`、`README_构建说明.md`（修正 `book_e1.tex` 哈希）与 `build_publication.py`/`convert_svgs.py` 快照；PDF 与全本正文未改。
+完整 zip 包含：电子教学版 PDF、全本阅读版 Markdown、说明与许可、构建脚本与源、交付清单与 SHA256SUMS。**2026-12-27 发布前审阅后重打**：更新包内 `LICENSE`（补全 `frontier/`、`papers/`、`publication/plots_png/`、`.github/` 与配置元数据适用范围）、`NOTICE`/`LICENSES/README.md`、`AI_GENERATION_DISCLOSURE.md`、`README_交付清单.md`（记录 round_20/legal round_02）、`README_构建说明.md`（修正 `book_e1.tex` 哈希）与 `build_publication.py`/`convert_svgs.py` 快照；PDF 与全本正文未改。
 
 ## 这一版改了什么
 
@@ -24,13 +24,14 @@ PDF 为 A4，1,518 页；元数据标题为“大模型教科书（v2.3-B72-E1�
 ## 审阅与法务（均为模拟）
 
 - **教材审稿团 round_19**（GitHub 发布结构，100 个模拟专家席位）：首轮 CONDITIONAL（3 major），修复后 PASS（模拟）；3 major + 7 minor 全部关闭。正文未重审（沿用 round_18，正文未改）。
-- **模拟外部顶级法务团队**（`legal/round_01/`，8 个角色 32 席）：**不是真实律师、不构成法律意见**；对许可/版权、隐私、平台、AI 治理、商标、责任、跨境等做模拟审查；正式出版/商用前仍需真实律师意见。
+- **教材审稿团 round_20**（GitHub 发布版独立复评，100 个模拟专家席位）：首轮 CONDITIONAL（1 major：LICENSE 漏 `frontier/`、`papers/`、`publication/plots_png/`、`.github/` 与配置元数据；2 minor：CONTRIBUTING PDF 口径、模拟口径/轮次索引），修复后 PASS（模拟）；1 major + 2 minor 全部关闭。
+- **模拟外部顶级法务团队**（`legal/round_01/`、`legal/round_02/`，各 8 个角色 32 席）：**不是真实律师、不构成法律意见**；round_02 独立复核许可/版权、隐私、平台、AI 治理、商标、责任、跨境等，0 blocking；正式出版/商用前仍需真实律师意见。
 - round_18 仍有 3 条 minor open：TB-3-004（长句）、TB-6-003（overfull）、TB-8-001（测评蓝图）。
 
 ## 证据边界（请保留）
 
-- 模拟审稿：100 个模拟专家席位（`review/round_18`，B72 全书）+ 100 个模拟专家席位（`review/round_19`，GitHub 发布结构）；门判定 PASS（模拟）。
-- 模拟读者：1000 名合成读者（`is_simulated=true`）；理解 0.8953 / 五点 4.1159 / 推荐 8.5470（模拟，非实测）。
+- 模拟审稿：100 个模拟专家席位（`review/round_18`，B72 全书）+ 100 个模拟专家席位（`review/round_19`，GitHub 发布结构）+ 100 个模拟专家席位（`review/round_20`，GitHub 发布版独立复评）；门判定 PASS（模拟）。
+- 模拟读者：B71 1000 名合成读者（`is_simulated=true`）；理解 0.8953 / 五点 4.1159 / 推荐 8.5470（模拟，非实测）。
 - 真实外部验证：0/1000 读者、0 家第三方机构。
 - 引用或转载时不要删除“模拟”“非正式审稿结论”“非法律意见”等限定语。
 
@@ -40,4 +41,4 @@ PDF 为 A4，1,518 页；元数据标题为“大模型教科书（v2.3-B72-E1�
 sha256sum -c 大模型教科书_v2.3-B72-E1_电子教学版_SHA256SUMS.txt
 ```
 
-`dist/` 下的 SHA 文件校验 PDF 与 zip 两个 Release 资产；完整 zip 内还有逐文件 `SHA256SUMS.txt`（96 个文件）。
+`dist/` 下的 SHA 文件校验 PDF 与 zip 两个 Release 资产；完整 zip 内还有逐文件 `SHA256SUMS.txt`（95 个文件，不含交付清单与 SHA 文件自身）。

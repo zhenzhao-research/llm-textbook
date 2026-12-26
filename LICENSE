@@ -4,7 +4,7 @@ Copyright (c) 2026 赵震（大模型教科书项目，v2.3-B72-E1）
 
 ## 1. 正文、插图、习题、附录、教师用书与审稿文档
 
-适用目录/文件：`book/`、`docs/`（除其中引用的第三方文本）、`plots/` 中由本项目生成的 SVG 与 PNG、`review/`、`legal/`、`reports/`、`outputs/`、`logs/`、`publication/` 中的文档/模板/生成的 LaTeX（`*.tex`，不含 `*.py`）、`data/` 下的文档与数据卡（不含第三方数据集）、`README.md`、`CHANGELOG.md`、`CITATION.cff`、`NOTICE`、`CONTRIBUTING.md`、`SECURITY.md`、`AI_GENERATION_DISCLOSURE.md`、`LICENSES/README.md`、`B*_REPORT.md` 及其他非代码文档。
+适用目录/文件：`book/`、`docs/`（除其中引用的第三方文本）、`plots/` 中由本项目生成的 SVG 与 PNG、`publication/` 中的文档、模板、图像与生成的 LaTeX（`*.tex`、`*.latex`、`plots_png/`，不含 `*.py`）、`frontier/`、`papers/`、`review/`、`legal/`、`reports/`、`outputs/`、`logs/`、`data/` 下的文档与数据卡（不含第三方数据集）、`.github/`、`README.md`、`CHANGELOG.md`、`CITATION.cff`、`NOTICE`、`CONTRIBUTING.md`、`SECURITY.md`、`AI_GENERATION_DISCLOSURE.md`、`pyproject.toml`、`requirements-lock.txt`、`LICENSES/README.md`、`B*_REPORT.md` 及其他非代码文档。
 
 许可：**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International（CC BY-NC-SA 4.0）**
 - 许可全文：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode

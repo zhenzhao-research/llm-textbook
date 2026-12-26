@@ -9,9 +9,9 @@
 
 > **重要声明（请先读）**
 > - 本仓库是 **电子教学版（非正式出版）**，未经出版社三审三校，没有 ISBN。
-> - 审稿与读者数据均为 **模拟**：`round_18`/`round_19` 各 100 个模拟专家席位 + 1000 名模拟读者（`is_simulated=true`）；**真实外部验证为 0/1000 读者、0 家第三方机构**。
+> - 审稿与读者数据均为 **模拟**：`round_18`/`round_19`/`round_20` 各 100 个模拟专家席位（每轮，`is_simulated=true`）；另有 B71 1000 名模拟读者（`is_simulated=true`）；**真实外部验证为 0/1000 读者、0 家第三方机构**。
 > - 正文、代码、图表与文档使用过 AI 辅助生成与修订；不构成真人审稿或第三方独立认证。
-> - 公开面审阅记录：`round_18`（B72 全书，PASS 模拟，仍有 3 条 minor open：TB-3-004 长句、TB-6-003 overfull、TB-8-001 测评蓝图）；`round_19`（GitHub 发布结构，PASS 模拟，3 条 major + 7 条 minor 已关闭）。另附 `legal/round_01/` 模拟外部法务审阅（8 角色 32 席，**非真实律师、不构成法律意见**）。
+> - 公开面审阅记录：`round_18`（B72 全书，PASS 模拟，仍有 3 条 minor open：TB-3-004 长句、TB-6-003 overfull、TB-8-001 测评蓝图）；`round_19`（GitHub 发布结构，首轮 3 major 修复后 PASS 模拟）；`round_20`（GitHub 发布版独立复评，首轮 1 major + 2 minor 修复后 PASS 模拟）。另附 `legal/round_01/`、`legal/round_02/` 模拟外部法务复核（8 角色 32 席，**非真实律师、不构成法律意见**）。
 
 ## 这本书是什么
 
@@ -19,7 +19,7 @@
 - **68 个 CPU Lab**：全部可在无 GPU 的 Linux 环境运行；固定 seed、离线数据、不需要付费 API。
 - **完整的教学闭环**：360 条学习目标、619 道原习题、256 道 B64–B71 错题回炉练习册、10 个卷末项目、章节契约与验收映射。
 - **可核验的证据链**：122 个输出 JSON、76 张 SVG、134 条前沿锚点（132 条 arXiv 链接 + 2 条非 arXiv 链接）、源码/LaTeX/PDF 构建脚本。
-- **透明的审稿记录**：19 轮教材审稿团记录（**全部为模拟审稿**）与模拟读者数据；不把模拟结果当真实市场验证。
+- **透明的审稿记录**：20 轮教材审稿团记录（**全部为模拟审稿**）与模拟读者数据；不把模拟结果当真实市场验证。
 
 ## 快速开始
 
@@ -58,8 +58,8 @@ python -m pytest -q
 ├── docs/                         章节源文件、附录、教师用书、契约、规范、模拟验证
 ├── reports/                      历史批次报告（B0–B72）与修订记录
 ├── publication/                  E1 排版构建脚本、模板、图 PNG 与生成的 LaTeX
-├── review/                       19 轮模拟审稿包（round_01–round_19）
-├── legal/                        模拟外部顶级法务审阅（round_01；非真实律师、非法律意见）
+├── review/                       20 轮模拟审稿包（round_01–round_20）
+├── legal/                        模拟外部顶级法务审阅（round_01–round_02；非真实律师、非法律意见）
 ├── llmbook/                      16 个子包的可复用 CPU 参考实现
 ├── labs/                         68 个章节 Lab + 前沿/公开数据试点
 ├── projects/                     10 个卷末项目（v01–v09 + 卷 0）
@@ -86,13 +86,13 @@ python -m pytest -q
 | 电子教学版 | `v2.3-B72-E1`（2026-12-27，仅改封面/版本页/页眉/封底/元数据/文件名；正文不改） |
 | 规模 | 67 章、68 个 CPU Lab、10 个卷末项目、619 道原习题、256 道练习册题、76 张 SVG、134 条前沿锚点 |
 | 测试 | B72 基线 415 项通过（见 `reports/B72_REVISION_REPORT.md`） |
-| 模拟审稿 | `round_18`（全书，100 席）+ `round_19`（GitHub 发布结构，100 席）；均 PASS（模拟）；round_18 3 minor open；round_19 3 major + 7 minor 已关闭 |
-| 模拟法务 | `legal/round_01/`：8 角色 32 席的模拟外部法务审阅（**非真实律师、非法律意见**） |
+| 模拟审稿 | `round_18`（全书，100 席）+ `round_19`（GitHub 发布结构，100 席）+ `round_20`（GitHub 发布版独立复评，100 席）；均 PASS（模拟）；round_18 3 minor open；round_19/round_20 问题均已关闭 |
+| 模拟法务 | `legal/round_01/`–`legal/round_02/`：8 角色 32 席的模拟外部法务复核（**非真实律师、非法律意见**） |
 | 模拟读者 | 1000 名合成读者；理解 0.8953 / 五点 4.1159 / 推荐 8.5470（**模拟，非实测**） |
 | 真实外部验证 | **0/1000 读者、0 家机构** |
 | 许可 | 正文/插图/习题/附录/教师用书：CC BY-NC-SA 4.0；代码：MIT；第三方数据：各自数据卡 |
 
-**不要把模拟数据写成真实试读、真实第三方复算或真实律师意见。** 所有模拟结果都带 `is_simulated=true`，见 `docs/validation/simulated/README.md`、`review/README.md` 与 `legal/round_01/README.md`。
+**不要把模拟数据写成真实试读、真实第三方复算或真实律师意见。** 所有模拟结果都带 `is_simulated=true`，见 `docs/validation/simulated/README.md`、`review/README.md` 与 `legal/round_02/README.md`。
 
 ## 许可与使用
 
@@ -125,7 +125,7 @@ python -m pytest -q
 - E1 电子教学版说明：`docs/EDITION_E1_20261227.md`
 - E1 发布说明（资产与哈希）：`docs/RELEASE_v2.3-B72-E1.md`
 - 模拟审稿说明：`review/README.md`
-- 模拟法务审阅：`legal/round_01/legal_review_report.md`（非真实律师、不构成法律意见）
+- 模拟法务审阅：`legal/round_01/legal_review_report.md`、`legal/round_02/legal_review_report.md`（**非真实律师、不构成法律意见**）
 - AI 辅助生成与审阅披露：`AI_GENERATION_DISCLOSURE.md`
 - 数据许可说明：`data/open/README.md`
 
