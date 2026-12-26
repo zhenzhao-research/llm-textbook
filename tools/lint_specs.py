@@ -3,7 +3,7 @@
 
 用法：
   python tools/lint_specs.py
-  python tools/lint_specs.py --plan ../大模型教科书编写总规划_v2.3_前沿覆盖修订版.md
+  python tools/lint_specs.py --plan docs/大模型教科书编写总规划_v2.3_前沿覆盖修订版.md
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PLAN = ROOT.parent / "大模型教科书编写总规划_v2.3_前沿覆盖修订版.md"
+DEFAULT_PLAN = ROOT / "docs" / "大模型教科书编写总规划_v2.3_前沿覆盖修订版.md"
 FIELDS = [
     "定位与先修", "学习目标", "知识点清单", "核心公式与推导", "Lab 规格",
     "常见误区", "习题", "论文地图（v2.3）", "章末验收", "衔接",

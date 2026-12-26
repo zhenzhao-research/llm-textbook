@@ -203,7 +203,7 @@ write_json(path: str | os.PathLike[str], data: dict) -> str
 
 ## 10. 工具
 
-- `python tools/lint_specs.py [--plan PATH] [--json]`：13 项结构检查；默认读取仓库上一级的 v2.3 规划。
+- `python tools/lint_specs.py [--plan PATH] [--json]`：13 项结构检查；默认读取仓库内 `docs/大模型教科书编写总规划_v2.3_前沿覆盖修订版.md`。
 - `python tools/lint_frontier.py [--scope b0|all] [--chapter X.Y] [--as-of YYYY-MM-DD] [--json]`：B0 scope 122 项检查；`all` 要求 67 章 coverage 完整（当前 17/67，B1.3 仍预期失败；最近一次 549/800 通过）。
 
 ## 11. 测试
