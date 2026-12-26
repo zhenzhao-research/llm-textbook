@@ -24,7 +24,17 @@ jobs:
           pip install -r requirements-lock.txt
 
       - name: Run tests
-        run: python -m pytest -q
+        run: |
+          set +e
+          python -m pytest -q > pytest.log 2>&1
+          code=$?
+          cat pytest.log
+          if [ $code -ne 0 ]; then
+            grep -E '^(FAILED|ERROR) ' pytest.log | head -20 | while IFS= read -r line; do
+              echo "::error::${line//'%'/'%25'}"
+            done
+          fi
+          exit $code
 
       - name: Lint chapters
         run: python tools/lint_chapters.py
