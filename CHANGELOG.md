@@ -1,3 +1,12 @@
+## v2.3-B72-E1-GitHub-复核4（2026-12-27，round_22 独立复评；正文不改）
+
+- **教材审稿团 round_22（模拟）**：新开 100 个模拟专家席位（T1–T16 每角色 6 席 + 4 复核席），对 commit `eb9191d` 的 GitHub 发布版做独立复评；首轮 CONDITIONAL（1 major + 2 minor），修复后 PASS（模拟）；3 项全部 verified。未重审 67 章正文，沿用 round_18（3 minor open）。
+- **round_22 问题**：TB-9-001（major）E1 电子教学版 zip 的 `03_说明与许可/LICENSE`、`NOTICE`、`LICENSES/README.md` 引用 `data/README.md`、`data/open/README.md`、`data/open/prompt_injections/DATA_CARD.md`、`papers/bibliography.bib`，但包内没有这些路径；TB-9-002（minor）`data/README.md`、`LICENSE`、`NOTICE` 对 Epoch AI replication / Kaplan 的引用缺标题/作者/年份；TB-9-003（minor）新开 round_22/legal round_04 后轮次索引仍停在 21 轮 / round_21 / legal round_03。
+- **修复**：E1 staging 在 `03_说明与许可/` 下按仓库相对路径纳入上述 4 个参考文档，更新 `README_交付清单.md` 与 `电子教学版说明_20261227.md`，包内 `SHA256SUMS.txt` 99 行；`data/README.md` 新增第 4 节完整题录（Hoffmann 2022 arXiv:2203.15556、Kaplan 2020 arXiv:2001.08361、Besiroglu 等 2024 arXiv:2404.10102），`LICENSE:23`、`NOTICE:5` 同步 Besiroglu 等（2024）；README、CITATION、review/README、legal/README、`docs/PACKAGE_MAP.md`、`docs/README_DETAILED.md`、`docs/RELEASE_v2.3-B72-E1.md`、`tools/build_package_map.py` 同步到 round_22/legal round_04（累计 22 轮）。
+- **模拟外部顶级法务团队 round_04**：`legal/round_04/`（8 个角色 32 席，**非真实律师、不构成法律意见**）独立复核；11 项问题（0 blocking；high 2、medium 4、low 5；4 mitigated、3 mitigated_residual_risk、4 accepted_residual）；新发现 LGL4-01（high，E1 包内许可引用缺 4 个参考文档，已随 round_22 修复）与 LGL4-02（medium，scaling 来源题录不完整，已修复）；结论 `CLEARED FOR PUBLIC OPEN-SOURCE RELEASE WITH DISCLOSURES（模拟）`。
+- **发布资产**：E1 zip 重打：`a6f9d9740732463767c549b3b0c8ee64de442d7dd17c33c9ed62efa20a058497`，39,216,963 字节；包内 `LICENSE`（SHA `5ae9dc8b...`）、`NOTICE`（SHA `76d37364...`）、`LICENSES/README.md`、`data/README.md` 等已同步；PDF（`0530a0f6...`）与全本正文（`063adc7b...`）未改；顶层与 `dist/` SHA 已更新。
+- **复验**：pytest 415 passed；lint_chapters 6/6、lint_frontier 1550/1550、lint_specs 13/13；round_22 validate/gate 0 errors、PASS（模拟）。
+
 ## v2.3-B72-E1-GitHub-复核3（2026-12-27，round_21 独立复评；正文不改）
 
 - **教材审稿团 round_21（模拟）**：新开 100 个模拟专家席位（T1–T16 每角色 6 席 + 4 复核席），对 commit `d45915e` 的 GitHub 发布版做独立复评；首轮 CONDITIONAL（1 major + 2 minor），修复后 PASS（模拟）；3 项全部 verified。未重审 67 章正文，沿用 round_18（3 minor open）。

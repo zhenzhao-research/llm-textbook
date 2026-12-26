@@ -17,7 +17,7 @@
 | 工具脚本 | 26 个 | `tools/` |
 | 文献库 | 133 条 BibTeX | `papers/bibliography.bib` |
 | 前沿锚点 | 134 条 / 133 篇唯一作品 | `frontier/anchors.yaml`、`docs/appendices/B_paper_map.md` |
-| 审稿包 | round_01–round_21（全部为模拟审稿，最新 round_21 为 GitHub 发布版独立复评；B72-E1 正文未改） | `review/` |
+| 审稿包 | round_01–round_22（全部为模拟审稿，最新 round_22 为 GitHub 发布版独立复评；B72-E1 正文未改） | `review/` |
 
 ## 顶层文件
 
@@ -42,7 +42,7 @@ llm-textbook/
 ├── plots/                     76 个 SVG（正文已嵌图）
 ├── frontier/                  134 条锚点台账、分诊与逐卷快照
 ├── data/open/                 公开数据与数据卡（许可各自独立）
-├── review/round_01–round_21  教材审稿团二十一轮模拟审稿包（全部为模拟）
+├── review/round_01–round_22  教材审稿团二十二轮模拟审稿包（全部为模拟）
 ├── legal/round_01–round_03   模拟外部法务复核包（非真实律师、非法律意见）
 └── logs/                      历史运行日志
 ```
@@ -128,7 +128,7 @@ llm-textbook/
 - 写作规范：`docs/STYLEGUIDE.md`（v2.3-B72，与当前实际口径对齐）
 - 符号表：`docs/SYMBOLS.md`（v2.3-B72）
 - 勘误：`docs/V2.3.1_ERRATA.md`（历史文件名保留，追加至 B72 E34–E55）
-- 审查记录：`review/round_21/review_pack.md`（当前，模拟审稿）；`legal/round_03/legal_review_report.md`（模拟法务，不构成法律意见）
+- 审查记录：`review/round_22/review_pack.md`（当前，模拟审稿）；`legal/round_04/legal_review_report.md`（模拟法务，不构成法律意见）
 
 ## 依赖与运行环境
 
