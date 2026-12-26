@@ -1,0 +1,39 @@
+{
+    "name": "Rohan Mehra",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "TechNova Solutions Pvt. Ltd.",
+            "job_duties": "Collaborated with a team of developers to design and implement a web-based dashboard for monitoring server performance. Developed backend APIs using Python and Flask to integrate data from multiple sources. Optimized database queries to improve application responsiveness and reduce latency by 30%. Participated in daily stand-up meetings and provided regular progress updates to the project manager. Conducted unit testing and resolved bugs, ensuring the product met quality standards before deployment."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Tech. in Computer Science and Engineering",
+            "institution": "Indian Institute of Technology Delhi",
+            "main_courses": [
+                "Data Structures and Algorithms",
+                "Operating Systems",
+                "Database Management Systems",
+                "Machine Learning",
+                "Computer Networks"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Python",
+        "Java",
+        "SQL",
+        "Web Development",
+        "Flask",
+        "Team Collaboration",
+        "Problem Solving",
+        "Git",
+        "API Development"
+    ]
+}

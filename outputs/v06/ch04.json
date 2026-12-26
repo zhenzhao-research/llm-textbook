@@ -1,0 +1,383 @@
+{
+  "chapter": "6.4",
+  "lab": "lab_rag_citation",
+  "seed": 42,
+  "config": {
+    "n_docs": 12,
+    "n_questions": 30,
+    "topk": 2,
+    "generator": "template extractive (no LLM API)",
+    "judge": "proposition keyword-support proxy"
+  },
+  "metrics": {
+    "summary": {
+      "rag_faithfulness": 0.8,
+      "baseline_faithfulness": 0.0,
+      "rag_coverage": 1.0,
+      "baseline_coverage": 0.0,
+      "citation_alignment": 1.0,
+      "citations_total": 28,
+      "n": 30
+    },
+    "failures": {
+      "missing": 6,
+      "conflict": 4,
+      "answerable_success": 20,
+      "hallucinated_citation": 0
+    },
+    "rows": [
+      {
+        "qid": "a00",
+        "type": "answerable",
+        "answer": "alpha_0 total value is 0 [d00].",
+        "citations": [
+          "d00"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a01",
+        "type": "answerable",
+        "answer": "beta_1 total value is 7 [d01].",
+        "citations": [
+          "d01"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a02",
+        "type": "answerable",
+        "answer": "gamma_2 total value is 14 [d02].",
+        "citations": [
+          "d02"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a03",
+        "type": "answerable",
+        "answer": "delta_0 total value is 21 [d03].",
+        "citations": [
+          "d03"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a04",
+        "type": "answerable",
+        "answer": "epsilon_1 total value is 28 [d04].",
+        "citations": [
+          "d04"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a05",
+        "type": "answerable",
+        "answer": "zeta_2 total value is 4 [d05].",
+        "citations": [
+          "d05"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a06",
+        "type": "answerable",
+        "answer": "alpha_0 total value is 0 [d00].",
+        "citations": [
+          "d00"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a07",
+        "type": "answerable",
+        "answer": "beta_1 total value is 7 [d01].",
+        "citations": [
+          "d01"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a08",
+        "type": "answerable",
+        "answer": "gamma_2 total value is 14 [d02].",
+        "citations": [
+          "d02"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a09",
+        "type": "answerable",
+        "answer": "delta_0 total value is 21 [d03].",
+        "citations": [
+          "d03"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a10",
+        "type": "answerable",
+        "answer": "epsilon_1 total value is 28 [d04].",
+        "citations": [
+          "d04"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a11",
+        "type": "answerable",
+        "answer": "zeta_2 total value is 4 [d05].",
+        "citations": [
+          "d05"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a12",
+        "type": "answerable",
+        "answer": "alpha_0 total value is 0 [d00].",
+        "citations": [
+          "d00"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a13",
+        "type": "answerable",
+        "answer": "beta_1 total value is 7 [d01].",
+        "citations": [
+          "d01"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a14",
+        "type": "answerable",
+        "answer": "gamma_2 total value is 14 [d02].",
+        "citations": [
+          "d02"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a15",
+        "type": "answerable",
+        "answer": "delta_0 total value is 21 [d03].",
+        "citations": [
+          "d03"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a16",
+        "type": "answerable",
+        "answer": "epsilon_1 total value is 28 [d04].",
+        "citations": [
+          "d04"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a17",
+        "type": "answerable",
+        "answer": "zeta_2 total value is 4 [d05].",
+        "citations": [
+          "d05"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a18",
+        "type": "answerable",
+        "answer": "alpha_0 total value is 0 [d00].",
+        "citations": [
+          "d00"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "a19",
+        "type": "answerable",
+        "answer": "beta_1 total value is 7 [d01].",
+        "citations": [
+          "d01"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "c00",
+        "type": "conflict",
+        "answer": "gamma_conflict reported value is 12 [d00]. gamma_conflict reported value is 19 [d01].",
+        "citations": [
+          "d00",
+          "d01"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "c01",
+        "type": "conflict",
+        "answer": "gamma_conflict reported value is 12 [d00]. gamma_conflict reported value is 19 [d01].",
+        "citations": [
+          "d00",
+          "d01"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "c02",
+        "type": "conflict",
+        "answer": "gamma_conflict reported value is 12 [d00]. gamma_conflict reported value is 19 [d01].",
+        "citations": [
+          "d00",
+          "d01"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "c03",
+        "type": "conflict",
+        "answer": "gamma_conflict reported value is 12 [d00]. gamma_conflict reported value is 19 [d01].",
+        "citations": [
+          "d00",
+          "d01"
+        ],
+        "faithfulness": 1.0,
+        "coverage": 1.0,
+        "alignment": 1.0
+      },
+      {
+        "qid": "m00",
+        "type": "missing",
+        "answer": "Insufficient evidence in retrieved passages.",
+        "citations": [],
+        "faithfulness": 0.0,
+        "coverage": 1.0,
+        "alignment": null
+      },
+      {
+        "qid": "m01",
+        "type": "missing",
+        "answer": "Insufficient evidence in retrieved passages.",
+        "citations": [],
+        "faithfulness": 0.0,
+        "coverage": 1.0,
+        "alignment": null
+      },
+      {
+        "qid": "m02",
+        "type": "missing",
+        "answer": "Insufficient evidence in retrieved passages.",
+        "citations": [],
+        "faithfulness": 0.0,
+        "coverage": 1.0,
+        "alignment": null
+      },
+      {
+        "qid": "m03",
+        "type": "missing",
+        "answer": "Insufficient evidence in retrieved passages.",
+        "citations": [],
+        "faithfulness": 0.0,
+        "coverage": 1.0,
+        "alignment": null
+      },
+      {
+        "qid": "m04",
+        "type": "missing",
+        "answer": "Insufficient evidence in retrieved passages.",
+        "citations": [],
+        "faithfulness": 0.0,
+        "coverage": 1.0,
+        "alignment": null
+      },
+      {
+        "qid": "m05",
+        "type": "missing",
+        "answer": "Insufficient evidence in retrieved passages.",
+        "citations": [],
+        "faithfulness": 0.0,
+        "coverage": 1.0,
+        "alignment": null
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "name": "rag_faithfulness_beats_baseline",
+      "expected": "rag > baseline",
+      "actual": "0.800 > 0.000",
+      "passed": true
+    },
+    {
+      "name": "coverage_direction",
+      "expected": "rag coverage >= 0.75",
+      "actual": "1.000",
+      "passed": true
+    },
+    {
+      "name": "citation_alignment_reliable",
+      "expected": "alignment == 1.0 and total > 0",
+      "actual": "1.000 over 28",
+      "passed": true
+    },
+    {
+      "name": "failure_modes_classified",
+      "expected": "missing=6, conflict=4, answerable=20",
+      "actual": "6, 4, 20",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.205,
+  "figures": [
+    "plots/v06_ch04_rag.svg"
+  ]
+}

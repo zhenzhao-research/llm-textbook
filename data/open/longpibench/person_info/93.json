@@ -1,0 +1,51 @@
+{
+    "name": "Kim Min-jun",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Software Engineer",
+            "organization": "HanTech Solutions",
+            "job_duties": "Developed and maintained scalable backend systems using Python and Node.js for enterprise applications. Collaborated with cross-functional teams to design and implement new product features, improving overall user experience. Led code reviews and mentored junior engineers on software development best practices. Integrated RESTful APIs and third-party services to enhance platform functionality. Optimized existing database queries, resulting in a 30% increase in system performance."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "Seoul DataWorks",
+            "job_duties": "Assisted in the development of data processing pipelines for large-scale analytics projects. Contributed to the implementation of machine learning models for predictive analysis tasks. Participated in weekly agile meetings and provided input on sprint planning and task prioritization. Created automated testing scripts to improve code reliability and reduce manual QA workload. Documented project workflows and prepared technical reports for senior management review."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2018,
+            "end_year": 2022,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Korea University",
+            "main_courses": [
+                "Data Structures and Algorithms",
+                "Operating Systems",
+                "Database Systems",
+                "Machine Learning",
+                "Software Engineering"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2021,
+            "paper_title": "Efficient Data Partitioning Strategies for Distributed Machine Learning",
+            "venue": "Korean Journal of Computer Science"
+        }
+    ],
+    "skills": [
+        "Python",
+        "Java",
+        "Node.js",
+        "SQL",
+        "Machine Learning",
+        "Team Collaboration",
+        "Agile Methodologies",
+        "RESTful API Development"
+    ]
+}

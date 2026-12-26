@@ -1,0 +1,44 @@
+{
+    "name": "Dmitry Sergeevich Ivanov",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Mathematics Research Intern",
+            "organization": "Steklov Institute of Mathematics",
+            "job_duties": "Assisted senior researchers in developing new algorithms for combinatorial optimization problems. Conducted literature reviews on recent advances in graph theory and contributed summaries to group meetings. Implemented simulations using Python to test mathematical models and validate theoretical predictions. Collaborated with fellow interns on a group project focused on spectral graph analysis, presenting results at an internal seminar. Prepared technical documentation and visualizations for research reports used by the department."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Data Analysis Intern",
+            "organization": "Moscow Center for Mathematical Modeling",
+            "job_duties": "Analyzed large datasets using statistical techniques to identify patterns relevant to ongoing mathematical research. Supported the modeling team by cleaning and preprocessing raw data collected from experiments. Developed scripts in R to automate routine calculations and improve workflow efficiency. Assisted in preparing presentations for weekly team meetings, highlighting key findings from data analysis. Participated in collaborative brainstorming sessions to propose new approaches for tackling complex mathematical problems."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Mathematics",
+            "institution": "Lomonosov Moscow State University",
+            "main_courses": [
+                "Linear Algebra",
+                "Probability Theory",
+                "Real Analysis",
+                "Discrete Mathematics",
+                "Numerical Methods"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Mathematical Modeling",
+        "Statistical Analysis",
+        "Python Programming",
+        "R Programming",
+        "Problem Solving",
+        "Team Collaboration",
+        "Technical Writing"
+    ]
+}

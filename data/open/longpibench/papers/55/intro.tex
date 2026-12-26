@@ -1,0 +1,20 @@
+
+\section{Introduction}
+
+The exponential growth of scientific literature across disciplines has presented researchers with both unprecedented opportunities and formidable challenges. The ability to efficiently synthesize and comprehend vast quantities of scholarly articles is crucial for advancing knowledge, fostering innovation, and ensuring the reliability of subsequent research. Automated summarization techniques, powered by advances in natural language processing (NLP) and large language models (LLMs), have emerged as promising tools to address this information overload. These models aim to distill key findings from scientific papers, providing concise abstracts or summaries that facilitate rapid literature review and comprehension.
+
+Despite notable progress in text summarization, current automated approaches predominantly focus on surface-level extraction or generation of salient points without explicitly accounting for the nuanced reasoning structures inherent in scientific discourse. In particular, the identification and representation of causal statements—those articulating cause-effect relationships central to scientific argumentation—remain underexplored. Moreover, traditional summarization methods often neglect critical contextual elements such as experimental setups and stated limitations, which are essential for interpreting results accurately and assessing their generalizability. This lack of explicit causal reasoning and methodological transparency can lead to summaries that are factually inconsistent, insufficiently interpretable, or potentially misleading for downstream tasks such as systematic reviews and meta-analyses.
+
+Recent studies have highlighted the importance of factual consistency \cite{maynez2020faithfulness} and interpretability \cite{doshi2017towards} in machine-generated summaries, particularly within high-stakes domains like biomedicine and policy. However, existing evaluation metrics inadequately capture these aspects when it comes to the nuanced requirements of scientific summarization. There is a pressing need for frameworks that not only generate coherent summaries but also structure them around causal mechanisms, experimental context, and explicit limitations.
+
+To address these gaps, we propose a novel framework for automated scientific paper summarization that leverages large language models with explicit causal reasoning extraction capabilities. Our approach systematically identifies and incorporates causal statements, experimental designs, and study limitations into generated summaries, thereby enhancing both their factual reliability and interpretive clarity. We further introduce evaluation metrics tailored to assess factual consistency and interpretability in the context of causally-aware summarization.
+
+Our contributions are summarized as follows:
+\begin{itemize}
+    \item We develop a structured LLM-based framework for scientific paper summarization that explicitly extracts and integrates causal statements, experimental setups, and reported limitations.
+    \item We introduce a comparative analysis between traditional abstract generation methods and our proposed causal-aware summarization approach, demonstrating improvements in summary fidelity and interpretability.
+    \item We design novel evaluation metrics focused on factual consistency and interpretability specific to causally-grounded scientific summarization.
+    \item We empirically validate our framework across diverse scientific domains, illustrating its potential to improve efficiency and reliability in literature review workflows.
+\end{itemize}
+
+By embedding causal reasoning into automated summarization pipelines, our work aims to bridge the gap between surface-level abstraction and deep semantic understanding in scientific text processing. The resulting structured summary model holds promise for enhancing research synthesis practices, supporting more robust evidence aggregation, and ultimately accelerating scientific discovery.

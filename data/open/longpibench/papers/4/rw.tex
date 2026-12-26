@@ -1,0 +1,24 @@
+
+\section{Related Work}
+
+In this section, we situate our work within the broader literature on language model robustness, prompt injection attacks, multi-agent systems with LLMs, and system-level AI safety. While recent advances have improved the capabilities and safety of single-agent LLM deployments, collaborative multi-agent scenarios introduce novel vulnerabilities and complexities that remain underexplored.
+
+\subsection{Robustness of Large Language Models}
+
+Robustness in large language models (LLMs) has been a central theme in recent research, primarily focusing on adversarial prompts~\cite{wallace2021universal}, distributional shifts~\cite{hendrycks2020pretrained}, and safety alignment~\cite{ouyang2022training}. Efforts to evaluate robustness typically center on individual LLMs exposed to malicious inputs or challenging tasks. For instance, \citet{zhu2022prompt} investigate how prompt engineering can manipulate model outputs, while \citet{liu2023trustworthy} survey techniques for improving trustworthiness and resilience against harmful instructions. However, these works do not address scenarios where multiple agents interact and collectively influence each other's behaviors through message passing. Our work extends robustness evaluation to the multi-agent setting, introducing metrics and benchmarks tailored to cross-agent interactions.
+
+\subsection{Prompt Injection and Jailbreak Attacks}
+
+Prompt injection attacks exploit LLMs' sensitivity to input phrasing, enabling adversaries to override intended constraints~\cite{wolf2023prompt}. Jailbreak techniques have evolved rapidly alongside model defenses~\cite{zou2023universal, qiu2023jailbreaking}, with researchers demonstrating methods to bypass safety filters or elicit undesirable outputs from otherwise aligned models. Defensive approaches include adversarial training~\cite{perez2022red}, output filtering~\cite{xu2023wizardlm}, and instruction-based alignment~\cite{bai2022training}. Most prior work considers the single-agent threat model, assuming a direct channel between attacker and victim model. In contrast, our study examines how prompt injection can propagate across agent boundaries in collaborative systems, revealing emergent vulnerabilities unique to multi-agent architectures.
+
+\subsection{Multi-Agent Systems with Language Models}
+
+The integration of LLMs into multi-agent frameworks has enabled new applications in dialogue systems~\cite{li2016dialogue}, collaborative coding~\cite{chen2021evaluating}, autonomous negotiation~\cite{lewis2017deal}, and decision-making~\cite{kottur2021multiagent}. Recent studies explore agent communication protocols~\cite{du2023improving}, emergent cooperation~\cite{jaques2019social}, and role specialization~\cite{wang2023survey}. While these works focus on coordination efficiency or emergent behaviors, relatively few address security or robustness concerns arising from inter-agent message exchange. Exceptions include research on adversarial multi-agent environments~\cite{sukhbaatar2016learning} and the propagation of misinformation in agent networks~\cite{zhou2020survey}. Our paper is among the first to systematically benchmark and defend against misalignment propagation and jailbreaks in multi-agent LLM ecosystems.
+
+\subsection{System-Level AI Safety and Robustness Evaluation}
+
+AI safety research increasingly recognizes the importance of system-level evaluation, especially as LLMs are embedded in complex workflows involving multiple components or agents~\cite{amodei2016concrete}. Existing system-level benchmarks focus on end-to-end reliability~\cite{kiela2021dynabench}, red teaming for harmful outputs~\cite{ganguli2022red}, or robustness under real-world constraints~\cite{santurkar2018computer}. However, most frameworks are designed for single-model deployments; comprehensive tools for evaluating robustness in distributed or multi-agent LLM settings remain scarce. Our proposed benchmark fills this gap by assessing not only individual agent resilience but also collective system robustness to coordinated attacks. Furthermore, our defense strategies---role-constrained decoding and self-consistency voting---extend traditional safety mechanisms to collaborative contexts.
+
+\vspace{0.5em}
+In summary, our work bridges several research areas: prompt injection/jailbreak analysis, multi-agent system design with LLMs, and system-level AI safety evaluation. By introducing novel metrics and defenses tailored to collaborative agent environments, we advance the state-of-the-art in robust deployment of LLM-based systems.
+

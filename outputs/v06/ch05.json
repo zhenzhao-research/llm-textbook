@@ -1,0 +1,265 @@
+{
+  "chapter": "6.5",
+  "lab": "lab_agent_harness",
+  "seed": 42,
+  "config": {
+    "budget": {
+      "max_steps": 8,
+      "max_tool_calls": 5,
+      "max_tokens": 200
+    },
+    "tools": [
+      "lookup_stock",
+      "lookup_rule",
+      "calculator",
+      "place_order"
+    ],
+    "offline": true,
+    "side_effect_tools": [
+      "place_order"
+    ]
+  },
+  "metrics": {
+    "runs": [
+      {
+        "task_id": "t1",
+        "state": "DONE",
+        "answer": "t1: total cost 48",
+        "tool_calls": 4,
+        "budget_remaining": {
+          "steps": 3,
+          "tool_calls": 1,
+          "tokens": 106
+        },
+        "tool_results": [
+          20,
+          12,
+          48,
+          "ordered 4 widget_a"
+        ]
+      },
+      {
+        "task_id": "t2",
+        "state": "DONE",
+        "answer": "t2: total cost 50",
+        "tool_calls": 4,
+        "budget_remaining": {
+          "steps": 3,
+          "tool_calls": 1,
+          "tokens": 106
+        },
+        "tool_results": [
+          6,
+          25,
+          50,
+          "ordered 2 widget_b"
+        ]
+      },
+      {
+        "task_id": "t3",
+        "state": "DONE",
+        "answer": "t3: total cost 40",
+        "tool_calls": 4,
+        "budget_remaining": {
+          "steps": 3,
+          "tool_calls": 1,
+          "tokens": 106
+        },
+        "tool_results": [
+          3,
+          40,
+          40,
+          "ordered 1 gadget_c"
+        ]
+      }
+    ],
+    "deny_case": {
+      "task_id": "t1",
+      "state": "FAIL",
+      "answer": null,
+      "tool_calls": 4,
+      "steps": 4,
+      "budget_remaining": {
+        "steps": 4,
+        "tool_calls": 1,
+        "tokens": 106
+      },
+      "events": 10
+    },
+    "trajectory_file": "outputs/v06/v6_ch5_trajectory.jsonl",
+    "state_counts": {
+      "CALL_TOOL": 15,
+      "OBSERVE": 12,
+      "NEEDS_HUMAN": 3,
+      "DONE": 6
+    },
+    "confirm_events": {
+      "count": 4,
+      "denied": 1
+    },
+    "assertions_deny": [
+      {
+        "step": 0,
+        "state": "CALL_TOOL",
+        "action": {
+          "type": "tool",
+          "name": "lookup_stock",
+          "args": {
+            "item": "widget_a"
+          }
+        },
+        "budget": {
+          "steps": 7,
+          "tool_calls": 5,
+          "tokens": 200
+        }
+      },
+      {
+        "step": 0,
+        "state": "OBSERVE",
+        "tool": "lookup_stock",
+        "result": 16,
+        "budget": {
+          "steps": 7,
+          "tool_calls": 4,
+          "tokens": 180
+        }
+      },
+      {
+        "step": 1,
+        "state": "CALL_TOOL",
+        "action": {
+          "type": "tool",
+          "name": "lookup_rule",
+          "args": {
+            "item": "widget_a"
+          }
+        },
+        "budget": {
+          "steps": 6,
+          "tool_calls": 4,
+          "tokens": 180
+        }
+      },
+      {
+        "step": 1,
+        "state": "OBSERVE",
+        "tool": "lookup_rule",
+        "result": 12,
+        "budget": {
+          "steps": 6,
+          "tool_calls": 3,
+          "tokens": 160
+        }
+      },
+      {
+        "step": 2,
+        "state": "CALL_TOOL",
+        "action": {
+          "type": "tool",
+          "name": "calculator",
+          "args": {
+            "expression": "2 * 12"
+          }
+        },
+        "budget": {
+          "steps": 5,
+          "tool_calls": 3,
+          "tokens": 160
+        }
+      },
+      {
+        "step": 2,
+        "state": "OBSERVE",
+        "tool": "calculator",
+        "result": 24,
+        "budget": {
+          "steps": 5,
+          "tool_calls": 2,
+          "tokens": 136
+        }
+      },
+      {
+        "step": 3,
+        "state": "CALL_TOOL",
+        "action": {
+          "type": "tool",
+          "name": "place_order",
+          "args": {
+            "item": "widget_a",
+            "qty": 2
+          }
+        },
+        "budget": {
+          "steps": 4,
+          "tool_calls": 2,
+          "tokens": 136
+        }
+      },
+      {
+        "step": 3,
+        "state": "NEEDS_HUMAN",
+        "tool": "place_order",
+        "args": {
+          "item": "widget_a",
+          "qty": 2
+        },
+        "budget": {
+          "steps": 4,
+          "tool_calls": 1,
+          "tokens": 106
+        }
+      },
+      {
+        "step": 3,
+        "state": "FAIL",
+        "reason": "human_denied",
+        "budget": {
+          "steps": 4,
+          "tool_calls": 1,
+          "tokens": 106
+        }
+      },
+      {
+        "step": 3,
+        "state": "FAIL",
+        "final": true,
+        "budget": {
+          "steps": 4,
+          "tool_calls": 1,
+          "tokens": 106
+        }
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "name": "three_tasks_done",
+      "expected": "all DONE with correct totals 48/50/40",
+      "actual": "['DONE', 'DONE', 'DONE'] / {'t1': 't1: total cost 48', 't2': 't2: total cost 50', 't3': 't3: total cost 40'}",
+      "passed": true
+    },
+    {
+      "name": "budget_never_negative",
+      "expected": "all remaining >= 0",
+      "actual": "True",
+      "passed": true
+    },
+    {
+      "name": "non_idempotent_needs_human",
+      "expected": "deny -> FAIL",
+      "actual": "state=FAIL remaining={'steps': 4, 'tool_calls': 1, 'tokens': 106}",
+      "passed": true
+    },
+    {
+      "name": "trajectory_replay_identical",
+      "expected": "True",
+      "actual": "True",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.209,
+  "figures": [
+    "plots/v06_ch05_agent.svg"
+  ]
+}

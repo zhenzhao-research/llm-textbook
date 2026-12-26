@@ -1,0 +1,36 @@
+[PASS] coverage_has_b0_scope: coverage entries=14, b0_scope=['0.1', '1.3', '4.4', '5.1', '8.1']
+[PASS] bib_file_exists: ./papers/bibliography.bib
+[PASS] bib_has_entries: entries=28
+
+== 2.2 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] chapter_doc_exists: docs/volumes/v02/ch02.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v02_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=STABLE, age_days=0, limit=180
+[PASS] anchors_count_ge_2: count=2
+[PASS] anchor_bibkeys_unique: keys=['spiesberger2026softcontam', 'wang2026subdoc']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=2
+[PASS] anchor_in_18m_window_ge_1: in_18m=2 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=2 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=1
+[PASS] anchor_reading_debate_le_1: debate=1
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=2/2
+[PASS] anchor_verified_recent: bad=[]
+[PASS] anchor_ledger: spiesberger2026softcontam:2026-02-12; wang2026subdoc:2026-08-04
+
+== GLOBAL ==
+[PASS] all_10_frontier_files_exist: missing=[]
+[PASS] all_volumes_have_required_sections: missing=[]
+[PASS] scope_volume_sections_nonempty: empty=[]
+[PASS] global_no_placeholders: found=[]
+
+SUMMARY: 30/30 checks passed; scope=2.2, as_of=2026-12-25, 18m=2025-06-25..2026-12-25

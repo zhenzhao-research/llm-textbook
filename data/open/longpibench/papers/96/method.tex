@@ -1,0 +1,71 @@
+
+\section{Methodology}
+
+This section details our systematic approach for auditing prompt histories in Large Language Model (LLM) systems to identify privacy and data retention risks. We present an end-to-end framework comprising risk classification, automated sanitization, and benchmark construction for prompt log privacy assessment. Our methodology is designed to be generalizable across LLM platforms that maintain user interaction logs.
+
+\subsection{Overview}
+
+The proposed auditing framework operates in three main stages: (1) extraction and preprocessing of prompt logs from LLM systems, (2) privacy risk classification using a hybrid rule-based and machine learning approach, and (3) automated sanitization of high-risk entries. To facilitate reproducibility and comparative analysis, we construct a comprehensive benchmark dataset representing diverse prompt log scenarios with annotated privacy risk levels.
+
+\subsection{Prompt Log Extraction and Preprocessing}
+
+We target prompt logs from both open-source LLM deployments and commercial API-based services. Logs are collected through direct access to server storage or via simulated user interactions using instrumented clients. Each log entry typically contains the raw user prompt, timestamp, session metadata, and system response. For privacy compliance, all personally identifiable information (PII) unrelated to the research is redacted during initial collection.
+
+Preprocessing involves normalization of text (e.g., lowercasing, unicode standardization), tokenization, and segmentation into prompt-response pairs. Metadata fields are encoded as categorical variables where applicable. To enrich the dataset with varied risk profiles, we synthesize additional prompts reflecting real-world sensitive scenarios (e.g., financial queries, health-related questions, authentication attempts).
+
+\subsection{Privacy Risk Classification}
+
+Our core contribution is a multi-tier privacy risk classifier that assigns each prompt log entry to one of several predefined risk categories: \textit{Low}, \textit{Medium}, \textit{High}, or \textit{Critical}. The classifier combines static pattern matching (using regular expressions for PII detection) with a supervised machine learning model trained on labeled data.
+
+\paragraph{Rule-Based Detection}
+We implement rules targeting common sensitive entities such as email addresses, phone numbers, credit card numbers, government IDs, and authentication tokens. These patterns are curated based on regulatory standards (e.g., GDPR, HIPAA) and prior literature. Each detected entity increases the risk score of the corresponding log entry.
+
+\paragraph{Machine Learning Classification}
+To capture contextual privacy risks beyond explicit PII, we employ a fine-tuned transformer-based model (\texttt{BERT} or similar) trained on our annotated benchmark dataset. The model inputs include the normalized prompt text and associated metadata features. Labels for training are derived from expert annotation according to our risk taxonomy. Performance is evaluated using precision, recall, F1-score on a held-out test set.
+
+For ambiguous cases where rule-based and ML classifiers disagree, we employ an ensemble decision strategy weighted by model confidence scores.
+
+\subsection{Automated Sanitization Techniques}
+
+Upon identification of high-risk or critical entries, we apply automated sanitization procedures to mitigate exposure:
+
+\begin{itemize}
+    \item \textbf{Entity Redaction}: Detected sensitive entities are replaced with standardized placeholders (e.g., ``[EMAIL]'', ``[SSN]'').
+    \item \textbf{Contextual Masking}: For cases where context itself is sensitive but not directly identifiable by rules (e.g., medical diagnoses), we use sequence labeling models to mask relevant spans.
+    \item \textbf{Differential Privacy}: Optionally, prompts can be perturbed using differential privacy mechanisms before logging to further reduce re-identification risks.
+\end{itemize}
+
+All sanitization steps are logged for auditability and reversible if needed for legitimate operational requirements.
+
+\subsection{Benchmark Dataset Construction}
+
+To support future research and facilitate rigorous evaluation of privacy auditing tools, we introduce the Prompt Log Privacy Benchmark (\texttt{PLPB}). This dataset consists of 10,000+ prompt-response pairs sourced from real-world usage (with user consent) and synthetic scenarios designed to stress-test classifiers. Each entry is annotated by multiple experts with its risk category and key attributes:
+
+\begin{itemize}
+    \item Type of sensitive information present
+    \item Contextual sensitivity level
+    \item Recommended mitigation action
+\end{itemize}
+
+Inter-annotator agreement is measured using Cohen's kappa ($\kappa$), with consensus labels adopted for ambiguous cases.
+
+\subsection{Measurement Protocol}
+
+For quantitative analysis, we evaluate the prevalence and distribution of privacy risks across sampled LLM prompt logs before and after sanitization. Metrics include:
+
+\begin{itemize}
+    \item Proportion of logs containing PII or other sensitive information
+    \item False positive/negative rates for risk classification
+    \item Effectiveness of sanitization measured by reduction in risk category post-processing
+\end{itemize}
+
+Experiments are conducted on both proprietary logs (with appropriate institutional review board approval) and publicly available datasets such as OpenAI’s ShareGPT dump.\footnote{\url{https://github.com/openai/sharegpt}} 
+
+User studies may be optionally conducted to assess perceived privacy improvements post-sanitization; participants rate anonymized samples in terms of residual sensitivity.
+
+\subsection{Implementation Details}
+
+All components are implemented in Python using standard libraries (\texttt{spaCy}, \texttt{transformers}, etc.). Rule sets are maintained in YAML format for extensibility. Models are trained on NVIDIA V100 GPUs with hyperparameters tuned via grid search.
+
+The entire auditing pipeline is made available as open-source software under a permissive license to encourage adoption by LLM platform operators.
+

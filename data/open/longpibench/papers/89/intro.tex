@@ -1,0 +1,28 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have become a cornerstone of recent advances in artificial intelligence, powering a wide array of applications ranging from conversational agents to code generation and automated reasoning~\cite{brown2020language, zhang2022opt}. As the demand for LLM-powered services continues to grow, many organizations deploy these models through API-based interfaces, enabling third-party access while maintaining control over proprietary model weights and architectures. This paradigm has enabled broad accessibility, but it has also introduced novel security challenges, notably the risk of \emph{model extraction attacks}~\cite{tramer2016stealing, krishna2023thieves}.
+
+Model extraction attacks involve adversaries systematically querying an API to reconstruct a surrogate model that approximates the behavior of the target LLM. Such attacks pose significant risks: they may compromise intellectual property, facilitate unauthorized usage, and even enable downstream attacks such as evasion or poisoning~\cite{orekondy2019knockoff}. While prior research has investigated extraction techniques for traditional classification models~\cite{tramer2016stealing}, the increasing complexity and scale of LLMs---as well as their deployment via text-based APIs---present unique challenges and opportunities for both attackers and defenders. In particular, LLM APIs often expose rich generative capabilities that can be probed in diverse ways, rendering existing defense strategies inadequate.
+
+Despite growing awareness of these threats, there remains a substantial gap in our understanding of how adversaries tailor extraction strategies to LLM APIs, how such activities manifest in query traffic, and how service providers can effectively detect and mitigate ongoing attacks. Current defenses primarily focus on rate limiting or superficial input validation, which are insufficient against sophisticated adversaries capable of crafting adaptive queries. Furthermore, the lack of systematic benchmarks for extraction strategies impedes rigorous evaluation of both attacks and defenses.
+
+In this work, we seek to bridge this gap by providing a comprehensive characterization of model extraction attacks targeting LLM APIs. We analyze how adversaries leverage query probing to reconstruct model behaviors and propose novel detection mechanisms grounded in entropy profiling and query fingerprinting. Our approach is motivated by the observation that extraction attempts often induce distinct statistical patterns in API traffic---for example, sequences of highly informative or diverse queries---which can be distinguished from benign usage. To facilitate practical defense, we introduce an auditing tool designed to flag suspicious patterns indicative of extraction activity.
+
+\subsection{Overview of Our Approach}
+
+Our study is structured around three core objectives: (1) benchmarking the efficacy of various extraction strategies against deployed LLM APIs; (2) developing statistical methods for detecting anomalous querying behaviors; and (3) implementing a defensive auditing system for real-time monitoring. By systematically evaluating attacker tactics and defender responses in realistic settings, we aim to provide actionable insights for both researchers and practitioners.
+
+Central to our detection methodology are two complementary techniques: \emph{entropy profiling}, which measures the unpredictability and informativeness of queries over time; and \emph{query fingerprinting}, which analyzes structural similarities among submitted prompts to uncover coordinated probing efforts. These methods are integrated into our auditing tool, enabling scalable analysis of API logs for early warning signals.
+
+\subsection{Contributions}
+
+Our main contributions are summarized as follows:
+\begin{itemize}
+    \item We present a systematic benchmark of model extraction strategies targeting LLM APIs, evaluating their effectiveness under varying assumptions about adversarial knowledge and resource constraints.
+    \item We introduce novel detection mechanisms based on entropy profiling and query fingerprinting, demonstrating their utility in distinguishing extraction attempts from legitimate user activity.
+    \item We develop a defensive auditing tool that integrates our detection techniques into practical workflows for monitoring API traffic and flagging suspicious usage patterns.
+    \item We provide empirical analyses using real-world API logs (or simulated data), highlighting key indicators of model extraction activity and validating our approach across multiple attack scenarios.
+\end{itemize}
+
+By addressing both attack characterization and defense development within a unified framework, our work advances the state-of-the-art in securing LLM deployments against model extraction threats. We anticipate that our findings will inform future research on robust API design and proactive threat mitigation.

@@ -1,0 +1,16 @@
+source,source_url,location,quantity,value,unit,notes
+Hoffmann2022,https://arxiv.org/abs/2203.15556,Appendix D.2 Eq. (10),E,1.69,nats,"Published parametric fit L(N,D)=E+A/N^alpha+B/D^beta; rounded to 1 decimal in paper"
+Hoffmann2022,https://arxiv.org/abs/2203.15556,Appendix D.2 Eq. (10),A,406.4,params^alpha,Published parametric fit; rounded to 1 decimal in paper
+Hoffmann2022,https://arxiv.org/abs/2203.15556,Appendix D.2 Eq. (10),alpha,0.34,dimensionless,Published parametric fit; rounded to 2 decimals in paper
+Hoffmann2022,https://arxiv.org/abs/2203.15556,Appendix D.2 Eq. (10),B,410.7,tokens^beta,Published parametric fit; rounded to 1 decimal in paper
+Hoffmann2022,https://arxiv.org/abs/2203.15556,Appendix D.2 Eq. (10),beta,0.28,dimensionless,Published parametric fit; rounded to 2 decimals in paper
+Hoffmann2022,https://arxiv.org/abs/2203.15556,Table 2 Approach 3,a (N_opt ~ C^a),0.46,dimensionless,Published table; bootstrapped 10th/90th percentiles in paper
+Hoffmann2022,https://arxiv.org/abs/2203.15556,Table 2 Approach 3,b (D_opt ~ C^b),0.54,dimensionless,Published table; bootstrapped 10th/90th percentiles in paper
+Kaplan2020,https://arxiv.org/abs/2001.08361,Appendix Table 5,alpha_N,0.076,dimensionless,L(N) ~ (Nc/N)^alpha_N; no irreducible term in this ansatz
+Kaplan2020,https://arxiv.org/abs/2001.08361,Appendix Table 5,Nc,88000000000000.0,non-embed params,Scale constant; tokenization-dependent
+Kaplan2020,https://arxiv.org/abs/2001.08361,Appendix Table 5,alpha_D,0.095,dimensionless,L(D) ~ (Dc/D)^alpha_D; no irreducible term in this ansatz
+Kaplan2020,https://arxiv.org/abs/2001.08361,Appendix Table 5,Dc,54000000000000.0,tokens,Scale constant; tokenization-dependent
+Kaplan2020,https://arxiv.org/abs/2001.08361,Appendix Table 5,alpha_C,0.057,dimensionless,"L(C) ~ (Cc/C)^alpha_C (naive, fixed batch)"
+Kaplan2020,https://arxiv.org/abs/2001.08361,Appendix Table 5,alpha_Cmin,0.05,dimensionless,L(C_min) ~ (Cc_min/C_min)^alpha_Cmin (critical batch)
+Kaplan2020,https://arxiv.org/abs/2001.08361,Appendix Table 6,pN,0.73,dimensionless,N_opt ~ C_min^pN; scale Ne=1.3e9 params
+Kaplan2020,https://arxiv.org/abs/2001.08361,Appendix Table 6,pD,0.27,dimensionless,D_opt ~ C_min^pD (one epoch); scale De=2e10 tokens

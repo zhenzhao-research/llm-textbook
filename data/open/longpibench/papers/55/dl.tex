@@ -1,0 +1,30 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+This work introduces a novel framework for automated scientific paper summarization that explicitly extracts causal reasoning, experimental setups, and limitations from the text. Our results demonstrate that incorporating causal-aware mechanisms into large language model (LLM) summarization pipelines yields summaries that are not only more factually consistent but also significantly more interpretable compared to traditional abstract generation approaches. The proposed evaluation metrics, which emphasize factual consistency and interpretability, provide a more nuanced assessment of summary quality, addressing shortcomings in existing evaluation protocols that often overlook deeper semantic fidelity.
+
+A key contribution of our approach is the structured summary model, which organizes output into distinct sections for causal statements, experimental design details, and identified limitations. This structure aligns closely with the needs of researchers performing literature reviews, allowing for rapid assimilation of core findings while maintaining transparency regarding methodological constraints and inferential validity. Our comparative analysis reveals that causal-aware summarization enhances both the reliability and efficiency of literature reviews by reducing information overload and minimizing the risk of misinterpretation due to omitted or conflated causal relationships.
+
+Furthermore, our empirical findings suggest that LLMs augmented with causal extraction modules can robustly identify explicit and implicit causal statements across diverse scientific domains. This highlights the generalizability of our framework and its potential utility in interdisciplinary research synthesis. By foregrounding experimental setups and limitations, our system supports critical appraisal and reproducibility—two pillars of scientific progress that are often underrepresented in automated summarization outputs.
+
+The integration of domain-specific prompts and post-processing steps further improves the accuracy of extracted causal relations. However, we observe variability in performance depending on the complexity of domain language and the clarity of reported methodologies within source papers. This underscores the importance of continuous refinement in prompt engineering and module calibration when extending this framework to new scientific fields.
+
+\subsection{Limitations}
+
+Despite its promising results, our approach has several limitations that warrant discussion. First, the reliance on pre-trained LLMs means that the quality of causal reasoning extraction is inherently constrained by the models' prior exposure to scientific texts and their ability to generalize across disciplines. In domains where causal statements are subtle or embedded within highly technical jargon, extraction accuracy diminishes noticeably. While post-hoc prompt tuning partially mitigates this issue, fully resolving it may require training on larger, domain-specific corpora or integrating symbolic reasoning components.
+
+Second, our evaluation metrics—factual consistency and interpretability—while effective for our purposes, may not capture all aspects of summary quality valued by end-users. For instance, readability, conciseness, and coverage of nuanced arguments are important attributes that are difficult to quantify with current automated measures. Human-in-the-loop evaluation remains necessary for comprehensive assessment but introduces scalability challenges for large-scale deployment.
+
+Third, our model's ability to extract limitations depends heavily on explicit reporting practices within source papers. Many scientific articles do not clearly articulate their limitations or embed them in non-standard sections, leading to occasional omissions or misclassifications in generated summaries. Developing more sophisticated methods for detecting implicit limitations—potentially via discourse analysis or citation context modeling—is an open research direction.
+
+Additionally, while our structured summary format aids interpretability, it may introduce rigidity when applied to papers with unconventional structures or those lacking clear delineation between methods, results, and discussion sections. Future work should explore adaptive templates that accommodate diverse publication formats without sacrificing clarity.
+
+Finally, issues related to bias in LLM outputs persist. Models may inadvertently reinforce prevailing narratives or overlook minority viewpoints present in the literature. Addressing these biases requires careful dataset curation and potentially adversarial training strategies.
+
+\subsection{Future Directions}
+
+Building upon these findings, future research should focus on enhancing cross-domain adaptability by fine-tuning LLMs with specialized datasets from underrepresented scientific fields. Integrating symbolic reasoning frameworks or hybrid neural-symbolic models could further improve causal statement extraction accuracy in complex texts. Additionally, expanding evaluation protocols to incorporate user-centric metrics such as usability and trustworthiness will better align automated summarization systems with real-world needs.
+
+Investigating interactive summarization interfaces—where users can query specific aspects such as causality chains or experimental details—may also foster greater engagement and utility among researchers. Lastly, efforts to detect implicit limitations through advanced natural language understanding techniques hold promise for improving critical appraisal capabilities in automated literature review tools.

@@ -1,0 +1,45 @@
+{
+    "name": "Yuki Tanaka",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Research Intern",
+            "organization": "National Institute of Genetics",
+            "job_duties": "Assisted in conducting experiments on gene expression in Drosophila melanogaster under supervision. Prepared biological samples and maintained laboratory equipment, ensuring adherence to safety protocols. Analyzed experimental data using statistical software and presented findings during weekly team meetings. Contributed to the development of new protocols for RNA extraction, which improved yield consistency. Collaborated with senior researchers to document research progress and troubleshoot experimental issues."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Laboratory Intern",
+            "organization": "Osaka University, Department of Biology",
+            "job_duties": "Supported ongoing research projects focusing on plant cell signaling pathways. Conducted PCR and gel electrophoresis to verify genetic modifications in Arabidopsis samples. Managed sample inventory and ensured proper labeling and storage of reagents and specimens. Assisted in preparing literature reviews for the research team by summarizing recent journal articles. Participated in group discussions to propose new experimental approaches and contributed ideas for improving workflow efficiency."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Biology",
+            "institution": "Kyoto University",
+            "main_courses": [
+                "Molecular Biology",
+                "Genetics",
+                "Cell Biology",
+                "Biochemistry",
+                "Bioinformatics"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Molecular cloning",
+        "PCR and gel electrophoresis",
+        "Statistical analysis (R, SPSS)",
+        "Laboratory safety protocols",
+        "Scientific literature review",
+        "Data visualization",
+        "Team collaboration",
+        "Experimental design"
+    ]
+}

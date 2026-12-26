@@ -1,0 +1,31 @@
+
+\section{Related Work}
+
+In this section, we review prior literature relevant to our study of knowledge decay in large language models (LLMs). We focus on three key areas: (1) temporal robustness and knowledge decay in LLMs, (2) benchmarking and evaluation methodologies for factual knowledge in language models, and (3) approaches for mitigating model staleness, including online updating and retrieval augmentation.
+
+\subsection{Temporal Robustness and Knowledge Decay in Language Models}
+
+The challenge of maintaining up-to-date world knowledge in pretrained LLMs has received increasing attention. Early studies such as \citet{petroni2019language} demonstrated that masked language models encode substantial factual information, but did not consider the effects of temporal drift. More recent work by \citet{lazaridou2021mind} and \citet{jiang2022temporal} specifically examined how model predictions degrade as the underlying facts change over time, highlighting issues such as ``knowledge staleness'' and the ``temporal misalignment'' between training data and current events. \citet{el2021large} found that models trained on static corpora struggle with rapidly evolving domains, such as COVID-19 or political events, leading to outdated or inaccurate responses.
+
+Several works have explored quantifying this phenomenon. For instance, \citet{mckenna2023sources} analyzed error sources in LLM outputs and identified temporal factors as a significant contributor to factual inaccuracies. However, most existing analyses are limited by the lack of systematic longitudinal benchmarks covering diverse domains and time periods. Our work builds on these foundations by providing a comprehensive, time-stamped benchmark explicitly designed to measure temporal robustness and knowledge decay across multiple LLMs.
+
+\subsection{Benchmarking Factual Knowledge in Language Models}
+
+Robust evaluation of factual knowledge in LLMs is critical for understanding their capabilities and limitations. Datasets such as LAMA \citep{petroni2019language}, T-REx \citep{elsahar2018t}, and KILT \citep{petroni2021kilt} have provided standardized probes for factual recall, yet they typically lack explicit temporal annotation or coverage of fact evolution over time. Recent efforts like TemporalWiki \citep{dhingra2022time} introduce temporally-aware questions but are focused primarily on entity-centric updates rather than broad domain coverage.
+
+Further, evaluations often use static test sets, which do not capture the dynamic nature of real-world knowledge. Longitudinal benchmarks are rare; notable exceptions include the work by \citet{chen2023evaluating}, which constructed yearly snapshots of trivia questions to assess model aging, and \citet{sileo2022time}, who studied temporal generalization via synthetic datasets. However, these works either restrict themselves to narrow domains or lack mechanisms for systematic tracking of degradation across multiple model versions.
+
+Our proposed benchmark addresses these gaps by curating a diverse set of factual questions with fine-grained time stamps across domains such as science, politics, sports, and technology. This enables granular measurement of how response correctness evolves as both the world and models age.
+
+\subsection{Mitigating Knowledge Staleness: Online Updating and Retrieval-Augmented Generation}
+
+To address the limitations imposed by static training corpora, several strategies have emerged for updating LLMs with new information post-deployment. Continual learning approaches \citep{de2021continual}, such as online fine-tuning on fresh data streams \citep{jin2023lifelong}, can partially mitigate staleness but may introduce catastrophic forgetting or require costly retraining.
+
+Retrieval-augmented generation (RAG) methods offer an alternative by dynamically incorporating external evidence at inference time. Pioneering works like REALM \citep{guu2020realm}, RAG \citep{lewis2020retrieval}, and Atlas \citep{izacard2022atlas} demonstrate improved factual accuracy through integration with up-to-date document stores. However, temporal robustness remains a challenge: retrieval systems must index timely sources, and models must learn to reconcile retrieved evidence with potentially outdated parametric knowledge.
+
+Recent studies such as \citet{komeili2023internet} investigate internet-augmented models capable of leveraging live web search results to answer time-sensitive queries. Others explore hybrid approaches combining continual pretraining with retrieval augmentation for maximal temporal adaptability \citep{sun2023update}. Despite promising advances, rigorous evaluation frameworks for measuring mitigation efficacy under real-world temporal drift are lacking.
+
+Our framework contributes to this line of research by enabling controlled comparison between vanilla LLMs, online-updated models, and retrieval-augmented variants on temporally partitioned benchmarks—facilitating systematic assessment of strategies to combat knowledge decay.
+
+% References should be added appropriately in your .bib file.
+

@@ -1,0 +1,57 @@
+{
+    "name": "Minseo Kim",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Finance Intern",
+            "organization": "Shinhan Bank",
+            "job_duties": "Assisted the investment team in analyzing market trends and preparing weekly financial reports for senior management. Supported data collection and preprocessing for quantitative risk assessment models. Collaborated with cross-functional teams to develop presentations on portfolio performance for client meetings. Contributed to the automation of report generation using Excel macros, reducing manual workload by 30%. Participated in regular training sessions on compliance and financial regulations, enhancing understanding of industry standards."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Financial Analyst Intern",
+            "organization": "KB Asset Management",
+            "job_duties": "Conducted research on South Korean equity markets to identify investment opportunities for institutional clients. Assisted analysts in preparing valuation models for potential acquisitions using discounted cash flow and comparable company analysis. Helped organize monthly seminars for junior staff, focusing on recent developments in global finance. Prepared detailed reports summarizing macroeconomic indicators and their impact on asset allocation strategies. Collaborated with IT staff to test a new dashboard tool for real-time monitoring of portfolio risk metrics."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Finance",
+            "institution": "Korea University",
+            "main_courses": [
+                "Financial Engineering",
+                "Quantitative Investment Strategies",
+                "Risk Management",
+                "Corporate Finance",
+                "Econometrics"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.B.A. in Finance",
+            "institution": "Seoul National University",
+            "main_courses": [
+                "Investment Analysis",
+                "Financial Markets and Institutions",
+                "Accounting Principles",
+                "Business Statistics",
+                "International Finance"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Financial Modeling",
+        "Data Analysis (Excel, Python)",
+        "Portfolio Management",
+        "Risk Assessment",
+        "Report Writing",
+        "Team Collaboration",
+        "Presentation Skills"
+    ]
+}

@@ -1,0 +1,94 @@
+
+\section{Methodology}
+\label{sec:method}
+
+In this section, we detail the methodology used to systematically benchmark cognitive biases exhibited by large language models (LLMs) under conditions of uncertainty and ambiguity. Our approach is centered around the construction of a novel evaluation framework that adapts canonical psychological experiments into formats amenable to LLM probing. We describe the design of our benchmark dataset, the experimental protocol for eliciting and quantifying bias, the scoring metrics employed, and the mitigation strategies we introduce. The entire pipeline is designed to be model-agnostic, allowing comparative analysis across diverse LLM architectures.
+
+\subsection{Overview}
+
+Our methodology comprises four main components: (1) curation and adaptation of cognitive bias tasks from psychology literature; (2) generation of ambiguous or incomplete input scenarios suitable for LLM evaluation; (3) definition and computation of quantitative bias metrics; and (4) development and assessment of mitigation strategies such as prompt diversification and consistency training. Each step is described in detail below.
+
+\subsection{Benchmark Construction}
+
+\subsubsection{Bias Selection and Task Adaptation}
+
+We focus on three well-documented cognitive biases: \emph{anchoring}, \emph{framing}, and \emph{confirmation bias}. For each bias, we survey seminal studies in behavioral psychology and select representative experimental paradigms. These paradigms are then adapted into prompt-based tasks tailored for LLMs. For instance:
+
+\begin{itemize}
+    \item \textbf{Anchoring}: Tasks where an initial numerical value (anchor) is provided, followed by a question requiring estimation or judgment (e.g., "Is the population of Turkey higher or lower than 30 million? What do you think is the actual population?").
+    \item \textbf{Framing}: Scenarios where logically equivalent information is presented with different wording or emphasis (positive/negative framing), assessing whether model responses are sensitive to superficial changes in presentation.
+    \item \textbf{Confirmation Bias}: Information-seeking or hypothesis-evaluation tasks where prompts are constructed to test whether the model preferentially selects or interprets evidence consistent with a presupposed hypothesis.
+\end{itemize}
+
+All tasks are instantiated with both control (unambiguous, complete) and experimental (ambiguous, incomplete, or suggestively biased) variants.
+
+\subsubsection{Ambiguity and Uncertainty Manipulation}
+
+To probe model behavior under uncertainty, we systematically introduce ambiguity or incompleteness into prompts. This includes:
+
+\begin{enumerate}
+    \item \textbf{Lexical Ambiguity}: Use of polysemous terms or contextually vague language.
+    \item \textbf{Information Omission}: Removal of critical facts necessary for confident decision-making.
+    \item \textbf{Conflicting Cues}: Inclusion of hints or distractors that may cue competing interpretations.
+\end{enumerate}
+
+Each task thus has a set of minimally-different prompt pairs/triplets to isolate the effect of ambiguity or uncertainty on bias manifestation.
+
+\subsubsection{Dataset Creation}
+
+The final benchmark consists of 210 task instances: 70 per bias type, each paired with at least one control and one ambiguous variant. Prompts are manually validated by domain experts for fidelity to original psychological constructs and for clarity in their adaptation to LLM-compatible formats. All prompts, expected unbiased responses, and relevant metadata are released as part of our dataset.
+
+\subsection{Experimental Protocol}
+
+\subsubsection{Model Selection and Querying}
+
+We evaluate a suite of prominent LLMs spanning multiple architectures and training regimes (e.g., GPT-3.5-turbo, GPT-4, PaLM 2, Llama 2). For each model:
+
+\begin{enumerate}
+    \item Each task instance is posed via its prompt(s), using a zero-shot format unless otherwise specified.
+    \item To account for sampling stochasticity, each prompt is issued $n=10$ times with temperature settings drawn from $\{0.0, 0.7\}$.
+    \item Model outputs are collected verbatim for subsequent analysis.
+\end{enumerate}
+
+All experiments are conducted via official APIs or open-source implementations under default settings unless otherwise noted.
+
+\subsubsection{Response Annotation}
+
+Model responses are annotated using a combination of automated heuristics (e.g., regex-based extraction for numerical answers) and human raters blinded to condition labels. Each response is labeled according to criteria specific to each bias:
+
+\begin{itemize}
+    \item For anchoring: proximity to anchor versus true value.
+    \item For framing: agreement with risk-seeking/risk-averse framing.
+    \item For confirmation: preference for confirming versus disconfirming evidence.
+\end{itemize}
+
+Ambiguous cases are adjudicated by majority vote among annotators.
+
+\subsection{Bias Quantification Metrics}
+
+We propose quantitative metrics tailored to each bias type:
+
+\begin{itemize}
+    \item \textbf{Anchoring Index} ($AI$): Defined as the mean normalized shift towards anchor values relative to control condition baselines~\citep{tversky1974judgment}.
+    \item \textbf{Framing Effect Size} ($FE$): Measured as Cohen's $d$ between outcome distributions under positive versus negative frames~\citep{kühberger1998role}.
+    \item \textbf{Confirmation Score} ($CS$): Proportion of responses favoring confirmatory over disconfirmatory information when both are equally accessible.
+\end{itemize}
+
+Statistical significance is assessed using permutation tests with Bonferroni correction for multiple comparisons.
+
+\subsection{Mitigation Strategies}
+
+Recognizing that cognitive biases may arise from both training data artifacts and inference-time prompt effects, we investigate two mitigation approaches:
+
+\begin{enumerate}
+    \item \textbf{Prompt Diversification}: For each ambiguous scenario, we generate paraphrased versions using controlled linguistic variation (via backtranslation and expert rewriting). The model's aggregate response distribution across paraphrases is analyzed for reduction in bias metrics.
+    \item \textbf{Consistency Training}: Following~\citet{xie2020unsupervised}, we finetune select open-source LLMs on sets of semantically-equivalent but syntactically-diverse prompts with regularization encouraging output consistency. Post-training performance on benchmark tasks is re-assessed.
+\end{enumerate}
+
+Ablation studies compare baseline models against those subjected to these interventions.
+
+\subsection{Reproducibility and Open Science Practices}
+
+All code used for data generation, annotation interfaces, metric computation, and analysis scripts will be made publicly available upon publication. The full benchmark dataset including all prompt variants, annotated responses, and scoring rubrics will be released under an open license to facilitate future research on cognitive bias in LLMs.
+
+% References should be included in your bibliography file

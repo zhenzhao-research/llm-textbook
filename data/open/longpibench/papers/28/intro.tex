@@ -1,0 +1,26 @@
+\section{Introduction}
+
+Recent advancements in large language models (LLMs) have fundamentally transformed the landscape of artificial intelligence, enabling systems to generate contextually rich and nuanced responses across a multitude of domains. With their increasing deployment in high-stakes environments, including healthcare, education, and governance, LLMs are rapidly becoming influential agents in decision-making processes that affect individuals and societies at scale. One particularly promising but sensitive application is AI-assisted policy advising, where LLMs are tasked with responding to politically charged or policy-related queries. The ability of these models to inform or even sway policy deliberations raises critical questions regarding their impartiality, transparency, and susceptibility to ideological bias.
+
+While the capacity of LLMs to engage with complex political topics offers unprecedented opportunities for democratizing expertise and broadening access to policy analysis, it also amplifies concerns about algorithmic influence on public discourse. Prior studies have shown that LLMs can inherit and reflect biases present in their training data~\cite{sheng2021societal,bender2021dangers}, potentially propagating particular viewpoints or ideologies unintentionally. This risk is exacerbated when models are deployed as advisors in contexts where neutrality and balanced reasoning are paramount. Despite growing awareness of these issues, systematic evaluations of political bias in LLM-generated recommendations remain limited, especially at a global scale encompassing diverse policy scenarios and ideological spectra.
+
+Existing work on AI fairness has predominantly focused on social biases—such as those related to gender, race, or ethnicity—and has proposed various metrics for quantifying such biases~\cite{blodgett2020language}. In contrast, the assessment of political bias and influence within LLM-driven policy advice is comparatively underexplored. Previous research has often relied on narrow sets of prompts or limited regional perspectives, lacking comprehensive benchmarks that capture the complexity and plurality of global political landscapes~\cite{hartmann2023political}. Furthermore, there remains an absence of robust frameworks for both measuring ideological leanings in model outputs and proposing actionable mitigation strategies.
+
+To address these gaps, we introduce \textbf{LLM as a Policy Advisor: Evaluating Bias and Influence in Political Recommendation}, a systematic study aimed at characterizing and mitigating political bias in LLM-based policy advising systems. Our research constructs a diverse dataset of global policy scenarios spanning multiple regions, governance structures, and contentious issues. By mapping model responses onto established political spectrum axes (e.g., left-right, libertarian-authoritarian), we quantitatively assess ideological tendencies and deviations from neutrality. Building upon this foundation, we propose novel bias quantification metrics tailored to the unique challenges of political advisory contexts and establish rigorous benchmarks for evaluating neutrality in AI-generated recommendations.
+
+Our framework further explores methods for mitigating undue influence by integrating calibration techniques designed to promote balanced reasoning and reduce the propagation of singular viewpoints. Through extensive experiments across state-of-the-art LLMs, we provide empirical insights into the prevalence and patterns of bias, offering guidance for the development of more trustworthy AI-based policy advisors.
+
+\vspace{0.5em}
+\noindent
+In summary, our contributions are as follows:
+\begin{itemize}
+    \item We construct a comprehensive dataset encompassing global policy scenarios designed to probe LLM responses across diverse ideological contexts.
+    \item We develop quantitative metrics for assessing political bias in LLM-generated recommendations using established political spectrum mappings.
+    \item We establish benchmarks for evaluating political neutrality in AI-driven policy advising systems.
+    \item We propose a generalizable framework for mitigating ideological influence in LLM-based policy advisors through response calibration techniques.
+    \item We provide an extensive empirical analysis across multiple state-of-the-art LLMs, revealing patterns of bias and offering actionable insights for future development.
+\end{itemize}
+
+Our study advances the field by providing foundational resources and methodologies necessary for transparent evaluation and responsible deployment of LLMs in politically sensitive domains. By rigorously interrogating the intersection of AI and political recommendation, we aim to foster more equitable and reliable decision-support tools for policymakers worldwide.
+
+% References would be included elsewhere in your paper

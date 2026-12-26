@@ -1,0 +1,27 @@
+
+\section{Related Work}
+
+In this section, we review existing literature relevant to our study of filter bubble effects in LLM-driven recommendation systems. We organize the discussion into three subsections: (1) Filter Bubbles and Ideological Bias in Recommendation Systems, (2) Large Language Models in Recommender Systems, and (3) Fairness and Diversity Benchmarks and Mitigation Strategies.
+
+\subsection{Filter Bubbles and Ideological Bias in Recommendation Systems}
+
+The phenomenon of filter bubbles---where users are predominantly exposed to information that reinforces their existing beliefs---has been extensively studied in the context of traditional recommender systems \cite{pariser2011filter,nguyen2014exploring}. Early work by Pariser~\cite{pariser2011filter} highlighted the societal risks associated with algorithmic curation leading to informational isolation. Subsequent empirical studies have quantified the extent of ideological bias and polarization resulting from personalized recommendations on platforms such as news aggregators and social media \cite{bakshy2015exposure,flaxman2016filter}. These works typically measure exposure diversity using metrics such as entropy or content overlap, and assess polarization by tracking shifts in user preference distributions over time.
+
+Recent research has focused on understanding how different recommendation algorithms contribute to filter bubble formation. For instance, Nguyen et al.~\cite{nguyen2014exploring} investigated collaborative filtering methods and found that high personalization often comes at the expense of content diversity. Other works have explored content-based recommenders and hybrid approaches, noting similar tendencies towards narrowing user exposure~\cite{bozdag2013bias}. While these studies provide foundational insights into filter bubbles, they largely predate the widespread adoption of large language models (LLMs) as core components of recommendation pipelines.
+
+\subsection{Large Language Models in Recommender Systems}
+
+With the advent of LLMs such as GPT-3~\cite{brown2020language} and their integration into recommender systems, there has been a growing interest in understanding how these models influence user experience. LLMs offer enhanced capabilities for natural language understanding and generation, enabling more nuanced personalization~\cite{zhang2023llmrec}. However, recent work suggests that LLM-driven recommenders may inherit or amplify biases present in their training data~\cite{sheng2021societal,bender2021dangers}. For example, Sheng et al.~\cite{sheng2021societal} demonstrated that large-scale generative models can reflect societal stereotypes and ideological biases, which may be propagated through downstream applications including recommendation.
+
+A few studies have begun to empirically investigate the role of LLMs in shaping recommendation outcomes. Zhang et al.~\cite{zhang2023llmrec} proposed an LLM-based framework for personalized recommendations and noted emergent patterns of content homogenization. Other works have examined prompt engineering techniques for controlling output diversity~\cite{liu2022prompt}, but systematic analysis of filter bubble dynamics within LLM-powered recommenders remains limited. Our work extends this line of inquiry by constructing synthetic user trajectories to quantify exposure diversity and polarization specifically within LLM-driven systems.
+
+\subsection{Fairness, Diversity Benchmarks, and De-biasing Strategies}
+
+Ensuring fairness and promoting diversity in algorithmic recommendations has become a central concern in both academia and industry~\cite{ekstrand2022fairness,singh2018fairness}. Various benchmarks have been developed to evaluate recommender system performance beyond accuracy, incorporating measures for exposure diversity, representation fairness, and long-term impact on user preference distributions~\cite{mehrotra2018towards,yang2018unbiased}. Mehrotra et al.~\cite{mehrotra2018towards} introduced a multi-faceted evaluation protocol considering short- and long-term effects on content diversity. Similarly, Yang et al.~\cite{yang2018unbiased} proposed unbiased learning-to-rank methods to mitigate popularity bias.
+
+De-biasing strategies for recommendation systems span algorithmic interventions such as re-ranking for diversity~\cite{santos2015novelty}, regularization techniques targeting exposure balance~\cite{singh2018fairness}, and stochastic methods like randomized prompting~\cite{kumar2022stochastic}. In the context of LLMs, prompt engineering has emerged as a promising avenue for influencing model outputs toward desired fairness or diversity objectives~\cite{liu2022prompt,kumar2022stochastic}. Despite these advances, there remains a lack of standardized benchmarks tailored to LLM-driven recommenders; moreover, strategies specifically designed to counteract filter bubble effects in these systems are underexplored.
+
+Our work addresses these gaps by contributing a novel dataset simulating user preference evolution under LLM-based recommendation policies, introducing metrics for measuring exposure diversity and polarization over time, and evaluating de-biasing strategies such as stochastic prompting and diversity regularization. By situating our contributions within the broader landscape of fairness-aware recommendation research, we aim to advance both methodological rigor and practical tools for mitigating filter bubbles in next-generation AI systems.
+
+
+

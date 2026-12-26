@@ -1,0 +1,87 @@
+{
+    "name": "Rohan Kumar Sharma",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Research Scientist",
+            "organization": "Indian Institute of Science (IISc), Bangalore",
+            "job_duties": "Conducts advanced research in condensed matter physics, focusing on quantum materials. Designs and executes experiments using cryogenic setups and spectroscopic techniques. Collaborates with interdisciplinary teams to interpret experimental data and publish findings in peer-reviewed journals. Supervises graduate students and interns, guiding them in laboratory protocols and project development. Secures research funding through grant proposals and participates in international conferences to present research outcomes."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2022,
+            "position": "Junior Physicist",
+            "organization": "Tata Institute of Fundamental Research (TIFR), Mumbai",
+            "job_duties": "Assisted in the development of simulation models for particle interactions in high-energy physics experiments. Managed laboratory equipment calibration and ensured compliance with safety standards. Authored technical reports detailing experiment methodologies and results for internal review. Participated in collaborative projects involving both theoretical and experimental physicists. Provided mentorship to new staff members, facilitating their integration into ongoing research initiatives."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2020,
+            "position": "Physics Intern",
+            "organization": "Bhabha Atomic Research Centre (BARC), Mumbai",
+            "job_duties": "Supported senior researchers in nuclear physics experiments, including neutron scattering studies. Assisted with the preparation of samples and maintenance of laboratory instruments. Analyzed raw data using statistical software and contributed to preliminary findings discussions. Presented weekly progress updates to the research team, highlighting challenges and solutions. Developed a keen understanding of radiation safety protocols and regulatory compliance within the lab environment."
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2019,
+            "position": "Research Intern",
+            "organization": "Indian Institute of Technology (IIT) Delhi",
+            "job_duties": "Worked on theoretical modeling of photonic crystals under the guidance of faculty mentors. Conducted literature reviews to identify gaps in current research related to optical properties. Utilized MATLAB and Python for computational simulations of crystal structures. Prepared a comprehensive report summarizing research findings for departmental presentation. Engaged in academic seminars to broaden understanding of emerging trends in physics research."
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2018,
+            "position": "Laboratory Intern",
+            "organization": "Jawaharlal Nehru University (JNU), New Delhi",
+            "job_duties": "Assisted in setting up experiments exploring magnetic properties of thin films. Recorded and organized experimental data, ensuring accuracy and reproducibility. Learned to operate advanced measurement instruments such as SQUID magnetometers. Participated in team meetings to discuss progress and troubleshoot technical issues. Contributed to drafting sections of research papers based on experimental results."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2018,
+            "end_year": 2020,
+            "degree": "M.Sc. in Physics",
+            "institution": "Indian Institute of Technology (IIT) Bombay",
+            "main_courses": [
+                "Quantum Mechanics",
+                "Statistical Physics",
+                "Solid State Physics",
+                "Advanced Laboratory Techniques",
+                "Computational Physics"
+            ]
+        },
+        {
+            "start_year": 2015,
+            "end_year": 2018,
+            "degree": "B.Sc. in Physics",
+            "institution": "University of Delhi",
+            "main_courses": [
+                "Classical Mechanics",
+                "Electromagnetism",
+                "Thermodynamics",
+                "Mathematical Methods for Physics",
+                "Optics"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2021,
+            "paper_title": "Experimental Study of Quantum Entanglement in Condensed Matter Systems",
+            "venue": "Physical Review B"
+        },
+        {
+            "year": 2020,
+            "paper_title": "Modeling Photonic Crystal Structures Using Computational Methods",
+            "venue": "Journal of Applied Physics"
+        }
+    ],
+    "skills": [
+        "Quantum Mechanics",
+        "Data Analysis (Python, MATLAB)",
+        "Scientific Writing & Presentation",
+        "Laboratory Instrumentation (Cryogenics, Spectroscopy)",
+        "Team Collaboration & Mentoring"
+    ]
+}

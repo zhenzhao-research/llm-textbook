@@ -1,0 +1,33 @@
+Copyright (c) 2026 赵震（大模型教科书项目）
+
+本仓库采用按内容类型分别许可（SPDX 标识写在对应小节）。下载、复制或使用本仓库任何文件，即表示你接受相应许可；如果你不同意，请不要使用。
+
+## 1. 正文、插图、习题、附录、教师用书与审稿文档
+
+适用目录/文件：`docs/`（除其中引用的第三方文本）、`plots/` 中由本项目生成的 SVG、`review/`、`README.md`、`CHANGELOG.md`、`B*_REPORT.md` 及其他非代码文档。
+
+许可：**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International（CC BY-NC-SA 4.0）**
+- 许可全文：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+- 你可以：复制、再分发、改编，用于非商业目的，但须署名、注明是否修改，并以相同许可共享衍生作品。
+- 你不可以：将本内容用于商业目的（除非另行取得著作权人书面许可），或附加法律/技术限制阻止他人行使许可权利。
+
+## 2. 代码
+
+适用目录：`llmbook/`、`labs/`、`projects/`、`tools/`、`tests/`、`data/` 中的本项目脚本，以及文档内标注为代码的片段（除非该片段注明来自第三方）。
+
+许可：**MIT License**（全文见 `LICENSES/MIT.txt`）。
+
+## 3. 第三方数据、模型与引用
+
+- `data/open/` 下的数据集（UCI Adult/Bank/SMS、WikiText-2 节选、HC3、CODS 2025 榜单切片、LongPIBench、SmolLM2-135M 数据卡等）遵循各自来源许可，详见 `data/open/README.md` 与各子目录的 `DATA_CARD.md` / `README.md`；**不由本书的 CC BY-NC-SA 4.0 或 MIT 重新许可**。
+- 模型权重（SmolLM2-135M、Qwen2.5-1.5B、T5-base、NLI DeBERTa 等）不随本仓库分发；使用需遵守各自模型卡/许可。
+- 论文引用与 BibTeX 仅为学术引用，不改变原论文版权；论文标题保留原题大小写。
+
+## 4. 无担保与责任限制
+
+本仓库内容按“现状”提供，不附带任何明示或默示担保（包括适销性、特定用途适用性与不侵权）。作者不对使用本仓库造成的直接或间接损失承担责任。本书不构成医疗、法律、投资或合规意见。
+
+## 5. 联系方式与变更
+
+- 勘误/问题：请使用仓库 Issue 模板 `.github/ISSUE_TEMPLATE/errata.md`（或通过 `CONTRIBUTING.md` 所列方式联系作者）。
+- 若作者后续调整许可，以本文件在仓库中的最新版本为准；已按旧许可获得的副本继续按旧许可有效。

@@ -1,0 +1,58 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This study investigates the capabilities of large language models (LLMs) in simulating conflict resolution and negotiation scenarios, with a focus on their utility as training aids for social-emotional learning. The core methodology centers on role-playing exercises, wherein LLMs are prompted to adopt specific emotional and cultural perspectives within structured negotiation or counseling dialogues. Our approach comprises three main components: (1) the construction of a novel dataset of negotiation dialogues; (2) the development and application of metrics for measuring empathy, fairness, and resolution rate; and (3) a systematic evaluation of LLMs’ performance in these simulated interactions.
+
+\subsection{Dataset Construction}
+
+To facilitate rigorous measurement, we curated a dataset of conflict resolution scenarios representative of real-world negotiation and counseling contexts. Scenario sources include publicly available negotiation transcripts, counseling session summaries, and synthesized cases reflecting diverse interpersonal conflicts. Each scenario is annotated with participant roles, emotional states, cultural backgrounds, and the desired outcomes. 
+
+We generated dialogue seeds for each scenario that specify initial conditions (e.g., sources of tension, participant goals), which serve as prompts for LLM interaction. To enrich the dataset's diversity and realism, we incorporated variations in cultural context (e.g., collectivist vs.\ individualist orientations), emotional tone (e.g., anger, anxiety, empathy), and complexity of the underlying conflict. In total, our dataset comprises 500 distinct scenarios across workplace disputes, family counseling sessions, cross-cultural negotiations, and peer-to-peer mediations.
+
+\subsection{LLM Role-Playing Framework}
+
+For each scenario in the dataset, we employ an LLM (e.g., GPT-4 or comparable models) to enact multiple participant roles. The model is instructed via system-level prompts to adopt specified emotional states and cultural backgrounds corresponding to each character. For example:
+
+\begin{quote}
+``You are Alex, an employee from a collectivist culture who feels unfairly treated by your manager. Express your concerns assertively but respectfully.''
+\end{quote}
+
+Dialogue proceeds turn-by-turn, with the LLM generating responses for both sides of the negotiation or counseling session. To ensure consistency and control over role adoption, we use explicit prompt engineering techniques---including persona descriptions, contextual reminders after each turn, and reinforcement of emotional/cultural constraints.
+
+To assess generalizability across models, we repeat each scenario using different LLM architectures (where available), controlling for temperature settings and sampling strategies. This allows for comparative analysis of model-specific behaviors in conflict resolution tasks.
+
+\subsection{Performance Measurement Metrics}
+
+Our evaluation framework focuses on three dimensions central to effective conflict resolution: empathy, fairness, and resolution rate.
+
+\textbf{Empathy:} We measure empathy using both automated sentiment analysis tools and human annotation. For automated scoring, we utilize existing emotion recognition models to quantify empathetic language markers (e.g., acknowledgment of feelings, validation statements). Human annotators independently rate each response on a five-point Likert scale for perceived empathy.
+
+\textbf{Fairness:} Fairness is assessed through linguistic indicators such as equitable proposal generation, balanced turn-taking, and avoidance of bias or favoritism. We operationalize fairness via metrics adapted from prior work in computational negotiation \cite{jiang2022fairness}, including offer equality ratio and distributive justice score.
+
+\textbf{Resolution Rate:} Resolution rate is defined as the proportion of dialogues that reach a mutually satisfactory outcome according to predefined criteria for agreement or de-escalation. Annotators determine whether a given dialogue achieves resolution based on scenario-specific goals outlined in the dataset.
+
+All metrics are computed at both the turn level (for fine-grained analysis) and dialogue level (for holistic assessment). Inter-annotator agreement is calculated for human ratings to ensure reliability.
+
+\subsection{User Study Design}
+
+To further validate our findings beyond automated metrics, we conduct a user study involving domain experts in negotiation and counseling. Participants review selected LLM-generated dialogues and provide qualitative feedback on realism, effectiveness in resolving conflict, adherence to emotional/cultural perspectives, and suitability as training materials for social-emotional learning. The study consists of two phases:
+
+\begin{itemize}
+    \item \textbf{Expert Annotation:} Experts annotate a subset of dialogues using the same empathy/fairness/resolution rubric applied in automated evaluation.
+    \item \textbf{Training Simulation Assessment:} Experts participate in mock training sessions utilizing LLM-generated scenarios as case studies. Post-session surveys capture perceptions of usefulness and areas for improvement.
+\end{itemize}
+
+Ethical approval was obtained prior to conducting the user study; all participants provided informed consent.
+
+\subsection{Analysis Procedure}
+
+We perform quantitative analysis by aggregating metric scores across scenarios and comparing performance between different LLMs and role-play configurations. Statistical tests (e.g., paired t-tests or ANOVA) are employed to identify significant differences in empathy/fairness/resolution rates across conditions. Qualitative feedback from expert reviewers is analyzed thematically to highlight strengths and limitations in current model capabilities.
+
+Additionally, we examine correlations between scenario attributes (e.g., cultural context complexity) and LLM performance to identify factors influencing successful conflict resolution simulation.
+
+\subsection{Reproducibility}
+
+All code used for prompt engineering, dialogue generation, metric computation, and annotation is made available via an open-source repository.\footnote{\url{https://github.com/anonymous/llm-conflict-resolution}} The full dataset will be released under appropriate licensing upon acceptance.
+

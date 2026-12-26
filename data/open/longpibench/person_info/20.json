@@ -1,0 +1,83 @@
+{
+    "name": "Johanna M\u00fcller",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Research Associate",
+            "organization": "Max Planck Institute for Molecular Cell Biology and Genetics",
+            "job_duties": "Conducts experimental research on cell signaling pathways in mammalian cells, focusing on protein interactions involved in cellular growth. Designs and implements CRISPR-based gene editing protocols to study gene function. Collaborates with cross-disciplinary teams to integrate bioinformatics analyses with laboratory findings. Supervises undergraduate interns and provides training in advanced microscopy techniques. Presents research outcomes at internal seminars and contributes to grant writing efforts."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Intern, Molecular Biology Laboratory",
+            "organization": "Leibniz Institute for Plant Biochemistry",
+            "job_duties": "Assisted in ongoing projects studying plant stress responses at the molecular level. Prepared RNA samples for sequencing and performed quantitative PCR analyses. Conducted literature reviews to support experimental design decisions. Maintained accurate records of all laboratory procedures and results. Presented findings during weekly lab meetings, highlighting data trends and suggesting future experiments."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Intern, Genomics Research Group",
+            "organization": "Helmholtz Zentrum M\u00fcnchen",
+            "job_duties": "Supported genomic data analysis for studies investigating genetic variation in population cohorts. Processed raw sequencing data using bioinformatics pipelines and generated summary statistics. Participated in sample collection from biobank resources under supervision. Created visualizations of genetic variants using R and Python tools. Contributed to team discussions about data interpretation and troubleshooting technical challenges."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2020,
+            "position": "Intern, Microbiology Department",
+            "organization": "Charit\u00e9 \u2013 Universit\u00e4tsmedizin Berlin",
+            "job_duties": "Performed bacterial culture experiments to examine antibiotic resistance mechanisms. Assisted with the preparation of media and reagents according to standard operating procedures. Recorded observations related to colony morphology and growth rates under various conditions. Helped optimize protocols for plasmid extraction and transformation efficiency. Summarized experiment results in detailed reports for supervisory review."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2020,
+            "end_year": 2023,
+            "degree": "M.Sc. in Molecular Biology",
+            "institution": "Freie Universit\u00e4t Berlin",
+            "main_courses": [
+                "Advanced Molecular Genetics",
+                "Cell Biology Techniques",
+                "Bioinformatics for Life Sciences",
+                "Protein Biochemistry",
+                "Scientific Communication"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2020,
+            "degree": "B.Sc. in Biology",
+            "institution": "Ludwig-Maximilians-Universit\u00e4t M\u00fcnchen",
+            "main_courses": [
+                "General Biology",
+                "Microbiology",
+                "Genetics",
+                "Biostatistics",
+                "Plant Physiology"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "CRISPR-Based Functional Analysis of Growth-Related Genes in Mammalian Cells",
+            "venue": "European Journal of Cell Biology"
+        },
+        {
+            "year": 2022,
+            "paper_title": "Quantitative PCR Reveals Stress-Induced Expression Patterns in Arabidopsis thaliana",
+            "venue": "Plant Molecular Biology Reporter"
+        }
+    ],
+    "skills": [
+        "Molecular cloning",
+        "PCR and qPCR techniques",
+        "Bioinformatics (R, Python)",
+        "Fluorescence microscopy",
+        "Scientific writing",
+        "Team collaboration",
+        "Data visualization",
+        "Experimental design"
+    ]
+}

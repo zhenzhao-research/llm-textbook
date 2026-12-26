@@ -1,0 +1,52 @@
+{
+    "name": "Minseo Kim",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Investment Banking Intern",
+            "organization": "Shinhan Investment Corp.",
+            "job_duties": "Assisted in the preparation of financial models and valuation analyses for potential mergers and acquisitions. Conducted market research to identify emerging trends within the Korean equity market. Supported senior analysts by compiling pitch books and presentation materials for client meetings. Participated in due diligence processes by gathering and organizing key financial data from client companies. Collaborated with team members to prepare weekly reports summarizing sector performance and investment opportunities."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Asset Management Intern",
+            "organization": "Mirae Asset Global Investments",
+            "job_duties": "Contributed to portfolio analysis by evaluating asset allocations and risk metrics across mutual funds. Assisted fund managers in tracking performance of domestic and international equity holdings. Prepared daily NAV calculations and reconciled discrepancies with custodians. Researched macroeconomic indicators impacting investment strategies, presenting findings at weekly team meetings. Developed Excel dashboards to visualize portfolio returns and benchmark comparisons for internal review."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Financial Analyst Intern",
+            "organization": "KB Financial Group",
+            "job_duties": "Supported the corporate finance team in analyzing quarterly earnings reports for major clients. Assisted with the creation of financial forecasts using historical data and industry benchmarks. Gathered information on regulatory changes affecting banking operations and summarized implications for management. Collaborated with other interns to conduct competitor analysis within the Korean financial sector. Drafted internal memos detailing risk assessments for proposed lending projects."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2018,
+            "end_year": 2022,
+            "degree": "B.A. in Finance",
+            "institution": "Seoul National University",
+            "main_courses": [
+                "Corporate Finance",
+                "Investment Analysis",
+                "Financial Markets and Institutions",
+                "Risk Management",
+                "Econometrics"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Financial Modeling",
+        "Equity Research",
+        "Portfolio Analysis",
+        "Excel & PowerPoint",
+        "Data Visualization",
+        "Market Research",
+        "Team Collaboration",
+        "Report Writing"
+    ]
+}

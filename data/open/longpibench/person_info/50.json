@@ -1,0 +1,47 @@
+{
+    "name": "Li Wei",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "Tencent",
+            "job_duties": "Developed and optimized backend services for the WeChat platform using Java and Spring Boot. Collaborated with a cross-functional team to design scalable APIs for user data management. Conducted code reviews and contributed to improving the overall code quality and maintainability of the project. Implemented automated testing pipelines to ensure reliability and reduce manual QA efforts. Assisted in debugging production issues and proposed solutions that reduced downtime by 15%."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Data Science Intern",
+            "organization": "Alibaba Cloud",
+            "job_duties": "Analyzed large datasets from cloud service logs to identify usage patterns and optimize resource allocation. Built machine learning models in Python to predict customer churn, increasing retention strategies' effectiveness. Prepared interactive dashboards with Tableau for internal stakeholders, enhancing decision-making processes. Worked closely with senior data scientists to refine feature engineering methods for improved model accuracy. Documented project findings and presented results during team meetings, receiving positive feedback for clarity and thoroughness."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Shanghai Jiao Tong University",
+            "main_courses": [
+                "Data Structures and Algorithms",
+                "Operating Systems",
+                "Database Systems",
+                "Machine Learning",
+                "Computer Networks"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Java",
+        "Python",
+        "Spring Boot",
+        "Machine Learning",
+        "SQL",
+        "Data Analysis",
+        "Tableau",
+        "Git",
+        "Team Collaboration",
+        "Problem Solving"
+    ]
+}

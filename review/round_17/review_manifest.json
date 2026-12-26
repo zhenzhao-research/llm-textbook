@@ -1,0 +1,170 @@
+{
+  "manifest_version": "1.0",
+  "round_id": "round_17",
+  "title": "大模型教科书（v2.3-B72 语言与源同步修订版）",
+  "version": "2.3-B72",
+  "stage": 9,
+  "profile": "standard",
+  "profile_why": "B72 为有边界的语言与排版修订，按 hard rule 12 只审变更与受影响章节，加 T7/T13 做全书一致性；不再开 1000 席全量重审。",
+  "textbook_type": "self-study",
+  "target": "code+book",
+  "subject_packs": [
+    "cs_code.md"
+  ],
+  "book_path": "book/大模型教科书_v2.3_全本阅读版.md",
+  "book_hash": "063adc7b6bc08b0b952d0d4f0fa6fda1f2a4d45f8ba4252ead5aa9422aef99b7",
+  "repo_path": ".",
+  "repo_commit": "a6c24f9",
+  "scope": "B72 语言与排版修订：源文件圈号/枚举/标签段转列表、列表空行与行内代码 LaTeX 同步、26 处截断行内数学修复、前言与版本边界回写、全本/BOOK_HASH/测试断言同步；抽审受影响章节与全书一致性",
+  "simulated": true,
+  "reviewer_roles": [
+    "T3",
+    "T6",
+    "T7",
+    "T9",
+    "T13",
+    "T15",
+    "T16"
+  ],
+  "gates_requested": [
+    9
+  ],
+  "dispatches": [
+    {
+      "role_id": "T3",
+      "role_label": "教学设计师（模拟）",
+      "stage": 9,
+      "inputs_allowed": [
+        "book_path",
+        "repo_path",
+        "objective_matrix.csv",
+        "chapter_contract.md"
+      ],
+      "inputs_forbidden": [
+        "issue_log.csv",
+        "roles/other_roles/*.md",
+        "author_notes"
+      ],
+      "output_file": "roles/T3.md",
+      "output_format": "见 references/role_cards.md 通用输出格式（issue 行 + strengths + questions）",
+      "simulated": true
+    },
+    {
+      "role_id": "T6",
+      "role_label": "中文技术编辑（模拟）",
+      "stage": 9,
+      "inputs_allowed": [
+        "book_path",
+        "repo_path",
+        "objective_matrix.csv",
+        "chapter_contract.md"
+      ],
+      "inputs_forbidden": [
+        "issue_log.csv",
+        "roles/other_roles/*.md",
+        "author_notes"
+      ],
+      "output_file": "roles/T6.md",
+      "output_format": "见 references/role_cards.md 通用输出格式（issue 行 + strengths + questions）",
+      "simulated": true
+    },
+    {
+      "role_id": "T7",
+      "role_label": "术语与一致性编辑（模拟）",
+      "stage": 9,
+      "inputs_allowed": [
+        "book_path",
+        "repo_path",
+        "objective_matrix.csv",
+        "chapter_contract.md"
+      ],
+      "inputs_forbidden": [
+        "issue_log.csv",
+        "roles/other_roles/*.md",
+        "author_notes"
+      ],
+      "output_file": "roles/T7.md",
+      "output_format": "见 references/role_cards.md 通用输出格式（issue 行 + strengths + questions）",
+      "simulated": true
+    },
+    {
+      "role_id": "T9",
+      "role_label": "配套代码工程审稿人（模拟）",
+      "stage": 9,
+      "inputs_allowed": [
+        "book_path",
+        "repo_path",
+        "objective_matrix.csv",
+        "chapter_contract.md"
+      ],
+      "inputs_forbidden": [
+        "issue_log.csv",
+        "roles/other_roles/*.md",
+        "author_notes"
+      ],
+      "output_file": "roles/T9.md",
+      "output_format": "见 references/role_cards.md 通用输出格式（issue 行 + strengths + questions）",
+      "simulated": true
+    },
+    {
+      "role_id": "T13",
+      "role_label": "排版与出版技术专家（模拟）",
+      "stage": 9,
+      "inputs_allowed": [
+        "book_path",
+        "repo_path",
+        "objective_matrix.csv",
+        "chapter_contract.md"
+      ],
+      "inputs_forbidden": [
+        "issue_log.csv",
+        "roles/other_roles/*.md",
+        "author_notes"
+      ],
+      "output_file": "roles/T13.md",
+      "output_format": "见 references/role_cards.md 通用输出格式（issue 行 + strengths + questions）",
+      "simulated": true
+    },
+    {
+      "role_id": "T15",
+      "role_label": "版权与出版合规专家（模拟）",
+      "stage": 9,
+      "inputs_allowed": [
+        "book_path",
+        "repo_path",
+        "objective_matrix.csv",
+        "chapter_contract.md"
+      ],
+      "inputs_forbidden": [
+        "issue_log.csv",
+        "roles/other_roles/*.md",
+        "author_notes"
+      ],
+      "output_file": "roles/T15.md",
+      "output_format": "见 references/role_cards.md 通用输出格式（issue 行 + strengths + questions）",
+      "simulated": true
+    },
+    {
+      "role_id": "T16",
+      "role_label": "元审稿人（教材主编）（模拟）",
+      "stage": 9,
+      "inputs_allowed": [
+        "book_path",
+        "repo_path",
+        "objective_matrix.csv",
+        "chapter_contract.md"
+      ],
+      "inputs_forbidden": [
+        "issue_log.csv",
+        "roles/other_roles/*.md",
+        "author_notes"
+      ],
+      "output_file": "roles/T16.md",
+      "output_format": "见 references/role_cards.md 通用输出格式（issue 行 + strengths + questions）",
+      "simulated": true
+    }
+  ],
+  "declaration": "本轮为模拟审稿（simulated review），不等同于真人三审三校，不产出正式审稿结论。",
+  "created_at": "2026-12-26",
+  "created_by": "review_manifest.py"
+}

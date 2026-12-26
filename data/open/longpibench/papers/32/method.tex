@@ -1,0 +1,67 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This study proposes a comprehensive framework to evaluate and enhance the robustness of Large Language Models (LLMs) in processing low-resource languages and code-switched text. Our methodology consists of four key components: (1) benchmark dataset construction for multilingual and code-switched scenarios, (2) systematic evaluation using novel linguistic robustness metrics, (3) experimental analysis of LLM performance under various fine-tuning and token normalization strategies, and (4) comparative assessment to inform inclusive multilingual AI development.
+
+\subsection{Benchmark Dataset Construction}
+
+To systematically measure LLM robustness, we introduce a novel benchmark dataset that encompasses both low-resource languages and code-switched texts. The dataset is constructed as follows:
+
+\begin{itemize}
+    \item \textbf{Language Selection}: We select a representative set of low-resource languages (\textit{e.g.}, Amharic, Yoruba, Khmer) and high-resource languages (\textit{e.g.}, English, Spanish, Mandarin). For each low-resource language, we identify corresponding high-resource pairs with existing or potential code-switching prevalence.
+    \item \textbf{Domain Coverage}: Text samples are curated from diverse domains including news articles, social media posts, conversational transcripts, and formal documents to capture varied linguistic phenomena.
+    \item \textbf{Code-Switched Data Generation}: Code-switched instances are collected from existing corpora where available (\textit{e.g.}, LinCE~\cite{aguilar2019lince}, GLUECoS~\cite{khanuja2020gluecos}), and supplemented by manual annotation or synthetic generation using linguistically-informed templates to ensure coverage across language pairs.
+    \item \textbf{Annotation Protocol}: Each data instance is annotated with metadata specifying language identity, code-switching type (intra-sentential vs.\ inter-sentential), domain, and relevant linguistic phenomena (\textit{e.g.}, borrowings, transliterations).
+    \item \textbf{Quality Control}: Native speakers and professional annotators validate the quality and authenticity of both monolingual and code-switched samples through iterative review cycles.
+\end{itemize}
+
+The resulting benchmark comprises over 20,000 samples spanning 8 low-resource languages paired with 4 high-resource languages across multiple domains.
+
+\subsection{Evaluation Metrics for Linguistic Robustness}
+
+To rigorously assess model performance beyond standard accuracy measures, we propose several metrics targeting linguistic robustness:
+
+\begin{itemize}
+    \item \textbf{Code-Switching Accuracy (CSA)}: Measures the model's ability to correctly interpret and respond to code-switched inputs at both the sentence and token levels.
+    \item \textbf{Low-Resource Generalization Score (LRGS)}: Quantifies performance degradation when processing low-resource languages relative to high-resource counterparts.
+    \item \textbf{Switch Point Sensitivity (SPS)}: Assesses how well models handle transitions between languages within sentences or discourse.
+    \item \textbf{Linguistic Error Rate (LER)}: Captures semantic and syntactic errors specific to low-resource or mixed-language contexts.
+    \item \textbf{Inclusivity Index (II)}: Aggregates overall robustness across all language pairs and switching types to provide a holistic measure of multilingual inclusivity.
+\end{itemize}
+
+Metric computations leverage both automated evaluation (using gold-standard answers or translations) and human judgment for nuanced aspects such as fluency or pragmatic appropriateness.
+
+\subsection{Experimental Protocol}
+
+We conduct a series of controlled experiments on state-of-the-art LLMs including GPT-3~\cite{brown2020language}, LLaMA~\cite{touvron2023llama}, and XLM-R~\cite{conneau2020unsupervised}. The protocol comprises the following stages:
+
+\begin{enumerate}
+    \item \textbf{Baseline Evaluation}: Models are tested on the benchmark dataset without additional adaptation. Performance is measured using the proposed metrics to establish baseline robustness profiles.
+    \item \textbf{Fine-Tuning Strategies}: Selected models are fine-tuned on subsets of the benchmark data with varying proportions of low-resource and code-switched samples. We compare standard supervised fine-tuning with multi-task learning approaches that jointly optimize for monolingual and code-switched understanding.
+    \item \textbf{Token Normalization Techniques}: We investigate preprocessing methods such as subword tokenization (\textit{e.g.}, SentencePiece~\cite{kudo2018sentencepiece}), transliteration normalization, and language-tagged token augmentation. Their impact on model robustness is systematically evaluated.
+    \item \textbf{Ablation Analysis}: To isolate the contribution of each methodological component, we perform ablation studies by selectively removing fine-tuning or normalization steps and measuring resultant changes in robustness metrics.
+    \item \textbf{Human Evaluation}: For a subset of outputs---particularly those involving complex code-switching or rare linguistic constructs---native speakers rate correctness, fluency, and cultural appropriateness using standardized rubrics.
+\end{enumerate}
+
+All experiments are conducted on cloud-based compute resources with reproducible settings; hyperparameters for fine-tuning are selected via grid search.
+
+\subsection{User Study Design}
+
+To complement automated measurements, we deploy a user study involving bilingual speakers proficient in target language pairs. Participants are presented with randomly sampled model outputs from different experimental conditions and asked to:
+
+\begin{enumerate}
+    \item Rate comprehension accuracy on a Likert scale (1--5).
+    \item Identify any semantic or pragmatic errors induced by code-switching.
+    \item Provide qualitative feedback on inclusivity and naturalness.
+\end{enumerate}
+
+Responses are aggregated to calibrate metric thresholds and validate findings from automated evaluations.
+
+\subsection{Implementation Details}
+
+All dataset construction scripts, evaluation tools, fine-tuning pipelines, and metric computation modules are implemented in Python using open-source libraries (\textit{e.g.}, HuggingFace Transformers~\cite{wolf2020transformers}, spaCy). Annotator guidelines and user study materials are made publicly available for reproducibility.
+
+By integrating rigorous measurement protocols with targeted technical interventions, our methodology aims to advance robust multilingual NLP for inclusive AI systems.
+

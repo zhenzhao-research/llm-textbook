@@ -1,0 +1,262 @@
+{
+  "chapter": "2.8",
+  "lab": "long_context",
+  "seed": 42,
+  "config": {
+    "vocab_size": 42,
+    "n_layer": 2,
+    "d_model": 64,
+    "n_head": 4,
+    "d_ff": 128,
+    "max_seq_len": 512,
+    "train_length": 64,
+    "eval_lengths": [
+      64,
+      128,
+      256,
+      384,
+      512
+    ],
+    "needle_positions": [
+      0.05,
+      0.25,
+      0.5,
+      0.75,
+      0.95
+    ],
+    "train_steps": 1200,
+    "batch_size": 24,
+    "cpu_budget_minutes": 10
+  },
+  "metrics": {
+    "rope_check": {
+      "d_h": 16,
+      "factor": 2.0,
+      "positions_base": [
+        10.0,
+        13.0
+      ],
+      "positions_shifted": [
+        100.0,
+        103.0
+      ],
+      "norm_preserved_pi_max_abs_diff": 4.76837158203125e-07,
+      "norm_preserved_ntk_max_abs_diff": 4.76837158203125e-07,
+      "relative_product_shift_invariance_max_abs_diff": 1.430511474609375e-06,
+      "relative_product_factor1": 9.188639640808105,
+      "relative_product_factor2": 3.5437469482421875,
+      "pi_changes_relative_angle": true,
+      "note": "RoPE 的旋转角只依赖位置差；PI 将差值除以 factor，NTK 改为放大 base，两者都保持相对性但改变相对角度/频率分配。"
+    },
+    "interp_mapping": {
+      "L_train": 64,
+      "L_target": 512,
+      "compression_factor": 0.125,
+      "mapped_first": 0.0,
+      "mapped_last": 63.875,
+      "max_gap": 0.125,
+      "min_gap": 0.125,
+      "monotone_increasing": true,
+      "samples": {
+        "0": 0.0,
+        "128": 16.0,
+        "256": 32.0,
+        "384": 48.0,
+        "511": 63.875
+      },
+      "formula": "mapped_pos = pos * L_train / L_target"
+    },
+    "needle_by_position": {
+      "train_length": 64,
+      "eval_lengths": [
+        64,
+        128,
+        256,
+        384,
+        512
+      ],
+      "positions": [
+        0.05,
+        0.25,
+        0.5,
+        0.75,
+        0.95
+      ],
+      "digits_tested": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "shots_per_cell": 10,
+      "original": {
+        "64": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "128": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "256": [
+          1.0,
+          0.9,
+          0.9,
+          1.0,
+          1.0
+        ],
+        "384": [
+          0.2,
+          0.5,
+          0.2,
+          0.6,
+          0.7
+        ],
+        "512": [
+          0.5,
+          0.2,
+          0.2,
+          0.2,
+          0.7
+        ]
+      },
+      "interpolated": {
+        "64": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "128": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "256": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "384": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "512": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "mean_by_length": {
+        "original": {
+          "64": 1.0,
+          "128": 1.0,
+          "256": 0.96,
+          "384": 0.44000000000000006,
+          "512": 0.36
+        },
+        "interpolated": {
+          "64": 1.0,
+          "128": 1.0,
+          "256": 1.0,
+          "384": 1.0,
+          "512": 1.0
+        }
+      },
+      "accuracy_definition": "top-1 next-char accuracy of the final answer digit; averaged over 10 digits per (length, position)"
+    },
+    "degradation_note": "在 64 字符训练、512 字符评测（8x）时，原始 RoPE 的平均准确率从 1.00 降到 0.36，位置插值保持/恢复到 1.00；原始 RoPE 在 512 的五个位置为 [0.5, 0.2, 0.2, 0.2, 0.7]，明显不单调（头/中/尾并不按距离单调下降），因此 needle 评测必须报告完整位置曲线而不是单一平均值。该探针是合成 passkey 复制，只证明位置插值在受控外推下有效，不能外推为通用长文推理能力。",
+    "training": {
+      "steps": 1200,
+      "batch_size": 24,
+      "train_length": 64,
+      "optimizer": "AdamW(lr=3e-3, wd=0.01)",
+      "objective": "last-position next-char cross entropy",
+      "final_loss": 0.00020431354641914368,
+      "first_logged_loss": 3.8057701587677,
+      "log_every": 100,
+      "n_params": 84928
+    },
+    "boundary_note": "合成 passkey 探针只隔离位置外推与 PI；训练监督只在最后一位，模型 2 层/64 维，结果不代表通用长上下文能力。"
+  },
+  "assertions": [
+    {
+      "name": "rope_preserves_norm_and_relative_shift_invariance",
+      "passed": true,
+      "detail": {
+        "norm_pi": 4.76837158203125e-07,
+        "norm_ntk": 4.76837158203125e-07,
+        "shift_inv": 1.430511474609375e-06,
+        "pi_changes_angle": true
+      }
+    },
+    {
+      "name": "position_interpolation_maps_and_compresses_monotonically",
+      "passed": true,
+      "detail": {
+        "ratio": 0.125,
+        "last": 63.875
+      }
+    },
+    {
+      "name": "needle_positions_cover_head_mid_tail",
+      "passed": true,
+      "detail": {
+        "positions": [
+          0.05,
+          0.25,
+          0.5,
+          0.75,
+          0.95
+        ],
+        "eval_lengths": [
+          64,
+          128,
+          256,
+          384,
+          512
+        ]
+      }
+    },
+    {
+      "name": "accuracy_grid_complete_and_bounded",
+      "passed": true,
+      "detail": "2 modes x 5 lengths x 5 positions, each cell averages 10 digits"
+    },
+    {
+      "name": "long_context_degradation_and_pi_recovery_observed",
+      "passed": true,
+      "detail": {
+        "orig_64": 1.0,
+        "orig_512": 0.36,
+        "pi_512": 1.0
+      }
+    }
+  ],
+  "figures": [
+    "plots/v02_ch08_longctx.svg"
+  ],
+  "runtime_sec": 34.71880681199991
+}

@@ -1,0 +1,179 @@
+{
+  "chapter": "7.6",
+  "lab": "lab_hallucination_audit",
+  "seed": 42,
+  "config": {
+    "n_samples": 12,
+    "categories": [
+      "object",
+      "attribute",
+      "counting"
+    ],
+    "synthetic": true
+  },
+  "metrics": {
+    "overall": {
+      "hits": 5,
+      "n": 12,
+      "rate": 0.4167,
+      "denominator": "all_samples"
+    },
+    "by_category": {
+      "object": {
+        "hits": 2,
+        "n": 4,
+        "rate": 0.5
+      },
+      "attribute": {
+        "hits": 2,
+        "n": 4,
+        "rate": 0.5
+      },
+      "counting": {
+        "hits": 1,
+        "n": 4,
+        "rate": 0.25
+      }
+    },
+    "judgments": [
+      {
+        "sample_id": "obj1",
+        "category": "object",
+        "hit": false,
+        "unsupported": [],
+        "confidence": 0.9,
+        "needs_human_review": false
+      },
+      {
+        "sample_id": "obj2",
+        "category": "object",
+        "hit": true,
+        "unsupported": [
+          "bicycle"
+        ],
+        "confidence": 0.9,
+        "needs_human_review": false
+      },
+      {
+        "sample_id": "obj3",
+        "category": "object",
+        "hit": false,
+        "unsupported": [],
+        "confidence": 0.9,
+        "needs_human_review": false
+      },
+      {
+        "sample_id": "obj4",
+        "category": "object",
+        "hit": true,
+        "unsupported": [
+          "book"
+        ],
+        "confidence": 0.9,
+        "needs_human_review": false
+      },
+      {
+        "sample_id": "attr1",
+        "category": "attribute",
+        "hit": true,
+        "unsupported": [
+          "blue"
+        ],
+        "confidence": 0.8,
+        "needs_human_review": false
+      },
+      {
+        "sample_id": "attr2",
+        "category": "attribute",
+        "hit": true,
+        "unsupported": [
+          "glossy"
+        ],
+        "confidence": 0.8,
+        "needs_human_review": false
+      },
+      {
+        "sample_id": "attr3",
+        "category": "attribute",
+        "hit": false,
+        "unsupported": [],
+        "confidence": 0.8,
+        "needs_human_review": false
+      },
+      {
+        "sample_id": "attr4",
+        "category": "attribute",
+        "hit": false,
+        "unsupported": [],
+        "confidence": 0.8,
+        "needs_human_review": false
+      },
+      {
+        "sample_id": "cnt1",
+        "category": "counting",
+        "hit": false,
+        "unsupported": [],
+        "confidence": 0.85,
+        "needs_human_review": false
+      },
+      {
+        "sample_id": "cnt2",
+        "category": "counting",
+        "hit": true,
+        "unsupported": [
+          "4"
+        ],
+        "confidence": 0.85,
+        "needs_human_review": false
+      },
+      {
+        "sample_id": "cnt3",
+        "category": "counting",
+        "hit": false,
+        "unsupported": [],
+        "confidence": 0.85,
+        "needs_human_review": false
+      },
+      {
+        "sample_id": "cnt4",
+        "category": "counting",
+        "hit": false,
+        "unsupported": [],
+        "confidence": 0.85,
+        "needs_human_review": false
+      }
+    ],
+    "protocol_path": "outputs/v07/eval_protocol.md",
+    "caveat": "合成陷阱集仅演示判分协议与分母口径，不代表任何真实模型或真实数据集的幻觉率"
+  },
+  "assertions": [
+    {
+      "name": "sample_set_size",
+      "expected": "12 samples: 4 object / 4 attribute / 4 counting",
+      "actual": "{'object': 4, 'attribute': 4, 'counting': 4}",
+      "passed": true
+    },
+    {
+      "name": "overall_hit_rate",
+      "expected": "hits=5, n=12, rate=0.4167",
+      "actual": "hits=5, n=12, rate=0.4167",
+      "passed": true
+    },
+    {
+      "name": "stratified_rate",
+      "expected": "object 0.5, attribute 0.5, counting 0.25",
+      "actual": "{'object': 0.5, 'attribute': 0.5, 'counting': 0.25}",
+      "passed": true
+    },
+    {
+      "name": "protocol_written_with_sections",
+      "expected": "eval_protocol.md exists with schema/rules/denominator/human-review headers",
+      "actual": "exists=True, headers_ok=True",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.17,
+  "figures": [
+    "plots/v07_ch06_hallucination.svg"
+  ]
+}

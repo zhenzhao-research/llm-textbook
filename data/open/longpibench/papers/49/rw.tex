@@ -1,0 +1,37 @@
+
+\section{Related Work}
+
+Reproducibility in computational science has become a critical concern as the complexity of machine learning and data-driven research increases. Our work intersects multiple areas: automated scientific reproducibility, paper–code alignment datasets, LLM-based agents for scientific reasoning, and benchmarks for reproducibility assessment. In this section, we review prior work along these axes.
+
+\subsection{Automated Scientific Reproducibility}
+
+Efforts to automate the process of reproducing computational experiments have gained traction in recent years. Early approaches focused on standardizing experiment documentation and code sharing~\cite{stodden2016enhancing}, often relying on author compliance or manual curation. Tools such as CodaLab~\cite{codalab} and ReproZip~\cite{chirigati2016reprozip} facilitate packaging code and environments, reducing technical barriers for reproduction. However, these systems require explicit author participation and do not address the challenge of extracting experimental details from natural language descriptions in papers.
+
+Recent advances leverage information extraction techniques to parse methods sections and recover experiment protocols~\cite{naseem2022systematic}. Yet, these methods typically target narrow domains (e.g., biomedical protocols) and lack the generality required for broad computational science. Automated pipelines for end-to-end reproduction remain rare; some recent efforts employ rule-based or template-driven extraction~\cite{hou2020reproschema}, but they struggle with diverse paper structures and implicit reporting practices.
+
+Our work differentiates itself by utilizing large language models (LLMs) as autonomous agents capable of reading scientific papers, extracting experiment configurations, and orchestrating their execution without reliance on explicit templates or author-provided artifacts.
+
+\subsection{Paper–Code Alignment Datasets}
+
+The creation of large-scale datasets linking scientific papers to their corresponding code repositories is fundamental to enabling reproducibility research at scale. Notable examples include the Papers with Code initiative~\cite{paperswithcode}, which aligns arXiv preprints with open-source implementations and aggregates evaluation results. Other efforts, such as SciGit~\cite{scigit} and CodeSearchNet~\cite{husain2019codesearchnet}, provide resources for mapping publications to code or for mining code snippets from literature.
+
+Despite their utility, existing datasets often exhibit noisy alignments due to ambiguous references or incomplete code availability. Furthermore, these resources rarely capture the detailed mapping between textual experiment descriptions and specific code components (e.g., scripts or configuration files). Some recent works propose semi-automatic matching based on citation graphs or text similarity~\cite{kanakia2020hybrid}, but fine-grained correspondences remain underexplored.
+
+Our contribution extends this line of research by curating a dataset of paper–code pairs enriched with structured annotations of methods, datasets, hyperparameters, and outcomes, facilitating both automated reproduction and systematic gap analysis.
+
+\subsection{LLM Agents for Scientific Reasoning}
+
+Large language models have demonstrated impressive capabilities in natural language understanding, code generation, and reasoning tasks~\cite{brown2020language,chowdhery2022palm}. Recent research explores their application as autonomous agents capable of tool use, planning, and iterative problem solving~\cite{yao2023react}. In scientific domains, LLMs have been employed for tasks such as summarizing articles~\cite{goyal2022news}, extracting entities~\cite{sachan2021extracting}, or answering domain-specific queries~\cite{saparov2022language}.
+
+However, the use of LLM agents to interpret complex experimental protocols from research papers and autonomously execute them remains nascent. Approaches such as Auto-GPT and related agentic frameworks demonstrate promise in multi-step reasoning and environment interaction~\cite{auto-gpt}, but their application to robust scientific reproduction is largely unexplored. Challenges include grounding LLM outputs in executable workflows, managing ambiguities in natural language descriptions, and handling incomplete or missing information.
+
+Our system builds upon these agentic paradigms by equipping LLMs with specialized tools for parsing papers, retrieving relevant code assets, configuring experiments, executing them in controlled environments, and evaluating reproducibility—all within an integrated pipeline.
+
+\subsection{Benchmarks and Analysis of Reproducibility Gaps}
+
+Quantitative benchmarks are essential for measuring progress in reproducibility research. Previous work has proposed metrics for assessing reproducibility at various levels: from binary judgments of experiment repeatability~\cite{pineau2021improving} to nuanced analyses that consider variance across implementations or datasets~\cite{raff2019step}. Initiatives like the NeurIPS Reproducibility Challenge~\cite{pineau2018neurips} crowdsource manual reproduction attempts across hundreds of published papers; while valuable, these efforts are labor-intensive and limited in scale.
+
+There is growing interest in automating reproducibility assessment using standardized evaluation suites~\cite{kiela2021dynabench} or meta-analyses over public results repositories~\cite{henderson2018deep}. However, few benchmarks systematically track the provenance of reproduction failures—whether due to missing methodological details, unavailable data/code, or ambiguities in reporting.
+
+Our work introduces a new benchmark grounded in automated reproduction attempts by LLM agents. By systematically logging extraction errors, execution failures, and output discrepancies relative to reported results across a curated set of paper–code pairs, our benchmark enables fine-grained analysis of reproducibility gaps in computational science.
+

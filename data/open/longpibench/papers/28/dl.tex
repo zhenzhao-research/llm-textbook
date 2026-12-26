@@ -1,0 +1,26 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+This work provides an in-depth analysis of Large Language Models (LLMs) in the context of policy advisory, specifically focusing on their responses to politically charged questions and the potential for ideological bias. By constructing a comprehensive dataset of global policy scenarios and employing a political spectrum mapping methodology, our study systematically quantifies the degree and directionality of bias present in LLM-generated recommendations. The introduction of novel bias quantification metrics and political neutrality benchmarks offers a robust framework for evaluating AI-based policy advisors, facilitating transparency and accountability in their deployment.
+
+Our findings reveal that LLMs, despite extensive pre-training on diverse corpora, are susceptible to manifesting discernible ideological leanings in their responses. These biases can be traced to both the underlying data distributions and reinforcement learning protocols employed during model fine-tuning. Notably, even when prompted with neutral or ambiguous queries, models may subtly favor certain policy positions, potentially influencing end-users' decision-making processes. This underscores the importance of continuous monitoring and assessment of LLM outputs, especially as these systems become increasingly integrated into governance, journalism, and public discourse.
+
+Furthermore, the proposed mitigation framework demonstrates promising results in reducing overt bias without significantly compromising the informativeness or relevance of model outputs. By incorporating adversarial debiasing strategies and post-hoc calibration methods, we show that it is feasible to steer LLMs towards greater political neutrality. This has direct implications for stakeholders seeking to deploy AI systems in sensitive domains where impartiality is paramount.
+
+Importantly, our research highlights the multifaceted nature of bias in AI: it is not merely a technical artifact but also reflects broader socio-cultural dynamics embedded within training data and model design choices. As such, addressing bias requires interdisciplinary collaboration, integrating insights from political science, ethics, and machine learning.
+
+\subsection{Limitations}
+
+While our study advances the understanding of LLM behavior in political advisory settings, several limitations warrant consideration. First, the dataset of global policy scenarios—though diverse—may not fully capture the complexity and nuance inherent in real-world policy debates. Certain regions or ideological perspectives might be underrepresented due to language barriers or data availability constraints. Future work should strive for more comprehensive datasets that encompass a wider array of cultural contexts and policy issues.
+
+Second, our evaluation relies on political spectrum mapping based on expert annotation and external benchmarks. While this approach provides interpretability, it introduces subjectivity into bias quantification. Discrepancies among annotators regarding what constitutes ``neutral'' or ``biased'' responses could affect metric reliability. Automated or crowd-sourced annotation methods may help mitigate this limitation but introduce new challenges related to consistency and validity.
+
+Third, our experiments primarily utilize state-of-the-art transformer-based models at a fixed point in time. Given the rapid evolution of LLM architectures and training paradigms, observed patterns of bias may shift as models are updated or retrained on new datasets. Longitudinal studies tracking changes over successive model generations would provide valuable insights into the persistence or attenuation of ideological influence.
+
+Fourth, while our mitigation framework reduces measurable bias along specified dimensions, it does not guarantee complete impartiality across all possible axes (e.g., intersectional identities, minority viewpoints). There remains an open question as to whether true neutrality is achievable given current modeling techniques and available data. Further research is needed to explore more granular definitions of fairness and develop adaptive debiasing mechanisms tailored to specific use cases.
+
+Finally, our study focuses on textual outputs from LLMs rather than multimodal systems that incorporate images or structured data. As AI advisors increasingly leverage heterogeneous information sources, future research should investigate how biases propagate across modalities and whether cross-modal calibration techniques are effective.
+
+In summary, while this work lays foundational groundwork for evaluating and mitigating bias in AI-driven policy advising systems, ongoing efforts are required to address remaining gaps. We advocate for interdisciplinary engagement and iterative refinement of both datasets and methodologies to ensure that LLMs serve as responsible and equitable policy advisors.

@@ -1,0 +1,20 @@
+{
+  "schema": "llmbook.anchor_priority.v1",
+  "checked_at": "2026-12-25",
+  "source": "outputs/vApp/anchor_verification_levels.json",
+  "n_remaining_cpu_rows": 0,
+  "n_chapters_with_remaining_cpu": 0,
+  "priority_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "rules": {
+    "P0": "该章尚无锚点进 Lab：优先补第一条机制探针，消除整章空白。",
+    "P1": "该章已有 1 条锚点进 Lab、剩 1 条 CPU 候选：按章顺序继续补齐。",
+    "P2": "服务/立场类候选：机制切面间接，先复核是否保留在 CPU 候选池。"
+  },
+  "chapters": [],
+  "candidates": [],
+  "note": "B52 后剩余 CPU 候选按章优先级表；P0/P1/P2 只由“该章是否已有锚点进 Lab”和少量服务/立场类例外机械推导，不表示论文重要性或已完成验证。"
+}

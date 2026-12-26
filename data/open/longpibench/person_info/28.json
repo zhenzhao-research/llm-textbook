@@ -1,0 +1,51 @@
+{
+    "name": "Dmitry Sergeevich Ivanov",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "Yandex",
+            "job_duties": "Assisted in the development of a microservices-based backend for a search optimization project. Collaborated with senior engineers to implement RESTful APIs and integrated automated testing frameworks using Python and Pytest. Participated in daily stand-up meetings and contributed ideas for improving code efficiency and maintainability. Analyzed performance bottlenecks and proposed solutions that reduced query response time by 15%. Documented technical workflows and prepared user guides for internal use."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Machine Learning Intern",
+            "organization": "Sberbank Technology",
+            "job_duties": "Worked on a team tasked with developing predictive models for customer behavior analysis using scikit-learn and TensorFlow. Cleaned and preprocessed large datasets, ensuring data quality for machine learning pipelines. Implemented feature engineering techniques to improve model accuracy and participated in hyperparameter tuning sessions. Presented findings to stakeholders during weekly progress meetings and received positive feedback on communication skills. Assisted in writing technical reports detailing experiment results and methodologies."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Moscow Institute of Physics and Technology",
+            "main_courses": [
+                "Algorithms and Data Structures",
+                "Machine Learning",
+                "Operating Systems",
+                "Database Systems",
+                "Computer Networks"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Efficient Feature Selection Techniques for Financial Data Prediction",
+            "venue": "Proceedings of the Russian Conference on Artificial Intelligence"
+        }
+    ],
+    "skills": [
+        "Python",
+        "Java",
+        "Machine Learning",
+        "Data Analysis",
+        "SQL",
+        "TensorFlow",
+        "Team Collaboration",
+        "Problem Solving"
+    ]
+}

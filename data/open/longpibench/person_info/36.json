@@ -1,0 +1,39 @@
+{
+    "name": "Johannes Schneider",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Electrical Engineering Intern",
+            "organization": "Siemens AG",
+            "job_duties": "Assisted the engineering team in designing circuit layouts for industrial automation equipment. Conducted tests on prototype devices to ensure compliance with safety and performance standards. Supported senior engineers by preparing technical documentation and schematic diagrams for ongoing projects. Collaborated with cross-functional teams to troubleshoot electrical faults and propose effective solutions. Participated in weekly meetings to present progress updates and discuss project milestones, demonstrating strong communication and teamwork skills."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Electrical Engineering",
+            "institution": "Technische Universit\u00e4t M\u00fcnchen",
+            "main_courses": [
+                "Circuit Theory",
+                "Power Electronics",
+                "Digital Signal Processing",
+                "Control Systems",
+                "Electromagnetic Fields",
+                "Microcontrollers and Embedded Systems"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Circuit Design",
+        "MATLAB",
+        "PCB Layout",
+        "Technical Documentation",
+        "Team Collaboration",
+        "Problem Solving",
+        "Embedded Systems Programming",
+        "AutoCAD Electrical"
+    ]
+}

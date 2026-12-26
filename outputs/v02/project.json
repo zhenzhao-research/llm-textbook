@@ -1,0 +1,90 @@
+{
+  "volume": 2,
+  "name": "预训练预算与 Scaling 报告",
+  "seed": 42,
+  "budget_plan": {
+    "compute_flops": 1e+21,
+    "optimal_params": 2187076063.5561357,
+    "optimal_tokens": 76205244730.11261,
+    "tokens_per_param": 34.84343594625814,
+    "predicted_loss": 2.296675077101999,
+    "bootstrap_band": {
+      "p05": 2.2948632379214406,
+      "p50": 2.296806768660289,
+      "p95": 2.2985148829923436,
+      "n": 30
+    },
+    "strategy_memory_gb": {
+      "ddp_dp8": 2.963582976,
+      "zero1_dp8": 1.516248192,
+      "zero2_dp8": 1.275025728,
+      "zero3_dp8": 1.056776832,
+      "tp4_pp2_dp2": 0.46599936,
+      "tp4_zero3_pp2": 0.333901344
+    },
+    "best_strategy": "tp4_zero3_pp2",
+    "external_range_note": "1e23/1e25 为外推，不作为承诺"
+  },
+  "rubric": {
+    "checks": [
+      {
+        "id": "R1",
+        "criterion": "数据去重、PII 清理与污染标记有量化结果和边界",
+        "passed": true,
+        "detail": "token 90,405→去重后 82,881；PII 残留 0；注入污染 20/20 被标记，误伤 0；注意小数据上的规则不能替代全量审计。",
+        "evidence": [
+          "outputs/v02/ch02.json#metrics.token_after_dedup",
+          "outputs/v02/ch02.json#metrics.contam_flags"
+        ]
+      },
+      {
+        "id": "R2",
+        "criterion": "稳定性实验给出 lr×accum 扫描、梯度裁剪与 spike 注入对照",
+        "passed": true,
+        "detail": "扫描 6 组 lr×accum；spike 注入后 clip 的 val 4.490→4.479→终值 4.304，不裁剪终值 4.406；clip 记录 21 次裁剪。",
+        "evidence": [
+          "outputs/v02/ch05.json#metrics.scan",
+          "outputs/v02/ch05.json#metrics.spike_experiment"
+        ]
+      },
+      {
+        "id": "R3",
+        "criterion": "并行策略显存账与 CPU DDP 数值对齐均有实测",
+        "passed": true,
+        "detail": "ddp_dp8 2.964 GB→zero3_dp8 1.057 GB→tp4_zero3_pp2 0.334 GB（单卡）；CPU Gloo DDP grad max diff 1.12e-08，update max diff 2.98e-08。",
+        "evidence": [
+          "outputs/v02/ch06.json#metrics.strategy_table",
+          "outputs/v02/ch06.json#metrics.ddp_demo"
+        ]
+      },
+      {
+        "id": "R4",
+        "criterion": "Scaling 拟合报告指数、区间、预算最优点与外推标记",
+        "passed": true,
+        "detail": "alpha=0.339（bootstrap 5–95% [0.315, 0.362]）、beta=0.284，MAPE 0.41%；C=1e21 最优 N=2.19B、D=76.2B、L=2.297（局部最小=True）；C=1e23 标为外推。",
+        "evidence": [
+          "outputs/v02/ch07.json#metrics.fit_exponents",
+          "outputs/v02/ch07.json#metrics.allocation"
+        ]
+      },
+      {
+        "id": "R5",
+        "criterion": "长上下文评测显示退化与位置插值修复，且方法边界清楚",
+        "passed": true,
+        "detail": "训练长 64 的 MiniGPT 在 512 长度 passkey 准确率原模型 0.36，位置插值后 1.00；384 长度 0.44→1.00。PI 改动相对角度，非免费午餐。",
+        "evidence": [
+          "outputs/v02/ch08.json#metrics.needle_by_position"
+        ]
+      }
+    ],
+    "n_checks": 5,
+    "n_passed": 5,
+    "score": 1.0,
+    "all_passed": true
+  },
+  "artifacts": [
+    "outputs/v02/project/report.md",
+    "outputs/v02/project/overview.svg"
+  ],
+  "runtime_sec": 0.137
+}

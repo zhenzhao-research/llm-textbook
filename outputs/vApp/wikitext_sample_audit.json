@@ -1,0 +1,36 @@
+{
+  "schema": "llmbook.wikitext_sample_audit.v1",
+  "checked_at": "2026-12-25",
+  "source_path": "data/open/wikitext2/train_first8000_raw.txt",
+  "source_sha256": "4d71c04cf575d8d837fe71fcb4d3e3d07934ac851f75dd94752e6fe114889f5b",
+  "source_chars": 2354946,
+  "sample_rule": "按原文行序取长度≥120字符的前200行（确定性，无随机）",
+  "n_segments": 200,
+  "sampled_chars": 149290,
+  "counts": {
+    "email_like": 0,
+    "url_like": 0,
+    "ipv4_like": 0,
+    "phone_like": 0,
+    "explicit_term_like": 0
+  },
+  "segments_with_hits": 0,
+  "hit_segments": [],
+  "checks": [
+    {
+      "name": "fixed_200_segments",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "name": "sha256_recorded",
+      "passed": true
+    },
+    {
+      "name": "all_counts_nonnegative",
+      "passed": true
+    }
+  ],
+  "all_ok": true,
+  "boundary": "仅对固定 200 段做 email/URL/IPv4/电话样式/英文脏词词干的启发式正则统计；不是人工逐条审读，不能证明无 PII、无毒性、无偏见或无版权风险，也不构成法律合规审核。"
+}

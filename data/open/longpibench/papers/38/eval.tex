@@ -1,0 +1,80 @@
+
+\section{Evaluation}
+
+\subsection{Experimental Setup}
+
+To systematically evaluate the temporal reasoning capabilities of large language models (LLMs) in planning and scheduling contexts, we constructed a comprehensive benchmark comprising 500 natural-language scheduling tasks. Each task requires the model to process temporal constraints, such as meeting durations, availability windows, precedence relations, and overlapping events, and generate feasible schedules or validate given solutions.
+
+We selected three representative LLMs for evaluation: GPT-4 (OpenAI), Llama-3 (Meta), and PaLM-2 (Google). Each model was accessed via their respective APIs with temperature set to 0.2 to minimize randomness in outputs. For each task, models were prompted with scenario descriptions and queried for either an explicit schedule or a feasibility assessment. To ensure fairness, prompts were standardized across models.
+
+Performance was measured using two primary metrics:
+\begin{itemize}
+    \item \textbf{Temporal Consistency}: The proportion of outputs satisfying all temporal constraints specified in the problem.
+    \item \textbf{Constraint Satisfaction}: The proportion of outputs that correctly respect all logical and resource constraints (e.g., no overlaps, correct ordering).
+\end{itemize}
+Additionally, qualitative error analysis was performed to categorize failure modes. We further evaluated two augmentation methods: (i) \textit{Structured Decoding}, which enforces output formats via constrained generation; and (ii) \textit{Hybrid Planning Module}, which combines LLM reasoning with a symbolic planner for validation and repair.
+
+All experiments were conducted on the same dataset splits, with results averaged over three random seeds.
+
+\subsection{Main Results}
+
+Table~\ref{tab:main-results} summarizes the performance of baseline LLMs on the full benchmark. GPT-4 achieves the highest temporal consistency ($85.6\%$), followed by PaLM-2 ($74.2\%$) and Llama-3 ($68.7\%$). Constraint satisfaction follows similar trends. These results demonstrate that while state-of-the-art LLMs show promising ability in temporal reasoning tasks, significant gaps remain compared to human-level performance ($>97\%$, measured via expert annotation).
+
+\begin{table}[h]
+    \centering
+    \caption{Temporal Reasoning Performance of LLMs on Scheduling Benchmark}
+    \label{tab:main-results}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Model} & \textbf{Temporal Consistency (\%)} & \textbf{Constraint Satisfaction (\%)} \\
+        \midrule
+        GPT-4         & 85.6                              & 83.9                                 \\
+        PaLM-2        & 74.2                              & 71.5                                 \\
+        Llama-3       & 68.7                              & 66.8                                 \\
+        Human Expert  & 98.4                              & 97.9                                 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:main-results}, all evaluated models lag behind human experts in both metrics. Notably, GPT-4 exhibits relatively strong temporal consistency but still makes systematic errors on problems involving complex precedence relations or multi-party constraints.
+
+To further analyze model capabilities under varying task complexities, Table~\ref{tab:complexity-results} presents results segmented by problem type: single-event scheduling, multi-event sequencing, and resource-constrained scheduling.
+
+\begin{table}[h]
+    \centering
+    \caption{LLM Performance by Scheduling Task Type}
+    \label{tab:complexity-results}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Task Type}              & \textbf{GPT-4 (\%)} & \textbf{PaLM-2 (\%)} & \textbf{Llama-3 (\%)} \\
+        \midrule
+        Single Event Scheduling         & 94.1                & 88.5                 & 83.3                  \\
+        Multi-Event Sequencing          & 82.7                & 71.4                 & 66.1                  \\
+        Resource-Constrained Scheduling & 79.8                & 62.9                 & 59.0                  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+From Table~\ref{tab:complexity-results}, it is evident that LLM performance drops markedly as problem complexity increases, especially when resource conflicts or intricate dependencies are present. For instance, while GPT-4 solves most single-event scheduling cases correctly ($94.1\%$), its accuracy declines to $79.8\%$ on resource-constrained problems.
+
+These findings suggest that current LLMs excel at straightforward temporal reasoning but struggle with compounded constraints typical in real-world planning scenarios.
+
+\subsection{Ablation Studies}
+
+To investigate pathways for improvement, we conducted ablation studies evaluating two proposed augmentations: structured decoding and hybrid planning modules.
+
+First, we assessed the impact of structured decoding by constraining model outputs to follow a predefined schema representing time intervals and event orderings explicitly. This intervention increased GPT-4's temporal consistency from $85.6\%$ to $90.3\%$, PaLM-2 from $74.2\%$ to $80.1\%$, and Llama-3 from $68.7\%$ to $73.5\%$. The improvement was most pronounced on multi-event sequencing tasks (e.g., GPT-4: $82.7\%\rightarrow89.0\%$), indicating that enforcing structure helps mitigate ambiguities inherent in free-form text responses.
+
+Second, we integrated a hybrid planning module that post-processes candidate schedules generated by the LLM using a symbolic constraint solver for validation and minimal repair when violations are detected. With this approach, GPT-4 achieved $93.8\%$ temporal consistency and $92.6\%$ constraint satisfaction overall—approaching human expert levels—while PaLM-2 reached $86.9\%$ consistency and $84.2\%$ satisfaction.
+
+Ablation analyses further revealed key failure modes addressed by these interventions:
+\begin{itemize}
+    \item Without augmentation, models frequently misinterpret overlapping constraints ($12$\%-15$\%$ of failures) or omit necessary precedence relations ($18$\%-22$\%$).
+    \item Structured decoding reduced omission errors by half; hybrid planning nearly eliminated constraint violation errors.
+    \item On resource-constrained scheduling tasks, hybrid planning improved GPT-4's accuracy from $79.8\%$ to $92.1\%$, demonstrating robustness against combinatorial complexity.
+\end{itemize}
+
+Overall, these results underscore that while vanilla LLMs possess substantial latent ability for temporal reasoning, targeted architectural modifications yield significant gains—particularly for challenging scheduling scenarios requiring strict adherence to complex constraints.
+
+\paragraph{Takeaway Messages} 
+Our evaluation demonstrates three core insights: (1) Current LLMs achieve reasonable performance on simple scheduling tasks but face substantial limitations as constraint complexity grows; (2) Structured output formats significantly improve model reliability; (3) Hybrid integration with symbolic planners bridges much of the remaining gap toward expert-level consistency and correctness in temporal reasoning tasks.

@@ -1,0 +1,331 @@
+{
+  "project": "v09_ops_audit",
+  "title": "风控审核助手端到端评测与最小复现包",
+  "chapter_refs": [
+    "9.1",
+    "9.2",
+    "9.3",
+    "9.4",
+    "9.5",
+    "9.6"
+  ],
+  "rubric": [
+    {
+      "id": "R1",
+      "criterion": "同时报告 PR-AUC 与 ROC-AUC，并解释差异",
+      "weight": 1.0,
+      "passed": true,
+      "evidence": [
+        "outputs/v09/ch01.json#metrics.pr_auc",
+        "outputs/v09/ch01.json#metrics.roc_auc"
+      ]
+    },
+    {
+      "id": "R2",
+      "criterion": "路由给覆盖率-漏放率曲线与期望成本，并交代采样校正与标签延迟",
+      "weight": 1.0,
+      "passed": true,
+      "evidence": [
+        "outputs/v09/ch01.json#metrics.routing_curve",
+        "outputs/v09/ch01.json#metrics.threshold_costs",
+        "outputs/v09/ch01.json#metrics.label_delay_gap"
+      ]
+    },
+    {
+      "id": "R3",
+      "criterion": "沙箱超时、崩溃、禁网正确归类，pass@k 口径齐全",
+      "weight": 1.0,
+      "passed": true,
+      "evidence": [
+        "outputs/v09/ch03.json#probes",
+        "outputs/v09/ch03.json#failure_breakdown",
+        "outputs/v09/ch03.json#pass_at_1"
+      ]
+    },
+    {
+      "id": "R4",
+      "criterion": "复现指标落在原 Lab 区间内，且给出效应量与置信区间",
+      "weight": 1.0,
+      "passed": true,
+      "evidence": [
+        "outputs/v09/ch06.json#repro",
+        "outputs/v09/ch06.json#effect_size_ci",
+        "outputs/v09/ch06.json#ablation"
+      ]
+    },
+    {
+      "id": "R5",
+      "criterion": "审稿式自评五维度齐全且每条有可打开的证据指针",
+      "weight": 1.0,
+      "passed": true,
+      "evidence": [
+        "outputs/v09/project/review_self_assessment.md",
+        "outputs/v09/ch06.json#self_review"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "R1",
+      "criterion": "同时报告 PR-AUC 与 ROC-AUC，并解释差异",
+      "passed": true,
+      "detail": "PR-AUC=0.373 vs ROC-AUC=0.886（基率 0.048）：低正例率下假阳性数被大量真阴性稀释，ROC-AUC 仍高；PR-AUC 以精确率为纵轴、上限受基率约束，更直接暴露人工审核队列的纯度。",
+      "evidence": [
+        "outputs/v09/ch01.json#metrics.pr_auc",
+        "outputs/v09/ch01.json#metrics.roc_auc"
+      ]
+    },
+    {
+      "id": "R2",
+      "criterion": "路由给覆盖率-漏放率曲线与期望成本，并交代采样校正与标签延迟",
+      "passed": true,
+      "detail": "成本最优 t=0.130 期望成本 1200（t=0.5 为 2350）；路由容量 0→10%→20%→30%→50% 漏放率 0.312→0.250→0.208→0.146→0.000，单样本成本 1.250→1.111→1.108→1.110→1.099；先验校正 ECE 0.152→0.007；未成熟正例 23 个，naive FNR 0.360 低于 oracle 0.583。",
+      "evidence": [
+        "outputs/v09/ch01.json#metrics.routing_curve",
+        "outputs/v09/ch01.json#metrics.threshold_costs",
+        "outputs/v09/ch01.json#metrics.label_delay_gap"
+      ]
+    },
+    {
+      "id": "R3",
+      "criterion": "沙箱超时、崩溃、禁网正确归类，pass@k 口径齐全",
+      "passed": true,
+      "detail": "探针：{'timeout': 'timeout', 'crash': 'crash', 'memory': 'crash', 'network_blocked': 'network_blocked', 'forbidden': 'forbidden', 'wrong': 'failed', 'passed': 'passed'}；200 次候选运行异常分布 {'passed': 109, 'failed': 30, 'timeout': 25, 'crash': 20, 'network_blocked': 16, 'forbidden': 0}；pass@1=0.545，pass@10=0.950（20 题×10 候选，p20 的 c=0 时 pass@10=0）。",
+      "evidence": [
+        "outputs/v09/ch03.json#probes",
+        "outputs/v09/ch03.json#failure_breakdown",
+        "outputs/v09/ch03.json#pass_at_1"
+      ]
+    },
+    {
+      "id": "R4",
+      "criterion": "复现指标落在原 Lab 区间内，且给出效应量与置信区间",
+      "passed": true,
+      "detail": "原 Lab pass@1=0.545、pass@10=0.950；独立重跑差值为 0.0e+00（逐题通过数 20/20 一致），逐题 bootstrap 95% 区间 [0.410, 0.680] 覆盖原值；单变量消融（关静态网络扫描）16 个候选翻转，pass@1 提升 0.080，CI [-0.115, -0.045]，Cohen's d_z=-1.04。",
+      "evidence": [
+        "outputs/v09/ch06.json#repro",
+        "outputs/v09/ch06.json#effect_size_ci",
+        "outputs/v09/ch06.json#ablation"
+      ]
+    },
+    {
+      "id": "R5",
+      "criterion": "审稿式自评五维度齐全且每条有可打开的证据指针",
+      "passed": true,
+      "detail": "五维平均分 3.80/5，最低 3：novelty→outputs/v09/ch03_summary.md；reliability→outputs/v09/repro/metrics.json#abs_diff_pass_at_1；clarity→outputs/v09/ch03_summary.md；reproducibility→outputs/v09/repro/repro.sh；limitations→outputs/v09/repro/README.md#limitations",
+      "evidence": [
+        "outputs/v09/project/review_self_assessment.md",
+        "outputs/v09/ch06.json#self_review"
+      ]
+    }
+  ],
+  "n_passed": 5,
+  "n_rubric": 5,
+  "score": 1.0,
+  "end_to_end": {
+    "scene": "合成交易文本风控审核助手：基线打分 → 重采样校正/标签延迟体检 → 成本最优阈值 → 容量约束人机路由 → 机器文本检测对抗鲁棒性 → 异常沙箱与复现自评",
+    "baseline": {
+      "roc_auc": 0.8856222587719298,
+      "pr_auc": 0.37341930210033164,
+      "base_rate": 0.0475
+    },
+    "sampling_calibration": {
+      "ece_raw": 0.15221888302993453,
+      "ece_adjusted": 0.007032403268592531
+    },
+    "label_delay": {
+      "mature_rate": 0.9104166666666667,
+      "true_positives_missing": 23,
+      "naive_FNR": 0.36,
+      "oracle_FNR": 0.5833333333333334
+    },
+    "cost_threshold": {
+      "best_threshold": 0.13,
+      "best_expected_cost": 1200.0,
+      "at_0.5_expected_cost": 2350.0
+    },
+    "routing_points": [
+      {
+        "capacity": 0.0,
+        "auto_coverage": 1.0,
+        "miss_rate_overall": 0.3125,
+        "cost_per_item": 1.25,
+        "auto_FNR": 0.3125,
+        "auto_FPR": 0.09868421052631579,
+        "n_routed": 0
+      },
+      {
+        "capacity": 0.1,
+        "auto_coverage": 0.9,
+        "miss_rate_overall": 0.25,
+        "cost_per_item": 1.1114583333333334,
+        "auto_FNR": 0.3076923076923077,
+        "auto_FPR": 0.06666666666666667,
+        "n_routed": 96
+      },
+      {
+        "capacity": 0.2,
+        "auto_coverage": 0.8,
+        "miss_rate_overall": 0.20833333333333334,
+        "cost_per_item": 1.1083333333333334,
+        "auto_FNR": 0.3225806451612903,
+        "auto_FPR": 0.048846675712347354,
+        "n_routed": 192
+      },
+      {
+        "capacity": 0.3,
+        "auto_coverage": 0.7,
+        "miss_rate_overall": 0.14583333333333334,
+        "cost_per_item": 1.1104166666666666,
+        "auto_FNR": 0.25925925925925924,
+        "auto_FPR": 0.043410852713178294,
+        "n_routed": 288
+      },
+      {
+        "capacity": 0.5,
+        "auto_coverage": 0.5,
+        "miss_rate_overall": 0.0,
+        "cost_per_item": 1.0989583333333333,
+        "auto_FNR": 0.0,
+        "auto_FPR": 0.04103671706263499,
+        "n_routed": 480
+      }
+    ],
+    "text_detector": {
+      "before": {
+        "AUROC": 1.0,
+        "F1": 0.9966329966329966
+      },
+      "after": {
+        "synonym": {
+          "AUROC": 0.882261433841504,
+          "F1": 0.0
+        },
+        "reorder": {
+          "AUROC": 0.860838259478199,
+          "F1": 0.0
+        },
+        "noise": {
+          "AUROC": 0.5622027645673141,
+          "F1": 0.0
+        }
+      },
+      "robustness_gap": {
+        "synonym": {
+          "gap_AUROC": 0.11773856615849598,
+          "gap_F1": 0.9966329966329966
+        },
+        "reorder": {
+          "gap_AUROC": 0.13916174052180097,
+          "gap_F1": 0.9966329966329966
+        },
+        "noise": {
+          "gap_AUROC": 0.4377972354326859,
+          "gap_F1": 0.9966329966329966
+        }
+      },
+      "sequence_signal_AUROC": 1.0
+    },
+    "sandbox": {
+      "pass_at_1": 0.545,
+      "pass_at_10": 0.95,
+      "failure_breakdown": {
+        "passed": 109,
+        "failed": 30,
+        "timeout": 25,
+        "crash": 20,
+        "network_blocked": 16,
+        "forbidden": 0
+      }
+    },
+    "reproducibility": {
+      "pass_at_1_original": 0.545,
+      "pass_at_1_rerun": 0.545,
+      "abs_diff": 0.0,
+      "ci": {
+        "n": 20,
+        "mean_a": 0.545,
+        "mean_b": 0.0,
+        "mean_diff": 0.545,
+        "ci_low": 0.41000000000000003,
+        "ci_high": 0.6799999999999999,
+        "alpha": 0.05,
+        "n_boot": 2000,
+        "seed": 96,
+        "cohen_d": 1.7960413425486736,
+        "ci_excludes_zero": true,
+        "prob_a_better": 0.95
+      },
+      "ablation_mean_diff": -0.07999999999999999,
+      "ablation_ci": [
+        -0.11499999999999999,
+        -0.045000000000000005
+      ]
+    },
+    "self_review_mean_score": 3.8,
+    "reading_cards": {
+      "n_cards": 8,
+      "status_summary": {
+        "共识": 1,
+        "争议": 4,
+        "可能被推翻": 3
+      },
+      "n_falsifiable_questions": 8
+    }
+  },
+  "artifacts": [
+    "outputs/v09/project.json",
+    "outputs/v09/project/report.md",
+    "outputs/v09/project/overview.svg",
+    "outputs/v09/project/review_self_assessment.md",
+    "outputs/v09/project/repro/README.md",
+    "outputs/v09/project/repro/run_repro.py",
+    "outputs/v09/project/repro/repro.sh",
+    "outputs/v09/project/repro/environment.txt",
+    "outputs/v09/project/repro/seeds.json",
+    "outputs/v09/project/repro/metrics.json",
+    "outputs/v09/project/repro/manifest.json"
+  ],
+  "repro_manifest": [
+    {
+      "file": "outputs/v09/project/repro/README.md",
+      "bytes": 1413,
+      "sha256": "1ecaf9b8932c1c366c0d463abb175f34f8eb2cbfb8066f772c4b0235f6b3b5a2"
+    },
+    {
+      "file": "outputs/v09/project/repro/run_repro.py",
+      "bytes": 1317,
+      "sha256": "2511864e01767dc13bbc922b301c827afecefd3f1ce8c9e44dae836fa603dd59"
+    },
+    {
+      "file": "outputs/v09/project/repro/repro.sh",
+      "bytes": 330,
+      "sha256": "bdc6f8825d3fb72c16a9fd02f0047013baa3b7f67e93601f5275a8fc58dcc138"
+    },
+    {
+      "file": "outputs/v09/project/repro/environment.txt",
+      "bytes": 343,
+      "sha256": "cf3bbaac4631adc882d67977f1eaaa449f9eb18379661b1fe75217ca0851f024"
+    },
+    {
+      "file": "outputs/v09/project/repro/seeds.json",
+      "bytes": 417,
+      "sha256": "e79808ee107e188b512fcb9df867101c9aa392e7d8fff70c379d764518651b0c"
+    },
+    {
+      "file": "outputs/v09/project/repro/metrics.json",
+      "bytes": 897,
+      "sha256": "1db2af851e1a96d5f35e4eb050316b1f9952ec572535f3e6f126033643eb8761"
+    },
+    {
+      "file": "outputs/v09/project/repro/review_self_assessment.md",
+      "bytes": 1961,
+      "sha256": "41097d2c6d725b3f99229a7a7a363bb9facea078e7ea12293696f45569370852"
+    },
+    {
+      "file": "outputs/v09/project/review_self_assessment.md",
+      "bytes": 1961,
+      "sha256": "41097d2c6d725b3f99229a7a7a363bb9facea078e7ea12293696f45569370852"
+    }
+  ]
+}

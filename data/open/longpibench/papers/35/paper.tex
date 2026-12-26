@@ -1,0 +1,149 @@
+
+\documentclass{article}
+\usepackage{iclr2024_conference,times}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+
+\title{Formatting Instructions for ICLR 2024 \\ Conference Submissions}
+
+\author{Antiquus S.~Hippocampus, Natalia Cerebro \& Amelie P. Amygdale \thanks{ Use footnote for providing further information
+about author (webpage, alternative address)---\emph{not} for acknowledging
+funding agencies.  Funding acknowledgements go at the end of the paper.} \\
+Department of Computer Science\\
+Cranberry-Lemon University\\
+Pittsburgh, PA 15213, USA \\
+\texttt{\{hippo,brain,jen\}@cs.cranberry-lemon.edu} \\
+\And
+Ji Q. Ren \& Yevgeny LeNet \\
+Department of Computational Neuroscience \\
+University of the Witwatersrand \\
+Joburg, South Africa \\
+\texttt{\{robot,net\}@wits.ac.za} \\
+\AND
+Coauthor \\
+Affiliation \\
+Address \\
+\texttt{email}
+}
+
+
+\usepackage[utf8]{inputenc} 
+\usepackage[T1]{fontenc} 
+\usepackage{url}          
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+
+\usepackage{wrapfig}
+\usepackage{times}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{algorithmic}
+
+
+\usepackage{tikz}
+\usepackage{subcaption}
+\usepackage{bbm}
+\usepackage{dsfont}
+\usepackage{filecontents}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{mathrsfs}
+\usepackage{amsthm}
+
+\usepackage{lipsum}
+
+\usepackage{endnotes}
+
+\usepackage{grffile}
+\usepackage[font=bf]{caption}
+\usepackage{color, url}
+\usepackage{xspace} 
+\usepackage[ruled,linesnumbered]{algorithm2e}
+\usepackage{epstopdf}
+\usepackage{balance}
+\usepackage{bm}
+\usepackage{rotating}
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newtheorem{condition}{Condition}
+
+
+\newcommand{\lnorm}[1]{\ensuremath{\left\Vert#1\right\Vert}}
+\newcommand{\myproof}[1]{\smallskip\noindent{\textit {#1}.}~}
+\newcommand{\myremark}[1]{\smallskip\noindent{\textit {#1}.}~}
+
+
+\newcommand{\argmin}{\operatornamewithlimits{argmin}}
+\newcommand{\myparatight}[1]{\noindent{\bf {#1}:}~}
+
+
+\title{LLM-Aided Benchmark Generation for Human Preference Modeling}
+
+
+
+\author{%
+  David S.~Hippocampus\thanks{Use footnote for providing further information
+    about author (webpage, alternative address)---\emph{not} for acknowledging
+    funding agencies.} \\
+  Department of Computer Science\\
+  Cranberry-Lemon University\\
+  Pittsburgh, PA 15213 \\
+  \texttt{hippo@cs.cranberry-lemon.edu} \\
+  % examples of more authors
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \AND
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+}
+
+
+\begin{document}
+
+
+\maketitle
+
+\input{abstract}
+ 
+\input{intro}
+\input{rw}
+\input{method}
+\input{eval}
+\input{dl}
+\input{conclusion}
+  
+
+\bibliography{reference} 
+\bibliographystyle{plainnat}
+
+\end{document}

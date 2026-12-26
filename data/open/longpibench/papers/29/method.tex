@@ -1,0 +1,65 @@
+
+\section{Method}
+
+In this section, we detail the methodology for measuring creativity in Large Language Model (LLM)-generated art and storytelling. Our approach is centered on developing and validating a benchmark suite that quantitatively and qualitatively assesses creative outputs in text-based generation tasks. We describe the construction of our creativity evaluation framework, the design of new metrics, the compilation of datasets, and the procedures for both automated and human evaluation.
+
+\subsection{Overview}
+
+Our method is structured around three core components: (1) the definition and operationalization of creativity metrics tailored to generative models; (2) the assembly of a diverse benchmark dataset encompassing multiple creative domains; and (3) the implementation of measurement protocols, including both algorithmic analysis and human annotation. Additionally, we explore human-AI co-creation workflows to assess collaborative creativity.
+
+\subsection{Creativity Metrics}
+
+We propose a multi-dimensional set of metrics to quantify creativity in LLM-generated content. The metrics are designed to capture aspects such as divergence from training data, semantic novelty, and perceived originality:
+
+\paragraph{Divergence from Training Data}
+To measure how generated outputs differ from known training distributions, we employ n-gram overlap statistics and embedding-based similarity measures. For each generated sample, we compute its lexical and semantic distance to samples retrieved from a representative subset of the model's pretraining corpus. Specifically, we utilize cosine similarity over contextual embeddings (e.g., BERT or Sentence Transformers) to assess semantic divergence.
+
+\paragraph{Semantic Novelty}
+We introduce an automated metric for semantic novelty based on clustering techniques. Generated texts are embedded into a high-dimensional semantic space; we then calculate their average distance from centroids formed by training data clusters. Higher distances indicate greater semantic novelty.
+
+\paragraph{Human-Labeled Originality}
+To ground our measurements in human judgment, we conduct annotation studies where raters evaluate generated samples for originality, surprise, and inventiveness using standardized Likert scales. Inter-rater reliability is assessed via Cohen’s kappa. These annotations serve both as a validation set for our automated metrics and as an independent measure of creativity.
+
+\subsection{Benchmark Dataset Construction}
+
+We curate an open benchmark dataset designed for comprehensive creativity assessment across multiple genres:
+
+\begin{itemize}
+    \item \textbf{Genres}: The dataset spans poetry, short stories, visual art prompts, and design instructions.
+    \item \textbf{Source Material}: For each genre, we collect reference samples from established literary anthologies, online creative writing forums, public domain art descriptions, and instructional repositories.
+    \item \textbf{Model Outputs}: We generate creative samples using state-of-the-art LLMs (e.g., GPT-4, LLaMA-2), sampling under various temperature and prompt conditions to maximize diversity.
+    \item \textbf{Human Baselines}: To contextualize model performance, we include matched human-authored samples drawn from crowdworkers instructed to maximize creativity.
+\end{itemize}
+
+All data is annotated with genre tags, prompt provenance, and metadata describing generation parameters.
+
+\subsection{Measurement Protocols}
+
+We employ a two-stage measurement protocol combining automated analyses with human evaluations:
+
+\paragraph{Automated Analysis}
+Each generated sample is processed through our suite of creativity metrics. Results are aggregated per genre and model configuration. Statistical significance is tested using non-parametric methods (e.g., Mann–Whitney U test) to compare distributions across models and baseline sets.
+
+\paragraph{Human Evaluation}
+A cohort of trained annotators rates subsets of model- and human-generated samples. Raters are blinded to source identity to mitigate bias. Annotation guidelines emphasize criteria such as originality (novelty relative to known conventions), inventiveness (degree of transformation or reinterpretation), and aesthetic quality (where applicable). We analyze correlations between automated scores and human ratings to calibrate metric validity.
+
+\subsection{Human-AI Co-Creation Workflows}
+
+To further examine creativity in collaborative contexts, we design user studies simulating human-AI co-creation:
+
+\begin{itemize}
+    \item Participants interact with LLMs in iterative storytelling or art prompt sessions.
+    \item Each session alternates between human input (e.g., plot advancement or thematic selection) and model continuation.
+    \item Creativity is assessed at each stage using both our automated metrics and post-hoc human ratings.
+    \item Qualitative feedback is solicited regarding perceived synergy, inspiration, and satisfaction.
+\end{itemize}
+
+These workflows enable us to probe not only isolated model outputs but also emergent properties arising from human-AI collaboration.
+
+\subsection{Standardization and Open Resource Release}
+
+All evaluation codebases, annotated datasets, metric implementations, and study protocols are released under open licenses to facilitate reproducibility. Standardized templates for reporting generative diversity and creativity scores are provided to promote consistent benchmarking in future research.
+
+\subsection{Summary}
+
+Through rigorous metric development, careful dataset curation, robust measurement protocols, and dedicated study of co-creative processes, our method establishes a principled foundation for evaluating creativity in LLM-generated art and storytelling. This approach advances both theoretical understanding and practical assessment tools for generative AI systems.

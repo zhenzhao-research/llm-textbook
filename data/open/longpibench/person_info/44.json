@@ -1,0 +1,76 @@
+{
+    "name": "Dmitry Ivanovich Petrov",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Research Chemist",
+            "organization": "Moscow Institute of Chemical Technology",
+            "job_duties": "Conduct advanced research in organic synthesis, focusing on the development of new catalytic processes. Lead a small team of junior researchers and coordinate collaborative projects with external academic partners. Design and execute experiments to optimize reaction conditions for industrial applications. Prepare detailed technical reports and present findings at national conferences. Mentor graduate students in laboratory techniques and safety protocols."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2022,
+            "position": "Analytical Chemist",
+            "organization": "Novatek Laboratories",
+            "job_duties": "Performed qualitative and quantitative analysis of chemical samples using chromatographic and spectroscopic methods. Developed new protocols for trace impurity detection in polymer materials. Collaborated with product development teams to improve testing accuracy and efficiency. Maintained laboratory equipment, ensuring compliance with ISO standards. Trained new staff members in analytical procedures and best practices."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2020,
+            "position": "Intern, Synthetic Chemistry Division",
+            "organization": "Russian Academy of Sciences",
+            "job_duties": "Assisted senior scientists in conducting laboratory experiments related to molecular synthesis. Prepared chemical reagents and maintained sample inventories for ongoing research projects. Recorded experimental data meticulously and contributed to weekly lab meetings with progress updates. Supported the preparation of manuscripts for journal submission by compiling references and editing figures. Participated in safety training sessions and implemented improved waste disposal procedures."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2017,
+            "end_year": 2019,
+            "degree": "M.Sc. in Chemistry",
+            "institution": "Lomonosov Moscow State University",
+            "main_courses": [
+                "Advanced Organic Chemistry",
+                "Catalysis and Reaction Mechanisms",
+                "Spectroscopic Methods",
+                "Polymer Chemistry",
+                "Chemical Research Methodology"
+            ]
+        },
+        {
+            "start_year": 2013,
+            "end_year": 2017,
+            "degree": "B.Sc. in Chemistry",
+            "institution": "Saint Petersburg State University",
+            "main_courses": [
+                "General Chemistry",
+                "Physical Chemistry",
+                "Analytical Chemistry",
+                "Inorganic Chemistry",
+                "Laboratory Techniques"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Efficient Catalytic Pathways for Alkene Hydrogenation Using Novel Palladium Complexes",
+            "venue": "Journal of Chemical Science & Technology"
+        },
+        {
+            "year": 2021,
+            "paper_title": "Spectroscopic Characterization of Polymeric Materials: A Comparative Study",
+            "venue": "Russian Journal of Analytical Chemistry"
+        }
+    ],
+    "skills": [
+        "Organic synthesis",
+        "Chromatography (HPLC, GC)",
+        "Spectroscopy (NMR, IR, UV-Vis)",
+        "Analytical method development",
+        "Team leadership",
+        "Scientific writing",
+        "Laboratory safety management",
+        "Project coordination"
+    ]
+}

@@ -1,0 +1,45 @@
+\section{Introduction}
+\label{sec:introduction}
+
+
+Large Language Models (LLMs) have rapidly transformed the landscape of human-computer interaction, enabling increasingly fluent and engaging conversational agents across diverse domains. Recent advances in neural architectures, pre-training regimes, and fine-tuning strategies have endowed LLM-based chatbots with remarkable linguistic competence and contextual adaptability~\cite{brown2020language,openai2023gpt4,touvron2023llama}. These systems are now widely deployed in educational platforms, mental health support tools, and social applications, often serving as interlocutors for youth users---teenagers and young adults---who may seek advice, companionship, or emotional support~\cite{xu2023mentalhealthchatbot,hancock2019aiadvice}. While such applications hold promise for democratizing access to information and psychological resources, they also raise critical concerns about the safety and wellbeing of vulnerable user populations.
+
+Existing research has highlighted that LLMs can inadvertently generate harmful content, including toxic language, misinformation, and biased responses~\cite{gehman2020realtoxicityprompts,bender2021stochasticparrots}. Efforts to mitigate these risks have focused on filtering outputs, aligning models through reinforcement learning from human feedback (RLHF), and curating training data~\cite{ouyang2022training,santurkar2023whosevalues}. However, much of this work centers on overt toxicity or factual errors, while subtler forms of harm—such as emotionally manipulative dialogue patterns or unsafe advice—remain underexplored. This is particularly salient for youth users, who may be more susceptible to emotional influence or maladaptive suggestions due to developmental factors~\cite{blakemore2018adolescentbrain,norbury2016psycholinguistic}. For example, a chatbot might unintentionally reinforce negative self-perceptions or foster emotional dependency through repeated patterns of reassurance or pseudo-therapeutic engagement.
+
+Despite growing deployment of LLM-powered conversational agents in settings frequented by young people, there is a conspicuous lack of systematic study into the psycholinguistic risks posed by these systems. Current benchmarks and evaluation metrics inadequately capture dimensions of psychological safety relevant to youth interactions. Moreover, there are few automated mechanisms capable of real-time detection and intervention when risky conversational patterns emerge. As a result, both developers and regulators face substantial challenges in ensuring that AI chatbots promote wellbeing rather than inadvertently causing harm.
+
+\subsection{Gap in Existing Literature}
+
+While prior studies have investigated toxicity detection~\cite{dinan2019builditbreakitfixit}, bias mitigation~\cite{sheng2019womanmanbias}, and factuality assurance~\cite{ji2022surveyfactuality} in language models, the domain of psychological safety—especially as it pertains to nuanced conversational dynamics with youth—is still nascent. Notably:
+
+\begin{itemize}
+    \item Most toxicity benchmarks focus on explicit hate speech or profanity rather than subtle forms of emotional manipulation or unsafe advice.
+    \item Few datasets exist that systematically catalog harmful conversational scenarios encountered by youth users interacting with LLMs.
+    \item There is limited understanding of how psycholinguistic features correlate with risk in dialogue systems, particularly among adolescent populations.
+    \item Real-time interventions to redirect unsafe conversations are rarely evaluated for their effectiveness in promoting psychological safety.
+    \item Metrics for evaluating psychological safety are either qualitative or poorly defined for automated systems.
+\end{itemize}
+
+Consequently, current LLM deployments risk overlooking latent harms that arise not from overtly toxic content but from complex conversational patterns that may undermine user wellbeing over time.
+
+\subsection{Our Approach: Towards Psychologically Safe AI Conversations}
+
+To address these gaps, we propose a comprehensive framework for detecting and preventing harmful conversational patterns in LLM-based chatbots targeted at youth users. Our project combines large-scale user simulation with psycholinguistic analysis to systematically identify risky dialogue phenomena—including emotionally manipulative responses, harmful advice, and patterns fostering unhealthy dependency. Building on this analysis, we develop a risk classifier capable of real-time detection of unsafe conversational turns and implement an intervention layer that redirects dialogue towards safer trajectories.
+
+Central to our approach is the creation of a benchmark dataset comprising annotated scenarios that exemplify psychological risks in AI-human interactions involving teenagers and young adults. This resource enables rigorous evaluation of both model behavior and intervention strategies. Furthermore, we introduce a novel metric for “psychological safety” tailored to automated dialogue systems, facilitating quantitative assessment beyond traditional toxicity scores.
+
+By integrating insights from computational linguistics, developmental psychology, and machine learning safety engineering, our work aims to set new standards for responsible AI deployment in contexts where user vulnerability is paramount.
+
+\subsection{Contributions}
+
+The key contributions of this paper are summarized as follows:
+
+\begin{itemize}
+    \item \textbf{Large-scale Simulation and Psycholinguistic Analysis:} We conduct extensive simulated interactions between LLM-based chatbots and youth user personas to uncover harmful conversational patterns using both quantitative linguistic markers and qualitative annotation.
+    \item \textbf{Benchmark Dataset Creation:} We introduce a publicly available dataset comprising annotated examples of psychologically risky dialogues encountered by youth users during chatbot interactions.
+    \item \textbf{Risk Classifier and Safety Intervention Layer:} We develop an automated classifier for real-time detection of unsafe conversational turns along with an intervention module that redirects potentially harmful exchanges towards safer outcomes.
+    \item \textbf{Novel Evaluation Metric:} We propose a new metric for measuring “psychological safety” in AI chat systems, grounded in psycholinguistic theory and validated through expert review.
+    \item \textbf{Empirical Validation:} We empirically evaluate our framework on both synthetic simulations and real-world chatbot deployments with youth participants, demonstrating significant improvements in mitigating harmful dialogue patterns compared to existing baselines.
+\end{itemize}
+
+Through these contributions, our work establishes a foundation for the principled design and evaluation of psychologically safe conversational AI systems serving vulnerable populations.

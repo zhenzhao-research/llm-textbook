@@ -1,0 +1,62 @@
+{
+    "name": "Minseo Kim",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2024,
+            "position": "Research Intern",
+            "organization": "Korea Institute of Science and Technology",
+            "job_duties": "Assisted in the synthesis and characterization of novel organic compounds for battery applications. Conducted spectroscopic analysis using NMR and FTIR techniques to confirm molecular structures. Supported the team in optimizing reaction conditions to improve yield and purity of chemical products. Collaborated with senior researchers to prepare samples for electrochemical testing and documented experimental results meticulously. Presented weekly progress reports during lab meetings, highlighting key findings and troubleshooting strategies."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2023,
+            "position": "Laboratory Intern",
+            "organization": "Seoul National University Department of Chemistry",
+            "job_duties": "Participated in a research project focused on catalytic mechanisms in transition metal complexes. Prepared reagents and maintained laboratory equipment, ensuring compliance with safety protocols. Assisted in running kinetic experiments and collected data for further analysis. Contributed to literature reviews and helped draft sections of internal research documentation. Collaborated with graduate students on poster presentations for departmental seminars."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Chemistry",
+            "institution": "Seoul National University",
+            "main_courses": [
+                "Advanced Organic Synthesis",
+                "Physical Chemistry",
+                "Spectroscopy Methods",
+                "Electrochemistry",
+                "Chemical Kinetics"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Chemistry",
+            "institution": "Yonsei University",
+            "main_courses": [
+                "Inorganic Chemistry",
+                "Analytical Chemistry",
+                "Organic Chemistry I & II",
+                "Biochemistry",
+                "Laboratory Techniques"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Electrochemical Performance of Modified Organic Compounds in Lithium-Ion Batteries",
+            "venue": "Journal of Korean Chemical Society"
+        }
+    ],
+    "skills": [
+        "Organic synthesis",
+        "Spectroscopic analysis (NMR, FTIR)",
+        "Data analysis (Python, Excel)",
+        "Scientific writing",
+        "Laboratory safety protocols",
+        "Team collaboration"
+    ]
+}

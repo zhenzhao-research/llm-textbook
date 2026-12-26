@@ -1,0 +1,35 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Takeaways}
+
+This work introduces a novel framework for AI-guided vulnerability prioritization in large codebases, leveraging large language models (LLMs) to move beyond traditional syntax-level analysis. By integrating semantic understanding of code with contextual threat information, our hybrid reasoning model ranks vulnerabilities according to exploitability, severity, and dependency impact. The empirical results demonstrate that LLMs, when appropriately fine-tuned and guided with structured prompts, can capture nuanced relationships between code semantics and real-world security risks. Moreover, the annotated dataset of vulnerability reasoning cases provides a valuable resource for both training and benchmarking future models.
+
+One of the central contributions of this research is the explicit modeling of context: rather than treating vulnerabilities as isolated entities, our approach situates each finding within its broader operational and dependency landscape. This enables more actionable prioritization, as demonstrated by improved correlation between model rankings and expert assessments. The study further highlights the importance of combining symbolic reasoning about code structure with learned representations from LLMs, suggesting that hybrid approaches can outperform purely statistical or purely rule-based methods in complex security domains.
+
+\subsection{Limitations}
+
+Despite these promising results, several limitations warrant careful consideration. First, the accuracy and reliability of LLM-driven vulnerability reasoning are inherently dependent on the quality and coverage of the training data. While our annotated dataset encompasses a diverse set of cases, it may not fully capture the spectrum of vulnerabilities present in all programming languages or environments. As such, generalizability to less common frameworks or emerging threat types remains an open question.
+
+Second, although our model incorporates threat context and dependency information, its ability to reason about dynamic runtime behaviors (e.g., environment-specific exploitability or time-dependent threats) is limited. Static analysis techniques can miss vulnerabilities that only manifest under particular operational conditions or configurations. Integrating dynamic analysis traces or runtime monitoring data could enhance both coverage and precision but was outside the scope of this study.
+
+Third, interpretability remains a challenge. While LLMs provide impressive semantic capabilities, their decision-making processes can be opaque. Our efforts to annotate reasoning steps partially address this issue; however, further research is needed to develop transparent mechanisms for explaining why certain vulnerabilities are ranked higher than others—particularly in critical applications where auditability is essential.
+
+Fourth, scalability is a practical concern for deployment in very large codebases. Although inference times are reasonable for moderate-sized projects, processing millions of lines of code with deep dependency graphs may require substantial computational resources or additional engineering optimizations.
+
+Finally, adversarial robustness has not been extensively explored in this work. It is conceivable that carefully crafted code patterns could mislead the LLM-based model into underestimating risk or misclassifying vulnerabilities. Defensive measures against such adversarial inputs represent an important direction for future improvement.
+
+\subsection{Future Directions}
+
+Building on these findings, several avenues for future research emerge:
+
+\begin{itemize}
+    \item \textbf{Dataset Expansion:} Extending the annotated vulnerability reasoning dataset to cover more languages, frameworks, and real-world exploit scenarios will improve model robustness and generalizability.
+    \item \textbf{Dynamic Context Integration:} Incorporating runtime behavior analysis and environmental factors can enable deeper reasoning about exploitability and impact.
+    \item \textbf{Explainable AI Methods:} Developing interpretable architectures or post-hoc explanation tools tailored for vulnerability prioritization will foster greater trust and adoption among practitioners.
+    \item \textbf{Scalability Enhancements:} Researching efficient indexing schemes, incremental analysis methods, or distributed inference pipelines will help scale the approach to enterprise-scale codebases.
+    \item \textbf{Adversarial Analysis:} Systematically studying how LLMs respond to adversarially constructed code samples will inform strategies for hardening models against evasion tactics.
+    \item \textbf{Human-in-the-Loop Systems:} Exploring interactive workflows that combine AI-driven prioritization with expert feedback may yield synergistic improvements in both accuracy and usability.
+\end{itemize}
+
+In summary, while this work lays important groundwork for AI-assisted vulnerability management in software engineering, addressing these limitations through ongoing research will be critical for realizing safe, effective deployment at scale.

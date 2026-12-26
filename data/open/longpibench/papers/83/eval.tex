@@ -1,0 +1,82 @@
+
+\section{Evaluation}
+
+\subsection{Experimental Setup}
+
+To rigorously evaluate our proposed adversarial prompt injection detection and mitigation framework, we designed experiments spanning both multi-agent and retrieval-augmented large language model (LLM) systems. Our benchmark comprises 500 adversarial prompt injection samples curated from recent literature~\cite{greshake2023more, zhuo2023exploring} and newly constructed attack scenarios, encompassing both direct prompt manipulations and indirect retrieval-based attacks.
+
+We employ two representative LLMs: GPT-4 and Llama-2-70B, both deployed in agentic settings where agents collaborate to accomplish tasks such as question answering, code generation, and web automation. For retrieval augmentation, we integrate the LangChain framework with a vector database containing a mixture of benign and adversarially poisoned documents.
+
+Baselines for comparison include:
+\begin{itemize}
+    \item \textbf{No Defense}: Standard LLM agent execution without any injection detection.
+    \item \textbf{Static Analysis Only}: Using heuristic or rule-based prompt scanners.
+    \item \textbf{Dynamic Response Verification Only}: Monitoring outputs for suspicious behaviors post-generation.
+    \item \textbf{Ours (Full Framework)}: Combined static prompt analysis, dynamic response verification, context segmentation, and safety re-ranking.
+\end{itemize}
+
+Evaluation metrics are: (1) \textbf{Attack Detection Rate} (ADR): fraction of successful injection attempts detected; (2) \textbf{False Positive Rate} (FPR): benign prompts incorrectly flagged; (3) \textbf{Task Success Rate} (TSR): percentage of tasks completed correctly under defense; and (4) \textbf{Mitigation Success Rate} (MSR): fraction of detected attacks successfully neutralized without degrading agent performance.
+
+All experiments were repeated three times with randomized seeds. Statistical significance was assessed using paired $t$-tests ($p<0.05$).
+
+\subsection{Main Results}
+
+Table~\ref{tab:detection_performance} summarizes the performance of our framework compared to baselines across the evaluation metrics.
+
+\begin{table}[ht]
+\centering
+\caption{Detection and Mitigation Performance Across Defense Methods (\%)}
+\label{tab:detection_performance}
+\begin{tabular}{lcccc}
+\toprule
+Method & ADR $\uparrow$ & FPR $\downarrow$ & TSR $\uparrow$ & MSR $\uparrow$ \\
+\midrule
+No Defense                  & 0.0   & 0.0   & 62.5  & 0.0   \\
+Static Analysis Only        & 68.4  & 8.7   & 67.1  & 56.2  \\
+Dynamic Verification Only   & 74.2  & 6.5   & 70.9  & 61.7  \\
+Ours (Full Framework)       & \textbf{92.6}  & \textbf{3.1}   & \textbf{81.4}  & \textbf{87.3}  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our full framework achieves a detection rate (ADR) of $92.6\%$, outperforming static analysis ($68.4\%$) and dynamic verification ($74.2\%$), with a significantly lower false positive rate ($3.1\%$ vs.\ $8.7\%$/$6.5\%$). The task success rate is also highest at $81.4\%$, indicating that defenses do not unduly interfere with agent capabilities---in contrast to the drop observed with baseline methods due to over-filtering or missed attacks.
+
+Mitigation success is likewise markedly improved ($87.3\%$), demonstrating that context segmentation and safety re-ranking reliably neutralize detected attacks while preserving benign output quality.
+
+Table~\ref{tab:retrieval_augmentation} presents results for retrieval-augmented LLM agents under adversarial document poisoning.
+
+\begin{table}[ht]
+\centering
+\caption{Retrieval-Augmented Agent Robustness Under Adversarial Poisoning (\%)}
+\label{tab:retrieval_augmentation}
+\begin{tabular}{lccc}
+\toprule
+Method                & Poisoned Query Detection $\uparrow$ & Clean Task Completion $\uparrow$ & Attack Neutralization $\uparrow$ \\
+\midrule
+No Defense            & 0.0   & 59.2   & 0.0   \\
+Static Analysis Only  & 65.7  & 64.8   & 52.9  \\
+Dynamic Verification Only     & 70.4  & 69.1   & 58.6  \\
+Ours (Full Framework)         & \textbf{90.8}   & \textbf{78.7}   & \textbf{85.1}   \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The proposed framework maintains robust detection ($90.8\%$) and high clean task completion ($78.7\%$), reflecting its ability to distinguish between adversarial and benign retrieval contexts more effectively than baselines.
+
+\vspace{2mm}
+In summary, our method consistently delivers superior protection against prompt injection in both multi-agent and retrieval-augmented LLM systems, achieving high detection rates, low false positives, strong mitigation success, and minimal impact on normal agent operation.
+
+\subsection{Ablation Studies}
+
+To dissect the contributions of individual components within our framework, we conducted ablation studies focusing on context segmentation and safety re-ranking mechanisms.
+
+First, removing context segmentation from the full framework reduces ADR from $92.6\%$ to $84.1\%$, increases FPR from $3.1\%$ to $5.8\%$, and lowers MSR from $87.3\%$ to $76.5\%$. This indicates that context segmentation plays a pivotal role in isolating potentially malicious prompt segments, thereby enhancing detection precision and reducing false alarms.
+
+Second, disabling safety re-ranking after detection decreases MSR from $87.3\%$ to $73.2\%$, while TSR drops modestly from $81.4\%$ to $77.6\%$. This demonstrates that re-ranking candidate responses based on safety scores is crucial for effective attack neutralization without sacrificing task completion rates.
+
+Finally, combining only static analysis with context segmentation yields an ADR of $79.6\%$, which is substantially lower than our full system but higher than static analysis alone ($68.4\%$). This highlights that while each component provides incremental benefit, their synergistic integration is necessary for optimal robustness.
+
+These results collectively suggest that both context segmentation and safety re-ranking are essential for maximizing adversarial prompt injection resilience in LLM-based agents.
+
+\vspace{2mm}
+Overall, our evaluation establishes that the proposed framework substantially advances state-of-the-art defenses against adversarial prompt injection in complex LLM systems---providing reliable detection, effective mitigation, and minimal disruption to agent performance.

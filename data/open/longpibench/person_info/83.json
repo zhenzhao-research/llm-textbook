@@ -1,0 +1,44 @@
+{
+    "name": "Emily Carter",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Physics Research Intern",
+            "organization": "National Laboratory for Applied Physics",
+            "job_duties": "Collaborated with a team of physicists to design and execute experiments related to condensed matter physics. Assisted in the calibration and maintenance of laboratory equipment, ensuring accurate data collection. Analyzed large datasets using Python and MATLAB to identify trends and anomalies in experimental results. Prepared detailed technical reports summarizing methodologies, findings, and recommendations for future studies. Presented research outcomes at weekly group meetings, receiving constructive feedback from senior scientists."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Summer Intern - Experimental Physics",
+            "organization": "University Physics Department",
+            "job_duties": "Supported ongoing research projects focused on particle detection and measurement techniques. Conducted literature reviews to inform experiment design and data interpretation. Operated advanced instrumentation such as scintillation counters and spectrometers under supervision. Contributed to the development of custom scripts for automating repetitive measurement tasks, improving overall lab efficiency. Documented daily activities and maintained organized records of all experimental procedures for compliance purposes."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Physics",
+            "institution": "Westbridge University",
+            "main_courses": [
+                "Quantum Mechanics",
+                "Classical Mechanics",
+                "Statistical Physics",
+                "Electromagnetism",
+                "Experimental Methods in Physics",
+                "Computational Physics"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Data analysis (Python, MATLAB)",
+        "Experimental design",
+        "Scientific writing",
+        "Instrument calibration",
+        "Team collaboration",
+        "Technical presentation"
+    ]
+}

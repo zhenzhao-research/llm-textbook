@@ -1,0 +1,24 @@
+
+\section{Introduction}
+
+As organizations increasingly rely on complex digital infrastructures, the challenge of maintaining robust security policies and ensuring compliance with regulatory frameworks has grown significantly. Enterprises must continuously adapt to evolving standards such as GDPR, HIPAA, and PCI-DSS, translating legal requirements into actionable internal policies and verifying adherence through rigorous audits. Traditionally, these processes are labor-intensive, requiring extensive domain expertise and manual effort to interpret regulations, draft appropriate security controls, and analyze logs or audit reports for potential violations. The scale and complexity of modern enterprise environments exacerbate these challenges, leading to delays, inconsistencies, and increased risk of non-compliance.
+
+Recent advances in natural language processing (NLP), particularly the development of large language models (LLMs), have demonstrated remarkable capabilities in understanding and generating human-like text across a variety of domains. LLMs have been successfully applied to tasks such as document summarization, code generation, and automated reasoning. In parallel, the adoption of AI-driven solutions for cybersecurity has gained traction, encompassing intrusion detection, threat intelligence analysis, and anomaly detection. Despite this progress, the intersection of LLMs and enterprise security policy management remains underexplored. While prior work has investigated rule extraction from regulatory documents~\cite{regulation2policy}, or automated auditing via machine learning~\cite{auditml}, there is a lack of comprehensive frameworks that leverage LLMs for both generating security policies from regulations \emph{and} performing compliance checking based on real-world enterprise data.
+
+A critical gap persists in the interpretability and reliability of AI-generated security assessments. Compliance decisions have significant legal and operational implications; thus, any automated system must provide transparent reasoning and allow stakeholders to validate its outputs. Existing approaches either rely on rigid rule-based systems that do not generalize well across varying contexts or employ black-box models with limited explainability~\cite{blackboxaudit}. Moreover, there is an absence of standardized benchmarks for evaluating policy reasoning capabilities in AI systems---a prerequisite for meaningful comparison and advancement in this field.
+
+In this work, we introduce \textbf{LLM-Driven Security Policy Generation and Compliance Checking}, a unified framework that leverages state-of-the-art LLMs to automate two core aspects of enterprise security governance: (1) translation of complex regulatory requirements into actionable security policies tailored to organizational needs; and (2) compliance assessment by detecting deviations between prescribed policies and observed behaviors captured in logs or reports. Our system integrates novel interpretability methods to elucidate the reasoning behind AI-generated compliance decisions, empowering auditors and stakeholders with transparent validation mechanisms.
+
+At the heart of our approach is a policy reasoning benchmark designed to rigorously evaluate the ability of LLMs to comprehend regulations, generate precise policy statements, and perform nuanced compliance checks. We further develop interpretable techniques---including rationales extraction and decision path visualization---to ensure that users can trace the logic underpinning each assessment. Our experimental evaluation spans multiple regulatory scenarios and enterprise datasets, demonstrating both the efficacy and trustworthiness of our framework.
+
+The primary contributions of this paper are summarized as follows:
+
+\begin{itemize}
+    \item We propose a novel end-to-end framework utilizing large language models to automate the drafting of enterprise security policies from regulatory texts and conduct compliance checking using operational data.
+    \item We introduce a comprehensive policy reasoning benchmark that enables systematic evaluation of LLMs in understanding regulations, generating actionable policies, and performing compliance audits.
+    \item We develop interpretable methods for validating AI-generated compliance assessments, including rationale extraction and decision path visualization tools.
+    \item We present empirical results demonstrating the effectiveness of our approach across diverse regulatory domains and real-world enterprise datasets.
+\end{itemize}
+
+By bridging advances in NLP with practical needs in enterprise security governance, our work paves the way for scalable, reliable, and interpretable automation in policy management and compliance assurance.
+

@@ -1,0 +1,24 @@
+
+\section{Introduction}
+
+Adverse drug reactions (ADRs), commonly referred to as drug side effects, remain a significant challenge in both clinical practice and pharmaceutical development. The ability to predict and interpret potential side effects of drugs before clinical deployment is critical for improving patient safety, guiding therapeutic decisions, and reducing healthcare costs~\cite{williams2011drug}. Traditional approaches to pharmacovigilance rely heavily on post-marketing surveillance and reporting systems, which are often limited by under-reporting, delayed detection, and lack of mechanistic insights~\cite{hauben2005signal}. Recent advances in computational biology have enabled the integration of multi-omics data—such as genomics, transcriptomics, and proteomics—into predictive models for drug safety assessment~\cite{barabasi2011network}. However, many existing machine learning methods focus primarily on accuracy and often neglect the interpretability required for actionable biomedical insights.
+
+Graph neural networks (GNNs) have emerged as powerful tools for modeling complex biological networks, including protein-protein interactions, gene regulatory networks, and drug-target associations~\cite{kipf2016semi}. By leveraging relational structures inherent in biological systems, GNNs can capture higher-order dependencies that are crucial for understanding drug effects at the systems level. Nevertheless, despite their predictive prowess, most GNN-based approaches function as black boxes, offering limited transparency regarding the mechanisms underlying their predictions~\cite{xu2019powerful}. This opacity poses a major barrier to their adoption in critical domains such as healthcare and pharmacology, where explainability is not only desirable but often mandated by regulatory agencies.
+
+Interpretability in AI-driven biomedical applications is essential for fostering trust among clinicians, researchers, and regulatory bodies~\cite{holzinger2017we}. Recent efforts in explainable artificial intelligence (XAI) have introduced various techniques—such as feature attribution methods and attention mechanisms—to elucidate model decisions. However, these explanations are frequently technical or abstract and may fail to provide the domain-specific rationales needed by medical practitioners~\cite{doshi2017towards}. Moreover, the scarcity of standardized benchmarks for evaluating explainable pharmacovigilance further complicates progress in this field.
+
+In parallel, large language models (LLMs) trained on domain-specific corpora have demonstrated remarkable capabilities in generating coherent natural-language explanations tailored to specialized audiences~\cite{singhal2023large}. Integrating LLM-generated rationales with graph-based predictive models offers a promising avenue for bridging the gap between algorithmic transparency and actionable biomedical insight. Despite this potential, there remains a paucity of research on combining interpretable GNNs with LLM-driven explanation generation specifically for drug side effect prediction using multi-omics biological networks.
+
+To address these gaps, we propose a novel framework that integrates interpretable graph neural networks with multi-omics data to predict drug side effects while generating natural-language rationales via a large language model trained on pharmacology literature. Our approach emphasizes both predictive performance and explanation quality, facilitating transparent pharmacovigilance and biomedical safety assessment. Furthermore, we introduce a benchmark dataset designed to systematically evaluate explainable AI methods in pharmacovigilance contexts.
+
+Our main contributions are summarized as follows:
+\begin{itemize}
+    \item We develop an interpretable graph neural network architecture that integrates multi-omics biological data for accurate prediction of drug side effects.
+    \item We design an explanation module leveraging a domain-adapted large language model to generate natural-language rationales grounded in pharmacological knowledge.
+    \item We construct a comprehensive benchmark dataset for explainable pharmacovigilance tasks, enabling standardized evaluation of interpretability and prediction quality.
+    \item We demonstrate the effectiveness of our framework through extensive experiments on real-world datasets, highlighting its utility for interpretable AI-driven biomedical safety assessment.
+    \item We provide qualitative case studies illustrating how our system delivers actionable insights to support clinical decision-making and regulatory review.
+\end{itemize}
+
+By advancing both the predictive accuracy and interpretability of AI-driven drug safety assessment, our work aims to facilitate safer therapeutics development and foster greater trust in computational pharmacology.
+

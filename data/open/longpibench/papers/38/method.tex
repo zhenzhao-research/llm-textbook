@@ -1,0 +1,74 @@
+
+\section{Methodology}
+
+In this section, we describe the methodology employed to systematically evaluate the temporal reasoning capabilities of large language models (LLMs) in planning and scheduling tasks. Our approach consists of three major components: (1) the design and construction of a comprehensive benchmark dataset of natural-language temporal reasoning problems, (2) the evaluation framework for measuring LLM performance on temporal consistency and constraint satisfaction, and (3) methods for improving LLM performance through structured decoding and hybrid planning modules. We detail each component below.
+
+\subsection{Benchmark Dataset Construction}
+
+To assess LLMs' ability to handle temporal reasoning in realistic scenarios, we curated a novel benchmark dataset focused on natural-language scheduling and planning problems. The dataset comprises tasks that require understanding and manipulation of temporal constraints, such as meeting scheduling, event sequencing, resource allocation over time, and deadline management.
+
+\paragraph{Task Design}
+Each data instance is formulated as a natural-language prompt describing a planning or scheduling scenario with explicit or implicit temporal constraints. Example prompts include:
+\begin{itemize}
+    \item ``Schedule three meetings between Alice, Bob, and Carol such that no two overlap and all are completed by Friday.''
+    \item ``Assign project milestones to team members ensuring at least two days between each milestone.''
+    \item ``Given conflicting availabilities, propose a feasible timeline for workshop sessions.''
+\end{itemize}
+
+Tasks vary in complexity along several axes:
+\begin{enumerate}
+    \item \textbf{Number of entities}: Single vs. multi-agent scheduling.
+    \item \textbf{Temporal granularity}: Hours, days, weeks.
+    \item \textbf{Constraint types}: Hard (e.g., deadlines), soft (e.g., preferences), dependencies (e.g., task A must precede B).
+    \item \textbf{Ambiguity}: Explicit vs. under-specified constraints.
+\end{enumerate}
+
+\paragraph{Dataset Generation}
+The dataset was constructed using both manual curation and semi-automated generation techniques. Domain experts authored a core set of representative scenarios, while additional instances were generated via template-based augmentation to ensure coverage across different constraint structures. All prompts were validated for linguistic clarity and correctness of underlying constraints.
+
+For ground-truth solutions, each problem was solved using established planning algorithms or verified by human annotators. Solutions specify valid schedules or action sequences satisfying all temporal requirements.
+
+\subsection{Evaluation Framework}
+
+We designed an evaluation protocol to measure LLM performance on temporal reasoning tasks along two primary dimensions: temporal consistency and constraint satisfaction.
+
+\paragraph{Model Selection}
+We evaluate several state-of-the-art LLMs, including GPT-4, Claude 3, and Llama 2-70B. Each model is prompted with dataset instances using standardized instructions that encourage explicit reasoning about time and constraints.
+
+\paragraph{Metrics}
+LLM outputs are assessed using both automatic and human-centric metrics:
+\begin{itemize}
+    \item \textbf{Temporal Consistency}: Does the proposed schedule respect all stated temporal relations? This is measured by parsing model outputs into formal representations (e.g., interval sets) and checking for violations such as overlaps or out-of-order events.
+    \item \textbf{Constraint Satisfaction}: Are all hard constraints satisfied? Violations are detected via rule-based checks against ground-truth requirements.
+    \item \textbf{Solution Optimality}: For problems with multiple valid solutions, we compare the efficiency or compactness of the LLM's plan relative to optimal solutions.
+    \item \textbf{Failure Mode Analysis}: We categorize errors according to types (e.g., missed dependencies, misinterpreted deadlines) to identify systematic weaknesses.
+\end{itemize}
+
+A subset of outputs is further evaluated via human annotation to verify nuanced aspects such as interpretability and appropriateness of suggested plans.
+
+\paragraph{Experimental Protocol}
+Each model is run on the full benchmark dataset with multiple random seeds for sampling-based generation. To mitigate prompt sensitivity effects, we employ prompt variants and record output diversity. All experiments are conducted under controlled computational settings.
+
+\subsection{Structured Decoding and Hybrid Planning Modules}
+
+To address observed limitations in LLMs' raw performance on temporal reasoning tasks, we investigate two enhancement strategies:
+
+\paragraph{Structured Decoding}
+We implement constrained decoding approaches where output formats are restricted to satisfy basic temporal properties (e.g., non-overlapping intervals). This is achieved by post-processing generated text into intermediate representations (such as time graphs) and iteratively correcting inconsistencies before finalizing the response.
+
+Additionally, we explore chain-of-thought prompting techniques that guide models through step-by-step reasoning about time constraints prior to producing solutions.
+
+\paragraph{Hybrid Planning Integration}
+We propose a hybrid architecture combining LLMs with symbolic planners. Given a natural-language prompt, the LLM first extracts structured constraint information via sequence tagging or schema mapping. These constraints are then fed into an external planning module (e.g., SAT solver or temporal planner), which computes feasible schedules.
+
+The final output merges the planner's solution with explanatory text from the LLM, yielding responses that are both temporally sound and linguistically fluent.
+
+\subsection{Implementation Details}
+
+All experiments utilize publicly available model APIs or open-source checkpoints. Dataset code and evaluation scripts are implemented in Python with support for automated parsing and metric computation. Human annotations were collected via crowdsourcing platforms following IRB-approved protocols.
+
+Hyperparameters for decoding methods (e.g., temperature settings, number of reasoning steps) are selected based on validation set performance. For hybrid modules, we integrate off-the-shelf planners with minimal adaptation to facilitate reproducibility.
+
+\subsection{Summary}
+
+Our methodology provides a rigorous framework for measuring—and improving—the temporal reasoning capabilities of LLMs in planning and scheduling contexts. By combining a diverse benchmark dataset with detailed evaluation metrics and enhancement strategies, we aim to advance understanding of both current limitations and potential solutions in this critical area of AI research.

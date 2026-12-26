@@ -1,0 +1,69 @@
+{
+    "name": "Kwame Obiora",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Electrical Engineering Intern",
+            "organization": "Lagos Power Solutions",
+            "job_duties": "Assisted in the design and testing of power distribution systems for commercial clients. Collaborated with senior engineers to optimize circuit layouts and improve energy efficiency. Conducted site inspections to ensure compliance with safety standards and regulatory requirements. Developed technical reports summarizing findings from fieldwork and laboratory analysis. Supported the integration of renewable energy sources, such as solar panels, into existing electrical infrastructure."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Research Intern, Smart Grid Technologies",
+            "organization": "University of Ghana Energy Research Lab",
+            "job_duties": "Participated in research projects focused on the implementation of smart grid technologies in urban areas. Collected and analyzed data on electricity consumption patterns using advanced metering infrastructure. Assisted in the simulation of grid stability under varying load conditions utilizing MATLAB and Simulink. Prepared presentations for academic conferences, highlighting key findings on grid optimization. Worked closely with faculty advisors to develop new algorithms for fault detection in transmission lines."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Electrical Engineering",
+            "institution": "University of Ghana",
+            "main_courses": [
+                "Power System Analysis",
+                "Smart Grid Technologies",
+                "Renewable Energy Integration",
+                "Advanced Circuit Design",
+                "Electrical Machines"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Electrical Engineering",
+            "institution": "Obafemi Awolowo University",
+            "main_courses": [
+                "Digital Electronics",
+                "Control Systems",
+                "Signal Processing",
+                "Electromagnetics",
+                "Microprocessors"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Optimization of Solar Energy Integration in Nigerian Urban Grids",
+            "venue": "IEEE International Conference on Power and Energy"
+        },
+        {
+            "year": 2022,
+            "paper_title": "Fault Detection Algorithms for Transmission Lines Using Machine Learning",
+            "venue": "African Journal of Electrical Engineering"
+        }
+    ],
+    "skills": [
+        "MATLAB",
+        "Simulink",
+        "Power System Analysis",
+        "Circuit Design",
+        "Data Analysis",
+        "Technical Writing",
+        "Team Collaboration",
+        "Renewable Energy Systems"
+    ]
+}

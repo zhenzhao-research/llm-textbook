@@ -1,0 +1,63 @@
+{
+    "name": "Emily Johnson",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Electrical Engineering Intern",
+            "organization": "Siemens Energy",
+            "job_duties": "Assisted senior engineers in designing energy-efficient circuit layouts for industrial automation systems. Developed simulation models to analyze power distribution and reduce system losses. Collaborated with cross-functional teams to implement real-time monitoring solutions for electrical panels. Participated in weekly meetings to present findings and propose improvements for ongoing projects. Conducted safety assessments and ensured compliance with industry standards during prototype testing."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Power Systems Intern",
+            "organization": "General Electric (GE) Research",
+            "job_duties": "Supported research on smart grid technologies by collecting and analyzing data from pilot installations. Assisted in the development of algorithms for predictive maintenance of transformers and switchgear equipment. Prepared technical documentation and reports summarizing experimental results and recommendations. Worked alongside software engineers to integrate IoT sensors into existing electrical infrastructure. Presented a poster on renewable integration strategies at the company\u2019s annual internship showcase."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Electrical Engineering",
+            "institution": "University of Michigan",
+            "main_courses": [
+                "Advanced Power Systems",
+                "Renewable Energy Integration",
+                "Control Systems Engineering",
+                "Smart Grid Technologies",
+                "Signal Processing"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Electrical Engineering",
+            "institution": "Purdue University",
+            "main_courses": [
+                "Circuit Analysis",
+                "Electromagnetics",
+                "Digital Systems Design",
+                "Microelectronics",
+                "Energy Conversion"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "A Machine Learning Approach to Predictive Maintenance in Power Distribution Networks",
+            "venue": "IEEE International Conference on Smart Grid Communications"
+        }
+    ],
+    "skills": [
+        "Circuit Design",
+        "MATLAB",
+        "Python Programming",
+        "Power System Analysis",
+        "Data Analysis",
+        "Team Collaboration",
+        "Technical Writing"
+    ]
+}

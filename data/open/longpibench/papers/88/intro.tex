@@ -1,0 +1,24 @@
+
+\section{Introduction}
+
+Software vulnerabilities pose persistent and critical threats to the security and reliability of modern digital infrastructures. As codebases scale in size and complexity, identifying, understanding, and prioritizing vulnerabilities becomes increasingly challenging for both automated tools and human analysts. Traditional vulnerability detection methods, such as static analysis, rely predominantly on syntactic patterns or predefined rules~\cite{owasp2017top10}, often failing to capture nuanced exploitability factors or contextual severity considerations. The proliferation of open-source dependencies further exacerbates this challenge by introducing indirect risk vectors that are difficult to evaluate holistically.
+
+Recent advances in deep learning and large language models (LLMs) have demonstrated promising capabilities in code understanding, generation, and repair~\cite{chen2021codex,wang2023codellama}. These models excel at extracting semantic information from source code and can generalize across programming languages and paradigms. However, the application of LLMs to software vulnerability analysis has largely been limited to code completion, bug fixing, or shallow pattern matching~\cite{pearce2022asleep}. Comprehensive vulnerability reasoning---which entails evaluating exploitability, severity, and dependency impact in context---remains an open problem. Existing approaches struggle to synthesize threat intelligence with program semantics, leading to suboptimal prioritization and remediation strategies.
+
+The gap between syntax-level vulnerability identification and actionable prioritization is particularly pronounced in large-scale codebases. Security teams are often inundated with hundreds or thousands of alerts, many of which lack sufficient contextual information for effective triage~\cite{mell2006cve}. Without robust mechanisms to reason about vulnerabilities in terms of real-world exploitability and propagation through dependencies, organizations risk misallocating resources or overlooking critical risks.
+
+In this work, we introduce \textbf{AI-Guided Vulnerability Prioritization in Large Codebases}, a novel framework leveraging large language models for advanced vulnerability reasoning beyond traditional syntactic analysis. Our approach systematically ranks discovered vulnerabilities by integrating multiple dimensions: exploitability likelihood, severity assessment based on potential impact, and propagation effects through software dependencies. To facilitate research in this domain, we curate an annotated dataset containing diverse cases of vulnerability reasoning annotated with expert judgments on severity, exploitability, and dependency context.
+
+At the core of our methodology is a hybrid reasoning model that synergizes code semantics derived from LLMs with external threat intelligence sources. This enables richer representations of vulnerabilities that account for both technical details (e.g., control flow, data flow) and broader security context (e.g., known exploits, dependency chains). By moving beyond rule-based detection toward contextualized reasoning, our system aims to provide more accurate and actionable prioritization recommendations for security practitioners.
+
+Our key contributions are summarized as follows:
+
+\begin{itemize}
+    \item We propose a novel AI-guided framework for vulnerability prioritization that integrates semantic code analysis with threat context using large language models.
+    \item We construct and release an annotated dataset comprising detailed vulnerability reasoning cases across various programming languages and dependency scenarios.
+    \item We develop a hybrid reasoning model combining code semantics with external security intelligence to assess exploitability, severity, and dependency impact.
+    \item We empirically demonstrate the effectiveness of our approach on large-scale open-source projects, showing improved prioritization accuracy compared to baseline static analysis tools.
+\end{itemize}
+
+By bridging the gap between syntactic detection and contextual reasoning in vulnerability management, our work paves the way for more intelligent automation in secure software development lifecycles.
+

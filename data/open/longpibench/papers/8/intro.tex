@@ -1,0 +1,42 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have rapidly become central to modern artificial intelligence applications, providing human-like fluency and reasoning capabilities across a wide spectrum of tasks, including question answering, summarization, code generation, and interactive dialogue~\cite{brown2020language,openai2023gpt4}. Their capacity to generate natural language explanations for their outputs has been heralded as a step forward in AI interpretability and user alignment~\cite{jacovi2021formal, wiegreffe2021teach}. As these systems are increasingly deployed in domains ranging from education and healthcare to legal and financial services, the reliability of their generated explanations becomes paramount. Users often rely on these explanations not only to understand model decisions but also to calibrate their trust in the system's recommendations.
+
+Despite notable advances in generating coherent and persuasive explanations, recent work has highlighted persistent gaps between the factual reliability of LLM-generated explanations and users' perceptions of trustworthiness~\cite{madsen2022post, hancock2022ai}. LLMs are known to occasionally produce confident-sounding yet factually incorrect rationales—a phenomenon sometimes referred to as ``AI hallucinations'' or ``overconfident errors''~\cite{ji2023survey}. When presented with such explanations, users may be unduly swayed by the model's tone or apparent certainty, leading to overtrust and potentially risky reliance on erroneous outputs. This misalignment between factual consistency and user trust poses significant challenges for safe AI deployment, especially in high-stakes environments where decisions can have material consequences.
+
+\subsection{Background and Motivation}
+
+Interpretability and explainability have long been recognized as essential components for trustworthy AI~\cite{doshi2017towards}. The prevailing goal is not only to make models more transparent but also to ensure that their justifications are accurate and faithful to underlying facts or reasoning processes. In the context of LLMs, explanation generation has evolved from simple attention visualizations~\cite{vaswani2017attention} to elaborate textual rationales that aim to elucidate model predictions~\cite{rajani2019explain}. However, with increased sophistication comes greater risk: LLMs can produce plausible-sounding narratives even when their predictions are unsupported by evidence or grounded in errors.
+
+Recent studies have begun to probe the dynamics of user trust in AI explanations~\cite{lai2021human}, revealing complex interactions between explanation quality, perceived confidence, and actual correctness. In particular, it is observed that users frequently conflate linguistic fluency or assertive tone with factual reliability—a cognitive bias exploited inadvertently by LLMs whose training objectives optimize for human-likeness rather than epistemic certainty~\cite{zhang2023opt}. This gap is exacerbated by the lack of systematic datasets and evaluation protocols that disentangle factual accuracy from user trust in explanations. While some works have explored calibration techniques for prediction probabilities~\cite{guo2017calibration}, there remains a paucity of research on calibrating explanation tone and confidence relative to underlying uncertainty.
+
+\subsection{Gap in Current Literature}
+
+The literature thus far has made progress in identifying factual inconsistencies in LLM outputs~\cite{maynez2020faithfulness}, measuring user trust at a coarse level~\cite{zhang2020effect}, and proposing methods for improving explanation faithfulness~\cite{atanasova2020diagnostic}. However, three key gaps persist:
+
+First, there is limited empirical understanding of how specific linguistic features—such as assertiveness or hedging—impact user perceptions of explanation trustworthiness independently of factual content. Second, existing datasets rarely annotate both the factual consistency of explanations and the corresponding degree of user trust elicited by those explanations; this lack of joint annotation precludes nuanced analysis of misalignment phenomena. Third, there is little practical guidance on how to dynamically calibrate explanation style (e.g., tone or expressed confidence) according to model uncertainty or detected factual errors.
+
+These gaps hinder progress toward robust interpretability tools that not only inform but also protect users from misplaced trust in AI systems.
+
+\subsection{Our Approach: Auditing Explanations for Fact-Trust Misalignment}
+
+To address these challenges, we present a comprehensive study on auditing LLM-generated explanations for factual consistency and user trust. Our project systematically investigates when and why confident-sounding but incorrect explanations lead users to overtrust model outputs. We introduce the \textbf{Fact-Trust Misalignment Dataset}, constructed through crowdsourced annotation and automatic scoring mechanisms. This dataset captures both the objective factual correctness of LLM explanations and subjective measures of user trust elicited by those same explanations.
+
+Building upon this foundation, we analyze patterns of misalignment—situations where an explanation's tone induces excessive user confidence despite underlying factual inaccuracies. Motivated by these insights, we propose a novel \textbf{Trust-Aware Explanation Calibration (TAEC)} method. TAEC dynamically adjusts the tone and expressed confidence level in generated explanations based on estimated factual uncertainty. By modulating explanation assertiveness according to epistemic risk, TAEC aims to better align user trust with actual reliability—mitigating overtrust while preserving informativeness.
+
+Our work bridges crucial gaps at the intersection of AI interpretability, calibration research, and human-AI interaction. It provides actionable tools for enhancing user safety in real-world deployments while advancing fundamental understanding of how explanation style influences trust dynamics.
+
+\subsection{Summary of Contributions}
+
+In summary, our paper makes the following key contributions:
+
+\begin{itemize}
+    \item \textbf{Fact-Trust Misalignment Dataset}: We introduce a novel dataset comprising paired annotations for both factual consistency (objective correctness) and elicited user trust (subjective ratings) across a diverse set of LLM-generated explanations.
+    \item \textbf{Empirical Analysis}: We conduct a large-scale analysis quantifying the prevalence and characteristics of fact-trust misalignment in current-generation LLMs. Our findings reveal specific linguistic cues that disproportionately influence user overtrust.
+    \item \textbf{Trust-Aware Explanation Calibration (TAEC)}: We propose a method that adaptively modulates explanation tone and expressed confidence based on model uncertainty estimates. TAEC improves alignment between perceived trustworthiness and actual reliability.
+    \item \textbf{Evaluation Framework}: We establish rigorous protocols for assessing explanation calibration effectiveness using both automatic metrics (e.g., Brier score for calibration) and human-in-the-loop experiments.
+    \item \textbf{Implications for Safe AI Deployment}: Our results highlight actionable strategies for mitigating overtrust risks in deployed LLM systems, informing guidelines for responsible AI explainability.
+\end{itemize}
+
+Through these contributions, our work advances the state-of-the-art in trustworthy AI interpretability by systematically auditing and recalibrating the relationship between explanation style, factual accuracy, and user trust.

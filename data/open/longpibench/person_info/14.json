@@ -1,0 +1,58 @@
+{
+    "name": "Rohan Kumar Singh",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Electrical Design Engineer",
+            "organization": "Luminous Power Technologies",
+            "job_duties": "Lead the design and development of electrical circuits for energy storage solutions, focusing on improving efficiency and reliability. Collaborate with cross-functional teams to integrate power electronics into residential and industrial products. Conduct root cause analysis for field failures and implement corrective actions to enhance product robustness. Prepare technical documentation and test protocols for new designs, ensuring compliance with regulatory standards. Mentor junior engineers and interns, providing guidance on project planning and technical problem-solving."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2022,
+            "position": "Intern \u2013 Electrical Systems",
+            "organization": "Tata Power Delhi Distribution Limited",
+            "job_duties": "Assisted in the maintenance and optimization of substation automation systems, gaining hands-on experience with SCADA technologies. Supported senior engineers in conducting load flow studies and preparing reports for grid performance improvements. Participated in the installation and commissioning of protective relays for critical infrastructure projects. Helped coordinate preventive maintenance schedules and tracked equipment health metrics using specialized software tools. Prepared presentations on power distribution challenges and proposed innovative solutions during team meetings."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2021,
+            "degree": "M.Tech in Electrical Engineering",
+            "institution": "Indian Institute of Technology Delhi",
+            "main_courses": [
+                "Power Electronics",
+                "Smart Grid Technologies",
+                "Advanced Control Systems",
+                "Renewable Energy Systems",
+                "Embedded Systems Design"
+            ]
+        },
+        {
+            "start_year": 2015,
+            "end_year": 2019,
+            "degree": "B.Tech in Electrical Engineering",
+            "institution": "National Institute of Technology Trichy",
+            "main_courses": [
+                "Circuit Theory",
+                "Electrical Machines",
+                "Digital Signal Processing",
+                "Microprocessors & Microcontrollers",
+                "High Voltage Engineering"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Power Electronics Design",
+        "SCADA Systems",
+        "Circuit Simulation (LTspice, MATLAB)",
+        "Embedded C Programming",
+        "Project Management",
+        "Root Cause Analysis",
+        "Technical Documentation",
+        "Team Leadership"
+    ]
+}

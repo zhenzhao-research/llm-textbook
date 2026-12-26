@@ -1,0 +1,54 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+Our proposed framework, \textbf{Explainable Drug Side Effect Predictor (EDSEP)}, is designed to predict adverse drug reactions (ADRs) using biological networks while providing interpretable explanations. The methodology integrates multi-omics data into a heterogeneous graph structure, utilizes graph neural networks (GNNs) for predictive modeling, and employs a large language model (LLM) trained on pharmacology literature to generate natural-language rationales for model predictions. Additionally, we introduce a novel benchmark suite for explainable pharmacovigilance, enabling systematic evaluation of both predictive performance and explanation quality.
+
+\subsection{Graph Construction and Multi-Omics Integration}
+
+We construct a heterogeneous biological network $G = (V, E)$ where nodes $V$ represent entities such as drugs, genes, proteins, pathways, and side effects, and edges $E$ encode diverse biological relationships derived from curated databases. Specifically, drug-target interactions are obtained from DrugBank~\cite{wishart2018drugbank}, gene expression profiles from LINCS~\cite{subramanian2017next}, protein-protein interactions from STRING~\cite{snel2000string}, pathway annotations from Reactome~\cite{jassal2020reactome}, and known drug-side effect associations from SIDER~\cite{kuhn2016sider}. Multi-omics features are associated with respective node types: transcriptomic signatures for genes, chemical fingerprints for drugs, and functional annotations for proteins.
+
+The integration process involves harmonizing entity identifiers across datasets and constructing feature vectors for each node by concatenating omics-derived attributes. We employ normalization techniques to mitigate batch effects and ensure comparability across modalities.
+
+\subsection{Interpretable Graph Neural Network Architecture}
+
+For ADR prediction, we adopt a message-passing GNN architecture tailored to the heterogeneity of the biological network. Our model extends Relational Graph Convolutional Networks (R-GCN)~\cite{schlichtkrull2018modeling} to accommodate multiple edge types and modalities. Formally, at each layer $l$, the node representation $\mathbf{h}_v^{(l)}$ is updated as follows:
+
+\begin{equation}
+    \mathbf{h}_v^{(l+1)} = \sigma \left( \sum_{r \in \mathcal{R}} \sum_{u \in \mathcal{N}_r(v)} \frac{1}{c_{v,r}} \mathbf{W}_r^{(l)} \mathbf{h}_u^{(l)} + \mathbf{W}_0^{(l)} \mathbf{h}_v^{(l)} \right)
+\end{equation}
+
+where $\mathcal{R}$ denotes the set of relation types (e.g., drug-target, protein-protein), $\mathcal{N}_r(v)$ is the set of neighbors of node $v$ under relation $r$, $c_{v,r}$ is a normalization constant, $\mathbf{W}_r^{(l)}$ are learnable weights per relation, and $\sigma(\cdot)$ is an activation function. To enhance interpretability, we incorporate attention mechanisms that assign edge-level importance scores, which are later leveraged in explanation generation.
+
+The output layer produces probability scores for each drug-side effect pair, indicating the likelihood of an ADR.
+
+\subsection{Explanation Generation via Large Language Models}
+
+To bridge the gap between model reasoning and human understanding, we propose a two-stage explanation pipeline. First, we extract subgraphs corresponding to the most influential nodes and edges identified by attention weights in the GNN. These subgraphs encapsulate key biological evidence contributing to each prediction.
+
+Second, we employ an LLM fine-tuned on pharmacology corpora---including PubMed abstracts and clinical trial reports---to translate subgraph structures into coherent natural-language rationales. The input to the LLM consists of structured representations of important nodes/edges (e.g., ``Drug X targets Gene Y; Gene Y participates in Pathway Z associated with Side Effect S''). The LLM generates textual explanations that contextualize these mechanistic links based on domain knowledge.
+
+This explanation module is trained using supervised pairs of graph-based evidence and expert-written rationales drawn from annotated literature sources. We evaluate explanation quality using metrics such as BLEU score against reference explanations and human assessment of factual correctness and clarity.
+
+\subsection{Benchmark Suite for Explainable Pharmacovigilance}
+
+To facilitate reproducible research and fair comparison across methods, we introduce a benchmark suite comprising:
+
+\begin{itemize}
+    \item A standardized dataset integrating multi-omics features with comprehensive drug-side effect annotations.
+    \item A protocol for evaluating predictive accuracy (ROC-AUC, PR-AUC), explanation fidelity (faithfulness to model reasoning), and explanation quality (human-likeness).
+    \item Annotated test sets with expert-written explanations for select drug-side effect cases.
+    \item Scripts for measuring explanation consistency under counterfactual perturbations.
+\end{itemize}
+
+This benchmark enables rigorous measurement of both safety assessment capabilities and interpretability.
+
+\subsection{Experimental Setup}
+
+For training and evaluation, we split our dataset into training/validation/test sets using stratified sampling to preserve class imbalance inherent in ADR occurrence. Hyperparameters are optimized via grid search on validation performance. We compare EDSEP against baseline models including non-interpretable GNNs~\cite{kearnes2016molecular}, shallow classifiers with hand-crafted features~\cite{safavi2020drug}, and recent explainable AI approaches~\cite{xie2022explainable}.
+
+User studies are conducted with domain experts who assess the plausibility and utility of generated explanations through structured questionnaires. Their feedback informs iterative refinement of both the GNN attention mechanism and the LLM rationale generator.
+
+All code, datasets, benchmarks, and evaluation protocols will be released publicly upon publication to support community adoption.
+

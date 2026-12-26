@@ -1,0 +1,9 @@
+B1.2 labs summary (latest JSON runs; not a rerun)
+
+2.1 ch01.json lab=profile seed=42 runtime_sec=0.404 assertions=5/5 all_passed=True
+2.2 ch02.json lab=dedup seed=42 runtime_sec=20.580 assertions=7/7 all_passed=True
+2.3 ch03.json lab=mix seed=42 runtime_sec=20.899 assertions=6/6 all_passed=True
+  uniform: alloc={'story': 150, 'code': 150, 'dialogue': 150, 'encyclopedia': 150} share={'story': 0.233, 'code': 0.202, 'dialogue': 0.243, 'encyclopedia': 0.322} val_loss=4.0878 runtime_sec=6.94
+  story_heavy: alloc={'story': 330, 'code': 90, 'dialogue': 90, 'encyclopedia': 90} share={'story': 0.528, 'code': 0.125, 'dialogue': 0.15, 'encyclopedia': 0.197} val_loss=4.0434 runtime_sec=3.26
+  code_heavy: alloc={'story': 90, 'code': 330, 'dialogue': 90, 'encyclopedia': 90} share={'story': 0.152, 'code': 0.482, 'dialogue': 0.158, 'encyclopedia': 0.208} val_loss=4.1951 runtime_sec=3.27
+  dialogue_heavy: alloc={'story': 90, 'code': 90, 'dialogue': 330, 'encyclopedia': 90} share={'story': 0.142, 'code': 0.122, 'dialogue': 0.541, 'encyclopedia': 0.194} val_loss=3.9286 runtime_sec=3.26

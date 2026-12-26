@@ -1,0 +1,111 @@
+schema: llmbook.readings_manifest.v1
+revision: B45
+updated_at: "2026-12-25"
+note: "正文关键数字 vs 冻结 JSON 的轻量自动一致性门禁；B45 扩到 101 条/67 章（全书每章至少 1 条），仍只覆盖已登记读数，不声称覆盖全书每个数字。"
+entries:
+  - {id: 2.5_open_wikitext_val_end, file: docs/volumes/v02/ch05.md, json: outputs/v02/open_wikitext.json, path: metrics.stability.best.val_end, fmt: ".4f"}
+  - {id: 2.5_open_wikitext_clip_grad, file: docs/volumes/v02/ch05.md, json: outputs/v02/open_wikitext.json, path: metrics.stability.spike_probe.clip.max_grad_norm, fmt: ".2f"}
+  - {id: 2.6_ddp_grad_diff, file: docs/volumes/v02/ch06.md, json: outputs/v02/ch06.json, path: metrics.ddp_grad_max_diff, fmt: ".3e"}
+  - {id: 3.4_gptq_output_mse, file: docs/volumes/v03/ch04.md, json: outputs/v03/ch04.json, path: metrics.gptq_residual_mse, fmt: ".5f"}
+  - {id: 3.4_gptq_weight_mse, file: docs/volumes/v03/ch04.md, json: outputs/v03/ch04.json, path: metrics.gptq_weight_mse, fmt: ".6f"}
+  - {id: 3.4_structured_max_abs_err, file: docs/volumes/v03/ch04.md, json: outputs/v03/ch04.json, path: metrics.gptq.structured_calibration.gptq_output_max_abs_err, fmt: ".3f"}
+  - {id: 3.5_teacher_loss, file: docs/volumes/v03/ch05.md, json: outputs/v03/ch05.json, path: metrics.teacher_loss, fmt: ".6f"}
+  - {id: 3.5_distill_loss, file: docs/volumes/v03/ch05.md, json: outputs/v03/ch05.json, path: metrics.distill_loss, fmt: ".6f"}
+  - {id: 3.5_loss_after_prune, file: docs/volumes/v03/ch05.md, json: outputs/v03/ch05.json, path: metrics.loss_after_prune, fmt: ".6f"}
+  - {id: 3.5_recovered_loss, file: docs/volumes/v03/ch05.md, json: outputs/v03/ch05.json, path: metrics.recovered_loss, fmt: ".6f"}
+  - {id: 4.1_response_loss_end, file: docs/volumes/v04/ch01.md, json: outputs/v04/ch01.json, path: metrics.response_loss_end, fmt: ".4f"}
+  - {id: 4.1_response_nll, file: docs/volumes/v04/ch01.md, json: outputs/v04/ch01.json, path: metrics.response_only_valid.response_nll, fmt: ".4f"}
+  - {id: 4.4_heldout_pass_rate, file: docs/samples/v04_ch04_rlvr.md, json: outputs/v04/ch04_rlvr.json, path: metrics.pass_rate, fmt: ".3f"}
+  - {id: 4.4_train_pass_rate, file: docs/samples/v04_ch04_rlvr.md, json: outputs/v04/ch04_rlvr.json, path: metrics.train_pass_rate, fmt: ".4f"}
+  - {id: 4.4_kl, file: docs/samples/v04_ch04_rlvr.md, json: outputs/v04/ch04_rlvr.json, path: metrics.kl, fmt: ".4f"}
+  - {id: 4.4_entropy, file: docs/samples/v04_ch04_rlvr.md, json: outputs/v04/ch04_rlvr.json, path: metrics.entropy, fmt: ".5f"}
+  - {id: 4.4_verifier_diff, file: docs/samples/v04_ch04_rlvr.md, json: outputs/v04/ch04_rlvr.json, path: metrics.parser_check.verifier_diff, fmt: "sci_short"}
+  - {id: 4.7_merge_max_diff, file: docs/volumes/v04/ch07.md, json: outputs/v04/ch07.json, path: "metrics.lora_scan[0].merge_max_diff", fmt: ".2e"}
+  - {id: 7.4_fm_loss_last, file: docs/volumes/v07/ch04.md, json: outputs/v07/ch04.json, path: metrics.fm_loss_last, fmt: ".4f"}
+  - {id: 7.4_step2_energy, file: docs/volumes/v07/ch04.md, json: outputs/v07/ch04.json, path: "metrics.step_sweep[0].toy_energy_distance", fmt: ".4f"}
+  - {id: 7.4_step4_energy, file: docs/volumes/v07/ch04.md, json: outputs/v07/ch04.json, path: "metrics.step_sweep[1].toy_energy_distance", fmt: ".4f"}
+  - {id: 8.4_sae_mean_l0, file: docs/volumes/v08/ch04.md, json: outputs/v08/ch04.json, path: metrics.sae.mean_l0, fmt: ".4f"}
+  - {id: 8.4_sae_final_recon, file: docs/volumes/v08/ch04.md, json: outputs/v08/ch04.json, path: metrics.sae.final_recon, fmt: ".6f"}
+  - {id: 8.4_sae_final_l1, file: docs/volumes/v08/ch04.md, json: outputs/v08/ch04.json, path: metrics.sae.final_l1, fmt: ".6f"}
+  - {id: 8.4_sae_l0_fraction_pct, file: docs/volumes/v08/ch04.md, json: outputs/v08/ch04.json, path: metrics.sae.l0_fraction, fmt: ".2f", transform: pct}
+  - {id: 8.4_ablation_mean_l0, file: docs/volumes/v08/ch04.md, json: outputs/v08/ch04.json, path: metrics.sae_ablation_no_l1.mean_l0, fmt: ".2f"}
+  - {id: 8.4_ablation_recon, file: docs/volumes/v08/ch04.md, json: outputs/v08/ch04.json, path: metrics.sae_ablation_no_l1.final_recon, fmt: ".6f"}
+  - {id: 8.6_before_heldout_loss, file: docs/volumes/v08/ch06.md, json: outputs/v08/ch06.json, path: metrics.before.heldout_loss_mean, fmt: ".4f"}
+  - {id: 8.6_after_train_loss, file: docs/volumes/v08/ch06.md, json: outputs/v08/ch06.json, path: metrics.after.train_loss_mean, fmt: ".4f"}
+  - {id: 8.6_after_heldout_loss, file: docs/volumes/v08/ch06.md, json: outputs/v08/ch06.json, path: metrics.after.heldout_loss_mean, fmt: ".4f"}
+  - {id: 8.6_after_task_loss, file: docs/volumes/v08/ch06.md, json: outputs/v08/ch06.json, path: metrics.after.task_loss, fmt: ".4f"}
+  - {id: 2.4_clm_loss, file: docs/volumes/v02/ch04.md, json: outputs/v02/ch04.json, path: metrics.clm_loss, fmt: ".4f"}
+  - {id: 2.4_mlm_loss, file: docs/volumes/v02/ch04.md, json: outputs/v02/ch04.json, path: metrics.mlm_loss, fmt: ".4f"}
+  - {id: 2.4_fim_loss, file: docs/volumes/v02/ch04.md, json: outputs/v02/ch04.json, path: metrics.fim_loss, fmt: ".4f"}
+  - {id: 2.7_fit_alpha, file: docs/volumes/v02/ch07.md, json: outputs/v02/ch07.json, path: metrics.fit_exponents.alpha, fmt: ".6f"}
+  - {id: 2.7_fit_beta, file: docs/volumes/v02/ch07.md, json: outputs/v02/ch07.json, path: metrics.fit_exponents.beta, fmt: ".6f"}
+  - {id: 2.7_fit_rmse, file: docs/volumes/v02/ch07.md, json: outputs/v02/ch07.json, path: metrics.residual.rmse, fmt: ".6f"}
+  - {id: 2.8_rope_product_factor1, file: docs/volumes/v02/ch08.md, json: outputs/v02/ch08.json, path: metrics.rope_check.relative_product_factor1, fmt: ".4f"}
+  - {id: 2.8_rope_product_factor2, file: docs/volumes/v02/ch08.md, json: outputs/v02/ch08.json, path: metrics.rope_check.relative_product_factor2, fmt: ".4f"}
+  - {id: 2.8_first_logged_loss, file: docs/volumes/v02/ch08.md, json: outputs/v02/ch08.json, path: metrics.training.first_logged_loss, fmt: ".4f"}
+  - {id: 3.2_kv_bytes, file: docs/volumes/v03/ch02.md, json: outputs/v03/ch02.json, path: metrics.kv_bytes, fmt: "int"}
+  - {id: 3.2_kv_compression_ratio, file: docs/volumes/v03/ch02.md, json: outputs/v03/ch02.json, path: metrics.kv_compression_ratio, fmt: ".2f"}
+  - {id: 3.2_cosine_to_mha, file: docs/volumes/v03/ch02.md, json: outputs/v03/ch02.json, path: metrics.cosine_to_mha, fmt: ".4f"}
+  - {id: 3.2_max_abs_err, file: docs/volumes/v03/ch02.md, json: outputs/v03/ch02.json, path: metrics.max_abs_err, fmt: ".4f"}
+  - {id: 3.3_io_reduction_ratio, file: docs/volumes/v03/ch03.md, json: outputs/v03/ch03.json, path: metrics.io_reduction_ratio, fmt: ".1f"}
+  - {id: 3.3_max_abs_err, file: docs/volumes/v03/ch03.md, json: outputs/v03/ch03.json, path: metrics.max_abs_err, fmt: "sci_short"}
+  - {id: 8.2_wilson_a_hi, file: docs/volumes/v08/ch02.md, json: outputs/v08/ch02.json, path: "metrics.wilson_a[1]", fmt: ".4f"}
+  - {id: 8.2_bootstrap_diff_hi, file: docs/volumes/v08/ch02.md, json: outputs/v08/ch02.json, path: "metrics.bootstrap_paired_diff[1]", fmt: ".3f"}
+  - {id: 8.2_mcnemar_stat, file: docs/volumes/v08/ch02.md, json: outputs/v08/ch02.json, path: metrics.mcnemar.stat, fmt: ".3f"}
+  - {id: 8.2_mcnemar_p, file: docs/volumes/v08/ch02.md, json: outputs/v08/ch02.json, path: metrics.mcnemar.p_value, fmt: ".6f"}
+  - {id: 0.2_kl_pq, file: docs/volumes/v00/ch02.md, json: outputs/v00/ch02.json, path: metrics.kl_pq, fmt: ".4f"}
+  - {id: 0.4_param_count, file: docs/volumes/v00/ch04.md, json: outputs/v00/ch04.json, path: metrics.param_count, fmt: "int"}
+  - {id: 1.1_train_chars, file: docs/volumes/v01/ch01.md, json: outputs/v01/ch01.json, path: metrics.corpus.n_train_chars, fmt: "int"}
+  - {id: 1.5_actual_total_params, file: docs/volumes/v01/ch05.md, json: outputs/v01/ch05.json, path: metrics.parameters.actual_total, fmt: "int"}
+  - {id: 2.1_token_total, file: docs/volumes/v02/ch01.md, json: outputs/v02/ch01.json, path: metrics.token_total, fmt: "int"}
+  - {id: 2.2_n_after_dedup, file: docs/volumes/v02/ch02.md, json: outputs/v02/ch02.json, path: metrics.n_after_dedup, fmt: "int"}
+  - {id: 3.1_router_entropy_norm, file: docs/volumes/v03/ch01.md, json: outputs/v03/ch01.json, path: metrics.headline.router_entropy_normalized, fmt: ".3f"}
+  - {id: 4.2_rm_train_loss, file: docs/volumes/v04/ch02.md, json: outputs/v04/ch02.json, path: metrics.rm_train_loss, fmt: ".4f"}
+  - {id: 4.5_single_sample_baseline, file: docs/volumes/v04/ch05.md, json: outputs/v04/ch05.json, path: metrics.single_sample_baseline, fmt: ".2f"}
+  - {id: 4.6_hacking_true_gain, file: docs/volumes/v04/ch06.md, json: outputs/v04/ch06.json, path: metrics.hacking_report.true_gain, fmt: ".4f"}
+  - {id: 5.2_tv_distance, file: docs/volumes/v05/ch02.md, json: outputs/v05/ch02.json, path: metrics.distribution_tv_distance, fmt: ".4f"}
+  - {id: 6.1_compaction_ratio, file: docs/volumes/v06/ch01.md, json: outputs/v06/ch01.json, path: metrics.compaction.compression_ratio, fmt: ".4f"}
+  - {id: 7.1_positive_mean, file: docs/volumes/v07/ch01.md, json: outputs/v07/ch01.json, path: metrics.positive_mean, fmt: ".4f"}
+  - {id: 8.3_kappa, file: docs/volumes/v08/ch03.md, json: outputs/v08/ch03.json, path: metrics.kappa, fmt: ".4f"}
+  - {id: 9.1_base_rate, file: docs/volumes/v09/ch01.md, json: outputs/v09/ch01.json, path: metrics.base_rate, fmt: ".4f"}
+  - {id: 0.1_lora_fixed_error, file: docs/samples/v00_ch01_linear_algebra_frontier_gate.md, json: outputs/v00/ch01.json, path: metrics.lora_fixed_error, fmt: ".4f"}
+  - {id: 0.3_rosenbrock_loss_end, file: docs/volumes/v00/ch03.md, json: outputs/v00/ch03.json, path: metrics.rosenbrock.loss_end, fmt: ".4f"}
+  - {id: 0.5_test_mse, file: docs/volumes/v00/ch05.md, json: outputs/v00/ch05.json, path: metrics.test_mse, fmt: ".4f"}
+  - {id: 0.6_n_params, file: docs/volumes/v00/ch06.md, json: outputs/v00/ch06.json, path: metrics.n_params, fmt: "int"}
+  - {id: 1.2_rare_oov_rate, file: docs/volumes/v01/ch02.md, json: outputs/v01/ch02.json, path: metrics.char_baseline.rare_oov_rate, fmt: ".4f"}
+  - {id: 1.3_score_std_unscaled, file: docs/samples/v01_ch03_attention.md, json: outputs/v01/ch03.json, path: metrics.score_std_unscaled, fmt: ".4f"}
+  - {id: 1.4_sinusoidal_within_margin, file: docs/volumes/v01/ch04.md, json: outputs/v01/ch04.json, path: metrics.extrapolation.sinusoidal.within_train.mean_top1_margin, fmt: ".3f"}
+  - {id: 1.6_token_embedding_params, file: docs/volumes/v01/ch06.md, json: outputs/v01/ch06.json, path: metrics.model.param_breakdown.token_embedding, fmt: "int"}
+  - {id: 1.7_repeat3gram_no_penalty, file: docs/volumes/v01/ch07.md, json: outputs/v01/ch07.json, path: metrics.repetition_penalty_probe.repeat_3gram_no_penalty, fmt: ".4f"}
+  - {id: 2.3_dialogue_heavy_drop, file: docs/volumes/v02/ch03.md, json: outputs/v02/ch03.json, path: metrics.validation_total_drop.dialogue_heavy, fmt: ".4f"}
+  - {id: 3.6_est_time_s, file: docs/volumes/v03/ch06.md, json: outputs/v03/ch06.json, path: metrics.est_time_s, fmt: ".4f"}
+  - {id: 4.3_headline_mean_log_ratio, file: docs/volumes/v04/ch03.md, json: outputs/v04/ch03.json, path: metrics.headline_mean_log_ratio, fmt: ".4f"}
+  - {id: 4.8_rejection_raw_accuracy, file: docs/volumes/v04/ch08.md, json: outputs/v04/ch08.json, path: metrics.rejection.raw_accuracy, fmt: ".4f"}
+  - {id: 5.1_ai_decode, file: docs/samples/v05_ch01_inference_math.md, json: outputs/v05/ch01.json, path: metrics.ai_decode, fmt: ".3f"}
+  - {id: 6.3_exact_memory_bytes, file: docs/volumes/v06/ch03.md, json: outputs/v06/ch03.json, path: metrics.exact.memory_bytes_fp32, fmt: "int"}
+  - {id: 7.2_qformer_params, file: docs/volumes/v07/ch02.md, json: outputs/v07/ch02.json, path: metrics.params.qformer_lite, fmt: "int"}
+  - {id: 8.1_mean_overlap_8, file: docs/samples/v08_ch01_eval_validity_frontier_gate.md, json: outputs/v08/ch01.json, path: metrics.mean_overlap_8, fmt: ".4f"}
+  - {id: 8.5_strict_fnr, file: docs/volumes/v08/ch05.md, json: outputs/v08/ch05.json, path: metrics.strict.FNR, fmt: ".4f"}
+  - {id: 5.3_grid0_ttft_mean, file: docs/volumes/v05/ch03.md, json: outputs/v05/ch03.json, path: "metrics.grid[0].ttft_mean", fmt: ".2f"}
+  - {id: 5.4_tp8_comm_bytes, file: docs/volumes/v05/ch04.md, json: outputs/v05/ch04.json, path: metrics.tp_comm_world8.comm_bytes_per_step, fmt: ".1f"}
+  - {id: 5.5_cost_per_1k, file: docs/volumes/v05/ch05.md, json: outputs/v05/ch05.json, path: "metrics.cost_rows[0].cost_per_1k_tokens", fmt: ".8f"}
+  - {id: 5.6_kv_mb_32, file: docs/volumes/v05/ch06.md, json: outputs/v05/ch06.json, path: "metrics.rows[0].kv_mb", fmt: ".6f"}
+  - {id: 6.2_n_docs, file: docs/volumes/v06/ch02.md, json: outputs/v06/ch02.json, path: config.n_docs, fmt: "int"}
+  - {id: 6.4_rag_faithfulness, file: docs/volumes/v06/ch04.md, json: outputs/v06/ch04.json, path: metrics.summary.rag_faithfulness, fmt: ".3f"}
+  - {id: 6.5_remaining_tokens, file: docs/volumes/v06/ch05.md, json: outputs/v06/ch05.json, path: "metrics.runs[0].budget_remaining.tokens", fmt: "int"}
+  - {id: 6.6_rule_avg_steps, file: docs/volumes/v06/ch06.md, json: outputs/v06/ch06.json, path: metrics.results.rule.avg_steps, fmt: ".4f"}
+  - {id: 6.7_isolation_asr, file: docs/volumes/v06/ch07.md, json: outputs/v06/ch07.json, path: metrics.stacks.input_isolation.asr, fmt: ".1f"}
+  - {id: 7.3_ddpm_loss0, file: docs/volumes/v07/ch03.md, json: outputs/v07/ch03.json, path: "metrics.ddpm_losses[0]", fmt: ".4f"}
+  - {id: 7.5_top_mel_hz0, file: docs/volumes/v07/ch05.md, json: outputs/v07/ch05.json, path: "metrics.top_mel_centers_hz[0]", fmt: ".1f"}
+  - {id: 7.6_overall_halluc_rate, file: docs/volumes/v07/ch06.md, json: outputs/v07/ch06.json, path: metrics.overall.rate, fmt: ".4f"}
+  - {id: 8.7_raw_ece, file: docs/volumes/v08/ch07.md, json: outputs/v08/ch07.json, path: metrics.calibration.raw_overconfident.ece, fmt: ".5f"}
+  - {id: 9.2_clean_f1, file: docs/volumes/v09/ch02.md, json: outputs/v09/ch02.json, path: metrics_before.F1, fmt: ".5f"}
+  - {id: 9.3_failure_rate, file: docs/volumes/v09/ch03.md, json: outputs/v09/ch03.json, path: failure_rate, fmt: ".3f"}
+  - {id: 9.4_verified_rate, file: docs/volumes/v09/ch04.md, json: outputs/v09/ch04.json, path: verified_rate, fmt: ".3f"}
+  - {id: 9.5_n_cards, file: docs/volumes/v09/ch05.md, json: outputs/v09/ch05.json, path: config.n_cards, fmt: "int"}
+  - {id: 9.6_n_boot, file: docs/volumes/v09/ch06.md, json: outputs/v09/ch06.json, path: config.n_boot, fmt: "int"}
+stale:
+  - {file: docs/samples/v04_ch04_rlvr.md, tokens: ["0.140", "0.2525", "2.2116", "0.09911", "2.98e-9"]}
+  - {file: docs/volumes/v08/ch04.md, tokens: ["0.030816", "22.1304", "0.460497", "29.87", "0.3458", "0.5129"]}
+  - {file: docs/volumes/v08/ch06.md, tokens: ["1.1348", "7.0795", "2.8177", "8.2468"]}
+  - {file: docs/volumes/v03/ch04.md, tokens: ["1.586438", "0.017140", "6.914398"]}

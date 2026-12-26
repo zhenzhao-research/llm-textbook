@@ -1,0 +1,58 @@
+{
+    "name": "Alex Morgan",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Electrical Engineering Intern",
+            "organization": "Innovate Power Solutions",
+            "job_duties": "Assisted senior engineers in designing and testing power distribution systems for commercial buildings. Conducted simulations using MATLAB to optimize circuit layouts for energy efficiency. Participated in weekly project meetings, providing input on troubleshooting techniques and workflow improvements. Developed technical documentation for newly implemented system features to support future maintenance efforts. Collaborated with cross-functional teams to ensure compliance with safety standards and regulatory requirements."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Research Intern - Smart Grid Technologies",
+            "organization": "GreenTech Research Institute",
+            "job_duties": "Supported research activities focused on enhancing the reliability of smart grid networks. Analyzed large datasets from field sensors to identify patterns related to energy consumption and fault detection. Contributed to the development of a prototype monitoring tool using Python for real-time data visualization. Prepared detailed reports summarizing findings and presenting recommendations for system improvements. Worked alongside graduate students and faculty members to test new algorithms in simulated environments."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Electrical Engineering",
+            "institution": "Metro City University",
+            "main_courses": [
+                "Advanced Power Systems",
+                "Smart Grid Technologies",
+                "Digital Signal Processing",
+                "Renewable Energy Integration",
+                "Embedded Systems Design"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Electrical Engineering",
+            "institution": "Eastland State College",
+            "main_courses": [
+                "Circuit Analysis",
+                "Electromagnetics",
+                "Microcontrollers and Applications",
+                "Control Systems",
+                "Communication Systems"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Power system analysis",
+        "MATLAB programming",
+        "Circuit design and simulation",
+        "Python for data analysis",
+        "Technical documentation",
+        "Team collaboration",
+        "Embedded systems development",
+        "Problem solving"
+    ]
+}

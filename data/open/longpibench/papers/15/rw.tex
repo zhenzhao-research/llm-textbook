@@ -1,0 +1,40 @@
+
+\section{Related Work}
+
+The development of adaptive large language model (LLM) frameworks for mental health support intersects several research areas, including conversational AI for mental health, user state estimation in dialogue systems, context-aware response generation, and ethical and safety considerations in AI deployment. This section reviews the most relevant literature across these domains.
+
+\subsection{Conversational AI for Mental Health Support}
+
+Recent years have witnessed growing interest in deploying conversational agents to assist with mental health concerns. Early systems such as ELIZA~\cite{weizenbaum1966eliza} demonstrated the potential of rule-based approaches to simulate therapeutic conversations, albeit with limited understanding and adaptability. More recently, neural conversational models have been applied to this domain~\cite{zhou2020design,fitzpatrick2017delivering}, enabling more natural interactions and the ability to handle diverse user inputs.
+
+Several works have focused on building empathetic dialogue systems specifically for mental health support. For example, \citet{sharma2020computational} proposed models that incorporate empathy into response generation by conditioning on emotional cues extracted from user utterances. Similarly, \citet{huang2022empathetic} developed datasets and benchmarks for evaluating empathetic response quality in mental health dialogues. However, these systems often lack fine-grained adaptation to individual user states and may struggle with safety-critical situations requiring escalation or professional intervention.
+
+While commercial platforms such as Woebot~\cite{fitzpatrick2017delivering} and Wysa~\cite{vyas2020mental} provide accessible chat-based support, their underlying adaptation mechanisms are typically proprietary and not rigorously evaluated for personalized response appropriateness or ethical compliance. Our work builds upon these foundations by introducing an LLM-based pipeline explicitly designed to adapt its tone and suggestions based on real-time user state estimation.
+
+\subsection{User State Estimation in Dialogue Systems}
+
+Accurate estimation of user state is essential for effective personalization in conversational agents, particularly in sensitive domains such as mental health. Prior studies have explored various methods for detecting distress, emotion, or intent from dialogue~\cite{majumder2019dialoguernn,poria2017context}. These approaches leverage contextual information, sentiment analysis, and multimodal signals to infer users' affective states.
+
+In the context of mental health support, \citet{xu2022detecting} proposed models that identify risk factors such as suicidal ideation from text-based conversations using supervised learning over annotated datasets. Other works have investigated the use of sequential models to track emotional trajectories throughout multi-turn dialogues~\cite{ghosal2019dialoguegcn}. Despite progress, challenges remain in reliably estimating complex psychological states from sparse or ambiguous cues, especially when dealing with diverse populations.
+
+Our framework extends these lines of research by integrating advanced LLM architectures with specialized classifiers trained to detect distress cues and flag scenarios requiring escalation. We further evaluate the robustness of state estimation through human-subject simulations and targeted safety assessments.
+
+\subsection{Context-Aware Response Generation}
+
+Generating contextually appropriate responses is a longstanding goal in dialogue system research. Recent advances in transformer-based models~\cite{vaswani2017attention,brown2020language} have enabled substantial improvements in fluency and relevance; however, generating responses that are both contextually sensitive and ethically sound remains a challenge.
+
+Efforts such as EmpatheticDialogues~\cite{rashkin2019towards} and BlenderBot~\cite{roller2021recipes} have explored training strategies that encourage empathy and contextual awareness in generated responses. In healthcare-related applications, studies have examined strategies for incorporating patient-specific information into dialogue management~\cite{kocaballi2020artificial}. Nevertheless, most existing systems do not dynamically adapt their conversational style or suggestions based on evolving estimations of user distress or risk level.
+
+Our proposed pipeline leverages recent advances in prompt engineering and reinforcement learning from human feedback (RLHF)~\cite{ouyang2022training} to condition LLM outputs on real-time user state predictions. Furthermore, we introduce mechanisms for automated escalation to professional resources when safety thresholds are exceeded.
+
+\subsection{Ethical Deployment and Safety Evaluation}
+
+Deploying AI-driven mental health support systems raises significant ethical considerations regarding safety, privacy, accountability, and bias mitigation~\cite{bennett2021ethical}. Previous works have outlined best practices for responsible AI design in healthcare~\cite{james2023ethics}, emphasizing transparency, human oversight, and rigorous evaluation protocols.
+
+Safety evaluation datasets such as those introduced by \citet{liu2023trustworthy} provide benchmarks for assessing model compliance with safety standards under adversarial conditions. Additionally, frameworks like SafeDialog~\cite{safedialog2022} offer methodologies for identifying unsafe responses in open-domain conversational agents.
+
+Despite these efforts, there remains a gap in comprehensive frameworks tailored specifically for adaptive LLMs operating in high-stakes domains like mental health. Our work addresses this gap by proposing an ethical deployment framework that incorporates escalation logic and curates a dedicated safety evaluation dataset reflecting real-world risk scenarios encountered in mental health support conversations.
+
+\vspace{-0.5em}
+In summary, our approach synthesizes insights from prior work across empathetic conversational AI, user state estimation techniques, context-aware response generation strategies, and ethical AI deployment principles. By integrating these elements within an adaptive LLM framework designed for personalized mental health support, we advance the state-of-the-art toward safer and more effective AI-assisted care.
+

@@ -1,0 +1,15 @@
+[PASS] chapter_count_67: found 67
+[PASS] chapter_numbers_unique: unique 67
+[PASS] hours_count_67: found 67
+[PASS] hours_sum_534: sum=534.00 (expected 534)
+[PASS] hours_range_7_to_10: min=7.0, max=10.0
+[PASS] all_chapters_10_fields: missing=[]
+[PASS] all_paper_maps_v23: bad=[]
+[PASS] all_chapters_exercise_mix: bad=[]
+[PASS] appendix_H1_present: H.1 heading present
+[PASS] appendix_H2_present: H.2 heading present
+[PASS] total_hours_540_mentioned: 540 学时 phrase present
+[PASS] frontier_total_560_person_days: 560 人日 phrase present
+[PASS] f_freeze_rule_present: 版次冻结日 F phrase present
+
+SUMMARY: 13/13 checks passed; chapters=67, hours=534.0

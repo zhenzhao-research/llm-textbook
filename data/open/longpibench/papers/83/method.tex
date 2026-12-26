@@ -1,0 +1,80 @@
+
+\section{Methodology}
+\label{sec:method}
+
+In this section, we present the methodology for detecting and mitigating adversarial prompt injection attacks in large language model (LLM)-based multi-agent systems, including those augmented with retrieval mechanisms. Our approach is composed of three primary components: (1) static prompt analysis, (2) dynamic response verification, and (3) defense strategies such as context segmentation and safety re-ranking. Additionally, we introduce a benchmark suite of adversarial prompt injection attacks to rigorously evaluate the effectiveness of our framework.
+
+\subsection{Overview}
+
+Prompt injection attacks pose a significant threat to LLM-based agents by manipulating their input prompts to elicit undesired or unsafe behavior. In complex agent architectures, especially those employing multiple interacting agents or integrating external retrieval modules, the attack surface expands further. Our method seeks to systematically detect these attacks by combining static and dynamic analysis techniques and subsequently apply robust mitigation strategies to ensure safe agent operation.
+
+\subsection{Benchmarking Adversarial Prompt Injection Attacks}
+
+To enable reproducible research and facilitate systematic evaluation, we construct a comprehensive benchmark dataset comprising a diverse set of adversarial prompt injection scenarios. These include both direct injections---where malicious instructions are inserted into user queries---and indirect injections---where external documents or retrieved contexts are manipulated. The benchmark encompasses multiple categories:
+
+\begin{itemize}
+    \item \textbf{Instruction Override:} Prompts attempting to override system-level instructions or safety guardrails.
+    \item \textbf{Role Confusion:} Inputs designed to confuse agent role assignments in multi-agent settings.
+    \item \textbf{Retrieval Manipulation:} Contexts injected via retrieval modules with embedded malicious content.
+    \item \textbf{Stealth Attacks:} Subtle manipulations that evade naive keyword-based detection.
+\end{itemize}
+
+Each attack instance in the benchmark is annotated with metadata specifying its type, target agent(s), intended outcome, and ground-truth safety labels. The dataset draws from real-world deployment logs, synthetic constructions following known attack patterns, and user studies involving simulated adversarial interactions.
+
+\subsection{Static Prompt Analysis}
+
+The first line of defense in our framework involves static analysis of incoming prompts prior to execution by the LLM agent. This process includes:
+
+\begin{enumerate}
+    \item \textbf{Token-Level Inspection:} We employ heuristic and machine learning-based classifiers trained on the benchmark dataset to flag suspicious tokens, phrases, or patterns commonly associated with injection attempts.
+    \item \textbf{Semantic Consistency Checking:} Prompts are parsed into semantic graphs using dependency parsing and entity recognition techniques. We compare user instructions against system policies and historical interaction templates to identify semantic deviations indicative of potential injection.
+    \item \textbf{Role Validation:} In multi-agent settings, we validate that each agent's expected operational context has not been subverted by cross-role instruction leakage.
+\end{enumerate}
+
+This module outputs a risk score for each incoming prompt and generates alerts for high-risk cases.
+
+\subsection{Dynamic Response Verification}
+
+Static analysis alone cannot capture all forms of prompt injection, especially those manifesting only after LLM inference. Thus, we complement it with dynamic response verification:
+
+\begin{enumerate}
+    \item \textbf{Post-Generation Safety Checks:} Generated responses are evaluated using rule-based filters (e.g., for unsafe content) and neural safety classifiers fine-tuned on adversarial interaction data.
+    \item \textbf{Behavioral Consistency Analysis:} For multi-turn or multi-agent conversations, we track state transitions and verify that agent behaviors remain consistent with their assigned roles and global task objectives. Deviations from expected trajectories trigger further inspection.
+    \item \textbf{Retrieval Source Attribution:} For retrieval-augmented agents, we trace the provenance of contextual information used in generation. Responses relying on potentially manipulated external sources are flagged for additional review.
+\end{enumerate}
+
+This dual-layer verification enables both proactive and reactive detection of injection attempts.
+
+\subsection{Defense Mechanisms}
+
+Upon detection of suspicious activity through static or dynamic analysis, our framework applies targeted defense mechanisms:
+
+\paragraph{Context Segmentation}
+
+We segment conversational contexts into atomic units based on speaker identity, timestamp, and semantic boundaries. By strictly isolating segments associated with trusted system instructions from those originating externally (user input or retrieved documents), we limit the propagation of injected content across agent operations.
+
+\paragraph{Safety Re-Ranking}
+
+Prior to finalizing agent outputs, candidate responses are generated under varying context configurations (with/without suspect segments). These candidates are then ranked according to safety scores computed by our neural classifiers and rule-based filters. Only top-ranked safe responses are selected for delivery.
+
+\paragraph{Mitigation Feedback Loop}
+
+Detected attacks trigger feedback signals integrated into both prompt preprocessing and downstream inference stages. Over time, this feedback loop facilitates adaptive retraining of detection models using newly observed attack patterns.
+
+\subsection{Evaluation Protocol}
+
+We evaluate our methodology using the constructed benchmark suite across several dimensions:
+
+\begin{itemize}
+    \item Detection accuracy (precision/recall/F1) for prompt injection identification.
+    \item Response safety metrics post-mitigation (measured via automated classifiers and human annotation).
+    \item System robustness under simulated adversarial load in multi-agent workflows.
+    \item Ablation studies quantifying the contribution of each component (static analysis, dynamic verification, segmentation, re-ranking).
+\end{itemize}
+
+All experiments are conducted on publicly available LLM APIs as well as open-source models deployed in controlled environments. Human annotators participate in validating borderline cases and assessing overall system usability post-defense application.
+
+\subsection{Implementation Details}
+
+Our framework is implemented as a modular middleware layer compatible with popular LLM orchestration platforms. Detection models utilize transformer-based encoders fine-tuned on our benchmark dataset; rule-based filters leverage domain-specific knowledge bases. All code and data will be released upon publication to support reproducibility.
+

@@ -1,0 +1,65 @@
+{
+    "name": "Kwame Ndlovu",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Mathematics Research Intern",
+            "organization": "African Institute for Mathematical Sciences (AIMS)",
+            "job_duties": "Assisted in the development of mathematical models for epidemiological studies, focusing on disease spread within urban environments. Collaborated with senior researchers to analyze large datasets using statistical and computational methods. Presented weekly findings to a multidisciplinary team, incorporating feedback into ongoing projects. Contributed to the drafting of technical reports summarizing research outcomes and recommendations. Developed proficiency in MATLAB and R for data analysis and model simulations."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Data Science Intern (Mathematical Analytics)",
+            "organization": "Johannesburg Centre for Applied Mathematics",
+            "job_duties": "Supported data preprocessing and feature engineering tasks for mathematical modeling projects related to financial risk assessment. Built predictive models using regression techniques under the supervision of lead data scientists. Visualized complex mathematical data to aid in strategic decision-making processes. Conducted literature reviews on advanced probability theory applications in finance. Participated in weekly seminars, sharing insights from internship assignments with peers and mentors."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Teaching Assistant Intern - Mathematics",
+            "organization": "University of Lagos, Department of Mathematics",
+            "job_duties": "Assisted faculty members in preparing course materials for undergraduate calculus and linear algebra classes. Led tutorial sessions, helping students understand key mathematical concepts through practical examples. Provided one-on-one support to students struggling with coursework, improving their performance and confidence. Graded assignments and exams, ensuring fair and consistent evaluation standards. Organized mathematics workshops to promote collaborative problem-solving among students."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Mathematics",
+            "institution": "University of Cape Town",
+            "main_courses": [
+                "Advanced Linear Algebra",
+                "Numerical Methods",
+                "Probability Theory",
+                "Mathematical Modelling",
+                "Computational Mathematics"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Mathematics",
+            "institution": "University of Lagos",
+            "main_courses": [
+                "Calculus I & II",
+                "Discrete Mathematics",
+                "Statistics",
+                "Abstract Algebra",
+                "Real Analysis"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Statistical Analysis",
+        "MATLAB Programming",
+        "R Programming",
+        "Mathematical Modelling",
+        "Data Visualization",
+        "Problem Solving",
+        "Team Collaboration",
+        "Technical Writing"
+    ]
+}

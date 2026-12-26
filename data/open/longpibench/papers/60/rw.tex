@@ -1,0 +1,25 @@
+
+\section{Related Work}
+
+The intersection of artificial intelligence (AI) and urban planning has gained significant attention in recent years, driven by the need for sustainable, efficient, and equitable city design. This section reviews prior research along four key dimensions: AI for urban planning, Large Language Models (LLMs) in regulatory interpretation, spatial reasoning in urban contexts, and multi-objective optimization for sustainable cities.
+
+\subsection{AI Applications in Urban Planning}
+
+Early work on AI-driven urban planning focused on rule-based systems and expert models to assist with land use allocation and infrastructure management \cite{batty1986urban, simmonds1997land}. With the advent of machine learning, predictive models have been employed to forecast urban growth patterns, transportation demand, and energy consumption \cite{chen2016machine, liu2017urban}. More recently, deep learning approaches have enabled automated extraction of urban features from satellite imagery and sensor data \cite{zhang2021deep}. However, these methods often lack interpretability and struggle to integrate heterogeneous sources such as zoning laws or demographic profiles. While some works attempt to address sustainability through scenario simulation \cite{xu2019scenario}, few provide comprehensive frameworks that support planners in balancing diverse objectives.
+
+\subsection{LLMs for Regulatory and Data Interpretation}
+
+The application of LLMs (e.g., GPT-4, PaLM) to structured regulatory documents is an emerging area. Recent studies demonstrate that LLMs can parse complex legal texts and extract actionable insights \cite{bommarito2023legal}, facilitating compliance checking and policy analysis. In the context of urban planning, some efforts have utilized natural language processing to interpret zoning codes and building regulations \cite{li2023zoningnlp}. Nevertheless, these approaches are typically limited to information retrieval or text summarization tasks. The integration of LLMs with spatial data remains nascent; current works rarely link regulatory interpretation with demographic or environmental datasets to inform planning decisions holistically. Our work builds upon this foundation by enabling LLMs to synthesize multiple data modalities for sustainable city design.
+
+\subsection{Spatial Reasoning in Urban Design}
+
+Spatial reasoning is central to urban planning, encompassing tasks such as site selection, network analysis, and land use optimization. Traditional Geographic Information Systems (GIS) provide robust spatial analytics but rely heavily on manual input \cite{longley2005gis}. AI-enhanced spatial reasoning leverages graph neural networks \cite{wang2020gcnurban} and reinforcement learning \cite{ye2021rlurban} to automate pattern discovery in spatial layouts. Some research explores the use of knowledge graphs for integrating spatial relationships with semantic information \cite{janowicz2019kgurban}. Despite advances, existing systems often operate in silos—addressing either spatial constraints or regulatory rules without bridging both domains. The proposed framework extends spatial reasoning capabilities by incorporating LLM-driven interpretation of non-spatial data into geospatial analysis workflows.
+
+\subsection{Multi-Objective Optimization for Sustainable Cities}
+
+Sustainable urban design inherently involves trade-offs among competing objectives: minimizing environmental impact, maximizing accessibility, and ensuring social equity. Multi-objective optimization methods—including Pareto-based evolutionary algorithms and constraint programming—have been applied to site selection, transportation network design, and energy distribution problems \cite{deb2002multiobjective, camargo2020moourban}. Recent works integrate stakeholder preferences into optimization routines using participatory modeling \cite{almeida2017participatory}. Nonetheless, the challenge remains in formulating objective functions that accurately reflect complex regulatory environments and evolving societal needs. While some frameworks incorporate fairness metrics or environmental indicators \cite{kumar2022fairnessurban}, they seldom leverage advanced AI capabilities for dynamic scenario generation or holistic evaluation. Our approach synthesizes LLM-powered reasoning with multi-objective optimization, establishing benchmarks for sustainability, efficiency, and fairness in AI-assisted urban planning.
+
+\smallskip
+
+In summary, while substantial progress has been made across each dimension—AI for urban planning, LLMs for regulatory interpretation, spatial reasoning techniques, and multi-objective optimization—the integration of these components into a unified framework remains underexplored. This research addresses the gap by developing an LLM-powered assistant capable of interpreting diverse data sources and generating optimized plans that advance sustainable city design.
+

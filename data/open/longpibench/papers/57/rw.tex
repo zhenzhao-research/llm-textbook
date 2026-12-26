@@ -1,0 +1,33 @@
+
+\section{Related Work}
+
+In this section, we review the existing literature relevant to our framework for AI-augmented scientific hypothesis ranking using citation graph dynamics. We organize the discussion into three subsections: (1) modeling citation networks and scientific impact prediction, (2) graph neural networks for dynamic graphs, and (3) integrating textual and graph-based representations for scholarly analytics.
+
+\subsection{Citation Network Modeling and Scientific Impact Prediction}
+
+The analysis of citation networks has long been central to understanding the dissemination and influence of scientific knowledge. Early works focused on static metrics such as citation count, h-index~\cite{hirsch2005index}, and PageRank~\cite{page1999pagerank} applied to citation graphs to quantify the influence of papers or authors. However, these approaches are limited in capturing the temporal evolution of scientific impact.
+
+Recent studies have incorporated temporal dynamics into citation network analysis. Dong et al.~\cite{dong2015can} proposed models that predict future citation counts based on early citation trajectories, leveraging time-series forecasting techniques. Similarly, Wang et al.~\cite{wang2013quantifying} introduced a mechanistic model for citation dynamics considering both intrinsic paper quality and aging effects. These works demonstrate the necessity of dynamic modeling in scientific impact prediction but typically operate at the level of papers rather than hypotheses or findings.
+
+More recent research has explored the use of machine learning methods to forecast scholarly impact. Yan et al.~\cite{yan2011citation} used regression models with bibliometric features to predict long-term citations. Zhang et al.~\cite{zhang2020predicting} employed deep learning architectures for more sophisticated temporal modeling of citation sequences. Nevertheless, most prior work does not directly address the challenge of ranking scientific hypotheses or synthesizing multi-modal information from textual and network sources.
+
+\subsection{Graph Neural Networks for Dynamic Citation Graphs}
+
+Graph neural networks (GNNs) have emerged as powerful tools for learning representations from complex graph-structured data~\cite{kipf2016semi,hamilton2017inductive}. In the context of citation networks, GNNs have been applied to tasks such as node classification, link prediction, and community detection~\cite{zhang2018link}. However, static GNNs are insufficient for modeling evolving citation relationships that underpin changes in scientific influence over time.
+
+To address this limitation, several works have developed dynamic or temporal GNN variants. Rossi et al.~\cite{rossi2020temporal} introduced Temporal Graph Networks (TGNs), which capture evolving node states in continuous-time graphs. Sankar et al.~\cite{sankar2020dynamic} proposed DySAT, a self-attention-based model for dynamic graph representation learning that considers both structural and temporal dependencies. In the domain of scholarly networks, Hu et al.~\cite{hu2020open} leveraged dynamic embeddings to predict future collaborations and emerging research areas.
+
+While these methods offer promising approaches for modeling citation graph dynamics, their application to hypothesis-level ranking is limited. Existing work typically focuses on paper-level or author-level prediction tasks without incorporating explicit representations of scientific hypotheses or findings.
+
+\subsection{Textual Representation Learning in Scholarly Analytics}
+
+The extraction and representation of scientific knowledge from text is a rapidly growing area in natural language processing (NLP). Transformer-based models such as BERT~\cite{devlin2018bert} and SciBERT~\cite{beltagy2019scibert} have been successfully applied to scholarly corpora for tasks including document classification, information retrieval, and relation extraction.
+
+In particular, recent efforts have sought to mine scientific claims and hypotheses from publications. Thorne et al.~\cite{thorne2018fact} developed Fact Extraction datasets to evaluate automatic verification of scientific statements. Cohan et al.~\cite{cohan2020specter} introduced SPECTER embeddings for scientific documents by leveraging both textual content and citation information. These advances enable richer semantic representations that can be integrated with network-based models.
+
+However, most prior work treats textual and graph modalities separately or combines them only at coarse granularity (e.g., entire papers). The challenge remains to jointly encode hypothesis-level semantics with fine-grained graph dynamics for predictive analytics in science. Recent multi-modal approaches such as GraphSAGE~\cite{hamilton2017inductive} and heterogeneous graph transformers~\cite{hu2020heterogeneous} point toward potential solutions but do not specifically target hypothesis ranking or impact forecasting.
+
+\vspace{-2mm}
+\paragraph{Summary}
+In summary, prior research has made significant strides in modeling citation networks, developing dynamic GNNs, and extracting rich textual representations from scholarly documents. Nonetheless, there remains a gap in methods that integrate temporal citation graph evolution with hypothesis-level semantic analysis for predicting future scientific influence. Our work addresses this gap by introducing a unified framework that combines dynamic graph modeling with textual hypothesis representations to rank promising research directions.
+

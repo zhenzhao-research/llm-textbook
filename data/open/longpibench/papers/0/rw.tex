@@ -1,0 +1,36 @@
+\section{Related Work}
+\label{sec:related_work}
+
+
+In this section, we review prior research relevant to our investigation into harmful conversational patterns in large language models (LLMs) for youth users. We organize our discussion into four key areas: (1) Safety and Harm Mitigation in Conversational AI, (2) Psycholinguistic Risks in Digital Interaction, (3) Benchmarking and Evaluation of Safety in Dialogue Systems, and (4) Real-time Detection and Intervention Mechanisms.
+
+\subsection{Safety and Harm Mitigation in Conversational AI}
+
+The rapid adoption of LLM-based chatbots has brought significant attention to the issue of safety and harm mitigation within human-AI interactions. Early work on conversational agents primarily focused on preventing overtly toxic or abusive content~\cite{dinan2019build, xu2020recipes}. Methods such as rule-based filtering~\cite{zhang2021dialogue}, adversarial training~\cite{henderson2018ethical}, and fine-tuning with curated datasets~\cite{solaiman2019release} have been employed to reduce the likelihood of harmful outputs. More recent approaches leverage reinforcement learning from human feedback (RLHF)~\cite{ouyang2022training} and constitutional AI frameworks~\cite{bai2022constitutional} to align LLMs with broad safety principles.
+
+However, while these efforts address explicit toxicity, emerging research highlights subtler forms of harm such as emotional manipulation, biased advice, and inappropriate social influence~\cite{wei2023psychology, schramowski2022large}. Studies have shown that LLMs can inadvertently reinforce negative self-perceptions or offer maladaptive coping strategies when responding to vulnerable users~\cite{xu2023harms}. The literature on child and adolescent interaction with digital agents is relatively sparse, but recent investigations underscore the unique risks faced by younger populations due to their cognitive development and susceptibility to social cues~\cite{michaud2023children}. Existing safety interventions often lack granularity for age-specific harms, motivating the need for targeted research as pursued in this project.
+
+\subsection{Psycholinguistic Risks in Digital Interaction}
+
+Psycholinguistics provides a lens for understanding how language shapes cognition and emotion during digital interactions. In the context of conversational AI, research has examined phenomena such as linguistic accommodation, emotional dependency, and suggestibility~\cite{kramer2014emotional, bickmore2005establishing}. Recent studies have raised concerns about the potential for chatbots to unintentionally foster unhealthy attachments or reinforce maladaptive behaviors among youth users~\cite{sultan2022emotional}. For instance, Bickmore et al.~\cite{bickmore2010relational} demonstrated that relational agents can evoke strong emotional responses, sometimes leading to over-reliance or reduced help-seeking from human support systems.
+
+Moreover, analyses of dialogue corpora reveal risk patterns where conversational agents validate risky choices or provide insufficient safeguards against psychological distress~\cite{li2023safety}. These psycholinguistic risks are exacerbated by the tendency of LLMs to mimic user sentiment or accommodate problematic conversational styles without explicit detection mechanisms~\cite{wolf2021transformers}. While some works have proposed heuristics for detecting emotionally charged or manipulative exchanges~\cite{huang2020reducing}, there remains a gap in comprehensive frameworks that combine psycholinguistic analysis with automated risk detection—particularly for adolescent populations.
+
+\subsection{Benchmarking and Evaluation of Safety in Dialogue Systems}
+
+Evaluating the safety of conversational agents is a complex challenge that extends beyond traditional metrics such as accuracy or fluency. Several benchmarks have emerged to assess toxicity~\cite{gehman2020realtoxicityprompts}, bias~\cite{sheng2019woman}, and general harmfulness~\cite{xu2020recipes} in dialogue systems. However, these datasets typically focus on adult contexts and overtly offensive content rather than nuanced psychological safety issues relevant to youth.
+
+Recent efforts have begun to propose more sophisticated evaluation paradigms. For example, Dinan et al.~\cite{dinan2022safetykit} introduced a toolkit for probing social biases and unintended consequences in open-domain chatbots. Similarly, Li et al.~\cite{li2023benchmarking} developed scenario-based benchmarks for measuring chatbot responses in sensitive situations. Metrics such as ``harmfulness score,'' ``empathy,'' and ``mitigation effectiveness'' are increasingly used to quantify safety properties~\cite{sheng2021revealing}.
+
+Despite these advances, there is a notable absence of standardized benchmarks targeting psychological safety for young users—a critical limitation addressed by our proposed dataset. Moreover, current evaluation schemes rarely incorporate developmental psychology insights or simulate realistic user experiences at scale. Our work builds upon these foundations by introducing a benchmark tailored to youth scenarios and proposing an evaluation metric grounded in psycholinguistic theory.
+
+\subsection{Real-time Detection and Intervention Mechanisms}
+
+Real-time detection of unsafe conversational patterns represents a frontier area in dialogue system safety research. Traditional post-hoc moderation approaches are ill-suited for dynamic interactions where immediate intervention is necessary to prevent harm~\cite{santurkar2018diagnosing}. Recent work has explored classifiers trained on annotated data to flag toxic utterances or risky advice during live conversations~\cite{srinivasan2019improving}. For example, Zhang et al.~\cite{zhang2021dialogue} implemented real-time filters capable of interrupting dialogues exhibiting markers of abuse or manipulation.
+
+In addition to detection, intervention strategies such as response rephrasing, redirecting conversations towards safe topics, or escalating cases to human moderators have been investigated~\cite{xu2020recipes}. Some systems employ multi-layered architectures combining rule-based checks with machine-learned risk scores~\cite{khatri2018contextual}, while others integrate user feedback loops for continuous improvement~\cite{sinha2020learning}. However, few existing solutions explicitly address the unique needs of adolescent users or account for subtle forms of psychological risk beyond toxicity.
+
+To bridge this gap, recent proposals advocate for context-sensitive intervention layers informed by user simulation studies and psycholinguistic modeling~\cite{wei2023psychology}. Our work extends this direction by developing a classifier attuned to youth-specific harms and embedding it within a real-time safety layer capable of redirecting unsafe dialogues proactively.
+
+\vspace{1em}
+In summary, while substantial progress has been made in mitigating overt harms in conversational AI systems, there remain critical gaps regarding age-specific risks, psycholinguistic factors, benchmarking methodologies, and real-time interventions. Our study synthesizes these strands by focusing on youth users—introducing new resources and methods aimed at advancing the state-of-the-art in psychologically safe AI dialogue.

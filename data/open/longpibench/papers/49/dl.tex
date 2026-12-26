@@ -1,0 +1,38 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Findings and Contributions}
+
+Our work presents a novel, data-driven system that leverages large language model (LLM) agents to automate the reproduction of computational experiments described in scientific papers. By extracting methods, datasets, and hyperparameters directly from text, our system aims to bridge the gap between reported results and verifiable scientific claims. The construction of a reproducibility benchmark and a curated dataset of paper–code pairs offers the community concrete resources for evaluating reproducibility in computational science.
+
+The empirical analysis conducted using our system reveals several key insights. First, while LLM agents demonstrate promising capabilities in understanding and extracting experimental protocols from scholarly texts, there remain notable challenges in faithfully replicating reported results. Our reproducibility benchmark exposes systematic discrepancies between published outcomes and those obtained via automated reproduction, highlighting persistent gaps in reporting standards, code availability, and methodological clarity across scientific disciplines.
+
+Furthermore, our dataset of annotated paper–code pairs serves both as a valuable resource for future research on reproducibility and as an empirical basis for measuring progress in automated experiment reproduction. The qualitative and quantitative analyses provided underscore the importance of standardized reporting practices and open-source code sharing to facilitate reliable verification of scientific claims.
+
+\subsection{Limitations}
+
+Despite these contributions, several limitations warrant discussion:
+
+\paragraph{1. Scope of Reproducibility Assessment.} Our approach is tailored primarily to computational experiments with accessible code repositories and well-structured methodological descriptions. Papers lacking public code or employing proprietary datasets are inherently challenging for automated reproduction. As such, our benchmark may overestimate reproducibility rates relative to the broader literature, where access barriers are more common.
+
+\paragraph{2. LLM Extraction Accuracy.} The extraction of methods, datasets, and hyperparameters from unstructured text remains an imperfect process. While state-of-the-art LLMs can parse many experimental sections effectively, ambiguities in writing style, implicit assumptions, or incomplete reporting often lead to errors or omissions in reconstructed experiments. These factors introduce noise into our assessment of reproducibility gaps.
+
+\paragraph{3. Execution Environment Discrepancies.} Automated reproduction assumes that the original computational environment can be faithfully re-created. However, differences in software versions, hardware configurations, random seeds, or external dependencies may yield output divergences unrelated to methodological flaws or reporting errors. Our system attempts to mitigate these issues through containerization and environment specification; nevertheless, perfect replication is not always achievable.
+
+\paragraph{4. Benchmark Generalizability.} The dataset constructed in this work focuses on select domains within computational science (e.g., machine learning, natural language processing). While these fields are highly relevant for reproducibility studies due to their reliance on public benchmarks and shared codebases, our findings may not generalize to other areas (e.g., theoretical computer science or experimental physics) where computational protocols differ substantially.
+
+\subsection{Future Directions}
+
+Several avenues exist for extending this research:
+
+\begin{itemize}
+    \item \textbf{Enhanced Extraction Models:} Improving the accuracy and robustness of LLM-based extraction models—potentially through domain adaptation or fine-tuning on annotated corpora—could reduce information loss during experiment reconstruction.
+    \item \textbf{Interactive Verification:} Integrating interactive feedback mechanisms wherein authors validate or correct extracted protocols may improve both extraction quality and engagement with reproducibility initiatives.
+    \item \textbf{Broader Benchmarking:} Expanding the scope of the reproducibility benchmark to include additional scientific domains or more diverse publication venues would enable broader generalizability assessments.
+    \item \textbf{Standardization Advocacy:} Our findings underscore the need for community-wide adoption of standardized experiment documentation formats (e.g., executable papers), which could facilitate both human and automated verification.
+    \item \textbf{Root Cause Analysis:} Deeper investigation into the root causes of irreproducibility—distinguishing between insufficient reporting, genuine methodological errors, or environmental factors—remains an open challenge requiring richer metadata collection and analysis.
+\end{itemize}
+
+\subsection{Conclusion}
+
+In summary, our study demonstrates both the promise and current limitations of leveraging LLM agents for automated scientific paper reproduction. While substantial progress has been made towards scalable, data-driven reproducibility assessment, further advances in extraction fidelity, environment standardization, and reporting practices will be essential to fully realize the vision of transparent and verifiable computational science.

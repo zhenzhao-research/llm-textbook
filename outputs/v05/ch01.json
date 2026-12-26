@@ -1,0 +1,241 @@
+{
+  "chapter": "5.1",
+  "seed": 42,
+  "config": {
+    "model": {
+      "n_layer": 4,
+      "d_model": 128,
+      "n_head": 4,
+      "d_ff": 512,
+      "vocab_size": 1000,
+      "tie_embeddings": true
+    },
+    "base_case": {
+      "n_in": 256,
+      "n_out": 64,
+      "B": 1,
+      "dtype_bytes": 2
+    },
+    "kv_example": {
+      "L": 32,
+      "h": 32,
+      "d_h": 128,
+      "n": 4096,
+      "B": 4,
+      "dtype_bytes": 2
+    }
+  },
+  "metrics": {
+    "params": 1176704,
+    "params_M": 1.176704,
+    "weights_bytes": 2353408,
+    "kv_cache_bytes": 655360,
+    "prefill_flops": 736690176,
+    "decode_flops_per_step": 2353408,
+    "mem_read_per_step": 3008768,
+    "prefill_bytes": 2615552,
+    "ai_prefill": 281.65762944112754,
+    "ai_decode": 0.7821832723559942,
+    "ridge_point": 10.044136032935903,
+    "bound_prefill": "compute",
+    "bound_decode": "memory",
+    "ttft_ms_est": 6.918264667399755,
+    "tpot_ms_est": 0.2838007778761536,
+    "tokens_per_s_est": 2551.6800480219763,
+    "batch": 1,
+    "seq_len_in": 256,
+    "seq_len_out": 64,
+    "dtype_bytes": 2,
+    "bw_gbps": 10.601690462289646,
+    "flops_peak_tps": 0.10648482118231634,
+    "seed": 42,
+    "kv_example_fp16_bytes": 8589934592,
+    "kv_example_int8_bytes": 4294967296,
+    "measured_bw_gbps": 10.601690462289646,
+    "measured_flops_tps": 0.10648482118231634,
+    "bench_bw": {
+      "gb": 0.05,
+      "bytes": 50000000,
+      "repeat": 3,
+      "samples_gbps": [
+        8.843651841427173,
+        10.601690462289646,
+        12.307843789559225
+      ],
+      "median_gbps": 10.601690462289646,
+      "peak_gbps": 12.307843789559225
+    },
+    "bench_matmul": {
+      "shape": 256,
+      "repeat": 3,
+      "flops_per_matmul": 33554432.0,
+      "samples_tflops": [
+        0.22684021805725266,
+        0.10648482118231634,
+        0.10548921656711688
+      ],
+      "median_tflops": 0.10648482118231634,
+      "peak_tflops": 0.22684021805725266
+    },
+    "tiny_prefill_measured_ms": 4.116301999602001,
+    "est_vs_measured_error": {
+      "prefill_abs_rel_error": 0.6806990031510494,
+      "note": "合成 4 层 TransformerEncoderLayer 墙钟时间，仅作量级检查；PyTorch 调度/内核开销与公式模型不同。"
+    },
+    "sweep": [
+      {
+        "n_in": 64,
+        "B": 1,
+        "kv_cache_bytes": 262144,
+        "ai_prefill": 65.73394009948143,
+        "ai_decode": 0.8997748849955955,
+        "bound_prefill": "compute",
+        "bound_decode": "memory",
+        "ttft_ms_est": 1.4932336668693758,
+        "tpot_ms_est": 0.24671084383226932,
+        "tokens_per_s_est": 3703.1191611720437
+      },
+      {
+        "n_in": 64,
+        "B": 4,
+        "kv_cache_bytes": 1048576,
+        "ai_prefill": 243.17118527943623,
+        "ai_decode": 2.7671006095266764,
+        "bound_prefill": "compute",
+        "bound_decode": "memory",
+        "ttft_ms_est": 5.972934667477503,
+        "tpot_ms_est": 0.3208907119200379,
+        "tokens_per_s_est": 9656.755080376288
+      },
+      {
+        "n_in": 128,
+        "B": 1,
+        "kv_cache_bytes": 393216,
+        "ai_prefill": 134.75280783101493,
+        "ai_decode": 0.8568366110541523,
+        "bound_prefill": "compute",
+        "bound_decode": "memory",
+        "ttft_ms_est": 3.1440223337257933,
+        "tpot_ms_est": 0.25907415518023075,
+        "tokens_per_s_est": 3244.6515537887144
+      },
+      {
+        "n_in": 128,
+        "B": 4,
+        "kv_cache_bytes": 1572864,
+        "ai_prefill": 465.3593096699582,
+        "ai_decode": 2.3976005737758364,
+        "bound_prefill": "compute",
+        "bound_decode": "memory",
+        "ttft_ms_est": 12.576089334903173,
+        "tpot_ms_est": 0.3703439573118836,
+        "tokens_per_s_est": 7056.598378433161
+      },
+      {
+        "n_in": 256,
+        "B": 1,
+        "kv_cache_bytes": 655360,
+        "ai_prefill": 281.65762944112754,
+        "ai_decode": 0.7821832723559942,
+        "bound_prefill": "compute",
+        "bound_decode": "memory",
+        "ttft_ms_est": 6.918264667399755,
+        "tpot_ms_est": 0.2838007778761536,
+        "tokens_per_s_est": 2551.6800480219763
+      },
+      {
+        "n_in": 256,
+        "B": 4,
+        "kv_cache_bytes": 2621440,
+        "ai_prefill": 866.1888780194146,
+        "ai_decode": 1.892245150002573,
+        "bound_prefill": "compute",
+        "bound_decode": "memory",
+        "ttft_ms_est": 27.67305866959902,
+        "tpot_ms_est": 0.469250448095575,
+        "tokens_per_s_est": 4436.350619442108
+      },
+      {
+        "n_in": 512,
+        "B": 1,
+        "kv_cache_bytes": 1179648,
+        "ai_prefill": 605.2813806600836,
+        "ai_decode": 0.6661111513658431,
+        "bound_prefill": "compute",
+        "bound_decode": "memory",
+        "ttft_ms_est": 16.357409334592177,
+        "tpot_ms_est": 0.3332540232679993,
+        "tokens_per_s_est": 1698.258393551267
+      },
+      {
+        "n_in": 512,
+        "B": 4,
+        "kv_cache_bytes": 4718592,
+        "ai_prefill": 1565.480126545873,
+        "ai_decode": 1.3311131221719457,
+        "bound_prefill": "compute",
+        "bound_decode": "memory",
+        "ttft_ms_est": 65.4296373383687,
+        "tpot_ms_est": 0.6670634296629578,
+        "tokens_per_s_est": 2367.702389895099
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "name": "kv_fp16_example_8GiB",
+      "expected": 8589934592,
+      "actual": 8589934592,
+      "passed": true
+    },
+    {
+      "name": "kv_int8_example_4GiB",
+      "expected": 4294967296,
+      "actual": 4294967296,
+      "passed": true
+    },
+    {
+      "name": "kv_scales_with_batch",
+      "expected": "B4 == 4*B1",
+      "actual": [
+        8589934592,
+        8589934592
+      ],
+      "passed": true
+    },
+    {
+      "name": "decode_is_memory_bound",
+      "expected": "memory",
+      "actual": "memory",
+      "passed": true
+    },
+    {
+      "name": "prefill_is_compute_bound",
+      "expected": "compute",
+      "actual": "compute",
+      "passed": true
+    },
+    {
+      "name": "all_contract_fields_present",
+      "expected": "none missing",
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "tokens_per_s_positive",
+      "expected": ">0",
+      "actual": 2551.6800480219763,
+      "passed": true
+    },
+    {
+      "name": "est_vs_measured_error_finite",
+      "expected": "finite",
+      "actual": 0.6806990031510494,
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.3729663760004769,
+  "figures": [
+    "plots/v05_ch01_scaling.svg"
+  ]
+}

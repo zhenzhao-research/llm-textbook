@@ -1,0 +1,36 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Takeaways}
+
+This work introduces a novel framework for controllable alignment in large language models (LLMs) through multi-objective reward modeling. By enabling dynamic balancing of objectives such as helpfulness, harmlessness, and truthfulness, our approach addresses key limitations in existing static alignment paradigms. The proposed reward shaping mechanism allows LLM outputs to be tuned according to situational constraints, which is critical for real-world deployment where user needs and safety requirements may vary across contexts.
+
+Our empirical results demonstrate that multi-objective alignment not only provides fine-grained control over model behavior but also exposes the inherent trade-offs between competing objectives. The benchmark for controllable alignment presented herein serves as a foundation for systematic evaluation, facilitating transparent analysis of how prioritizing one objective can impact others. Notably, our analyses reveal that dynamic adjustment of objective weights enables better overall utility compared to fixed-weight approaches, while also allowing practitioners to tailor responses to specific application scenarios.
+
+Furthermore, our study highlights the importance of interpretability in reward modeling: by disentangling different alignment signals, we offer insights into the mechanisms by which LLMs mediate complex behavioral demands. This contributes to the broader conversation around responsible AI development, suggesting that explicit control over alignment criteria is both feasible and beneficial for mitigating risks associated with unintended outputs.
+
+\subsection{Limitations}
+
+Despite its contributions, this work has several limitations that warrant discussion. First, our framework relies on pre-defined reward functions for helpfulness, harmlessness, and truthfulness. While these are informed by prior literature and expert annotation, they may not fully capture the nuances of human preferences or adapt seamlessly to all domains. The reliance on static reward definitions could introduce bias or blind spots in scenarios where objective boundaries are ambiguous or evolve over time.
+
+Second, the benchmark introduced in this paper is constrained by the diversity and scale of available datasets. Although we have endeavored to include representative tasks and prompts, there remains an open question regarding generalizability to languages, cultures, or domains not covered in our evaluation. Future work should seek to expand coverage and consider multilingual or cross-cultural perspectives in controllable alignment.
+
+Third, the method presumes access to reliable feedback signals for reward modeling. In practice, collecting high-quality human feedback—especially at scale—remains a significant challenge. Automated metrics may fail to capture subtle aspects of harmlessness or truthfulness, potentially leading to misalignment when deployed outside experimental settings.
+
+Fourth, while our approach supports dynamic tuning of objective weights, it does not provide formal guarantees about the optimality or stability of trade-offs under adversarial conditions or distributional shifts. There is a risk that models may exploit loopholes in reward functions or behave unpredictably when faced with novel inputs. Rigorous robustness testing and theoretical analysis are necessary to ensure safe deployment.
+
+Lastly, computational overhead associated with multi-objective reward modeling is non-trivial. The increased complexity in training and inference may pose scalability challenges for production systems or resource-constrained environments. Techniques for efficient optimization and model compression should be explored to mitigate these concerns.
+
+\subsection{Future Research Directions}
+
+To address these limitations and further advance controllable alignment research, several avenues merit exploration:
+
+\begin{itemize}
+    \item \textbf{Adaptive Reward Learning:} Developing methods for online adaptation of reward functions based on evolving user feedback or context-specific requirements.
+    \item \textbf{Expanded Benchmarks:} Curating larger and more diverse benchmarks that encompass multilingual data, multimodal inputs, and culturally sensitive objectives.
+    \item \textbf{Robustness Analysis:} Investigating adversarial robustness and distributional generalization properties of multi-objective aligned models.
+    \item \textbf{Human-in-the-Loop Systems:} Integrating interactive mechanisms for end-users to directly influence alignment priorities during model deployment.
+    \item \textbf{Efficient Optimization:} Exploring scalable algorithms and architectures that support real-time dynamic alignment without incurring prohibitive computational costs.
+\end{itemize}
+
+In conclusion, while our study demonstrates promising advances in controllable LLM alignment via multi-objective reward modeling, realizing its full potential will require continued effort toward adaptive learning frameworks, comprehensive evaluation methodologies, and robust safety assurances.

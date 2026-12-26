@@ -1,0 +1,118 @@
+{
+  "chapter": "7.5",
+  "lab": "lab_logmel_ctc",
+  "seed": 42,
+  "config": {
+    "sr": 8000,
+    "n_fft": 256,
+    "hop": 64,
+    "n_mels": 24,
+    "duration_sec": 0.5,
+    "blank_id": 0,
+    "vocab": [
+      "<blank>",
+      "a",
+      "b",
+      "c",
+      "d"
+    ]
+  },
+  "metrics": {
+    "wave_samples": 4000,
+    "feature_dim": [
+      59,
+      24
+    ],
+    "frame_hop_ms": 8.0,
+    "window_ms": 32.0,
+    "top_mel_centers_hz": [
+      407.3,
+      496.2,
+      921.1
+    ],
+    "mean_energy_top3": [
+      7.196,
+      6.764,
+      6.233
+    ],
+    "argmax_path": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      2,
+      0,
+      3,
+      3,
+      0,
+      4,
+      0,
+      0,
+      4,
+      4,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "decoded_ids": [
+      1,
+      1,
+      2,
+      3,
+      4,
+      4,
+      2,
+      1
+    ],
+    "decoded_text": "aabcddba",
+    "collapsed_with_blank": [
+      1,
+      1,
+      2,
+      3,
+      4,
+      4,
+      2,
+      1
+    ],
+    "path_length": 24,
+    "transcript_length": 8
+  },
+  "assertions": [
+    {
+      "name": "mel_shape_and_finite",
+      "expected": "(59, 24) all finite",
+      "actual": "(59, 24), finite=True",
+      "passed": true
+    },
+    {
+      "name": "tonal_bands_near_440_880",
+      "expected": "top-3 energy mel bands include ~440Hz and ~880Hz",
+      "actual": "top centers [407.3, 496.2, 921.1]",
+      "passed": true
+    },
+    {
+      "name": "ctc_fold_matches_manual",
+      "expected": "blank removed, adjacent repeats merged after folding",
+      "actual": "decoded=[1, 1, 2, 3, 4, 4, 2, 1], expected=[1, 1, 2, 3, 4, 4, 2, 1]",
+      "passed": true
+    },
+    {
+      "name": "path_longer_than_transcript",
+      "expected": "T=24 > len(label)=8",
+      "actual": "T=24, label_len=8",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.264,
+  "figures": [
+    "plots/v07_ch05_audio.svg"
+  ]
+}

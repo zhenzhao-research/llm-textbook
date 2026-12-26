@@ -1,0 +1,33 @@
+
+\section{Related Work}
+
+In this section, we review prior research across several domains relevant to AI-assisted policy generation: (1) automated policy drafting and compliance checking, (2) large language models in organizational and ethical contexts, (3) human-in-the-loop systems for governance and oversight, and (4) metrics for evaluating ethical and legal compliance. We situate our proposed framework within these literatures and highlight its contributions relative to existing approaches.
+
+\subsection{Automated Policy Drafting and Compliance Checking}
+
+Automated approaches to policy drafting have traditionally relied on rule-based systems or template-driven natural language generation \cite{gatt2018survey}. Early work focused on encoding regulatory requirements as logic rules or decision trees to support the creation of organizational policies, particularly in domains such as privacy \cite{breaux2008analyzing}, security \cite{xu2010security}, and healthcare \cite{garg2013policy}. These systems often struggled with scalability and adaptability to new regulatory environments due to their dependence on domain-specific knowledge engineering.
+
+More recent advances leverage machine learning and NLP techniques to automate compliance checking and policy analysis. For example, \citet{zimmeck2017automated} introduced an automated system for extracting data practices from privacy policies using supervised learning. Similarly, \citet{shvartzshnaider2022automatic} explored automatic detection of fairness principles in policy documents. However, these works focus primarily on auditing existing policies rather than generating new ones. Our work extends this line by integrating generative LLMs not only for policy drafting but also for real-time compliance assessment.
+
+\subsection{Large Language Models for Organizational and Ethical Decision-Making}
+
+The emergence of large language models (LLMs) has significantly advanced text generation capabilities in diverse applications, including legal reasoning \cite{hendrycks2021cuad}, contract analysis \cite{chalkidis2022lexglue}, and business process automation \cite{wang2023large}. Several studies have investigated the potential of LLMs to assist in drafting complex documents that must adhere to formal constraints or organizational standards \cite{bommarito2023law}. Nonetheless, concerns remain regarding the reliability of LLM-generated content in sensitive contexts such as ethics and governance \cite{weidinger2022taxonomy}.
+
+Research on AI ethics has highlighted risks related to bias, lack of transparency, and context-insensitive outputs when LLMs are deployed for high-stakes decision-making \cite{bender2021dangers}. Efforts to mitigate these risks include prompt engineering \cite{liu2023prompt}, fine-tuning with curated datasets \cite{solaiman2021process}, and post-hoc filtering mechanisms. While prior work demonstrates the feasibility of leveraging LLMs for organizational tasks, few studies explicitly address the integration of ethical, legal, and contextual constraints during the generative process. Our framework directly targets this gap by embedding constraint adherence into both drafting and auditing stages.
+
+\subsection{Human-in-the-Loop Systems for Governance and Oversight}
+
+Human-in-the-loop (HITL) paradigms have been widely adopted in AI systems where accountability, interpretability, or contextual judgment is critical \cite{kamar2016directions}. In the context of policy management, HITL methods enable subject matter experts to validate or refine machine-generated drafts, ensuring alignment with organizational values and external regulations \cite{gao2018human}. Recent work has examined interactive platforms for collaborative policy authoring that combine automated suggestions with expert review cycles \cite{saurabh2022collaborative}.
+
+HITL approaches have also been proposed for AI auditing tasks such as fairness assessment \cite{holstein2019improving} and risk mitigation in socio-technical systems \cite{amershi2019guidelines}. These systems typically incorporate feedback loops that allow users to intervene when model outputs deviate from desired standards. Our proposed pipeline builds upon this tradition by integrating human validation at multiple stages of policy generation—both as a safeguard against ethical violations and as a mechanism for continuous improvement of LLM performance.
+
+\subsection{Metrics for Evaluating Ethical and Legal Compliance}
+
+Quantifying ethical and legal compliance in AI-generated texts remains an open challenge. Existing metrics often rely on manual annotation schemes or rule-based checklists tailored to specific domains (e.g., GDPR compliance in privacy policies) \cite{schaub2018gdpr}. Some researchers have developed automated tools for measuring fairness, inclusivity, or safety in organizational documents using NLP techniques \cite{sheng2021societal}. Others advocate composite scoring methods that aggregate multiple dimensions of ethical soundness \cite{raji2020closing}.
+
+Despite progress, there is limited consensus on standardized metrics applicable across organizations or regulatory regimes. Moreover, most current approaches do not account for the dynamic interplay between local context, legal requirements, and evolving social norms. Our contribution includes a novel metric designed to evaluate ethical compliance in LLM-generated policy drafts by combining automated checks with human assessments. This hybrid approach aims to provide scalable yet trustworthy evaluation suited for practical deployment in diverse organizational settings.
+
+\medskip
+
+\noindent In summary, while previous research has addressed aspects of automated policy generation, LLM application in governance contexts, HITL oversight mechanisms, and ethical compliance measurement, our framework uniquely synthesizes these strands into a cohesive system tailored for scalable, auditable policy writing within organizations.
+

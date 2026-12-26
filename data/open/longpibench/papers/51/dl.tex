@@ -1,0 +1,28 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Findings and Contributions}
+
+This work introduces a novel framework for leveraging Large Language Models (LLMs) in the automated validation of computational biology models against published experimental literature. By systematically cross-referencing simulation outputs---such as metabolic fluxes or cellular behaviors---with empirical findings extracted from scientific articles, our approach advances the state-of-the-art in model verification. The central contributions include: (1) the development of text-based verification heuristics that operationalize consistency checking between computational predictions and experimental evidence; (2) the construction of a benchmark dataset comprising curated pairs of simulation results and corresponding literature-derived observations; and (3) an evaluation protocol for integrating LLMs into scientific workflows, enabling more robust, scalable, and transparent validation procedures.
+
+Our results demonstrate that LLMs, when equipped with domain-specific prompts and heuristics, can effectively identify concordance or discordance between simulated outputs and published data. This automated process holds promise for reducing manual labor, increasing reproducibility, and accelerating the iterative cycle of model refinement in computational biology. Importantly, our methodology establishes a foundation for future research at the intersection of artificial intelligence, natural language processing, and scientific model assessment.
+
+\subsection{Limitations}
+
+Despite its potential, the proposed framework is subject to several limitations that warrant careful consideration. First, the reliability of LLM-based validation is inherently dependent on the quality and scope of available literature. In domains where empirical findings are sparse, ambiguous, or reported with inconsistent terminology, LLMs may struggle to retrieve relevant evidence or interpret nuanced experimental outcomes. This challenge is exacerbated by variations in reporting standards across journals and subfields, which can impede accurate mapping between simulation outputs and textual descriptions.
+
+Second, while our heuristics mitigate some risks associated with factual hallucination in LLMs, there remains a non-negligible possibility of erroneous extraction or misinterpretation of scientific claims. The current system relies on prompt engineering and rule-based filters to constrain LLM outputs; however, these safeguards are not foolproof and may fail to capture subtle forms of inconsistency or context-dependent caveats present in biological literature.
+
+Third, our benchmark dataset---though carefully curated---is limited in size and diversity relative to the full spectrum of computational biology models and experimental paradigms. The representativeness of our results may thus be restricted to particular classes of models (e.g., metabolic networks), species, or experimental techniques included in this initial release. Generalizing the methodology to broader biological contexts will require ongoing expansion and validation of the dataset.
+
+Fourth, integration into existing scientific workflows poses practical challenges related to user trust, interpretability, and scalability. While automated validation can augment expert review, it cannot yet replace human judgment---especially in cases involving complex mechanistic hypotheses or conflicting evidence. The black-box nature of LLM reasoning also raises concerns about explainability; users must be able to audit both the provenance of extracted evidence and the logic underlying consistency assessments.
+
+\subsection{Future Directions}
+
+To address these limitations, several avenues for future research are recommended. Expanding the benchmark dataset to encompass a wider array of model types (e.g., signaling pathways, gene regulatory networks) and organisms will enhance generalizability. Incorporating structured ontologies and standardized vocabularies may improve semantic alignment between simulations and literature, facilitating more precise validation.
+
+Further methodological innovation is needed to reduce susceptibility to hallucinations and improve contextual understanding within LLMs. Hybrid approaches combining LLMs with symbolic reasoning or knowledge graphs could yield more reliable fact-checking capabilities. Additionally, advancing explainable AI techniques will be critical for fostering user trust; providing transparent rationales for validation decisions will empower researchers to interpret results meaningfully.
+
+Finally, deeper integration into model development pipelines---for example via plug-ins for popular simulation platforms---can help bridge the gap between automated tools and domain experts. Community-driven initiatives to annotate literature with machine-readable metadata would also support ongoing improvements in automated validation accuracy.
+
+In summary, while our study establishes a promising direction for literature-based model verification using LLMs in computational biology, significant work remains to realize its full potential. Addressing current limitations through methodological refinement, dataset expansion, and enhanced transparency will be essential for widespread adoption in scientific practice.

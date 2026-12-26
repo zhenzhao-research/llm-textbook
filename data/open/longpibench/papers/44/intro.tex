@@ -1,0 +1,28 @@
+
+\section{Introduction}
+
+The design and execution of chemical syntheses remain at the heart of experimental chemistry, underpinning progress across pharmaceuticals, materials science, and catalysis. Traditionally, planning synthetic routes has relied on human expertise, intuition, and laborious literature searches, often constrained by the vastness and complexity of chemical reaction space. Recent advances in artificial intelligence (AI), particularly deep learning models trained on structured reaction databases, have begun to automate retrosynthetic analysis and predict reaction outcomes~\cite{segler2018planning, schwaller2020machine}. Nevertheless, the translation of these predictive capabilities into practical experimental guidance—such as recommending actionable experiment sequences and reagent combinations—remains an open challenge. 
+
+Large language models (LLMs), pre-trained on extensive corpora of scientific text, have demonstrated remarkable abilities in natural language understanding, reasoning, and even some domain-specific tasks~\cite{brown2020language, singhal2023large}. Their proficiency in parsing textual synthesis reports and scientific literature suggests a potential for assisting chemists beyond database-driven retrosynthesis: LLMs can contextualize experiments within broader scientific narratives and integrate unstructured knowledge sources. Yet, leveraging LLMs for experimental planning in synthetic chemistry raises several key questions: How reliably can LLMs generate plausible experiment sequences? Can they recommend reagent combinations that adhere to physical chemistry constraints? Most critically, how can their outputs be grounded in both structured reaction data and the nuanced requirements of laboratory practice?
+
+Current approaches to AI-guided experiment planning predominantly focus on reaction prediction or retrosynthetic pathway suggestion using graph-based neural networks and template-driven algorithms~\cite{coley2019robotic, genheden2022ai}. While effective for mapping chemical transformations, these methods often lack flexibility in accommodating novel reagents or integrating insights from recent literature. Moreover, they seldom address the multi-step nature of experimental workflows or the contextual dependencies present in real-world synthesis reports. Conversely, LLMs are rarely evaluated for their ability to generate coherent experimental plans or to recommend actionable reagent sets with sufficient grounding in chemical theory.
+
+In this work, we propose a new paradigm for AI-assisted experimental planning that harnesses the complementary strengths of LLMs and structured reaction databases. Our system---the \textbf{AI-Guided Experimental Planning for Chemical Synthesis} assistant---is designed to recommend experiment sequences and reagent combinations by integrating textual synthesis reports with curated reaction datasets. We introduce strategies for grounding LLM recommendations in physical chemistry constraints, ensuring that suggested plans are not only syntactically plausible but also chemically feasible. To systematically assess the performance of such systems, we contribute a novel evaluation benchmark tailored to experiment planning success in synthetic chemistry.
+
+Our approach addresses several critical gaps in the intersection of AI and chemical synthesis:
+\begin{itemize}
+    \item Existing AI models either focus narrowly on reaction prediction without considering multi-step planning or lack mechanisms to incorporate unstructured textual knowledge from synthesis reports.
+    \item The reliability of LLM-generated recommendations is limited by insufficient grounding in chemical theory and practical constraints.
+    \item There is a lack of standardized benchmarks for evaluating experiment planning systems in terms of both plausibility and experimental feasibility.
+\end{itemize}
+
+To advance the state-of-the-art in AI-guided experimental planning for chemistry, our paper makes the following contributions:
+
+\begin{itemize}
+    \item \textbf{A unified LLM-based assistant for experiment planning:} We develop an integrated system that synthesizes information from both textual synthesis reports and structured reaction databases to recommend plausible experiment sequences and reagent combinations.
+    \item \textbf{Strategies for grounding recommendations in physical chemistry:} We introduce methods to ensure that LLM-generated plans respect fundamental physical chemistry constraints, improving their reliability and applicability to laboratory practice.
+    \item \textbf{A novel evaluation benchmark for experiment planning success:} We propose a comprehensive benchmark that assesses the plausibility, feasibility, and contextual relevance of recommended experiment plans using both automated metrics and expert annotations.
+    \item \textbf{Empirical validation across diverse synthetic scenarios:} We present systematic evaluations demonstrating our assistant’s effectiveness on a range of chemical synthesis tasks, highlighting its strengths over existing baselines.
+\end{itemize}
+
+By bridging unstructured textual knowledge with structured reaction data and explicitly grounding recommendations in physical chemistry principles, our work aims to elevate AI-guided experimental planning from predictive retrosynthesis toward actionable laboratory guidance. We anticipate that this research will not only facilitate more efficient chemical discovery but also inform future developments at the interface between language models and scientific experimentation.

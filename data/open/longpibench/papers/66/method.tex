@@ -1,0 +1,65 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This work presents a comprehensive methodology for developing and evaluating LLM-enabled healthcare chatbots designed to support clinicians in three core areas: literature retrieval, preliminary diagnosis, and patient education. The primary goals are twofold: (1) to ensure that chatbot-generated advice is closely aligned with established medical guidelines, thereby enhancing clinical trustworthiness; and (2) to minimize hallucinations and factual inconsistencies that could compromise patient safety. To address these objectives, our methodology integrates technical innovations in LLM alignment, retrieval-augmented generation, and consistency evaluation, alongside the introduction of a new benchmark for assessing factual reliability in healthcare dialogues.
+
+\subsection{LLM-Based Medical Assistant Architecture}
+
+Our system architecture is built upon a large language model (LLM) foundation, augmented with domain-specific modules tailored for clinical decision support. The pipeline consists of the following components:
+
+\begin{enumerate}
+    \item \textbf{Retrieval-Augmented Generation}: For literature retrieval and evidence-based responses, we employ a hybrid retrieval-generation approach. Given a clinician's query, relevant documents are retrieved from curated medical corpora (e.g., PubMed abstracts, clinical guidelines from sources such as NICE and CDC) using dense vector search (e.g., FAISS) and/or sparse keyword matching. Retrieved passages are then incorporated as context for the LLM via prompt engineering or contextual embedding.
+
+    \item \textbf{Guideline Alignment Module}: To ensure adherence to clinical best practices, we introduce a guideline alignment module that cross-references generated outputs against a database of up-to-date medical guidelines. This module uses rule-based filters and a secondary LLM classifier trained to detect deviations from recommended protocols.
+
+    \item \textbf{Factuality Control Mechanisms}: To mitigate hallucination risks, we implement two complementary mechanisms: (a) post-hoc factual consistency checking via an auxiliary verifier model trained on annotated clinical QA pairs; and (b) iterative refinement with human-in-the-loop feedback during system development. The verifier model evaluates each response for factual accuracy relative to retrieved evidence and known guidelines.
+
+    \item \textbf{Patient Education Adaptation}: For patient-facing responses, the system adapts its output style using reinforcement learning from human feedback (RLHF), optimizing for clarity, empathy, and educational value while preserving factual correctness.
+\end{enumerate}
+
+\subsection{Benchmark Construction for Factual Consistency and Trustworthiness}
+
+A key contribution of this work is the development of a benchmark dataset specifically designed to evaluate factual consistency and trustworthiness in healthcare chatbot interactions. The benchmark comprises multi-turn dialogue scenarios across three domains: literature retrieval assistance, preliminary diagnosis suggestion, and patient education. Each scenario includes:
+
+\begin{itemize}
+    \item Clinician or patient queries representative of real-world use cases.
+    \item Gold-standard responses annotated by board-certified physicians or medical experts.
+    \item References to supporting literature or guidelines used in annotation.
+    \item Annotations specifying factual consistency (binary label), degree of guideline adherence (Likert scale), and trustworthiness (Likert scale).
+\end{itemize}
+
+The dataset is constructed through collaboration with medical professionals recruited via institutional partnerships. Annotators are provided with structured templates to ensure annotation quality and inter-rater agreement. Scenarios are sampled to cover common clinical presentations as well as edge cases prone to hallucination or ambiguity.
+
+\subsection{Evaluation Protocols}
+
+We evaluate our proposed system using both automatic metrics and expert-driven assessments:
+
+\begin{enumerate}
+    \item \textbf{Automatic Metrics}:
+        \begin{itemize}
+            \item Factual consistency is measured using our auxiliary verifier model's accuracy compared against benchmark labels.
+            \item Guideline adherence is quantified using semantic similarity metrics between generated responses and gold-standard references.
+            \item Trustworthiness is estimated using automated scoring models trained on annotated Likert-scale ratings.
+        \end{itemize}
+    \item \textbf{Human Evaluation}:
+        Expert raters assess chatbot outputs for factual correctness, appropriateness of advice given clinical context, alignment with current medical standards, and overall perceived trustworthiness. Inter-rater reliability is reported using Cohen's kappa statistics.
+    \item \textbf{User Study}:
+        We conduct a controlled user study involving practicing clinicians interacting with the chatbot in simulated decision support scenarios. Participants provide qualitative feedback on usability, confidence in recommendations, and suggestions for improvement.
+\end{enumerate}
+
+\subsection{Implementation Details}
+
+The base LLM utilized in our experiments is selected from leading open-source models with proven performance in biomedical NLP tasks (e.g., BioGPT or Med-PaLM). Fine-tuning is performed on proprietary medical dialogue datasets supplemented by public clinical QA corpora. Retrieval infrastructure leverages pre-indexed document embeddings updated monthly to maintain currency with emerging research.
+
+For RLHF training in patient education adaptation, reward signals are derived from crowd-sourced annotations focused on clarity and empathy. The guideline alignment module incorporates both symbolic rules extracted from official documents and neural classifiers trained on deviation examples.
+
+All experimental codebases are implemented using PyTorch and HuggingFace Transformers libraries. Benchmarks will be made publicly available upon publication to facilitate reproducibility.
+
+\subsection{Ethical Considerations}
+
+Given the sensitive nature of healthcare applications, all data collection procedures follow strict privacy protocols approved by institutional review boards (IRBs). Patient data used in benchmark construction is de-identified according to HIPAA standards. Human annotators are compensated fairly and provided training on ethical considerations in AI-assisted healthcare.
+
+\vspace{0.5em}
+In summary, our methodology systematically integrates retrieval-augmented LLMs, guideline-aware generation controls, robust factuality verification techniques, and rigorous benchmarking—establishing a framework for trustworthy AI-powered clinical decision support.

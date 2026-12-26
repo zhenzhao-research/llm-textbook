@@ -1,0 +1,24 @@
+
+\section{Related Work}
+
+In this section, we review the literature on predictive maintenance in industrial IoT systems, deep learning methods for time-series analysis, explainable artificial intelligence (XAI), and AI–human collaboration in industrial diagnostics. Our work builds upon and extends these lines of research by integrating large language models (LLMs) for reasoning and explanation within predictive maintenance frameworks.
+
+\subsection{Predictive Maintenance in Industrial IoT}
+
+Predictive maintenance aims to anticipate equipment failures before they occur, leveraging data from sensors and historical logs~\cite{lee2014predictive}. Early approaches relied on statistical techniques such as autoregressive models~\cite{si2011remaining} and simple machine learning classifiers~\cite{zheng2017long}, which often struggled with heterogeneous sensor data and complex failure modes. With the advent of industrial IoT, vast amounts of high-frequency sensor streams became available, motivating research into scalable predictive models~\cite{wang2020deep}. Recent works have demonstrated the effectiveness of deep neural networks, including convolutional and recurrent architectures, in extracting temporal features from sensor data for failure prediction~\cite{zheng2017long, wen2019time}. However, most existing systems focus primarily on accuracy, providing limited insight into root causes or actionable recommendations. Our work addresses this gap by combining predictive modeling with interpretable reasoning over heterogeneous sources, including unstructured maintenance logs.
+
+\subsection{Deep Learning for Time-Series Analysis}
+
+Deep learning has become the dominant paradigm for time-series analysis in industrial applications~\cite{fawaz2019deep}. Recurrent neural networks (RNNs) and their variants (e.g., LSTM, GRU) have shown strong performance in modeling temporal dependencies in sensor streams~\cite{hochreiter1997long}. More recently, attention-based models such as Transformers have been adapted to multivariate time-series forecasting tasks~\cite{li2019enhancing}, offering improved scalability and long-range context modeling. Hybrid approaches that combine CNNs for local feature extraction with RNNs or Transformers for sequential modeling have further advanced state-of-the-art results~\cite{wen2019time}. Despite these advances, most deep learning models lack inherent interpretability and require post hoc explanation techniques to justify predictions. In contrast, our framework leverages both deep models for predictive accuracy and LLMs for contextual reasoning, bridging the gap between raw sensor analytics and human-understandable diagnostics.
+
+\subsection{Explainable AI in Predictive Maintenance}
+
+Explainability is increasingly recognized as a critical requirement in safety-critical domains such as industrial maintenance~\cite{arrieta2020explainable}. Traditional XAI methods include feature importance rankings (e.g., SHAP~\cite{lundberg2017unified}, LIME~\cite{ribeiro2016should}), rule extraction, and counterfactual explanations. In the context of predictive maintenance, recent efforts have focused on making black-box models more transparent by visualizing learned representations or generating natural language rationales~\cite{susto2020machine}. Some studies have explored integrating domain knowledge into neural architectures to enhance interpretability~\cite{li2022towards}. However, comprehensive benchmarks for explainable predictive maintenance remain limited; most datasets lack annotated explanations or actionable recommendations. Our work contributes a new benchmark tailored to explainability requirements in industrial diagnostics, enabling systematic evaluation of AI-generated reports that cover root cause analysis and suggested interventions.
+
+\subsection{AI–Human Collaboration in Industrial Diagnostics}
+
+Effective deployment of AI systems in industrial environments requires seamless integration with human expertise~\cite{kamar2016directions}. Prior research has explored interactive diagnostic tools that allow users to query model predictions or adjust parameters based on domain knowledge~\cite{amershi2014power}. Collaborative frameworks have been proposed where AI agents generate hypotheses or recommend actions while humans validate decisions and provide feedback~\cite{kox2022collaborative}. Large language models have recently shown promise in facilitating multi-modal reasoning and communication between AI systems and human operators~\cite{bommasani2021opportunities}. Nevertheless, robust methodologies for evaluating AI–human collaboration in predictive maintenance are still emerging. Our study advances this area by formalizing workflows for joint diagnostics, measuring both system performance and user trust via interpretable reporting mechanisms powered by LLMs.
+
+
+
+

@@ -1,0 +1,45 @@
+{
+    "name": "Kwame Nkrumah Adu",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Electrical Engineering Intern",
+            "organization": "Accra Power Solutions",
+            "job_duties": "Assisted senior engineers in the design and simulation of electrical circuits for residential energy projects. Conducted field visits to monitor installation of solar panels and reported findings to the project manager. Supported troubleshooting efforts by analyzing system failures and proposing viable solutions. Prepared technical documentation and schematics for ongoing projects, ensuring accuracy and compliance with company standards. Collaborated with a multidisciplinary team to optimize energy distribution networks for improved efficiency."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Electrical Systems Intern",
+            "organization": "Ghana Grid Company Limited",
+            "job_duties": "Participated in routine inspections of high-voltage substations under the supervision of licensed engineers. Assisted in updating maintenance logs and compiling reports on equipment performance metrics. Worked with automation software to monitor grid stability and identify potential issues. Supported the implementation of safety protocols during scheduled shutdowns and repairs. Contributed to a team project focused on improving transformer reliability through predictive analytics."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Electrical Engineering",
+            "institution": "University of Ghana",
+            "main_courses": [
+                "Power Systems Analysis",
+                "Circuit Theory",
+                "Renewable Energy Technologies",
+                "Control Systems",
+                "Digital Electronics"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Circuit Design",
+        "MATLAB",
+        "AutoCAD Electrical",
+        "Power System Analysis",
+        "Team Collaboration",
+        "Technical Documentation",
+        "Problem Solving",
+        "Data Analysis"
+    ]
+}

@@ -1,0 +1,32 @@
+
+\section{Related Work}
+
+In this section, we review the relevant literature along four key axes: (1) AI-driven accessibility tools, (2) Language models for text simplification and adaptation, (3) Assistive technologies for communication barriers, and (4) Fairness and inclusivity in AI systems. Each subsection highlights prior work and situates our contributions within the broader research landscape.
+
+\subsection{AI-Driven Accessibility Tools}
+
+Recent years have seen increasing adoption of artificial intelligence to enhance accessibility for people with disabilities. Early works focused on rule-based systems for screen readers~\cite{screenreader2006}, speech-to-text engines~\cite{stt2012}, and alternative input modalities~\cite{altinput2015}. With advances in deep learning, more sophisticated approaches emerged. For example, \citet{aiaccessibility2019} demonstrated that neural networks could improve text-to-speech quality for visually impaired users. Similarly, \citet{aiassistive2020} developed context-aware assistance tools that adapt interface layouts based on user motor abilities.
+
+However, most existing solutions are tailored to specific impairments and lack generalizability across disability types. Furthermore, integration with mainstream digital platforms remains limited due to technical and deployment challenges. Our work builds on these foundations by leveraging large language models (LLMs) to provide unified support across multiple accessibility needs, including dyslexia-friendly text generation and voice command adaptation.
+
+\subsection{Language Models for Text Simplification and Adaptation}
+
+Text simplification has been an active area of research within NLP, aiming to make content more accessible for diverse audiences such as children, non-native speakers, or individuals with cognitive impairments. Traditional approaches utilized lexical substitution~\cite{lexsimplify2007}, syntactic simplification~\cite{syntaxsimplify2011}, and sentence splitting~\cite{sentencesplit2016}. More recently, pre-trained language models have shown promise in generating readable summaries or paraphrases~\cite{textsimplifytransformers2021}.
+
+Notably, \citet{simplificationllm2022} evaluated transformer-based models for adapting scientific texts into simplified English. While these methods achieve high fluency, they often lack explicit controls over target reading levels or fail to address specific needs such as dyslexia. Moreover, few studies systematically measure usability gains among disabled populations. Our work contributes a benchmark specifically designed to evaluate LLM-generated outputs for dyslexic readers and other groups facing comprehension challenges.
+
+\subsection{Assistive Technologies for Communication Barriers}
+
+A substantial body of research addresses the development of assistive technologies to bridge communication barriers caused by motor or speech impairments. Augmentative and Alternative Communication (AAC) devices~\cite{aac2017} have been widely adopted, providing customizable interfaces for non-verbal users. Voice recognition systems have also evolved to accommodate atypical speech patterns~\cite{voicerecognitionimpaired2018}, though accuracy remains variable.
+
+Recent efforts explore conversational agents and chatbots as interactive aids~\cite{chatbotdisability2020}. However, these systems are typically built on narrow-domain intent classification or retrieval-based dialogue rather than generative models. The advent of LLMs opens new possibilities for flexible interpretation of spoken commands and naturalistic interaction. Our proposed system extends this line of work by evaluating real-world deployment scenarios involving motor-impaired users and assessing both usability and fairness across heterogeneous populations.
+
+\subsection{Fairness and Inclusivity in AI Systems}
+
+Ensuring fairness in AI-driven interfaces is critical to avoid perpetuating biases or excluding marginalized groups. Prior research has highlighted disparities in model performance across demographic attributes such as age, gender, ethnicity, and disability status~\cite{fairnessdisability2021}. Several frameworks propose algorithmic audits~\cite{aifairnessaudit2020} or participatory design methodologies~\cite{participatoryai2022} to promote inclusivity.
+
+While much attention has focused on fairness in computer vision or speech recognition tasks~\cite{visionfairness2021,speechbias2022}, relatively few studies address fairness in LLM-powered accessibility applications. \citet{llmfairnessaccessibility2023} conducted preliminary analysis on bias in automated captioning systems but did not consider multi-modal or cross-disability settings. Our work fills this gap by introducing an accessibility benchmark that enables systematic evaluation of equity across user groups and by proposing design principles for inclusive AI interfaces informed by empirical findings from real-world deployments.
+
+\vspace{0.5em}
+In summary, our project synthesizes advances from AI accessibility tools, language model adaptation techniques, assistive technology design, and fairness-aware methodologies to create a holistic framework supporting people with disabilities. By introducing new benchmarks and deployment insights, we advance both the practical impact and scientific understanding of inclusive AI systems.
+

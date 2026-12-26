@@ -1,0 +1,29 @@
+
+\section{Related Work}
+
+\subsection{Financial Risk Analysis with Machine Learning}
+
+The application of machine learning to financial risk analysis has seen considerable advancement in recent years. Traditional approaches rely on statistical models such as logistic regression and decision trees~\cite{bellotti2013credit}, which, while interpretable, often lack the capacity to capture complex dependencies in high-dimensional transaction data. More recently, deep learning techniques have been applied to tasks such as fraud detection, credit scoring, and risk assessment~\cite{wang2020deep, jurgovsky2018sequence}. These methods typically leverage sequential modeling (e.g., LSTM networks) or tabular data representations to identify anomalous patterns indicative of financial risks. However, most deep learning-based solutions struggle with providing transparent explanations for their decisions, which is a critical requirement in financial domains due to regulatory and auditability constraints~\cite{rudin2019stop}. 
+
+Graph-based models have emerged as powerful tools for representing and analyzing relational data inherent in financial transactions~\cite{xu2021graph}. By modeling entities (such as accounts or customers) and their interactions as nodes and edges in a graph, these approaches can detect sophisticated patterns of collusion or fraud that are challenging for conventional models~\cite{wang2019semi}. Despite their effectiveness, the interpretability of graph neural networks (GNNs) remains an open challenge, particularly when deployed in high-stakes environments where decision rationale must be clearly articulated.
+
+\subsection{Explainable AI in Financial Systems}
+
+Explainable AI (XAI) has gained prominence as stakeholders demand greater transparency from automated decision-making systems~\cite{arrieta2020explainable}. In the financial sector, explainability is not only desirable but often mandated by regulatory bodies such as the European Union's GDPR~\cite{gdpr2016regulation}. Existing XAI methods in finance typically focus on post-hoc explanation techniques, including feature importance rankings via SHAP~\cite{lundberg2017unified} or LIME~\cite{ribeiro2016should}, rule extraction from black-box models~\cite{guidotti2018survey}, and visualization of decision boundaries. While these approaches provide some insight into model behavior, they are often limited by their inability to convey nuanced reasoning paths or handle the complexity of multi-entity relationships present in transaction networks.
+
+Recent works have explored integrating inherently interpretable models into financial risk analysis pipelines~\cite{chen2021interpretable}, such as attention-based mechanisms in neural architectures or prototype-based classification schemes. Nevertheless, these methods tend to trade off predictive performance for interpretability, and seldom address the challenge of generating human-understandable explanations for graph-based anomaly detection tasks.
+
+\subsection{Large Language Models for Reasoning and Explanation}
+
+Large language models (LLMs), such as GPT-3/4~\cite{brown2020language} and PaLM~\cite{chowdhery2022palm}, have demonstrated remarkable capabilities in natural language understanding, reasoning, and explanation generation. Their adoption in financial applications is nascent but promising; LLMs have been used for automating report generation~\cite{saveliev2021automatic}, extracting insights from unstructured documents~\cite{zhang2023financial}, and providing conversational interfaces for compliance monitoring~\cite{kumar2023llm}. Of particular relevance are recent studies leveraging LLMs to produce context-aware rationales for detected anomalies or decisions made by underlying AI models~\cite{wu2023llm}. Such hybrid systems combine structured analysis (e.g., through GNNs) with natural language explanation capabilities afforded by LLMs.
+
+However, challenges persist regarding the factuality and consistency of generated explanations. The integration between structured reasoning engines and generative language models is still an active research area. Most existing works do not systematically address the need for auditability and alignment between model outputs and regulatory requirements within financial contexts.
+
+\subsection{Datasets and Benchmarks for Interpretable Financial AI}
+
+The development of robust benchmarks is essential for evaluating both predictive performance and interpretability in financial AI systems. Publicly available datasets such as IEEE-CIS Fraud Detection~\cite{kagglefraud} and Elliptic Dataset~\cite{weber2019anti} provide transactional data suitable for anomaly detection but lack annotated rationales or explanations accompanying labels. Some works have proposed synthetic datasets designed to benchmark explainability methods~\cite{sokol2020explainability}, yet there remains a paucity of resources specifically tailored to interpretable reasoning in financial risk analysis.
+
+Efforts to construct datasets that capture not only transactional relationships but also ground truth rationales—whether derived from domain experts or regulatory documentation—are limited. This gap hampers systematic progress toward developing AI systems that can both detect risks effectively and justify their decisions transparently.
+
+\vspace{2mm}
+In summary, our work advances the state-of-the-art by bridging graph learning with large language models to deliver both accurate risk detection and transparent decision explanations. We further contribute an interpretable reasoning dataset curated specifically for financial anomaly analysis, addressing critical gaps identified across existing literature.

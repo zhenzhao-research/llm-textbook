@@ -1,0 +1,24 @@
+
+\section{Related Work}
+
+Recent advances in natural language processing (NLP) and large language models (LLMs) have spurred a growing body of research on scientific peer review analysis, quality assessment, and bias detection. In this section, we discuss related work across four key areas: automated peer review analysis, bias and fairness in peer review, argumentation mining and quality evaluation, and LLMs for scientific text understanding.
+
+\subsection{Automated Peer Review Analysis}
+
+The analysis of peer reviews using computational methods has gained traction over the past decade. Early works such as \cite{kang2018dataset} introduced datasets of peer reviews from major conferences and explored basic textual features for predicting review scores. More recent efforts have focused on leveraging machine learning to assess review helpfulness \cite{gao2019helpfulness}, detect inconsistencies between reviewer comments and scores \cite{lam2022review}, and identify superficial or non-constructive feedback \cite{wang2020review}. The OpenReview platform has enabled large-scale studies by providing open access to peer reviews from venues like ICLR and NeurIPS \cite{openreview2017}. While these works demonstrate the feasibility of automated review analysis, most rely on shallow features or traditional models rather than advanced LLM-based approaches.
+
+\subsection{Bias and Fairness in Peer Review}
+
+Bias in scientific peer review is a longstanding concern. Prior studies have examined gender bias \cite{helmer2017gender}, geographic bias \cite{patat2022geographic}, and institutional bias \cite{tomkins2017reviewer} in conference and journal reviewing processes. Methodologically, researchers have used statistical techniques to measure disparities in acceptance rates, reviewer scoring patterns, and language usage \cite{rathore2022bias}. Recent work has begun exploring NLP-based detection of biased statements within reviews \cite{li2023detecting}, as well as interventions to mitigate reviewer bias through structured guidelines or double-blind reviewing \cite{snodgrass2018doubleblind}. However, few studies systematically leverage LLMs to model complex biases at scale or provide fine-grained textual analysis of review corpora.
+
+\subsection{Argumentation Mining and Quality Evaluation}
+
+Argumentation mining aims to extract claims, evidence, reasoning structures, and argumentative quality from texts \cite{lippi2016argumentation}. In the context of scientific peer review, several works have proposed frameworks for assessing the constructiveness of reviewer comments by identifying argument components such as suggestions, criticisms, and justifications \cite{kumar2021constructiveness}. Automated systems for grading the helpfulness or informativeness of reviews often incorporate argument mining techniques alongside sentiment analysis and topic modeling \cite{zhang2020argumentquality}. Recent advances include deep neural models trained to predict review quality using annotated datasets \cite{yuan2022reviewquality}, yet most prior art does not fully exploit LLMs' capabilities for nuanced understanding of argumentative structure or alignment with scientific evidence.
+
+\subsection{LLMs for Scientific Text Understanding}
+
+Large language models such as GPT-3/4 \cite{brown2020language}, PaLM \cite{chowdhery2022palm}, and LLaMA \cite{touvron2023llama} have shown remarkable performance in diverse NLP tasks including scientific document understanding. In the context of scholarly communication, LLMs have been applied to summarization of papers \cite{cachola2020scisummnet}, automatic review generation \cite{sanchis2023automated}, citation intent classification \cite{cohan2019citationintent}, and detecting factual consistency in scientific writing \cite{suster2022factchecking}. A small but emerging literature explores using LLMs to analyze peer reviews themselves; for example, \cite{liu2023llmreview} investigated LLM-based scoring of review helpfulness. Nonetheless, comprehensive approaches that combine LLM-powered natural-language understanding with systematic dataset creation and fair quality assessment remain underexplored.
+
+\vspace{1em}
+In summary, while prior research has addressed various aspects of peer review analysis---including bias detection, argumentation mining, and automated quality prediction---there remains a gap in leveraging state-of-the-art LLMs for holistic evaluation of review corpora. Our work aims to bridge this gap by introducing an LLM-based framework for analyzing peer reviews with respect to bias, inconsistency, constructiveness, and alignment with scientific evidence.
+

@@ -1,0 +1,121 @@
+{
+  "chapter": "6.6",
+  "lab": "lab_agent_rl",
+  "seed": 42,
+  "config": {
+    "grid": 4,
+    "train_tasks": 16,
+    "heldout_tasks": 16,
+    "bc_steps": 500,
+    "rl_episodes": 60,
+    "k_samples": 4,
+    "env": "ToyEnv 4x4 deterministic grid",
+    "process_reward": "-0.02/step, -0.2 invalid, +1 goal"
+  },
+  "metrics": {
+    "results": {
+      "rule": {
+        "success_rate": 1.0,
+        "pass@1": 1.0,
+        "pass@4": 1.0,
+        "avg_steps": 3.0625,
+        "avg_tool_calls": 3.0625,
+        "avg_tokens_proxy": 24.5,
+        "avg_return": 0.9275,
+        "n_tasks": 16,
+        "k_samples": 4
+      },
+      "random": {
+        "success_rate": 0.4375,
+        "pass@1": 0.265625,
+        "pass@4": 0.4375,
+        "avg_steps": 5.96875,
+        "avg_tool_calls": 5.96875,
+        "avg_tokens_proxy": 47.75,
+        "avg_return": -0.19406250000000005,
+        "n_tasks": 16,
+        "k_samples": 4
+      },
+      "bc": {
+        "success_rate": 1.0,
+        "pass@1": 1.0,
+        "pass@4": 1.0,
+        "avg_steps": 3.0625,
+        "avg_tool_calls": 3.0625,
+        "avg_tokens_proxy": 24.5,
+        "avg_return": 0.9275,
+        "n_tasks": 16,
+        "k_samples": 4
+      },
+      "reinforce": {
+        "success_rate": 0.6875,
+        "pass@1": 0.359375,
+        "pass@4": 0.6875,
+        "avg_steps": 5.8125,
+        "avg_tool_calls": 5.8125,
+        "avg_tokens_proxy": 46.5,
+        "avg_return": 0.04343749999999996,
+        "n_tasks": 16,
+        "k_samples": 4
+      }
+    },
+    "bc_fit_accuracy": 1.0,
+    "cost_points": [
+      {
+        "policy": "rule",
+        "cost_tokens_proxy": 24.5,
+        "success_rate": 1.0,
+        "pass@4": 1.0
+      },
+      {
+        "policy": "random",
+        "cost_tokens_proxy": 47.75,
+        "success_rate": 0.4375,
+        "pass@4": 0.4375
+      },
+      {
+        "policy": "bc",
+        "cost_tokens_proxy": 24.5,
+        "success_rate": 1.0,
+        "pass@4": 1.0
+      },
+      {
+        "policy": "reinforce",
+        "cost_tokens_proxy": 46.5,
+        "success_rate": 0.6875,
+        "pass@4": 0.6875
+      }
+    ],
+    "note": "toy 环境不外推真实 LLM Agent；pass@k 为 k=4 采样口径"
+  },
+  "assertions": [
+    {
+      "name": "rule_policy_solves_all",
+      "expected": "rule success == 1.0",
+      "actual": "1.00",
+      "passed": true
+    },
+    {
+      "name": "bc_beats_random",
+      "expected": "bc success > random + 0.4 and bc >= 0.7",
+      "actual": "bc=1.00 random=0.44",
+      "passed": true
+    },
+    {
+      "name": "pass_at_k_monotonic",
+      "expected": "pass@4 >= pass@1 for counted trials",
+      "actual": "True; rl pass@4=0.69 pass@1=0.36",
+      "passed": true
+    },
+    {
+      "name": "metrics_complete",
+      "expected": "all policies report steps/calls/tokens/pass@k",
+      "actual": "True",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 4.724,
+  "figures": [
+    "plots/v06_ch06_agent_rl.svg"
+  ]
+}

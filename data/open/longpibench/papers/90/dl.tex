@@ -1,0 +1,37 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Takeaways}
+
+Our work demonstrates the feasibility and potential of leveraging large language models (LLMs) to automate two critical tasks in enterprise security management: the generation of actionable security policies from regulatory texts, and the automated assessment of compliance based on system logs and audit reports. By introducing a novel policy reasoning benchmark, we provide a structured framework for evaluating the capabilities of LLMs in translating complex, ambiguous regulatory language into precise, enforceable rules. Furthermore, our interpretability methods offer transparency in AI-driven compliance assessments, which is vital for building trust with stakeholders and auditors.
+
+Experimental results indicate that state-of-the-art LLMs can achieve promising accuracy in both policy generation and compliance checking tasks. The models demonstrate robust generalization across various regulatory domains, suggesting their utility for organizations facing diverse compliance requirements. Our interpretability techniques also enhance user understanding of model decisions, enabling more effective human-in-the-loop validation and remediation.
+
+These findings collectively advance the state of automated security policy management by bridging the gap between regulatory intent and operational enforcement through scalable AI solutions. They further highlight the importance of explainable AI in sensitive domains such as cybersecurity and regulatory compliance.
+
+\subsection{Limitations}
+
+Despite encouraging results, several limitations warrant discussion. First, LLMs are inherently sensitive to prompt phrasing and contextual cues, which can lead to inconsistencies in policy interpretation or generation. This poses challenges when dealing with regulations that contain nuanced exceptions or ambiguous terminology. While our benchmark attempts to capture such complexity, real-world regulations may be even more intricate, requiring continual adaptation of datasets and evaluation metrics.
+
+Second, our compliance checking pipeline relies on the availability and quality of system logs and audit reports. In practice, enterprise environments often suffer from incomplete, noisy, or non-standardized logging formats. Although LLMs exhibit some robustness to input variation, significant deviations from expected data structures can degrade performance. Future work should investigate adaptive preprocessing strategies or multimodal approaches to better handle heterogeneous data sources.
+
+Third, there are concerns regarding scalability and cost-efficiency when deploying LLM-based systems at enterprise scale. Current-generation models require substantial computational resources for inference, particularly when processing long documents or large volumes of audit data. This may limit practical adoption in resource-constrained settings or necessitate trade-offs between accuracy and efficiency.
+
+Fourth, while our interpretability methods provide insights into model reasoning, they are not exhaustive nor universally applicable across all types of compliance assessments. Certain decisions—especially those involving multi-step logical inference or implicit knowledge—remain challenging to fully explain. Further research is needed to develop more comprehensive interpretability frameworks tailored for security policy reasoning.
+
+Finally, ethical considerations must be addressed before deploying LLM-driven systems for compliance auditing. Automated assessments may inadvertently overlook subtle policy violations or introduce biases stemming from training data or model architecture. We recommend integrating human oversight and establishing clear accountability mechanisms to mitigate these risks.
+
+\subsection{Future Research Directions}
+
+Building upon our findings, several avenues merit further exploration:
+
+\begin{itemize}
+    \item \textbf{Robustness to Regulatory Evolution:} Investigating continual learning techniques that enable LLMs to adapt to evolving regulations without extensive retraining.
+    \item \textbf{Cross-Lingual Policy Generation:} Extending our approach to support multilingual regulations and cross-jurisdictional compliance scenarios.
+    \item \textbf{Integration with Enterprise Workflows:} Designing end-to-end systems that seamlessly integrate policy generation and compliance checking within existing enterprise security platforms.
+    \item \textbf{Human-AI Collaboration:} Enhancing human-in-the-loop mechanisms for policy validation, exception handling, and dispute resolution.
+    \item \textbf{Advanced Interpretability:} Developing domain-specific explanation tools that facilitate deeper inspection of model decisions for regulatory auditors.
+    \item \textbf{Security and Privacy Risks:} Conducting systematic analyses of adversarial threats against LLM-driven policy management systems.
+\end{itemize}
+
+In summary, our work lays foundational steps toward automated security policy drafting and compliance assessment using LLMs. Addressing the outlined limitations will be crucial for realizing trustworthy, scalable solutions in practice.

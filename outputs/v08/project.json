@@ -1,0 +1,55 @@
+{
+  "project": "v08_mini_audit",
+  "rubric": [
+    {
+      "criterion": "每个模型对比结论都附区间或检验 p 值",
+      "passed": true,
+      "evidence": "ch02 Wilson/bootstrap/McNemar/permutation; ch03 kappa"
+    },
+    {
+      "criterion": "机制实验在 toy 模型上跑通并标注外推边界",
+      "passed": true,
+      "evidence": "ch04 logit lens/patching/induction/SAE + §4 boundary"
+    },
+    {
+      "criterion": "安全指标按混淆矩阵口径给出漏拒率与误拒率",
+      "passed": true,
+      "evidence": "safety_confusion.md"
+    },
+    {
+      "criterion": "所有数字来自 Lab 实测 JSON，无编造分数",
+      "passed": true,
+      "evidence": "stats.json source mapping"
+    },
+    {
+      "criterion": "报告明确列出评测集局限与可能污染",
+      "passed": true,
+      "evidence": "report.md §8"
+    }
+  ],
+  "score": 1.0,
+  "checks": {
+    "stats_match_ch02": true,
+    "safety_match_ch05": true,
+    "privacy_match_ch06": true,
+    "uncertainty_match_ch07": true,
+    "artifacts_exist": true
+  },
+  "all_checks": true,
+  "artifacts": [
+    "outputs/v08/audit/report.md",
+    "outputs/v08/audit/stats.json",
+    "outputs/v08/audit/mechanism.svg",
+    "outputs/v08/audit/safety_confusion.md",
+    "outputs/v08/audit/repro.sh"
+  ],
+  "sources": [
+    "outputs/v08/ch01.json",
+    "outputs/v08/ch02.json",
+    "outputs/v08/ch03.json",
+    "outputs/v08/ch04.json",
+    "outputs/v08/ch05.json",
+    "outputs/v08/ch06.json",
+    "outputs/v08/ch07.json"
+  ]
+}

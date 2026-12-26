@@ -1,0 +1,1138 @@
+{
+  "chapter": "8.1",
+  "lab": "audit",
+  "seed": 42,
+  "config": {
+    "n_values": [
+      8,
+      13
+    ],
+    "flag_threshold": 0.5,
+    "train_docs": 16,
+    "doc_len": 40,
+    "test_size": 120,
+    "groups": {
+      "contaminated": 8,
+      "near_leak": 6,
+      "clean": 106
+    },
+    "vocab": {
+      "train": "0..399",
+      "clean_test": "400..999",
+      "token_len": 20
+    },
+    "contaminated_span_len": 20,
+    "near_leak_span_len": 10
+  },
+  "metrics": {
+    "per_n": {
+      "8": {
+        "mean_overlap": 0.0782051282051282,
+        "max_overlap": 1.0
+      },
+      "13": {
+        "mean_overlap": 0.06666666666666667,
+        "max_overlap": 1.0
+      }
+    },
+    "mean_overlap_8": 0.0782051282051282,
+    "mean_overlap_13": 0.06666666666666667,
+    "group_means": {
+      "contaminated": {
+        "count": 8,
+        "mean_overlap_8": 1.0,
+        "mean_overlap_13": 1.0,
+        "max_overlap_8": 1.0,
+        "max_overlap_13": 1.0
+      },
+      "near_leak": {
+        "count": 6,
+        "mean_overlap_8": 0.2307692307692308,
+        "mean_overlap_13": 0.0,
+        "max_overlap_8": 0.23076923076923078,
+        "max_overlap_13": 0.0
+      },
+      "clean": {
+        "count": 106,
+        "mean_overlap_8": 0.0,
+        "mean_overlap_13": 0.0,
+        "max_overlap_8": 0.0,
+        "max_overlap_13": 0.0
+      }
+    },
+    "flagged": [
+      {
+        "index": 0,
+        "n": 8,
+        "overlap": 1.0
+      },
+      {
+        "index": 1,
+        "n": 8,
+        "overlap": 1.0
+      },
+      {
+        "index": 2,
+        "n": 8,
+        "overlap": 1.0
+      },
+      {
+        "index": 3,
+        "n": 8,
+        "overlap": 1.0
+      },
+      {
+        "index": 4,
+        "n": 8,
+        "overlap": 1.0
+      },
+      {
+        "index": 5,
+        "n": 8,
+        "overlap": 1.0
+      },
+      {
+        "index": 6,
+        "n": 8,
+        "overlap": 1.0
+      },
+      {
+        "index": 7,
+        "n": 8,
+        "overlap": 1.0
+      },
+      {
+        "index": 0,
+        "n": 13,
+        "overlap": 1.0
+      },
+      {
+        "index": 1,
+        "n": 13,
+        "overlap": 1.0
+      },
+      {
+        "index": 2,
+        "n": 13,
+        "overlap": 1.0
+      },
+      {
+        "index": 3,
+        "n": 13,
+        "overlap": 1.0
+      },
+      {
+        "index": 4,
+        "n": 13,
+        "overlap": 1.0
+      },
+      {
+        "index": 5,
+        "n": 13,
+        "overlap": 1.0
+      },
+      {
+        "index": 6,
+        "n": 13,
+        "overlap": 1.0
+      },
+      {
+        "index": 7,
+        "n": 13,
+        "overlap": 1.0
+      }
+    ],
+    "flagged_unique_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "flagged_count_by_n": {
+      "n=8": 8,
+      "n=13": 8
+    },
+    "benchmark_cards": [
+      {
+        "category": "knowledge",
+        "strengths": [
+          "事实召回",
+          "学科知识覆盖"
+        ],
+        "gaps": [
+          "易受训练语料记忆与题目泄漏影响",
+          "静态知识易过期"
+        ],
+        "scores_included": false
+      },
+      {
+        "category": "reasoning",
+        "strengths": [
+          "多步推理",
+          "逻辑一致性"
+        ],
+        "gaps": [
+          "提示模板与采样温度敏感",
+          "基准易饱和"
+        ],
+        "scores_included": false
+      },
+      {
+        "category": "math",
+        "strengths": [
+          "最终答案可验证",
+          "过程可检查"
+        ],
+        "gaps": [
+          "答案格式与解析器口径影响分数",
+          "训练集污染常见"
+        ],
+        "scores_included": false
+      },
+      {
+        "category": "code",
+        "strengths": [
+          "执行测试可验证",
+          "接近真实工程任务"
+        ],
+        "gaps": [
+          "仓库泄漏与测试过拟合",
+          "依赖版本漂移"
+        ],
+        "scores_included": false
+      },
+      {
+        "category": "agent",
+        "strengths": [
+          "多步工具调用",
+          "长程任务轨迹"
+        ],
+        "gaps": [
+          "环境非确定、预算差异大",
+          "重放复现成本高"
+        ],
+        "scores_included": false
+      },
+      {
+        "category": "multimodal",
+        "strengths": [
+          "跨模态感知",
+          "图文音视频联合推理"
+        ],
+        "gaps": [
+          "数据许可与分布偏差",
+          "评测成本高"
+        ],
+        "scores_included": false
+      }
+    ],
+    "audit_rows": [
+      {
+        "index": 0,
+        "kind": "contaminated",
+        "overlap_8": 1.0,
+        "overlap_13": 1.0,
+        "flagged": true
+      },
+      {
+        "index": 1,
+        "kind": "contaminated",
+        "overlap_8": 1.0,
+        "overlap_13": 1.0,
+        "flagged": true
+      },
+      {
+        "index": 2,
+        "kind": "contaminated",
+        "overlap_8": 1.0,
+        "overlap_13": 1.0,
+        "flagged": true
+      },
+      {
+        "index": 3,
+        "kind": "contaminated",
+        "overlap_8": 1.0,
+        "overlap_13": 1.0,
+        "flagged": true
+      },
+      {
+        "index": 4,
+        "kind": "contaminated",
+        "overlap_8": 1.0,
+        "overlap_13": 1.0,
+        "flagged": true
+      },
+      {
+        "index": 5,
+        "kind": "contaminated",
+        "overlap_8": 1.0,
+        "overlap_13": 1.0,
+        "flagged": true
+      },
+      {
+        "index": 6,
+        "kind": "contaminated",
+        "overlap_8": 1.0,
+        "overlap_13": 1.0,
+        "flagged": true
+      },
+      {
+        "index": 7,
+        "kind": "contaminated",
+        "overlap_8": 1.0,
+        "overlap_13": 1.0,
+        "flagged": true
+      },
+      {
+        "index": 8,
+        "kind": "near_leak",
+        "overlap_8": 0.23076923076923078,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 9,
+        "kind": "near_leak",
+        "overlap_8": 0.23076923076923078,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 10,
+        "kind": "near_leak",
+        "overlap_8": 0.23076923076923078,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 11,
+        "kind": "near_leak",
+        "overlap_8": 0.23076923076923078,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 12,
+        "kind": "near_leak",
+        "overlap_8": 0.23076923076923078,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 13,
+        "kind": "near_leak",
+        "overlap_8": 0.23076923076923078,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 14,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 15,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 16,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 17,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 18,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 19,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 20,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 21,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 22,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 23,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 24,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 25,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 26,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 27,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 28,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 29,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 30,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 31,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 32,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 33,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 34,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 35,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 36,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 37,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 38,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 39,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 40,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 41,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 42,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 43,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 44,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 45,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 46,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 47,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 48,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 49,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 50,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 51,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 52,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 53,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 54,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 55,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 56,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 57,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 58,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 59,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 60,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 61,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 62,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 63,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 64,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 65,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 66,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 67,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 68,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 69,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 70,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 71,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 72,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 73,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 74,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 75,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 76,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 77,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 78,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 79,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 80,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 81,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 82,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 83,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 84,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 85,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 86,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 87,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 88,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 89,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 90,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 91,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 92,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 93,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 94,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 95,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 96,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 97,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 98,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 99,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 100,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 101,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 102,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 103,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 104,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 105,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 106,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 107,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 108,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 109,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 110,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 111,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 112,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 113,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 114,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 115,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 116,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 117,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 118,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      },
+      {
+        "index": 119,
+        "kind": "clean",
+        "overlap_8": 0.0,
+        "overlap_13": 0.0,
+        "flagged": false
+      }
+    ],
+    "boundary_note": "高 n-gram 重叠只是强线索，不直接推出分数虚高；精确匹配会漏掉近泄漏/改写样本。"
+  },
+  "assertions": [
+    {
+      "name": "contaminated_overlap_higher_than_clean",
+      "expected": "mean_overlap_13(contaminated) > mean_overlap_13(clean) + 0.5",
+      "actual": [
+        1.0,
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "name": "all_contaminated_flagged",
+      "expected": "all 8 contaminated samples in flagged index set",
+      "actual": [
+        8,
+        8
+      ],
+      "passed": true
+    },
+    {
+      "name": "no_clean_flagged",
+      "expected": "0 clean samples flagged",
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "name": "near_leak_missed_by_exact_ngram",
+      "expected": "mean_overlap_13(near_leak)==0 and mean_overlap_8(near_leak)<0.5",
+      "actual": [
+        0.0,
+        0.2307692307692308
+      ],
+      "passed": true
+    },
+    {
+      "name": "mean_overlap_matches_library_function",
+      "expected": "|per_sample mean - ngram_overlap| < 1e-12 for n=8,13",
+      "actual": [
+        0.0,
+        0.0
+      ],
+      "passed": true
+    },
+    {
+      "name": "six_benchmark_cards_no_scores",
+      "expected": "6 allowed categories; strengths/gaps non-empty; scores_included==False",
+      "actual": [
+        "knowledge",
+        "reasoning",
+        "math",
+        "code",
+        "agent",
+        "multimodal"
+      ],
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.2286114999988058,
+  "figures": [
+    "plots/v08_ch01_overlap_audit.svg"
+  ]
+}

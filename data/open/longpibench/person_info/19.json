@@ -1,0 +1,87 @@
+{
+    "name": "Luc\u00eda Fern\u00e1ndez Mart\u00ednez",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Software Engineer",
+            "organization": "TechNova Solutions",
+            "job_duties": "Designed and implemented scalable backend systems using Python and Node.js for enterprise clients. Led a team of four engineers in migrating legacy applications to cloud-native architectures, improving performance by 30%. Collaborated closely with product managers to define technical requirements and deliver solutions ahead of schedule. Developed automated testing frameworks that reduced regression bugs by 25%. Mentored junior developers, conducting code reviews and organizing knowledge-sharing sessions."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "position": "Junior Software Developer",
+            "organization": "Innova Digital Labs",
+            "job_duties": "Assisted in the development of web applications utilizing React.js and Django, focusing on user experience enhancements. Optimized database queries for large datasets, resulting in a 20% reduction in load times. Supported the deployment of microservices architecture on AWS, ensuring high availability and reliability. Participated in agile sprints, contributing to planning, estimation, and retrospective meetings. Documented APIs and maintained comprehensive technical documentation for internal use."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Software Engineering Intern",
+            "organization": "DataVision Analytics",
+            "job_duties": "Developed data preprocessing scripts in Python to support machine learning workflows. Implemented visualization dashboards using Plotly for internal analytics teams. Assisted senior engineers with model evaluation and hyperparameter tuning tasks. Collaborated with cross-functional teams to gather project requirements and deliver actionable insights. Presented internship findings to management, highlighting key improvements in data pipeline efficiency."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2020,
+            "position": "Frontend Developer Intern",
+            "organization": "RedPixel Interactive",
+            "job_duties": "Built interactive UI components using Vue.js for client-facing web portals. Integrated RESTful APIs into front-end applications, ensuring seamless data flow. Conducted usability testing sessions and collected feedback for iterative design improvements. Worked alongside UX designers to implement mobile-responsive layouts. Researched new JavaScript libraries to enhance user engagement features."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2019,
+            "position": "IT Support Intern",
+            "organization": "Universidad de Madrid - IT Services",
+            "job_duties": "Provided technical assistance to faculty and students on software installations and troubleshooting issues. Maintained computer labs by updating operating systems and managing network configurations. Documented common technical problems and solutions for the university\u2019s knowledge base. Assisted in the rollout of new security protocols across campus networks. Supported IT staff during large-scale events by ensuring equipment readiness."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2021,
+            "degree": "M.Sc. in Computer Science",
+            "institution": "Universidad Aut\u00f3noma de Madrid",
+            "main_courses": [
+                "Advanced Algorithms",
+                "Machine Learning",
+                "Distributed Systems",
+                "Data Mining",
+                "Cloud Computing"
+            ]
+        },
+        {
+            "start_year": 2015,
+            "end_year": 2019,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Universidad Complutense de Madrid",
+            "main_courses": [
+                "Programming Fundamentals",
+                "Operating Systems",
+                "Database Systems",
+                "Web Development",
+                "Computer Networks"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2021,
+            "paper_title": "Optimizing Data Pipeline Efficiency in Distributed Machine Learning Systems",
+            "venue": "International Conference on Big Data Analytics"
+        }
+    ],
+    "skills": [
+        "Python",
+        "JavaScript (React.js, Vue.js)",
+        "Node.js",
+        "SQL & NoSQL Databases",
+        "Machine Learning",
+        "Data Visualization (Plotly)",
+        "Cloud Computing (AWS)",
+        "Agile Methodologies",
+        "API Design & Documentation",
+        "Team Leadership"
+    ]
+}

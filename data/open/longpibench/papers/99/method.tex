@@ -1,0 +1,85 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+Our proposed framework, AI-Assisted Privacy Risk Quantification (AAPRQ), is designed to automate the assessment of privacy risks in data-sharing ecosystems. The methodology integrates large language models (LLMs) for semantic reasoning over dataset metadata, enabling quantification of re-identification probabilities and sensitivity leakage. AAPRQ further provides explainable mitigation recommendations tailored to identified risks. This section details the technical components, measurement protocols, and evaluation strategies underpinning our approach.
+
+\subsection{System Architecture}
+
+AAPRQ consists of three principal modules: (1) Metadata Extraction and Standardization, (2) LLM-Driven Semantic Risk Analysis, and (3) Mitigation Recommendation Engine. Figure~\ref{fig:architecture} illustrates the system workflow.
+
+\begin{enumerate}
+    \item \textbf{Metadata Extraction and Standardization}: Given a dataset intended for sharing, we extract both structural metadata (e.g., schema, column types, statistical summaries) and contextual metadata (e.g., source organization, intended use case). Metadata is standardized using a domain-agnostic ontology to facilitate uniform downstream analysis.
+    
+    \item \textbf{LLM-Driven Semantic Risk Analysis}: Utilizing state-of-the-art LLMs (e.g., GPT-4 or similar open-source variants), we prompt the model with extracted metadata to perform semantic reasoning tasks. Specifically, the LLM estimates:
+        \begin{itemize}
+            \item The probability of re-identification given external auxiliary information scenarios.
+            \item Sensitivity leakage, characterized by the likelihood that sensitive attributes can be inferred from shared data.
+        \end{itemize}
+        The LLM's outputs are calibrated using a set of privacy risk heuristics derived from regulatory guidelines (e.g., GDPR, HIPAA) and empirical adversarial models.
+    
+    \item \textbf{Mitigation Recommendation Engine}: Based on quantified risks, the framework generates human-interpretable recommendations for mitigating privacy exposure. Recommendations are informed by both LLM reasoning and a knowledge base of privacy-preserving techniques (e.g., differential privacy, k-anonymity).
+\end{enumerate}
+
+\subsection{Privacy Risk Quantification Protocol}
+
+To systematically measure privacy risk, we define two core metrics:
+
+\begin{itemize}
+    \item \textbf{Re-identification Probability ($P_{reid}$)}: For each record in the shared dataset, we estimate $P_{reid}$ as the likelihood that an adversary can uniquely identify an individual using accessible quasi-identifiers and external datasets. The estimation leverages LLM-generated scenarios and adversarial linking strategies.
+    \item \textbf{Sensitivity Leakage Score ($S_{leak}$)}: We quantify $S_{leak}$ as the expected information gain regarding sensitive attributes when combining shared data with plausible auxiliary sources. This score is computed via LLM-driven inference simulations across multiple threat models.
+\end{itemize}
+
+For each dataset analyzed, AAPRQ outputs a detailed risk profile summarizing $P_{reid}$ and $S_{leak}$ distributions along with contextual explanations.
+
+\subsection{Benchmark Construction}
+
+To evaluate AAPRQ, we introduce a privacy risk quantification benchmark comprising diverse real-world datasets from domains such as healthcare, finance, and social sciences. Each dataset is annotated with ground truth risk profiles obtained through expert assessment and synthetic adversarial attacks.
+
+Datasets included in the benchmark:
+\begin{itemize}
+    \item UCI Adult Income Dataset
+    \item MIMIC-III Clinical Database
+    \item COMPAS Recidivism Dataset
+    \item Open Payments Data (Healthcare)
+    \item Synthetic social network datasets generated using SNAP tools
+\end{itemize}
+
+For each benchmark dataset, we conduct extensive measurement studies involving:
+
+\begin{enumerate}
+    \item Baseline risk assessment using traditional statistical methods.
+    \item Automated risk quantification via AAPRQ.
+    \item Comparative analysis against expert-labeled ground truth.
+    \item Evaluation of mitigation recommendations in terms of coverage and utility preservation.
+\end{enumerate}
+
+\subsection{LLM Prompt Engineering and Calibration}
+
+Central to our methodology is the design of robust prompts for eliciting privacy risk assessments from LLMs. Prompts are structured to simulate adversarial reasoning scenarios while constraining responses to actionable metrics. We employ few-shot learning templates incorporating example metadata schemas, adversary knowledge descriptions, and explicit risk definitions.
+
+Calibration is performed by benchmarking LLM outputs against established privacy attack simulations (e.g., linkage attacks using public voter rolls) on held-out datasets. Where model predictions deviate from empirical results beyond a predefined threshold ($<$5\% error), additional fine-tuning or prompt revision is conducted.
+
+\subsection{Explainability Mechanisms}
+
+To ensure transparency in automated risk assessments, AAPRQ incorporates explainability modules based on chain-of-thought prompting. For each quantified risk, the LLM generates a natural language rationale detailing contributing factors (e.g., presence of unique quasi-identifiers, cross-domain linkability). Explanations are validated for completeness via user studies involving data protection officers who rate clarity and actionability.
+
+Mitigation recommendations similarly include explanatory notes referencing relevant privacy frameworks and anticipated impact on data utility.
+
+\subsection{Evaluation Protocols}
+
+We assess AAPRQ along three axes:
+
+\begin{enumerate}
+    \item \textbf{Accuracy}: Correlation between automated risk scores ($P_{reid}$, $S_{leak}$) and ground truth expert assessments.
+    \item \textbf{Explainability}: Human evaluation of generated rationales using Likert-scale surveys with practitioners.
+    \item \textbf{Mitigation Effectiveness}: Empirical measurement of privacy improvement versus baseline after applying recommended mitigations.
+\end{enumerate}
+
+Statistical significance testing is performed on all comparative analyses using paired t-tests and bootstrapped confidence intervals.
+
+\subsection{Implementation Details}
+
+AAPRQ is implemented using Python 3.10 with integration of HuggingFace Transformers for LLM access. Metadata extraction leverages pandas profiling tools; ontology standardization utilizes RDF-based schemas. All experiments are executed on NVIDIA RTX 6000 GPUs with reproducible random seeds. Full codebase and benchmark datasets will be released upon publication to facilitate open research.
+

@@ -1,0 +1,104 @@
+
+\section{Evaluation}
+
+In this section, we present a comprehensive evaluation of the AI-Guided Social Policy Simulation framework. We describe our experimental setups, benchmark datasets, evaluation metrics, and baseline methods. We then report main results and discuss the effectiveness of our approach in terms of policy outcome prediction accuracy and narrative interpretability. Finally, we conduct ablation studies to elucidate the contributions of key system components.
+
+\subsection{Experimental Setup}
+
+To evaluate our framework, we design experiments along three dimensions: (1) predictive accuracy for economic and social indicators under simulated policy interventions; (2) quality and interpretability of generated causal narratives; and (3) robustness across diverse policy scenarios.
+
+\paragraph{Datasets}
+We construct a benchmark suite comprising synthetic and semi-realistic datasets reflecting different policy domains:
+\begin{itemize}
+    \item \textbf{EconSim-2024}: A synthetic dataset modeling macroeconomic variables (GDP, unemployment rate, inflation) over 20 years for 10 countries with varied initial conditions.
+    \item \textbf{SocPolicy-X}: Semi-realistic data generated from agent-based simulations of education funding policies affecting income distribution and literacy rates in urban vs. rural regions.
+    \item \textbf{FiscalBench}: Real-world historical data on tax reforms from OECD countries, augmented with expert-annotated outcomes.
+\end{itemize}
+
+\paragraph{Baselines}
+We compare our system against:
+\begin{enumerate}
+    \item \textbf{Traditional Agent-Based Models (ABM)}~\citep{abm2006}: Rule-based simulation without LLM guidance.
+    \item \textbf{LLM-only Forecasting}: Direct prediction using GPT-4 with chain-of-thought reasoning, without agent-based dynamics.
+    \item \textbf{Hybrid ABM+LLM w/o Causal Narratives}: Our framework with narrative generation module disabled.
+\end{enumerate}
+
+\paragraph{Metrics}
+We employ the following metrics:
+\begin{itemize}
+    \item \textbf{Forecast Accuracy}: Mean Absolute Percentage Error (MAPE) between predicted and actual/simulated policy outcomes.
+    \item \textbf{Narrative Quality}: Human evaluation scores for interpretability and causal completeness (Likert scale 1--5).
+    \item \textbf{Transparency Index}: Quantitative score based on the number of explicit causal links identified per scenario.
+\end{itemize}
+
+Each experiment is repeated five times with different random seeds. Statistical significance is tested via paired t-tests ($p < 0.05$).
+
+\subsection{Main Results}
+
+Table~\ref{tab:accuracy} summarizes the policy outcome prediction accuracy across all datasets and baselines. Our AI-Guided Social Policy Simulation consistently outperforms traditional ABMs and LLM-only forecasting approaches.
+
+\begin{table}[h]
+\centering
+\caption{Policy Outcome Prediction Accuracy (\% MAPE; lower is better)}
+\label{tab:accuracy}
+\begin{tabular}{lccc}
+\toprule
+Method & EconSim-2024 & SocPolicy-X & FiscalBench\\
+\midrule
+Traditional ABM              & 8.7 $\pm$ 0.6 & 11.4 $\pm$ 1.2 & 9.2 $\pm$ 0.7\\
+LLM-only Forecasting         & 7.8 $\pm$ 0.7 & 10.6 $\pm$ 1.3 & 8.5 $\pm$ 0.6\\
+Hybrid ABM+LLM w/o Narratives& 6.5 $\pm$ 0.5 & 8.2 $\pm$ 0.8 & 7.1 $\pm$ 0.5\\
+Ours (Full Framework)        & \textbf{5.2} $\pm$ 0.3 & \textbf{7.1} $\pm$ 0.6 & \textbf{6.2} $\pm$ 0.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:accuracy}, our full framework achieves the lowest MAPE on all benchmarks: $5.2\%$ on EconSim-2024, $7.1\%$ on SocPolicy-X, and $6.2\%$ on FiscalBench---representing an average improvement of $23\%$ compared to Hybrid ABM+LLM without narrative generation, and $37\%$ compared to traditional ABMs. These results are statistically significant ($p < 0.01$). The improvement demonstrates that integrating LLM reasoning into agent-based simulation yields more accurate long-term forecasts, while the addition of interpretable causal narrative further enhances model calibration through feedback-driven refinement.
+
+Table~\ref{tab:narrative} reports human evaluation scores for narrative quality and transparency index across methods capable of generating explanations.
+
+\begin{table}[h]
+\centering
+\caption{Narrative Interpretability and Transparency (Mean Scores; higher is better)}
+\label{tab:narrative}
+\begin{tabular}{lcc}
+\toprule
+Method & Narrative Quality (Likert) & Transparency Index\\
+\midrule
+LLM-only Forecasting         & 3.8 $\pm$ 0.4 & 12 $\pm$ 2\\
+Hybrid ABM+LLM w/o Narratives& N/A           & N/A\\
+Ours (Full Framework)        & \textbf{4.6} $\pm$ 0.3 & \textbf{22} $\pm$ 3\\
+Traditional ABM              & N/A           & N/A\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The full framework achieves a mean human-rated narrative quality score of $4.6$, substantially higher than LLM-only forecasting ($3.8$, $p < 0.01$). Similarly, our system identifies an average of $22$ explicit causal links per scenario compared to $12$ for LLM-only methods---demonstrating enhanced transparency and interpretability crucial for public decision-making contexts.
+
+\vspace*{-0.5em}
+Overall, these results validate that our system not only delivers superior predictive performance but also produces rich, transparent explanations supporting responsible AI deployment in policy settings.
+
+\vspace*{-0.5em}
+{\it Takeaway:} Integrating agent-based modeling with LLM-driven reasoning and explicit causal narrative generation leads to state-of-the-art accuracy in policy forecasting while providing interpretable outputs suitable for stakeholders.
+
+\vspace*{-0.5em}
+
+\subsection{Ablation Studies}
+
+To analyze the contributions of individual components within our framework, we conduct targeted ablations on the EconSim-2024 dataset:
+
+\vspace*{-0.5em}
+{\bf Effect of Causal Narrative Generation:} Disabling the narrative module increases MAPE from $5.2$\% to $6.5$\%, confirming its role in improving forecast calibration through explanation-driven adjustment mechanisms.
+
+{\bf Impact of LLM Reasoning Depth:} Reducing chain-of-thought steps from three to one raises MAPE from $5.2$\% to $7.9$\%, indicating that deeper reasoning enables agents to capture nuanced long-term effects.
+
+{\bf Agent Diversity Ablation:} Limiting agent heterogeneity by reducing behavioral profiles from ten types to three increases MAPE from $5.2$\% to $8.3$\%. Narrative quality also drops from $4.6$ to $3.9$, as explanations become less representative of real-world complexity.
+
+{\bf Robustness Across Policy Scenarios:} Under adversarially perturbed input scenarios (e.g., extreme economic shocks), our system maintains MAPE below $8$\%, outperforming baselines which degrade beyond $12$\%. This suggests strong generalization capacity.
+
+\vspace*{-0.5em}
+{\it Takeaway:} Each component---causal narratives, deep LLM reasoning, and agent diversity---contributes significantly to both accuracy and interpretability; their integration is essential for robust policy simulation.
+
+\vspace*{-0.5em}
+
+In summary, our extensive experiments demonstrate that AI-Guided Social Policy Simulation sets a new benchmark for both predictive accuracy and transparent explanation in economic forecasting tasks relevant to real-world policymaking.

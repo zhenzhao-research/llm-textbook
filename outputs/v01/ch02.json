@@ -1,0 +1,143 @@
+{
+  "chapter": "1.2",
+  "seed": 42,
+  "config": {
+    "n_sentences": 220,
+    "train_sentences": 187,
+    "valid_sentences": 33,
+    "target_vocabs": [
+      300,
+      500,
+      1000,
+      2000
+    ],
+    "min_vocab_size": 260,
+    "embedding_d_model": 128,
+    "pre_tokenization": "none (full UTF-8 byte stream)"
+  },
+  "metrics": {
+    "corpus": {
+      "train_chars": 3495,
+      "train_bytes": 6091,
+      "valid_chars": 655,
+      "valid_bytes": 1119
+    },
+    "scan": [
+      {
+        "target_vocab": 300,
+        "actual_vocab": 300,
+        "n_merges": 40,
+        "valid_token_count": 675,
+        "compression_ratio_bytes_per_token": 1.6577777777777778,
+        "chars_per_token": 0.9703703703703703,
+        "avg_token_bytes": 1.6577777777777778,
+        "raw_byte_fraction": 0.7214814814814815,
+        "oov_rate": 0.0,
+        "roundtrip_rate": 1.0,
+        "rare_roundtrip_rate": 1.0,
+        "embedding_params_d128": 38400,
+        "attention_cost_proxy_ratio_vs_300": 1.0,
+        "rules_reload_ok": null
+      },
+      {
+        "target_vocab": 500,
+        "actual_vocab": 500,
+        "n_merges": 240,
+        "valid_token_count": 160,
+        "compression_ratio_bytes_per_token": 6.99375,
+        "chars_per_token": 4.09375,
+        "avg_token_bytes": 6.99375,
+        "raw_byte_fraction": 0.15625,
+        "oov_rate": 0.0,
+        "roundtrip_rate": 1.0,
+        "rare_roundtrip_rate": 1.0,
+        "embedding_params_d128": 64000,
+        "attention_cost_proxy_ratio_vs_300": 0.056186556927297675,
+        "rules_reload_ok": null
+      },
+      {
+        "target_vocab": 1000,
+        "actual_vocab": 607,
+        "n_merges": 347,
+        "valid_token_count": 103,
+        "compression_ratio_bytes_per_token": 10.864077669902912,
+        "chars_per_token": 6.359223300970874,
+        "avg_token_bytes": 10.864077669902912,
+        "raw_byte_fraction": 0.02912621359223301,
+        "oov_rate": 0.0,
+        "roundtrip_rate": 1.0,
+        "rare_roundtrip_rate": 1.0,
+        "embedding_params_d128": 77696,
+        "attention_cost_proxy_ratio_vs_300": 0.023284499314128942,
+        "rules_reload_ok": null
+      },
+      {
+        "target_vocab": 2000,
+        "actual_vocab": 607,
+        "n_merges": 347,
+        "valid_token_count": 103,
+        "compression_ratio_bytes_per_token": 10.864077669902912,
+        "chars_per_token": 6.359223300970874,
+        "avg_token_bytes": 10.864077669902912,
+        "raw_byte_fraction": 0.02912621359223301,
+        "oov_rate": 0.0,
+        "roundtrip_rate": 1.0,
+        "rare_roundtrip_rate": 1.0,
+        "embedding_params_d128": 77696,
+        "attention_cost_proxy_ratio_vs_300": 0.023284499314128942,
+        "rules_reload_ok": true
+      }
+    ],
+    "char_baseline": {
+      "vocab_size": 75,
+      "valid_token_count": 623,
+      "rare_char_count": 18,
+      "rare_known_char_count": 8,
+      "rare_oov_rate": 0.5555555555555556
+    },
+    "saved_rules_path": "outputs/checkpoints/v01_ch02_bpe_large.json",
+    "boundary_note": "字节级 BPE 的 OOV 恒为 0；压缩率/序列长度依赖合成语料的模板重复度，不能外推为真实语料上的词表选择结论。"
+  },
+  "assertions": [
+    {
+      "name": "all_roundtrip_exact",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "zero_oov",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "compression_rises_with_vocab",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "more_vocab_fewer_tokens",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "reload_ok",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "rare_roundtrip_exact",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.6710943260004569,
+  "figures": [
+    "plots/v01_ch02_bpe_scan.svg"
+  ]
+}

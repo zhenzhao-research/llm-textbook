@@ -1,0 +1,652 @@
+{
+  "chapter": "2.7",
+  "lab": "scaling",
+  "seed": 42,
+  "config": {
+    "l_inf": 1.69,
+    "ratio_filter": [
+      1.0,
+      100.0
+    ],
+    "budgets": [
+      1e+19,
+      1e+21,
+      1e+23,
+      1e+25
+    ],
+    "n_boot": 30,
+    "fit_method": "least_squares on log relative residuals, fixed L_inf",
+    "cpu_budget_minutes": 5
+  },
+  "metrics": {
+    "source_notes": {
+      "points_csv": "data/scaling_points_chinchilla.csv",
+      "points_count_raw": 244,
+      "points_used": 208,
+      "points_excluded": 36,
+      "exclusion_rule": "exclude D/N < 1.0 or D/N > 100.0",
+      "exclusion_reason": "removes 36 extreme token-per-parameter digitized points that dominate the surface fit; all-point fit reported as sensitivity check, not hidden",
+      "source_paper": "Hoffmann et al. (2022), Training Compute-Optimal Large Language Models, arXiv:2203.15556",
+      "figure": "Figure 4 (IsoLoss contours scatter)",
+      "digitization": "Epoch AI replication repository (arXiv:2404.10102, https://github.com/epoch-research/analyzing-chinchilla); loss read from color bar, approx +/-0.01-0.02; tokens derived as C/(6N)",
+      "retrieved_at": "2026-12-25",
+      "l_inf_assumption": 1.69,
+      "l_inf_source": "Hoffmann et al. (2022), Appendix D.2 Eq. (10), printed E=1.69",
+      "published_coefficients_csv": "data/scaling_published_coefficients.csv",
+      "published_hoffmann_fit": {
+        "model": "L(N,D) = L_inf + A * N^(-alpha) + B * D^(-beta)",
+        "l_inf": 1.69,
+        "A": 406.4,
+        "alpha": 0.34,
+        "B": 410.7,
+        "beta": 0.28,
+        "source": "Hoffmann et al. (2022), Appendix D.2 Eq. (10), arXiv:2203.15556"
+      },
+      "kaplan_reference_note": "Kaplan et al. (2020) Appendix Tables 5-6 coefficients are included in the published-coefficients CSV; they use a power law without an irreducible term, so they are not fit to this CSV."
+    },
+    "fit_exponents": {
+      "model": "L(N,D) = L_inf + A * N^(-alpha) + B * D^(-beta)",
+      "l_inf": 1.69,
+      "A": 409.0281580644892,
+      "B": 410.4390228505215,
+      "alpha": 0.3393976961910073,
+      "beta": 0.28437946866215735,
+      "n_points": 208,
+      "converged": true,
+      "optimizer": "scipy.optimize.least_squares (log-space relative residuals)",
+      "cost": 0.0032811789514218146,
+      "n_starts": 3,
+      "rmse": 0.01495947541694607,
+      "mae": 0.010855086068400719,
+      "mape": 0.004137596048539129,
+      "max_abs_error": 0.07171314431132636,
+      "mean_error": -0.00017187373029696368,
+      "log_rmse": 0.005616920651907515,
+      "residual_quantiles": {
+        "p05": -0.027641691614167005,
+        "p50": -0.0003341072316669358,
+        "p95": 0.022601335024696093
+      }
+    },
+    "residual": {
+      "n_points": 208,
+      "rmse": 0.01495947541694607,
+      "mae": 0.010855086068400719,
+      "mape": 0.004137596048539129,
+      "log_rmse": 0.005616920651907515,
+      "max_abs_error": 0.07171314431132636,
+      "mean_error": -0.00017187373029696368,
+      "residual_quantiles": {
+        "p05": -0.027641691614167005,
+        "p50": -0.0003341072316669358,
+        "p95": 0.022601335024696093
+      },
+      "worst_5": [
+        {
+          "params": 552482000.0,
+          "tokens": 1654400000.0,
+          "loss": 3.18388,
+          "predicted": 3.1121668556886735,
+          "error": -0.07171314431132636
+        },
+        {
+          "params": 424610000.0,
+          "tokens": 2196780000.0,
+          "loss": 3.12246,
+          "predicted": 3.0774032810588365,
+          "error": -0.045056718941163254
+        },
+        {
+          "params": 2638630000.0,
+          "tokens": 6212580000.0,
+          "loss": 2.58532,
+          "predicted": 2.6228665165475387,
+          "error": 0.03754651654753882
+        },
+        {
+          "params": 1143250000.0,
+          "tokens": 8344620000.0,
+          "loss": 2.6165,
+          "predicted": 2.6538617671600515,
+          "error": 0.037361767160051684
+        },
+        {
+          "params": 1265590000.0,
+          "tokens": 9826780000.0,
+          "loss": 2.64804,
+          "predicted": 2.6140423935530865,
+          "error": -0.03399760644691341
+        }
+      ],
+      "definition": "residual = predicted_loss - observed_loss on ratio-filtered points"
+    },
+    "allocation": [
+      {
+        "budget_flops": 1e+19,
+        "compute_relation": "C = 6 * N * D",
+        "params": 267957317.47468767,
+        "tokens": 6219896072.903875,
+        "tokens_per_param": 23.21226429463503,
+        "predicted_loss": 2.927138677908882,
+        "loss_components": {
+          "irreducible": 1.69,
+          "params_term": 0.5640104506998882,
+          "data_term": 0.6731282272089941
+        },
+        "exponents": {
+          "params_on_compute": 0.4558991330327064,
+          "tokens_on_compute": 0.5441008669672935
+        },
+        "formula": "N*=[(alpha*A)/(beta*B)]^(1/(alpha+beta))*(C/6)^(beta/(alpha+beta)); D*=C/(6N*)",
+        "bootstrap_band": {
+          "p05": 2.9234034856575,
+          "p50": 2.9273512646138657,
+          "p95": 2.929391282112421,
+          "n": 30
+        },
+        "within_observed_ranges": true,
+        "extrapolated": false,
+        "neighbor_check": {
+          "loss_at_half_N": 2.9563039875540644,
+          "loss_at_opt": 2.927138677908882,
+          "loss_at_double_N": 2.955571278769138,
+          "is_local_minimum": true
+        }
+      },
+      {
+        "budget_flops": 1e+21,
+        "compute_relation": "C = 6 * N * D",
+        "params": 2187076063.5561357,
+        "tokens": 76205244730.11261,
+        "tokens_per_param": 34.84343594625814,
+        "predicted_loss": 2.296675077101999,
+        "loss_components": {
+          "irreducible": 1.69,
+          "params_term": 0.27658264168335184,
+          "data_term": 0.3300924354186474
+        },
+        "exponents": {
+          "params_on_compute": 0.4558991330327064,
+          "tokens_on_compute": 0.5441008669672935
+        },
+        "formula": "N*=[(alpha*A)/(beta*B)]^(1/(alpha+beta))*(C/6)^(beta/(alpha+beta)); D*=C/(6N*)",
+        "bootstrap_band": {
+          "p05": 2.2948632379214406,
+          "p50": 2.296806768660289,
+          "p95": 2.2985148829923436,
+          "n": 30
+        },
+        "within_observed_ranges": true,
+        "extrapolated": false,
+        "neighbor_check": {
+          "loss_at_half_N": 2.310977326957773,
+          "loss_at_opt": 2.296675077101999,
+          "loss_at_double_N": 2.3106180170707518,
+          "is_local_minimum": true
+        }
+      },
+      {
+        "budget_flops": 1e+23,
+        "compute_relation": "C = 6 * N * D",
+        "params": 17850983704.64189,
+        "tokens": 933655362776.0435,
+        "tokens_per_param": 52.302740186427926,
+        "predicted_loss": 1.987504763005902,
+        "loss_components": {
+          "irreducible": 1.69,
+          "params_term": 0.13563216352749144,
+          "data_term": 0.16187259947841037
+        },
+        "exponents": {
+          "params_on_compute": 0.4558991330327064,
+          "tokens_on_compute": 0.5441008669672935
+        },
+        "formula": "N*=[(alpha*A)/(beta*B)]^(1/(alpha+beta))*(C/6)^(beta/(alpha+beta)); D*=C/(6N*)",
+        "bootstrap_band": {
+          "p05": 1.9854854635158052,
+          "p50": 1.9879352624252247,
+          "p95": 1.9897232471522395,
+          "n": 30
+        },
+        "within_observed_ranges": false,
+        "extrapolated": true,
+        "neighbor_check": {
+          "loss_at_half_N": 1.9945183813567966,
+          "loss_at_opt": 1.987504763005902,
+          "loss_at_double_N": 1.9943421809377941,
+          "is_local_minimum": true
+        }
+      },
+      {
+        "budget_flops": 1e+25,
+        "compute_relation": "C = 6 * N * D",
+        "params": 145700291148.201,
+        "tokens": 11439007112013.213,
+        "tokens_per_param": 78.51053022521332,
+        "predicted_loss": 1.835892071970375,
+        "loss_components": {
+          "irreducible": 1.69,
+          "params_term": 0.06651206912763928,
+          "data_term": 0.07938000284273593
+        },
+        "exponents": {
+          "params_on_compute": 0.4558991330327064,
+          "tokens_on_compute": 0.5441008669672935
+        },
+        "formula": "N*=[(alpha*A)/(beta*B)]^(1/(alpha+beta))*(C/6)^(beta/(alpha+beta)); D*=C/(6N*)",
+        "bootstrap_band": {
+          "p05": 1.8344499575346183,
+          "p50": 1.8362601064471737,
+          "p95": 1.8377753019869572,
+          "n": 30
+        },
+        "within_observed_ranges": false,
+        "extrapolated": true,
+        "neighbor_check": {
+          "loss_at_half_N": 1.839331449891196,
+          "loss_at_opt": 1.835892071970375,
+          "loss_at_double_N": 1.8392450437310033,
+          "is_local_minimum": true
+        }
+      }
+    ],
+    "extrapolation_range": {
+      "observed_ranges": {
+        "params_min": 73824700.0,
+        "params_max": 16183300000.0,
+        "tokens_min": 1393570000.0,
+        "tokens_max": 317754000000.0,
+        "loss_min": 2.07739,
+        "loss_max": 3.40593,
+        "compute_min": 1.39723580208e+18,
+        "compute_max": 1.2955993559640001e+22
+      },
+      "criterion": "extrapolated if budget exceeds observed compute, or optimal N/D falls outside observed N/D ranges",
+      "first_extrapolated_budget": 1e+23,
+      "tested_budgets": [
+        1e+19,
+        1e+21,
+        1e+23,
+        1e+25
+      ],
+      "note": "1e21 FLOPs is inside the observed compute range; 1e23 and 1e25 are extrapolations and the refit coefficients should not be treated as predictions at frontier scale."
+    },
+    "sensitivity": {
+      "all_points_fit": {
+        "model": "L(N,D) = L_inf + A * N^(-alpha) + B * D^(-beta)",
+        "l_inf": 1.69,
+        "A": 54.79731296534686,
+        "B": 166939.4474092945,
+        "alpha": 0.21540946950247425,
+        "beta": 0.5737805810744113,
+        "n_points": 244,
+        "converged": true,
+        "optimizer": "scipy.optimize.least_squares (log-space relative residuals)",
+        "cost": 0.04149541917067539,
+        "n_starts": 3,
+        "rmse": 0.06480929729210898,
+        "mae": 0.02859437162554554,
+        "mape": 0.010051479243328365,
+        "max_abs_error": 0.8040549918931239,
+        "mean_error": -0.000974237133693517,
+        "log_rmse": 0.018442515735248275,
+        "residual_quantiles": {
+          "p05": -0.05243960383145254,
+          "p50": -0.00014135531161896253,
+          "p95": 0.06747074400835192
+        }
+      },
+      "all_points_allocation": [
+        {
+          "budget_flops": 1e+19,
+          "compute_relation": "C = 6 * N * D",
+          "params": 197087374.08884296,
+          "tokens": 8456486238.004102,
+          "tokens_per_param": 42.90729569613166,
+          "predicted_loss": 2.921535587014165,
+          "loss_components": {
+            "irreducible": 1.69,
+            "params_term": 0.895387878007671,
+            "data_term": 0.3361477090064938
+          },
+          "exponents": {
+            "params_on_compute": 0.7270499427292407,
+            "tokens_on_compute": 0.27295005727075916
+          },
+          "formula": "N*=[(alpha*A)/(beta*B)]^(1/(alpha+beta))*(C/6)^(beta/(alpha+beta)); D*=C/(6N*)"
+        },
+        {
+          "budget_flops": 1e+21,
+          "compute_relation": "C = 6 * N * D",
+          "params": 5607363219.552005,
+          "tokens": 29722823391.487446,
+          "tokens_per_param": 5.300677382169319,
+          "predicted_loss": 2.288714920111843,
+          "loss_components": {
+            "irreducible": 1.69,
+            "params_term": 0.4352956483784577,
+            "data_term": 0.16341927173338525
+          },
+          "exponents": {
+            "params_on_compute": 0.7270499427292407,
+            "tokens_on_compute": 0.27295005727075916
+          },
+          "formula": "N*=[(alpha*A)/(beta*B)]^(1/(alpha+beta))*(C/6)^(beta/(alpha+beta)); D*=C/(6N*)"
+        },
+        {
+          "budget_flops": 1e+23,
+          "compute_relation": "C = 6 * N * D",
+          "params": 159535954149.00082,
+          "tokens": 104469658614.38733,
+          "tokens_per_param": 0.654834574260398,
+          "predicted_loss": 1.9810671517285252,
+          "loss_components": {
+            "irreducible": 1.69,
+            "params_term": 0.21162035599458778,
+            "data_term": 0.07944679573393762
+          },
+          "exponents": {
+            "params_on_compute": 0.7270499427292407,
+            "tokens_on_compute": 0.27295005727075916
+          },
+          "formula": "N*=[(alpha*A)/(beta*B)]^(1/(alpha+beta))*(C/6)^(beta/(alpha+beta)); D*=C/(6N*)"
+        },
+        {
+          "budget_flops": 1e+25,
+          "compute_relation": "C = 6 * N * D",
+          "params": 4538981990231.326,
+          "tokens": 367189530659.8752,
+          "tokens_per_param": 0.08089689085573164,
+          "predicted_loss": 1.8315032162544576,
+          "loss_components": {
+            "irreducible": 1.69,
+            "params_term": 0.10287990527380687,
+            "data_term": 0.03862331098065075
+          },
+          "exponents": {
+            "params_on_compute": 0.7270499427292407,
+            "tokens_on_compute": 0.27295005727075916
+          },
+          "formula": "N*=[(alpha*A)/(beta*B)]^(1/(alpha+beta))*(C/6)^(beta/(alpha+beta)); D*=C/(6N*)"
+        }
+      ],
+      "refit_vs_published": {
+        "alpha_abs_diff": 0.0006023038089927324,
+        "beta_abs_diff": 0.0043794686621573264,
+        "A_abs_diff": 2.6281580644892415,
+        "B_abs_diff": 0.26097714947849227,
+        "published_fit": {
+          "model": "L(N,D) = L_inf + A * N^(-alpha) + B * D^(-beta)",
+          "l_inf": 1.69,
+          "A": 406.4,
+          "alpha": 0.34,
+          "B": 410.7,
+          "beta": 0.28,
+          "source": "Hoffmann et al. (2022), Appendix D.2 Eq. (10), arXiv:2203.15556"
+        }
+      }
+    },
+    "bootstrap": {
+      "n_boot": 30,
+      "n_success": 30,
+      "seed": 42,
+      "l_inf": 1.69,
+      "ci": {
+        "A": {
+          "p05": 269.6077328632282,
+          "p50": 421.0210363209493,
+          "p95": 608.8350917347716,
+          "std": 106.25956906401453
+        },
+        "B": {
+          "p05": 317.58497137865186,
+          "p50": 408.5319190618603,
+          "p95": 624.5807184842205,
+          "std": 92.99374745343849
+        },
+        "alpha": {
+          "p05": 0.3150401400065414,
+          "p50": 0.34108895012099516,
+          "p95": 0.3623552868614046,
+          "std": 0.014589908190060553
+        },
+        "beta": {
+          "p05": 0.27141789941177114,
+          "p50": 0.2846466587746803,
+          "p95": 0.30535657455478304,
+          "std": 0.010382883757140143
+        }
+      },
+      "samples": [
+        {
+          "A": 360.44423360894496,
+          "B": 420.13464547776397,
+          "alpha": 0.33141227746561785,
+          "beta": 0.2867639976222831
+        },
+        {
+          "A": 343.4138300671131,
+          "B": 496.6438259882786,
+          "alpha": 0.32915607996897306,
+          "beta": 0.2936260291633783
+        },
+        {
+          "A": 449.6721571710997,
+          "B": 362.36708378956695,
+          "alpha": 0.344194133372351,
+          "beta": 0.27911438729321314
+        },
+        {
+          "A": 517.4878535584699,
+          "B": 335.1771886744177,
+          "alpha": 0.353548538684568,
+          "beta": 0.2740745429634959
+        },
+        {
+          "A": 479.6448196956119,
+          "B": 334.019565530674,
+          "alpha": 0.3485607299268101,
+          "beta": 0.2748143382326723
+        },
+        {
+          "A": 510.42786098402115,
+          "B": 358.8474809102333,
+          "alpha": 0.35297769716721134,
+          "beta": 0.276993492571049
+        },
+        {
+          "A": 423.573433175425,
+          "B": 396.9291926459567,
+          "alpha": 0.3414264722786352,
+          "beta": 0.28263583792395824
+        },
+        {
+          "A": 461.61569569212924,
+          "B": 376.0452847688976,
+          "alpha": 0.3462337901747764,
+          "beta": 0.2799278790753955
+        },
+        {
+          "A": 594.2380375828956,
+          "B": 319.0535744720648,
+          "alpha": 0.3601870945451948,
+          "beta": 0.27208409161279373
+        },
+        {
+          "A": 491.76477225244724,
+          "B": 367.19192476314635,
+          "alpha": 0.3500529485289513,
+          "beta": 0.27869979494926744
+        },
+        {
+          "A": 592.8683660873756,
+          "B": 335.11593006304093,
+          "alpha": 0.36056929707231383,
+          "beta": 0.27382962369343333
+        },
+        {
+          "A": 281.64806844148046,
+          "B": 594.9419289714101,
+          "alpha": 0.3170922003515066,
+          "beta": 0.3032075277686213
+        },
+        {
+          "A": 439.1896976888462,
+          "B": 388.3150170483126,
+          "alpha": 0.34315811226431003,
+          "beta": 0.28170352820109695
+        },
+        {
+          "A": 301.0533269617667,
+          "B": 506.4259034222211,
+          "alpha": 0.32248665430943424,
+          "beta": 0.2945297049035775
+        },
+        {
+          "A": 315.253273585633,
+          "B": 511.4271624143093,
+          "alpha": 0.3234361582614714,
+          "beta": 0.296209115555558
+        },
+        {
+          "A": 664.1626378838472,
+          "B": 291.6408758626985,
+          "alpha": 0.36712335919091804,
+          "beta": 0.2673665137973841
+        },
+        {
+          "A": 514.073545421262,
+          "B": 342.10904042626095,
+          "alpha": 0.35323623653167213,
+          "beta": 0.27502563304719835
+        },
+        {
+          "A": 379.17739970983075,
+          "B": 439.92413357624065,
+          "alpha": 0.33489269850666836,
+          "beta": 0.28784874724387344
+        },
+        {
+          "A": 418.4686394664736,
+          "B": 441.6942301356804,
+          "alpha": 0.3407514279633551,
+          "beta": 0.28732184928281285
+        },
+        {
+          "A": 620.778136040852,
+          "B": 316.3833870294958,
+          "alpha": 0.3638165512342971,
+          "beta": 0.27087283306547993
+        },
+        {
+          "A": 350.0125838501615,
+          "B": 471.76300924211733,
+          "alpha": 0.3306329936424119,
+          "beta": 0.2912549588255854
+        },
+        {
+          "A": 259.75654920829453,
+          "B": 655.9372016164309,
+          "alpha": 0.31336118154247894,
+          "beta": 0.3071148855616426
+        },
+        {
+          "A": 364.24066278675525,
+          "B": 454.3878677511299,
+          "alpha": 0.332971539983474,
+          "beta": 0.289180274059578
+        },
+        {
+          "A": 359.45528975293695,
+          "B": 503.3888104877479,
+          "alpha": 0.33167107426040765,
+          "beta": 0.2940706779493149
+        },
+        {
+          "A": 336.07800663516764,
+          "B": 461.58745972416807,
+          "alpha": 0.3274405311683865,
+          "beta": 0.2908363512759341
+        },
+        {
+          "A": 356.7857590688997,
+          "B": 422.1303105112008,
+          "alpha": 0.33128313747065913,
+          "beta": 0.2866574796254024
+        },
+        {
+          "A": 471.23009804298755,
+          "B": 361.40254782362587,
+          "alpha": 0.3474652343867642,
+          "beta": 0.2782470957796318
+        },
+        {
+          "A": 430.8074502854566,
+          "B": 390.7830388766268,
+          "alpha": 0.34244110462226934,
+          "beta": 0.28188654855652134
+        },
+        {
+          "A": 329.4680734749333,
+          "B": 483.14851686033,
+          "alpha": 0.3266172247740105,
+          "beta": 0.2927507830704165
+        },
+        {
+          "A": 259.2081984672363,
+          "B": 648.8306371765202,
+          "alpha": 0.3120541152572819,
+          "beta": 0.3076046751802318
+        }
+      ],
+      "note": "bootstrap over digitized points only; excludes digitization and model-specification uncertainty"
+    },
+    "boundary_note": "公开点由图 4 颜色数字化得到，含约 0.01–0.02 读数误差且并非原始训练日志；主拟合的 D/N∈[1,100] 过滤是显式教学选择。所有指数、残差与分配以本 JSON 实测为准，1e23/1e25 是外推，不能当作真实前沿预测。"
+  },
+  "assertions": [
+    {
+      "name": "csv_points_have_source_fields_and_filter_is_disclosed",
+      "passed": true,
+      "detail": "raw=244, used=208, excluded=36"
+    },
+    {
+      "name": "fit_converged_with_positive_exponents_and_small_residual",
+      "passed": true,
+      "detail": "alpha=0.3394, beta=0.2844, MAPE=0.4138%, RMSE=0.0150"
+    },
+    {
+      "name": "ratio_filtered_refit_recovers_published_hoffmann_exponents",
+      "passed": true,
+      "detail": "refit alpha=0.3394 vs published 0.34; refit beta=0.2844 vs published 0.28"
+    },
+    {
+      "name": "allocation_satisfies_compute_budget_identity",
+      "passed": true,
+      "detail": {
+        "1e+19": 1.0,
+        "1e+21": 1.0,
+        "1e+23": 1.0,
+        "1e+25": 1.0
+      }
+    },
+    {
+      "name": "allocation_is_local_minimum_with_finite_bootstrap_band",
+      "passed": true,
+      "detail": {
+        "1e+19": true,
+        "1e+21": true,
+        "1e+23": true,
+        "1e+25": true
+      }
+    },
+    {
+      "name": "extrapolation_boundary_is_flagged",
+      "passed": true,
+      "detail": "observed C=[1.40e+18,1.30e+22], first_extrapolated=1e+23"
+    }
+  ],
+  "figures": [
+    "plots/v02_ch07_scaling.svg"
+  ],
+  "runtime_sec": 1.2524029020000853
+}

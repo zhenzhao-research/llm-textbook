@@ -1,0 +1,84 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This work proposes and evaluates an automated workflow orchestration system powered by Large Language Models (LLMs), specifically designed to enhance research reproducibility in computational science. Our method leverages LLMs to interpret natural-language experiment descriptions, generate corresponding data processing scripts, set up experimental environments, execute experiments across diverse computational settings, and produce structured reports summarizing results. To rigorously assess the reproducibility and reliability of this approach, we introduce a comprehensive benchmark suite that measures code correctness, dependency management, and output consistency across multiple runs and environments.
+
+\subsection{System Architecture}
+
+The proposed LLM-Orchestrated Workflow Automation (LOWA) system comprises four principal modules:
+
+\begin{enumerate}
+    \item \textbf{Task Parsing:} Utilizes an LLM (e.g., GPT-4 or similar) to parse user-provided natural-language experiment descriptions into structured intermediate representations.
+    \item \textbf{Workflow Synthesis:} Translates intermediate representations into executable scripts and configuration files for data preprocessing, model training/evaluation, and result aggregation.
+    \item \textbf{Environment Provisioning:} Automatically resolves dependencies and provisions isolated computational environments using containerization (Docker) or virtual environments (e.g., Conda), based on requirements inferred from the synthesized workflow.
+    \item \textbf{Execution and Reporting:} Runs the generated workflows in specified environments, monitors execution status, captures outputs/logs, and uses the LLM to generate human-readable reports summarizing methods, results, and encountered issues.
+\end{enumerate}
+
+\subsection{Benchmark Construction}
+
+To facilitate reproducible evaluation, we construct a novel reproducibility benchmark suite composed of canonical experiments from machine learning and data science literature. Each benchmark entry includes:
+
+\begin{itemize}
+    \item A natural-language task description (mirroring those found in scientific papers).
+    \item Reference code implementations (where available).
+    \item Expected outputs (metrics or artifacts).
+    \item Environment specifications with varying degrees of complexity (e.g., different OSes, Python versions, hardware accelerators).
+\end{itemize}
+
+The benchmark covers tasks such as image classification on MNIST/CIFAR-10, regression on UCI datasets, and text classification using IMDB reviews. This diversity ensures coverage of typical challenges encountered in reproducible computational research.
+
+\subsection{Experimental Protocol}
+
+We conduct systematic measurements to evaluate LOWA along three axes: code correctness, dependency handling robustness, and output consistency.
+
+\paragraph{Code Correctness}
+
+For each benchmark task, we prompt the LLM with its natural-language description and instruct it to synthesize the complete workflow. We then compare the generated scripts against reference implementations using functional equivalence tests (e.g., same inputs yielding comparable outputs) and static analysis tools to identify syntactic errors or missing components. Code correctness is quantified by pass/fail rates on test cases derived from reference outputs.
+
+\paragraph{Dependency Handling}
+
+To assess environment setup fidelity, we deploy each workflow in multiple isolated environments with varying pre-installed packages and OS configurations. The system's ability to correctly infer all required dependencies is measured by the success rate of automated environment provisioning (i.e., whether the workflow executes without missing package errors or version conflicts). We further log time-to-execution and analyze dependency resolution steps for failure cases.
+
+\paragraph{Output Consistency}
+
+We run each synthesized workflow multiple times across different machines/environments to evaluate output determinism. Output consistency is assessed via hash-based comparisons of results (for deterministic tasks) and statistical tests (for stochastic outputs). Discrepancies are categorized by root cause: environmental variation, nondeterministic code generation, or external resource changes.
+
+\subsection{Implementation Details}
+
+The core orchestration logic is implemented in Python 3.10+, interfacing with OpenAI’s GPT-4 API for all LLM-driven tasks. Containerization is handled via Docker Compose templates auto-generated from inferred requirements. For virtual environments, we utilize Conda YAML specifications constructed by the LLM based on parsed dependencies.
+
+Each module exposes detailed logging interfaces for capturing execution traces and error messages. All experiments are conducted on a controlled cluster comprising heterogeneous nodes: Ubuntu 22.04 servers with NVIDIA GPUs, macOS laptops (Apple Silicon), and Windows 11 workstations. This enables assessment of cross-platform reproducibility.
+
+\subsection{Measurement Dataset}
+
+In addition to canonical benchmarks, we curate a dataset of real-world research tasks sourced from arXiv preprints in computer vision and NLP published between 2020--2023. Task descriptions are extracted using semi-automated parsing tools; associated code repositories are manually linked where available. For each task, we record metadata including publication venue, domain area, implementation language/frameworks used, and known reproducibility challenges (as reported by authors or community discussions).
+
+This dataset serves both as an evaluation corpus for LOWA’s generalizability beyond curated benchmarks and as a resource for future studies on automated reproducibility assessment.
+
+\subsection{User Study Protocol}
+
+To complement our automated measurements, we conduct a user study involving $N=20$ researchers recruited from graduate programs in machine learning and data science. Participants are asked to provide experiment descriptions from their own work or select from our benchmark suite. They interact with LOWA through a web-based interface that guides them through task submission and reviews generated workflows/reports.
+
+We collect quantitative feedback on perceived accuracy of code generation, ease of environment setup, clarity of generated reports, and overall satisfaction via Likert-scale questionnaires. Qualitative interviews probe specific failure modes encountered during reproduction attempts.
+
+All user study procedures are approved by our institutional review board; participant responses are anonymized prior to analysis.
+
+\subsection{Evaluation Metrics}
+
+Our evaluation employs the following metrics:
+
+\begin{itemize}
+    \item \textbf{Script Accuracy:} Fraction of workflows that execute successfully without manual correction.
+    \item \textbf{Dependency Resolution Rate:} Proportion of tasks where all required dependencies are automatically installed/configured.
+    \item \textbf{Output Reproducibility Score:} Percentage of tasks yielding identical or statistically equivalent results across multiple runs/environments.
+    \item \textbf{User Satisfaction Index:} Aggregated scores from user study questionnaires.
+    \item \textbf{Error Taxonomy Coverage:} Classification breakdown of observed failures according to root cause categories.
+\end{itemize}
+
+Statistical significance is determined using paired t-tests or nonparametric alternatives as appropriate; confidence intervals are reported for key metrics.
+
+\subsection{Limitations}
+
+While our methodology aims for broad applicability across domains and platforms, certain limitations persist. The reliance on current-generation LLMs may constrain performance on highly specialized or domain-specific tasks not well-represented in model training data. Furthermore, some software dependencies—particularly proprietary or legacy systems—may elude automatic resolution despite sophisticated inference mechanisms. We discuss these constraints further in Section~\ref{sec:discussion}.

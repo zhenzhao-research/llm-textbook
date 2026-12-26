@@ -1,0 +1,68 @@
+
+\section{Methodology}
+\label{sec:method}
+
+In this section, we present the technical framework for \textit{LLM-Assisted Knowledge Graph Construction for Scientific Discovery}. Our methodology combines large language models (LLMs) with rule-based extraction techniques to systematically extract, structure, and validate scientific knowledge from unstructured literature. The approach is designed to maximize precision and interpretability in entity and relation extraction, while enabling dynamic construction and enrichment of domain-specific knowledge graphs (KGs). Furthermore, we introduce an evaluation protocol and dataset tailored to assess KG completeness and accuracy in the context of scientific discovery.
+
+\subsection{Overview}
+
+Our framework comprises four primary components: (1) corpus collection and preprocessing, (2) hybrid information extraction via LLMs and rule-based methods, (3) knowledge graph construction and dynamic updating, and (4) link prediction for hypothesis generation. Each component is modular, allowing for adaptation to different scientific domains. Figure~\ref{fig:framework} provides a schematic overview of the proposed pipeline.
+
+\subsection{Corpus Collection and Preprocessing}
+
+We curate a domain-specific scientific corpus by aggregating peer-reviewed publications from established repositories (e.g., PubMed for biomedical literature or arXiv for computer science). Preprocessing includes PDF-to-text conversion, sentence segmentation, tokenization, and removal of non-informative sections (e.g., references). To facilitate downstream extraction tasks, we further perform named entity recognition (NER) using off-the-shelf models fine-tuned for scientific terminology.
+
+\subsection{Hybrid Information Extraction}
+
+The core of our methodology is a hybrid extraction module that leverages both LLMs and deterministic rules to extract entities and relationships with high precision and interpretability.
+
+\subsubsection{LLM-Assisted Relation Extraction}
+
+We utilize state-of-the-art LLMs (e.g., GPT-4 or similar open-source alternatives) in a prompt-based paradigm. Given a segmented passage, we design prompts that ask the model to enumerate key entities (such as compounds, genes, or algorithms) and explicitly articulate relationships between them (such as "inhibits", "causes", "improves", etc.). To enhance reliability:
+
+\begin{itemize}
+    \item We employ few-shot prompting with exemplars drawn from annotated scientific datasets.
+    \item Extraction results are structured into subject-predicate-object triples.
+    \item For each extracted triple, the LLM is prompted to generate a short natural language justification grounded in the source text, which aids in interpretability.
+\end{itemize}
+
+\subsubsection{Rule-Based Extraction}
+
+To complement the LLM outputs and mitigate hallucinations or omissions, we implement a set of hand-crafted syntactic patterns and regular expressions tailored to domain-specific linguistic structures. These rules target well-defined constructions frequently found in scientific writing (e.g., "X inhibits Y", "Y is regulated by X"). Rule-based outputs are cross-referenced with LLM extractions; discrepancies trigger additional validation steps.
+
+\subsubsection{Entity Normalization and Disambiguation}
+
+Extracted entities are mapped to canonical identifiers using external ontologies (e.g., MeSH for biomedical terms, DBpedia for general concepts). We apply string matching heuristics combined with context-aware embeddings to resolve ambiguities. This normalization ensures consistency across multiple documents and supports graph integration.
+
+\subsection{Knowledge Graph Construction and Updating}
+
+The validated triples are incrementally integrated into a property graph database (e.g., Neo4j), where nodes represent normalized entities and edges correspond to extracted relationships. Each edge is annotated with provenance information: source document metadata, extraction method (LLM or rule), confidence score, and textual justification.
+
+To support dynamic updates:
+\begin{itemize}
+    \item New literature can be ingested continuously; only novel or conflicting triples are flagged for manual review.
+    \item Versioning mechanisms track changes over time, enabling temporal analysis of scientific knowledge evolution.
+\end{itemize}
+
+\subsection{Link Prediction for Scientific Discovery}
+
+A key feature of our framework is the ability to suggest novel hypotheses via link prediction. We train graph neural network models (e.g., Relational Graph Convolutional Networks) on the constructed KG to predict plausible but as-yet-unreported relationships. Predicted links are filtered by plausibility thresholds calibrated on held-out validation sets. The most promising predictions are presented alongside supporting subgraph contexts for human expert evaluation.
+
+\subsection{Evaluation Protocol}
+
+To rigorously assess the quality of both extraction and link prediction components, we construct an evaluation dataset comprising manually curated entity-relation triples from a stratified sample of the corpus. Annotators are domain experts who label both positive (true) and negative (false or spurious) relations. Our evaluation metrics include:
+
+\begin{itemize}
+    \item \textbf{Extraction Precision/Recall/F1}: Quantifying correctness of extracted triples against gold annotations.
+    \item \textbf{Graph Completeness}: Proportion of gold-standard triples recovered in the constructed KG.
+    \item \textbf{Link Prediction AUC/Precision@K}: Measuring the accuracy of predicting held-out true links versus negatives.
+    \item \textbf{Interpretability Assessment}: Human rating of generated justifications for selected triples.
+\end{itemize}
+
+The evaluation dataset will be released publicly to facilitate future benchmarking efforts in scientific KG construction.
+
+\subsection{Implementation Details}
+
+All code is implemented in Python. LLM queries are managed via batch APIs with caching for reproducibility. Rule-based modules use spaCy and custom regular expressions. Knowledge graphs are stored in Neo4j; graph learning uses PyTorch Geometric. The entire pipeline is containerized for deployment on high-performance compute clusters.
+
+In summary, our methodology integrates LLM-driven semantic understanding with rule-based precision, producing interpretable scientific knowledge graphs capable of powering new discoveries through automated link prediction.

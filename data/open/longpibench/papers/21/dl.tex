@@ -1,0 +1,43 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Findings and Implications}
+
+Our research introduces the \textit{Interactive Prompt Debugger}, a novel tool aimed at enhancing the safety and reliability of large language model (LLM) deployments through interactive prompt visualization, testing, and debugging. The core contribution lies in empowering developers with granular insights into how individual prompt segments influence model outputs, thereby facilitating the identification and mitigation of prompt-based vulnerabilities such as prompt injections and unsafe completions.
+
+The human-centered evaluation demonstrates that our tool significantly improves both usability and effectiveness compared to conventional prompt engineering workflows. Participants were able to more accurately detect risky prompt patterns, understand the interplay between prompt structure and output behavior, and iteratively refine prompts to meet safety requirements. The interactive interface fosters an experimental mindset, enabling rapid hypothesis testing and direct observation of LLM responses to controlled prompt modifications.
+
+Moreover, our derived guidelines for secure prompt engineering synthesize empirical observations from user interactions with the debugger. These guidelines emphasize modularity in prompt design, proactive adversarial testing, and the importance of segment-level analysis. Collectively, our findings advocate for a paradigm shift towards more transparent and systematic approaches to LLM safety, aligning with broader efforts in responsible AI development.
+
+\subsection{Limitations}
+
+While the Interactive Prompt Debugger marks a substantive step toward safer LLM deployment, several limitations merit consideration:
+
+\paragraph{Scope of Vulnerabilities}
+Our tool focuses primarily on detecting prompt injection attacks and unsafe completions arising from explicit prompt manipulations. It does not comprehensively address all classes of vulnerabilities inherent to LLMs, such as model-internal biases or failures stemming from ambiguous instructions. As a result, some subtle or emergent risks may elude detection within the current framework.
+
+\paragraph{Generalizability Across Models}
+The evaluation was conducted using a limited set of state-of-the-art LLMs. Given architectural differences across models (e.g., proprietary versus open-source), it is possible that certain visualization techniques or debugging strategies may not generalize seamlessly. Further validation across diverse model families is necessary to establish broader applicability.
+
+\paragraph{Usability Constraints}
+Although user feedback was largely positive, some participants reported cognitive overload when interacting with highly complex or lengthy prompts. The segmentation algorithm may occasionally produce unintuitive boundaries in cases where semantic coherence spans multiple segments. These usability challenges suggest a need for adaptive interfaces that better accommodate varying levels of expertise and task complexity.
+
+\paragraph{Automated Adversarial Testing}
+Currently, adversarial testing within the debugger relies on manual input or pre-defined test cases. Automated generation of adversarial prompts—leveraging recent advances in attack synthesis—could further enhance vulnerability coverage but remains outside the present scope.
+
+\subsection{Future Directions}
+
+Building upon these insights, several avenues for future research emerge:
+
+\begin{itemize}
+    \item \textbf{Extension to Broader Threat Models:} Expanding the debugger’s capabilities to cover additional threat vectors—including bias amplification, privacy leakage, and misuse scenarios—would improve its utility as a comprehensive safety auditing tool.
+    \item \textbf{Integration with Automated Attack Generation:} Incorporating automated adversarial example generators can systematically probe model robustness against evolving attack strategies.
+    \item \textbf{Adaptive Segmentation Algorithms:} Developing context-aware segmentation methods that account for semantic continuity could alleviate cognitive burden and enhance interpretability.
+    \item \textbf{Longitudinal Studies:} Conducting longitudinal deployments within real-world development pipelines would provide deeper insights into sustained usability impacts and effectiveness in mitigating vulnerabilities over time.
+    \item \textbf{Collaboration with Model Providers:} Establishing partnerships with LLM providers could facilitate tighter integration between prompt debugging tools and model-level safety mechanisms, enabling end-to-end security guarantees.
+    \item \textbf{Community-driven Guidelines:} Engaging with the wider developer community to iteratively refine secure prompt engineering guidelines based on collective experience may accelerate best practice adoption.
+\end{itemize}
+
+\subsection{Conclusion}
+
+In summary, while our Interactive Prompt Debugger offers promising advancements in LLM safety tooling, addressing its current limitations through targeted future work is essential for realizing robust, scalable solutions to emerging risks in generative AI systems. We hope that our contributions will inspire further innovation at the intersection of human-centered design and secure AI deployment.

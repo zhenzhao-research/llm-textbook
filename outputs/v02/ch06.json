@@ -1,0 +1,675 @@
+{
+  "chapter": "2.6",
+  "lab": "distributed",
+  "seed": 42,
+  "config": {
+    "model": {
+      "n_layer": 12,
+      "d_model": 768,
+      "n_head": 12,
+      "d_ff": 3072,
+      "vocab_size": 32000,
+      "max_seq_len": 1024,
+      "tie_embeddings": true
+    },
+    "common_parallel": {
+      "mp": true,
+      "micro_batch_size": 1,
+      "grad_accum": 2,
+      "seq_len": 1024,
+      "weight_bytes": 2,
+      "grad_bytes": 2,
+      "master_bytes": 4,
+      "activation_bytes": 2
+    },
+    "cpu_budget_minutes": 10,
+    "ddp_demo": {
+      "n_procs": 2,
+      "backend": "gloo",
+      "global_batch": 12,
+      "input_dim": 4,
+      "hidden_dim": 12,
+      "output_dim": 3,
+      "lr": 0.1
+    }
+  },
+  "metrics": {
+    "memory_breakdown": {
+      "strategy": "zero3_dp8",
+      "total_params": 137841408,
+      "bytes_per_param": {
+        "weight": 2,
+        "grad": 2,
+        "optimizer_moments": 8,
+        "master": 4,
+        "activation": 2
+      },
+      "breakdown_bytes": {
+        "weight_bytes": 34460352.0,
+        "gradient_bytes": 34460352.0,
+        "optimizer_state_bytes": 137841408.0,
+        "master_weight_bytes": 68920704.0,
+        "activation_bytes": 758120448.0,
+        "zero3_all_gather_peak_bytes": 22973568.0
+      },
+      "static_bytes": 275682816.0,
+      "total_bytes": 1056776832.0,
+      "total_gb": 1.056776832,
+      "formulas": [
+        "P = param_count(cfg) + 2*d_model*n_layer",
+        "AdamW optimizer states = 2*P*4 bytes（fp32 moments）",
+        "activation = 1.5 saved-for-backward formula / (tp*sp) * (pp if pp>1) * (0.25 if recompute)",
+        "ZeRO-0/1/2/3 shard weights&grads&optimizer along dp as stage dictates; stage-3 adds largest-layer all-gather peak"
+      ],
+      "assumptions": "教学估算：忽略 allocator 碎片、CUDA context、通信 buffer 与框架实现差异；FSDP all-gather 峰值按平均单层参数（P_eff/(L/pp)，含 embedding 摊薄）保守近似。"
+    },
+    "traffic_breakdown": {
+      "strategy": "zero3_dp8",
+      "parallel": {
+        "dp": 8,
+        "tp": 1,
+        "pp": 1,
+        "sp": 1,
+        "ep": 1,
+        "zero_stage": 3,
+        "mp": true,
+        "micro_batch_size": 1,
+        "grad_accum": 2,
+        "seq_len": 1024,
+        "moe_frac": 0.0
+      },
+      "gradient_tensor_bytes_per_rank": 275682816.0,
+      "ring_factor": 0.875,
+      "components_bytes": {
+        "gradient_allreduce_bytes": 0.0,
+        "gradient_reduce_scatter_bytes": 241222464.0,
+        "param_all_gather_bytes": 0.0,
+        "param_all_gather_forward_bytes": 241222464.0,
+        "param_all_gather_backward_bytes": 241222464.0,
+        "tp_allreduce_bytes": 0.0,
+        "pp_boundary_bytes": 0.0,
+        "ep_all_to_all_bytes": 0.0
+      },
+      "per_rank_total_bytes": 723667392.0,
+      "per_rank_total_gb": 0.723667392,
+      "formulas": [
+        "DDP: allreduce_rank = 2*S*(N-1)/N; S = local gradient bytes",
+        "ZeRO-1/2: reduce_scatter + all_gather = S*(N-1)/N + S*(N-1)/N (same total as DDP)",
+        "ZeRO-3/FSDP: all_gather_forward + all_gather_backward + reduce_scatter = 3*S*(N-1)/N",
+        "TP: 4 allreduce/layer/microbatch (2 fwd + 2 bwd), each ring allreduce = 2*X*(tp-1)/tp",
+        "PP: 2 boundary transfers/microbatch * (pp-1)/pp * grad_accum",
+        "EP: dispatch+combine all-to-all on MoE layers (teaching approximation)"
+      ],
+      "assumptions": "通信量按每优化器步、单 rank、环形集合通信粗估；未计 overlap、拓扑、协议头与重计算额外前向。"
+    },
+    "strategy_table": [
+      {
+        "name": "ddp_dp8",
+        "parallel": {
+          "dp": 8,
+          "tp": 1,
+          "pp": 1,
+          "sp": 1,
+          "ep": 1,
+          "zero_stage": 0,
+          "mp": true,
+          "recompute": false,
+          "micro_batch_size": 1,
+          "grad_accum": 2,
+          "seq_len": 1024,
+          "moe_frac": 0.0
+        },
+        "world_size": 8,
+        "total_params": 137841408,
+        "memory_gb": 2.963582976,
+        "static_gb": 2.205462528,
+        "activation_gb": 0.758120448,
+        "memory_breakdown_gb": {
+          "weight_bytes": 0.275682816,
+          "gradient_bytes": 0.275682816,
+          "optimizer_state_bytes": 1.102731264,
+          "master_weight_bytes": 0.551365632,
+          "activation_bytes": 0.758120448,
+          "zero3_all_gather_peak_bytes": 0.0
+        },
+        "memory_total_gb_recomputed": 2.963582976,
+        "traffic": {
+          "parallel": {
+            "dp": 8,
+            "tp": 1,
+            "pp": 1,
+            "sp": 1,
+            "ep": 1,
+            "zero_stage": 0,
+            "mp": true,
+            "micro_batch_size": 1,
+            "grad_accum": 2,
+            "seq_len": 1024,
+            "moe_frac": 0.0
+          },
+          "gradient_tensor_bytes_per_rank": 275682816.0,
+          "ring_factor": 0.875,
+          "world_size": 8,
+          "components_bytes": {
+            "gradient_allreduce_bytes": 482444928.0,
+            "gradient_reduce_scatter_bytes": 0.0,
+            "param_all_gather_bytes": 0.0,
+            "param_all_gather_forward_bytes": 0.0,
+            "param_all_gather_backward_bytes": 0.0,
+            "tp_allreduce_bytes": 0.0,
+            "pp_boundary_bytes": 0.0,
+            "ep_all_to_all_bytes": 0.0
+          },
+          "components_gb": {
+            "gradient_allreduce_bytes": 0.482444928,
+            "gradient_reduce_scatter_bytes": 0.0,
+            "param_all_gather_bytes": 0.0,
+            "param_all_gather_forward_bytes": 0.0,
+            "param_all_gather_backward_bytes": 0.0,
+            "tp_allreduce_bytes": 0.0,
+            "pp_boundary_bytes": 0.0,
+            "ep_all_to_all_bytes": 0.0
+          },
+          "per_rank_total_bytes": 482444928.0,
+          "per_rank_total_gb": 0.482444928,
+          "cluster_total_bytes": 3859559424.0,
+          "cluster_total_gb": 3.859559424,
+          "formulas": [
+            "DDP: allreduce_rank = 2*S*(N-1)/N; S = local gradient bytes",
+            "ZeRO-1/2: reduce_scatter + all_gather = S*(N-1)/N + S*(N-1)/N (same total as DDP)",
+            "ZeRO-3/FSDP: all_gather_forward + all_gather_backward + reduce_scatter = 3*S*(N-1)/N",
+            "TP: 4 allreduce/layer/microbatch (2 fwd + 2 bwd), each ring allreduce = 2*X*(tp-1)/tp",
+            "PP: 2 boundary transfers/microbatch * (pp-1)/pp * grad_accum",
+            "EP: dispatch+combine all-to-all on MoE layers (teaching approximation)"
+          ],
+          "assumptions": "通信量按每优化器步、单 rank、环形集合通信粗估；未计 overlap、拓扑、协议头与重计算额外前向。"
+        }
+      },
+      {
+        "name": "zero1_dp8",
+        "parallel": {
+          "dp": 8,
+          "tp": 1,
+          "pp": 1,
+          "sp": 1,
+          "ep": 1,
+          "zero_stage": 1,
+          "mp": true,
+          "recompute": false,
+          "micro_batch_size": 1,
+          "grad_accum": 2,
+          "seq_len": 1024,
+          "moe_frac": 0.0
+        },
+        "world_size": 8,
+        "total_params": 137841408,
+        "memory_gb": 1.516248192,
+        "static_gb": 0.758127744,
+        "activation_gb": 0.758120448,
+        "memory_breakdown_gb": {
+          "weight_bytes": 0.275682816,
+          "gradient_bytes": 0.275682816,
+          "optimizer_state_bytes": 0.137841408,
+          "master_weight_bytes": 0.068920704,
+          "activation_bytes": 0.758120448,
+          "zero3_all_gather_peak_bytes": 0.0
+        },
+        "memory_total_gb_recomputed": 1.516248192,
+        "traffic": {
+          "parallel": {
+            "dp": 8,
+            "tp": 1,
+            "pp": 1,
+            "sp": 1,
+            "ep": 1,
+            "zero_stage": 1,
+            "mp": true,
+            "micro_batch_size": 1,
+            "grad_accum": 2,
+            "seq_len": 1024,
+            "moe_frac": 0.0
+          },
+          "gradient_tensor_bytes_per_rank": 275682816.0,
+          "ring_factor": 0.875,
+          "world_size": 8,
+          "components_bytes": {
+            "gradient_allreduce_bytes": 0.0,
+            "gradient_reduce_scatter_bytes": 241222464.0,
+            "param_all_gather_bytes": 241222464.0,
+            "param_all_gather_forward_bytes": 0.0,
+            "param_all_gather_backward_bytes": 0.0,
+            "tp_allreduce_bytes": 0.0,
+            "pp_boundary_bytes": 0.0,
+            "ep_all_to_all_bytes": 0.0
+          },
+          "components_gb": {
+            "gradient_allreduce_bytes": 0.0,
+            "gradient_reduce_scatter_bytes": 0.241222464,
+            "param_all_gather_bytes": 0.241222464,
+            "param_all_gather_forward_bytes": 0.0,
+            "param_all_gather_backward_bytes": 0.0,
+            "tp_allreduce_bytes": 0.0,
+            "pp_boundary_bytes": 0.0,
+            "ep_all_to_all_bytes": 0.0
+          },
+          "per_rank_total_bytes": 482444928.0,
+          "per_rank_total_gb": 0.482444928,
+          "cluster_total_bytes": 3859559424.0,
+          "cluster_total_gb": 3.859559424,
+          "formulas": [
+            "DDP: allreduce_rank = 2*S*(N-1)/N; S = local gradient bytes",
+            "ZeRO-1/2: reduce_scatter + all_gather = S*(N-1)/N + S*(N-1)/N (same total as DDP)",
+            "ZeRO-3/FSDP: all_gather_forward + all_gather_backward + reduce_scatter = 3*S*(N-1)/N",
+            "TP: 4 allreduce/layer/microbatch (2 fwd + 2 bwd), each ring allreduce = 2*X*(tp-1)/tp",
+            "PP: 2 boundary transfers/microbatch * (pp-1)/pp * grad_accum",
+            "EP: dispatch+combine all-to-all on MoE layers (teaching approximation)"
+          ],
+          "assumptions": "通信量按每优化器步、单 rank、环形集合通信粗估；未计 overlap、拓扑、协议头与重计算额外前向。"
+        }
+      },
+      {
+        "name": "zero2_dp8",
+        "parallel": {
+          "dp": 8,
+          "tp": 1,
+          "pp": 1,
+          "sp": 1,
+          "ep": 1,
+          "zero_stage": 2,
+          "mp": true,
+          "recompute": false,
+          "micro_batch_size": 1,
+          "grad_accum": 2,
+          "seq_len": 1024,
+          "moe_frac": 0.0
+        },
+        "world_size": 8,
+        "total_params": 137841408,
+        "memory_gb": 1.275025728,
+        "static_gb": 0.5169052799999999,
+        "activation_gb": 0.758120448,
+        "memory_breakdown_gb": {
+          "weight_bytes": 0.275682816,
+          "gradient_bytes": 0.034460352,
+          "optimizer_state_bytes": 0.137841408,
+          "master_weight_bytes": 0.068920704,
+          "activation_bytes": 0.758120448,
+          "zero3_all_gather_peak_bytes": 0.0
+        },
+        "memory_total_gb_recomputed": 1.275025728,
+        "traffic": {
+          "parallel": {
+            "dp": 8,
+            "tp": 1,
+            "pp": 1,
+            "sp": 1,
+            "ep": 1,
+            "zero_stage": 2,
+            "mp": true,
+            "micro_batch_size": 1,
+            "grad_accum": 2,
+            "seq_len": 1024,
+            "moe_frac": 0.0
+          },
+          "gradient_tensor_bytes_per_rank": 275682816.0,
+          "ring_factor": 0.875,
+          "world_size": 8,
+          "components_bytes": {
+            "gradient_allreduce_bytes": 0.0,
+            "gradient_reduce_scatter_bytes": 241222464.0,
+            "param_all_gather_bytes": 241222464.0,
+            "param_all_gather_forward_bytes": 0.0,
+            "param_all_gather_backward_bytes": 0.0,
+            "tp_allreduce_bytes": 0.0,
+            "pp_boundary_bytes": 0.0,
+            "ep_all_to_all_bytes": 0.0
+          },
+          "components_gb": {
+            "gradient_allreduce_bytes": 0.0,
+            "gradient_reduce_scatter_bytes": 0.241222464,
+            "param_all_gather_bytes": 0.241222464,
+            "param_all_gather_forward_bytes": 0.0,
+            "param_all_gather_backward_bytes": 0.0,
+            "tp_allreduce_bytes": 0.0,
+            "pp_boundary_bytes": 0.0,
+            "ep_all_to_all_bytes": 0.0
+          },
+          "per_rank_total_bytes": 482444928.0,
+          "per_rank_total_gb": 0.482444928,
+          "cluster_total_bytes": 3859559424.0,
+          "cluster_total_gb": 3.859559424,
+          "formulas": [
+            "DDP: allreduce_rank = 2*S*(N-1)/N; S = local gradient bytes",
+            "ZeRO-1/2: reduce_scatter + all_gather = S*(N-1)/N + S*(N-1)/N (same total as DDP)",
+            "ZeRO-3/FSDP: all_gather_forward + all_gather_backward + reduce_scatter = 3*S*(N-1)/N",
+            "TP: 4 allreduce/layer/microbatch (2 fwd + 2 bwd), each ring allreduce = 2*X*(tp-1)/tp",
+            "PP: 2 boundary transfers/microbatch * (pp-1)/pp * grad_accum",
+            "EP: dispatch+combine all-to-all on MoE layers (teaching approximation)"
+          ],
+          "assumptions": "通信量按每优化器步、单 rank、环形集合通信粗估；未计 overlap、拓扑、协议头与重计算额外前向。"
+        }
+      },
+      {
+        "name": "zero3_dp8",
+        "parallel": {
+          "dp": 8,
+          "tp": 1,
+          "pp": 1,
+          "sp": 1,
+          "ep": 1,
+          "zero_stage": 3,
+          "mp": true,
+          "recompute": false,
+          "micro_batch_size": 1,
+          "grad_accum": 2,
+          "seq_len": 1024,
+          "moe_frac": 0.0
+        },
+        "world_size": 8,
+        "total_params": 137841408,
+        "memory_gb": 1.056776832,
+        "static_gb": 0.275682816,
+        "activation_gb": 0.758120448,
+        "memory_breakdown_gb": {
+          "weight_bytes": 0.034460352,
+          "gradient_bytes": 0.034460352,
+          "optimizer_state_bytes": 0.137841408,
+          "master_weight_bytes": 0.068920704,
+          "activation_bytes": 0.758120448,
+          "zero3_all_gather_peak_bytes": 0.022973568
+        },
+        "memory_total_gb_recomputed": 1.056776832,
+        "traffic": {
+          "parallel": {
+            "dp": 8,
+            "tp": 1,
+            "pp": 1,
+            "sp": 1,
+            "ep": 1,
+            "zero_stage": 3,
+            "mp": true,
+            "micro_batch_size": 1,
+            "grad_accum": 2,
+            "seq_len": 1024,
+            "moe_frac": 0.0
+          },
+          "gradient_tensor_bytes_per_rank": 275682816.0,
+          "ring_factor": 0.875,
+          "world_size": 8,
+          "components_bytes": {
+            "gradient_allreduce_bytes": 0.0,
+            "gradient_reduce_scatter_bytes": 241222464.0,
+            "param_all_gather_bytes": 0.0,
+            "param_all_gather_forward_bytes": 241222464.0,
+            "param_all_gather_backward_bytes": 241222464.0,
+            "tp_allreduce_bytes": 0.0,
+            "pp_boundary_bytes": 0.0,
+            "ep_all_to_all_bytes": 0.0
+          },
+          "components_gb": {
+            "gradient_allreduce_bytes": 0.0,
+            "gradient_reduce_scatter_bytes": 0.241222464,
+            "param_all_gather_bytes": 0.0,
+            "param_all_gather_forward_bytes": 0.241222464,
+            "param_all_gather_backward_bytes": 0.241222464,
+            "tp_allreduce_bytes": 0.0,
+            "pp_boundary_bytes": 0.0,
+            "ep_all_to_all_bytes": 0.0
+          },
+          "per_rank_total_bytes": 723667392.0,
+          "per_rank_total_gb": 0.723667392,
+          "cluster_total_bytes": 5789339136.0,
+          "cluster_total_gb": 5.789339136,
+          "formulas": [
+            "DDP: allreduce_rank = 2*S*(N-1)/N; S = local gradient bytes",
+            "ZeRO-1/2: reduce_scatter + all_gather = S*(N-1)/N + S*(N-1)/N (same total as DDP)",
+            "ZeRO-3/FSDP: all_gather_forward + all_gather_backward + reduce_scatter = 3*S*(N-1)/N",
+            "TP: 4 allreduce/layer/microbatch (2 fwd + 2 bwd), each ring allreduce = 2*X*(tp-1)/tp",
+            "PP: 2 boundary transfers/microbatch * (pp-1)/pp * grad_accum",
+            "EP: dispatch+combine all-to-all on MoE layers (teaching approximation)"
+          ],
+          "assumptions": "通信量按每优化器步、单 rank、环形集合通信粗估；未计 overlap、拓扑、协议头与重计算额外前向。"
+        }
+      },
+      {
+        "name": "tp4_pp2_dp2",
+        "parallel": {
+          "dp": 2,
+          "tp": 4,
+          "pp": 2,
+          "sp": 1,
+          "ep": 1,
+          "zero_stage": 0,
+          "mp": true,
+          "recompute": false,
+          "micro_batch_size": 1,
+          "grad_accum": 2,
+          "seq_len": 1024,
+          "moe_frac": 0.0
+        },
+        "world_size": 16,
+        "total_params": 137841408,
+        "memory_gb": 0.46599936,
+        "static_gb": 0.275682816,
+        "activation_gb": 0.190316544,
+        "memory_breakdown_gb": {
+          "weight_bytes": 0.034460352,
+          "gradient_bytes": 0.034460352,
+          "optimizer_state_bytes": 0.137841408,
+          "master_weight_bytes": 0.068920704,
+          "activation_bytes": 0.190316544,
+          "zero3_all_gather_peak_bytes": 0.0
+        },
+        "memory_total_gb_recomputed": 0.46599936,
+        "traffic": {
+          "parallel": {
+            "dp": 2,
+            "tp": 4,
+            "pp": 2,
+            "sp": 1,
+            "ep": 1,
+            "zero_stage": 0,
+            "mp": true,
+            "micro_batch_size": 1,
+            "grad_accum": 2,
+            "seq_len": 1024,
+            "moe_frac": 0.0
+          },
+          "gradient_tensor_bytes_per_rank": 34460352.0,
+          "ring_factor": 0.5,
+          "world_size": 16,
+          "components_bytes": {
+            "gradient_allreduce_bytes": 34460352.0,
+            "gradient_reduce_scatter_bytes": 0.0,
+            "param_all_gather_bytes": 0.0,
+            "param_all_gather_forward_bytes": 0.0,
+            "param_all_gather_backward_bytes": 0.0,
+            "tp_allreduce_bytes": 226492416.0,
+            "pp_boundary_bytes": 3145728.0,
+            "ep_all_to_all_bytes": 0.0
+          },
+          "components_gb": {
+            "gradient_allreduce_bytes": 0.034460352,
+            "gradient_reduce_scatter_bytes": 0.0,
+            "param_all_gather_bytes": 0.0,
+            "param_all_gather_forward_bytes": 0.0,
+            "param_all_gather_backward_bytes": 0.0,
+            "tp_allreduce_bytes": 0.226492416,
+            "pp_boundary_bytes": 0.003145728,
+            "ep_all_to_all_bytes": 0.0
+          },
+          "per_rank_total_bytes": 264098496.0,
+          "per_rank_total_gb": 0.264098496,
+          "cluster_total_bytes": 4225575936.0,
+          "cluster_total_gb": 4.225575936,
+          "formulas": [
+            "DDP: allreduce_rank = 2*S*(N-1)/N; S = local gradient bytes",
+            "ZeRO-1/2: reduce_scatter + all_gather = S*(N-1)/N + S*(N-1)/N (same total as DDP)",
+            "ZeRO-3/FSDP: all_gather_forward + all_gather_backward + reduce_scatter = 3*S*(N-1)/N",
+            "TP: 4 allreduce/layer/microbatch (2 fwd + 2 bwd), each ring allreduce = 2*X*(tp-1)/tp",
+            "PP: 2 boundary transfers/microbatch * (pp-1)/pp * grad_accum",
+            "EP: dispatch+combine all-to-all on MoE layers (teaching approximation)"
+          ],
+          "assumptions": "通信量按每优化器步、单 rank、环形集合通信粗估；未计 overlap、拓扑、协议头与重计算额外前向。"
+        }
+      },
+      {
+        "name": "tp4_zero3_pp2",
+        "parallel": {
+          "dp": 2,
+          "tp": 4,
+          "pp": 2,
+          "sp": 1,
+          "ep": 1,
+          "zero_stage": 3,
+          "mp": true,
+          "recompute": false,
+          "micro_batch_size": 1,
+          "grad_accum": 2,
+          "seq_len": 1024,
+          "moe_frac": 0.0
+        },
+        "world_size": 16,
+        "total_params": 137841408,
+        "memory_gb": 0.333901344,
+        "static_gb": 0.137841408,
+        "activation_gb": 0.190316544,
+        "memory_breakdown_gb": {
+          "weight_bytes": 0.017230176,
+          "gradient_bytes": 0.017230176,
+          "optimizer_state_bytes": 0.068920704,
+          "master_weight_bytes": 0.034460352,
+          "activation_bytes": 0.190316544,
+          "zero3_all_gather_peak_bytes": 0.005743392
+        },
+        "memory_total_gb_recomputed": 0.333901344,
+        "traffic": {
+          "parallel": {
+            "dp": 2,
+            "tp": 4,
+            "pp": 2,
+            "sp": 1,
+            "ep": 1,
+            "zero_stage": 3,
+            "mp": true,
+            "micro_batch_size": 1,
+            "grad_accum": 2,
+            "seq_len": 1024,
+            "moe_frac": 0.0
+          },
+          "gradient_tensor_bytes_per_rank": 34460352.0,
+          "ring_factor": 0.5,
+          "world_size": 16,
+          "components_bytes": {
+            "gradient_allreduce_bytes": 0.0,
+            "gradient_reduce_scatter_bytes": 17230176.0,
+            "param_all_gather_bytes": 0.0,
+            "param_all_gather_forward_bytes": 17230176.0,
+            "param_all_gather_backward_bytes": 17230176.0,
+            "tp_allreduce_bytes": 226492416.0,
+            "pp_boundary_bytes": 3145728.0,
+            "ep_all_to_all_bytes": 0.0
+          },
+          "components_gb": {
+            "gradient_allreduce_bytes": 0.0,
+            "gradient_reduce_scatter_bytes": 0.017230176,
+            "param_all_gather_bytes": 0.0,
+            "param_all_gather_forward_bytes": 0.017230176,
+            "param_all_gather_backward_bytes": 0.017230176,
+            "tp_allreduce_bytes": 0.226492416,
+            "pp_boundary_bytes": 0.003145728,
+            "ep_all_to_all_bytes": 0.0
+          },
+          "per_rank_total_bytes": 281328672.0,
+          "per_rank_total_gb": 0.281328672,
+          "cluster_total_bytes": 4501258752.0,
+          "cluster_total_gb": 4.501258752,
+          "formulas": [
+            "DDP: allreduce_rank = 2*S*(N-1)/N; S = local gradient bytes",
+            "ZeRO-1/2: reduce_scatter + all_gather = S*(N-1)/N + S*(N-1)/N (same total as DDP)",
+            "ZeRO-3/FSDP: all_gather_forward + all_gather_backward + reduce_scatter = 3*S*(N-1)/N",
+            "TP: 4 allreduce/layer/microbatch (2 fwd + 2 bwd), each ring allreduce = 2*X*(tp-1)/tp",
+            "PP: 2 boundary transfers/microbatch * (pp-1)/pp * grad_accum",
+            "EP: dispatch+combine all-to-all on MoE layers (teaching approximation)"
+          ],
+          "assumptions": "通信量按每优化器步、单 rank、环形集合通信粗估；未计 overlap、拓扑、协议头与重计算额外前向。"
+        }
+      }
+    ],
+    "ddp_grad_max_diff": 1.4901161193847656e-08,
+    "ddp_demo": {
+      "n_procs": 2,
+      "world_size": 2,
+      "backend": "gloo",
+      "global_batch_size": 12,
+      "shard_size_per_rank": 6,
+      "input_dim": 4,
+      "hidden_dim": 12,
+      "output_dim": 3,
+      "lr": 0.1,
+      "single_loss": 1.1263033151626587,
+      "ddp_local_loss_rank0": 1.1748714447021484,
+      "single_grad_norm": 0.30384361743927,
+      "ddp_grad_norm": 0.30384361743927,
+      "ddp_grad_max_diff": 1.4901161193847656e-08,
+      "ddp_update_max_diff": 2.9802322387695312e-08,
+      "rank_param_max_diff": 0.0,
+      "tolerance": 1e-06,
+      "passed": true,
+      "runtime_sec": 3.572860965000473,
+      "note": "CPU Gloo 极小 MLP 一步 SGD；仅验证 DDP 梯度求平均与更新一致性，不代表多机/GPU 性能。"
+    },
+    "boundary_note": "显存与通信为教学计算器口径（忽略 allocator 碎片、CUDA context、通信 buffer 与 overlap）；CPU Gloo 仅验证 DDP 梯度平均与一步更新一致性，不是多机 TP/PP、GPU 带宽或吞吐测试。"
+  },
+  "assertions": [
+    {
+      "name": "memory_breakdown_sums_to_total_for_all_strategies",
+      "passed": true,
+      "detail": {
+        "ddp_dp8": 2.9636,
+        "zero1_dp8": 1.5162,
+        "zero2_dp8": 1.275,
+        "zero3_dp8": 1.0568,
+        "tp4_pp2_dp2": 0.466,
+        "tp4_zero3_pp2": 0.3339
+      }
+    },
+    {
+      "name": "ddp_traffic_matches_ring_allreduce_closed_form",
+      "passed": true,
+      "detail": "reported=482444928.0, expected=482444928.0, S=275682816.0, N=8"
+    },
+    {
+      "name": "zero3_reduces_memory_and_increases_traffic_vs_ddp",
+      "passed": true,
+      "detail": "ddp_mem=2.964GB, zero3_mem=1.057GB, ddp_tr=0.4824GB, zero3_tr=0.7237GB"
+    },
+    {
+      "name": "zero_stages_partition_optimizer_then_grad_then_param",
+      "passed": true,
+      "detail": "optimizer stage1<stage0; grad stage2<stage1; weight stage3<stage2"
+    },
+    {
+      "name": "tp_pp_combination_reduces_static_memory_vs_pure_ddp",
+      "passed": true,
+      "detail": "ddp_static=2.205GB, tp4_pp2_static=0.276GB"
+    },
+    {
+      "name": "ddp_cpu_gloo_grad_and_update_match_single_process",
+      "passed": true,
+      "detail": "grad_diff=1.490e-08, update_diff=2.980e-08, rank_diff=0.000e+00, tol=1e-06"
+    },
+    {
+      "name": "strategy_table_covers_zero_stages_and_tp_pp",
+      "passed": true,
+      "detail": "strategies=['ddp_dp8', 'zero1_dp8', 'zero2_dp8', 'zero3_dp8', 'tp4_pp2_dp2', 'tp4_zero3_pp2']"
+    }
+  ],
+  "figures": [
+    "plots/v02_ch06_distributed.svg"
+  ],
+  "runtime_sec": 4.066980540000259,
+  "timings_sec": {
+    "ddp_demo": 3.5733952939999654
+  }
+}

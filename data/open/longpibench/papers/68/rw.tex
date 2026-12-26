@@ -1,0 +1,29 @@
+
+\section{Related Work}
+
+\subsection{LLM-Based Dialogue Systems for Healthcare and Eldercare}
+
+Recent advances in large language models (LLMs) have spurred a wave of research into their applications for healthcare and eldercare settings. Early conversational agents, such as ELIZA \cite{weizenbaum1966eliza}, demonstrated the feasibility of text-based interactions for emotional support, but lacked contextual understanding and adaptability. More recent systems leverage transformer architectures \cite{vaswani2017attention} to enable sophisticated natural language understanding and generation capabilities. Studies have explored LLM-driven chatbots for mental health support \cite{miner2016smart, fitzpatrick2017delivering}, cognitive stimulation \cite{de2022conversational}, and patient engagement \cite{xu2023chatgpt}. These works report improvements in user satisfaction and engagement compared to rule-based systems. However, much of the literature focuses on short-term interactions or specific task-oriented dialogues, with limited attention to long-term companionship or the unique needs of elderly users.
+
+In eldercare contexts, dialogue agents have been employed to reduce loneliness, promote mental well-being, and assist with daily activities \cite{pino2020social, tanaka2021empathy}. While these systems show promise in improving quality of life, challenges remain in scaling empathy, maintaining safety, and ensuring sustained engagement over extended periods. Our work builds on these foundations by targeting long-term emotional support for elderly users using LLMs, addressing gaps in evaluating emotional bonding and ethical risks.
+
+\subsection{Empathy and Emotional Bonding in Conversational AI}
+
+Empathy is a critical component of effective human-computer interaction, especially in sensitive domains such as healthcare and eldercare. Several studies have investigated methods for endowing conversational agents with empathetic capabilities \cite{zhou2020design, rashkin2019towards}. Approaches include sentiment-aware response generation \cite{lin2019moel}, emotion detection modules \cite{kumar2022building}, and persona-based modeling \cite{zhang2018personalizing}. The EmpatheticDialogues dataset \cite{rashkin2019towards} enabled training models to recognize and respond appropriately to users' emotional states. Despite these advancements, reliably fostering genuine emotional bonding remains an open challenge.
+
+Longitudinal studies on emotional attachment to AI companions are scarce. Existing work has largely focused on short-term metrics such as perceived empathy or immediate user satisfaction \cite{fitzpatrick2017delivering}. Research in social robotics indicates that sustained interaction can lead to affective bonds \cite{kidd2006robots}, but similar effects in text-based LLM systems are underexplored. Our contribution includes a benchmark specifically designed to assess long-term emotional support and bonding in elderly care scenarios, advancing evaluation methodologies beyond single-session measures.
+
+\subsection{Safety, Over-Dependence, and Ethical Considerations}
+
+Deploying AI companions in healthcare environments raises important questions about safety, user autonomy, and ethical design. Prior work highlights concerns around misinformation, privacy breaches, inappropriate content generation, and exacerbation of psychological vulnerabilities \cite{bickmore2005ethical, floridi2019ai}. In eldercare contexts, the risk of over-dependence on AI companions has been identified as a significant issue; excessive reliance may undermine human relationships or lead to neglect of clinical care needs \cite{sorell2020ethics}. Existing guidelines emphasize transparency, explainability, data protection, and oversight by human caregivers \cite{fiske2020ethics}.
+
+Recent research has proposed safety mechanisms for LLM-based agents such as adversarial testing \cite{liang2022holistic}, toxicity filtering \cite{gehman2020realtoxicityprompts}, and adaptive control strategies \cite{xu2023chatgpt}. However, there is limited consensus on standardized protocols for mitigating over-dependence or ensuring ethical operation in long-term deployments with vulnerable populations. Our work addresses this gap by proposing design guidelines informed by empirical findings from elderly user studies.
+
+\subsection{Evaluation Benchmarks for Emotional Support Systems}
+
+Benchmarking emotional support capabilities of conversational agents is essential for rigorous assessment and comparison across systems. Traditional metrics—such as BLEU or ROUGE—focus on linguistic quality but fail to capture affective dimensions relevant to companionship \cite{liu2016not}. Recent efforts have introduced specialized benchmarks incorporating empathy scores, engagement ratings, and psychological well-being outcomes \cite{huang2020challenges}. Datasets like EmpatheticDialogues \cite{rashkin2019towards} and EmotionLines \cite{chen2018emotionlines} provide annotated conversations for training and evaluation purposes.
+
+Nevertheless, benchmarks tailored to long-term emotional support in eldercare remain underdeveloped. Most available resources address short interactions or generic emotional responses without considering chronic loneliness or cognitive decline prevalent among older adults. Our study contributes a novel benchmark designed specifically for assessing sustained emotional support effectiveness in LLM-powered companions for elderly care.
+
+
+

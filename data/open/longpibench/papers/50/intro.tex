@@ -1,0 +1,22 @@
+
+\section{Introduction}
+
+Hypothesis testing forms the backbone of empirical scientific inquiry, providing a rigorous framework for assessing the validity of claims across disciplines such as medicine, economics, and engineering. In recent decades, Bayesian methods have gained prominence for their flexibility in modeling uncertainty and incorporating prior knowledge \cite{gelman2013bayesian}. However, the application of Bayesian hypothesis testing in practice is often constrained by subjective choices in prior specification, test design, and result interpretation. These steps are typically guided by domain expertise and heuristics, which introduces the risk of human bias and limits reproducibility \cite{goodman2016statistical}. As research questions grow in complexity and data volumes increase, there is a pressing need for tools that can automate and standardize key aspects of statistical reasoning without sacrificing interpretability.
+
+Recent advances in artificial intelligence (AI), particularly large language models (LLMs), have demonstrated remarkable capabilities in understanding natural language, synthesizing information, and performing complex reasoning tasks \cite{brown2020language}. LLMs are increasingly being explored for their potential to assist scientists in experimental design, literature review, and data analysis \cite{biswal2023evaluating}. Despite these advances, there remains a significant gap in leveraging AI to systematically augment hypothesis testing workflows—especially within Bayesian frameworks—by guiding crucial decisions such as prior selection, test construction, and interpretation. Existing approaches to automated statistical analysis often rely on rule-based systems or black-box optimization techniques that lack transparency and fail to address the nuanced interplay between domain knowledge and statistical rigor.
+
+Moreover, while automation promises efficiency and scalability, it raises concerns regarding explainability and trustworthiness. Scientists must be able to scrutinize the reasoning behind automated choices to ensure that conclusions drawn from data are robust and credible. There is a growing consensus that AI-driven scientific tools should not only perform well empirically but also provide clear explanations of their decision-making processes \cite{doshi2017towards}. This need for explainable AI in scientific workflows is particularly acute in hypothesis testing, where subtle choices can have outsized effects on outcomes.
+
+To address these challenges, we propose \textbf{AI-Augmented Hypothesis Testing with Bayesian Simulation Guidance}, a novel framework that harnesses the capabilities of LLMs to assist researchers throughout the lifecycle of Bayesian experiments. Our approach integrates LLMs into three critical stages: (1) guiding the selection of priors based on context-sensitive prompts; (2) automating test design with simulation-based recommendations; and (3) interpreting results with transparent rationale. By doing so, we aim to reduce human bias in experimental setup, enhance statistical power through principled design choices, and foster reproducibility via standardized procedures. Central to our framework is an open benchmark for evaluating hypothesis-testing automation systems, alongside an explainability layer that surfaces the model's reasoning at each step.
+
+Our contributions can be summarized as follows:
+\begin{itemize}
+    \item We introduce an AI-assisted Bayesian hypothesis testing pipeline where LLMs guide prior selection, experiment design, and result interpretation.
+    \item We develop an open benchmark dataset for hypothesis-testing automation, enabling systematic evaluation and comparison of different approaches.
+    \item We propose an explainability layer that elucidates the reasoning behind AI-generated recommendations at every stage of the workflow.
+    \item We empirically demonstrate that AI guidance can reduce human-induced bias in experimental setup and improve statistical power across diverse scenarios.
+    \item We provide extensive qualitative analyses illustrating how LLM-driven automation enhances transparency and reproducibility in scientific inference.
+\end{itemize}
+
+By bridging advances in AI with foundational principles of statistical science, our work aims to set a new standard for automated hypothesis testing—one that is both powerful and interpretable. We believe this integration has broad implications for accelerating discovery while maintaining the integrity of scientific reasoning.
+

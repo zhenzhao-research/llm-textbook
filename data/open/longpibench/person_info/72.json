@@ -1,0 +1,47 @@
+{
+    "name": "Priya Ramesh",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "Infosys Ltd.",
+            "job_duties": "Collaborated with a team of developers to design and implement new features for an internal employee portal using ReactJS and Node.js. Assisted in optimizing backend APIs, resulting in a 20% reduction in data retrieval times. Participated in daily stand-up meetings and contributed ideas to improve workflow efficiency. Developed unit and integration tests for critical modules to enhance software reliability. Documented project milestones and provided detailed reports to senior engineers on the progress of assigned tasks."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Machine Learning Intern",
+            "organization": "Tata Consultancy Services",
+            "job_duties": "Built and evaluated machine learning models for customer churn prediction using Python and scikit-learn. Cleaned and preprocessed large datasets to improve model accuracy and robustness. Worked closely with data scientists to analyze feature importance and present findings to stakeholders. Implemented data visualization dashboards using Tableau to aid business decision-making. Authored comprehensive documentation for the entire ML pipeline, ensuring future maintainability and knowledge transfer."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Tech. in Computer Science and Engineering",
+            "institution": "Indian Institute of Technology Bombay",
+            "main_courses": [
+                "Data Structures and Algorithms",
+                "Database Management Systems",
+                "Operating Systems",
+                "Machine Learning",
+                "Computer Networks"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Python",
+        "Java",
+        "ReactJS",
+        "Node.js",
+        "Machine Learning",
+        "Data Analysis",
+        "SQL",
+        "Git",
+        "Team Collaboration",
+        "Problem Solving"
+    ]
+}

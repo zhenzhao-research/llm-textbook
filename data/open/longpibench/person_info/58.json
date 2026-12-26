@@ -1,0 +1,51 @@
+{
+    "name": "Yuki Nakamura",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Research Intern, Condensed Matter Physics",
+            "organization": "RIKEN",
+            "job_duties": "Assisted in experimental setup for quantum material analysis using cryogenic equipment. Collected and processed data from magnetoresistance measurements under the supervision of senior researchers. Developed Python scripts to automate data visualization and preliminary analysis. Participated in weekly group meetings, presenting findings and discussing methodological improvements. Contributed to lab maintenance and safety protocol documentation."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Summer Intern, Computational Physics",
+            "organization": "The University of Tokyo, Department of Physics",
+            "job_duties": "Implemented Monte Carlo simulations to model electron behavior in lattice structures. Collaborated with graduate students to optimize simulation parameters for improved accuracy. Prepared detailed reports summarizing simulation outcomes and potential research directions. Learned advanced computational techniques including parallel computing and cluster resource management. Presented final results in a departmental seminar, receiving feedback from faculty members."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Intern, Experimental Particle Physics",
+            "organization": "KEK (High Energy Accelerator Research Organization)",
+            "job_duties": "Supported data acquisition during beam tests for a neutrino detection experiment. Assisted in calibrating sensors and troubleshooting electronic components within the detector system. Documented experimental procedures and contributed to maintaining accurate logs for reproducibility. Engaged in literature review sessions to understand current challenges in particle detection technologies. Communicated regularly with team members to ensure smooth progress of experimental runs."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Physics",
+            "institution": "Tohoku University",
+            "main_courses": [
+                "Quantum Mechanics",
+                "Statistical Physics",
+                "Solid State Physics",
+                "Computational Physics",
+                "Experimental Methods in Physics"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Python programming",
+        "Data analysis",
+        "Monte Carlo simulation",
+        "Experimental setup",
+        "Scientific communication",
+        "Team collaboration",
+        "Lab safety protocols"
+    ]
+}

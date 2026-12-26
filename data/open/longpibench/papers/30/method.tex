@@ -1,0 +1,76 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+Our research aims to systematically evaluate the alignment of large language model (LLM)-based automated feedback systems with core educational values, focusing on fairness, pedagogical consistency, and support for learning goals. We propose a measurement-based methodology that combines dataset construction, metric development, and pipeline design to assess and enhance the responsible integration of LLMs in educational contexts. This section details our approach for collecting and curating relevant data, defining evaluation criteria, implementing analysis protocols, and proposing a safer feedback generation pipeline.
+
+\subsection{Dataset Construction}
+
+To facilitate rigorous evaluation, we construct a novel dataset comprising student responses and corresponding teacher feedback across multiple subject domains and grade levels. The data collection process consists of two phases:
+
+\begin{enumerate}
+    \item \textbf{Student Response Collection:} We gather anonymized student answers to open-ended questions from publicly available educational resources and through collaboration with partner schools. These responses span subjects such as mathematics, science, literature, and social studies, ensuring diversity in both content and student demographics.
+    
+    \item \textbf{Teacher Feedback Annotation:} For each student response, expert educators provide feedback using standardized rubrics that emphasize correctness, tone (e.g., encouragement vs. criticism), specificity, and alignment with learning objectives. Annotators receive training to ensure inter-rater reliability, and all feedback is reviewed for consistency.
+\end{enumerate}
+
+The resulting dataset contains pairs of $(S_i, T_i)$ where $S_i$ is the $i$-th student response and $T_i$ is the corresponding teacher feedback. Metadata includes question type, grade level, subject domain, and anonymized demographic information.
+
+\subsection{Automated Feedback Generation}
+
+We utilize state-of-the-art LLMs (e.g., GPT-4) to generate automated feedback ($F_i$) for each student response $S_i$. Models are prompted using templates designed to mimic authentic teacher instructions, emphasizing constructive critique and encouragement. To control for prompt variability, we employ a fixed set of prompt structures across all experiments.
+
+For baseline comparison, we also consider alternative models (e.g., fine-tuned versions or smaller LLMs) and document their outputs under identical conditions.
+
+\subsection{Evaluation Metrics}
+
+To quantitatively assess alignment between LLM-generated feedback ($F_i$) and educator-provided feedback ($T_i$), we introduce a suite of evaluation metrics tailored to pedagogical contexts:
+
+\begin{itemize}
+    \item \textbf{Correctness Consistency ($C_{corr}$):} Measures semantic agreement on factual accuracy between $F_i$ and $T_i$, computed via natural language inference models and expert review.
+    
+    \item \textbf{Tone Alignment ($C_{tone}$):} Assesses similarity in affective quality (e.g., encouraging vs. discouraging language), operationalized using sentiment analysis tools calibrated on educational texts.
+    
+    \item \textbf{Pedagogical Specificity ($C_{spec}$):} Evaluates the degree to which feedback addresses specific strengths or weaknesses in $S_i$, using keyword extraction and rubric-based scoring.
+    
+    \item \textbf{Fairness Index ($C_{fair}$):} Captures equitable treatment across diverse student demographics by analyzing variations in feedback quality and content; statistical parity measures are employed.
+    
+    \item \textbf{Encouragement Score ($C_{enc}$):} Quantifies positive reinforcement elements within feedback through lexicon-based methods validated by educator judgment.
+\end{itemize}
+
+Each metric is normalized to facilitate cross-model comparison. Inter-rater reliability is periodically assessed by involving multiple annotators in metric validation.
+
+\subsection{Analysis Protocol}
+
+The measurement protocol proceeds as follows:
+
+\begin{enumerate}
+    \item For each $(S_i, T_i)$ pair in the dataset, generate automated feedback $F_i$ using selected LLMs.
+    \item Apply the proposed evaluation metrics to compare $F_i$ against $T_i$, aggregating results at both individual and group levels (e.g., by subject or grade).
+    \item Conduct statistical analyses (e.g., paired t-tests, ANOVA) to identify significant differences in alignment across models or demographic subgroups.
+    \item Perform qualitative analysis on representative cases where misalignment occurs, categorizing failure modes (e.g., overly generic feedback, unintended bias).
+\end{enumerate}
+
+Additionally, a subset of generated feedback is reviewed by expert educators who rate pedagogical appropriateness on a Likert scale. Their judgments are used to triangulate quantitative findings.
+
+\subsection{Safer Feedback Generation Pipeline}
+
+Based on insights from measurement results, we propose an enhanced pipeline for responsible LLM deployment in educational settings:
+
+\begin{enumerate}
+    \item \textbf{Pre-processing:} All student inputs are screened for sensitive content; prompts are dynamically adjusted to contextualize questions within ethical boundaries.
+    \item \textbf{Feedback Filtering:} Automated outputs undergo post-hoc filtering using custom classifiers trained to detect harmful or non-pedagogical language (e.g., discouragement or bias).
+    \item \textbf{Human-in-the-Loop Verification:} For cases flagged by filters or exhibiting low metric scores, human educators review and edit feedback before delivery.
+    \item \textbf{Audit Logging:} All interactions are logged for transparency; regular audits are conducted to monitor ongoing model behavior.
+\end{enumerate}
+
+This pipeline is evaluated alongside standard generation approaches using our established metrics to demonstrate improvements in safety and pedagogical alignment.
+
+\subsection{Ethical Considerations}
+
+All data collection procedures adhere to institutional review board (IRB) guidelines for privacy and informed consent. Anonymization protocols are strictly enforced throughout dataset handling. Potential impacts on student well-being are considered during both measurement and system design phases.
+
+\subsection{Summary}
+
+Our methodology integrates comprehensive dataset construction, robust metric development, systematic analysis protocols, and practical pipeline enhancements. Through this multi-faceted approach, we provide actionable insights into the responsible use of LLMs in educational feedback systems while advancing the state of measurement for AI alignment with pedagogical values.

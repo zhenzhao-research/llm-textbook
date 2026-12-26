@@ -1,0 +1,68 @@
+{
+    "name": "Liang Wei",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Research Intern",
+            "organization": "Institute of High Energy Physics, Chinese Academy of Sciences",
+            "job_duties": "Assisted in the calibration of particle detectors for a large-scale neutrino experiment. Developed Python scripts to automate data preprocessing and analysis workflows. Collaborated with senior researchers to optimize algorithms for event selection and background reduction. Presented interim findings at weekly group meetings and contributed to technical documentation. Conducted literature reviews on advanced detector technologies and summarized key insights for the team."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Summer Intern",
+            "organization": "Shanghai Synchrotron Radiation Facility",
+            "job_duties": "Supported beamline scientists in conducting experiments on condensed matter physics using synchrotron radiation. Analyzed experimental data with MATLAB and produced visualizations for research reports. Participated in troubleshooting sessions for instrumentation issues and proposed solutions that improved measurement accuracy. Assisted in drafting safety protocols for laboratory operations involving high-intensity beams. Coordinated logistics for sample preparation and scheduling between multiple research groups."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2024,
+            "degree": "M.Sc. in Physics",
+            "institution": "Tsinghua University",
+            "main_courses": [
+                "Quantum Field Theory",
+                "Advanced Statistical Mechanics",
+                "Experimental Particle Physics",
+                "Solid State Physics",
+                "Computational Physics"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Physics",
+            "institution": "Fudan University",
+            "main_courses": [
+                "Classical Mechanics",
+                "Electromagnetism",
+                "Thermodynamics",
+                "Modern Physics",
+                "Mathematical Methods for Physicists"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Automated Calibration Techniques for Liquid Scintillator Neutrino Detectors",
+            "venue": "Chinese Journal of Physics"
+        },
+        {
+            "year": 2022,
+            "paper_title": "Data Analysis Pipeline for Synchrotron-Based Condensed Matter Experiments",
+            "venue": "Proceedings of the Asia-Pacific Physics Conference"
+        }
+    ],
+    "skills": [
+        "Python programming",
+        "MATLAB data analysis",
+        "Experimental design",
+        "Scientific writing",
+        "Team collaboration",
+        "Particle detector calibration",
+        "Statistical modeling"
+    ]
+}

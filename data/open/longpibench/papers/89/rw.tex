@@ -1,0 +1,31 @@
+
+\section{Related Work}
+
+Recent advances in large language models (LLMs) have spurred significant interest in both understanding their vulnerabilities and developing robust defense mechanisms. Our work is closely related to research on model extraction attacks, defenses for API-accessible models, and techniques for profiling and auditing model usage. We organize the discussion into three main areas: model extraction attacks, detection and mitigation of malicious queries, and behavioral profiling of LLM interactions.
+
+\subsection{Model Extraction Attacks on Machine Learning APIs}
+
+Model extraction attacks aim to reconstruct or approximate a target model by interacting with it via black-box queries. Early work by Tramèr et al.~\cite{tramer2016stealing} demonstrated the feasibility of extracting decision tree and logistic regression models deployed as prediction APIs, highlighting the risks posed by unrestricted access. Subsequent studies extended these attacks to deep neural networks~\cite{orekondy2019knockoff,papernot2017practical}, showing that adversaries can replicate complex architectures with surprisingly few queries. More recently, Carlini et al.~\cite{carlini2023extracting} investigated the extraction of large language models using adaptive querying strategies, revealing that even partial reconstructions can pose serious threats to intellectual property and privacy.
+
+In the context of LLMs, recent works such as \cite{krishna2023thieves} and \cite{jagielski2023measuring} systematically evaluate extraction strategies ranging from random sampling to gradient-based optimization over prompt spaces. These approaches emphasize the unique challenges posed by the vast output space and contextual dependencies of LLMs. Our benchmark builds upon these foundations by providing a comprehensive evaluation of contemporary extraction methods tailored to state-of-the-art language models.
+
+\subsection{Detection and Mitigation of Malicious Queries}
+
+As model extraction becomes increasingly practical, there is a growing need for effective detection and prevention mechanisms at the API level. Several studies have explored query-based defenses that monitor usage patterns to identify suspicious behavior. For instance, Juuti et al.~\cite{juuti2019prada} propose PRADA, a system that analyzes statistical properties of query distributions to detect extraction attempts against classification models. Similarly, Chen et al.~\cite{chen2020detecting} investigate the use of anomaly detection algorithms on input-output pairs to flag adversarial probing.
+
+For generative models like LLMs, the problem is compounded by high variability in user queries and responses. Some recent works~\cite{wallace2020universal,zhu2022prompt} explore defensive measures such as limiting response diversity or rate-limiting atypical query patterns, but these often trade off utility for security. Our work extends this line by introducing entropy profiling and query fingerprinting techniques specifically designed for LLM APIs, aiming to balance detection efficacy with minimal impact on legitimate users.
+
+\subsection{Behavioral Profiling and Auditing for LLM APIs}
+
+Understanding normal versus anomalous usage patterns is crucial for both detecting attacks and ensuring responsible deployment of LLM services. Prior research has leveraged statistical profiling~\cite{sokol2020fighting} and provenance tracking~\cite{shokri2017membership} to audit interactions with machine learning systems. In the context of text generation APIs, some studies~\cite{xu2021detecting} propose clustering query-response pairs to identify outlier behaviors indicative of extraction or misuse.
+
+Entropy-based analysis has also been applied in related domains such as adversarial example detection~\cite{liang2018detecting}, where low-entropy inputs are often correlated with attack attempts. Our approach adapts entropy profiling to characterize LLM query streams, enabling fine-grained discrimination between benign exploration and systematic extraction efforts. Additionally, we contribute an auditing tool that synthesizes multiple behavioral indicators to support forensic investigation of suspicious API traffic.
+
+\subsection{Benchmarking Model Security and Defensive Tooling}
+
+A growing body of literature emphasizes the importance of standardized benchmarks for evaluating both attack strategies and defense mechanisms in machine learning security~\cite{biggio2018wild}. Recent frameworks such as Adversarial Robustness Toolbox~\cite{nicolae2018adversarial} provide modular environments for testing adversarial attacks on vision models; however, analogous resources for LLMs remain scarce. Some initial efforts~\cite{xu2023llmguard} propose metrics for robustness against prompt injection or output manipulation but do not comprehensively address model extraction scenarios.
+
+Our contribution fills this gap by presenting a benchmark suite tailored to LLM extraction attacks, accompanied by open-source tooling for defensive auditing. By situating our work within this broader context, we aim to facilitate reproducible research and foster collaborative development of secure AI services.
+
+
+

@@ -1,0 +1,60 @@
+{
+    "name": "Liang Wenhao",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Financial Analyst",
+            "organization": "Shanghai Golden Bridge Securities",
+            "job_duties": "Conducted in-depth financial analysis of listed companies to support investment decision-making. Prepared regular market research reports for senior management and clients, focusing on equity and bond markets. Developed financial models to forecast earnings and evaluate risks for client portfolios. Collaborated with sales and trading teams to provide insights into market trends and investment opportunities. Led the automation of data collection processes, improving reporting efficiency by 20%. Coordinated quarterly presentations for institutional clients, summarizing macroeconomic trends and portfolio performance."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Investment Banking Intern",
+            "organization": "CITIC Securities",
+            "job_duties": "Assisted in preparing pitch books and transaction documents for IPO projects. Conducted industry research and competitive benchmarking for potential clients in the fintech sector. Supported due diligence efforts by analyzing company financial statements and business models. Participated in client meetings, taking minutes and following up on key action items. Built preliminary valuation models under supervision, including DCF and comparable company analysis. Collaborated with other interns to organize internal training sessions on Excel financial modeling."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Risk Management Intern",
+            "organization": "Bank of China, Shanghai Branch",
+            "job_duties": "Monitored daily credit risk exposure for corporate lending portfolios using internal systems. Assisted in drafting risk assessment reports for new loan applications, focusing on SMEs. Reviewed policy compliance of lending procedures and flagged inconsistencies for senior review. Compiled quarterly summaries of non-performing loans, highlighting key trends and causes. Supported the implementation of a digital dashboard for real-time risk monitoring. Communicated regularly with front-office teams to clarify documentation requirements."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2020,
+            "position": "Finance Intern",
+            "organization": "Ping An Insurance (Group) Company of China, Ltd.",
+            "job_duties": "Processed daily transactions related to insurance claims and premium payments. Assisted the finance team in monthly reconciliation of accounts using SAP software. Helped prepare budget forecasts based on historical data for various departments. Organized workshops for staff about changes in regulatory policies affecting finance operations. Collected customer feedback on insurance products and prepared summary reports for management review. Contributed to a project aimed at streamlining expense approval workflows."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2018,
+            "end_year": 2022,
+            "degree": "B.Sc. in Finance",
+            "institution": "Fudan University",
+            "main_courses": [
+                "Corporate Finance",
+                "Investment Analysis",
+                "Financial Markets",
+                "Risk Management",
+                "Econometrics",
+                "Accounting Principles"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Financial Modeling",
+        "Equity Research",
+        "Risk Assessment",
+        "Data Analysis (Excel, Python)",
+        "Report Writing",
+        "Team Collaboration",
+        "Presentation Skills",
+        "Industry Research"
+    ]
+}

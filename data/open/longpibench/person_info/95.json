@@ -1,0 +1,36 @@
+{
+    "name": "Aarav Sharma",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Research Intern - Molecular Biology",
+            "organization": "Institute of Genomics and Integrative Biology",
+            "job_duties": "Assisted senior researchers in conducting experiments related to gene expression analysis using PCR techniques. Prepared biological samples and maintained accurate laboratory records to ensure data integrity. Analyzed results with bioinformatics tools and contributed to weekly team meetings by presenting findings. Supported the development of a novel protocol for DNA extraction from plant tissues, which improved yield and purity. Collaborated with cross-functional teams to troubleshoot experimental challenges and optimize lab workflows."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2020,
+            "end_year": 2023,
+            "degree": "B.Sc. in Biology",
+            "institution": "University of Delhi",
+            "main_courses": [
+                "Molecular Biology",
+                "Genetics",
+                "Cell Biology",
+                "Biochemistry",
+                "Microbiology"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "PCR and Gel Electrophoresis",
+        "DNA Extraction Techniques",
+        "Bioinformatics Analysis",
+        "Laboratory Record Keeping",
+        "Team Collaboration",
+        "Scientific Communication"
+    ]
+}

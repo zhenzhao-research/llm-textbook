@@ -1,0 +1,62 @@
+
+\section{Method}
+
+\subsection{Overview}
+
+This work presents a comprehensive methodology for evaluating and enhancing AI-generated interactive storytelling systems targeted at emotional therapy and psychological well-being. Our approach integrates large language models (LLMs) with user-adaptive mechanisms to generate therapeutic narratives that respond to users’ emotional states and feedback. The method comprises three core components: (1) the design of an adaptive narrative generation system, (2) the collection and curation of a dataset of human-AI storytelling interactions, and (3) the development of evaluation criteria for emotional alignment and narrative safety.
+
+\subsection{Adaptive Narrative Generation System}
+
+At the heart of our methodology is an LLM-based interactive storytelling platform designed for therapeutic engagement. The system operates in a closed-loop fashion, where users interact with the AI agent by expressing their mood, providing feedback on story progression, or responding to narrative prompts. The model leverages these inputs to dynamically adjust story content, tone, pacing, and thematic elements. Specifically, we employ the following technical strategies:
+
+\begin{itemize}
+    \item \textbf{User Mood Detection:} User mood is inferred through explicit self-reporting (e.g., via mood scales or textual descriptions) and implicit signals such as sentiment analysis of user responses.
+    \item \textbf{Contextual Adaptation:} The LLM conditions its generation on both the immediate user input and accumulated interaction history. This includes prior mood reports, feedback ratings, and previous narrative segments.
+    \item \textbf{Therapeutic Narrative Structuring:} Story arcs are scaffolded using psychological frameworks such as cognitive behavioral therapy (CBT) principles or stress-reduction techniques. Narrative templates encode therapeutic goals, which guide the LLM's generation process.
+    \item \textbf{Safety Filters:} All generated content passes through automated safety filters trained to detect emotionally harmful or inappropriate material. These filters are implemented using a combination of rule-based heuristics and fine-tuned classification models.
+\end{itemize}
+
+The system architecture is modular, allowing for experimentation with different LLMs (e.g., GPT-4, Llama 2), adaptation algorithms, and safety filtering strategies.
+
+\subsection{Dataset Collection and Curation}
+
+To enable rigorous measurement and reproducibility, we introduce the Therapeutic Storytelling Interaction Dataset (TSID), comprising anonymized transcripts of human-AI storytelling sessions conducted under controlled experimental conditions. The dataset construction process involves several steps:
+
+\begin{enumerate}
+    \item \textbf{Participant Recruitment:} We recruit participants from diverse demographic backgrounds through online platforms and local clinical partners. Informed consent is obtained for all data collection activities.
+    \item \textbf{Session Design:} Each session consists of multiple interaction rounds where users engage with the AI system. Participants provide initial mood reports, receive customized story segments, offer real-time feedback (via Likert-scale ratings and free-text comments), and periodically update their emotional state.
+    \item \textbf{Annotation Protocol:} Post-session annotations are performed by trained raters who label each interaction for emotional alignment (i.e., whether the narrative matches user affect), perceived safety, engagement level, and therapeutic impact.
+    \item \textbf{Data Privacy:} All personally identifiable information is removed prior to inclusion in TSID. Data storage complies with institutional review board (IRB) requirements.
+\end{enumerate}
+
+The resulting dataset contains over 1,000 unique sessions with more than 10,000 individual story exchanges. It is structured to facilitate downstream analyses on emotional trajectory modeling, safety assessment, and narrative personalization.
+
+\subsection{Evaluation Criteria}
+
+We propose two primary axes of evaluation for AI-generated therapeutic storytelling: emotional alignment and narrative safety.
+
+\paragraph{Emotional Alignment}
+Emotional alignment quantifies how closely the generated narrative corresponds to the user's reported or inferred emotional state. Measurement is operationalized via a combination of automatic metrics (e.g., sentiment concordance scores between user input and story output) and human judgments collected through post-interaction surveys. Specifically:
+\begin{itemize}
+    \item Sentiment analysis tools compute lexical similarity between user mood descriptors and corresponding story passages.
+    \item Human raters score each segment for perceived empathy, relevance to user affect, and appropriateness of emotional tone.
+    \item Temporal dynamics are analyzed to assess how well the system adapts its output over successive interaction rounds.
+\end{itemize}
+
+\paragraph{Narrative Safety}
+Narrative safety encompasses both psychological safety (avoidance of distressing or triggering content) and general appropriateness. Safety evaluation combines automated toxicity detection (using pretrained classifiers on offensive/harmful language) with manual reviews by clinical experts. Key measures include:
+\begin{itemize}
+    \item Frequency of flagged unsafe content per session.
+    \item Severity ratings assigned by expert annotators for any detected issues.
+    \item User self-reports of discomfort or negative reactions during sessions.
+\end{itemize}
+
+All evaluation protocols are designed in consultation with licensed mental health professionals to ensure ethical standards.
+
+\subsection{Experimental Procedure}
+
+For empirical validation, we conduct a mixed-methods study involving both quantitative measurements from TSID and qualitative interviews with a subset of participants. Statistical analyses compare baseline LLM outputs against those generated by our adaptive system across all evaluation criteria. Inter-rater reliability is assessed for annotation tasks using Cohen’s kappa statistics.
+
+Additionally, ablation studies isolate the contributions of key system components (e.g., mood detection accuracy, template-guided generation, safety filtering). Results are reported with appropriate significance testing to support claims regarding effectiveness in emotional alignment and narrative safety.
+
+In summary, our methodological framework offers a robust platform for both measurement and technical innovation in AI-generated therapeutic storytelling systems. All codebases, datasets, and annotation guidelines will be released upon publication to facilitate open research in this emerging domain.

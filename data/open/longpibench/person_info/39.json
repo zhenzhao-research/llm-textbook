@@ -1,0 +1,69 @@
+{
+    "name": "\u00c9lo\u00efse Dubois",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Analytical Chemist",
+            "organization": "Laboratoires Pierre Fabre",
+            "job_duties": "Conduct routine and specialized chemical analyses to ensure product quality and compliance with industry standards. Collaborate with cross-functional teams to resolve complex formulation issues. Maintain and calibrate analytical instruments, including HPLC and GC-MS, ensuring optimal performance. Document findings and prepare detailed technical reports for regulatory submissions. Train junior staff in laboratory protocols and safety procedures."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "position": "Research Associate - Organic Chemistry",
+            "organization": "Sanofi",
+            "job_duties": "Designed and synthesized novel organic compounds for pharmaceutical research projects. Optimized reaction conditions to improve yield and purity of target molecules. Coordinated with project managers to meet tight development timelines. Presented experimental results at weekly team meetings and contributed to strategy discussions. Ensured compliance with safety regulations and maintained meticulous laboratory records."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Intern - Chemical Analysis",
+            "organization": "Institut Pasteur",
+            "job_duties": "Assisted in the preparation of samples for chromatographic analysis under supervision. Performed titrations and spectroscopic measurements for ongoing research studies. Supported senior chemists in data interpretation and reporting. Participated in group seminars on recent advances in analytical chemistry techniques. Adhered strictly to laboratory safety guidelines during all tasks."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2020,
+            "position": "Intern - Formulation Development",
+            "organization": "L'Or\u00e9al Research & Innovation",
+            "job_duties": "Contributed to the development of new cosmetic formulations by conducting stability tests. Assisted in scaling up promising prototypes from bench to pilot production. Monitored physical and chemical properties of samples over time using standardized protocols. Documented experimental procedures and summarized findings for team reviews. Engaged in regular feedback sessions with supervisors to improve lab techniques."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2019,
+            "position": "Intern - Quality Control",
+            "organization": "Arkema",
+            "job_duties": "Supported the quality control team in testing raw materials and finished products for chemical integrity. Utilized wet chemistry methods and instrumental analysis for quality assessment. Helped maintain laboratory inventory by tracking reagents and supplies usage. Prepared daily reports summarizing test results for senior chemists. Participated in departmental meetings to discuss process improvements."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2017,
+            "end_year": 2020,
+            "degree": "Licence en Chimie (B.Sc. in Chemistry)",
+            "institution": "Universit\u00e9 Paris-Saclay",
+            "main_courses": [
+                "Organic Chemistry",
+                "Analytical Chemistry",
+                "Physical Chemistry",
+                "Inorganic Chemistry",
+                "Spectroscopy",
+                "Chemical Engineering Principles"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Chromatography (HPLC, GC-MS)",
+        "Organic synthesis",
+        "Spectroscopic analysis (NMR, IR, UV-Vis)",
+        "Formulation development",
+        "Quality control testing",
+        "Laboratory safety management",
+        "Technical report writing",
+        "Data interpretation",
+        "Team collaboration",
+        "French (native), English (fluent)"
+    ]
+}

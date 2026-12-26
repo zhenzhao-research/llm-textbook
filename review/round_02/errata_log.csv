@@ -1,0 +1,6 @@
+errata_id,edition,location,original,correction,reported_by,reported_at,status,fixed_in
+E34,v2.3-B58,docs/volumes/v01/ch04.md §Lab 规格,llmbook/model/position.py / SinusoidalPositionalEncoding 等不存在,改为 llmbook/nn/rope.py 的 apply_rope、sinusoidal_encoding 与真实 Lab 函数,review/round_01 TB-5-001,2026-12-26,verified,v2.3-B58
+E35,v2.3-B58,docs/volumes/v01/ch04.md；v02/ch08.md 图路径,plots/v01/ch04_extrapolation.svg 等 2 条路径缺失,改为存在的 plots/v01_ch04_extrapolation.svg、plots/v02_ch08_longctx.svg,review/round_01 TB-6-002,2026-12-26,verified,v2.3-B58
+E36,v2.3-B58,docs/appendices/D_exercise_answers.md,274 行“见对应章 Lab 与正文推导”占位；6 处 \/ 范数损坏,重建解析器，619 题均有 1–2 句自检要点；范数改为 \Vert/\vert,review/round_01 TB-4-001/TB-4-002,2026-12-26,verified,v2.3-B58
+E37,v2.3-B58,全书 67 章,习题体例与预计用时不一致；术语“推测解码”混用,统一 N. ★（约 X 分钟）；统一“投机解码”与 KV cache 写法,review/round_01 TB-4-003/TB-7-004,2026-12-26,verified,v2.3-B58
+E38,v2.3-B58,仓库根；README；docs/,缺 LICENSE、版权页、CHANGELOG、依赖锁与版本水位,补 LICENSE/NOTICE/LICENSES、前言、CHANGELOG、CONTRIBUTING、依赖锁与 git tag v2.3-B58,review/round_01 TB-9-001/TB-9-003/TB-5-002,2026-12-26,verified,v2.3-B58

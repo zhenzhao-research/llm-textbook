@@ -1,0 +1,31 @@
+
+\section{Related Work}
+
+The deployment of large language models (LLMs) in real-world applications has raised significant concerns regarding prompt safety, interpretability, and usability. Our work draws upon and advances several lines of research related to prompt engineering, adversarial robustness, visualization tools for LLMs, and human-centered approaches to secure AI development. Below, we review the most pertinent literature across these domains.
+
+\subsection{Prompt Engineering and Safety}
+
+Prompt engineering has emerged as a critical area for ensuring the reliability and safety of LLM outputs. Early works focused on understanding how variations in prompts influence model behavior~\cite{brown2020language,perez2021true}. More recent studies have explored systematic prompt design to mitigate harmful or biased completions~\cite{liu2023pretrain}. Techniques such as prompt templates~\cite{reynolds2021prompt} and automated prompt generation~\cite{zhou2022large} have been proposed to guide model responses toward desired outputs.
+
+Despite these advances, prompt-based vulnerabilities remain a pressing concern. Prompt injection attacks~\cite{jain2023chatgpt,wei2023jailbreak} demonstrate that adversaries can manipulate prompts to elicit unintended behaviors, including policy violations and unsafe content generation. Several defensive strategies have been introduced, such as input sanitization~\cite{zou2023universal}, output filtering~\cite{wolf2020transformers}, and robust training methods~\cite{hendrycks2021unsolved}, yet these approaches often lack transparency or require extensive manual effort. Our work builds on this literature by providing an interactive debugger that empowers developers to proactively identify and address prompt vulnerabilities during the development process.
+
+\subsection{Visualization and Interpretability Tools for LLMs}
+
+Understanding the internal decision-making processes of LLMs is essential for effective debugging and safe deployment. Visualization tools such as Language Interpretability Tool (LIT)~\cite{tenney2020language} and exBERT~\cite{hoover2020exbert} enable users to inspect attention patterns, token-level contributions, and model predictions. These systems facilitate a deeper comprehension of model reasoning but are primarily designed for model internals rather than prompt-output relationships.
+
+Recent works have begun to explore visualization techniques tailored to prompt engineering. For example, PromptIDE~\cite{kumar2022promptide} provides an environment for crafting and evaluating prompts with real-time feedback, while PromptTools~\cite{suzgun2023prompttools} focuses on batch testing prompts across multiple models. However, these platforms offer limited support for analyzing segment-level contributions or identifying potential vulnerabilities arising from specific prompt components. Our interactive debugger advances this line of research by offering granular visualizations that elucidate how each segment of a prompt influences the generated output and its safety characteristics.
+
+\subsection{Adversarial Attacks and Defenses in LLMs}
+
+The susceptibility of LLMs to adversarial attacks has motivated extensive research into both attack mechanisms and defense strategies. Works such as \citet{wallace2019universal} demonstrated universal adversarial triggers capable of inducing harmful behaviors across diverse inputs. Jailbreak attacks on conversational agents~\cite{wei2023jailbreak} further illustrate the challenges in securing LLM deployments against creative manipulations.
+
+Defensive techniques include adversarial training~\cite{miyato2017adversarial}, robust optimization~\cite{zhang2019theoretically}, and runtime monitoring~\cite{xu2020adv}. While effective in some contexts, these methods often operate at the model level rather than at the interface between prompts and outputs. There is limited tooling available for developers to directly interact with prompts, test edge cases, and debug vulnerabilities before deployment. Our tool fills this gap by enabling interactive exploration of prompt robustness within a user-friendly interface.
+
+\subsection{Human-Centered Evaluation and Secure AI Development}
+
+Recent scholarship emphasizes the importance of human-centered approaches in AI system design~\cite{amershi2019guidelines}. Usability studies on developer-facing tools highlight the need for interfaces that facilitate understanding, debugging, and trust calibration when working with complex models~\cite{wang2022ai}. Human-in-the-loop evaluation frameworks have been proposed for tasks such as dataset curation~\cite{kross2022dataset}, model auditing~\cite{bender2021dangers}, and explainable AI~\cite{doshi2017towards}.
+
+In the context of secure LLM deployment, little work has been done to systematically evaluate developer workflows or provide actionable guidelines for safe prompt engineering. Some recent efforts have investigated collaborative debugging environments~\cite{kery2018story}, but these are not tailored to the unique challenges posed by LLMs. Our research contributes to this growing literature by conducting a human-centered evaluation of our interactive debugger's usability and effectiveness, culminating in empirically grounded recommendations for secure prompt development practices.
+
+
+

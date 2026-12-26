@@ -1,0 +1,85 @@
+{
+    "name": "\u00c9lo\u00efse Dubois",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Software Engineer",
+            "organization": "Informatique Parisienne",
+            "job_duties": "Develops and maintains scalable backend services for the company's core web platform using Python and Django. Collaborates closely with cross-functional teams to define system requirements and deliver robust software solutions. Implements automated testing pipelines to ensure code reliability and reduce deployment risks. Participates in code reviews and mentors junior engineers on best practices. Works on optimizing database queries and enhancing application performance for thousands of daily users."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Machine Learning Intern",
+            "organization": "DataVision Labs",
+            "job_duties": "Assisted in designing and training neural network models for image classification tasks. Preprocessed large datasets using Python and Pandas to improve model accuracy. Evaluated model performance using various metrics and suggested improvements based on results. Created detailed documentation for experiments and findings, facilitating knowledge sharing among team members. Presented results to senior researchers during weekly meetings, contributing valuable insights to ongoing projects."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Software Development Intern",
+            "organization": "TechInnovate Solutions",
+            "job_duties": "Participated in the development of a mobile application for real-time traffic analysis using Java and Android SDK. Implemented user authentication features and enhanced app security by integrating OAuth protocols. Worked with the UX/UI team to refine interface elements based on user feedback, improving overall usability. Conducted unit testing and debugged issues reported during beta trials, ensuring a smooth release. Documented all stages of development, allowing for efficient project handover."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2020,
+            "position": "Data Analyst Intern",
+            "organization": "Syst\u00e8mes Informatiques Lyonnais",
+            "job_duties": "Analyzed customer usage data to identify trends and generate actionable business insights using SQL and Tableau. Developed interactive dashboards that helped management visualize key performance indicators. Cleaned and validated raw data from multiple sources, improving data quality for analytics purposes. Coordinated with IT staff to automate regular data extraction processes, saving manual effort. Presented monthly reports to stakeholders, influencing strategic decisions."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Computer Science",
+            "institution": "Universit\u00e9 Pierre et Marie Curie (Sorbonne Universit\u00e9)",
+            "main_courses": [
+                "Machine Learning",
+                "Advanced Algorithms",
+                "Distributed Systems",
+                "Data Mining",
+                "Cloud Computing"
+            ]
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2021,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Universit\u00e9 Grenoble Alpes",
+            "main_courses": [
+                "Programming in Python and Java",
+                "Database Systems",
+                "Operating Systems",
+                "Software Engineering Principles",
+                "Computer Networks"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Enhancing Image Classification with Hybrid Neural Architectures",
+            "venue": "Proceedings of the European Conference on Artificial Intelligence"
+        },
+        {
+            "year": 2022,
+            "paper_title": "Efficient Data Preprocessing Techniques for Large-Scale Machine Learning Applications",
+            "venue": "Journal of Computer Science Research"
+        }
+    ],
+    "skills": [
+        "Python",
+        "Java",
+        "Machine Learning",
+        "Deep Learning",
+        "SQL",
+        "Django",
+        "Data Analysis",
+        "Git",
+        "Team Collaboration",
+        "Problem Solving"
+    ]
+}

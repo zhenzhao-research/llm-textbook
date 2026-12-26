@@ -1,0 +1,67 @@
+{
+    "name": "Haruka Takahashi",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Financial Analyst",
+            "organization": "Mizuho Financial Group",
+            "job_duties": "Conducted in-depth analysis of market trends to inform investment decisions for institutional clients. Developed financial models to project earnings and assess risk factors for various portfolios. Collaborated with senior analysts to prepare quarterly reports and client presentations. Utilized advanced Excel and Python tools to automate data collection and processing workflows. Supported compliance efforts by ensuring all analyses adhered to regulatory standards."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "position": "Junior Financial Analyst",
+            "organization": "Sumitomo Mitsui Banking Corporation",
+            "job_duties": "Assisted in preparing financial statements and budget forecasts for the retail banking division. Monitored daily trading activities and provided regular summaries to management. Participated in team meetings to discuss economic outlooks and new product opportunities. Helped streamline internal reporting processes by implementing automated solutions using VBA. Contributed to client portfolio reviews by gathering relevant financial data and performing basic risk assessments."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2020,
+            "position": "Investment Banking Intern",
+            "organization": "Nomura Holdings",
+            "job_duties": "Supported deal teams in conducting industry research for mergers and acquisitions projects. Prepared pitch books and presentation materials for prospective clients under tight deadlines. Assisted with valuation modeling using discounted cash flow and comparable company analysis techniques. Coordinated with legal and compliance departments to ensure documentation accuracy. Attended client meetings, taking notes and summarizing key action points for team follow-up."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2019,
+            "position": "Equity Research Intern",
+            "organization": "Daiwa Securities Group",
+            "job_duties": "Analyzed quarterly earnings reports from listed companies and summarized findings for senior analysts. Researched macroeconomic indicators affecting the Japanese equity market. Created charts and visualizations to support investment recommendations. Drafted sections of published equity research notes distributed to clients. Engaged in discussions with cross-functional teams regarding sector outlooks."
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2018,
+            "position": "Finance Intern",
+            "organization": "Tokyo Stock Exchange",
+            "job_duties": "Assisted in compiling daily trading volume statistics and presenting them to supervisors. Supported event coordination for investor education seminars hosted by the exchange. Helped review internal procedures related to listing requirements for new companies. Conducted benchmarking studies comparing TSE operations with other global exchanges. Provided administrative support including data entry, document organization, and meeting scheduling."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2016,
+            "end_year": 2020,
+            "degree": "B.A. in Finance",
+            "institution": "Keio University",
+            "main_courses": [
+                "Corporate Finance",
+                "Investment Analysis",
+                "Financial Markets & Institutions",
+                "Risk Management",
+                "Econometrics"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Financial Modeling",
+        "Market Research",
+        "Data Analysis (Excel, Python)",
+        "Risk Assessment",
+        "Report Writing",
+        "Interpersonal Communication",
+        "Japanese (native)",
+        "English (business proficiency)",
+        "Presentation Skills"
+    ]
+}

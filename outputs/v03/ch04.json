@@ -1,0 +1,259 @@
+{
+  "chapter": "3.4",
+  "lab": "quantization",
+  "seed": 42,
+  "config": {
+    "out_features": 128,
+    "in_features": 256,
+    "n_cal": 256,
+    "n_test": 256,
+    "group_sizes": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "bits_scan": [
+      8,
+      4
+    ],
+    "headline_bits": 4,
+    "headline_group_size": 64,
+    "sym_headline": true,
+    "damp": 0.01
+  },
+  "metrics": {
+    "bits": 4,
+    "group_size": 64,
+    "mse": 0.011618350632488728,
+    "cosine": 0.9942981600761414,
+    "bytes_ratio": 0.25,
+    "gptq_residual_mse": 1.5830159187316895,
+    "naive_residual_mse": 44.825233459472656,
+    "gptq_residual_cosine": 0.9997936487197876,
+    "gptq_weight_mse": 0.017091386020183563,
+    "naive_weight_mse": 0.011618350632488728,
+    "int8": {
+      "group_size": 256,
+      "mse": 4.854629878536798e-05,
+      "cosine": 0.9999759197235107,
+      "bytes_ratio": 0.5,
+      "output_mse": 0.18808996677398682
+    },
+    "scan": [
+      {
+        "bits": 8,
+        "group_size": 256,
+        "sym": true,
+        "bytes_ratio": 0.5,
+        "mse": 4.854629878536798e-05,
+        "cosine": 0.9999759197235107,
+        "max_abs_err": 0.017758816480636597,
+        "output_mse": 0.18808996677398682,
+        "output_cosine": 0.9999756217002869,
+        "finite": true
+      },
+      {
+        "bits": 8,
+        "group_size": 256,
+        "sym": false,
+        "bytes_ratio": 0.5,
+        "mse": 4.1408064134884626e-05,
+        "cosine": 0.9999793767929077,
+        "max_abs_err": 0.014395594596862793,
+        "output_mse": 0.16511335968971252,
+        "output_cosine": 0.9999786615371704,
+        "finite": true
+      },
+      {
+        "bits": 4,
+        "group_size": 32,
+        "sym": true,
+        "bytes_ratio": 0.25,
+        "mse": 0.009425606578588486,
+        "cosine": 0.9953705072402954,
+        "max_abs_err": 0.3269522786140442,
+        "output_mse": 36.40923309326172,
+        "output_cosine": 0.995281457901001,
+        "finite": true
+      },
+      {
+        "bits": 4,
+        "group_size": 32,
+        "sym": false,
+        "bytes_ratio": 0.25,
+        "mse": 0.006544096395373344,
+        "cosine": 0.9967653751373291,
+        "max_abs_err": 0.20925366878509521,
+        "output_mse": 25.49936294555664,
+        "output_cosine": 0.9966705441474915,
+        "finite": true
+      },
+      {
+        "bits": 4,
+        "group_size": 64,
+        "sym": true,
+        "bytes_ratio": 0.25,
+        "mse": 0.011618350632488728,
+        "cosine": 0.9942981600761414,
+        "max_abs_err": 0.3269522786140442,
+        "output_mse": 44.825233459472656,
+        "output_cosine": 0.9942259788513184,
+        "finite": true
+      },
+      {
+        "bits": 4,
+        "group_size": 64,
+        "sym": false,
+        "bytes_ratio": 0.25,
+        "mse": 0.008336132392287254,
+        "cosine": 0.9958876371383667,
+        "max_abs_err": 0.2436896562576294,
+        "output_mse": 30.383649826049805,
+        "output_cosine": 0.9960393905639648,
+        "finite": true
+      },
+      {
+        "bits": 4,
+        "group_size": 128,
+        "sym": true,
+        "bytes_ratio": 0.25,
+        "mse": 0.013794598169624805,
+        "cosine": 0.9932311773300171,
+        "max_abs_err": 0.3269522786140442,
+        "output_mse": 52.71672821044922,
+        "output_cosine": 0.9932243824005127,
+        "finite": true
+      },
+      {
+        "bits": 4,
+        "group_size": 128,
+        "sym": false,
+        "bytes_ratio": 0.25,
+        "mse": 0.010169742628932,
+        "cosine": 0.9950025677680969,
+        "max_abs_err": 0.24369221925735474,
+        "output_mse": 39.99363708496094,
+        "output_cosine": 0.9948097467422485,
+        "finite": true
+      },
+      {
+        "bits": 4,
+        "group_size": 256,
+        "sym": true,
+        "bytes_ratio": 0.25,
+        "mse": 0.015911655500531197,
+        "cosine": 0.9922064542770386,
+        "max_abs_err": 0.3269522786140442,
+        "output_mse": 62.59362030029297,
+        "output_cosine": 0.9919775724411011,
+        "finite": true
+      },
+      {
+        "bits": 4,
+        "group_size": 256,
+        "sym": false,
+        "bytes_ratio": 0.25,
+        "mse": 0.011909909546375275,
+        "cosine": 0.994144082069397,
+        "max_abs_err": 0.24435782432556152,
+        "output_mse": 48.21746826171875,
+        "output_cosine": 0.9937361478805542,
+        "finite": true
+      }
+    ],
+    "gptq": {
+      "random_calibration": {
+        "gptq_output_mse": 109.75838470458984,
+        "naive_output_mse": 44.825233459472656,
+        "gptq_output_cosine": 0.9859185814857483,
+        "naive_output_cosine": 0.9942259788513184,
+        "gptq_output_max_abs_err": 51.87839126586914,
+        "gptq_weight_mse": 0.017091386020183563,
+        "naive_weight_mse": 0.011618350632488728
+      },
+      "structured_calibration": {
+        "gptq_output_mse": 1.5830159187316895,
+        "naive_output_mse": 44.825233459472656,
+        "gptq_output_cosine": 0.9997936487197876,
+        "gptq_output_max_abs_err": 6.915264129638672,
+        "gptq_weight_mse": 0.017091386020183563,
+        "naive_weight_mse": 0.011618350632488728
+      },
+      "calibration_definition": {
+        "random": "X ~ N(0,1), [256,256], seed=42",
+        "structured": "X = Z @ V, Z~N(0,1) [256,16], V~N(0,1) [16,256], rank 16 shared subspace, seed=49",
+        "test": "X_test = Z_test @ V from the same rank-16 subspace as structured calibration"
+      },
+      "note": "gptq_quantize 内部输出 MSE 用校准 X；本 JSON 的 residual MSE 统一用独立测试 X_test 重新计算"
+    },
+    "boundary_note": "weight-only 仿真：group scale/zero 广播后按 fp32 反量化，q 为 int32 概念整数，没有 4-bit 打包/整数 kernel；bytes_ratio=bits/16 不含 scale/zero/对齐元数据；gptq 为逐列教学版，使用组初值固定 scale/zero 与逆 Hessian 上三角补偿，不是某个库的 bit-exact GPTQ，也不含 act-order；校准分布会改变 Hessian 与残差，因此真实部署必须报告校准集与评估集构造。"
+  },
+  "assertions": [
+    {
+      "name": "quantized_tensors_finite_and_shapes_match",
+      "expected": "all scan rows finite; headline bytes_ratio=0.25; int8 bytes_ratio=0.5",
+      "actual": {
+        "finite": true,
+        "bytes_ratio": 0.25,
+        "int8_bytes_ratio": 0.5
+      },
+      "passed": true
+    },
+    {
+      "name": "int8_beats_int4_on_weight_reconstruction",
+      "expected": "int8 MSE < int4 MSE and int8 cosine > int4 cosine",
+      "actual": {
+        "int8_mse": 4.854629878536798e-05,
+        "int4_mse": 0.011618350632488728,
+        "int8_cos": 0.9999759197235107,
+        "int4_cos": 0.9942981600761414
+      },
+      "passed": true
+    },
+    {
+      "name": "smaller_group_no_worse_than_larger_group",
+      "expected": "4-bit sym group=32 MSE < group=256 MSE",
+      "actual": {
+        "32": 0.009425606578588486,
+        "64": 0.011618350632488728,
+        "128": 0.013794598169624805,
+        "256": 0.015911655500531197
+      },
+      "passed": true
+    },
+    {
+      "name": "gptq_reduces_test_output_residual_vs_naive_random_cal",
+      "expected": "GPTQ test output MSE < naive test output MSE",
+      "actual": {
+        "gptq": 1.5830159187316895,
+        "naive": 44.825233459472656
+      },
+      "passed": true
+    },
+    {
+      "name": "calibration_distribution_changes_gptq_residual",
+      "expected": "matched structured calibration beats naive and mismatched random calibration",
+      "actual": {
+        "structured": 1.5830159187316895,
+        "random": 109.75838470458984,
+        "naive": 44.825233459472656
+      },
+      "passed": true
+    },
+    {
+      "name": "invalid_inputs_rejected",
+      "expected": "bits=1, group_size=0, mismatched dequantize shapes raise ValueError",
+      "actual": {
+        "bits": true,
+        "group": true,
+        "shape": true
+      },
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.32411169599981804,
+  "figures": [
+    "plots/v03_ch04_quantization.svg"
+  ]
+}

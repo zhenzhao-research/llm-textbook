@@ -1,0 +1,123 @@
+{
+  "chapter": "4.8",
+  "lab": "lab_synth_merge",
+  "seed": 42,
+  "config": {
+    "n_train_per_task": 300,
+    "lambdas": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "rejection_k": 4
+  },
+  "metrics": {
+    "base_eval": {
+      "A": 0.3700000047683716,
+      "B": 0.3700000047683716
+    },
+    "task_a_specialized": {
+      "A": 0.949999988079071,
+      "B": 0.49000000953674316
+    },
+    "task_b_specialized": {
+      "A": 0.44999998807907104,
+      "B": 0.9700000286102295
+    },
+    "merge_sweep": [
+      {
+        "lambda": 0.0,
+        "A": 0.3700000047683716,
+        "B": 0.3700000047683716,
+        "mean": 0.3700000047683716
+      },
+      {
+        "lambda": 0.25,
+        "A": 0.6700000166893005,
+        "B": 0.7799999713897705,
+        "mean": 0.7249999940395355
+      },
+      {
+        "lambda": 0.5,
+        "A": 0.6700000166893005,
+        "B": 0.7699999809265137,
+        "mean": 0.7199999988079071
+      },
+      {
+        "lambda": 0.75,
+        "A": 0.6700000166893005,
+        "B": 0.75,
+        "mean": 0.7100000083446503
+      },
+      {
+        "lambda": 1.0,
+        "A": 0.6499999761581421,
+        "B": 0.75,
+        "mean": 0.699999988079071
+      }
+    ],
+    "best_lambda": 0.25,
+    "rejection": {
+      "raw_pool": 120,
+      "raw_accuracy": 0.5083333333333333,
+      "filtered_count": 61,
+      "filtered_accuracy": 1.0
+    },
+    "recursive_generations": [
+      {
+        "generation": 0,
+        "entropy": 1.9986079931259155,
+        "ngram_diversity": 0.016842105263157894,
+        "support": 8
+      },
+      {
+        "generation": 1,
+        "entropy": 1.361867904663086,
+        "ngram_diversity": 0.004210526315789474,
+        "support": 4
+      },
+      {
+        "generation": 2,
+        "entropy": 1.361867904663086,
+        "ngram_diversity": 0.004210526315789474,
+        "support": 4
+      }
+    ],
+    "task_interference": {
+      "A_drop": 0.2799999713897705,
+      "B_drop": 0.19000005722045898
+    }
+  },
+  "assertions": [
+    {
+      "name": "rejection_filter_improves_precision",
+      "expected": "filtered acc > raw acc",
+      "actual": "1.000 > 0.508",
+      "passed": true
+    },
+    {
+      "name": "merge_retains_both_tasks",
+      "expected": "best mean > 0.70",
+      "actual": "0.725",
+      "passed": true
+    },
+    {
+      "name": "merge_has_interference_not_free",
+      "expected": "merged A <= specialized A and merged B <= specialized B",
+      "actual": "0.670<=0.950, 0.780<=0.970",
+      "passed": true
+    },
+    {
+      "name": "recursive_collapse_reduces_diversity",
+      "expected": "gen2 entropy < gen0",
+      "actual": "1.362 < 1.999",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 3.28,
+  "figures": [
+    "plots/v04_ch08_synth_merge.svg"
+  ]
+}

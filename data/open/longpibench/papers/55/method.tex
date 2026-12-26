@@ -1,0 +1,62 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+In this work, we propose a novel framework for automated scientific paper summarization that integrates causal reasoning extraction into the summarization process. Our approach aims to generate structured summaries that explicitly identify and highlight causal statements, experimental setups, and limitations within scientific texts. By leveraging large language models (LLMs) with tailored prompt engineering and post-processing pipelines, our method seeks to improve the factual consistency and interpretability of generated summaries compared to traditional abstract generation methods. To rigorously evaluate our approach, we introduce new metrics focused on causal fidelity and summary interpretability, and conduct empirical studies on benchmark datasets from diverse scientific domains.
+
+\subsection{Framework Architecture}
+
+Our proposed framework consists of three main components: (1) Preprocessing and Annotation, (2) Causal-Aware Summarization via LLMs, and (3) Post-Processing and Structured Output Generation.
+
+\subsubsection{Preprocessing and Annotation}
+
+We begin by collecting a corpus of peer-reviewed scientific papers from publicly available datasets such as arXiv, PubMed, and Semantic Scholar Open Research Corpus. For each paper, we extract the full text, including title, abstract, introduction, methods, results, discussion, and conclusion sections. 
+
+To facilitate supervised learning and evaluation of causal-aware summarization, we annotate a subset of papers with explicit labels for causal statements (e.g., ``A causes B''), descriptions of experimental setups (e.g., ``Participants were randomly assigned...''), and stated limitations (e.g., ``This study is limited by...''). Annotation is performed using a combination of expert reviewers and semi-automated extraction tools based on existing causality detection algorithms~\cite{girju2007automatic}. The resulting annotated dataset serves both as training data for model fine-tuning and as ground truth for evaluation.
+
+\subsubsection{Causal-Aware Summarization via LLMs}
+
+Our core technical contribution is the integration of causal reasoning extraction into LLM-based summarization. We employ state-of-the-art transformer models (e.g., GPT-4 or LLaMA2) as the backbone for text understanding and generation. The summarization process is guided by carefully designed prompts that instruct the model to:
+
+\begin{enumerate}
+    \item Identify and extract all causal relationships presented in the text.
+    \item Summarize the experimental setup with attention to methodological details relevant to result interpretation.
+    \item Explicitly list stated limitations or caveats discussed by the authors.
+    \item Generate a concise overall summary that synthesizes these elements in a structured format.
+\end{enumerate}
+
+Prompt templates are iteratively refined through prompt engineering experiments to maximize extraction accuracy. For further enhancement, we employ chain-of-thought prompting~\cite{wei2022chain} to encourage stepwise reasoning during generation. 
+
+Fine-tuning is performed on the annotated dataset using supervised learning objectives that reward accurate identification of causal statements and alignment with ground-truth annotations. In addition to end-to-end summarization, we experiment with modular approaches where separate LLM instances are tasked with extracting causal relationships, experimental setups, and limitations independently before aggregation.
+
+\subsubsection{Post-Processing and Structured Output Generation}
+
+Generated outputs are parsed into a structured summary format consisting of four sections: (i) Key Causal Statements; (ii) Experimental Setup Overview; (iii) Stated Limitations; (iv) Synthesis Summary. To ensure factual consistency between the source text and generated summary components, we apply automated fact-checking using retrieval-augmented verification modules~\cite{lewis2020retrieval}. Interpretability is enhanced by linking extracted causal statements directly to supporting evidence within the original paper.
+
+For user-facing applications such as literature review tools, summaries are rendered in tabular or bullet-point formats to facilitate rapid comprehension and comparison across multiple papers.
+
+\subsection{Evaluation Protocol}
+
+To assess the effectiveness of our framework, we design a comprehensive evaluation protocol comprising quantitative metrics and qualitative user studies.
+
+\subsubsection{Quantitative Metrics}
+
+We introduce two novel metrics tailored for causal-aware summarization:
+
+\begin{itemize}
+    \item \textbf{Causal Fidelity Score}: Measures precision and recall of extracted causal statements against ground-truth annotations.
+    \item \textbf{Interpretability Index}: Quantifies the clarity and completeness of summary sections regarding experimental setup and limitations based on human annotation agreement.
+\end{itemize}
+
+Additionally, standard summarization metrics such as ROUGE~\cite{lin2004rouge}, BLEU~\cite{papineni2002bleu}, and factual consistency measures~\cite{kryscinski2020evaluating} are computed for comparative analysis against baseline abstract generation methods.
+
+\subsubsection{User Study}
+
+To evaluate practical utility in literature review scenarios, we conduct a user study involving domain experts in computer science and biomedical research. Participants are asked to perform literature review tasks using both traditional abstracts and our structured summaries. Task completion time, perceived reliability, and satisfaction scores are recorded via standardized questionnaires. Statistical analyses are performed to determine significance of observed differences.
+
+\subsection{Implementation Details}
+
+All experiments are conducted using Python-based frameworks such as Hugging Face Transformers~\cite{wolf2020transformers} for model training/inference and spaCy~\cite{spacy2} for preprocessing. Model hyperparameters are optimized via grid search on validation subsets. Annotated datasets will be made publicly available upon acceptance to foster reproducibility.
+
+In summary, our methodology combines advanced LLM techniques with targeted prompt engineering, robust annotation protocols, novel evaluation metrics, and real-world user studies to advance automated scientific paper summarization with explicit causal reasoning extraction.

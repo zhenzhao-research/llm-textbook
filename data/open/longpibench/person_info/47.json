@@ -1,0 +1,53 @@
+{
+    "name": "Rohan Kumar Singh",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Embedded Systems Intern",
+            "organization": "Tata Power",
+            "job_duties": "Collaborated with the hardware engineering team to design and test microcontroller-based solutions for smart grid applications. Assisted in developing firmware for data acquisition modules used in power monitoring systems. Conducted debugging and troubleshooting of embedded devices to improve system reliability. Documented testing procedures and prepared detailed reports for review by senior engineers. Participated in weekly team meetings, contributing ideas to optimize sensor integration and data communication protocols."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Power Electronics Intern",
+            "organization": "Siemens India",
+            "job_duties": "Supported the design and simulation of inverter circuits for renewable energy projects under the supervision of senior engineers. Analyzed performance metrics of various power electronic components using MATLAB and Simulink. Assisted in prototyping circuit boards, performing soldering, and assembling test setups in the laboratory. Collected experimental data and helped interpret results to enhance converter efficiency. Contributed to technical documentation and presented findings during project review sessions."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Electrical Design Intern",
+            "organization": "Larsen & Toubro (L&T)",
+            "job_duties": "Worked on drafting electrical layouts for commercial building projects using AutoCAD and other CAD tools. Coordinated with project engineers to ensure compliance with safety regulations and standards. Assisted in load calculations and selection of appropriate switchgear for different sections of the buildings. Participated in site visits to observe installation processes and learned about practical aspects of electrical systems integration. Prepared reports summarizing project progress and identified areas for process improvement."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Tech in Electrical Engineering",
+            "institution": "Indian Institute of Technology Delhi",
+            "main_courses": [
+                "Power Electronics",
+                "Control Systems",
+                "Digital Signal Processing",
+                "Microprocessors and Microcontrollers",
+                "Electrical Machines"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "MATLAB",
+        "Simulink",
+        "AutoCAD",
+        "C Programming",
+        "PCB Design",
+        "Embedded Systems Development",
+        "Circuit Analysis",
+        "Team Collaboration",
+        "Technical Documentation"
+    ]
+}

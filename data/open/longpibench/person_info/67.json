@@ -1,0 +1,58 @@
+{
+    "name": "Priya Ramesh",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Quantitative Analyst",
+            "organization": "MathWorks India Pvt Ltd",
+            "job_duties": "Developed and implemented mathematical models for financial risk analysis, leveraging advanced statistical techniques and optimization methods. Collaborated with cross-functional teams to design algorithms for predictive analytics in market forecasting. Conducted data validation and ensured the accuracy of large datasets used for modeling purposes. Provided technical support and training to junior analysts on mathematical software tools. Presented findings and recommendations to senior management, resulting in improved decision-making processes."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2022,
+            "position": "Research Intern \u2013 Applied Mathematics",
+            "organization": "Indian Statistical Institute, Kolkata",
+            "job_duties": "Assisted senior researchers in developing novel approaches to solve combinatorial optimization problems. Analyzed large-scale mathematical datasets using programming languages such as Python and MATLAB. Prepared technical reports summarizing research outcomes for project sponsors. Participated in weekly seminars, presenting updates on ongoing research projects. Contributed to a collaborative environment by sharing insights and helping resolve complex mathematical challenges faced by the team."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2021,
+            "degree": "M.Sc. in Mathematics",
+            "institution": "Indian Institute of Technology Bombay",
+            "main_courses": [
+                "Real Analysis",
+                "Abstract Algebra",
+                "Numerical Methods",
+                "Probability Theory",
+                "Optimization Techniques"
+            ]
+        },
+        {
+            "start_year": 2016,
+            "end_year": 2019,
+            "degree": "B.Sc. in Mathematics",
+            "institution": "University of Delhi",
+            "main_courses": [
+                "Linear Algebra",
+                "Calculus",
+                "Discrete Mathematics",
+                "Statistics",
+                "Differential Equations"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Mathematical Modeling",
+        "Statistical Analysis",
+        "Optimization Algorithms",
+        "Python Programming",
+        "MATLAB",
+        "Data Interpretation",
+        "Team Collaboration",
+        "Technical Writing"
+    ]
+}

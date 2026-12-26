@@ -1,0 +1,89 @@
+
+\section{Methodology}
+\label{sec:method}
+
+In this section, we describe our proposed framework for generative benchmark design, which leverages large language models (LLMs) to automatically construct evaluation datasets. Our method aims to generate diverse, high-quality benchmark instances for tasks such as reasoning, robustness, and fairness, while ensuring correctness and balance through systematic verification and curation. We detail the architecture of our generative pipeline, the mechanisms for instance validation and dataset balancing, as well as the analytical strategies employed to assess generation diversity, verification accuracy, and cost-efficiency.
+
+\subsection{Overview}
+
+The central goal of our methodology is to automate the construction of benchmark datasets using LLMs as generative engines. The framework operates in three major phases: (1) \textbf{Instance Generation}, where LLMs produce candidate task examples given a specification; (2) \textbf{Verification}, where generated instances are evaluated for correctness and quality using self-consistency or secondary model-based checking; and (3) \textbf{Curation}, where validated examples are aggregated and balanced to form the final dataset. Figure~\ref{fig:pipeline} illustrates the overall workflow.
+
+This approach enables scalable dataset creation with minimal human intervention, facilitates continual updates as models improve, and supports tailored benchmarks for emerging evaluation needs. The meta-benchmark produced via this framework is designed to be extensible across multiple domains and tasks.
+
+\subsection{Instance Generation via LLMs}
+
+We utilize state-of-the-art LLMs (e.g., GPT-4, PaLM-2) as generative agents to synthesize candidate benchmark instances. Given a formal specification $\mathcal{S}$ describing the target evaluation task---including input formats, constraints, difficulty levels, and desired properties---the LLM is prompted to produce instances $(x_i, y_i)$ comprising inputs $x_i$ and corresponding reference outputs $y_i$.
+
+To ensure diversity and coverage across the instance space, we employ several prompting strategies:
+\begin{itemize}
+    \item \textbf{Few-shot Prompting}: Demonstrative examples are provided to guide generation style.
+    \item \textbf{Instructional Variation}: Prompts are randomly varied with paraphrased instructions or altered constraints.
+    \item \textbf{Temperature Tuning}: Sampling temperature is adjusted to encourage output variability.
+    \item \textbf{Constraint Enforcement}: Post-generation filtering ensures adherence to specified constraints.
+\end{itemize}
+For each task domain (e.g., logical reasoning, adversarial robustness), we prepare a dedicated prompt template reflecting its requirements. The process can be parallelized across multiple LLM API calls to efficiently generate large pools of candidate instances.
+
+\subsection{Verification Mechanisms}
+
+Automatically generated data may suffer from noise or errors due to imperfect model outputs. To address this challenge, our framework integrates rigorous verification procedures:
+
+\paragraph{Self-Consistency Verification}
+
+Inspired by recent work on self-consistency in LLM outputs~\citep{wang2022selfconsistency}, we prompt the same LLM (or an ensemble of similar models) to solve each generated instance multiple times. If the majority of answers agree with the original reference output $y_i$, we accept the instance as correct; otherwise, it is flagged for rejection or further review. Formally, for each instance $(x_i, y_i)$:
+\[
+SC(x_i) = \frac{\sum_{j=1}^N [f_{LLM}(x_i)_j = y_i]}{N}
+\]
+where $f_{LLM}(x_i)_j$ denotes the $j$th sampled answer from the LLM. Instances with $SC(x_i)$ above a threshold $\tau$ are retained.
+
+\paragraph{Secondary Model Verification}
+
+For certain domains (e.g., mathematical reasoning), we employ specialized secondary models or rule-based systems as external validators. Each generated instance is checked against these verifiers for logical correctness or factual accuracy. If discrepancies arise between model predictions and reference answers, instances are either discarded or subjected to manual inspection.
+
+\paragraph{Human Spot-Checks}
+
+While our framework strives for full automation, we incorporate targeted human spot-checks on random subsets of verified data. This step provides empirical estimates of residual error rates and calibration signals for automated thresholds.
+
+\subsection{Dataset Curation and Balancing}
+
+After verification, valid instances are aggregated into candidate datasets. To promote fairness and robustness in evaluation, we implement curation techniques that ensure balanced representation across relevant factors:
+\begin{itemize}
+    \item \textbf{Difficulty Stratification}: Instances are grouped into bins based on estimated difficulty scores derived from model confidence metrics or problem structure.
+    \item \textbf{Attribute Balancing}: For fairness tasks, we control distributions over sensitive attributes (e.g., gender, race) via stratified sampling.
+    \item \textbf{Deduplication}: Near-duplicate instances are identified using embedding-based similarity measures and removed to maximize diversity.
+    \item \textbf{Meta-Labeling}: Each example is annotated with metadata indicating source prompt variation, verification status, and other relevant features.
+\end{itemize}
+The final curated dataset is partitioned into training/development/test splits according to standard practices.
+
+\subsection{Measurement Protocols}
+
+To rigorously evaluate our generative benchmark design framework, we conduct comprehensive measurements along three axes:
+
+\paragraph{Generation Diversity}
+
+We quantify diversity using metrics such as lexical variety (type-token ratio), semantic coverage (embedding space dispersion), and structural uniqueness (problem template enumeration). Diversity analyses are performed both within-task and across different prompt configurations.
+
+\paragraph{Verification Accuracy}
+
+We measure the precision of automated verification by comparing its acceptance decisions against ground-truth human judgments on sampled subsets. False positive/negative rates are reported per task domain. Additionally, self-consistency scores are analyzed with respect to varying $N$ samples and thresholds $\tau$.
+
+\paragraph{Cost-Efficiency}
+
+The resource consumption of dataset generation---in terms of API call costs (tokens used), wall-clock time, and required human labor---is systematically tracked. We compare our method's efficiency against traditional manual dataset construction pipelines.
+
+\subsection{Datasets and Experimental Setup}
+
+Our experiments span multiple domains including logical reasoning (synthetic puzzles), robustness (adversarial paraphrases), and fairness (attribute-controlled question answering). For each domain:
+\begin{itemize}
+    \item We specify canonical evaluation tasks aligned with existing benchmarks (\emph{e.g.}, BoolQ~\citep{clark2019boolq}, DROP~\citep{dua2019drop}).
+    \item Generation prompts are adapted per task specification.
+    \item Reference baselines include manually curated datasets where available.
+    \item All data collection adheres to ethical guidelines; no personally identifiable information is generated.
+\end{itemize}
+We release all code templates, prompt specifications, and generated datasets under open-source licenses to facilitate reproducibility.
+
+\subsection{Limitations}
+
+While our framework automates many aspects of benchmark creation, certain limitations persist: dependency on LLM prompt engineering expertise; potential propagation of model biases; incomplete coverage of extremely rare edge cases; reliance on secondary model availability for some domains. These issues are discussed further in Section~\ref{sec:discussion}.
+
+Overall, our methodology offers a scalable path toward continual benchmark evolution in data-centric AI research.
+

@@ -1,0 +1,69 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+Our methodology is designed to systematically evaluate and enhance the accessibility of Large Language Model (LLM)-powered assistants for individuals with disabilities. The core approach integrates technical system development, benchmark creation, and empirical measurement via user studies. We focus on two primary disability groups: (1) individuals with dyslexia, who benefit from simplified textual outputs, and (2) users with motor impairments, who require robust spoken command interpretation. Our method encompasses (i) the design and implementation of LLM-powered accessibility modules, (ii) the construction of a novel accessibility benchmark for rigorous evaluation, and (iii) the conduction of user studies to assess usability, accessibility gains, and fairness.
+
+\subsection{System Architecture and LLM-Powered Modules}
+
+We develop an extensible assistant framework that leverages state-of-the-art LLMs (e.g., GPT-4, Llama 3) as the central reasoning engine. The framework comprises modular components tailored to specific accessibility needs:
+
+\begin{itemize}
+    \item \textbf{Text Simplification Module}: This module processes arbitrary text inputs and generates simplified versions optimized for dyslexic readers. It employs prompt engineering strategies and fine-tuning on datasets annotated for readability levels.
+    \item \textbf{Spoken Command Interpretation Module}: For users with motor impairments, this module converts spoken or alternative input modalities (e.g., switch devices) into actionable commands using automatic speech recognition (ASR), followed by semantic parsing through LLMs.
+    \item \textbf{User Interface Adaptation}: The system supports customizable interfaces, including adjustable font sizes, contrast settings, and multimodal feedback channels (visual, auditory), guided by inclusive design principles.
+\end{itemize}
+
+All modules interact through a unified API, enabling seamless integration into assistive technology platforms.
+
+\subsection{Accessibility Benchmark Construction}
+
+To enable reproducible and meaningful evaluation, we introduce an accessibility benchmark comprising:
+
+\begin{enumerate}
+    \item \textbf{Task Suite}: A set of representative tasks spanning reading comprehension (for dyslexic users), command execution accuracy (for motor-impaired users), and general digital assistant interactions.
+    \item \textbf{Dataset Curation}: We aggregate public datasets such as the WikiSimple corpus~\cite{zhu2010monolingual} for text simplification and the Speech Commands Dataset~\cite{warden2018speech} for spoken command recognition. Additionally, we annotate new samples in collaboration with domain experts to reflect real-world usage scenarios.
+    \item \textbf{Evaluation Metrics}: Accessibility is quantified via metrics such as Flesch Reading Ease scores for text outputs, Word Error Rate (WER) for ASR components, task completion rate, time-on-task, and user-reported satisfaction/effort. Fairness metrics are defined to capture performance parity across different disability groups.
+\end{enumerate}
+
+The benchmark is released alongside our codebase to facilitate future research in accessible AI.
+
+\subsection{User Study Design}
+
+We conduct comprehensive user studies involving participants from target populations. The study protocol is approved by our institutional review board (IRB). Key aspects include:
+
+\begin{itemize}
+    \item \textbf{Participant Recruitment}: Individuals with diagnosed dyslexia and those with motor impairments are recruited via local advocacy organizations and online communities. Demographic data is collected to ensure diversity in age, gender, severity of disability, and prior experience with assistive technologies.
+    \item \textbf{Experimental Procedure}: Participants perform standardized tasks using both baseline systems (non-adaptive assistants) and our LLM-powered assistant. Tasks include reading news articles, sending messages via voice commands, scheduling events, etc.
+    \item \textbf{Data Collection}: Quantitative data includes objective measures such as task completion time, error rates, and interaction logs. Qualitative feedback is solicited through post-task surveys employing Likert scales on perceived accessibility, usability, trustworthiness, and overall satisfaction.
+    \item \textbf{Fairness Assessment}: We compare outcomes across demographic subgroups using statistical analyses (ANOVA tests for continuous variables; chi-squared tests for categorical variables).
+\end{itemize}
+
+All personally identifiable information is anonymized prior to analysis.
+
+\subsection{Deployment Considerations}
+
+Recognizing real-world deployment challenges is essential for impactful accessibility research. We conduct pilot deployments in partnership with local assistive technology centers over a four-week period. During deployment:
+
+\begin{itemize}
+    \item System robustness is monitored under varying network conditions and device capabilities.
+    \item Feedback channels are established to collect incident reports from users regarding system failures or unanticipated barriers.
+    \item Usage analytics are recorded to measure sustained engagement over time.
+\end{itemize}
+
+These insights inform iterative improvements to both technical components and interface design.
+
+\subsection{Analysis Methods}
+
+Data from benchmarks and user studies are analyzed using both descriptive statistics and inferential methods. For quantitative measures (e.g., WER, Flesch scores), we report means/medians with confidence intervals. For subjective ratings, inter-rater reliability is computed where applicable. Fairness analyses involve disaggregating results by disability group and other demographics; significant disparities trigger further error analysis.
+
+Additionally, qualitative responses are coded thematically to extract recurring issues or recommendations regarding inclusiveness.
+
+\subsection{Reproducibility}
+
+All codebases for system modules, benchmarking scripts, annotated datasets, and survey instruments will be made publicly available upon publication. Detailed documentation ensures that other researchers can replicate both system deployment and measurement protocols.
+
+\subsection{Summary}
+
+In summary, our methodology combines technical innovation in LLM-powered accessibility modules with rigorous empirical measurement through custom benchmarks and user studies. This multi-pronged approach enables us to quantify gains in usability and fairness while uncovering deployment challenges intrinsic to real-world assistive applications.

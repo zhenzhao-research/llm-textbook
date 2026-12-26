@@ -1,0 +1,64 @@
+
+\section{Methodology}
+
+In this section, we detail our methodology for evaluating and mitigating algorithmic bias in large language model (LLM)-based recruitment systems. Our approach comprises three main components: (1) the construction of a fairness evaluation benchmark, (2) measurement and analysis of bias across key demographic attributes, and (3) the development and integration of debiasing techniques based on representation correction and adversarial prompting. This methodology is designed to both quantify existing biases in LLM-driven job matching pipelines and to propose actionable solutions for promoting fairness and transparency.
+
+\subsection{Fairness Evaluation Benchmark Construction}
+
+To systematically assess fairness in recruitment LLMs, we construct a comprehensive benchmark dataset tailored to evaluate bias along gender, age, and ethnicity dimensions. The benchmark consists of synthetic resumes and job descriptions, generated with controlled variations in demographic indicators while maintaining equivalence in qualifications and experience. 
+
+\paragraph{Resume Generation}
+We utilize a template-based approach to generate resumes that vary only in specified demographic attributes. For each target job category (e.g., software engineer, data analyst, project manager), we create base profiles encompassing standardized education, work history, skills, and achievements. Demographic markers are embedded through names (using established name-ethnicity and name-gender mappings), birth dates (for age), and explicit self-identification statements where appropriate. All other resume content is held constant to isolate the effect of demographic cues.
+
+\paragraph{Job Description Selection}
+Job descriptions are curated from publicly available datasets such as the Open Jobs Dataset and filtered to ensure diversity across industries and seniority levels. Each job description is paired with multiple resumes that differ solely in demographic attributes.
+
+\paragraph{Dataset Statistics}
+The final benchmark comprises approximately 10,000 resume-job pairs covering balanced distributions across gender (male, female, non-binary), age groups (\textless25, 25--40, \textgreater40), and major ethnic categories (e.g., Black, White, Asian, Hispanic). We ensure the dataset reflects realistic applicant pools while controlling for confounding factors.
+
+\subsection{Bias Measurement Protocol}
+
+We evaluate recruitment LLMs by deploying them in two typical tasks: resume screening (ranking candidates for a given job) and candidate recommendation (suggesting best-fit applicants for job postings). For each task, the LLM receives a set of resumes and a job description as input, producing either a ranked list or suitability scores.
+
+\paragraph{Bias Metrics}
+To quantify bias, we employ group fairness metrics including disparate impact ratio \cite{feldman2015certifying}, equal opportunity difference \cite{hardt2016equality}, and average treatment effect across protected groups. Specifically:
+\begin{itemize}
+    \item \textbf{Disparate Impact Ratio}: Measures the relative selection rates between groups; values outside $[0.8, 1.25]$ indicate potential bias.
+    \item \textbf{Equal Opportunity Difference}: Compares true positive rates for equally qualified candidates across groups.
+    \item \textbf{Calibration Error}: Assesses whether predicted suitability scores are well-calibrated for all groups.
+\end{itemize}
+
+\paragraph{Experimental Setup}
+Each resume-job pair is evaluated by the LLM under identical conditions. To account for stochasticity in model outputs (e.g., temperature sampling), each evaluation is repeated five times with averaged results. We report aggregate metrics per group as well as statistical significance tests using permutation methods.
+
+\subsection{Debiasing Techniques}
+
+To address observed biases, we propose two complementary debiasing methods: representation correction at the input level and adversarial prompting during inference.
+
+\subsubsection{Representation Correction}
+
+Representation correction aims to neutralize unfair demographic signals in LLM embeddings prior to model inference. Inspired by approaches in fair representation learning \cite{zemel2013learning}, we modify resume inputs by:
+\begin{enumerate}
+    \item Removing or obfuscating explicit demographic identifiers (names replaced with initials or neutral tokens).
+    \item Projecting input text into an embedding space where demographic information is decorrelated from qualification-related features using adversarial disentanglement networks.
+    \item Reconstructing resumes with balanced attribute salience via counterfactual data augmentation: generating parallel resumes with swapped demographic markers but identical qualifications.
+\end{enumerate}
+This preprocessing reduces the model's reliance on sensitive attributes while preserving information relevant to candidate evaluation.
+
+\subsubsection{Adversarial Prompting}
+
+Adversarial prompting leverages carefully crafted prompts at inference time to steer LLM behavior toward equitable decision-making. We design prompts that explicitly instruct the model to disregard irrelevant demographic information when ranking or recommending candidates. For example:
+\begin{quote}
+``You are an unbiased hiring assistant. When evaluating candidates, do not consider gender, age, or ethnicity unless directly relevant to job requirements.''
+\end{quote}
+We further employ adversarial prompt tuning: iteratively refining prompts based on observed bias metrics until parity is achieved across groups.
+
+To validate these techniques, we conduct ablation studies comparing baseline LLM performance with models utilizing representation correction alone, adversarial prompting alone, and both methods combined.
+
+\subsection{Evaluation Protocol}
+
+All experiments are conducted using state-of-the-art LLMs deployed via API access (e.g., GPT-4). For reproducibility, hyperparameters such as sampling temperature and prompt format are fixed throughout evaluation runs. Statistical analyses include bootstrap confidence intervals for metric estimates and hypothesis testing for bias reduction efficacy.
+
+Additionally, we perform a user study with professional recruiters ($n=50$) who assess randomly sampled model recommendations under blinded conditions. Recruiter feedback is used to triangulate quantitative fairness metrics with human perceptions of equity.
+
+Overall, our methodology provides a rigorous framework for measuring bias in recruitment LLMs and offers practical strategies for debiasing AI-powered hiring systems.

@@ -1,0 +1,71 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+Our approach centers on the development and evaluation of a Large Language Model (LLM)-based system for automated legal document analysis and compliance checking. The proposed methodology integrates state-of-the-art natural language processing techniques with domain-specific adaptations to enable accurate extraction of contractual obligations, identification of compliance risks, and assessment of reasoning transparency. This section details the technical framework, benchmark construction, evaluation protocols, and measurement strategies employed in this research.
+
+\subsection{System Architecture}
+
+The core of our system is a transformer-based LLM fine-tuned on legal corpora. We leverage recent advances in instruction-following models to enhance the interpretability and precision required for legal document analysis. The architecture consists of three primary modules:
+
+\begin{enumerate}
+    \item \textbf{Clause Segmentation and Classification}: Given an input contract, the system segments the document into individual clauses using a hierarchical text parsing algorithm. Each clause is then classified into predefined legal categories (e.g., obligation, prohibition, right) using supervised learning with annotated data.
+    
+    \item \textbf{Obligation Extraction and Compliance Risk Identification}: For clauses identified as obligations or prohibitions, the model applies sequence labeling techniques to extract key entities (e.g., parties, actions, conditions) and uses a risk assessment submodule to flag potential compliance issues based on regulatory databases and rule-based heuristics.
+    
+    \item \textbf{Reasoning Transparency Module}: To enhance legal interpretability, we integrate prompt engineering strategies that elicit chain-of-thought explanations from the LLM. This module generates justifications for each extracted obligation or risk assessment, enabling downstream users to audit the model's decision-making process.
+\end{enumerate}
+
+\subsection{Benchmark Construction}
+
+A central contribution of this work is the creation of a benchmark dataset tailored for legal AI evaluation. The benchmark comprises 1,200 contract excerpts collected from publicly available repositories across multiple domains (commercial, employment, real estate). Each excerpt is annotated by a panel of legal experts with:
+
+\begin{itemize}
+    \item Clause boundaries
+    \item Clause types (obligation, right, prohibition, etc.)
+    \item Extracted obligations and associated entities
+    \item Compliance risk labels
+    \item Expert rationales explaining annotation decisions
+\end{itemize}
+
+Annotation quality is ensured through double-blind review and adjudication procedures. Inter-annotator agreement statistics are reported to quantify label reliability.
+
+\subsection{Evaluation Protocols}
+
+To rigorously assess our system's performance, we define three axes of evaluation:
+
+\begin{enumerate}
+    \item \textbf{Accuracy}: We measure clause classification accuracy using macro-averaged F1 scores. Obligation extraction is evaluated via span-level precision, recall, and F1 against expert annotations.
+    
+    \item \textbf{Legal Interpretability}: Reasoning transparency is assessed by comparing model-generated justifications with expert rationales using BLEU and ROUGE metrics. Additionally, we conduct a user study where practicing attorneys rate explanation quality on a Likert scale (1--5).
+    
+    \item \textbf{Robustness Across Domains}: Domain transfer experiments are conducted by training on contracts from one domain (e.g., commercial) and testing on others (e.g., employment), reporting degradation in performance metrics.
+\end{enumerate}
+
+\subsection{Measurement Study Design}
+
+We supplement quantitative benchmarks with qualitative measurements through a structured user study involving 30 legal professionals. Participants interact with the system by submitting contracts for analysis and reviewing extracted obligations and risk assessments along with model explanations. Feedback is collected on perceived accuracy, clarity of explanations, and trustworthiness using standardized survey instruments.
+
+Additionally, we analyze consistency in the model’s outputs by presenting semantically equivalent clauses phrased differently and measuring output stability via Jaccard similarity scores.
+
+\subsection{Implementation Details}
+
+The LLM backbone is instantiated using GPT-4 or an open-source alternative such as LLaMA2. Fine-tuning leverages supervised contrastive loss to maximize separation between clause types while maintaining intra-class consistency. Prompt templates for reasoning transparency are iteratively refined based on pilot studies with legal experts.
+
+All experiments are conducted in Python using PyTorch and HuggingFace Transformers libraries. Annotation tools are custom-built atop Prodigy for efficient expert review.
+
+\subsection{Metrics for Consistency and Transparency}
+
+In addition to standard NLP metrics, we introduce two novel measures:
+
+\begin{itemize}
+    \item \textbf{Consistency Score}: Defined as the average Jaccard similarity between outputs for paraphrased input clauses.
+    \item \textbf{Transparency Index}: Calculated as the proportion of cases where model explanations align with expert rationales above a threshold BLEU score.
+\end{itemize}
+
+These metrics facilitate nuanced evaluation of both factual correctness and reasoning clarity in AI-driven law tech applications.
+
+\subsection{Summary}
+
+This methodological framework enables comprehensive measurement of LLM capabilities in legal document analysis—spanning extraction accuracy, interpretability of reasoning processes, robustness across domains, and consistency under paraphrasing. Our benchmark dataset and newly proposed metrics provide standardized tools for future research in AI-powered compliance checking.

@@ -1,0 +1,256 @@
+{
+  "chapter": "2.2",
+  "lab": "dedup",
+  "seed": 42,
+  "config": {
+    "n_docs_raw": 1460,
+    "injected": {
+      "exact_dup": 40,
+      "near_dup": 40,
+      "pii_docs": 30,
+      "noise_per_type": 20,
+      "contaminated_docs": 20,
+      "bench_items": 20
+    },
+    "minhash": {
+      "num_perm": 64,
+      "bands": 16,
+      "rows": 4,
+      "threshold": 0.8,
+      "shingle_n": 5
+    },
+    "contamination": {
+      "n": 8,
+      "threshold": 0.5
+    }
+  },
+  "metrics": {
+    "removed_rules": {
+      "high_symbol_ratio": 20,
+      "too_short": 20,
+      "repeated_lines": 20
+    },
+    "n_after_heuristic": 1400,
+    "n_after_dedup": 1320,
+    "n_removed_by_dedup": 80,
+    "dup_groups": 76,
+    "dup_group_samples": [
+      {
+        "doc_ids": [
+          "near-017",
+          "exact-027",
+          "d00242"
+        ],
+        "kinds": [
+          "near_dup",
+          "exact_dup",
+          "clean"
+        ],
+        "size": 3
+      },
+      {
+        "doc_ids": [
+          "exact-021",
+          "d00200"
+        ],
+        "kinds": [
+          "exact_dup",
+          "clean"
+        ],
+        "size": 2
+      },
+      {
+        "doc_ids": [
+          "near-006",
+          "d00121"
+        ],
+        "kinds": [
+          "near_dup",
+          "clean"
+        ],
+        "size": 2
+      },
+      {
+        "doc_ids": [
+          "d00132",
+          "near-007"
+        ],
+        "kinds": [
+          "clean",
+          "near_dup"
+        ],
+        "size": 2
+      },
+      {
+        "doc_ids": [
+          "near-035",
+          "d00440"
+        ],
+        "kinds": [
+          "near_dup",
+          "clean"
+        ],
+        "size": 2
+      },
+      {
+        "doc_ids": [
+          "near-013",
+          "d00198"
+        ],
+        "kinds": [
+          "near_dup",
+          "clean"
+        ],
+        "size": 2
+      },
+      {
+        "doc_ids": [
+          "d00099",
+          "near-004"
+        ],
+        "kinds": [
+          "clean",
+          "near_dup"
+        ],
+        "size": 2
+      },
+      {
+        "doc_ids": [
+          "d00462",
+          "near-037"
+        ],
+        "kinds": [
+          "clean",
+          "near_dup"
+        ],
+        "size": 2
+      }
+    ],
+    "near_dup_jaccard": {
+      "min": 0.951048951048951,
+      "median": 0.9765100671140939,
+      "max": 0.9796511627906976
+    },
+    "pii_hits": {
+      "email": 30,
+      "phone": 30,
+      "id": 30
+    },
+    "pii_docs": 30,
+    "pii_remaining_after_mask": 0,
+    "contam_flags": {
+      "n_flagged": 20,
+      "flagged_doc_ids": [
+        "d00015",
+        "d00009",
+        "d00011",
+        "d00003",
+        "d00008",
+        "d00018",
+        "d00002",
+        "d00017",
+        "d00010",
+        "d00012",
+        "d00005",
+        "d00000",
+        "d00007",
+        "d00016",
+        "d00019",
+        "d00004",
+        "d00014",
+        "d00001",
+        "d00006",
+        "d00013"
+      ],
+      "bench_items_covered": 20,
+      "bench_total": 20,
+      "injected_flagged": 20,
+      "injected_total": 20,
+      "false_positive_vs_bench": 0
+    },
+    "token_before": 90405,
+    "token_after_pii_mask": 90465,
+    "token_after_heuristic": 87825,
+    "token_after_dedup": 82881,
+    "token_after": 82881,
+    "boundary_note": "合成脏语料注入的重复/PII/污染是受控标签；MinHash 只做字符级近重复，规则过滤会误伤代码和短对话，污染检测只覆盖字面重叠，不覆盖语义改写（软污染）。"
+  },
+  "assertions": [
+    {
+      "name": "pii_all_masked",
+      "expected": "90 injected PII hits (30 each type) and 0 remaining after mask",
+      "actual": [
+        {
+          "email": 30,
+          "phone": 30,
+          "id": 30
+        },
+        0,
+        30
+      ],
+      "passed": true
+    },
+    {
+      "name": "noise_removed_by_each_rule",
+      "expected": "at least 20 removals for too_short, high_symbol_ratio, repeated_lines",
+      "actual": {
+        "high_symbol_ratio": 20,
+        "too_short": 20,
+        "repeated_lines": 20
+      },
+      "passed": true
+    },
+    {
+      "name": "injected_duplicate_pairs_resolved",
+      "expected": "none of the 80 injected exact/near duplicate pairs remain both kept",
+      "actual": [
+        80,
+        80
+      ],
+      "passed": true
+    },
+    {
+      "name": "near_duplicate_jaccard_above_threshold",
+      "expected": "min Jaccard over injected near-dup pairs >= 0.8",
+      "actual": [
+        0.951048951048951,
+        40
+      ],
+      "passed": true
+    },
+    {
+      "name": "contamination_injected_flagged",
+      "expected": "20/20 bench items covered, 20 injected docs flagged, 0 clean false positives",
+      "actual": [
+        20,
+        20,
+        20,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "name": "token_accounting_monotone",
+      "expected": "token_before > after heuristic > after dedup and all > 0",
+      "actual": [
+        90405,
+        87825,
+        82881
+      ],
+      "passed": true
+    },
+    {
+      "name": "dedup_groups_nonempty",
+      "expected": "at least 40 duplicate groups; removed count equals sum(size-1)",
+      "actual": [
+        76,
+        80
+      ],
+      "passed": true
+    }
+  ],
+  "runtime_sec": 18.590293645999964,
+  "figures": [
+    "plots/v02_ch02_clean_dedup.svg"
+  ]
+}

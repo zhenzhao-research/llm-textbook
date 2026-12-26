@@ -1,0 +1,22 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have rapidly become a cornerstone of modern natural language processing, powering a wide range of applications from conversational agents and code assistants to automated content generation~\cite{brown2020language, openai2023gpt4}. Their remarkable fluency and adaptability have led to widespread adoption across industry and academia. However, alongside their impressive capabilities, LLMs also present novel challenges in ensuring safe, robust, and predictable behavior, especially in user-facing deployments. A growing body of research has highlighted the risks associated with prompt-based vulnerabilities such as prompt injection attacks, inadvertent unsafe completions, and context leakage~\cite{wei2023jailbroken,perez2022ignore}. As LLMs are increasingly integrated into high-stakes domains, addressing these security and safety concerns is imperative.
+
+The root of many LLM vulnerabilities lies in the prompt—the textual input that conditions model outputs. Unlike traditional software systems where control flow and logic are explicitly programmed and auditable, LLM prompts are often crafted ad hoc by developers or end-users. This paradigm shift introduces unique challenges: prompts may be susceptible to subtle manipulations (e.g., adversarially crafted inputs), may inadvertently elicit unsafe or harmful content, or may leak sensitive information through unintended completions~\cite{wolf2023prompting}. The lack of systematic tools for inspecting, testing, and debugging prompts exacerbates these risks. Currently, practitioners rely heavily on manual trial-and-error or informal best practices for prompt engineering~\cite{reynolds2021prompt}, which are insufficient for robustly securing LLM-driven systems.
+
+Despite the critical importance of prompt security, there is a conspicuous gap in tooling to support developers in understanding how different segments of a prompt influence model behavior. Existing solutions primarily focus on post-hoc filtering or adversarial training~\cite{xu2023survey}, but offer little transparency into the internal mechanics of prompt processing. Furthermore, there is limited empirical evidence on how interactive tools might enhance developer effectiveness in crafting safer prompts or mitigating vulnerabilities prior to deployment.
+
+To address this gap, we propose \textbf{Interactive Prompt Debugger} (IPD), a human-centered tool designed to empower developers in visualizing, testing, and debugging LLM prompts for safer deployment. Our approach centers on an interactive interface that decomposes prompts into segments and provides real-time feedback on each segment's contribution to the generated output. By surfacing potential vulnerabilities—such as segments that trigger unsafe completions or increase susceptibility to prompt injection—the tool enables proactive mitigation during the development cycle. IPD also supports systematic testing against common attack patterns and offers actionable recommendations for secure prompt engineering.
+
+In this paper, we introduce the design and implementation of IPD and present a comprehensive evaluation of its usability and effectiveness in reducing prompt-based vulnerabilities. Through controlled user studies with practitioners and quantitative analysis of vulnerability reduction, we demonstrate that interactive prompt debugging not only improves security outcomes but also fosters deeper understanding of LLM behaviors among developers.
+
+Our main contributions are as follows:
+\begin{itemize}
+    \item We propose \textbf{Interactive Prompt Debugger} (IPD), a novel tool that enables developers to visualize and analyze the influence of individual prompt segments on LLM outputs.
+    \item We design an interactive interface for systematic testing and debugging of prompts, including automated detection of potential vulnerabilities such as prompt injections and unsafe completions.
+    \item We conduct a human-centered evaluation with developers to assess IPD’s usability and its impact on reducing prompt-based vulnerabilities.
+    \item We derive practical guidelines for secure prompt engineering based on our findings, contributing to safer LLM deployment practices.
+\end{itemize}
+
+By bridging the gap between black-box prompting practices and transparent, interactive debugging workflows, our work aims to lay the groundwork for more secure and reliable integration of LLMs into real-world systems.

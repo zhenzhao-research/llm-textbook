@@ -1,0 +1,51 @@
+{
+    "name": "Ananya Sharma",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "TechNova Solutions",
+            "job_duties": "Developed a web-based dashboard for monitoring server health using React and Node.js. Collaborated with senior engineers to optimize API response times, resulting in a 30% improvement. Wrote unit and integration tests to ensure code reliability and maintainability. Participated in weekly Agile sprints, contributing to planning and review meetings. Documented technical workflows and created user guides for internal stakeholders."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Machine Learning Intern",
+            "organization": "DataGenius Labs",
+            "job_duties": "Implemented data preprocessing pipelines for large-scale text datasets using Python and Pandas. Assisted in developing sentiment analysis models with scikit-learn and TensorFlow. Evaluated model performance using precision, recall, and F1-score metrics, presenting findings to the research team. Created visualization dashboards in Tableau to showcase insights from model outputs. Collaborated with cross-functional teams to integrate machine learning solutions into existing products."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Tech in Computer Science and Engineering",
+            "institution": "Indian Institute of Technology Delhi",
+            "main_courses": [
+                "Data Structures and Algorithms",
+                "Operating Systems",
+                "Machine Learning",
+                "Database Management Systems",
+                "Computer Networks"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "A Comparative Study of Text Classification Algorithms on Indian Social Media Data",
+            "venue": "International Conference on Computational Intelligence"
+        }
+    ],
+    "skills": [
+        "Python",
+        "JavaScript",
+        "React",
+        "Machine Learning",
+        "Data Analysis",
+        "SQL",
+        "Team Collaboration",
+        "Problem Solving"
+    ]
+}

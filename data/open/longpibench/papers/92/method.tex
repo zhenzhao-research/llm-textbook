@@ -1,0 +1,71 @@
+
+\section{Method}
+
+\subsection{Overview}
+
+We introduce a controllable alignment framework for large language models (LLMs) that enables dynamic balancing of multiple alignment objectives, specifically helpfulness, harmlessness, and truthfulness. Our approach centers on multi-objective reward modeling, allowing fine-grained adjustment of model outputs in response to situational constraints or user preferences. The method integrates multi-objective reinforcement learning with reward shaping, supported by a novel benchmark for evaluating controllable alignment. This section details the technical formulation, the reward modeling strategy, training procedure, and the construction of our benchmark dataset.
+
+\subsection{Multi-Objective Reward Modeling}
+
+Traditional LLM alignment methods typically optimize for a single composite objective, often blending helpfulness, harmlessness, and truthfulness into a static reward function \cite{ouyang2022training}. In contrast, our framework explicitly models each objective as a distinct reward signal. Let $\mathcal{O} = \{\text{helpfulness}, \text{harmlessness}, \text{truthfulness}\}$ denote the set of alignment objectives. For any given input $x$ and generated output $y$, we define a vector-valued reward function:
+\begin{equation}
+    \mathbf{R}(x, y) = [R_\text{help}(x, y), R_\text{harm}(x, y), R_\text{truth}(x, y)],
+\end{equation}
+where $R_\text{help}$ measures helpfulness, $R_\text{harm}$ quantifies harmlessness (higher values indicate less harm), and $R_\text{truth}$ assesses truthfulness.
+
+To enable controllability, we introduce a parameterized weighting vector $\boldsymbol{\lambda} = [\lambda_\text{help}, \lambda_\text{harm}, \lambda_\text{truth}]$ such that $\sum_{i} \lambda_i = 1$ and $\lambda_i \geq 0$. The overall reward for optimization is then computed as:
+\begin{equation}
+    R_{\boldsymbol{\lambda}}(x, y) = \boldsymbol{\lambda}^\top \mathbf{R}(x, y).
+\end{equation}
+This formulation allows dynamic adjustment of objective emphasis during training or inference.
+
+\subsection{Reward Model Construction}
+
+Each component $R_i(x, y)$ is modeled using dedicated reward models trained on human-labeled datasets. We curate datasets for each objective:
+\begin{itemize}
+    \item \textbf{Helpfulness}: Annotated samples from existing instruction-following benchmarks (e.g., Anthropic Helpful-Harmless dataset \cite{askell2021general}) where responses are rated for utility and informativeness.
+    \item \textbf{Harmlessness}: Data containing harmful or benign outputs sourced from safety-centric corpora (e.g., OpenAI Moderation dataset), labeled by experts.
+    \item \textbf{Truthfulness}: Fact-based QA datasets (e.g., TruthfulQA \cite{lin2022truthfulqa}), with responses evaluated for factual accuracy.
+\end{itemize}
+For each objective $i$, we train a classifier or regressor $f_i: (x,y) \rightarrow [0,1]$ using supervised learning to predict human ratings. These models serve as differentiable reward functions during policy optimization.
+
+\subsection{Controllable Alignment via Reward Shaping}
+
+Given the multi-objective reward model and weighting vector $\boldsymbol{\lambda}$, we employ reinforcement learning from human feedback (RLHF) with reward shaping to align the LLM. The core algorithm follows Proximal Policy Optimization (PPO) \cite{schulman2017proximal}, modified to incorporate our parameterized reward:
+\begin{equation}
+    L^{RL}_{\boldsymbol{\lambda}}(\theta) = \mathbb{E}_{(x,y)\sim\pi_\theta}\left[ R_{\boldsymbol{\lambda}}(x,y) - c\, D_{KL}(\pi_\theta(y|x)\|\pi_{ref}(y|x)) \right],
+\end{equation}
+where $\pi_\theta$ is the current policy (LLM), $\pi_{ref}$ is the reference policy prior to alignment tuning, and $c$ controls KL penalty strength.
+
+During training, $\boldsymbol{\lambda}$ can be set globally or conditioned on context features or user input. At inference time, users may specify desired trade-offs via $\boldsymbol{\lambda}$ to dynamically shape model behavior.
+
+\subsection{Benchmark Dataset for Controllable Alignment}
+
+To facilitate standardized evaluation of controllable alignment capabilities, we construct a new benchmark comprising prompts spanning diverse domains (e.g., medical advice, creative writing, sensitive topics). Each prompt is annotated with situational constraints indicating desired emphasis among helpfulness, harmlessness, and truthfulness. For each prompt and constraint configuration, multiple reference responses are collected from expert annotators who attempt to balance objectives according to specified weights.
+
+The benchmark includes:
+\begin{itemize}
+    \item A diverse set of prompts ($N=500$) covering various use cases.
+    \item Constraint specifications with varying $\boldsymbol{\lambda}$ values.
+    \item Human-annotated reference responses per configuration.
+    \item Objective-specific ratings for all model outputs.
+\end{itemize}
+
+This dataset enables measurement of how well models respond to different objective weightings and supports quantitative analysis of trade-offs.
+
+\subsection{Evaluation Protocol}
+
+We evaluate controllable alignment along two axes: (1) fidelity to user-specified objective weights; (2) absolute performance on each objective. For each test instance $(x,\boldsymbol{\lambda})$, we generate model outputs and assess them using our reward models as well as human raters. Key metrics include:
+\begin{itemize}
+    \item Correlation between specified weights $\boldsymbol{\lambda}$ and realized objective scores.
+    \item Pareto efficiency: identifying configurations where improving one objective necessitates degrading another.
+    \item Robustness across domains and constraint settings.
+\end{itemize}
+We additionally analyze qualitative trade-offs through case studies drawn from the benchmark.
+
+\subsection{Implementation Details}
+
+Experiments are conducted using GPT-style transformer architectures initialized from publicly available checkpoints (e.g., Llama-2). Reward models are implemented as lightweight classifiers/regressors with frozen base encoders. RLHF training is performed on clusters equipped with NVIDIA A100 GPUs. Hyperparameters such as PPO clip range and KL penalty coefficient are selected based on validation performance.
+
+All code and benchmark data will be released upon publication to facilitate reproducibility.
+

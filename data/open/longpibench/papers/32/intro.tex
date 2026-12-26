@@ -1,0 +1,25 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have revolutionized natural language processing (NLP), demonstrating remarkable proficiency across a wide range of tasks and languages. Their success is particularly evident in high-resource languages, where abundant data enables models to learn rich linguistic representations and achieve state-of-the-art performance on benchmarks such as GLUE \cite{wang2018glue} and SuperGLUE \cite{wang2019superglue}. Recent advances in multilingual pre-training, exemplified by models like mBERT \cite{devlin2019bert}, XLM-R \cite{conneau2020unsupervised}, and GPT-4 \cite{openai2023gpt4}, have extended these capabilities to dozens of languages, facilitating cross-lingual transfer and enabling zero-shot learning in many settings.
+
+Despite these advances, significant challenges remain for LLMs when confronted with low-resource languages and code-switched text. Low-resource languages—those with limited digital presence and annotated corpora—often suffer from underrepresentation during pre-training, resulting in degraded performance and systematic biases \cite{joshi2020state}. Code-switching, the practice of alternating between two or more languages within a single utterance or document, is ubiquitous in multilingual societies but remains an underexplored phenomenon in NLP research \cite{solorio2008learning}. These linguistic phenomena pose unique challenges for LLMs: tokenization errors, out-of-vocabulary words, syntactic ambiguity, and semantic drift are exacerbated when models encounter code-switched inputs or low-resource language segments. Consequently, existing benchmarks and evaluation protocols fall short of capturing model robustness in realistic multilingual settings.
+
+The gap between current LLM capabilities and the needs of linguistically diverse populations is further amplified by the lack of standardized datasets and metrics targeting code-switched and low-resource scenarios. While efforts such as XTREME \cite{hu2020xtreme} and FLORES-101 \cite{goyal2022flores} have broadened the scope of multilingual evaluation, they primarily focus on monolingual or translation-based tasks, rarely addressing the intricacies of mixed-language inputs. Moreover, most prior work assumes that improvements in high-resource languages will transfer to all others—a premise that does not hold for many low-resource contexts due to differences in syntax, morphology, orthography, and sociolinguistic factors.
+
+To address this critical gap, our work presents a systematic study of LLM robustness in low-resource languages and code-switched texts. We introduce a comprehensive benchmark dataset encompassing multiple language pairs—each combining one high-resource and one low-resource language—and spanning diverse domains such as social media conversations, formal documents, and spoken transcripts. Our benchmark captures naturally occurring patterns of code-switching alongside curated examples designed to probe model weaknesses. In addition to dataset construction, we propose novel evaluation metrics tailored to linguistic robustness: these metrics quantify not only overall accuracy but also the degree to which models preserve meaning across code-switch boundaries and handle rare tokens characteristic of low-resource settings.
+
+Our approach goes beyond evaluation by investigating methods for enhancing LLM performance in these challenging scenarios. We explore fine-tuning strategies leveraging small-scale annotated data from target language pairs and domains. Additionally, we propose token normalization techniques—such as subword regularization and adaptive tokenization—to mitigate issues arising from orthographic variation and out-of-vocabulary words prevalent in low-resource contexts. By systematically analyzing the impact of these interventions across our benchmark tasks, we aim to inform the design of more inclusive multilingual AI systems.
+
+In summary, our study provides new insights into the linguistic robustness of LLMs under realistic conditions that reflect global language diversity. We hope that our findings will spur further research into equitable NLP technologies capable of serving speakers of all languages.
+
+\vspace{1em}
+\noindent
+\textbf{Our main contributions are summarized as follows:}
+\begin{itemize}
+    \item We construct a new benchmark dataset for evaluating LLM robustness on code-switched text mixing high-resource and low-resource languages across multiple domains.
+    \item We introduce novel evaluation metrics specifically designed to measure linguistic robustness at both lexical and semantic levels in multilingual code-switched scenarios.
+    \item We systematically assess baseline LLMs on our benchmark and identify failure modes unique to code-switched low-resource inputs.
+    \item We propose fine-tuning strategies and token normalization methods that improve model performance on mixed-language tasks without requiring large-scale additional data.
+    \item Our analyses provide actionable recommendations for building inclusive multilingual AI systems that better serve underrepresented linguistic communities.
+\end{itemize}

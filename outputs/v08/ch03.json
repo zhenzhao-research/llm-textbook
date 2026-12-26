@@ -1,0 +1,118 @@
+{
+  "chapter": "8.3",
+  "lab": "harness_judge_bias_pareto",
+  "seed": 7,
+  "config": {
+    "n_pairs": 80,
+    "first_position_bonus_biased": 0.55,
+    "human_noise_indices": [
+      0,
+      2,
+      4,
+      16,
+      18,
+      20,
+      32,
+      44
+    ]
+  },
+  "metrics": {
+    "n": 80,
+    "agreement": 0.9,
+    "kappa": 0.8476190476190476,
+    "judge_truth_accuracy": 1.0,
+    "unbiased_accuracy": 1.0,
+    "biased_accuracy": 0.5625,
+    "position_bias": {
+      "n": 80,
+      "flip_count": 50,
+      "flip_rate": 0.625,
+      "first_position_win_rate": 0.8125
+    },
+    "position_bias_pairs": {
+      "flipped": 50,
+      "n": 80
+    },
+    "pareto": {
+      "names": [
+        "M0",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7"
+      ],
+      "effect": [
+        0.62,
+        0.71,
+        0.74,
+        0.78,
+        0.8,
+        0.76,
+        0.84,
+        0.7
+      ],
+      "cost": [
+        0.1,
+        0.2,
+        0.35,
+        0.5,
+        0.9,
+        0.45,
+        1.6,
+        0.3
+      ],
+      "front_indices": [
+        0,
+        1,
+        2,
+        5,
+        3,
+        4,
+        6
+      ],
+      "front_names": [
+        "M0",
+        "M1",
+        "M2",
+        "M5",
+        "M3",
+        "M4",
+        "M6"
+      ]
+    },
+    "reproducible": true
+  },
+  "assertions": [
+    {
+      "name": "harness_reproducible_metadata",
+      "expected": "同 seed 两次输出一致；每行含 prompt/response/meta.seed",
+      "actual": "80 rows, reproducible=True, keys=['id', 'index', 'meta', 'prompt', 'prompt_template', 'response']",
+      "passed": true
+    },
+    {
+      "name": "judge_human_agreement",
+      "expected": "无偏 judge 与含噪人工标签 agreement≥0.85 且 κ≥0.7",
+      "actual": "agreement=0.9000, kappa=0.8476, judge_acc=1.0000",
+      "passed": true
+    },
+    {
+      "name": "position_bias_detected",
+      "expected": "交换顺序翻转率>0.3 且带偏 judge 准确率低于无偏",
+      "actual": "bias={'n': 80, 'flip_count': 50, 'flip_rate': 0.625, 'first_position_win_rate': 0.8125}, biased_acc=0.562, unbiased_acc=1.000",
+      "passed": true
+    },
+    {
+      "name": "pareto_front_correct",
+      "expected": "[0,1,2,5,3,4,6] 且不含被支配点 7",
+      "actual": "front=[0, 1, 2, 5, 3, 4, 6]",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.241,
+  "figures": [
+    "plots/v08_ch03_harness.svg"
+  ]
+}

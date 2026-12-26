@@ -1,0 +1,149 @@
+schema: llmbook.domain_data_triage.v1
+checked_at: '2026-12-25'
+definition: >-
+  B47 对 6.7 liu2026longpibench 用公开 LongPIBench + deepset/prompt-injections 完成 CPU 机制试点后，
+  对剩余 34 条 needs_domain_data 锚点按“所需资源”做三档机械分诊。B48 将 patel2026leaderboards
+  用 CODS 2025 公开榜单切片移入 Lab（6.6）；B49 将 nema2026compression 用 SmolLM2-135M 开源权重 +
+  WikiText-2 节选移入 Lab（3.5）；B51 将 jorgensen2026saesteer 用 SmolLM2-135M 开源权重 +
+  WikiText-2 派生概念做 tiny-SAE steering 机制试点后移入 Lab（8.4）；B52 将 shportko2026paraphrase
+  用公开 HC3 open_qa 长度匹配切片、Qwen2.5-1.5B-Instruct 改写器与 TF-IDF/风格特征/DistilBERT 检测器
+  做 CPU 改写攻击鲁棒性试点后移入 Lab（9.2），剩余 30 条。分档只表示进入
+  Lab 的门槛，不表示论文质量、重要性或已完成验证；剩余 30 条仍是 literature_anchor_not_in_lab。
+tiers:
+  public_small_probe:
+    label: 公开小数据集可试点
+    meaning: 只需公开小规模数据与 CPU 代码，无需预训练模型权重或私有数据。
+    next_step: 先核验公开数据许可与体量并写数据卡，再做机制试点；未核实前只写候选。
+  needs_open_model:
+    label: 需开源预训练模型/权重
+    meaning: 数据可公开，但机制验证需要加载开源模型权重、生成器或检索/嵌入模型；CPU 可能慢跑或需 GPU。
+    next_step: 先核实模型许可、体量与 CPU 可行性；优先选小模型做明确标注的机制切面。
+  needs_private_or_large:
+    label: 需私有、受控或大规模数据/算力
+    meaning: 依赖私有/敏感数据、人工评分、大规模语料/训练算力或高门槛工具链。
+    next_step: 保留文献锚点；等有许可数据或算力预算再评估，不用合成结果冒充领域证据。
+counts_expected:
+  public_small_probe: 0
+  needs_open_model: 18
+  needs_private_or_large: 12
+anchors:
+  ryan2026generative:
+    tier: needs_private_or_large
+    need: 生成式数据策展用于 LLM 预训练；需要大规模预训练语料与训练算力
+    next_action: 保留文献锚点；等有许可预训练语料与小模型训练预算再评估
+  vanoort2026gptnl:
+    tier: needs_private_or_large
+    need: GPT-NL 荷兰语公开语料规模大且需核实许可与快照大小
+    next_action: 先核实许可、体量与下载可行性，再决定是否做纯语料统计切面
+  mishra2026pruningfragility:
+    tier: needs_open_model
+    need: 推理重要性归因用于剪枝；需开源 LM 与推理 benchmark
+    next_action: 选开源小模型与短推理集做归因重排稳定性切面，不声称论文全量
+  huang2026tessy:
+    tier: needs_private_or_large
+    need: 教师-学生协作微调推理模型；需要多个模型微调与训练算力
+    next_action: 保留文献；等有训练算力预算再评估
+  necula2026quality:
+    tier: needs_private_or_large
+    need: 高质量指令数据对早期指令微调的影响；需指令数据与微调算力
+    next_action: 可先核验公开指令集许可，但训练需 GPU 或预算，暂不试点
+  upasani2026specprefill:
+    tier: needs_open_model
+    need: 跨家族 speculative prefill 长上下文压缩；需多个开源长上下文 LLM
+    next_action: 等可加载至少两个开源长上下文模型并评估 CPU 成本后再做
+  tungsununtham2026effcomp:
+    tier: needs_private_or_large
+    need: 混合强化与监督的提示压缩器训练；需训练算力与 LLM
+    next_action: 保留文献；不把推理启发式写成 RL 压缩器结果
+  mahabaduge2026sinhala:
+    tier: needs_open_model
+    need: 僧伽罗语稀疏/稠密/混合 RAG；需僧伽罗语语料与检索/生成模型
+    next_action: 先核验公开僧伽罗语语料；模型可先用多语言小模型做检索切面
+  gunjal2026hybridscheme:
+    tier: needs_private_or_large
+    need: 英语与马拉地语政府方案检索；语料许可未核验且需多语言检索模型
+    next_action: 先核验政府语料许可与可得性；暂不试点
+  jain2026cuer:
+    tier: needs_open_model
+    need: RAG 过程评估（不止最终答案）；需 LLM 生成轨迹与标注数据
+    next_action: 先核验论文数据公开性；可用开源小模型跑少量轨迹
+  leung2026citationverify:
+    tier: needs_open_model
+    need: 引用核验器基准；需引用核验数据与模型评测
+    next_action: 核验公开数据与轻量模型，先做规则或小模型切面
+  kurakin2026agentswarm:
+    tier: needs_open_model
+    need: 自适应提示注入多智能体攻击；需攻击、目标与裁判 LLM
+    next_action: 用开源小模型做有限轮次机制切面，不声称攻击 SOTA
+  hernandez2026vitexplainer:
+    tier: needs_open_model
+    need: ViT 交互解释；需开源 ViT 权重与图像样例
+    next_action: 可加载小 ViT 做解释演示切面，CPU 可行但非论文全量
+  alam2026spatialblindspot:
+    tier: needs_open_model
+    need: VLM 空间盲区；需开源 VLM 权重与空间问答样例
+    next_action: 需能跑 VLM 的权重与算力；CPU 仅可做极小模型演示
+  s2026wheretolook:
+    tier: needs_open_model
+    need: VLM 视觉编码器因果追踪；需 VLM 权重与干预实验
+    next_action: 保留文献；待有可跑的小 VLM 与算力
+  kim2026integral:
+    tier: needs_open_model
+    need: VLM 表示生成图像；需 VLM 与图像生成模型
+    next_action: 保留文献；需生成模型权重与算力
+  gong2026mosstokenizer:
+    tier: needs_private_or_large
+    need: 音频 tokenizer 扩展；需大规模音频语料与训练算力
+    next_action: 保留文献；不把文本 tokenizer 结果冒充音频 tokenizer
+  eom2026siamctc:
+    tier: needs_private_or_large
+    need: 语音表示单调时间对齐；需语音语料与训练算力
+    next_action: 保留文献
+  li2026knowhal:
+    tier: needs_open_model
+    need: 知识驱动多模态幻觉基准；需公开基准数据与 VLM 推理
+    next_action: 先核验基准公开性；开源小 VLM 可跑子集
+  lu2026vtkbench:
+    tier: needs_open_model
+    need: 语言先验诊断基准；需基准数据与 VLM 推理
+    next_action: 核验数据许可，子集加开源小 VLM
+  zhang2026ratercentral:
+    tier: needs_private_or_large
+    need: 临床有序评估 MLLM 评分者中心趋势偏差；涉及临床评分数据（私有或敏感）
+    next_action: 无授权不碰临床数据；保留文献锚点
+  ma2026planpatching:
+    tier: needs_open_model
+    need: 定位 LLM 潜在规划（线性探针）；需开源 LLM 与规划数据集
+    next_action: 可用小 LM 加公开或合成规划集做探针稳定性切面
+  deng2026personateaming:
+    tier: needs_open_model
+    need: Persona 驱动红队；需生成模型与人类或模拟评审数据
+    next_action: 用开源小模型做 persona 提示多样性切面，不声称人评
+  yuan2026agenticred:
+    tier: needs_open_model
+    need: 演化式 agent 红队；需攻击与目标 LLM
+    next_action: 开源小模型有限轮次机制切面
+  iyer2025semanticgrading:
+    tier: needs_open_model
+    need: 语义熵预测人工评分分歧；需 ASAP-SAS 与多次 LLM 生成或蕴含模型
+    next_action: 核验 ASAP-SAS 许可；小 NLI 模型加小 LM 做子集
+  lin2026fase:
+    tier: needs_open_model
+    need: 代码质量快速自适应语义熵；需代码 LM 与代码数据集
+    next_action: 需代码 LM；保留文献
+  zhao2026cgmia:
+    tier: needs_open_model
+    need: 代码生成 benchmark 数据泄漏成员推断；需代码生成模型与 HumanEval 类数据
+    next_action: HumanEval 公开可访问已核实；需先选开源小代码模型
+  hsiang2026leandojov2:
+    tier: needs_private_or_large
+    need: LeanDojo-v2 定理证明库；需 Lean 工具链、证明语料与模型或算力
+    next_action: 保留文献；工具链与算力门槛高
+  xu2026scalingrepro:
+    tier: needs_private_or_large
+    need: AI 辅助大规模复制 384 篇政治学论文；需论文全文或数据与人工复核成本
+    next_action: 保留文献；数据与复核成本高
+  coakley2026openairepro:
+    tier: needs_private_or_large
+    need: AI 会议十年论文开放与复现统计；需大规模文献元数据集
+    next_action: 可考虑 OpenAlex 公开元数据，但体量大且偏描述统计；保留观察

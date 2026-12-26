@@ -1,0 +1,31 @@
+
+\section{Introduction}
+
+Scientific progress is fundamentally driven by the synthesis of knowledge across an ever-expanding body of literature. The exponential growth in scholarly publications, propelled by open-access initiatives and digital dissemination platforms, has rendered manual literature review and synthesis increasingly challenging~\cite{bornmann2015growth}. Researchers must not only stay abreast of developments within their own fields but also integrate insights from adjacent disciplines to foster interdisciplinary innovation. Domains such as bioinformatics and AI ethics exemplify this complexity, where rapid advances and cross-disciplinary interactions necessitate agile and reliable methods for distilling structured insights from large corpora.
+
+Recent years have witnessed the emergence of Large Language Models (LLMs) as transformative tools for information retrieval, summarization, and question answering~\cite{brown2020language,openai2023gpt4}. LLMs demonstrate impressive capabilities in understanding context, extracting relevant facts, and generating coherent text, making them attractive candidates for automating aspects of scientific literature synthesis. Early explorations have shown promise in using LLMs to assist with survey generation~\cite{gupta2023survey}, systematic reviews~\cite{zhu2023large}, and knowledge base construction~\cite{li2022science}. However, the deployment of LLM-powered agents in high-stakes scientific workflows is hampered by several critical limitations:
+
+\begin{itemize}
+    \item \textbf{Reliability and Accuracy}: LLM-generated summaries may contain factual inaccuracies or omit crucial findings, potentially misleading researchers~\cite{bang2023multitask}.
+    \item \textbf{Comprehensiveness}: Existing systems often struggle to capture nuanced relationships among studies or identify subtle knowledge gaps—an essential task for advancing research frontiers~\cite{wolf2020transformers}.
+    \item \textbf{Interdisciplinary Synthesis}: The ability to meaningfully connect concepts across domains remains a significant challenge due to domain-specific jargon and heterogeneous research methodologies~\cite{sutton2019ai}.
+    \item \textbf{Evaluation Benchmarks}: The absence of standardized benchmarks tailored to literature synthesis impedes rigorous evaluation and iterative improvement of LLM-based assistants.
+\end{itemize}
+
+Addressing these gaps is crucial for realizing the potential of LLMs as trustworthy partners in scientific discovery. While recent works have focused on general-purpose summarization or citation-based recommendation systems~\cite{wang2020cord}, there remains a lack of dedicated tools that facilitate comprehensive literature synthesis—particularly those that can reliably highlight related work, expose knowledge gaps, and support interdisciplinary exploration.
+
+In this paper, we introduce the \emph{LLM-Powered Scientific Discovery Assistant for Literature Synthesis} (hereafter referred to as SciSynth). SciSynth is an agentic system designed to autonomously ingest collections of scientific abstracts, generate structured syntheses that summarize related work, and explicitly identify unresolved questions within a research area. To enable systematic evaluation and reproducible benchmarking, we present \emph{SciSynthBench}, a novel dataset comprising paired sets of scientific abstracts alongside human-authored syntheses. This benchmark spans multiple disciplines with a particular emphasis on bioinformatics and AI ethics—domains characterized by complex interdependencies and fast-evolving literatures.
+
+Our approach leverages recent advances in prompt engineering, retrieval-augmented generation (RAG), and multi-agent collaboration frameworks to enhance both reliability and depth of synthesis. Specifically, SciSynth incorporates mechanisms for fact verification, citation grounding, and explicit gap detection. We further evaluate the system's outputs through both automatic metrics (e.g., coverage, factuality) and expert human annotation, establishing robust baselines for future research.
+
+By making our models, codebase, and benchmark publicly available, we seek to catalyze the development of next-generation LLM-powered tools that support scientific reasoning at scale. Our contributions are summarized as follows:
+
+\begin{itemize}
+    \item We propose SciSynth, an LLM-driven agentic framework for automated literature synthesis that reliably summarizes related work and identifies knowledge gaps across diverse scientific domains.
+    \item We introduce SciSynthBench: an open-source benchmark dataset containing curated pairs of scientific abstracts and corresponding human-written syntheses with explicit gap annotations.
+    \item We design new evaluation protocols—including coverage analysis, factuality assessment, and gap detection accuracy—to rigorously measure the performance of literature synthesis systems.
+    \item We conduct extensive experiments in interdisciplinary areas such as bioinformatics and AI ethics to demonstrate the effectiveness of SciSynth in supporting researchers' workflows.
+    \item We release all code, models, datasets, and evaluation scripts to promote transparency, reproducibility, and community-driven advancement in LLM-assisted scientific discovery.
+\end{itemize}
+
+Through these contributions, our work aims to bridge the reliability gap in LLM-powered literature synthesis while providing foundational resources for future research in automated scientific reasoning. We anticipate that SciSynth will serve not only as a practical tool for researchers but also as a catalyst for methodological innovation at the intersection of artificial intelligence and scientific practice.

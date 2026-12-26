@@ -1,0 +1,34 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Findings and Contributions}
+
+Our study introduces a novel framework, \textit{AI-Guided Social Policy Simulation for Economic Forecasting}, which synergistically integrates large language model (LLM) reasoning with agent-based modeling to simulate and interpret the long-term impacts of diverse social and economic policies. Through this integration, our system generates interpretable causal narratives that elucidate the underlying mechanisms driving predicted outcomes, thereby advancing both the accuracy and transparency of AI-assisted policy analysis.
+
+A key contribution is the development of a benchmark suite designed to evaluate policy simulation accuracy across multiple scenarios. This benchmark not only facilitates comparative analysis among different modeling approaches but also establishes a standardized metric for assessing predictive fidelity in complex social systems. Moreover, by foregrounding explainability through causal narrative generation, our framework addresses critical concerns regarding the opacity of AI-driven decision support tools, offering a pathway toward more transparent and accountable public sector applications.
+
+Experimental results demonstrate that our integrated approach yields improved alignment between simulated outcomes and historical policy effects compared to traditional agent-based or purely statistical models. The causal narratives produced by LLMs further enhance stakeholder trust and understanding, enabling policymakers to scrutinize model predictions and underlying assumptions effectively.
+
+\subsection{Limitations}
+
+Despite these promising results, several limitations warrant discussion. First, while our framework leverages the generalization capabilities of LLMs for reasoning about policy effects, it remains sensitive to biases inherent in training data. LLMs may inadvertently perpetuate historical inequities or misinterpret context-specific nuances, potentially affecting both simulation accuracy and narrative validity. Mitigating such risks requires ongoing refinement of prompt engineering strategies and careful curation of input datasets.
+
+Second, the agent-based models employed in our simulations rely on simplified representations of social dynamics and economic interactions. Although such abstractions are necessary for computational tractability, they may overlook emergent behaviors or interdependencies present in real-world systems. This abstraction can limit the external validity of simulation outcomes, particularly when extrapolating to novel policy scenarios or heterogeneous populations.
+
+Third, our evaluation benchmarks—while comprehensive within the scope of available historical data—are constrained by limited access to high-resolution longitudinal datasets for many policy domains. As a result, some aspects of model performance may be underexplored or subject to overfitting on well-documented cases. Expanding the benchmark suite to encompass richer data sources would enhance robustness and generalizability.
+
+Furthermore, the interpretability of generated causal narratives is contingent upon the quality and relevance of LLM outputs. While we employ automated metrics for narrative coherence and human-in-the-loop validation, subjective assessments remain a challenge. Ensuring consistency and actionable insights across diverse stakeholders necessitates further work in standardizing narrative evaluation methodologies.
+
+\subsection{Future Research Directions}
+
+Several avenues for future research emerge from these limitations. Enhancing the fidelity of agent-based models through integration with micro-level survey data or real-time socioeconomic indicators could improve simulation realism. Incorporating reinforcement learning or other adaptive mechanisms may allow agents to better reflect evolving preferences and behavioral responses to policy interventions.
+
+Addressing LLM bias and improving contextual adaptation remain critical priorities. Techniques such as domain-specific fine-tuning, adversarial debiasing, or hybrid human-AI oversight could bolster reliability and reduce unintended consequences in generated explanations.
+
+Expanding the benchmark suite to include international case studies, multi-modal data (e.g., text, images, networks), and counterfactual analyses would further strengthen evaluation rigor. Additionally, exploring participatory frameworks where policymakers and affected communities co-design simulation scenarios could foster greater inclusivity and relevance.
+
+Finally, rigorous field validation—via pilot deployments in governmental or non-governmental organizations—will be essential to assess practical utility, scalability, and ethical implications in real-world decision-making contexts.
+
+\subsection{Conclusion}
+
+In summary, our research advances the state-of-the-art in AI-guided policy simulation by combining predictive accuracy with interpretability. While challenges persist regarding model bias, abstraction limits, and evaluation standards, our framework lays foundational groundwork for transparent AI use in public decision-making. Continued interdisciplinary collaboration will be vital to realize its full potential for socially beneficial innovation.

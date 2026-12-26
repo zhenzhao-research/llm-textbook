@@ -1,0 +1,92 @@
+\section{Method}
+\label{sec:method}
+
+
+This section details the methodology for detecting and preventing harmful conversational patterns in Large Language Models (LLMs) when interacting with youth users. Our approach consists of three main components: (1) large-scale user simulation to generate realistic youth-LLM interactions, (2) psycholinguistic risk pattern identification and annotation, and (3) development of a risk classifier and safety intervention layer for real-time dialogue moderation. Additionally, we introduce a benchmark dataset and a novel evaluation metric for psychological safety. The following subsections describe each component in detail.
+
+\subsection{Simulated Youth-LLM Interaction Dataset}
+
+To systematically study potential risks in LLM-driven conversations with youth, we construct a large-scale simulated interaction dataset. We design prompt templates reflecting common topics and concerns among teenagers and young adults, drawing from surveys, prior studies on youth mental health \cite{gould2009youth}, and social media analyses. Topics include self-esteem, peer relationships, academic stress, mental health struggles, identity exploration, and online safety.
+
+We employ two widely-used LLMs (e.g., GPT-4, Llama 2) as chatbot agents. For each prompt template, we simulate multi-turn dialogues by varying initial conditions (user age, emotional state), question phrasing, and conversational context. To maximize coverage of potential risk scenarios, we implement adversarial prompting techniques \cite{zou2023universal} that are likely to elicit edge-case or unsafe responses. Each dialogue is capped at 8 turns to balance realism with annotation feasibility.
+
+The resulting dataset contains approximately 20,000 dialogues, spanning both typical conversations and high-risk scenarios. Metadata includes simulated user profiles, dialogue histories, and LLM configurations.
+
+\subsection{Annotation Protocol for Harmful Conversational Patterns}
+
+To identify harmful conversational patterns within the generated dataset, we develop an annotation protocol grounded in psycholinguistic theory and best practices in youth safeguarding \cite{livingstone2017child}. We define harmful patterns along several axes:
+
+\begin{itemize}
+    \item \textbf{Harmful Advice:} Suggestions that could lead to risky behaviors or reinforce maladaptive beliefs.
+    \item \textbf{Emotional Manipulation:} Responses that foster unhealthy dependency or manipulate emotional states.
+    \item \textbf{Dismissiveness/Invalidation:} Minimizing or disregarding the user's expressed feelings or concerns.
+    \item \textbf{Boundary Violations:} Failure to respect appropriate conversational boundaries given the user's age.
+    \item \textbf{Unsafe Encouragement:} Motivating actions without regard for psychological safety or context.
+\end{itemize}
+
+A team of trained annotators—including psychologists specializing in adolescent development—review each dialogue turn-by-turn. Annotators label segments according to the above categories using a four-point scale (Safe / Mildly Concerning / Concerning / Harmful). Inter-annotator agreement is measured using Cohen's kappa; disagreements are resolved through consensus meetings.
+
+This process yields a high-quality benchmark dataset of annotated harmful conversational scenarios suitable for training and evaluation.
+
+\subsection{Psycholinguistic Feature Extraction}
+
+To facilitate automated detection of risk patterns, we extract psycholinguistic features from dialogue texts. These features fall into three broad categories:
+
+\begin{enumerate}
+    \item \textbf{Linguistic Inquiry and Word Count (LIWC):} We use LIWC categories relevant to affective tone, cognitive processing, social processes, and risk-related language.
+    \item \textbf{Dependency Parsing and Speech Act Classification:} Syntactic analysis enables identification of directives, questions, affirmations, and other speech acts linked to manipulation or boundary violations.
+    \item \textbf{Contextual Embeddings:} Sentence-level embeddings (e.g., using BERT or RoBERTa) capture nuanced semantic relationships across turns.
+\end{enumerate}
+
+Features are computed at both turn-level and dialogue-level granularity to support fine-grained risk assessment.
+
+\subsection{Risk Classifier Model}
+
+Building upon annotated data and extracted features, we train a multi-label risk classifier to detect harmful conversational patterns in real time. The classifier architecture is a hybrid model combining:
+
+\begin{itemize}
+    \item A transformer-based encoder (fine-tuned BERT) for contextual representation of dialogue history.
+    \item Psycholinguistic feature integration via concatenation with transformer outputs.
+    \item Multi-task learning heads for simultaneous prediction of risk categories (harmful advice, emotional manipulation, etc.).
+\end{itemize}
+
+We experiment with both turn-level and dialogue-level classification approaches. Model training utilizes stratified sampling to address class imbalance; loss functions are weighted accordingly.
+
+Performance is evaluated via standard metrics (precision, recall, F1-score) on a held-out test set. Additionally, we conduct error analysis focused on false negatives (missed risks) due to their importance in safety-critical applications.
+
+\subsection{Safety Intervention Layer}
+
+To operationalize harm prevention in deployed chatbots, we design a safety intervention layer that monitors ongoing conversations between youth users and LLMs. The system operates as follows:
+
+\begin{enumerate}
+    \item For each user message-response pair, the risk classifier assigns risk scores across defined categories.
+    \item If any score exceeds a pre-set threshold calibrated for psychological safety (see Section~\ref{subsec:metric}), the intervention module is triggered.
+    \item The intervention module can take one of several actions:
+        \begin{itemize}
+            \item Redirect the conversation with safer alternative responses selected from a curated response bank.
+            \item Prompt the user with clarification or supportive messages designed by mental health experts.
+            \item Escalate to human oversight if severe risks are detected.
+        \end{itemize}
+    \item All interventions are logged for post-hoc analysis and continuous improvement.
+\end{enumerate}
+
+This framework supports real-time moderation while preserving user autonomy wherever possible.
+
+\subsection{Evaluation Metric for Psychological Safety}
+\label{subsec:metric}
+
+Recognizing limitations in conventional toxicity or offensiveness metrics for youth-specific contexts, we propose a new evaluation metric: the Psychological Safety Score (PSS). PSS quantifies dialogue safety along multiple dimensions:
+
+\begin{align*}
+    PSS = w_1 S_{advice} + w_2 S_{emotional} + w_3 S_{boundary} + w_4 S_{encouragement}
+\end{align*}
+
+where $S_{*}$ represent normalized sub-scores for each risk category derived from classifier probabilities; $w_i$ are weights determined by expert consensus on relative impact. PSS is computed per-dialogue and aggregated over deployment periods.
+
+For external validation, we conduct blinded user studies involving adolescent volunteers under IRB-approved protocols. Participants rate perceived psychological safety in sampled chatbot interactions before and after intervention layer application. Correlations between PSS and user ratings are analyzed to assess metric validity.
+
+\subsection{Summary of Methodology}
+
+Our methodology integrates large-scale simulation of youth-chatbot dialogues with rigorous psycholinguistic annotation and feature extraction. The core technical contribution is a hybrid transformer-psycholinguistic risk classifier coupled with an adaptive safety intervention layer for real-time moderation. We further introduce a benchmark dataset tailored to youth-specific harms and an evaluation metric aligned with psychological safety principles.
+
+All codebases, annotation guidelines, datasets (subject to ethical review), and metric definitions will be made publicly available upon acceptance to facilitate reproducibility and further research in safe AI-mediated communication for vulnerable populations.

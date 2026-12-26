@@ -1,0 +1,35 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Takeaways}
+
+This work presents a comprehensive approach to enhancing accessible communication by integrating speech recognition, machine translation, and text simplification within a unified AI-driven system. Our proposed framework demonstrates the feasibility of real-time translation and simplification pipelines designed specifically for individuals with disabilities or limited literacy. Through the development and deployment of tailored evaluation metrics—covering translation accuracy, readability, and accessibility—we address crucial gaps in the assessment of multimodal assistive technologies. The empirical results indicate that our system not only maintains competitive translation accuracy but also substantially improves textual readability and user-perceived accessibility compared to baseline models.
+
+A significant contribution of this research lies in its holistic consideration of end-user needs. By explicitly measuring accessibility and readability alongside conventional translation quality, we provide a more nuanced understanding of how AI systems can support inclusive communication. Furthermore, our findings highlight the value of adaptive simplification strategies: dynamically adjusting output complexity based on user profiles leads to measurable improvements in user satisfaction and comprehension.
+
+The interdisciplinary nature of our approach also underscores the importance of collaboration between natural language processing (NLP), human-computer interaction (HCI), and accessibility research communities. By bridging these domains, our study paves the way for future advancements in multimodal assistive technologies and inclusive AI design.
+
+\subsection{Limitations}
+
+Despite these promising results, several limitations must be acknowledged. First, while our evaluation metrics capture key aspects of translation accuracy, readability, and accessibility, they may not fully encompass the diverse needs of all target users. For instance, individuals with specific cognitive or sensory impairments might require additional adaptations beyond those currently supported by our system. User studies conducted as part of this research were limited in scope and demographic diversity; larger-scale evaluations across varied populations are necessary to validate generalizability.
+
+Second, the real-time performance of our system is contingent on hardware capabilities and network latency. While latency measurements remain within acceptable bounds under controlled settings, deployment in resource-constrained environments or regions with unreliable connectivity may yield suboptimal experiences. Further optimization is required to ensure robust operation across heterogeneous devices.
+
+Third, current text simplification modules primarily leverage rule-based and supervised learning techniques trained on existing corpora. These approaches may struggle with domain-specific terminology or idiomatic expressions that frequently occur in conversational contexts. The lack of large-scale annotated datasets tailored for simplification in assistive settings limits both the coverage and adaptability of our models.
+
+Additionally, privacy and ethical considerations present ongoing challenges. Real-time processing of speech data raises concerns regarding user consent, data security, and potential misuse—especially when deployed in sensitive environments such as healthcare or education. Our study does not yet incorporate federated learning or differential privacy mechanisms that could mitigate these risks.
+
+\subsection{Future Research Directions}
+
+To address these limitations, several avenues for future work emerge:
+
+\begin{itemize}
+    \item \textbf{Expanded User-Centered Evaluations:} Conducting comprehensive studies involving participants with a broader range of disabilities, linguistic backgrounds, and literacy levels will help refine system design and evaluation metrics.
+    \item \textbf{Adaptive Personalization:} Incorporating advanced user modeling techniques could enable more granular adaptation of translation and simplification outputs based on individual preferences, cognitive profiles, or contextual factors.
+    \item \textbf{Robustness Across Devices:} Exploring lightweight model architectures and edge computing strategies can facilitate reliable operation in low-resource settings.
+    \item \textbf{Enhanced Simplification Methods:} Leveraging unsupervised or semi-supervised learning approaches may improve generalization to novel domains and conversational styles; additionally, expanding annotated datasets for assistive simplification tasks would bolster model training.
+    \item \textbf{Privacy-Preserving Architectures:} Integrating privacy-aware mechanisms such as federated learning or secure multi-party computation will be critical for safeguarding sensitive user data during real-time processing.
+    \item \textbf{Multimodal Extensions:} Future systems may benefit from incorporating visual cues (e.g., lip-reading or sign language recognition) to further enhance accessibility for users with hearing impairments.
+\end{itemize}
+
+In summary, while our research establishes an important foundation for accessible communication through AI-enabled translation and simplification, continued efforts are needed to broaden inclusivity, improve technical robustness, safeguard privacy, and expand multimodal capabilities. We hope this work inspires further interdisciplinary research towards universally accessible AI communication tools.

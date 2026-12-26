@@ -1,0 +1,74 @@
+{
+    "name": "Camila Rodr\u00edguez S\u00e1nchez",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Software Engineer",
+            "organization": "TechNova Solutions",
+            "job_duties": "Develop and maintain scalable backend systems for client-facing applications using Python and Node.js. Collaborate closely with cross-functional teams to define project requirements and deliver high-quality software products on schedule. Implement automated testing frameworks to ensure code reliability and reduce deployment errors. Optimize existing algorithms to improve system performance and resource utilization. Participate in code reviews, mentor junior developers, and promote best practices within the engineering team."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Machine Learning Intern",
+            "organization": "DataVision Analytics",
+            "job_duties": "Assisted in designing and training machine learning models for customer segmentation projects. Collected, cleaned, and preprocessed large datasets from various sources to ensure data quality. Developed scripts for feature engineering to enhance model accuracy. Presented findings and model performance results to senior data scientists during weekly meetings. Documented workflows and contributed to the development of internal knowledge bases."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Software Development Intern",
+            "organization": "Innovar Digital",
+            "job_duties": "Supported the development of a web-based inventory management tool using JavaScript and React. Worked with product managers to gather requirements and translate them into technical specifications. Implemented user authentication features and managed database integrations with MySQL. Tested application modules for usability and fixed bugs reported by QA teams. Participated in daily stand-ups, providing status updates and suggesting process improvements."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2020,
+            "position": "IT Support Intern",
+            "organization": "Universidad Nacional Aut\u00f3noma de M\u00e9xico (UNAM)",
+            "job_duties": "Provided technical assistance to faculty and students regarding computer hardware and software issues. Assisted in maintaining campus computer labs, including regular updates of operating systems and security patches. Troubleshot network connectivity problems and coordinated with the IT department for timely resolutions. Documented recurring issues to help optimize support protocols. Delivered brief workshops on basic cybersecurity practices for new students."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Computer Science",
+            "institution": "Instituto Tecnol\u00f3gico y de Estudios Superiores de Monterrey",
+            "main_courses": [
+                "Advanced Machine Learning",
+                "Distributed Systems",
+                "Big Data Analytics",
+                "Software Engineering Principles",
+                "Natural Language Processing"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Universidad Nacional Aut\u00f3noma de M\u00e9xico (UNAM)",
+            "main_courses": [
+                "Algorithms and Data Structures",
+                "Database Systems",
+                "Operating Systems",
+                "Computer Networks",
+                "Artificial Intelligence"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Python",
+        "JavaScript",
+        "Node.js",
+        "React",
+        "Machine Learning",
+        "SQL/MySQL",
+        "Data Preprocessing",
+        "Software Testing",
+        "Team Collaboration",
+        "Problem Solving"
+    ]
+}

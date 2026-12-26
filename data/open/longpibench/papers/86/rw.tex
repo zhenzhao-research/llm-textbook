@@ -1,0 +1,31 @@
+
+\section{Related Work}
+
+In this section, we review the relevant literature across several domains that intersect in our work: federated learning for large language models (LLMs), differential privacy in distributed machine learning, privacy-utility trade-off benchmarks, and gradient noise calibration techniques. Each subsection highlights the state-of-the-art and delineates how our contributions advance these areas.
+
+\subsection{Federated Learning for Large Language Models}
+
+Federated learning (FL) has emerged as a promising paradigm for collaborative model training on decentralized data while preserving data locality~\citep{mcmahan2017communication}. Traditional FL approaches have been successfully applied to various tasks such as image classification~\citep{kairouz2019advances} and mobile keyboard prediction~\citep{hard2018federated}. More recently, researchers have explored federated fine-tuning of large language models (LLMs) to leverage diverse textual data distributed across clients~\citep{reddi2021adaptive, liang2023fedllm}. These works demonstrate the feasibility of adapting transformer-based architectures in federated settings and highlight challenges such as client drift, system heterogeneity, and communication efficiency.
+
+However, existing studies often assume non-sensitive or moderately sensitive datasets and overlook rigorous privacy guarantees when deploying LLMs in real-world scenarios involving confidential text corpora. Some recent efforts have started investigating privacy-preserving federated LLM training~\citep{hu2023privacy}, but most rely on basic aggregation protocols or ad hoc privacy mechanisms. Our work extends this line by systematically integrating differential privacy into the federated fine-tuning of LLMs, focusing on sensitive textual domains where privacy is paramount.
+
+\subsection{Differential Privacy in Distributed Machine Learning}
+
+Differential privacy (DP) has become the gold standard for quantifying information leakage in machine learning~\citep{dwork2006calibrating}. In centralized settings, DP mechanisms such as DP-SGD~\citep{abadi2016deep} inject calibrated noise into gradients during training to ensure robust privacy guarantees. Extending DP to distributed or federated environments introduces additional complexity due to client heterogeneity and communication constraints~\citep{geyer2017differentially, mcmahan2018learning}.
+
+Recent research has proposed various frameworks for achieving differential privacy in FL, including local DP schemes~\citep{bhowmick2018protection}, secure aggregation protocols~\citep{bonawitz2017practical}, and hybrid approaches that combine global and local noise injection~\citep{truex2020ldp}. Despite these advances, applying DP to large-scale models such as LLMs remains challenging due to the high dimensionality of gradients and non-trivial utility degradation. Our framework builds upon these foundational works by introducing novel techniques for distributed gradient noise calibration tailored to LLM architectures, which mitigate utility loss while maintaining strong DP guarantees.
+
+\subsection{Benchmarks for Privacy-Utility Trade-Off}
+
+A key challenge in privacy-preserving machine learning is balancing model performance with formal privacy guarantees. Several benchmarks and evaluation protocols have been developed to quantify this trade-off~\citep{papernot2018scalable, jagielski2022auditing}. Most prior works focus on classification tasks with relatively simple models and metrics; benchmarks for LLMs remain nascent. Notably, \citet{xu2020privacy} propose evaluating utility degradation under varying levels of DP noise but do not address federated settings or complex generative tasks.
+
+Some recent studies introduce synthetic datasets or adversarial testing frameworks to probe privacy leakage in NLP models~\citep{carlini2021extracting}, yet standardized benchmarks for privacy-utility balance specific to federated LLM fine-tuning are lacking. Our work contributes a comprehensive benchmark suite designed for evaluating both utility and privacy leakage in distributed LLM training scenarios, enabling reproducible comparisons across different methods.
+
+\subsection{Gradient Noise Calibration Techniques}
+
+The effectiveness of differential privacy in machine learning critically depends on how noise is injected into model updates. Classical approaches employ fixed noise scales based on theoretical analyses~\citep{dwork2014algorithmic}, while adaptive methods attempt to modulate noise dynamically according to training progress or sensitivity estimates~\citep{yu2019differentially}. In federated contexts, several works investigate per-client or per-layer noise calibration~\citep{wei2020federated}, but few explore advanced calibration strategies specifically optimized for transformer-based architectures.
+
+Moreover, existing methods rarely account for inter-client variability in data distributions or communication patterns when calibrating gradient noise. Our proposed techniques advance this area by introducing distributed algorithms that adaptively calibrate noise at both client and server levels, informed by empirical sensitivity measurements across heterogeneous participants. This enables more efficient use of the privacy budget and improved model utility compared to static or na\"ive schemes.
+
+\vspace{1em}
+In summary, while prior work has laid important foundations in federated learning, differential privacy, benchmarking privacy-utility trade-offs, and gradient noise calibration, there remains a significant gap at their intersection—particularly for sensitive LLM fine-tuning. Our framework addresses these limitations through an integrated approach combining principled privacy guarantees with practical utility preservation.

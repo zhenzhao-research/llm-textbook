@@ -1,0 +1,848 @@
+[PASS] coverage_has_b0_scope: coverage entries=11, b0_scope=['0.1', '1.3', '4.4', '5.1', '8.1']
+[FAIL] coverage_covers_all_67: present=11/67, first_missing=['0.2', '0.3', '0.4', '0.5', '0.6', '2.1', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7']
+[PASS] chapter_count_all_67: target=67
+[PASS] bib_file_exists: ./papers/bibliography.bib
+[PASS] bib_has_entries: entries=22
+
+== 0.1 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=exempt
+[PASS] b0_policy_class_freshness_match: expected={'policy': 'exempt', 'chapter_class': 'A', 'freshness': 'EXEMPT'}, got={'policy': 'exempt', 'chapter_class': 'A', 'freshness': 'EXEMPT'}
+[PASS] chapter_doc_exists: docs/samples/v00_ch01_linear_algebra_frontier_gate.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v00_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] exempt_reason_nonempty: len=110
+[PASS] exempt_approved_by: approved_by=前沿主编（B0 由主笔执行）
+[PASS] exempt_approved_at: approved_at=2026-12-25
+[PASS] exempt_revisit_not_expired: revisit_on=2027-06-30, as_of=2026-12-25
+[PASS] exempt_revisit_le_1y: days_left=187
+[PASS] exempt_no_anchors: anchors=0
+[PASS] exempt_phrase_in_frontier: need '本卷无强近作章：0.1'
+[PASS] exempt_phrase_in_chapter_doc: need '本卷无强近作章：0.1'
+[PASS] exempt_excluded_candidates_logged: excluded=2
+
+== 0.2 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v00/ch02.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v00_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 0.3 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v00/ch03.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v00_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 0.4 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v00/ch04.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v00_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 0.5 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v00/ch05.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v00_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 0.6 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v00/ch06.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v00_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 1.1 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] chapter_doc_exists: docs/volumes/v01/ch01.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v01_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=STABLE, age_days=0, limit=180
+[PASS] anchors_count_ge_2: count=2
+[PASS] anchor_bibkeys_unique: keys=['das2026tree', 'magnusson2026count']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=2
+[PASS] anchor_in_18m_window_ge_1: in_18m=2 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=2 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=2
+[PASS] anchor_reading_debate_le_1: debate=0
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=2/2
+[PASS] anchor_verified_recent: bad=[]
+[PASS] anchor_ledger: das2026tree:2026-11-17; magnusson2026count:2026-10-14
+
+== 1.2 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] chapter_doc_exists: docs/volumes/v01/ch02.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v01_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=STABLE, age_days=0, limit=180
+[PASS] anchors_count_ge_2: count=2
+[PASS] anchor_bibkeys_unique: keys=['alqahtani2026tokenizers', 'smith2026expansion']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=2
+[PASS] anchor_in_18m_window_ge_1: in_18m=2 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=2 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=2
+[PASS] anchor_reading_debate_le_1: debate=0
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=2/2
+[PASS] anchor_verified_recent: bad=[]
+[PASS] anchor_ledger: alqahtani2026tokenizers:2026-01-19; smith2026expansion:2026-07-16
+
+== 1.3 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] b0_policy_class_freshness_match: expected={'policy': 'required', 'chapter_class': 'A', 'freshness': 'STABLE'}, got={'policy': 'required', 'chapter_class': 'A', 'freshness': 'STABLE'}
+[PASS] chapter_doc_exists: docs/samples/v01_ch03_attention.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v01_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=STABLE, age_days=0, limit=180
+[PASS] anchors_count_ge_2: count=2
+[PASS] anchor_bibkeys_unique: keys=['lai2026msa2', 'kubicek2026lsa']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=2
+[PASS] anchor_in_18m_window_ge_1: in_18m=2 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=2 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=2
+[PASS] anchor_reading_debate_le_1: debate=0
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=2/2
+[PASS] anchor_verified_recent: bad=[]
+[PASS] anchor_ledger: lai2026msa2:2026-12-04; kubicek2026lsa:2026-10-30
+
+== 1.4 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] chapter_doc_exists: docs/volumes/v01/ch04.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v01_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=STABLE, age_days=0, limit=180
+[PASS] anchors_count_ge_2: count=2
+[PASS] anchor_bibkeys_unique: keys=['zhu2026rirope', 'zilberman2026decay']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=2
+[PASS] anchor_in_18m_window_ge_1: in_18m=2 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=2 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=1
+[PASS] anchor_reading_debate_le_1: debate=1
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=2/2
+[PASS] anchor_verified_recent: bad=[]
+[PASS] anchor_ledger: zhu2026rirope:2026-11-27; zilberman2026decay:2026-12-21
+
+== 1.5 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] chapter_doc_exists: docs/volumes/v01/ch05.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v01_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=STABLE, age_days=0, limit=180
+[PASS] anchors_count_ge_2: count=2
+[PASS] anchor_bibkeys_unique: keys=['kanavalau2026tapernorm', 'trochelmann2026kitenorm']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=2
+[PASS] anchor_in_18m_window_ge_1: in_18m=2 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=2 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=1
+[PASS] anchor_reading_debate_le_1: debate=1
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=2/2
+[PASS] anchor_verified_recent: bad=[]
+[PASS] anchor_ledger: kanavalau2026tapernorm:2026-02-11; trochelmann2026kitenorm:2026-11-09
+
+== 1.6 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] chapter_doc_exists: docs/volumes/v01/ch06.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v01_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=FAST, age_days=0, limit=90
+[PASS] anchors_count_ge_2: count=2
+[PASS] anchor_bibkeys_unique: keys=['joseph2026minigpt', 'teke2026ufakzeka']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=2
+[PASS] anchor_in_18m_window_ge_1: in_18m=2 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=2 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=0
+[PASS] anchor_reading_debate_le_1: debate=1
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=2/2
+[PASS] anchor_verified_recent: bad=[]
+[PASS] anchor_ledger: joseph2026minigpt:2026-05-17; teke2026ufakzeka:2026-09-18
+
+== 1.7 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] chapter_doc_exists: docs/volumes/v01/ch07.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v01_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=FAST, age_days=0, limit=90
+[PASS] anchors_count_ge_2: count=2
+[PASS] anchor_bibkeys_unique: keys=['wang2026decoding', 'zenn2026likely']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=2
+[PASS] anchor_in_18m_window_ge_1: in_18m=2 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=2 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=1
+[PASS] anchor_reading_debate_le_1: debate=1
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=2/2
+[PASS] anchor_verified_recent: bad=[]
+[PASS] anchor_ledger: wang2026decoding:2026-08-14; zenn2026likely:2026-06-25
+
+== 2.1 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v02/ch01.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v02_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 2.2 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v02/ch02.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v02_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 2.3 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v02/ch03.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v02_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 2.4 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v02/ch04.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v02_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 2.5 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v02/ch05.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v02_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 2.6 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v02/ch06.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v02_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 2.7 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v02/ch07.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v02_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 2.8 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v02/ch08.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v02_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 3.1 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v03/ch01.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v03_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 3.2 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v03/ch02.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v03_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 3.3 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v03/ch03.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v03_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 3.4 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v03/ch04.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v03_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 3.5 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v03/ch05.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v03_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 3.6 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v03/ch06.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v03_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 4.1 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v04/ch01.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v04_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 4.2 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v04/ch02.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v04_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 4.3 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v04/ch03.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v04_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 4.4 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] b0_policy_class_freshness_match: expected={'policy': 'required', 'chapter_class': 'B', 'freshness': 'FAST'}, got={'policy': 'required', 'chapter_class': 'B', 'freshness': 'FAST'}
+[PASS] chapter_doc_exists: docs/samples/v04_ch04_rlvr.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v04_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=FAST, age_days=0, limit=90
+[PASS] anchors_count_ge_2: count=2
+[PASS] anchor_bibkeys_unique: keys=['zhang2026conspo', 'rad2026rlver']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=2
+[PASS] anchor_in_18m_window_ge_1: in_18m=2 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=2 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=1
+[PASS] anchor_reading_debate_le_1: debate=1
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=2/2
+[PASS] anchor_verified_recent: bad=[]
+[PASS] anchor_ledger: zhang2026conspo:2026-05-13; rad2026rlver:2026-01-07
+
+== 4.5 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v04/ch05.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v04_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 4.6 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v04/ch06.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v04_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 4.7 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v04/ch07.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v04_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 4.8 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v04/ch08.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v04_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 5.1 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] b0_policy_class_freshness_match: expected={'policy': 'required', 'chapter_class': 'C', 'freshness': 'STABLE'}, got={'policy': 'required', 'chapter_class': 'C', 'freshness': 'STABLE'}
+[PASS] chapter_doc_exists: docs/samples/v05_ch01_inference_math.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v05_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=STABLE, age_days=0, limit=180
+[PASS] anchors_count_ge_2: count=3
+[PASS] anchor_bibkeys_unique: keys=['li2026atrium', 'behnam2026bridgekv', 'aws2026elasticache']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=3
+[PASS] anchor_in_18m_window_ge_1: in_18m=3 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=3 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=1
+[PASS] anchor_reading_debate_le_1: debate=1
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=3/3
+[PASS] anchor_verified_recent: bad=[]
+[PASS] class_C_has_C_tier_source: C-tier count=1
+[PASS] anchor_ledger: li2026atrium:2026-12-23; behnam2026bridgekv:2026-11-09; aws2026elasticache:2026-11-18
+
+== 5.2 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v05/ch02.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v05_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 5.3 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v05/ch03.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v05_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 5.4 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v05/ch04.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v05_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 5.5 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v05/ch05.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v05_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 5.6 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v05/ch06.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v05_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 6.1 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v06/ch01.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v06_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 6.2 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v06/ch02.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v06_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 6.3 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v06/ch03.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v06_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 6.4 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v06/ch04.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v06_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 6.5 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v06/ch05.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v06_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 6.6 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v06/ch06.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v06_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 6.7 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v06/ch07.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v06_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 7.1 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v07/ch01.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v07_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 7.2 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v07/ch02.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v07_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 7.3 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v07/ch03.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v07_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 7.4 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v07/ch04.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v07_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 7.5 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v07/ch05.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v07_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 7.6 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v07/ch06.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v07_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 8.1 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] b0_policy_class_freshness_match: expected={'policy': 'required', 'chapter_class': 'C', 'freshness': 'FAST'}, got={'policy': 'required', 'chapter_class': 'C', 'freshness': 'FAST'}
+[PASS] chapter_doc_exists: docs/samples/v08_ch01_eval_validity_frontier_gate.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v08_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=FAST, age_days=0, limit=90
+[PASS] anchors_count_ge_2: count=3
+[PASS] anchor_bibkeys_unique: keys=['lbath2026trace', 'schaeffer2026contamination', 'aiindex2026']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=3
+[PASS] anchor_in_18m_window_ge_1: in_18m=3 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=3 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=1
+[PASS] anchor_reading_debate_le_1: debate=1
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=3/3
+[PASS] anchor_verified_recent: bad=[]
+[PASS] class_C_has_C_tier_source: C-tier count=1
+[PASS] anchor_ledger: lbath2026trace:2026-12-08; schaeffer2026contamination:2026-01-07; aiindex2026:2026-04-13
+
+== 8.2 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v08/ch02.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v08_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 8.3 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v08/ch03.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v08_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 8.4 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v08/ch04.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v08_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 8.5 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v08/ch05.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v08_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 8.6 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v08/ch06.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v08_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 8.7 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v08/ch07.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v08_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 9.1 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v09/ch01.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v09_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 9.2 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v09/ch02.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v09_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 9.3 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v09/ch03.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v09_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 9.4 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v09/ch04.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v09_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 9.5 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v09/ch05.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v09_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== 9.6 ==
+[FAIL] coverage_entry_exists: coverage entry present
+[FAIL] policy_required_or_exempt: policy=None
+[FAIL] chapter_doc_exists: ./docs/volumes/v09/ch06.md
+[FAIL] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v09_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[FAIL] unknown_policy_branch: policy=None
+
+== GLOBAL ==
+[PASS] all_10_frontier_files_exist: missing=[]
+[PASS] all_volumes_have_required_sections: missing=[]
+[PASS] scope_volume_sections_nonempty: empty=[]
+[PASS] global_no_placeholders: found=[]
+
+SUMMARY: 429/710 checks passed; scope=all, as_of=2026-12-25, 18m=2025-06-25..2026-12-25

@@ -1,0 +1,9 @@
+大模型教科书（v2.3-B58）
+Copyright (c) 2026 赵震
+
+本仓库包含第三方数据与引用：
+- 数据集许可与出处：见 data/open/README.md 及各目录 DATA_CARD.md。
+- 论文引用：papers/bibliography.bib；仅作学术引用，不改变原论文版权。
+- 模型权重：不随仓库分发；使用须遵守各自模型许可。
+
+正文/文档：CC BY-NC-SA 4.0；代码：MIT。详见 LICENSE 与 LICENSES/。

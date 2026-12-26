@@ -1,0 +1,34 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+The present work introduces a novel benchmark and a suite of metrics for evaluating creativity in large language model (LLM)-generated art and storytelling. Our approach addresses a crucial gap in the assessment of generative models, moving beyond traditional measures such as fluency, relevance, or coherence to focus on aspects of originality, semantic novelty, and divergence from training data. By operationalizing creativity through both automated metrics and human-labeled evaluations, we provide a multifaceted perspective that captures the nuanced qualities of creative outputs.
+
+One key finding is that existing LLMs demonstrate varying degrees of creative capacity across different textual domains. While models exhibit competence in generating syntactically novel content, semantic originality---as measured by our proposed metrics---remains challenging, particularly when compared to human-authored examples. This observation underscores the limitations of current training paradigms, which often prioritize imitation over innovation.
+
+Our analysis further highlights the importance of human-AI co-creation workflows. Collaborative settings not only enhance the perceived creativity of generated artifacts but also facilitate more diverse and contextually rich outputs. These results suggest that future research should consider interaction dynamics between humans and models as an integral component of creativity assessment.
+
+The open dataset released as part of this project serves as a resource for benchmarking creativity in generative tasks. By standardizing evaluation protocols and providing annotated examples, we aim to foster reproducibility and comparability across studies in this emerging area. Our findings suggest that incorporating both quantitative and qualitative measures yields a more comprehensive understanding of model performance with respect to creativity.
+
+Moreover, the standardized measures for assessing generative diversity introduced here offer actionable insights for model development. For instance, models can be fine-tuned or regularized using our metrics to encourage greater novelty and reduce undesirable repetition or overfitting to training data distributions. This opens avenues for principled improvements in generative algorithms targeting creative applications.
+
+\subsection{Limitations}
+
+Despite these contributions, several limitations must be acknowledged. First, the definition and measurement of creativity are inherently subjective and culturally contingent. While our framework incorporates human judgments to mitigate this issue, annotator biases may still influence the results. Future work should explore cross-cultural validation and diversify annotator pools to ensure robustness.
+
+Second, our metrics rely on access to training data or representative corpora for divergence analysis. In practice, proprietary or undisclosed datasets used in commercial LLMs may limit the applicability of these methods. Developing proxy measures or leveraging public data sources could partially address this constraint but may not fully capture training-specific nuances.
+
+Third, the scope of our benchmark is restricted to text-based generation tasks such as poetry, stories, and design prompts. Creativity manifests differently in other modalities (e.g., visual art, music), and extending our methodology to multimodal contexts remains an open challenge. The complexity of defining semantic novelty outside text further complicates such extensions.
+
+Additionally, while our study examines human-AI co-creation workflows at a preliminary level, deeper investigations into interaction patterns, iterative refinement processes, and longitudinal effects are warranted. Understanding how humans perceive and adapt to AI-generated suggestions over time will be critical for developing truly synergistic creative systems.
+
+Lastly, evaluation based on human-labeled originality is resource-intensive and may not scale efficiently for large datasets or real-time applications. Automating aspects of creativity assessment without sacrificing reliability is an important direction for future research.
+
+\subsection{Future Directions}
+
+Building upon this work, several promising avenues emerge for further exploration. Expanding the benchmark to include multilingual and cross-cultural datasets would enable broader generalization and uncover potential biases in model creativity across languages and societies. Investigating reinforcement learning or adversarial training strategies informed by creativity metrics may yield models capable of higher-order innovation.
+
+Furthermore, integrating our evaluation framework with multimodal generative systems could elucidate the relationship between textual and non-textual creativity. Finally, continued collaboration with artists, writers, and domain experts will be essential for refining metrics and ensuring their relevance to real-world creative practices.
+
+In summary, our proposed benchmark and metrics represent a significant step toward systematic evaluation of LLM-generated creativity but also highlight substantial challenges that must be addressed through ongoing interdisciplinary research.

@@ -1,0 +1,482 @@
+{
+  "chapter": "2.4/2.5/2.8",
+  "lab": "open_wikitext",
+  "seed": 42,
+  "dataset": {
+    "name": "WikiText-2 raw train excerpt",
+    "path": "data/open/wikitext2/train_first8000_raw.txt",
+    "source": "Salesforce/wikitext wikitext-2-raw-v1 (HuggingFace)",
+    "license": "CC BY-SA 3.0",
+    "chars": 2354946,
+    "nonempty_docs_ge80": 400,
+    "source_note": "first 8,000 rows, 2,354,946 chars"
+  },
+  "config": {
+    "bpe_vocab": 300,
+    "stream_tokens": 80213,
+    "seed": 42
+  },
+  "metrics": {
+    "objectives": {
+      "vocab_size": 304,
+      "tokenizer_vocab": 300,
+      "seq_len": 32,
+      "batch": 8,
+      "steps": 12,
+      "lr": 0.003,
+      "n_real_docs_packed": 5,
+      "pack": {
+        "n_docs": 5,
+        "n_targets": 235,
+        "doc_lengths": [
+          48,
+          48,
+          48,
+          48,
+          48
+        ],
+        "max_len": 256,
+        "n_rows": 1,
+        "cross_visible_pairs": 0,
+        "cross_segment_labels": 0,
+        "leakage_free": true,
+        "logits_max_abs_diff_vs_unpacked": 1.043081283569336e-07,
+        "unmasked_max_abs_diff_vs_unpacked": 0.39108556509017944,
+        "detects_unmasked_leakage": true
+      },
+      "runs": {
+        "clm": {
+          "name": "clm",
+          "loss_start": 5.726496696472168,
+          "loss_end": 3.9474451541900635,
+          "loss_curve": [
+            5.726496696472168,
+            5.499481201171875,
+            5.3146514892578125,
+            5.138430595397949,
+            4.975564956665039,
+            4.813250541687012,
+            4.660184383392334,
+            4.512082576751709,
+            4.368830680847168,
+            4.228139400482178,
+            4.08801794052124,
+            3.9474451541900635
+          ],
+          "n_targets": 256,
+          "n_positions": 256,
+          "valid_target_fraction": 1.0,
+          "batch_size": 8,
+          "seq_len": 32,
+          "steps": 12,
+          "attention": "causal",
+          "vocab_size": 304
+        },
+        "mlm": {
+          "name": "mlm",
+          "loss_start": 5.739435195922852,
+          "loss_end": 3.8474035263061523,
+          "loss_curve": [
+            5.739435195922852,
+            5.465238571166992,
+            5.259888172149658,
+            5.0723876953125,
+            4.889837265014648,
+            4.7194695472717285,
+            4.557523727416992,
+            4.399791717529297,
+            4.248581886291504,
+            4.106263160705566,
+            3.972888231277466,
+            3.8474035263061523
+          ],
+          "n_targets": 48,
+          "n_positions": 256,
+          "valid_target_fraction": 0.1875,
+          "batch_size": 8,
+          "seq_len": 32,
+          "steps": 12,
+          "attention": "bidirectional",
+          "vocab_size": 304
+        },
+        "fim": {
+          "name": "fim",
+          "loss_start": 5.7110443115234375,
+          "loss_end": 3.590062379837036,
+          "loss_curve": [
+            5.7110443115234375,
+            5.405910491943359,
+            5.170116901397705,
+            4.96481990814209,
+            4.768589496612549,
+            4.5847086906433105,
+            4.413818836212158,
+            4.246549606323242,
+            4.084231853485107,
+            3.9178895950317383,
+            3.7513673305511475,
+            3.590062379837036
+          ],
+          "n_targets": 72,
+          "n_positions": 264,
+          "valid_target_fraction": 0.2727272727272727,
+          "batch_size": 8,
+          "seq_len": 33,
+          "steps": 12,
+          "attention": "causal",
+          "vocab_size": 304
+        }
+      },
+      "n_targets": {
+        "clm": 256,
+        "mlm": 48,
+        "fim": 72
+      },
+      "fim_visibility_ok": true,
+      "boundary_note": "真实 WikiText-2 段落只用于复核 masks/目标计数与 packing 数值等价；模型仍是 2 层 d=48、12 步，loss 值不代表真实预训练效果。"
+    },
+    "stability": {
+      "n_train_tokens": 60000,
+      "n_valid_tokens": 12000,
+      "vocab_size": 300,
+      "scan_steps": 40,
+      "scan": [
+        {
+          "lr": 0.001,
+          "n_accum": 1,
+          "effective_batch": 4,
+          "val_end": 4.854590802269186,
+          "max_grad_norm": 1.9337084293365479,
+          "clipped_count": 21,
+          "n_spikes": 9,
+          "spike_steps": {
+            "loss_spikes": [],
+            "grad_spikes": [],
+            "spike_steps": [],
+            "n_spikes": 0,
+            "loss_ratio": 1.25,
+            "grad_ratio": 3.0,
+            "min_grad": 0.001,
+            "window": 5,
+            "method": "preceding_window_median_threshold"
+          }
+        },
+        {
+          "lr": 0.001,
+          "n_accum": 4,
+          "effective_batch": 16,
+          "val_end": 4.754509565027003,
+          "max_grad_norm": 1.2167888879776,
+          "clipped_count": 5,
+          "n_spikes": 9,
+          "spike_steps": {
+            "loss_spikes": [],
+            "grad_spikes": [],
+            "spike_steps": [],
+            "n_spikes": 0,
+            "loss_ratio": 1.25,
+            "grad_ratio": 3.0,
+            "min_grad": 0.001,
+            "window": 5,
+            "method": "preceding_window_median_threshold"
+          }
+        },
+        {
+          "lr": 0.003,
+          "n_accum": 1,
+          "effective_batch": 4,
+          "val_end": 4.325281176337584,
+          "max_grad_norm": 9.596826553344727,
+          "clipped_count": 11,
+          "n_spikes": 9,
+          "spike_steps": {
+            "loss_spikes": [],
+            "grad_spikes": [
+              21
+            ],
+            "spike_steps": [
+              21
+            ],
+            "n_spikes": 1,
+            "loss_ratio": 1.25,
+            "grad_ratio": 3.0,
+            "min_grad": 0.001,
+            "window": 5,
+            "method": "preceding_window_median_threshold"
+          }
+        },
+        {
+          "lr": 0.003,
+          "n_accum": 4,
+          "effective_batch": 16,
+          "val_end": 4.3145824702665765,
+          "max_grad_norm": 2.352752208709717,
+          "clipped_count": 3,
+          "n_spikes": 9,
+          "spike_steps": {
+            "loss_spikes": [],
+            "grad_spikes": [
+              31
+            ],
+            "spike_steps": [
+              31
+            ],
+            "n_spikes": 1,
+            "loss_ratio": 1.25,
+            "grad_ratio": 3.0,
+            "min_grad": 0.001,
+            "window": 5,
+            "method": "preceding_window_median_threshold"
+          }
+        },
+        {
+          "lr": 0.01,
+          "n_accum": 1,
+          "effective_batch": 4,
+          "val_end": 4.289923727193618,
+          "max_grad_norm": 1.8820759057998657,
+          "clipped_count": 7,
+          "n_spikes": 9,
+          "spike_steps": {
+            "loss_spikes": [
+              21
+            ],
+            "grad_spikes": [],
+            "spike_steps": [
+              21
+            ],
+            "n_spikes": 1,
+            "loss_ratio": 1.25,
+            "grad_ratio": 3.0,
+            "min_grad": 0.001,
+            "window": 5,
+            "method": "preceding_window_median_threshold"
+          }
+        },
+        {
+          "lr": 0.01,
+          "n_accum": 4,
+          "effective_batch": 16,
+          "val_end": 4.250239960012589,
+          "max_grad_norm": 1.8504257202148438,
+          "clipped_count": 3,
+          "n_spikes": 9,
+          "spike_steps": {
+            "loss_spikes": [],
+            "grad_spikes": [
+              27
+            ],
+            "spike_steps": [
+              27
+            ],
+            "n_spikes": 1,
+            "loss_ratio": 1.25,
+            "grad_ratio": 3.0,
+            "min_grad": 0.001,
+            "window": 5,
+            "method": "preceding_window_median_threshold"
+          }
+        }
+      ],
+      "best": {
+        "lr": 0.01,
+        "n_accum": 4,
+        "val_end": 4.250239960012589
+      },
+      "spike_probe": {
+        "clip": {
+          "val_end": 4.303496121085264,
+          "max_grad_norm": 42.254150390625,
+          "clipped_count": 12
+        },
+        "no_clip": {
+          "val_end": 4.396050837588183,
+          "max_grad_norm": 53.46901321411133,
+          "clipped_count": 0
+        }
+      },
+      "boundary_note": "真实 WikiText-2 token 替换合成四领域语料，仍是 2 层 d=48、40/45 步、单 seed；结论只检查扫描/裁剪机制在真实 token 分布上是否仍可复现 qualitatively。"
+    },
+    "needle": {
+      "source_chars": 2354946,
+      "filler_chars": 984638,
+      "vocab_size": 257,
+      "train_length": 64,
+      "eval_lengths": [
+        64,
+        128,
+        256,
+        384,
+        512
+      ],
+      "positions": [
+        0.05,
+        0.25,
+        0.5,
+        0.75,
+        0.95
+      ],
+      "shots_per_cell": 10,
+      "train_steps": 1200,
+      "batch_size": 24,
+      "final_loss": 0.0008311421261169016,
+      "n_params": 98688,
+      "original": {
+        "64": [
+          0.9,
+          0.9,
+          1.0,
+          1.0,
+          0.9
+        ],
+        "128": [
+          0.9,
+          1.0,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "256": [
+          0.9,
+          0.8,
+          0.5,
+          0.5,
+          0.9
+        ],
+        "384": [
+          0.8,
+          0.7,
+          0.7,
+          0.2,
+          0.6
+        ],
+        "512": [
+          0.7,
+          0.5,
+          0.7,
+          0.3,
+          0.3
+        ]
+      },
+      "interpolated": {
+        "64": [
+          0.9,
+          0.9,
+          1.0,
+          1.0,
+          0.9
+        ],
+        "128": [
+          0.9,
+          0.8,
+          0.9,
+          0.9,
+          0.8
+        ],
+        "256": [
+          0.6,
+          0.7,
+          0.8,
+          0.8,
+          0.6
+        ],
+        "384": [
+          0.5,
+          0.7,
+          0.7,
+          0.6,
+          0.6
+        ],
+        "512": [
+          0.6,
+          0.6,
+          0.6,
+          0.7,
+          0.6
+        ]
+      },
+      "mean_by_length": {
+        "original": {
+          "64": 0.9400000000000001,
+          "128": 0.9199999999999999,
+          "256": 0.72,
+          "384": 0.6000000000000001,
+          "512": 0.4999999999999999
+        },
+        "interpolated": {
+          "64": 0.9400000000000001,
+          "128": 0.86,
+          "256": 0.7,
+          "384": 0.62,
+          "512": 0.62
+        }
+      },
+      "boundary_note": "filler 改为 WikiText-2 真实英文段落，模型仍是 2 层 d=64、1200 步、char-level；这是真实文本 filler 下的机制复核，不是模型长上下文能力评测。"
+    }
+  },
+  "assertions": [
+    {
+      "name": "wikitext2_file_loaded",
+      "passed": true,
+      "detail": "chars=2354946"
+    },
+    {
+      "name": "objectives_three_finite_decreasing",
+      "passed": true,
+      "detail": {
+        "clm": [
+          5.7265,
+          3.9474
+        ],
+        "mlm": [
+          5.7394,
+          3.8474
+        ],
+        "fim": [
+          5.711,
+          3.5901
+        ]
+      }
+    },
+    {
+      "name": "real_doc_packing_leakage_free",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "real_packed_logits_match_unpacked",
+      "passed": true,
+      "detail": 1.043081283569336e-07
+    },
+    {
+      "name": "stability_scan_and_clip_finite",
+      "passed": true,
+      "detail": {
+        "lr": 0.01,
+        "n_accum": 4,
+        "val_end": 4.250239960012589
+      }
+    },
+    {
+      "name": "needle_grid_well_formed",
+      "passed": true,
+      "detail": {
+        "64": 0.9400000000000001,
+        "128": 0.9199999999999999,
+        "256": 0.72,
+        "384": 0.6000000000000001,
+        "512": 0.4999999999999999
+      }
+    }
+  ],
+  "figures": [
+    "plots/v02_open_wikitext.svg"
+  ],
+  "runtime_sec": 52.42135605900057,
+  "part_runtime_sec": {
+    "objectives": 3.7,
+    "stability": 12.062,
+    "needle": 35.199
+  },
+  "boundary_note": "所有模型仍是 CPU 小模型；开放数据用于减少合成数据依赖、增加外部效度，不代表真实大模型规模或长上下文能力。"
+}

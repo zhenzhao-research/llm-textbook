@@ -1,0 +1,67 @@
+{
+    "name": "Kwame Osei Mensah",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Electrical Design Engineer",
+            "organization": "Accra Power Solutions Ltd.",
+            "job_duties": "Lead the design and implementation of electrical systems for commercial buildings, ensuring compliance with Ghanaian and international standards. Collaborate with architects and project managers to deliver energy-efficient solutions tailored to client needs. Conduct site inspections to oversee installation and troubleshoot any arising technical issues. Prepare detailed documentation including schematics, reports, and cost estimates for stakeholders. Mentor junior engineers and interns, fostering a culture of continuous learning within the team."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2022,
+            "position": "Junior Electrical Engineer",
+            "organization": "Tema Grid Technologies",
+            "job_duties": "Assisted in developing electrical layouts for industrial facilities, focusing on safety and reliability. Supported senior engineers in project planning, material selection, and vendor coordination. Participated in commissioning activities for new substations, ensuring all systems operated within required parameters. Conducted routine maintenance checks on installed equipment to minimize downtime. Prepared technical reports summarizing findings and recommendations for process improvements."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2020,
+            "position": "Intern - Power Systems",
+            "organization": "Volta Energy Authority",
+            "job_duties": "Worked alongside experienced engineers in monitoring the performance of power distribution networks. Assisted in analyzing fault data and proposing corrective actions to enhance system stability. Contributed to drafting maintenance schedules for transformers and switchgear units. Attended stakeholder meetings to gain insights into regulatory requirements affecting grid operations. Developed a presentation on load balancing strategies that was later used for staff training."
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2019,
+            "position": "Intern - Renewable Energy Projects",
+            "organization": "SunRise Solar Ghana",
+            "job_duties": "Participated in field surveys to assess suitability of locations for solar panel installations. Helped prepare project proposals by gathering technical specifications and cost estimates. Assisted in assembling photovoltaic systems under supervision, learning best practices for wiring and mounting. Monitored energy output from pilot installations and compiled performance data for review. Engaged with local communities to educate them about the benefits of renewable energy solutions."
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2018,
+            "position": "Intern - Electrical Maintenance",
+            "organization": "Kumasi Metropolitan Hospital",
+            "job_duties": "Supported the hospital\u2019s engineering team in maintaining critical electrical infrastructure such as backup generators and UPS systems. Conducted regular inspections to identify potential faults or inefficiencies in wiring and equipment. Assisted technicians during emergency repairs, helping restore power quickly to essential departments. Maintained inventory records of spare parts and consumables used in daily operations. Collaborated with medical staff to schedule maintenance activities without disrupting patient care."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2015,
+            "end_year": 2019,
+            "degree": "B.Sc. in Electrical Engineering",
+            "institution": "Kwame Nkrumah University of Science and Technology",
+            "main_courses": [
+                "Power Systems Analysis",
+                "Electronic Circuits",
+                "Renewable Energy Technologies",
+                "Control Systems",
+                "Electrical Machines"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Power System Design",
+        "AutoCAD Electrical",
+        "Project Management",
+        "Fault Analysis",
+        "Renewable Energy Integration",
+        "Technical Report Writing",
+        "Team Leadership",
+        "Circuit Simulation (MATLAB/Simulink)",
+        "Communication Skills"
+    ]
+}

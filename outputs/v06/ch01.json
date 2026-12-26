@@ -1,0 +1,81 @@
+{
+  "chapter": "6.1",
+  "lab": "lab_prompt_context",
+  "seed": 42,
+  "config": {
+    "n_samples": 60,
+    "templates": [
+      "zero_shot",
+      "few_shot",
+      "cot"
+    ],
+    "compactor": {
+      "budget_chars": 120,
+      "keep_recent": 3
+    },
+    "policy": "RulePolicy (offline lookup; not a real LLM)"
+  },
+  "metrics": {
+    "prompt_eval": {
+      "zero_shot": {
+        "accuracy": 0.5,
+        "avg_chars": 89.46666666666667,
+        "n": 60
+      },
+      "few_shot": {
+        "accuracy": 0.5,
+        "avg_chars": 117.46666666666667,
+        "n": 60
+      },
+      "cot": {
+        "accuracy": 1.0,
+        "avg_chars": 141.46666666666667,
+        "n": 60
+      }
+    },
+    "compaction": {
+      "original_chars": 366,
+      "used_chars": 120,
+      "compression_ratio": 0.3279,
+      "dropped_duplicates": 0,
+      "kept_turns": 4,
+      "prop_recall": 1.0,
+      "kept_roles": [
+        "system",
+        "user",
+        "assistant",
+        "user"
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "name": "chain_of_thought_beats_zero_shot",
+      "expected": "cot_acc > zero_shot_acc",
+      "actual": "1.00 vs 0.50",
+      "passed": true
+    },
+    {
+      "name": "cot_uses_more_tokens",
+      "expected": "cot_avg_chars > zero_shot_avg_chars",
+      "actual": "141.5 vs 89.5",
+      "passed": true
+    },
+    {
+      "name": "compaction_saves_chars",
+      "expected": "compacted < 60% of original",
+      "actual": "120 vs 366",
+      "passed": true
+    },
+    {
+      "name": "key_propositions_retained",
+      "expected": "prop_recall == 1.0",
+      "actual": "1.0",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.201,
+  "figures": [
+    "plots/v06_ch01_prompt.svg"
+  ]
+}

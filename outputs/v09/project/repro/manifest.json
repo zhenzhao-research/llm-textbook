@@ -1,0 +1,46 @@
+{
+  "files": [
+    {
+      "file": "outputs/v09/project/repro/README.md",
+      "bytes": 1413,
+      "sha256": "1ecaf9b8932c1c366c0d463abb175f34f8eb2cbfb8066f772c4b0235f6b3b5a2"
+    },
+    {
+      "file": "outputs/v09/project/repro/run_repro.py",
+      "bytes": 1317,
+      "sha256": "2511864e01767dc13bbc922b301c827afecefd3f1ce8c9e44dae836fa603dd59"
+    },
+    {
+      "file": "outputs/v09/project/repro/repro.sh",
+      "bytes": 330,
+      "sha256": "bdc6f8825d3fb72c16a9fd02f0047013baa3b7f67e93601f5275a8fc58dcc138"
+    },
+    {
+      "file": "outputs/v09/project/repro/environment.txt",
+      "bytes": 343,
+      "sha256": "cf3bbaac4631adc882d67977f1eaaa449f9eb18379661b1fe75217ca0851f024"
+    },
+    {
+      "file": "outputs/v09/project/repro/seeds.json",
+      "bytes": 417,
+      "sha256": "e79808ee107e188b512fcb9df867101c9aa392e7d8fff70c379d764518651b0c"
+    },
+    {
+      "file": "outputs/v09/project/repro/metrics.json",
+      "bytes": 897,
+      "sha256": "1db2af851e1a96d5f35e4eb050316b1f9952ec572535f3e6f126033643eb8761"
+    },
+    {
+      "file": "outputs/v09/project/repro/review_self_assessment.md",
+      "bytes": 1961,
+      "sha256": "41097d2c6d725b3f99229a7a7a363bb9facea078e7ea12293696f45569370852"
+    },
+    {
+      "file": "outputs/v09/project/review_self_assessment.md",
+      "bytes": 1961,
+      "sha256": "41097d2c6d725b3f99229a7a7a363bb9facea078e7ea12293696f45569370852"
+    }
+  ],
+  "source": "outputs/v09/repro",
+  "target_lab": "9.3"
+}

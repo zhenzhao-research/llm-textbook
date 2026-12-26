@@ -1,0 +1,132 @@
+{
+  "chapter": "0.4",
+  "lab": "stable_softmax_cost_accounting",
+  "seed": 42,
+  "config": {
+    "logits_shape": [
+      32,
+      20
+    ],
+    "mlp": {
+      "d_in": 512,
+      "d_hidden": [
+        1024,
+        512
+      ],
+      "d_out": 20,
+      "tokens": 128
+    },
+    "bytes_per_param": 4.0,
+    "ridge_flops_per_byte_assumed": 200.0
+  },
+  "metrics": {
+    "naive_overflow": true,
+    "max_abs_diff": 8.326672684688674e-17,
+    "loss": 3.101803872696609,
+    "flops": 271056896.0,
+    "param_count": 1060372,
+    "flops_per_layer": [
+      {
+        "in": 512,
+        "out": 1024,
+        "params": 525312,
+        "flops": 134217728
+      },
+      {
+        "in": 1024,
+        "out": 512,
+        "params": 524800,
+        "flops": 134217728
+      },
+      {
+        "in": 512,
+        "out": 20,
+        "params": 10260,
+        "flops": 2621440
+      }
+    ],
+    "param_bytes": 4241488.0,
+    "activation_bytes": 1048576.0,
+    "optimizer_state_bytes": 8482976.0,
+    "total_inference_bytes": 5290064.0,
+    "total_training_bytes": 18014528.0,
+    "bytes_moved_estimate": 4765776.0,
+    "arithmetic_intensity": 56.87571048240622,
+    "bottleneck": "memory-bound",
+    "token_sweep": [
+      {
+        "tokens": 16,
+        "flops": 33882112.0,
+        "bytes_moved": 4307024.0,
+        "intensity": 7.86671074969631,
+        "bottleneck": "memory-bound"
+      },
+      {
+        "tokens": 64,
+        "flops": 135528448.0,
+        "bytes_moved": 4503632.0,
+        "intensity": 30.09314437769338,
+        "bottleneck": "memory-bound"
+      },
+      {
+        "tokens": 128,
+        "flops": 271056896.0,
+        "bytes_moved": 4765776.0,
+        "intensity": 56.87571048240622,
+        "bottleneck": "memory-bound"
+      },
+      {
+        "tokens": 512,
+        "flops": 1084227584.0,
+        "bytes_moved": 6338640.0,
+        "intensity": 171.05050673330555,
+        "bottleneck": "memory-bound"
+      },
+      {
+        "tokens": 2048,
+        "flops": 4336910336.0,
+        "bytes_moved": 12630096.0,
+        "intensity": 343.3790476335255,
+        "bottleneck": "compute-bound"
+      },
+      {
+        "tokens": 8192,
+        "flops": 17347641344.0,
+        "bytes_moved": 37795920.0,
+        "intensity": 458.98185158609715,
+        "bottleneck": "compute-bound"
+      }
+    ],
+    "note": "ridge=200 为教学示意，真实硬件拐点由峰值算力/带宽决定"
+  },
+  "assertions": [
+    {
+      "name": "naive_overflows_stable_finite",
+      "expected": "naive softmax NaN/Inf, stable finite & sums to 1",
+      "actual": "naive_overflow=True, finite=True, rowsum_err=4.4e-16",
+      "passed": true
+    },
+    {
+      "name": "matches_scipy_reference",
+      "expected": "max_abs_diff < 1e-10 vs logsumexp reference",
+      "actual": "max_abs_diff=8.33e-17, loss=3.101804, grad_shape=(32, 20)",
+      "passed": true
+    },
+    {
+      "name": "mlp_flops_params_hand_check",
+      "expected": "params=1060372, flops=271056896, 2x tokens -> 2x flops",
+      "actual": "params=1060372, flops=271056896, flops_2x=542113792",
+      "passed": true
+    },
+    {
+      "name": "memory_and_intensity_accounting",
+      "expected": "training bytes=4*params+act; intensity=flops/bytes; threshold label consistent",
+      "actual": "param=4241488, act=1048576, train=18014528, intensity=56.9, memory-bound",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.63,
+  "figures": [
+    "plots/v00_ch04_numerics.svg"
+  ]
+}

@@ -1,0 +1,32 @@
+
+\section{Introduction}
+
+The remarkable advancements in large language models (LLMs) have transformed the landscape of generative artificial intelligence, enabling machines to produce text, poetry, stories, and even artistic designs that approach human-level fluency and coherence. These capabilities have spurred widespread interest in applications ranging from creative writing assistants to automated design ideation and interactive storytelling platforms. As LLMs become increasingly integrated into creative workflows, a fundamental question arises: How can we rigorously evaluate the creativity and novelty of AI-generated content?
+
+Traditional evaluation metrics for generative models—such as BLEU, ROUGE, or perplexity—primarily focus on fidelity to reference data or syntactic correctness. While these measures are effective for tasks like machine translation or summarization, they fall short in capturing the essence of creativity: the production of novel, original, and meaningful artifacts that diverge from established patterns. Creativity in human endeavors is often characterized by originality, semantic novelty, and the ability to evoke new perspectives or emotional responses. However, quantifying such qualities in machine-generated outputs remains a challenging and largely unsolved problem.
+
+Recent research has begun to address aspects of diversity and originality in generative modeling. Metrics such as self-BLEU \cite{zhu2018texygen} and distinct-n \cite{li2016diversity} attempt to measure output diversity but do not account for deeper semantic innovation or divergence from training data distributions. Other works propose human evaluation protocols for assessing creativity \cite{lee2022human}, yet these are often labor-intensive and lack standardization across studies. Furthermore, the proliferation of co-creative systems—where humans and AI collaborate to produce artistic or narrative content—introduces additional complexity in disentangling the contributions of each party and evaluating joint creative processes.
+
+Despite these efforts, there exists a significant gap in standardized benchmarks and objective metrics tailored specifically for evaluating creativity in LLM-generated art and storytelling. Current approaches either rely on superficial lexical variation or costly manual annotation, limiting reproducibility and scalability. Moreover, there is limited understanding of how LLMs' training data influences their capacity for genuine novelty, or how human-AI collaboration can be systematically assessed from a creativity perspective.
+
+To address these challenges, we introduce a comprehensive framework for measuring creativity in text-based generative tasks performed by large language models. Our work aims to establish rigorous benchmarks and metrics that go beyond surface-level diversity, incorporating notions of semantic novelty, divergence from training corpora, and human-labeled originality. We also investigate workflows where humans interact with LLMs as co-creators, analyzing how such collaborations impact creative outcomes.
+
+\paragraph{Overview of Our Approach}
+
+Our project proposes a novel benchmark suite designed to systematically evaluate creativity in AI-generated poetry, stories, design prompts, and related domains. Central to our methodology are three complementary axes: (1) quantitative metrics that capture divergence from training data using distributional analyses; (2) semantic novelty assessment leveraging embedding-based similarity measures; and (3) curated human annotations providing ground-truth judgments of originality. By integrating these perspectives into a unified evaluation protocol, we aim to provide both reproducible standards for future research and actionable insights into the mechanisms underlying machine creativity.
+
+In addition to metric development, we release an open creativity dataset comprising diverse examples of generated content annotated for originality by expert raters. This resource facilitates comparative analysis across models and supports the development of new algorithms targeting creative generation. Finally, we explore structured human-AI co-creation workflows—where users iteratively interact with LLMs—and propose methods for evaluating joint creative performance.
+
+\paragraph{Contributions}
+
+Our work makes the following key contributions:
+
+\begin{itemize}
+    \item \textbf{A standardized benchmark suite} for evaluating creativity in LLM-generated text across multiple genres including poetry, storytelling, and design prompts.
+    \item \textbf{Novel metrics} for measuring creativity based on divergence from training data distributions, semantic novelty via embedding similarity analysis, and human-labeled originality.
+    \item \textbf{An open creativity dataset} containing annotated examples of generative outputs with expert judgments on originality and novelty.
+    \item \textbf{Analysis of human-AI co-creation workflows}, providing methodologies for assessing collaborative creative processes between users and LLMs.
+    \item \textbf{Comprehensive empirical evaluation} demonstrating the utility of our benchmark and metrics on state-of-the-art LLMs.
+\end{itemize}
+
+By establishing robust standards for measuring creativity in generative AI systems, our work lays the foundation for more principled research into machine imagination and opens avenues for designing models capable of truly original artistic expression.

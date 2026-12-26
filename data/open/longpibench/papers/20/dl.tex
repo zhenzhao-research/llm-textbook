@@ -1,0 +1,41 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Findings and Implications}
+
+This work presents a systematic framework for evaluating large language model (LLM)-generated explanations within medical decision support systems, focusing on the alignment of model reasoning with established clinical guidelines. Our study introduces a novel benchmark comprising expert-authored rationales for diagnostic and therapeutic scenarios, enabling rigorous comparison between LLM-generated explanations and domain-expert standards. The proposed factuality and safety scoring methodology offers a quantitative lens through which the reliability of AI-driven medical recommendations can be assessed.
+
+The empirical results demonstrate that current state-of-the-art LLMs, while capable of generating plausible medical explanations, exhibit variable alignment with clinical guidelines. Our analysis reveals that factual correctness does not always guarantee safety; models may produce explanations that are factually accurate but omit critical safety considerations or context-specific caveats essential in real-world practice. Conversely, some generated rationales align closely with guideline-based reasoning, suggesting promising avenues for LLMs to augment clinician decision-making when properly constrained.
+
+The introduction of our safety-aware explanation framework addresses the need for reliable and trustworthy AI assistance in healthcare. By incorporating explicit safety checks and contextual validation against medical standards, our approach mitigates risks associated with overconfident or incomplete reasoning. This aligns with broader efforts in AI safety and interpretability, highlighting the necessity of explanation quality beyond surface-level plausibility.
+
+Our findings have several implications: First, evaluation metrics must capture both factuality and clinical safety to ensure responsible deployment of LLMs in medicine. Second, expert-in-the-loop benchmarking remains indispensable for validating AI-generated content in high-stakes domains. Third, transparency in model reasoning—grounded in guideline-concordant logic—can foster greater trust among healthcare professionals, potentially facilitating adoption of AI-assisted tools for complex decision support.
+
+\subsection{Limitations}
+
+Despite these contributions, our study is subject to several limitations that warrant discussion.
+
+\textbf{Scope of Benchmark Dataset:} While our dataset covers a diverse range of diagnostic and treatment scenarios across multiple specialties, it remains limited in size and scope relative to the vast heterogeneity encountered in clinical practice. Certain rare conditions or nuanced cases may be underrepresented, potentially constraining the generalizability of our findings. Expanding the dataset to encompass broader patient populations and more varied clinical presentations is an important direction for future work.
+
+\textbf{Expert Rationale Ground Truth:} The benchmark relies on expert-authored rationales as ground truth for explanation alignment. However, even among clinicians, there can be variability in interpretation of guidelines or preferred reasoning pathways. Although we strive for consensus and adherence to authoritative sources, some subjectivity may persist in what constitutes an ``ideal'' explanation. This underscores the challenge of constructing universally accepted benchmarks in domains where expertise is distributed and evolving.
+
+\textbf{Evaluation Metrics and Subjectivity:} Our factuality and safety scores provide structured means of assessment, yet both metrics involve elements of subjective judgment—especially regarding what constitutes sufficient safety information or contextual nuance. While we employ multiple annotators and standardized protocols to reduce bias, inter-annotator agreement is not perfect. Future research should explore more automated or objective measures, possibly leveraging formalized knowledge bases or ontologies.
+
+\textbf{Model Selection and Generalization:} We evaluate a set of leading LLM architectures available at the time of study; however, rapid advances in model capabilities may outpace static benchmarks. Furthermore, models trained on general-purpose corpora may lack domain-specific nuance required for safe medical reasoning. Fine-tuning on curated medical datasets or integration with external knowledge sources could improve performance but also raises challenges around data privacy, robustness, and explainability.
+
+\textbf{Real-World Clinical Integration:} Our evaluation focuses on alignment with guidelines rather than direct impact on patient outcomes or workflow integration. Actual deployment in clinical settings entails additional complexities—including legal liability, user interface design, interoperability with electronic health records, and human-AI collaboration dynamics—that are beyond the scope of this paper. Rigorous prospective studies will be necessary to validate utility and safety under real-world conditions.
+
+\subsection{Future Directions}
+
+Building upon these limitations, several avenues for future research emerge:
+
+\begin{itemize}
+    \item \textbf{Dataset Expansion:} Curating larger-scale datasets spanning diverse patient demographics, rare diseases, longitudinal care episodes, and international guideline variations will enhance benchmark robustness.
+    \item \textbf{Multi-Modal Reasoning:} Integrating textual explanations with imaging data, laboratory results, or patient histories could better reflect holistic clinical decision-making.
+    \item \textbf{User-Centric Evaluation:} Involving clinicians as end-users to assess usability, trustworthiness, and practical relevance of LLM-generated explanations can bridge the gap between algorithmic performance and real-world adoption.
+    \item \textbf{Adaptive Safety Frameworks:} Developing adaptive scoring methods that dynamically adjust safety criteria based on case complexity or user feedback may further mitigate risk.
+    \item \textbf{Continuous Learning Systems:} Enabling models to incorporate new evidence or updated guidelines through continual learning mechanisms will help maintain alignment with best practices as medical knowledge evolves.
+    \item \textbf{Ethical Considerations:} Systematic investigation into ethical dimensions—such as informed consent for AI-supported decisions, transparency obligations, and equitable access—is crucial as these systems become more prevalent.
+\end{itemize}
+
+In summary, this work lays foundational groundwork for robust evaluation of LLM-generated explanations in medicine but also highlights significant challenges requiring ongoing multidisciplinary collaboration. Addressing these limitations will be essential to realizing safe, effective AI-assisted healthcare.

@@ -1,0 +1,51 @@
+{
+    "name": "Lukas Schneider",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Research Associate, Molecular Biology",
+            "organization": "BioGenix GmbH",
+            "job_duties": "Designs and conducts experiments focused on gene expression analysis in plant cells. Collaborates with cross-functional teams to develop protocols for DNA extraction and PCR optimization. Analyzes large datasets using bioinformatics tools to identify genetic markers associated with drought resistance. Prepares technical reports and presents findings to senior scientists and stakeholders. Trains junior staff in laboratory safety procedures and equipment handling."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2023,
+            "position": "Laboratory Technician, Microbiology",
+            "organization": "Institut f\u00fcr Biotechnologie M\u00fcnchen",
+            "job_duties": "Managed daily operations of the microbiology lab, ensuring all equipment was calibrated and maintained according to ISO standards. Assisted in the development of bacterial culture techniques for antibiotic resistance studies. Performed routine quality control tests on water samples to detect microbial contamination. Documented experimental results and maintained accurate records in the laboratory information management system. Supported senior researchers by preparing reagents and overseeing sample logistics."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2020,
+            "position": "Intern, Cellular Biology",
+            "organization": "Max Planck Institute for Cell Biology",
+            "job_duties": "Assisted in cell culturing procedures, including media preparation and sterile technique maintenance. Conducted fluorescence microscopy imaging under supervision to study cellular structures. Participated in weekly team meetings to discuss project progress and troubleshoot experimental issues. Prepared detailed summaries of literature relevant to ongoing research projects. Helped organize laboratory inventory and performed general administrative support tasks."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2016,
+            "end_year": 2019,
+            "degree": "B.Sc. in Biology",
+            "institution": "Ludwig-Maximilians-Universit\u00e4t M\u00fcnchen",
+            "main_courses": [
+                "Molecular Biology",
+                "Microbiology",
+                "Cell Biology",
+                "Genetics",
+                "Biostatistics"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "PCR and DNA extraction",
+        "Cell culturing techniques",
+        "Fluorescence microscopy",
+        "Data analysis (R, Python)",
+        "Laboratory management",
+        "Scientific reporting",
+        "Team collaboration"
+    ]
+}

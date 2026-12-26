@@ -1,0 +1,67 @@
+{
+    "name": "Haruka Yamamoto",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Research Intern",
+            "organization": "RIKEN Center for Biosystems Dynamics Research",
+            "job_duties": "Conducted laboratory experiments focusing on cell signaling pathways in mammalian stem cells. Assisted in the design and execution of fluorescence microscopy imaging protocols. Analyzed experimental data using Python and R, contributing to the development of statistical models. Collaborated with senior researchers to troubleshoot experimental setups and optimize reagent concentrations. Authored a technical report summarizing research findings, which was presented during weekly group meetings."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Bioinformatics Intern",
+            "organization": "Takeda Pharmaceutical Company Limited",
+            "job_duties": "Developed scripts for genomic data preprocessing and variant annotation using public databases. Supported the bioinformatics team in integrating multi-omics datasets for cancer biomarker discovery projects. Prepared visualizations of gene expression patterns using tools such as ggplot2 and GraphPad Prism. Participated in cross-functional meetings to discuss progress and propose solutions for data integration challenges. Presented results to the research department, receiving positive feedback for clarity and scientific rigor."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Biology",
+            "institution": "The University of Tokyo",
+            "main_courses": [
+                "Advanced Molecular Biology",
+                "Genomics and Bioinformatics",
+                "Systems Biology",
+                "Statistical Methods in Life Sciences",
+                "Cell Signaling"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Biological Sciences",
+            "institution": "Kyoto University",
+            "main_courses": [
+                "Biochemistry",
+                "Genetics",
+                "Microbiology",
+                "Developmental Biology",
+                "Laboratory Techniques"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Analysis of Cell Signaling Pathways in Human Stem Cells Using High-Throughput Imaging",
+            "venue": "Journal of Cellular Biochemistry"
+        },
+        {
+            "year": 2022,
+            "paper_title": "Integration of Genomic Data for Cancer Biomarker Discovery: A Bioinformatics Approach",
+            "venue": "Bioinformatics Advances"
+        }
+    ],
+    "skills": [
+        "Molecular Biology Techniques",
+        "Bioinformatics (Python, R)",
+        "Data Analysis and Visualization",
+        "Fluorescence Microscopy",
+        "Scientific Writing",
+        "Team Collaboration"
+    ]
+}

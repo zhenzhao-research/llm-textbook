@@ -1,0 +1,54 @@
+{
+    "name": "Chinedu Okeke",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Software Engineer",
+            "organization": "Lagos Digital Solutions",
+            "job_duties": "Designed and implemented scalable backend services using Python and Django, improving system efficiency by 30%. Collaborated closely with frontend developers to deliver seamless user experiences for web applications. Led code review sessions and mentored junior engineers, fostering a culture of continuous learning. Integrated third-party APIs to enhance product functionality and reliability. Developed automated testing frameworks to ensure software quality and reduce deployment errors."
+        },
+        {
+            "start_year": 2020,
+            "end_year": 2022,
+            "position": "Junior Software Developer",
+            "organization": "TechBridge Africa",
+            "job_duties": "Assisted in the development of mobile applications for fintech clients using React Native and Node.js. Participated in agile sprint planning and contributed to successful on-time project deliveries. Maintained documentation for new features and bug fixes, ensuring transparency within the team. Researched emerging technologies and recommended solutions to improve existing platforms. Provided technical support and troubleshooting for clients during post-launch phases."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2020,
+            "position": "Software Engineering Intern",
+            "organization": "InnoTech Hub",
+            "job_duties": "Supported senior developers in building web-based tools for local businesses, focusing on data management systems. Conducted unit testing and reported bugs, helping maintain high-quality standards. Learned best practices in version control using Git, contributing to collaborative workflows. Attended weekly training sessions on cloud computing fundamentals. Created basic dashboards for internal analytics using JavaScript libraries."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2015,
+            "end_year": 2019,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "University of Nigeria, Nsukka",
+            "main_courses": [
+                "Data Structures and Algorithms",
+                "Database Management Systems",
+                "Operating Systems",
+                "Web Development",
+                "Computer Networks"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Python",
+        "Django",
+        "JavaScript",
+        "React Native",
+        "Node.js",
+        "SQL",
+        "Git",
+        "API Integration",
+        "Agile Methodologies",
+        "Team Collaboration"
+    ]
+}

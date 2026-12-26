@@ -1,0 +1,60 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This work introduces a formal verification pipeline for Large Language Model (LLM) safety filters, leveraging symbolic reasoning to systematically analyze and validate the robustness of safety mechanisms. The proposed methodology is designed to automatically detect bypass vulnerabilities and unintended interactions among filtering rules. By representing safety filters as symbolic logic programs, our approach enables precise, scalable, and explainable verification of AI safety controls. The pipeline comprises three main stages: (1) extraction and formalization of LLM safety filters, (2) symbolic modeling and property specification, and (3) automated verification using state-of-the-art symbolic reasoning tools. We further contribute an open-source verification toolkit that implements this pipeline and provide case studies demonstrating its efficacy on real-world LLM safety filter configurations.
+
+\subsection{Extraction and Formalization of Safety Filters}
+
+The first step in our methodology involves extracting the operational logic of LLM safety filters, which are typically implemented as rule-based systems or classifier ensembles governing model outputs. We focus on both pre-deployment (training-time) and post-deployment (inference-time) safety mechanisms, including but not limited to content moderation rules, toxicity classifiers, and context-dependent access controls.
+
+To facilitate formal analysis, we translate these safety filters into symbolic logic programs. Specifically, each filter rule is encoded as a logical predicate or implication within a chosen formalism (e.g., propositional logic, first-order logic, or Datalog). This translation preserves the semantics of the original filter while enabling rigorous reasoning about its behavior. For proprietary or black-box filters, we employ program synthesis techniques \cite{alur2015syntax} and active probing methods \cite{huang2023active} to approximate their logical structure based on observed input-output pairs.
+
+\subsection{Symbolic Modeling and Property Specification}
+
+Once the filter rules are formalized, we construct a symbolic model that captures all possible interactions among the rules. This model is expressed as a set of logical constraints representing the permissible transitions from user inputs to filtered outputs. To reason about the safety properties of interest, we define a set of formal specifications:
+
+\begin{itemize}
+    \item \textbf{Bypass Vulnerability}: A property asserting that no input exists which should be blocked according to the intent of the filter but is allowed by its implementation.
+    \item \textbf{Unintended Rule Interaction}: A property capturing cases where combinations of rules lead to unexpected behavior, such as contradictory filtering outcomes or non-monotonicity.
+    \item \textbf{Coverage and Consistency}: Properties ensuring that the filter covers all known unsafe behaviors and behaves consistently across similar inputs.
+\end{itemize}
+
+These specifications are encoded as logical assertions or temporal properties suitable for automated checking.
+
+\subsection{Automated Verification Pipeline}
+
+The core technical contribution lies in our automated verification pipeline, which integrates symbolic reasoning engines to analyze the formalized filter models against the specified properties. The pipeline supports multiple backends:
+
+\begin{enumerate}
+    \item \textbf{SAT/SMT Solvers}: For propositional and first-order logic encodings, we utilize SAT (Boolean Satisfiability) solvers (e.g., MiniSat) and SMT (Satisfiability Modulo Theories) solvers (e.g., Z3) to check for satisfiability or refute counterexamples to safety properties.
+    \item \textbf{Logic Programming Engines}: For Datalog-based models, we employ deductive databases or ASP (Answer Set Programming) solvers to enumerate possible executions and verify rule interactions.
+    \item \textbf{Model Checking Tools}: When temporal properties are involved (e.g., sequential filtering decisions), we integrate model checkers such as NuSMV or SPIN.
+\end{enumerate}
+
+Given a formalized filter and a set of specifications, the pipeline automatically generates verification queries and interprets solver outputs. Detected vulnerabilities are reported with concrete counterexamples---specific inputs that expose bypasses or unintended interactions---which can be used by developers to patch their filters.
+
+\subsection{Verification Toolkit Implementation}
+
+We implement our methodology in an open-source toolkit named \texttt{LLMSafeVerify}, which provides modules for rule extraction, symbolic encoding, property specification, and backend integration. The toolkit exposes a user-friendly interface for specifying custom filters and properties, supporting extensibility to new formalisms or solver technologies. It also includes utilities for visualizing discovered vulnerabilities and generating actionable feedback for filter improvement.
+
+\subsection{Case Studies and Evaluation}
+
+To demonstrate the effectiveness of our approach, we conduct case studies on representative LLM safety filters drawn from public datasets (\emph{e.g.}, OpenAI's moderation API rules~\cite{openai_moderation}, Detoxify classifier rules~\cite{detoxify2020}, and custom content policies from recent literature). For each case study:
+
+\begin{enumerate}
+    \item We extract or reconstruct the relevant filter logic.
+    \item Encode it symbolically using our toolkit.
+    \item Specify intended safety properties based on documentation or policy intent.
+    \item Run automated verification to identify bypasses or unintended interactions.
+\end{enumerate}
+
+Additionally, we evaluate our pipeline's scalability by measuring runtime performance on increasingly complex filter sets. Where feasible, we compare discovered vulnerabilities against documented incidents in deployed systems to assess real-world relevance.
+
+\subsection{Limitations}
+
+While our methodology achieves rigorous analysis for rule-based filters with well-defined semantics, it may be less effective for highly opaque machine-learned components unless accurate approximations can be extracted. Moreover, our approach currently focuses on static verification; future work may extend it to dynamic analysis under adversarial adaptation.
+
+In summary, our method provides a systematic framework for formally verifying LLM safety filters using symbolic reasoning. It advances both theoretical understanding and practical tooling for robust AI safety assurance.
+

@@ -1,0 +1,30 @@
+
+\section{Related Work}
+
+\subsection{Natural Language Interfaces for Scientific Software}
+
+Natural language interfaces (NLIs) have long been explored as a means to make complex software systems more accessible to users without specialized programming expertise. Early work in this area focused on rule-based or template-driven systems that mapped user utterances to predefined commands~\cite{winograd1972}. More recently, research has examined NLIs for scientific domains such as database querying~\cite{li2014constructing}, data analysis~\cite{kumar2016}, and computational notebooks~\cite{gao2022}. However, most prior approaches are limited by domain-specific grammars, shallow semantic parsing, or lack of adaptability to the rapidly evolving landscape of scientific tools.
+
+In the context of simulation software, efforts have been made to develop GUIs and scripting assistants that lower the barrier to entry~\cite{comsolgui,lammpsuserguide}, but these typically require manual configuration or extensive learning curves. The use of natural language for controlling physics engines and simulation environments remains under-explored, with notable exceptions in robotics and game development~\cite{matuszek2013learning}. These systems often rely on constrained vocabularies or require substantial manual annotation. Our work advances this line of research by leveraging large language models (LLMs) to enable open-ended natural language interaction with sophisticated simulation tools, thus broadening accessibility and reducing the need for domain-specific engineering.
+
+\subsection{Large Language Models in Scientific Workflows}
+
+The rapid progress in pre-trained LLMs such as GPT-3~\cite{brown2020gpt3}, PaLM~\cite{chowdhery2022palm}, and LLaMA~\cite{touvron2023llama} has spurred interest in their application within scientific workflows. Recent studies have demonstrated that LLMs can assist with code generation~\cite{chen2021codex}, hypothesis formulation~\cite{singhal2022scienceqa}, literature search~\cite{tang2023llmliterature}, and even experimental design~\cite{gao2023llmexperiment}. In particular, LLMs have shown promise in translating natural language queries into domain-specific programming languages or API calls~\cite{bubeck2023sparks}.
+
+Despite these advances, integrating LLMs with simulation platforms presents unique challenges, including precise intent extraction, error handling, and contextual awareness of simulation parameters. Prior work on automating scientific simulations has largely focused on workflow management systems~\cite{deelman2015pegasus} or domain-specific assistants that do not utilize state-of-the-art NLP models. Our approach builds upon recent trends in using LLMs as general-purpose agents but targets the specific task of interfacing with physics and engineering simulation software through natural language, evaluating both task accuracy and usability.
+
+\subsection{Usability and Safety in AI-Assisted Scientific Tools}
+
+Ensuring usability and safety is critical when deploying AI-powered systems in high-stakes scientific contexts. Human-computer interaction (HCI) research has emphasized the importance of transparency, explainability, and user control in intelligent interfaces~\cite{amershi2019guidelines}. In the context of scientific computing, usability studies have identified common pitfalls such as ambiguous feedback, unpredictable automation behavior, and difficulty debugging generated scripts~\cite{ko2004sixlearningbarriers}. Approaches like interactive explanations~\cite{stumpf2007explanations} and mixed-initiative control~\cite{horvitz1999principles} have been proposed to mitigate these issues.
+
+Safety concerns are particularly acute when AI systems interact directly with simulation engines capable of resource-intensive or hazardous computations. Prior work on safety in AI agents has explored mechanisms for validation, sandboxing, and human-in-the-loop oversight~\cite{amodei2016concreteproblems}. However, few studies have systematically evaluated safety risks specific to LLM-mediated control over scientific simulations. Our research contributes to this gap by empirically analyzing failure modes, error recovery strategies, and safe defaults when interpreting natural language instructions for simulation tasks.
+
+\subsection{Evaluation Methodologies for Task Accuracy in Simulation Contexts}
+
+Evaluating task accuracy in AI-assisted scientific workflows requires tailored methodologies due to the complexity of domain knowledge and outcome metrics involved. Existing works have used benchmarks for code correctness~\cite{chen2021codex}, semantic parsing accuracy~\cite{yu2018spider}, and subjective measures of user satisfaction~\cite{dix2004humancomputerinteraction}. For simulation software specifically, evaluation protocols often involve expert assessment of generated scripts or outputs against reference solutions~\cite{plimpton1995lammpsvalidation}.
+
+Recent efforts have highlighted the need for comprehensive evaluation frameworks that account for not only functional correctness but also interpretability and robustness across diverse scenarios~\cite{ribeiro2020beyondaccuracy}. Our methodology extends prior art by incorporating both quantitative metrics---such as successful execution rates and output fidelity---and qualitative user studies measuring ease-of-use and perceived reliability within physics and engineering domains.
+
+
+
+

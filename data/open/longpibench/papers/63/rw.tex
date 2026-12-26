@@ -1,0 +1,31 @@
+
+\section{Related Work}
+
+In this section, we review prior research relevant to our work on AI-driven systems for accessible communication. We organize our discussion into three main areas: (1) speech recognition and translation for accessibility, (2) text simplification technologies, and (3) evaluation metrics for inclusivity and readability.
+
+\subsection{Speech Recognition and Translation for Accessibility}
+
+Automatic speech recognition (ASR) has seen significant advances in recent years, driven by deep learning architectures such as recurrent neural networks (RNNs), convolutional neural networks (CNNs), and transformers \cite{graves2013speech, hannun2014deep, gulati2020conformer}. These models have enabled robust transcription across diverse languages and acoustic environments. Notably, ASR has been leveraged to assist individuals with hearing impairments by providing real-time captioning in educational and public settings \cite{cui2007automatic, stinson2007real}. 
+
+Parallel to ASR, neural machine translation (NMT) systems have dramatically improved the quality of automatic translation through attention mechanisms and transformer-based architectures \cite{vaswani2017attention, wu2016google}. Recent research emphasizes the importance of multilingual NMT models for low-resource languages and domain adaptation for specialized communication needs \cite{aharoni2019massively, gu2018universal}. However, most existing works focus on general-purpose translation rather than accessibility-oriented scenarios. Efforts such as Speech-to-Speech Translation (S2ST) \cite{jia2019direct} demonstrate the potential for end-to-end systems that combine ASR and NMT in real time but rarely address simplification or usability concerns for users with disabilities or limited literacy.
+
+\subsection{Text Simplification Technologies}
+
+Text simplification aims to make written content more readable and comprehensible by reducing lexical complexity, syntactic intricacy, and information density \cite{siddharthan2014survey}. Early rule-based approaches focused on lexical substitution and sentence splitting \cite{chandrasekar1996motivations}, while recent neural models employ sequence-to-sequence frameworks to learn simplification from parallel corpora \cite{zhang2017sentence, xu2015problems}. Pre-trained language models such as BERT and GPT have further enhanced simplification quality by capturing broader contextual semantics \cite{martin2020multilingual}.
+
+Applications of text simplification include aiding people with cognitive disabilities, non-native speakers, and those with low literacy levels \cite{carroll1999simplifying}. Despite these advances, challenges remain in balancing simplicity with preservation of meaning and intent. Moreover, few works integrate simplification directly into multimodal assistive tools that combine speech recognition and translation. Notable exceptions include multi-stage pipelines for accessible web content \cite{kajiwara2020quality}, but these often lack real-time capabilities or comprehensive evaluation across accessibility dimensions.
+
+\subsection{Evaluation Metrics for Inclusivity and Readability}
+
+Evaluating AI systems for accessibility requires metrics beyond traditional accuracy measures. Standard metrics for translation such as BLEU \cite{papineni2002bleu} and METEOR \cite{banerjee2005meteor} focus on n-gram overlap and semantic similarity but do not account for readability or user comprehension. For text simplification, readability formulas like Flesch-Kincaid \cite{kincaid1975derivation} provide quantitative estimates but are insufficiently sensitive to the nuanced needs of target populations.
+
+Recent work advocates for human-centered evaluation protocols that assess understandability, usefulness, and inclusivity in addition to correctness \cite{alva2020data}. Accessibility-focused studies have introduced custom metrics based on user studies involving people with disabilities or low literacy levels \cite{feng2009automated}, highlighting the need for multidimensional evaluation frameworks. Some research proposes composite metrics that combine readability scores with semantic preservation measures using reference-free approaches or human ratings \cite{saggion2017automatic}. However, there remains a gap in standardized methodologies tailored specifically to multimodal assistive communication systems.
+
+\subsection{Multimodal Assistive Technology Research}
+
+The integration of multiple modalities—such as speech, text, and visual cues—has become increasingly prominent in assistive technology research. Multimodal systems facilitate communication for users with diverse abilities by combining complementary strengths of different input/output channels \cite{porcheron2018voice}. Examples include speech-driven interfaces for visually impaired users \cite{bigham2007webinsight} and conversational agents designed to support people with cognitive disabilities \cite{kenter2020neural}. While some works explore joint modeling of speech recognition, translation, and simplification components \cite{kim2021end}, comprehensive solutions addressing real-time performance, cross-linguistic accessibility, and inclusive design remain limited.
+
+Our work builds upon these foundations by proposing an integrated system that combines speech recognition, translation, and text simplification within a unified framework optimized for accessibility. We further contribute novel evaluation metrics that capture translation accuracy, readability, and overall accessibility in real-world usage scenarios.
+
+
+

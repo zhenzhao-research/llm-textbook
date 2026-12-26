@@ -1,0 +1,59 @@
+{
+    "name": "Ethan Carter",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Electrical Engineering Intern",
+            "organization": "Innovate Power Solutions",
+            "job_duties": "Assisted in designing and testing power electronics circuits for renewable energy applications. Conducted simulations using MATLAB and Simulink to validate system performance under various operating conditions. Collaborated with senior engineers to troubleshoot issues in prototype development, documenting findings and proposing solutions. Supported the preparation of technical reports and presentations for internal stakeholders. Participated in weekly team meetings, contributing ideas for improving efficiency in circuit design and layout."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Hardware Design Intern",
+            "organization": "Vertex Electronics Inc.",
+            "job_duties": "Developed PCB layouts for sensor integration projects, following industry standards for safety and reliability. Assisted in the selection and sourcing of electronic components, ensuring compatibility with project specifications. Performed hands-on testing and debugging of hardware prototypes, recording data and identifying areas for improvement. Worked alongside software engineers to integrate firmware with custom hardware solutions. Presented progress updates to project leads, highlighting milestones achieved and challenges encountered during the internship."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Electrical Engineering",
+            "institution": "University of Michigan",
+            "main_courses": [
+                "Advanced Power Electronics",
+                "Digital Signal Processing",
+                "Embedded Systems Design",
+                "Control Systems Engineering",
+                "Electromagnetic Field Theory"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Electrical Engineering",
+            "institution": "Purdue University",
+            "main_courses": [
+                "Circuit Analysis",
+                "Microcontrollers and Applications",
+                "Communication Systems",
+                "Electronic Devices",
+                "Linear Systems"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "MATLAB",
+        "Simulink",
+        "PCB Design (Altium Designer)",
+        "C Programming",
+        "Hardware Debugging",
+        "Power Electronics",
+        "Signal Processing",
+        "Team Collaboration",
+        "Technical Report Writing"
+    ]
+}

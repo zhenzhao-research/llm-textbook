@@ -1,0 +1,34 @@
+
+\section{Related Work}
+
+In this section, we review existing literature across several key domains relevant to our work: red teaming for AI systems, multi-agent environments in security evaluation, adversarial attacks on large language models (LLMs), and adaptive defense mechanisms. Our approach integrates and extends prior art in each of these areas to provide a comprehensive framework for practical AI security evaluation.
+
+\subsection{Red Teaming for AI Systems}
+
+Red teaming has emerged as a critical methodology for evaluating the robustness and safety of AI systems. Early work by \citet{brundage2018malicious} outlined threat modeling and adversarial scenarios for machine learning, motivating the need for systematic security evaluations. More recently, organizations such as Anthropic~\citep{ganguli2022red} and OpenAI~\citep{openai2023gpt4} have employed red teaming to probe LLMs for harmful behaviors, including jailbreaks and prompt injection attacks. These efforts typically involve human experts crafting attack prompts or leveraging crowdsourcing platforms to identify failure modes. While effective in surfacing vulnerabilities, human-driven red teaming is resource-intensive and may lack scalability.
+
+Automated red teaming methods have been proposed to address these limitations. For example, \citet{liu2023redteamllm} introduced RedTeamLLM, which uses LLMs themselves to generate adversarial prompts against target models. However, most existing approaches focus on single-agent settings and predefined attack strategies. Our work advances this line of research by constructing a multi-agent environment wherein diverse adversarial agents can interactively probe target systems, enabling more comprehensive coverage of potential attack vectors.
+
+\subsection{Multi-Agent Environments in Security Evaluation}
+
+Multi-agent systems have been widely studied in the context of reinforcement learning~\citep{lowe2017multi}, but their application to AI security evaluation remains relatively nascent. In cybersecurity, multi-agent simulations have been used to model attacker-defender dynamics~\citep{bacsar2018dynamic}, facilitating exploration of complex threat landscapes and adaptive responses.
+
+Within AI safety, \citet{zhuo2022multiagent} investigated multi-agent cooperation and competition to assess system vulnerabilities. Similarly, \citet{deng2023automated} utilized multiple simulated attackers to stress-test defense mechanisms in conversational agents. These works demonstrate the potential of multi-agent frameworks for uncovering emergent attack strategies that may not be evident in isolated or static scenarios.
+
+Our proposed environment builds on this foundation by orchestrating multiple adversarial LLM agents tasked with diverse objectives (e.g., data extraction, safety bypass). By benchmarking both attack diversity and defense resilience within a unified platform, we provide richer insights into real-world security challenges faced by deployed AI systems.
+
+\subsection{Adversarial Attacks on Large Language Models}
+
+Research on adversarial attacks targeting LLMs has accelerated alongside their widespread deployment. Early studies focused on prompt injection~\citep{wei2023jailbroken}, where carefully crafted inputs induce undesired outputs or policy violations. Subsequent work explored more sophisticated techniques, such as chain-of-thought manipulation~\citep{zou2023universal}, system message exploitation~\citep{schneider2023system}, and model inversion attacks aimed at extracting training data~\citep{carlini2021extracting}.
+
+Defense strategies have evolved accordingly, encompassing prompt filtering~\citep{xu2023promptdefense}, output sanitization~\citep{wolf2023aioutput}, and retraining with adversarial examples~\citep{santurkar2019image}. However, benchmarking these defenses under realistic threat conditions remains challenging due to the evolving nature of attack tactics.
+
+Our framework contributes to this literature by systematically generating and evaluating a broad spectrum of adversarial attacks using a multi-agent setup. This enables assessment of defense mechanisms not only against known threats but also against novel attack patterns emerging from agent interactions.
+
+\subsection{Adaptive Defense Strategies}
+
+The development of adaptive defenses is an active area of research aimed at enhancing AI system resilience. Classical approaches include ensemble methods~\citep{tramer2018ensemble}, dynamic access controls~\citep{kumar2020accesscontrol}, and online monitoring for anomaly detection~\citep{sreekumar2021anomaly}. In the context of LLMs, recent work has investigated real-time moderation tools~\citep{solaiman2021process} and reinforcement learning-based adaptation to adversarial inputs~\citep{liang2023rlsafety}.
+
+While many defenses are evaluated offline or in static settings, there is growing recognition that continuous adaptation is required to keep pace with evolving threats. Our work operationalizes this insight by integrating adaptive defense strategies that respond dynamically to red team simulations conducted by multiple adversarial agents. This approach aligns with recommendations from security engineering literature advocating iterative improvement cycles based on live threat intelligence~\citep{sutton2007security}.
+
+In summary, our project synthesizes advancements from red teaming methodologies, multi-agent security evaluation frameworks, adversarial attack research on LLMs, and adaptive defense paradigms. By combining these elements into a cohesive environment for benchmarking AI system security, we aim to address gaps in scalability, coverage, and practical relevance observed in prior work.

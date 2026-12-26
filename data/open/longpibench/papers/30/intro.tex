@@ -1,0 +1,21 @@
+
+\section{Introduction}
+
+Recent advancements in large language models (LLMs) have led to their widespread adoption across various domains, with education emerging as a particularly promising area for transformative impact. Automated feedback systems powered by LLMs offer the potential to enhance learning experiences, reduce educators' workloads, and provide timely, personalized support to students at scale. Such systems have already begun to assist in grading open-ended responses, generating formative feedback, and facilitating interactive tutoring~\cite{zhu2023large,singhal2022large}. As educational institutions increasingly integrate these AI-driven technologies into pedagogical practices, it becomes imperative to ensure that LLM-generated feedback aligns not only with curricular objectives but also with core educational values such as fairness, encouragement, and respect for diverse learners.
+
+Despite remarkable progress in natural language understanding and generation, existing LLM-based educational applications face significant challenges regarding alignment with pedagogical principles. Prior research has highlighted issues such as biased grading~\cite{liu2022bias}, inconsistent or incorrect feedback~\cite{xu2023automated}, and lack of sensitivity to student affect~\cite{deng2023emotion}. These shortcomings raise concerns about the reliability and safety of deploying LLMs in high-stakes educational contexts. Most current evaluation frameworks focus on technical metrics—such as accuracy or BLEU scores—but overlook nuanced dimensions of feedback quality that are crucial for fostering equitable and supportive learning environments. Moreover, there is a paucity of standardized datasets and metrics that capture the subtleties of teacher-student interactions, making it difficult to systematically assess whether automated systems genuinely embody educational values.
+
+To address these gaps, our work investigates the degree to which LLM-based grading and tutoring systems reflect essential educational values when providing automated feedback on student work. We posit that true alignment extends beyond factual correctness or linguistic fluency; it must encompass tone, encouragement, pedagogical consistency, and fairness. In pursuit of this goal, we construct a novel dataset comprising authentic student answers paired with teacher-generated feedback spanning multiple subjects and grade levels. This dataset serves as a foundation for rigorous analysis of LLM-generated feedback vis-à-vis human educator standards.
+
+We further propose comprehensive evaluation metrics tailored to capture key aspects of pedagogical alignment: correctness (does the feedback accurately address the student's response?), tone (is the language constructive and encouraging?), and consistency (are similar responses treated equitably?). Recognizing the risks inherent in automating sensitive educational processes, we develop a safer feedback generation pipeline that incorporates alignment checks and mitigation strategies against harmful outputs. Our approach is informed by collaboration with educators and draws on best practices from responsible AI research.
+
+In summary, our research makes several contributions toward advancing trustworthy integration of LLMs in education:
+
+\begin{itemize}
+    \item We introduce a curated dataset of student responses and corresponding teacher feedback designed specifically for evaluating alignment in automated educational systems.
+    \item We propose novel evaluation metrics that measure pedagogical consistency, tone appropriateness, factual correctness, and encouragement within LLM-generated feedback.
+    \item We develop a safer feedback generation pipeline incorporating alignment checks and safeguards to mitigate risks associated with inappropriate or unfair AI-generated responses.
+    \item We offer empirically grounded guidelines for responsible deployment of LLMs in grading and tutoring applications, emphasizing educational fairness and support for diverse learners.
+\end{itemize}
+
+By systematically examining how LLMs perform across multiple dimensions of educational value—and by providing actionable tools for their assessment and improvement—our work aims to lay the groundwork for more equitable, effective, and principled integration of AI technologies in learning environments.

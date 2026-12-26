@@ -1,0 +1,68 @@
+{
+    "name": "Camila Rodr\u00edguez Morales",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Research Intern",
+            "organization": "Instituto de F\u00edsica Te\u00f3rica, Universidad Nacional Aut\u00f3noma de M\u00e9xico",
+            "job_duties": "Assisted in the development of computational models for simulating quantum entanglement phenomena. Collaborated with a team of graduate students to design and execute experiments using advanced laboratory equipment. Analyzed large datasets derived from particle collision simulations and presented findings during weekly research meetings. Authored technical reports detailing experimental setups, procedures, and results for internal documentation. Contributed to the refinement of data visualization tools that enhanced the clarity of experimental outcomes."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Physics Intern",
+            "organization": "Centro de Investigaciones en \u00d3ptica",
+            "job_duties": "Supported senior researchers in studying light-matter interactions at the nanoscale level. Conducted literature reviews on recent advancements in photonic crystals and summarized key insights for the research group. Assisted in setting up and calibrating optical instruments for precision measurements. Processed raw experimental data and applied statistical methods to validate results. Presented a poster on nanophotonics applications at an internal symposium, receiving constructive feedback from faculty members."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Physics",
+            "institution": "Universidad Nacional Aut\u00f3noma de M\u00e9xico",
+            "main_courses": [
+                "Quantum Mechanics II",
+                "Advanced Statistical Physics",
+                "Computational Physics",
+                "Solid State Physics",
+                "Experimental Methods in Physics"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Physics",
+            "institution": "Universidad de Guadalajara",
+            "main_courses": [
+                "Classical Mechanics",
+                "Electromagnetism",
+                "Thermodynamics",
+                "Optics",
+                "Mathematical Methods for Physicists"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2023,
+            "paper_title": "Modeling Quantum Entanglement Dynamics in Spin Chains",
+            "venue": "Journal of Modern Physics"
+        },
+        {
+            "year": 2022,
+            "paper_title": "Experimental Investigation of Photonic Crystal Properties at the Nanoscale",
+            "venue": "Proceedings of the Mexican Conference on Optics"
+        }
+    ],
+    "skills": [
+        "Quantum simulation programming (Python, MATLAB)",
+        "Statistical data analysis",
+        "Scientific writing and reporting",
+        "Experimental setup calibration",
+        "Team collaboration in research environments",
+        "Literature review and synthesis",
+        "Data visualization (OriginLab, Matplotlib)"
+    ]
+}

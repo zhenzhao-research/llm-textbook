@@ -1,0 +1,30 @@
+[PASS] coverage_has_b0_scope: coverage entries=11, b0_scope=['0.1', '1.3', '4.4', '5.1', '8.1']
+[PASS] bib_file_exists: ./papers/bibliography.bib
+[PASS] bib_has_entries: entries=22
+
+== 0.1 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=exempt
+[PASS] b0_policy_class_freshness_match: expected={'policy': 'exempt', 'chapter_class': 'A', 'freshness': 'EXEMPT'}, got={'policy': 'exempt', 'chapter_class': 'A', 'freshness': 'EXEMPT'}
+[PASS] chapter_doc_exists: docs/samples/v00_ch01_linear_algebra_frontier_gate.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v00_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] exempt_reason_nonempty: len=110
+[PASS] exempt_approved_by: approved_by=前沿主编（B0 由主笔执行）
+[PASS] exempt_approved_at: approved_at=2026-12-25
+[PASS] exempt_revisit_not_expired: revisit_on=2027-06-30, as_of=2026-12-25
+[PASS] exempt_revisit_le_1y: days_left=187
+[PASS] exempt_no_anchors: anchors=0
+[PASS] exempt_phrase_in_frontier: need '本卷无强近作章：0.1'
+[PASS] exempt_phrase_in_chapter_doc: need '本卷无强近作章：0.1'
+[PASS] exempt_excluded_candidates_logged: excluded=2
+
+== GLOBAL ==
+[PASS] all_10_frontier_files_exist: missing=[]
+[PASS] all_volumes_have_required_sections: missing=[]
+[PASS] scope_volume_sections_nonempty: empty=[]
+[PASS] global_no_placeholders: found=[]
+
+SUMMARY: 24/24 checks passed; scope=0.1, as_of=2026-12-25, 18m=2025-06-25..2026-12-25

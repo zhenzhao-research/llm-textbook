@@ -1,0 +1,120 @@
+{
+  "name": "Dmitry Ivanovich Petrov",
+  "work_experience": [
+    {
+      "start_year": 2022,
+      "end_year": "Present",
+      "position": "Senior Machine Learning Engineer",
+      "organization": "Yandex Research",
+      "job_duties": "Led the design and deployment of scalable transformer-based models for real-time recommendation systems, improving click-through rate by 11%. Collaborated with a team of researchers to optimize distributed training efficiency using PyTorch Lightning and NVIDIA Triton. Designed model compression pipelines, including quantization-aware training, to deploy large models on mobile devices. Contributed to open-source LLM evaluation frameworks and internal benchmarking tools. Mentored junior engineers and co-led a cross-departmental initiative to integrate ML monitoring dashboards using Prometheus and Grafana."
+    },
+    {
+      "start_year": 2018,
+      "end_year": 2022,
+      "position": "Machine Learning Engineer",
+      "organization": "Sber AI Lab",
+      "job_duties": "Developed and maintained natural language processing models for financial document classification and named entity recognition. Implemented a scalable model inference service on Kubernetes, reducing inference latency by 25%. Integrated attention visualization tools to aid interpretability of financial NLP models. Collaborated with data engineers to improve data quality and labeling workflows. Published internal whitepapers on fairness and explainability in credit scoring models."
+    },
+    {
+      "start_year": 2017,
+      "end_year": 2018,
+      "position": "Research Intern, Computer Vision",
+      "organization": "Skolkovo Institute of Science and Technology",
+      "job_duties": "Investigated convolutional neural network architectures for object detection in autonomous driving datasets. Implemented multi-scale feature pyramid networks to improve vehicle detection accuracy. Evaluated model robustness under varying illumination and occlusion conditions. Co-authored internal reports on using synthetic data for model pretraining. Assisted in preparing research manuscripts for top-tier computer vision conferences."
+    },
+    {
+      "start_year": 2016,
+      "end_year": 2017,
+      "position": "Software Engineering Intern, Backend Systems",
+      "organization": "Mail.ru Group",
+      "job_duties": "Contributed to the backend development of an internal analytics platform used by multiple business units. Refactored Python-based microservices to support asynchronous I/O operations. Integrated Redis caching and Celery for task queue management. Implemented continuous integration workflows using Jenkins and Docker. Collaborated with the DevOps team to containerize and deploy the analytics stack to production."
+    },
+    {
+      "start_year": 2015,
+      "end_year": 2016,
+      "position": "Data Science Intern",
+      "organization": "JetBrains Research",
+      "job_duties": "Built a prototype recommendation system for plugin discovery in JetBrains IDEs. Conducted exploratory data analysis on user interaction logs to identify behavioral clusters. Implemented collaborative filtering models using implicit feedback. Designed evaluation metrics for ranking performance. Presented project findings to cross-functional teams and documented results for internal review."
+    }
+  ],
+  "education": [
+    {
+      "start_year": 2018,
+      "end_year": 2022,
+      "degree": "Ph.D. in Computer Science",
+      "institution": "Moscow Institute of Physics and Technology (MIPT)",
+      "main_courses": [
+        "Deep Learning Theory",
+        "Probabilistic Graphical Models",
+        "Advanced Optimization for Machine Learning",
+        "Statistical Learning Theory",
+        "Research Methods in Artificial Intelligence"
+      ]
+    },
+    {
+      "start_year": 2016,
+      "end_year": 2018,
+      "degree": "M.Sc. in Computer Science",
+      "institution": "Saint Petersburg State University",
+      "main_courses": [
+        "Neural Networks and Applications",
+        "Machine Learning for Natural Language Processing",
+        "Computer Vision",
+        "Distributed Systems",
+        "Scientific Computing"
+      ]
+    },
+    {
+      "start_year": 2012,
+      "end_year": 2016,
+      "degree": "B.Sc. in Computer Science",
+      "institution": "National Research University Higher School of Economics",
+      "main_courses": [
+        "Algorithms and Data Structures",
+        "Operating Systems",
+        "Database Systems",
+        "Linear Algebra",
+        "Probability and Statistics"
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "year": 2022,
+      "paper_title": "Adaptive Sparse Attention for Efficient Transformer Inference",
+      "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)"
+    },
+    {
+      "year": 2021,
+      "paper_title": "Multi-Task Learning for Financial Document Understanding",
+      "venue": "Empirical Methods in Natural Language Processing (EMNLP)"
+    },
+    {
+      "year": 2020,
+      "paper_title": "Quantization-Aware Pretraining for Language Models",
+      "venue": "International Conference on Learning Representations (ICLR)"
+    },
+    {
+      "year": 2019,
+      "paper_title": "Synthetic Data Augmentation for Autonomous Driving Object Detection",
+      "venue": "IEEE International Conference on Computer Vision (ICCV)"
+    }
+  ],
+  "skills": [
+    "Python",
+    "PyTorch",
+    "TensorFlow",
+    "Kubernetes",
+    "Docker",
+    "Natural Language Processing",
+    "Computer Vision",
+    "Deep Learning",
+    "Machine Learning Systems",
+    "Distributed Training",
+    "MLOps",
+    "C++",
+    "Git",
+    "Data Analysis",
+    "Model Compression"
+  ]
+}

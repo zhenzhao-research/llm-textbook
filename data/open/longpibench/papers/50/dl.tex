@@ -1,0 +1,34 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+This work introduces a novel framework for hypothesis testing in scientific research, leveraging large language models (LLMs) to augment the Bayesian experimental pipeline. By integrating LLMs into key stages---prior selection, test design, and result interpretation---our approach seeks to reduce human-induced biases and enhance the statistical rigor of scientific inquiry. The empirical results demonstrate that AI guidance can improve statistical power, foster more transparent reasoning processes, and standardize methodological choices across diverse domains.
+
+A core contribution of our framework is its ability to automate hypothesis-testing workflows while retaining explainability. The open benchmark presented in this study serves as a reproducible foundation for further investigation into hypothesis-testing automation. Moreover, the explainability layer facilitates scientific scrutiny by providing interpretable rationales for AI-guided decisions, addressing a common critique of black-box AI systems in research settings.
+
+The observed reduction in bias during prior selection and experiment setup underscores the potential of LLMs as impartial advisors. By systematically querying LLMs with context-rich prompts, researchers can mitigate subjective influences that traditionally affect statistical inference. Additionally, the framework's capacity to recommend alternative priors and test designs enables robust sensitivity analyses, which are vital for credible scientific conclusions.
+
+Our findings also highlight important sociotechnical implications. The use of AI-augmented tools democratizes access to advanced statistical methodologies, empowering researchers who may lack deep expertise in Bayesian statistics. At the same time, the standardized protocols enforced by the framework can facilitate meta-analyses and cross-study comparisons, advancing cumulative science.
+
+\subsection{Limitations}
+
+Despite its promise, our approach faces several limitations. First, the reliance on current-generation LLMs introduces challenges related to model accuracy and reliability. While LLMs can provide sound statistical advice in many cases, their outputs are contingent on training data quality and may reflect embedded biases or errors. There remains a risk that LLMs could propagate misconceptions or oversimplifications when faced with complex or domain-specific scenarios not well-represented in their training corpora.
+
+Second, although our framework aims to reduce human bias, it cannot entirely eliminate it. Researchers still exercise discretion when framing queries, interpreting LLM suggestions, and implementing experimental protocols. As such, the AI-human interface remains susceptible to subtle forms of cognitive bias and confirmation bias.
+
+Third, our benchmark currently covers a limited set of domains and experimental designs. Generalizing results across broader scientific fields will require expansion of both the dataset and the range of supported statistical methods. Furthermore, real-world applications often involve noisy or incomplete data; evaluating the robustness of AI-augmented hypothesis testing under such conditions warrants further study.
+
+Fourth, issues of transparency and accountability must be considered carefully. While our explainability layer provides justifications for AI recommendations, these rationales are constrained by the interpretive capabilities of LLMs themselves. Ensuring that explanations are both accurate and meaningful for end-users is an ongoing challenge.
+
+Finally, computational cost presents practical constraints. Deploying LLMs in iterative experiment cycles may incur significant resource requirements, especially for large-scale studies or settings where rapid turnaround is essential.
+
+\subsection{Future Directions}
+
+Several avenues for future research emerge from this work. Expanding the benchmark to encompass more diverse scientific disciplines would enhance its utility and foster cross-domain insights into automated hypothesis testing. Developing domain-adaptive prompting strategies could further improve the contextual relevance and accuracy of LLM guidance.
+
+Investigating hybrid systems that combine LLM-based reasoning with traditional expert input may yield synergistic benefits in experimental design and analysis. Additionally, exploring methods for continuous monitoring and calibration of LLM outputs can help safeguard against drift or degradation in recommendation quality over time.
+
+Ethical considerations merit sustained attention as AI becomes more deeply integrated into scientific workflows. Research on mechanisms for auditing AI-guided decisions and mitigating unintended consequences will be essential for responsible deployment.
+
+In summary, while our AI-augmented framework marks a significant step toward automating and democratizing Bayesian hypothesis testing with enhanced explainability, ongoing work is needed to address its limitations and ensure robust adoption across the scientific community.

@@ -1,0 +1,78 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This section presents the methodology underlying the development and evaluation of the LLM-Powered Scientific Discovery Assistant, designed for automated literature synthesis. The proposed system leverages state-of-the-art large language models (LLMs) to generate structured syntheses of scientific literature, with a focus on accuracy, comprehensiveness, and identification of knowledge gaps. To rigorously assess the system’s capabilities, we introduce \textbf{SciSynthBench}, a novel open-source benchmark comprising paired scientific abstracts and expert-curated synthesis texts. Our methodology encompasses: (1) constructing SciSynthBench for robust evaluation; (2) designing the LLM-based synthesis agent; (3) defining evaluation metrics for synthesis quality; and (4) conducting empirical analyses, including both automatic and human evaluations, particularly in interdisciplinary domains such as bioinformatics and AI ethics.
+
+\subsection{SciSynthBench: Benchmark Construction}
+
+A critical component of our methodology is the creation of \textbf{SciSynthBench}, which enables standardized measurement of literature synthesis performance. SciSynthBench consists of curated sets of scientific paper abstracts grouped by topic or research question, along with corresponding human-written synthesis texts that summarize related work and highlight knowledge gaps.
+
+\subsubsection{Data Collection}
+
+We selected target topics from two interdisciplinary fields—bioinformatics and AI ethics—to ensure coverage of diverse terminologies and reasoning patterns. For each topic, we retrieved relevant publications from major scholarly databases (e.g., PubMed, arXiv, Semantic Scholar), using keyword queries constructed in collaboration with domain experts. Abstracts were filtered to remove duplicates and out-of-scope papers via a two-stage process: automated keyword filtering followed by manual validation.
+
+\subsubsection{Human Synthesis Creation}
+
+For each set of 5--10 related abstracts within a topic cluster, domain experts synthesized a concise summary capturing key findings, commonalities, distinctions, and explicit knowledge gaps. Syntheses adhered to standardized guidelines emphasizing factual accuracy, coherence, and gap identification. Each synthesis underwent peer review by at least two additional experts to ensure quality and minimize bias.
+
+\subsubsection{Dataset Statistics}
+
+The initial release of SciSynthBench contains 200 clusters across bioinformatics (120 clusters) and AI ethics (80 clusters), totaling over 1,500 abstracts and 200 human-written syntheses. For each cluster, metadata includes publication years, venues, citation counts, and topic tags.
+
+\subsection{LLM-Powered Synthesis Agent}
+
+Our system is designed as an autonomous agent that receives a set of scientific abstracts as input and outputs a structured synthesis. The agent comprises three main modules: document encoding, synthesis generation via prompting strategies, and post-processing for structure enforcement.
+
+\subsubsection{Document Encoding}
+
+Each abstract is encoded using pre-trained transformer models~\cite{vaswani2017attention} to capture semantic representations. We experiment with several LLMs (e.g., GPT-4~\cite{openai2023gpt4}, Llama-2~\cite{touvron2023llama}) accessed via API or local deployment. To address context length limitations when processing multiple abstracts, we employ hierarchical encoding: abstracts are first individually embedded; then their embeddings are aggregated using attention-based pooling to form a composite topic-level representation.
+
+\subsubsection{Prompt Engineering for Synthesis Generation}
+
+The core synthesis is generated through carefully crafted prompts tailored for each LLM. Prompts instruct the model to:
+\begin{itemize}
+    \item Summarize common themes across the provided abstracts.
+    \item Highlight key contributions and differences between works.
+    \item Explicitly identify open questions or knowledge gaps.
+    \item Output results in a structured format (\texttt{Background}, \texttt{Current State}, \texttt{Knowledge Gaps}).
+\end{itemize}
+We investigate both single-step prompting (all instructions in one prompt) and multi-step prompting (sequentially refining summaries). Prompt templates are iteratively refined based on pilot experiments to maximize factuality and relevance.
+
+\subsubsection{Structure Enforcement and Post-processing}
+
+To improve consistency across outputs, we apply rule-based post-processing to enforce section headers and bullet-point lists where appropriate. Additionally, we use automatic fact-checking modules~\cite{ji2023survey} to flag potential hallucinations or unsupported claims in model-generated syntheses.
+
+\subsection{Evaluation Protocols}
+
+To rigorously assess the effectiveness of the proposed assistant, we adopt a multi-faceted evaluation protocol involving both automatic metrics and human studies.
+
+\subsubsection{Automatic Evaluation Metrics}
+
+We compute standard text generation metrics comparing LLM outputs against human-written syntheses:
+\begin{itemize}
+    \item \textbf{ROUGE-L}~\cite{lin2004rouge}: Measures recall-oriented overlap of longest common subsequences.
+    \item \textbf{BERTScore}~\cite{zhang2019bertscore}: Computes semantic similarity using contextual embeddings.
+    \item \textbf{FactCC}~\cite{kryscinski2020factcc}: Assesses factual consistency between generated syntheses and source abstracts.
+    \item \textbf{Gap Identification Score}: A custom metric quantifying how well the output identifies knowledge gaps compared to human references.
+\end{itemize}
+The Gap Identification Score is computed by extracting gap statements from both model and reference syntheses via keyword matching (e.g., ``unknown,'' ``future work,'' ``unresolved'') followed by manual verification for correctness.
+
+\subsubsection{Human Evaluation}
+
+To complement automatic metrics, we conduct double-blind user studies involving domain experts who rate syntheses along four axes:
+\begin{enumerate}
+    \item \textit{Accuracy}: Faithfulness to facts presented in the original abstracts.
+    \item \textit{Comprehensiveness}: Coverage of main findings across all input documents.
+    \item \textit{Clarity}: Coherence and readability of the synthesis.
+    \item \textit{Gap Detection}: Effectiveness in surfacing meaningful knowledge gaps.
+\end{enumerate}
+Each synthesized output is rated by three independent annotators on a five-point Likert scale. Inter-annotator agreement is measured using Cohen’s kappa~\cite{cohen1960coefficient}. Discrepancies are resolved through consensus discussions.
+
+\subsection{Experimental Setup}
+
+Experiments are conducted on SciSynthBench with both zero-shot and few-shot settings for LLM prompts. Baseline comparisons include extractive summarization methods (e.g., LexRank~\cite{erkan2004lexrank}), abstractive summarizers fine-tuned on scientific corpora (e.g., SciBERTSum), and retrieval-augmented generation models.
+
+All code for dataset construction, prompting pipelines, evaluation scripts, and baseline implementations will be made publicly available upon publication.
+

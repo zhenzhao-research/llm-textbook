@@ -1,0 +1,29 @@
+
+\section{Related Work}
+
+\subsection{Large Language Models in Medical Decision Support}
+
+Recent advances in large language models (LLMs) have catalyzed significant progress in AI-assisted medical decision support systems. Foundational works such as BioGPT~\cite{luo2022biogpt}, ClinicalBERT~\cite{huang2019clinicalbert}, and MedPaLM~\cite{singhal2023large} demonstrate that LLMs can generate contextually relevant answers to medical queries and assist clinicians in diagnosis and treatment recommendations. These models leverage vast biomedical corpora to adapt general-purpose architectures to clinical contexts, showing promising performance on tasks ranging from question answering to summarization of electronic health records.
+
+Despite these advancements, concerns persist regarding the reliability and trustworthiness of LLM-generated outputs in high-stakes domains like healthcare~\cite{nori2023capabilities}. Studies such as \cite{miotto2017deep} and \cite{rajpurkar2018ai} highlight both the potential and limitations of LLMs, emphasizing issues such as data bias, hallucinations, and lack of transparency in reasoning. While several works report high accuracy on benchmark datasets, fewer efforts systematically investigate how model-generated rationales compare to expert-authored explanations or established clinical guidelines. This gap motivates our focus on explanation quality and alignment with real-world standards.
+
+\subsection{Explanation Generation and Evaluation in Healthcare AI}
+
+Explainability is a critical requirement for AI adoption in medicine~\cite{holzinger2017we}. Existing literature explores various approaches for generating interpretable explanations for automated decisions, including rule-based systems~\cite{rudin2019stop}, attention mechanisms~\cite{choi2016retain}, and natural language generation~\cite{jin2021towards}. Recent studies examine the capacity of LLMs to produce textual rationales that elucidate their predictions, e.g., MedAlpaca~\cite{wang2023medalpaca} and ChatDoctor~\cite{li2023chatdoctor}, which fine-tune LLMs on medical dialogue datasets.
+
+Evaluation of these explanations remains challenging. Prior works propose metrics based on faithfulness~\cite{jacovi2021faithfulness}, coherence~\cite{doshi2017towards}, and utility for clinical decision-making~\cite{sanchez2020medical}. However, most evaluation protocols rely on subjective human assessments or limited automated checks. The lack of standardized benchmarks comparing LLM-generated explanations to expert-authored rationales hinders rigorous assessment of factual correctness and clinical safety. Our work addresses this by constructing a medical reasoning dataset annotated by experts and developing quantitative metrics for explanation alignment.
+
+\subsection{Factuality and Safety Assessment in Medical AI Systems}
+
+Ensuring factuality and safety is paramount when deploying AI systems in healthcare settings~\cite{miotto2018deep}. Hallucinations—where models generate plausible but incorrect information—pose substantial risks in clinical decision support~\cite{ji2023survey}. Recent efforts propose automated methods for detecting factual errors in generated text, such as FactCC~\cite{kryscinski2020factcc} and medical-specific fact-checking frameworks~\cite{wang2022measuring}. Nonetheless, these tools often focus on short-form answers or lack coverage of nuanced medical reasoning.
+
+Safety considerations extend beyond factuality to encompass potential harms arising from misleading or incomplete explanations. Works like \cite{chen2020ethical} discuss ethical implications of unreliable AI-generated content, while others introduce preliminary safety scoring heuristics based on guideline adherence or expert review~\cite{kumar2021can}. However, comprehensive evaluation frameworks that jointly measure factual alignment with clinical knowledge and risk of unsafe recommendations remain underdeveloped. Our proposed scoring method integrates both dimensions to facilitate robust assessment of explanation reliability.
+
+\subsection{Benchmarks and Frameworks for Explanation Alignment}
+
+The development of benchmarks is instrumental for advancing explanation quality in AI-assisted healthcare. Datasets such as MEDQA~\cite{jin2021disease}, PubMedQA~\cite{jin2019pubmedqa}, and MultiMedQA~\cite{singhal2023large} provide test beds for evaluating answer accuracy but rarely include detailed expert-authored rationales or annotation protocols for explanation comparison. Existing frameworks like Explainable Clinical Decision Support (XCDS)~\cite{sattler2022xcds} offer modular architectures for integrating explainability but do not address systematic evaluation against gold-standard explanations.
+
+Recent initiatives emphasize the need for safety-aware explanation frameworks that combine factual correctness with risk mitigation strategies~\cite{sarker2023safeai}. Our work contributes a new benchmark comprising paired model- and expert-generated rationales, along with dedicated metrics for measuring explanation alignment at multiple levels—factuality, coherence, and safety. By situating our methodology within this landscape, we aim to advance both the state-of-the-art in medical reasoning evaluation and practical deployment of trustworthy AI systems.
+
+
+

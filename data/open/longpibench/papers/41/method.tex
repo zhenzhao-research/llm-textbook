@@ -1,0 +1,61 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This work proposes an AI-driven simulation control framework for accelerated material discovery, focusing on dynamically guiding molecular dynamics (MD) and density functional theory (DFT) simulations using reinforcement learning (RL). Our methodology centers on an adaptive agent that interacts with physics-based simulators, adjusting simulation parameters in real-time to efficiently explore the design space of candidate materials. The agent is trained to prioritize regions with high likelihood of exhibiting desirable thermal or electronic properties, thereby improving the energy efficiency and accuracy of the material discovery process. We introduce benchmark datasets tailored for intelligent simulation control and conduct systematic analyses to quantify trade-offs between computational cost and predictive performance.
+
+\subsection{Simulation Environment}
+
+We interface the RL agent with both MD and DFT simulation platforms, enabling flexible evaluation across atomistic and quantum-mechanical regimes. For MD, we utilize LAMMPS~\cite{plimpton1995fast} configured to simulate thermal transport phenomena in crystalline solids and alloys. For DFT, we employ Quantum ESPRESSO~\cite{giannozzi2009quantum} to compute electronic band structures and related properties. The simulation environment exposes a set of tunable parameters---including atomic composition, temperature, pressure, lattice structure, and calculation precision---which serve as the action space for the RL agent.
+
+The state representation encompasses both raw simulation outputs (e.g., energy values, property measurements) and derived features such as convergence metrics and uncertainty estimates. To facilitate efficient interaction, we implement a lightweight API that allows the agent to query intermediate results and modify simulation parameters at runtime.
+
+\subsection{Reinforcement Learning Agent Design}
+
+Our RL agent adopts a model-free approach based on deep Q-learning~\cite{mnih2015human}, augmented with domain-specific enhancements to handle the complex and continuous nature of simulation control. The agent observes the current state $s_t$ (encapsulating simulation context and recent outcomes), selects an action $a_t$ (parameter adjustment), receives a reward $r_t$ reflecting progress towards desired material properties, and transitions to a new state $s_{t+1}$.
+
+The reward function is formulated to balance multiple objectives: maximizing discovery of promising candidates (as quantified by target property thresholds), minimizing computational resources expended (energy/time per simulation step), and penalizing actions leading to unphysical or unstable configurations. Specifically,
+\[
+r_t = \lambda_1 f_\text{property}(s_{t+1}) - \lambda_2 f_\text{cost}(a_t) - \lambda_3 f_\text{stability}(s_{t+1}),
+\]
+where $\lambda_i$ are tunable coefficients. The agent's policy network is parameterized as a multi-layer perceptron with attention mechanisms for incorporating long-range dependencies in simulation trajectories.
+
+To accelerate training, we leverage prioritized experience replay~\cite{schaul2016prioritized} and curriculum learning strategies, starting from simple simulation scenarios before progressing to more complex material systems. Exploration-exploitation balance is maintained via epsilon-greedy scheduling with annealing.
+
+\subsection{Benchmark Datasets}
+
+A central contribution of this work is the release of open benchmark datasets designed for evaluating intelligent simulation control algorithms in material discovery contexts. Each dataset comprises:
+
+\begin{itemize}
+    \item \textbf{Simulation Logs}: Detailed records of MD/DFT runs across diverse material compositions, including parameter settings, intermediate states, final property measurements (e.g., thermal conductivity, band gap), and resource usage statistics.
+    \item \textbf{Control Trajectories}: Annotated sequences of parameter adjustments performed by baseline controllers (random search, expert heuristics) and by our RL agent.
+    \item \textbf{Reference Labels}: Ground-truth indicators for material desirability based on experimentally validated databases or high-fidelity calculations.
+    \item \textbf{Energy/Accuracy Metadata}: Fine-grained accounting of computational energy consumption (CPU/GPU cycles) and convergence metrics for each trajectory.
+\end{itemize}
+
+Data generation covers representative families of semiconductors, metals, and insulators relevant to electronics and thermoelectrics. All datasets are curated for reproducibility and provided under permissive licenses to foster further research.
+
+\subsection{Evaluation Protocol}
+
+We conduct comprehensive evaluations along three axes: discovery efficiency, energy/resource utilization, and predictive accuracy.
+
+\paragraph{Discovery Efficiency}
+We measure the number of unique candidate materials satisfying target property criteria discovered per unit time or computational budget. Comparisons are made against standard search strategies (grid search, random sampling) and expert-guided heuristics.
+
+\paragraph{Energy/Resource Utilization}
+Resource consumption is tracked at fine granularity during all simulation runs. Metrics include total wall-clock time, CPU/GPU hours expended, memory footprint, and estimated energy usage (kWh). We analyze how dynamic control by the RL agent leads to reductions in unnecessary computation relative to baselines.
+
+\paragraph{Predictive Accuracy}
+For selected trajectories resulting in promising candidates, we perform post hoc high-fidelity validation using extended DFT calculations or cross-reference with experimental data where available. Statistical analysis quantifies false positive/negative rates induced by adaptive control versus exhaustive search.
+
+\subsection{Implementation Details}
+
+The entire framework is implemented in Python with PyTorch~\cite{paszke2019pytorch} for RL components. Simulation backends are interfaced via wrappers ensuring parallel execution and checkpointing. Hyperparameters are optimized using Bayesian methods over held-out validation sets. All experiments are conducted on a heterogeneous cluster equipped with NVIDIA GPUs and multicore CPUs; detailed hardware specifications are reported in supplementary materials.
+
+\subsection{User Study}
+
+To assess practical usability, we conduct a user study involving domain experts who interact with the system via a graphical interface that visualizes ongoing simulations and agent decisions. Participants provide qualitative feedback on interpretability, trustworthiness of AI-driven control recommendations, and perceived acceleration in their workflow compared to manual parameter tuning.
+
+All measurement protocols adhere to established ethical guidelines; anonymized results are aggregated for reporting purposes.
+

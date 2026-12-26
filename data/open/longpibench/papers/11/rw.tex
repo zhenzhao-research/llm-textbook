@@ -1,0 +1,44 @@
+
+\section{Related Work}
+
+In this section, we review existing literature relevant to the challenges and methodologies addressed in our work. We organize the discussion into three main areas: (1) hallucination detection and mitigation in large language models (LLMs), (2) LLMs applied to data analysis tasks, and (3) verification mechanisms for model-generated outputs. Each subsection highlights key developments and identifies gaps that motivate our proposed approach.
+
+\subsection{Hallucination Detection and Mitigation in LLMs}
+
+The phenomenon of hallucination—where large language models generate outputs that are unfaithful to source data or factual reality—has garnered significant attention~\cite{ji2023survey, maynez2020faithfulness}. Early studies primarily focused on hallucinations in text summarization~\cite{maynez2020faithfulness}, dialogue systems~\cite{zhang2021dialogue}, and open-domain question answering~\cite{gao2022hallucinated}. Approaches for detection typically involve post-hoc analysis using human annotation or automated metrics such as factual consistency scores~\cite{wang2023factuality}. Recent works have proposed mitigation strategies including fine-tuning with fact-aware objectives~\cite{dong2023grounded}, incorporating external knowledge bases~\cite{yu2022knowledge}, or leveraging retrieval-augmented generation~\cite{lewis2020retrieval}.
+
+Despite these advances, most existing efforts concentrate on textual fidelity in narrative or conversational domains. The unique challenges posed by hallucination in code generation and data analytics tasks—where errors can be subtle but critical—remain underexplored. Our work addresses this gap by systematically diagnosing hallucination types specific to chart interpretation and code-based queries, offering tailored metrics and mitigation techniques for data analysis assistants.
+
+\subsection{LLMs for Data Analysis and Code Generation}
+
+Recent progress in adapting LLMs for data-centric tasks has led to systems capable of interpreting charts~\cite{kumar2022chartqa}, generating SQL queries from natural language~\cite{zhong2017seqsql, liu2023llm_sql}, and automating data exploration pipelines~\cite{wu2023dataagent}. These applications leverage the strong reasoning capabilities of models like GPT-4~\cite{OpenAI2023GPT4} and Codex~\cite{chen2021codex}, enabling non-expert users to interact with complex datasets through conversational interfaces.
+
+However, studies have shown that LLM-driven analytics tools often produce erroneous or misleading results due to limitations in model reasoning, context understanding, or factual recall~\cite{liu2023llm_sql, zhao2023llm_data_analysis}. Error taxonomies developed for code generation tasks highlight issues such as semantic inconsistencies, logical fallacies, and incorrect function usage~\cite{kulal2019spoc}. While some works propose interactive correction mechanisms or user-in-the-loop validation~\cite{wu2023dataagent}, robust automated verification frameworks remain scarce. Our research builds upon these foundations by proposing a diagnostic pipeline that explicitly measures factual consistency and reasoning soundness across diverse analytic scenarios.
+
+\subsection{Verification Mechanisms for Model-Generated Outputs}
+
+Ensuring the reliability of LLM outputs has motivated research into automatic verification methods. In knowledge-intensive domains, cross-referencing generated content against structured databases or ground truth annotations is a common strategy~\cite{saha2023verifiq, shuster2021retrieval_dialogue}. For code synthesis tasks, execution-based validation—where generated programs are run against test cases—serves as a practical check for correctness~\cite{chen2021codex, kulal2019spoc}. In the context of data analysis, recent approaches employ similarity metrics between generated insights and computed results from actual datasets~\cite{xie2022data_verification}.
+
+Nevertheless, comprehensive frameworks that integrate multiple layers of verification—covering both high-level reasoning and low-level factual alignment—are limited. Many systems rely on simple heuristics or static rules that fail to capture nuanced errors in analytic reasoning. Our work advances this area by introducing a hybrid verification mechanism that combines automated ground truth computation with adaptive cross-checking of LLM-generated interpretations and queries. This enables more granular error categorization and supports dynamic mitigation strategies tailored to specific analytic contexts.
+
+% References
+% ji2023survey: Hallucination in NLP: A Survey
+% maynez2020faithfulness: On Faithfulness and Factuality in Abstractive Summarization
+% zhang2021dialogue: Towards Faithful Dialogue Generation
+% gao2022hallucinated: Hallucinated Questions for QA
+% wang2023factuality: Factuality Metrics for LLMs
+% dong2023grounded: Grounded Generation for Mitigating Hallucination
+% yu2022knowledge: Knowledge-Augmented Language Models
+% lewis2020retrieval: Retrieval-Augmented Generation
+% kumar2022chartqa: ChartQA: Visual Reasoning over Charts
+% zhong2017seqsql: SeqSQL: NL-to-SQL Generation
+% liu2023llm_sql: Evaluating LLMs on SQL Tasks
+% wu2023dataagent: DataAgent: LLM-Powered Data Analysis Assistant
+% openai2023gpt4: GPT-4 Technical Report
+% chen2021codex: Evaluating Large Language Models Trained on Code
+% zhao2023llm_data_analysis: Challenges in LLM-Based Data Analysis
+% kulal2019spoc: SPoC: Semantic Program Correctness Dataset
+% saha2023verifiq: VerifiQ: Verification for Question Answering Systems
+% shuster2021retrieval_dialogue: Retrieval-Based Verification for Dialogue Generation
+% xie2022data_verification: Verifying Data Insights Generated by AI
+

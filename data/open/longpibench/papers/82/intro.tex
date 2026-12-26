@@ -1,0 +1,30 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have achieved remarkable success in a variety of natural language processing tasks, including dialogue systems, question answering, and content generation~\cite{brown2020language,openai2023gpt4}. Their ability to generate coherent and contextually relevant responses has led to widespread adoption in applications involving user interaction. As LLMs are increasingly integrated into products such as virtual assistants, customer service bots, and healthcare support platforms, concerns regarding privacy and the potential leakage of sensitive information have become paramount~\cite{carlini2021extracting,huang2023large}.
+
+LLMs are typically trained on vast corpora containing diverse text from public and sometimes private sources. While this enables them to learn rich linguistic representations and generalize across topics, it also introduces risks that these models may inadvertently memorize or reproduce sensitive data encountered during training or prior interactions~\cite{lee2022deduplicating}. This risk is particularly pronounced in multi-turn conversational scenarios, where the accumulation of contextual information over several exchanges can amplify the likelihood of privacy violations. For instance, users may disclose personally identifiable information (PII), financial details, or health records during extended interactions with an AI assistant. If not properly managed, LLMs could regurgitate such data either within the same session or in subsequent conversations with other users.
+
+Recent studies have highlighted instances where LLMs output fragments of memorized training data or sensitive information when prompted adversarially~\cite{carlini2021extracting}. However, most existing works focus on one-shot or static prompt settings, leaving a significant gap in our understanding of privacy risks within dynamic, multi-turn user interaction scenarios. Moreover, there is limited research on quantifying privacy leakage probabilities under realistic conversational conditions and designing effective mechanisms to mitigate such risks during inference.
+
+\textbf{Gap and Motivation.} Despite growing awareness of privacy issues in LLM deployments, several key challenges remain unaddressed:
+\begin{itemize}
+    \item \textbf{Lack of systematic frameworks for quantifying privacy leakage} in multi-turn dialogues;
+    \item \textbf{Limited exploration of contextual memorization}, where sensitive information persists across conversation turns and influences future outputs;
+    \item \textbf{Absence of robust benchmarks} that reflect real-world conversational privacy safety requirements;
+    \item \textbf{Scarcity of practical decoding methods} designed to reduce privacy leakage without compromising utility.
+\end{itemize}
+These gaps hinder both the reliable deployment of LLM-powered interactive systems and the development of regulatory standards for conversational AI privacy.
+
+\textbf{Our Approach.} To address these challenges, we present a comprehensive study on auditing LLM outputs for privacy leakage in user interaction scenarios. Our work introduces a novel framework for evaluating the probability and severity of privacy leakage during multi-turn conversations. We propose metrics that capture both immediate and contextual risks associated with model outputs. Building on these insights, we design a privacy-aware decoding method that dynamically modulates output generation based on detected risk levels. Furthermore, we construct a benchmark dataset that simulates real-world conversational contexts where privacy safety is critical.
+
+Specifically, our contributions are as follows:
+\begin{itemize}
+    \item We introduce a \emph{privacy risk quantification framework} tailored for multi-turn conversational settings, enabling systematic assessment of both direct and contextual leakage probabilities in LLM outputs.
+    \item We analyze \emph{contextual memorization dynamics}, demonstrating how sensitive information disclosed in earlier turns may persist or be re-emitted in subsequent interactions.
+    \item We propose a novel \emph{privacy-aware decoding strategy} that mitigates leakage by integrating real-time risk estimation into the response generation process.
+    \item We develop a \emph{benchmark suite} comprising realistic user-AI interaction scenarios annotated for privacy risks, facilitating standardized evaluation and comparison.
+    \item We conduct extensive empirical studies across state-of-the-art LLMs to validate our framework's effectiveness and highlight actionable insights for safer deployment.
+\end{itemize}
+
+By bridging methodological gaps in privacy risk analysis for conversational AI systems, our work contributes new tools and guidelines for researchers and practitioners seeking to build privacy-respecting LLM applications. We believe this study lays the groundwork for future advances in privacy-preserving language modeling and responsible AI deployment.

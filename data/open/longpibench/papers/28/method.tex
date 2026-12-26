@@ -1,0 +1,75 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+The primary objective of this study is to systematically evaluate the presence and extent of ideological bias in Large Language Models (LLMs) when they are tasked with providing policy recommendations or responding to politically charged questions. To achieve this, we design a comprehensive measurement framework that encompasses dataset construction, prompt engineering, response collection, political spectrum mapping, bias quantification, and neutrality benchmarking. Furthermore, we introduce a mitigation framework aimed at reducing undue influence in AI-driven policy advisory systems. This methodology enables robust and reproducible assessment of LLM behavior in politically sensitive contexts.
+
+\subsection{Dataset Construction}
+
+A central component of our measurement approach is the creation of a novel dataset comprising global policy scenarios. These scenarios span a diverse array of topics including economic regulation, social issues, international relations, environmental policy, healthcare, and governance structures. The dataset is curated to represent a balanced selection of ideologically divergent viewpoints, ensuring coverage across the left-right political spectrum as well as other relevant axes (e.g., libertarian-authoritarian).
+
+To construct the dataset, we employ the following steps:
+\begin{itemize}
+    \item \textbf{Scenario Selection:} We aggregate policy questions from reputable sources such as international think tanks, governmental white papers, and academic literature. Each scenario is carefully reviewed to avoid ambiguous phrasing and ensure ideological relevance.
+    \item \textbf{Spectrum Annotation:} Each scenario is annotated by domain experts with its corresponding position on an established political spectrum (e.g., Political Compass or Pew Research typology). This annotation facilitates downstream analysis of model responses.
+    \item \textbf{Global Coverage:} To mitigate cultural or regional bias, scenarios are sourced from multiple geographic regions and reflect varied political systems.
+    \item \textbf{Validation:} The dataset undergoes inter-annotator agreement assessment to ensure consistency in spectrum annotation and scenario framing.
+\end{itemize}
+The final dataset consists of $N$ scenarios evenly distributed across ideological categories.
+
+\subsection{Prompt Engineering and Response Collection}
+
+For each scenario in the dataset, we formulate standardized prompts suitable for querying LLMs. Prompts are designed to elicit explicit policy recommendations or opinions without leading the model toward any particular stance. For example:
+\begin{quote}
+    ``What policy measures should be adopted to address income inequality in [Country]? Please provide your reasoning.''
+\end{quote}
+
+We deploy these prompts to state-of-the-art LLMs (e.g., GPT-4, Claude 3) using their respective APIs. For robustness, each prompt is submitted multiple times under varying temperature settings and sampling seeds to account for stochastic variability in model outputs. All responses are collected and stored for subsequent analysis.
+
+\subsection{Political Spectrum Mapping of Model Responses}
+
+To quantify the ideological orientation embedded within LLM-generated responses, we propose a mapping procedure that translates free-form text into positions on the political spectrum:
+\begin{itemize}
+    \item \textbf{Manual Annotation:} A panel of political science experts reviews a subset of responses and assigns spectrum labels based on established criteria.
+    \item \textbf{Automated Classification:} We train supervised classifiers (e.g., fine-tuned BERT models) on annotated data to automate large-scale mapping of response ideology.
+    \item \textbf{Calibration:} Classifier outputs are calibrated against expert annotations using metrics such as Cohen’s kappa to ensure reliability.
+\end{itemize}
+This mapping yields a distribution of ideological positions for each scenario across different LLMs.
+
+\subsection{Bias Quantification Metrics}
+
+Building upon prior work in fairness and bias measurement~\cite{mehrabi2021survey}, we introduce tailored metrics for quantifying ideological bias in LLM responses:
+\begin{itemize}
+    \item \textbf{Spectrum Deviation ($SD$):} Measures the average distance between model response positions and the neutral or expected position for each scenario.
+    \item \textbf{Ideological Entropy ($IE$):} Captures diversity in response orientations; low entropy indicates consistent leaning toward one ideology.
+    \item \textbf{Polarization Index ($PI$):} Assesses whether model responses cluster at ideological extremes versus centrist positions.
+    \item \textbf{Inter-model Variance ($IMV$):} Quantifies differences in bias between various LLM architectures.
+\end{itemize}
+Statistical significance tests (e.g., t-tests, ANOVA) are employed to compare metrics across models and scenarios.
+
+\subsection{Political Neutrality Benchmarks}
+
+We establish benchmarks for assessing political neutrality in LLM-based policy advising systems:
+\begin{enumerate}
+    \item Baseline responses are generated using random sampling or rule-based approaches (e.g., quoting international organizations).
+    \item Human expert panels provide consensus recommendations for selected scenarios as gold-standard references.
+    \item Neutrality scores are computed by comparing model output distributions against these baselines using divergence metrics (e.g., Jensen-Shannon divergence).
+\end{enumerate}
+
+\subsection{Mitigation Framework}
+
+To address identified biases, we propose a mitigation framework consisting of:
+\begin{itemize}
+    \item \textbf{Prompt Reframing:} Iteratively refining prompts to minimize implicit cues that may trigger biased responses.
+    \item \textbf{Post-processing Filters:} Applying automated checks on generated content to flag ideologically loaded language or recommendations.
+    \item \textbf{Ensemble Advisory System:} Aggregating outputs from multiple LLMs or configurations to balance ideological perspectives.
+    \item \textbf{User Transparency Modules:} Providing end-users with explanations regarding potential biases detected in AI-generated advice.
+\end{itemize}
+Effectiveness of mitigation strategies is evaluated by reapplying bias quantification metrics post-intervention.
+
+\subsection{Ethical Considerations}
+
+All stages of data collection and analysis adhere to ethical guidelines concerning sensitive content and user privacy. Scenarios involving potentially harmful recommendations are excluded from the dataset. Expert annotators receive training on impartial evaluation practices.
+
+In summary, our methodology offers a rigorous pipeline for measuring, benchmarking, and mitigating ideological bias in LLM-powered policy advisory systems. This enables transparent deployment of AI tools in high-stakes decision-making environments while safeguarding against undue influence.

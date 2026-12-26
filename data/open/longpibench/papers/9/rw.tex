@@ -1,0 +1,32 @@
+
+\section{Related Work}
+
+The automatic construction of evaluation datasets via large language models (LLMs) builds upon multiple strands of research in machine learning, including dataset generation, LLM-driven content creation, evaluation methodology, and data-centric AI. In this section, we discuss prior work relevant to our approach across four major aspects: (1) automated dataset generation and augmentation; (2) leveraging LLMs for synthetic data creation; (3) verification and quality assurance in generated datasets; and (4) meta-benchmarking and scalable evaluation frameworks.
+
+\subsection{Automated Dataset Generation and Augmentation}
+
+Traditional approaches to benchmark design rely on manual curation or rule-based systems~\cite{levesque2012winograd, rajpurkar2016squad, zellers2019swag}, which can be labor-intensive and difficult to scale. Recent efforts have focused on automated dataset augmentation, such as paraphrase generation~\cite{dolan2005automatically, madnani2010generating}, adversarial example synthesis~\cite{jia2017adversarial, wallace2019universal}, and template-based instance creation~\cite{brown2020language}. Data augmentation techniques have demonstrated benefits in improving model robustness and generalization~\cite{fadaee2017data, wei2019eda}, but often lack the diversity and task specificity achievable by human experts.
+
+Recent works have explored programmatic dataset generation for reasoning tasks~\cite{sinha2021programmatic, clark2021think}, leveraging symbolic methods or simple heuristics. However, these approaches are typically limited by the expressiveness of the underlying rules and struggle to capture complex real-world phenomena or nuanced linguistic variability. Our proposed framework advances this line of work by harnessing the generative capabilities of LLMs to automate the creation of diverse and challenging benchmarks across multiple evaluation axes.
+
+\subsection{LLMs for Synthetic Data Creation}
+
+With the advent of powerful LLMs~\cite{brown2020language, chowdhery2022palm}, researchers have begun utilizing these models to generate synthetic datasets for various downstream tasks. For example, \citet{boratko2023synthetic} demonstrated that LLM-generated synthetic data can supplement training corpora for question answering systems. Other studies have shown that LLMs can be prompted to create reasoning challenges~\cite{valmeekam2022large}, fairness probes~\cite{sheng2021revealing}, or robustness tests~\cite{liu2023robustness}.
+
+Synthetic dataset generation with LLMs offers several advantages: scalability, adaptability to new domains, and the ability to encode subtle linguistic phenomena~\cite{perez2022discovering}. However, concerns remain regarding potential biases inherited from pretraining corpora~\cite{sheng2019woman}, correctness of generated instances~\cite{zhang2023language}, and overfitting to model-specific artifacts. Some works have attempted to mitigate these issues through prompt engineering~\cite{reynolds2021prompt}, multi-turn interactions~\cite{madaan2023self}, or hybrid human-in-the-loop verification pipelines~\cite{gilardi2023chatgpt}. Our framework builds upon these insights by integrating self-consistency checks and secondary model verification to ensure high-quality benchmark construction.
+
+\subsection{Verification and Quality Assurance in Generated Datasets}
+
+Ensuring correctness and reliability in automatically generated datasets is a critical challenge. Prior work has proposed various methods for instance verification, including cross-model agreement~\cite{kiela2021dynabench}, self-consistency analysis~\cite{wang2022selfconsistency}, ensemble validation~\cite{liang2022holistic}, and human annotation pipelines~\cite{geva2019we}. Self-consistency methods leverage multiple generations or reasoning paths from an LLM to validate answer plausibility without external supervision~\cite{wang2022selfconsistency}. Secondary models or ensembles can further filter out erroneous samples or highlight ambiguous cases for manual review.
+
+Recent interactive benchmarking platforms such as Dynabench~\cite{kiela2021dynabench} incorporate user feedback loops to iteratively improve test set quality. While effective, such systems require substantial human involvement and may not scale efficiently. Our approach seeks to automate quality assurance by combining self-consistency with secondary model agreement, aiming for a balance between accuracy, diversity, and cost-efficiency.
+
+\subsection{Meta-Benchmarking and Scalable Evaluation Frameworks}
+
+Meta-benchmarking—the systematic design of benchmarks that themselves evaluate evaluation methodologies—has gained attention in recent years as models grow in capability and complexity. Works like BIG-bench~\cite{suzgun2023bigbench} curate diverse tasks spanning reasoning, commonsense understanding, and robustness, while emphasizing extensibility and updatability. Similarly, platforms such as EleutherAI's LM Evaluation Harness~\cite{gao2021framework} provide modular infrastructure for evaluating language models on varied benchmarks.
+
+Scalable evaluation frameworks are increasingly important in light of rapid advances in foundation models. The ability to dynamically construct new benchmarks allows researchers to track progress on emerging capabilities and failure modes. Data-centric AI approaches advocate continuous improvement of both training and evaluation data as central to system performance~\cite{sambasivan2021everyone}. Our proposed generative benchmark design contributes a flexible meta-benchmark paradigm wherein LLMs serve as both creators and curators of evaluation data—enabling scalable updates, targeted challenge construction, and principled assessment of model progress.
+
+\vspace{0.5em}
+In summary, our work synthesizes recent advances across automated dataset generation, LLM-driven content creation, verification strategies, and meta-benchmarking into a unified framework for scalable benchmark construction. By leveraging LLMs not only as test subjects but also as active agents in benchmark design, we aim to advance data-centric evaluation methodology in line with contemporary needs.
+

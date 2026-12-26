@@ -1,0 +1,38 @@
+
+\section{Related Work}
+
+Recent advances in large language model (LLM) alignment have led to a proliferation of research focused on improving model behavior along multiple axes, such as helpfulness, harmlessness, and truthfulness. Our work is situated at the intersection of controllable alignment, multi-objective reward modeling, and evaluation benchmarks. Below, we survey relevant literature across these domains.
+
+\subsection{Alignment of Large Language Models}
+
+Early work on aligning LLMs with human values primarily focused on supervised fine-tuning using curated datasets~\citep{ouyang2022training, ziegler2019fine}. These approaches improved basic helpfulness and reduced toxic outputs, but often failed to capture nuanced objectives or adapt to situational constraints. Reinforcement learning from human feedback (RLHF)~\citep{christiano2017deep, stiennon2020learning} further advanced alignment by optimizing models for preferences expressed by annotators. Notably, \citet{bai2022training} demonstrated substantial gains in harmlessness and truthfulness through RLHF, though the underlying reward models typically collapsed multiple objectives into a single scalar score.
+
+Recent efforts have highlighted the need for explicit multi-dimensional alignment. For instance, \citet{askell2021general} proposed general frameworks for scalable oversight and objective decomposition in AI systems. However, most practical implementations remain limited to static combinations of objectives or lack mechanisms for dynamic control over trade-offs.
+
+\subsection{Multi-Objective Reward Modeling}
+
+The challenge of balancing competing objectives in LLMs has prompted research into multi-objective reinforcement learning and reward modeling. \citet{knox2022reward} investigated reward modeling with multiple criteria but relied on fixed weighting schemes that do not adapt to context or user preference. In contrast, \citet{wu2021recursively} explored recursive reward modeling for decomposing complex objectives, but their application to LLMs remains nascent.
+
+Approaches such as conditional reward models~\citep{lee2023conditional} allow for some degree of controllability by conditioning on desired attributes during inference or training. Similarly, \citet{fernandes2023generalized} introduced generalized policy optimization techniques to balance utility across dimensions like safety and informativeness. Despite these advances, the dynamic and situational adjustment of trade-offs---as required for real-world deployment---remains an open problem.
+
+Our method builds upon this literature by proposing a flexible reward shaping framework that enables interactive tuning of LLM outputs according to contextual constraints and user-defined priorities.
+
+\subsection{Controllable Alignment Methods}
+
+Controllability in LLM alignment has emerged as a critical research direction, particularly for adapting model behavior to diverse application scenarios. Prompt engineering~\citep{zhou2022large}, instruction tuning~\citep{wang2022self}, and steerable generation via control tokens~\citep{keskar2019ctrl} represent initial attempts to modulate outputs post-hoc. While effective for certain tasks, these methods provide only coarse-grained control and are limited by the expressiveness of prompts or available training data.
+
+More recent studies have explored parameter-efficient approaches such as adapters~\citep{hu2021lora} or dynamic objective selection~\citep{santurkar2023whose}, enabling finer adjustment without full retraining. However, most existing works focus on single-axis control (e.g., toxicity reduction) rather than coordinated balancing across multiple objectives.
+
+Our proposed framework advances this line of work by enabling simultaneous and situation-dependent modulation of helpfulness, harmlessness, and truthfulness within a unified reward modeling paradigm.
+
+\subsection{Benchmarks and Evaluation Frameworks}
+
+Robust evaluation is essential for measuring progress in controllable alignment. Existing benchmarks such as TruthfulQA~\citep{lin2022truthfulqa}, HELM~\citep{liang2022holistic}, and the Anthropic Helpful-Harmless dataset~\citep{bai2022training} provide valuable testbeds for individual axes of alignment. However, comprehensive multi-objective benchmarks are rare; most datasets evaluate models along isolated dimensions rather than capturing the interplay between competing objectives.
+
+A few recent efforts attempt more holistic assessment: \citet{gehrmann2023robust} propose robustness testing across behavioral traits, while \citet{santurkar2023whose} examine trade-offs in value-aligned generation. Nonetheless, standardized benchmarks for controllable multi-objective alignment---especially those supporting dynamic constraint specification---are lacking.
+
+To address this gap, our work introduces a new benchmark designed explicitly for evaluating controllable alignment methods under varying situational demands, facilitating analysis of trade-offs and practical deployment readiness.
+
+
+
+

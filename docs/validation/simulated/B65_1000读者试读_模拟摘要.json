@@ -1,0 +1,913 @@
+{
+  "is_simulated": true,
+  "batch": "B65",
+  "seed": 20261226,
+  "n": 1000,
+  "note": "SYNTHETIC simulated readers; not real human data",
+  "text_adjustments": {
+    "P0": {
+      "path": "docs/volumes/v00/ch04.md",
+      "b64_text": {
+        "avg_para": 177.2,
+        "scaffolds": 3
+      },
+      "b64_baseline": {
+        "avg_para": 177.2,
+        "scaffolds": 3,
+        "total_difficulty": 0.0
+      },
+      "b64_workbook": null,
+      "b65_workbook": {
+        "chapter": "0.4",
+        "questions": 8,
+        "cjk": 1243
+      },
+      "b65_new_questions": 8,
+      "b65_new_cjk": 1243,
+      "delta_difficulty": 0.048,
+      "total_difficulty": 0.048,
+      "method": "B64 累计调整为基线；B65 练习册每道新增带详解自测题 +0.006，本轮上限 0.05；累计上限 0.20（启发式，非实测）"
+    },
+    "P1": {
+      "path": "docs/volumes/v01/ch04.md",
+      "b64_text": {
+        "avg_para": 194.4,
+        "scaffolds": 6
+      },
+      "b64_baseline": {
+        "avg_para": 194.5,
+        "scaffolds": 5,
+        "total_difficulty": 0.09
+      },
+      "b64_workbook": null,
+      "b65_workbook": null,
+      "b65_new_questions": 0,
+      "b65_new_cjk": 0,
+      "delta_difficulty": 0.0,
+      "total_difficulty": 0.09,
+      "method": "B64 累计调整为基线；B65 练习册每道新增带详解自测题 +0.006，本轮上限 0.05；累计上限 0.20（启发式，非实测）"
+    },
+    "P2": {
+      "path": "docs/volumes/v02/ch01.md",
+      "b64_text": {
+        "avg_para": 183.0,
+        "scaffolds": 3
+      },
+      "b64_baseline": {
+        "avg_para": 183.0,
+        "scaffolds": 3,
+        "total_difficulty": 0.0
+      },
+      "b64_workbook": null,
+      "b65_workbook": null,
+      "b65_new_questions": 0,
+      "b65_new_cjk": 0,
+      "delta_difficulty": 0.0,
+      "total_difficulty": 0.0,
+      "method": "B64 累计调整为基线；B65 练习册每道新增带详解自测题 +0.006，本轮上限 0.05；累计上限 0.20（启发式，非实测）"
+    },
+    "P3": {
+      "path": "docs/volumes/v03/ch05.md",
+      "b64_text": {
+        "avg_para": 323.9,
+        "scaffolds": 7
+      },
+      "b64_baseline": {
+        "avg_para": 324.3,
+        "scaffolds": 6,
+        "total_difficulty": 0.138
+      },
+      "b64_workbook": {
+        "chapter": "3.5",
+        "questions": 8,
+        "cjk": 1270
+      },
+      "b65_workbook": null,
+      "b65_new_questions": 0,
+      "b65_new_cjk": 0,
+      "delta_difficulty": 0.0,
+      "total_difficulty": 0.138,
+      "method": "B64 累计调整为基线；B65 练习册每道新增带详解自测题 +0.006，本轮上限 0.05；累计上限 0.20（启发式，非实测）"
+    },
+    "P4": {
+      "path": "docs/samples/v04_ch04_rlvr.md",
+      "b64_text": {
+        "avg_para": 105.9,
+        "scaffolds": 3
+      },
+      "b64_baseline": {
+        "avg_para": 105.9,
+        "scaffolds": 3,
+        "total_difficulty": 0.048
+      },
+      "b64_workbook": {
+        "chapter": "4.4",
+        "questions": 8,
+        "cjk": 1305
+      },
+      "b65_workbook": null,
+      "b65_new_questions": 0,
+      "b65_new_cjk": 0,
+      "delta_difficulty": 0.0,
+      "total_difficulty": 0.048,
+      "method": "B64 累计调整为基线；B65 练习册每道新增带详解自测题 +0.006，本轮上限 0.05；累计上限 0.20（启发式，非实测）"
+    },
+    "P5": {
+      "path": "docs/samples/v05_ch01_inference_math.md",
+      "b64_text": {
+        "avg_para": 135.7,
+        "scaffolds": 12
+      },
+      "b64_baseline": {
+        "avg_para": 138.6,
+        "scaffolds": 11,
+        "total_difficulty": 0.138
+      },
+      "b64_workbook": {
+        "chapter": "5.1",
+        "questions": 8,
+        "cjk": 948
+      },
+      "b65_workbook": {
+        "chapter": "5.1",
+        "questions": 8,
+        "cjk": 1124
+      },
+      "b65_new_questions": 8,
+      "b65_new_cjk": 1124,
+      "delta_difficulty": 0.048,
+      "total_difficulty": 0.186,
+      "method": "B64 累计调整为基线；B65 练习册每道新增带详解自测题 +0.006，本轮上限 0.05；累计上限 0.20（启发式，非实测）"
+    },
+    "P6": {
+      "path": "docs/volumes/v06/ch07.md",
+      "b64_text": {
+        "avg_para": 316.4,
+        "scaffolds": 8
+      },
+      "b64_baseline": {
+        "avg_para": 328.9,
+        "scaffolds": 7,
+        "total_difficulty": 0.138
+      },
+      "b64_workbook": {
+        "chapter": "6.7",
+        "questions": 8,
+        "cjk": 1534
+      },
+      "b65_workbook": null,
+      "b65_new_questions": 0,
+      "b65_new_cjk": 0,
+      "delta_difficulty": 0.0,
+      "total_difficulty": 0.138,
+      "method": "B64 累计调整为基线；B65 练习册每道新增带详解自测题 +0.006，本轮上限 0.05；累计上限 0.20（启发式，非实测）"
+    },
+    "P7": {
+      "path": "docs/volumes/v07/ch02.md",
+      "b64_text": {
+        "avg_para": 331.8,
+        "scaffolds": 5
+      },
+      "b64_baseline": {
+        "avg_para": 331.8,
+        "scaffolds": 5,
+        "total_difficulty": 0.0
+      },
+      "b64_workbook": null,
+      "b65_workbook": null,
+      "b65_new_questions": 0,
+      "b65_new_cjk": 0,
+      "delta_difficulty": 0.0,
+      "total_difficulty": 0.0,
+      "method": "B64 累计调整为基线；B65 练习册每道新增带详解自测题 +0.006，本轮上限 0.05；累计上限 0.20（启发式，非实测）"
+    },
+    "P8": {
+      "path": "docs/volumes/v08/ch02.md",
+      "b64_text": {
+        "avg_para": 320.4,
+        "scaffolds": 10
+      },
+      "b64_baseline": {
+        "avg_para": 331.1,
+        "scaffolds": 9,
+        "total_difficulty": 0.09
+      },
+      "b64_workbook": null,
+      "b65_workbook": {
+        "chapter": "8.2",
+        "questions": 8,
+        "cjk": 1502
+      },
+      "b65_new_questions": 8,
+      "b65_new_cjk": 1502,
+      "delta_difficulty": 0.048,
+      "total_difficulty": 0.138,
+      "method": "B64 累计调整为基线；B65 练习册每道新增带详解自测题 +0.006，本轮上限 0.05；累计上限 0.20（启发式，非实测）"
+    },
+    "P9": {
+      "path": "docs/volumes/v09/ch02.md",
+      "b64_text": {
+        "avg_para": 269.2,
+        "scaffolds": 6
+      },
+      "b64_baseline": {
+        "avg_para": 277.5,
+        "scaffolds": 5,
+        "total_difficulty": 0.09
+      },
+      "b64_workbook": null,
+      "b65_workbook": {
+        "chapter": "9.2",
+        "questions": 8,
+        "cjk": 1771
+      },
+      "b65_new_questions": 8,
+      "b65_new_cjk": 1771,
+      "delta_difficulty": 0.048,
+      "total_difficulty": 0.138,
+      "method": "B64 累计调整为基线；B65 练习册每道新增带详解自测题 +0.006，本轮上限 0.05；累计上限 0.20（启发式，非实测）"
+    }
+  },
+  "workbooks": {
+    "b64": {
+      "path": "docs/B64_weak_chapter_workbook.md",
+      "total_questions": 32,
+      "sections": {
+        "P3": {
+          "chapter": "3.5",
+          "questions": 8,
+          "cjk": 1270
+        },
+        "P4": {
+          "chapter": "4.4",
+          "questions": 8,
+          "cjk": 1305
+        },
+        "P5": {
+          "chapter": "5.1",
+          "questions": 8,
+          "cjk": 948
+        },
+        "P6": {
+          "chapter": "6.7",
+          "questions": 8,
+          "cjk": 1534
+        }
+      }
+    },
+    "b65": {
+      "path": "docs/B65_weak_chapter_workbook_2.md",
+      "total_questions": 32,
+      "sections": {
+        "P0": {
+          "chapter": "0.4",
+          "questions": 8,
+          "cjk": 1243
+        },
+        "P5": {
+          "chapter": "5.1",
+          "questions": 8,
+          "cjk": 1124
+        },
+        "P8": {
+          "chapter": "8.2",
+          "questions": 8,
+          "cjk": 1502
+        },
+        "P9": {
+          "chapter": "9.2",
+          "questions": 8,
+          "cjk": 1771
+        }
+      }
+    },
+    "cumulative_questions": 64
+  },
+  "cap_sensitivity": {
+    "b65_cumulative_cap": 0.2,
+    "b64_cumulative_cap": 0.14,
+    "if_no_b65_workbook": "不计 B65 练习册、维持 B64 累计调整时，同流重算基线见 sensitivity.no_b65_workbook_b64_baseline；与 B64 发布值 0.7810 / 3.9735 / 8.2410 一致。",
+    "if_b64_cap_0.14": "若累计上限仍为 0.14，则 P5 只能从 0.138 增至 0.14（+0.002），P8/P9 增至 0.138、P0 增至 0.048；总体提升小于主口径。",
+    "note": "B65 提升来自按 32 道新增自测题计 0.006/题（本轮上限 0.05，累计上限 0.20）的模拟参数校准，不是实测教学效果。"
+  },
+  "packages": {
+    "P0": {
+      "n": 100,
+      "quiz_accuracy_mean": 0.815,
+      "quiz_accuracy_sd": 0.1366,
+      "quiz_accuracy_ci95": [
+        0.788,
+        0.84
+      ],
+      "composite_5pt_mean": 4.0009,
+      "composite_5pt_sd": 0.1979,
+      "composite_5pt_ci95": [
+        3.9627,
+        4.0382
+      ],
+      "recommend_mean_0_10": 8.29,
+      "recommend_sd": 1.0376,
+      "recommend_ci95": [
+        8.0998,
+        8.49
+      ],
+      "publishable_mean": 3.94,
+      "trust_mean": 4.21,
+      "boundary_honesty_mean": 4.37,
+      "cognitive_load_reversed_mean": 3.22,
+      "lab_runnable_mean": 4.04,
+      "error_count_total": 14,
+      "error_count_mean": 0.14,
+      "minutes_mean": 52.33,
+      "pct_recommend_ge_8": 0.79,
+      "pct_quiz_ge_7": 0.88
+    },
+    "P1": {
+      "n": 100,
+      "quiz_accuracy_mean": 0.796,
+      "quiz_accuracy_sd": 0.151,
+      "quiz_accuracy_ci95": [
+        0.768,
+        0.823
+      ],
+      "composite_5pt_mean": 3.9882,
+      "composite_5pt_sd": 0.1817,
+      "composite_5pt_ci95": [
+        3.9518,
+        4.0227
+      ],
+      "recommend_mean_0_10": 8.44,
+      "recommend_sd": 1.0667,
+      "recommend_ci95": [
+        8.23,
+        8.66
+      ],
+      "publishable_mean": 4.02,
+      "trust_mean": 4.24,
+      "boundary_honesty_mean": 4.46,
+      "cognitive_load_reversed_mean": 3.2,
+      "lab_runnable_mean": 3.93,
+      "error_count_total": 10,
+      "error_count_mean": 0.1,
+      "minutes_mean": 50.98,
+      "pct_recommend_ge_8": 0.84,
+      "pct_quiz_ge_7": 0.84
+    },
+    "P2": {
+      "n": 100,
+      "quiz_accuracy_mean": 0.843,
+      "quiz_accuracy_sd": 0.1208,
+      "quiz_accuracy_ci95": [
+        0.819,
+        0.866
+      ],
+      "composite_5pt_mean": 4.0645,
+      "composite_5pt_sd": 0.2073,
+      "composite_5pt_ci95": [
+        4.0254,
+        4.1045
+      ],
+      "recommend_mean_0_10": 8.35,
+      "recommend_sd": 0.9574,
+      "recommend_ci95": [
+        8.17,
+        8.54
+      ],
+      "publishable_mean": 4.08,
+      "trust_mean": 4.35,
+      "boundary_honesty_mean": 4.47,
+      "cognitive_load_reversed_mean": 3.29,
+      "lab_runnable_mean": 4.16,
+      "error_count_total": 13,
+      "error_count_mean": 0.13,
+      "minutes_mean": 50.35,
+      "pct_recommend_ge_8": 0.84,
+      "pct_quiz_ge_7": 0.91
+    },
+    "P3": {
+      "n": 100,
+      "quiz_accuracy_mean": 0.755,
+      "quiz_accuracy_sd": 0.1209,
+      "quiz_accuracy_ci95": [
+        0.732,
+        0.778
+      ],
+      "composite_5pt_mean": 3.9482,
+      "composite_5pt_sd": 0.1829,
+      "composite_5pt_ci95": [
+        3.9145,
+        3.9827
+      ],
+      "recommend_mean_0_10": 8.08,
+      "recommend_sd": 1.0606,
+      "recommend_ci95": [
+        7.88,
+        8.29
+      ],
+      "publishable_mean": 3.91,
+      "trust_mean": 4.17,
+      "boundary_honesty_mean": 4.35,
+      "cognitive_load_reversed_mean": 3.42,
+      "lab_runnable_mean": 4.01,
+      "error_count_total": 15,
+      "error_count_mean": 0.15,
+      "minutes_mean": 51.51,
+      "pct_recommend_ge_8": 0.69,
+      "pct_quiz_ge_7": 0.84
+    },
+    "P4": {
+      "n": 100,
+      "quiz_accuracy_mean": 0.832,
+      "quiz_accuracy_sd": 0.1262,
+      "quiz_accuracy_ci95": [
+        0.807,
+        0.857
+      ],
+      "composite_5pt_mean": 4.0064,
+      "composite_5pt_sd": 0.1948,
+      "composite_5pt_ci95": [
+        3.9682,
+        4.0436
+      ],
+      "recommend_mean_0_10": 8.37,
+      "recommend_sd": 0.9708,
+      "recommend_ci95": [
+        8.18,
+        8.55
+      ],
+      "publishable_mean": 4.04,
+      "trust_mean": 4.34,
+      "boundary_honesty_mean": 4.4,
+      "cognitive_load_reversed_mean": 3.3,
+      "lab_runnable_mean": 3.93,
+      "error_count_total": 11,
+      "error_count_mean": 0.11,
+      "minutes_mean": 50.37,
+      "pct_recommend_ge_8": 0.83,
+      "pct_quiz_ge_7": 0.92
+    },
+    "P5": {
+      "n": 100,
+      "quiz_accuracy_mean": 0.766,
+      "quiz_accuracy_sd": 0.1304,
+      "quiz_accuracy_ci95": [
+        0.741,
+        0.792
+      ],
+      "composite_5pt_mean": 3.9755,
+      "composite_5pt_sd": 0.2047,
+      "composite_5pt_ci95": [
+        3.9364,
+        4.0145
+      ],
+      "recommend_mean_0_10": 8.28,
+      "recommend_sd": 0.9957,
+      "recommend_ci95": [
+        8.08,
+        8.47
+      ],
+      "publishable_mean": 3.94,
+      "trust_mean": 4.22,
+      "boundary_honesty_mean": 4.42,
+      "cognitive_load_reversed_mean": 3.4,
+      "lab_runnable_mean": 4.01,
+      "error_count_total": 9,
+      "error_count_mean": 0.09,
+      "minutes_mean": 51.04,
+      "pct_recommend_ge_8": 0.76,
+      "pct_quiz_ge_7": 0.83
+    },
+    "P6": {
+      "n": 100,
+      "quiz_accuracy_mean": 0.764,
+      "quiz_accuracy_sd": 0.1481,
+      "quiz_accuracy_ci95": [
+        0.734,
+        0.792
+      ],
+      "composite_5pt_mean": 3.9545,
+      "composite_5pt_sd": 0.1953,
+      "composite_5pt_ci95": [
+        3.9191,
+        3.9909
+      ],
+      "recommend_mean_0_10": 8.24,
+      "recommend_sd": 1.1202,
+      "recommend_ci95": [
+        8.02,
+        8.45
+      ],
+      "publishable_mean": 3.97,
+      "trust_mean": 4.15,
+      "boundary_honesty_mean": 4.22,
+      "cognitive_load_reversed_mean": 3.43,
+      "lab_runnable_mean": 3.99,
+      "error_count_total": 13,
+      "error_count_mean": 0.13,
+      "minutes_mean": 51.71,
+      "pct_recommend_ge_8": 0.76,
+      "pct_quiz_ge_7": 0.78
+    },
+    "P7": {
+      "n": 100,
+      "quiz_accuracy_mean": 0.795,
+      "quiz_accuracy_sd": 0.1184,
+      "quiz_accuracy_ci95": [
+        0.772,
+        0.818
+      ],
+      "composite_5pt_mean": 3.9764,
+      "composite_5pt_sd": 0.1793,
+      "composite_5pt_ci95": [
+        3.9427,
+        4.01
+      ],
+      "recommend_mean_0_10": 8.3,
+      "recommend_sd": 1.0101,
+      "recommend_ci95": [
+        8.1,
+        8.49
+      ],
+      "publishable_mean": 3.9,
+      "trust_mean": 4.23,
+      "boundary_honesty_mean": 4.34,
+      "cognitive_load_reversed_mean": 3.29,
+      "lab_runnable_mean": 3.91,
+      "error_count_total": 12,
+      "error_count_mean": 0.12,
+      "minutes_mean": 50.75,
+      "pct_recommend_ge_8": 0.82,
+      "pct_quiz_ge_7": 0.91
+    },
+    "P8": {
+      "n": 100,
+      "quiz_accuracy_mean": 0.815,
+      "quiz_accuracy_sd": 0.1466,
+      "quiz_accuracy_ci95": [
+        0.785,
+        0.844
+      ],
+      "composite_5pt_mean": 4.0227,
+      "composite_5pt_sd": 0.1834,
+      "composite_5pt_ci95": [
+        3.9863,
+        4.0555
+      ],
+      "recommend_mean_0_10": 8.48,
+      "recommend_sd": 1.0297,
+      "recommend_ci95": [
+        8.28,
+        8.68
+      ],
+      "publishable_mean": 3.91,
+      "trust_mean": 4.23,
+      "boundary_honesty_mean": 4.51,
+      "cognitive_load_reversed_mean": 3.27,
+      "lab_runnable_mean": 4.02,
+      "error_count_total": 10,
+      "error_count_mean": 0.1,
+      "minutes_mean": 50.39,
+      "pct_recommend_ge_8": 0.8,
+      "pct_quiz_ge_7": 0.88
+    },
+    "P9": {
+      "n": 100,
+      "quiz_accuracy_mean": 0.835,
+      "quiz_accuracy_sd": 0.1201,
+      "quiz_accuracy_ci95": [
+        0.811,
+        0.858
+      ],
+      "composite_5pt_mean": 4.0191,
+      "composite_5pt_sd": 0.1918,
+      "composite_5pt_ci95": [
+        3.9818,
+        4.0564
+      ],
+      "recommend_mean_0_10": 8.12,
+      "recommend_sd": 0.9132,
+      "recommend_ci95": [
+        7.93,
+        8.3
+      ],
+      "publishable_mean": 3.99,
+      "trust_mean": 4.24,
+      "boundary_honesty_mean": 4.5,
+      "cognitive_load_reversed_mean": 3.31,
+      "lab_runnable_mean": 4.05,
+      "error_count_total": 7,
+      "error_count_mean": 0.07,
+      "minutes_mean": 49.77,
+      "pct_recommend_ge_8": 0.76,
+      "pct_quiz_ge_7": 0.94
+    }
+  },
+  "overall": {
+    "n": 1000,
+    "quiz_accuracy_mean": 0.8016,
+    "quiz_accuracy_sd": 0.1353,
+    "quiz_accuracy_ci95": [
+      0.7928,
+      0.81
+    ],
+    "composite_5pt_mean": 3.9956,
+    "composite_5pt_sd": 0.1941,
+    "composite_5pt_ci95": [
+      3.9835,
+      4.0077
+    ],
+    "recommend_mean_0_10": 8.295,
+    "recommend_sd": 1.0203,
+    "recommend_ci95": [
+      8.231,
+      8.361
+    ],
+    "publishable_mean": 3.97,
+    "trust_mean": 4.238,
+    "boundary_honesty_mean": 4.404,
+    "cognitive_load_reversed_mean": 3.313,
+    "lab_runnable_mean": 4.005,
+    "error_count_total": 114,
+    "error_count_mean": 0.114,
+    "minutes_mean": 50.92,
+    "pct_recommend_ge_8": 0.789,
+    "pct_quiz_ge_7": 0.873
+  },
+  "sensitivity": {
+    "is_simulated": true,
+    "main": {
+      "quiz_accuracy_mean": 0.8016,
+      "composite_5pt_mean": 3.9956,
+      "recommend_mean": 8.295,
+      "pct_quiz_ge_7": 0.873,
+      "pct_recommend_ge_8": 0.789
+    },
+    "no_b65_workbook_b64_baseline": {
+      "quiz_accuracy_mean": 0.781,
+      "composite_5pt_mean": 3.9735,
+      "recommend_mean": 8.241,
+      "pct_quiz_ge_7": 0.834,
+      "pct_recommend_ge_8": 0.777
+    },
+    "if_b64_cap_0.14": {
+      "quiz_accuracy_mean": 0.7979,
+      "composite_5pt_mean": 3.9911,
+      "recommend_mean": 8.286,
+      "pct_quiz_ge_7": 0.863,
+      "pct_recommend_ge_8": 0.787
+    },
+    "assumption": "同一 seed、同一公式、按包独立随机流；no_b65_workbook_b64_baseline 对应不计 B65 练习册（与 B64 发布值同口径）；if_b64_cap_0.14 对应把累计上限保持 0.14（P5 仅从 0.138 增至 0.14，P8/P9/P0 仍增加 0.048）。"
+  },
+  "roles": {
+    "本科生": {
+      "n": 200,
+      "quiz_accuracy_mean": 0.716,
+      "quiz_accuracy_sd": 0.1416,
+      "quiz_accuracy_ci95": [
+        0.697,
+        0.7365
+      ],
+      "composite_5pt_mean": 3.9318,
+      "composite_5pt_sd": 0.1795,
+      "composite_5pt_ci95": [
+        3.9073,
+        3.9568
+      ],
+      "recommend_mean_0_10": 8.24,
+      "recommend_sd": 0.9784,
+      "recommend_ci95": [
+        8.105,
+        8.375
+      ],
+      "publishable_mean": 3.84,
+      "trust_mean": 4.15,
+      "boundary_honesty_mean": 4.315,
+      "cognitive_load_reversed_mean": 3.395,
+      "lab_runnable_mean": 3.985,
+      "error_count_total": 23,
+      "error_count_mean": 0.115,
+      "minutes_mean": 50.36,
+      "pct_recommend_ge_8": 0.78,
+      "pct_quiz_ge_7": 0.69
+    },
+    "研究生": {
+      "n": 200,
+      "quiz_accuracy_mean": 0.8265,
+      "quiz_accuracy_sd": 0.1184,
+      "quiz_accuracy_ci95": [
+        0.81,
+        0.843
+      ],
+      "composite_5pt_mean": 4.03,
+      "composite_5pt_sd": 0.1916,
+      "composite_5pt_ci95": [
+        4.0032,
+        4.0564
+      ],
+      "recommend_mean_0_10": 8.41,
+      "recommend_sd": 0.9468,
+      "recommend_ci95": [
+        8.285,
+        8.535
+      ],
+      "publishable_mean": 4.045,
+      "trust_mean": 4.21,
+      "boundary_honesty_mean": 4.44,
+      "cognitive_load_reversed_mean": 3.2,
+      "lab_runnable_mean": 4.06,
+      "error_count_total": 24,
+      "error_count_mean": 0.12,
+      "minutes_mean": 50.59,
+      "pct_recommend_ge_8": 0.815,
+      "pct_quiz_ge_7": 0.915
+    },
+    "算法/风控/安全工程师": {
+      "n": 200,
+      "quiz_accuracy_mean": 0.8555,
+      "quiz_accuracy_sd": 0.105,
+      "quiz_accuracy_ci95": [
+        0.841,
+        0.87
+      ],
+      "composite_5pt_mean": 4.0218,
+      "composite_5pt_sd": 0.1932,
+      "composite_5pt_ci95": [
+        3.995,
+        4.0486
+      ],
+      "recommend_mean_0_10": 8.305,
+      "recommend_sd": 1.0619,
+      "recommend_ci95": [
+        8.1549,
+        8.445
+      ],
+      "publishable_mean": 3.96,
+      "trust_mean": 4.27,
+      "boundary_honesty_mean": 4.455,
+      "cognitive_load_reversed_mean": 3.295,
+      "lab_runnable_mean": 4.04,
+      "error_count_total": 20,
+      "error_count_mean": 0.1,
+      "minutes_mean": 50.55,
+      "pct_recommend_ge_8": 0.795,
+      "pct_quiz_ge_7": 0.98
+    },
+    "数据/后端/系统工程师": {
+      "n": 200,
+      "quiz_accuracy_mean": 0.8215,
+      "quiz_accuracy_sd": 0.1287,
+      "quiz_accuracy_ci95": [
+        0.804,
+        0.8385
+      ],
+      "composite_5pt_mean": 4.0018,
+      "composite_5pt_sd": 0.1955,
+      "composite_5pt_ci95": [
+        3.9745,
+        4.0295
+      ],
+      "recommend_mean_0_10": 8.28,
+      "recommend_sd": 1.0474,
+      "recommend_ci95": [
+        8.135,
+        8.415
+      ],
+      "publishable_mean": 4.0,
+      "trust_mean": 4.28,
+      "boundary_honesty_mean": 4.385,
+      "cognitive_load_reversed_mean": 3.355,
+      "lab_runnable_mean": 3.925,
+      "error_count_total": 18,
+      "error_count_mean": 0.09,
+      "minutes_mean": 51.86,
+      "pct_recommend_ge_8": 0.785,
+      "pct_quiz_ge_7": 0.915
+    },
+    "教师/产品/其他": {
+      "n": 200,
+      "quiz_accuracy_mean": 0.7885,
+      "quiz_accuracy_sd": 0.1368,
+      "quiz_accuracy_ci95": [
+        0.77,
+        0.807
+      ],
+      "composite_5pt_mean": 3.9927,
+      "composite_5pt_sd": 0.1966,
+      "composite_5pt_ci95": [
+        3.9664,
+        4.0209
+      ],
+      "recommend_mean_0_10": 8.24,
+      "recommend_sd": 1.0621,
+      "recommend_ci95": [
+        8.0949,
+        8.395
+      ],
+      "publishable_mean": 4.005,
+      "trust_mean": 4.28,
+      "boundary_honesty_mean": 4.425,
+      "cognitive_load_reversed_mean": 3.32,
+      "lab_runnable_mean": 4.015,
+      "error_count_total": 29,
+      "error_count_mean": 0.145,
+      "minutes_mean": 51.23,
+      "pct_recommend_ge_8": 0.77,
+      "pct_quiz_ge_7": 0.865
+    }
+  },
+  "prior_exposure": {
+    "从未": {
+      "n": 690,
+      "quiz_accuracy_mean": 0.7877,
+      "quiz_accuracy_sd": 0.136,
+      "quiz_accuracy_ci95": [
+        0.7777,
+        0.7974
+      ],
+      "composite_5pt_mean": 3.9982,
+      "composite_5pt_sd": 0.1903,
+      "composite_5pt_ci95": [
+        3.9848,
+        4.0125
+      ],
+      "recommend_mean_0_10": 8.2928,
+      "recommend_sd": 1.0313,
+      "recommend_ci95": [
+        8.2188,
+        8.3696
+      ],
+      "publishable_mean": 3.9739,
+      "trust_mean": 4.2058,
+      "boundary_honesty_mean": 4.4072,
+      "cognitive_load_reversed_mean": 3.3188,
+      "lab_runnable_mean": 4.0188,
+      "error_count_total": 82,
+      "error_count_mean": 0.1188,
+      "minutes_mean": 50.83,
+      "pct_recommend_ge_8": 0.7913,
+      "pct_quiz_ge_7": 0.8551
+    },
+    "看过 1–2 章": {
+      "n": 257,
+      "quiz_accuracy_mean": 0.8296,
+      "quiz_accuracy_sd": 0.1292,
+      "quiz_accuracy_ci95": [
+        0.8132,
+        0.8447
+      ],
+      "composite_5pt_mean": 3.9873,
+      "composite_5pt_sd": 0.1969,
+      "composite_5pt_ci95": [
+        3.9636,
+        4.0103
+      ],
+      "recommend_mean_0_10": 8.323,
+      "recommend_sd": 1.0004,
+      "recommend_ci95": [
+        8.2022,
+        8.4436
+      ],
+      "publishable_mean": 3.9494,
+      "trust_mean": 4.2996,
+      "boundary_honesty_mean": 4.4086,
+      "cognitive_load_reversed_mean": 3.2996,
+      "lab_runnable_mean": 3.9728,
+      "error_count_total": 26,
+      "error_count_mean": 0.1012,
+      "minutes_mean": 51.26,
+      "pct_recommend_ge_8": 0.8016,
+      "pct_quiz_ge_7": 0.9105
+    },
+    "看过 3 章以上": {
+      "n": 53,
+      "quiz_accuracy_mean": 0.8472,
+      "quiz_accuracy_sd": 0.125,
+      "quiz_accuracy_ci95": [
+        0.8113,
+        0.8792
+      ],
+      "composite_5pt_mean": 4.0034,
+      "composite_5pt_sd": 0.229,
+      "composite_5pt_ci95": [
+        3.9417,
+        4.0635
+      ],
+      "recommend_mean_0_10": 8.1887,
+      "recommend_sd": 0.9817,
+      "recommend_ci95": [
+        7.9434,
+        8.4717
+      ],
+      "publishable_mean": 4.0189,
+      "trust_mean": 4.3585,
+      "boundary_honesty_mean": 4.3396,
+      "cognitive_load_reversed_mean": 3.3019,
+      "lab_runnable_mean": 3.9811,
+      "error_count_total": 6,
+      "error_count_mean": 0.1132,
+      "minutes_mean": 50.42,
+      "pct_recommend_ge_8": 0.6981,
+      "pct_quiz_ge_7": 0.9245
+    }
+  }
+}

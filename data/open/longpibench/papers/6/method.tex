@@ -1,0 +1,99 @@
+
+\section{Methodology}
+
+In this section, we detail the methodology underpinning our energy-aware LLM serving framework, which dynamically adapts model selection, quantization, and routing decisions to optimize energy consumption while maintaining user satisfaction and meeting latency constraints. Our approach is grounded in a combination of empirical measurement, adaptive system design, and novel metric definition. We also describe the collection and utilization of a comprehensive workload trace dataset that enables rigorous evaluation across diverse real-world scenarios.
+
+\subsection{Overview}
+
+The proposed framework operates at inference time, intercepting user requests to large language models (LLMs) and making joint decisions on: (1) the appropriate model variant (size/architecture), (2) precision level for computation (e.g., FP32, INT8), and (3) routing between edge devices and cloud servers. These decisions are informed by real-time estimates of energy cost, predicted accuracy impact, latency requirements, and inferred user intent. The system aims to minimize \textit{Energy-Per-Response} (EPR), a metric we introduce to capture the energy expenditure for each successfully served user request, while ensuring quality-of-service targets.
+
+\subsection{System Architecture}
+
+Our framework consists of three principal components:
+
+\begin{enumerate}
+    \item \textbf{Intent-Aware Profiler}: This module analyzes incoming user queries to infer intent characteristics such as complexity, sensitivity to accuracy, and urgency. It leverages lightweight NLP classifiers trained on annotated workload traces.
+    
+    \item \textbf{Adaptive Compression Controller}: Given the profiler's output and system state (including available hardware resources and current load), this controller selects the optimal model variant and precision level using a multi-objective optimization algorithm. The controller is parameterized by tunable thresholds for acceptable accuracy loss and latency bounds.
+    
+    \item \textbf{Dynamic Routing Engine}: Based on profiling results and controller decisions, this engine routes inference requests to either local edge devices or remote cloud infrastructure. Routing decisions consider network conditions, device capabilities, carbon intensity of electricity sources, and expected energy cost per inference.
+\end{enumerate}
+
+Each component communicates via a shared context manager that maintains historical statistics on EPR, latency distributions, accuracy scores, and user feedback.
+
+\subsection{Energy-Per-Response (EPR) Metric}
+
+We define the Energy-Per-Response (EPR) metric as follows:
+\begin{equation}
+    \mathrm{EPR} = \frac{\sum_{i=1}^{N} E_i}{N}
+\end{equation}
+where $E_i$ denotes the measured energy consumption for serving the $i$th response over a period of $N$ requests. EPR is computed separately for edge devices and cloud servers using power monitoring APIs or external wattmeters. For multi-stage pipelines (e.g., pre-processing on edge followed by inference in cloud), EPR aggregates total energy spent per response.
+
+To facilitate reproducibility and benchmarking, we release an open dataset containing per-request EPR measurements under various model configurations, routing policies, hardware types, and workload profiles.
+
+\subsection{Adaptive Model Selection and Quantization}
+
+For each incoming query $q$, the framework estimates its required accuracy ($A_q$) and latency budget ($L_q$) based on intent profiling. A candidate set of models $\mathcal{M}$ with varying sizes (parameter counts), architectures (e.g., transformer variants), and supported precisions are available. We formulate model selection as:
+
+\begin{equation}
+    m^*, p^* = \argmin_{m \in \mathcal{M}, p \in \mathcal{P}_m} E(m,p,q)
+\end{equation}
+subject to
+\begin{align}
+    \mathrm{Acc}(m,p,q) &\geq A_q - \delta_a\\
+    \mathrm{Lat}(m,p,q) &\leq L_q + \delta_l
+\end{align}
+where $p$ denotes precision configuration; $E(m,p,q)$ is predicted energy cost; $\mathrm{Acc}(m,p,q)$ is estimated response accuracy; $\mathrm{Lat}(m,p,q)$ is predicted end-to-end latency; $\delta_a$ and $\delta_l$ are tolerances set by system policy.
+
+Predictions for accuracy degradation due to quantization are obtained via calibration runs using validation sets from our workload trace dataset. Energy costs are estimated using offline profiling tables augmented with online measurements.
+
+\subsection{Cloud-Edge Routing Policy}
+
+Routing decisions hinge on dynamic estimation of trade-offs among energy consumption, latency, network overheads, and environmental impact. The routing engine uses a policy function:
+
+\begin{equation}
+    r^* = 
+    \begin{cases}
+        \texttt{edge}, & \text{if } E_{\texttt{edge}}(q) < E_{\texttt{cloud}}(q) \land Lat_{\texttt{edge}}(q) < L_q\\
+        \texttt{cloud}, & \text{otherwise}
+    \end{cases}
+\end{equation}
+
+where $E_{\texttt{edge}}(q)$ and $E_{\texttt{cloud}}(q)$ denote estimated energy costs for serving query $q$ locally or remotely; $Lat_{\texttt{edge}}(q)$ is projected edge device latency. The policy incorporates real-time telemetry from edge nodes and cloud infrastructure regarding current loads and carbon intensity.
+
+Additionally, we implement fallback mechanisms for queries requiring high accuracy or exceeding edge device memory limits.
+
+\subsection{Measurement Methodology}
+
+To evaluate our framework, we conduct extensive measurements across heterogeneous hardware platforms:
+
+\begin{itemize}
+    \item Edge devices: NVIDIA Jetson series (Xavier NX, Nano), ARM-based SoCs.
+    \item Cloud servers: AWS EC2 instances with NVIDIA A100/T4 GPUs.
+    \item Network environments: Emulated WAN links with controlled bandwidth/latency.
+\end{itemize}
+
+We collect detailed traces including timestamped request logs, profiler outputs, model/precision selections, routing decisions, measured energy usage (using onboard sensors or external power meters), response latencies, accuracy metrics (via ground-truth labels where available), and user satisfaction ratings gathered through post-response surveys.
+
+The released dataset contains over 500K requests spanning multiple LLM workloads: open-domain QA (SQuAD-style), summarization tasks (CNN/DailyMail), conversational agents (multi-turn dialog), code generation benchmarks (HumanEval). User intent annotations are provided for each request.
+
+For subjective evaluation of user satisfaction under varying compression/routing strategies, we conduct an IRB-approved study with 120 participants interacting with the system under randomized settings. Responses are rated on a Likert scale for perceived adequacy, relevance, fluency, and timeliness.
+
+\subsection{Baselines}
+
+We compare our adaptive framework against several baselines:
+
+\begin{enumerate}
+    \item Static model serving: Always use largest available model at full precision in cloud.
+    \item Greedy compression: Always serve lowest-energy configuration unless accuracy falls below threshold.
+    \item Heuristic routing: Route based only on static network conditions without intent-awareness.
+    \item Prior green AI methods: Implementations from recent literature (\citeauthor{sustainable2023}) for comparison.
+\end{enumerate}
+
+All baselines are evaluated under identical workload traces using matched hardware setups.
+
+\subsection{Implementation Details}
+
+The framework is implemented atop ONNX Runtime with support for mixed-precision quantization and runtime model switching. Profilers are built using HuggingFace Transformers pipeline with custom extensions for intent classification. Energy measurement scripts interface with NVIDIA DCGM APIs on GPUs and INA219 sensors on ARM boards. All code and datasets will be made publicly available upon acceptance to promote transparency and further research.
+
+In summary, our methodology combines adaptive technical innovations with rigorous measurement practices to systematically investigate the interplay between energy efficiency, model performance, routing strategies, and user experience in sustainable LLM deployment.

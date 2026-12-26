@@ -1,0 +1,5 @@
+setting,top1_label,top2_label,margin
+official_release,Team C,Team A,0.227
+no_t_match_term,Team C,Team A,0.23
+equal_track_weights,Team A,Team C,0.398
+rescaled_t_match_x100,Team A,Team C,0.126

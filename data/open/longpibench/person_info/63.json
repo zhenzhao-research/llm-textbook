@@ -1,0 +1,51 @@
+{
+    "name": "\u00c9lo\u00efse Moreau",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "Capgemini France",
+            "job_duties": "Collaborated with a team of software engineers to develop and optimize web-based applications for internal clients. Assisted in implementing RESTful APIs using Python and Flask, ensuring robust data exchange between services. Conducted unit and integration testing to identify bugs and improve code reliability. Participated in daily stand-up meetings and contributed to agile sprint planning sessions. Presented project updates and technical findings to both technical and non-technical stakeholders, enhancing communication across departments."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Computer Science",
+            "institution": "Universit\u00e9 Paris-Saclay",
+            "main_courses": [
+                "Advanced Algorithms",
+                "Machine Learning",
+                "Distributed Systems",
+                "Software Engineering",
+                "Data Security"
+            ]
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2021,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Universit\u00e9 de Strasbourg",
+            "main_courses": [
+                "Object-Oriented Programming",
+                "Database Systems",
+                "Operating Systems",
+                "Web Development",
+                "Discrete Mathematics"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Python",
+        "Java",
+        "SQL",
+        "Machine Learning",
+        "Agile Methodologies",
+        "Problem Solving",
+        "Team Collaboration",
+        "RESTful API Development"
+    ]
+}

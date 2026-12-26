@@ -1,0 +1,22 @@
+
+\section{Related Work}
+
+\subsection{Privacy Risks in Large Language Models}
+
+The privacy implications of large language models (LLMs) have garnered significant attention in recent years. Early studies such as \citet{carlini2021extracting} demonstrated that LLMs trained on massive corpora may memorize and regurgitate sensitive information, including personally identifiable data, when probed with targeted prompts. Subsequent work by \citet{lehman2022does} and \citet{brown2022language} expanded upon these findings, revealing that memorization is not limited to rare or unique strings but can encompass common patterns and structured data, posing risks for real-world deployments. Research has also investigated the influence of model size and training data diversity on memorization propensity \citep{tirumala2022memorization}, highlighting the trade-off between performance and privacy. These foundational works underscore the necessity for systematic auditing tools and benchmarks to quantify privacy leakage in LLMs.
+
+\subsection{Prompt-Based Information Extraction}
+
+Recent advances in prompt engineering have enabled users to elicit highly specific responses from LLMs, sometimes circumventing intended safeguards. Studies such as \citet{wei2023prompt} and \citet{zou2023universal} explore how carefully crafted prompts can trigger memorized outputs, including sensitive or proprietary content. \citet{carlini2023confidentiality} introduced methodologies for constructing ``canary'' prompts designed to extract memorized data, demonstrating the effectiveness of prompt-based attacks in exposing private information. The susceptibility of LLMs to such inference attacks raises critical questions about model robustness and the adequacy of existing red-teaming approaches \citep{hendrycks2021unsolved}. However, most prior work focuses on synthetic data or isolated instances; comprehensive benchmarks spanning both synthetic and real-world scenarios remain underdeveloped.
+
+\subsection{Quantifying and Mitigating Privacy Leakage}
+
+Efforts to quantify privacy leakage have produced a variety of metrics and frameworks. Notable approaches include the use of exposure scores \citep{carlini2019secret}, membership inference attacks \citep{shokri2017membership}, and privacy auditing protocols tailored for generative models \citep{song2019auditing}. While these methods provide valuable insights into potential vulnerabilities, they often lack granularity in risk assessment across different types of sensitive information. In terms of mitigation, differential privacy has emerged as a promising technique for limiting memorization during training \citep{dwork2014algorithmic, liu2021learning}, though it may compromise model utility at scale. More recently, controlled retrieval mechanisms \citep{xu2023retrievalaugmented} and post-hoc decoding strategies have been proposed to suppress unintended disclosures without degrading performance. Despite these advances, there remains a gap in standardized risk scoring systems that can guide practical interventions.
+
+\subsection{Benchmarks and Evaluation Protocols}
+
+Benchmarking privacy leakage is crucial for reproducible research and policy development. Existing benchmarks such as those proposed by \citet{hendrycks2021unsolved} for general robustness, or by \citet{jagielski2022auditing} for membership inference, offer partial coverage but do not systematically address prompt-induced privacy risks in LLMs. Recent efforts like the Privacy Risk Benchmark (PRB) by \citet{kumar2023privacyaudit} provide initial datasets for evaluating exposure but are limited in scope regarding prompt diversity and real-world relevance. Furthermore, evaluation protocols often vary significantly across studies, complicating cross-model comparisons and meta-analysis. A standardized benchmark encompassing both synthetic constructs and actual leaked data is essential for robust measurement and mitigation research.
+
+\medskip
+
+In summary, prior work has laid important groundwork in understanding memorization, prompt-based extraction, quantification, mitigation, and benchmarking of privacy risks in LLMs. However, gaps remain in unified evaluation frameworks that combine synthetic and real-world scenarios, granular risk scoring systems, and effective mitigations tailored for prompt-driven leakage. This paper addresses these gaps by introducing a comprehensive benchmark suite, novel risk scoring methodology, and practical mitigation techniques.

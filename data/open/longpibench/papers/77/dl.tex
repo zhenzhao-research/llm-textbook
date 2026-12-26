@@ -1,0 +1,34 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Findings and Implications}
+
+This research demonstrates the potential of large language models (LLMs) in enhancing accessibility within software development environments. By translating voice commands and natural-language intent into precise code edits, our system aims to lower barriers for developers with disabilities, specifically those experiencing vision or mobility impairments. Empirical evaluation suggests that LLM-assisted coding tools can improve usability and efficiency for target users, offering a more inclusive experience compared to conventional keyboard- and mouse-centric workflows.
+
+The creation of accessibility-oriented command datasets marks a significant contribution to the field. These datasets enable benchmarking and further development of assistive coding systems, filling a gap in resources available for accessible tool design. Additionally, our proposed guidelines provide actionable recommendations for designing inclusive developer tools, emphasizing multimodal interaction, context-awareness, and customization for diverse user needs.
+
+Our findings suggest that integrating LLMs into IDEs and code editors is not only feasible but also beneficial in terms of productivity and satisfaction among developers with disabilities. The study underscores the importance of natural-language interfaces, which allow users to interact with coding environments using their preferred modalities. This shift towards intent-driven interaction aligns with broader trends in human-computer interaction and has implications for democratizing access to software engineering.
+
+\subsection{Limitations}
+
+Despite promising results, several limitations should be acknowledged. First, while our system supports a range of voice commands and intents, its performance is contingent upon the quality of automatic speech recognition (ASR) and the robustness of the underlying LLMs. Users with atypical speech patterns or strong accents may experience degraded accuracy in command recognition. Moreover, current LLMs sometimes struggle with ambiguous or context-dependent instructions, leading to erroneous code edits or requests for clarification.
+
+The datasets introduced in this work, although comprehensive within their scope, primarily reflect scenarios encountered by developers with vision or mobility impairments. Other dimensions of disability—such as cognitive or learning differences—were not explicitly considered in dataset construction or evaluation protocols. As a result, generalizability across broader populations remains an open question.
+
+Another limitation pertains to environmental factors. The usability studies were conducted in controlled laboratory settings; real-world deployment may surface additional challenges such as background noise interference in voice-based interactions or variability in hardware configurations. Furthermore, long-term adoption was not assessed: our evaluations focused on short-term task completion rather than sustained use over weeks or months.
+
+There are also technical constraints related to integration with existing development environments. While our prototype demonstrates compatibility with popular editors, scaling this approach across heterogeneous IDEs—especially those lacking extensibility APIs—requires further engineering effort. Privacy and security concerns must be addressed when processing sensitive source code through cloud-hosted LLM services.
+
+Finally, our guidelines for inclusive tool design are informed by expert consultation and preliminary user studies; however, they have yet to be validated across larger samples and a wider spectrum of disabilities.
+
+\subsection{Future Research Directions}
+
+Future work should address these limitations through several avenues. Improving ASR robustness for diverse speech patterns and accent variations will enhance system reliability. Advances in contextual understanding within LLMs may reduce ambiguity in intent interpretation, allowing for more accurate code modifications.
+
+Expanding dataset coverage to include commands relevant to developers with other types of disabilities—such as cognitive impairments or neurodiversity—will increase inclusivity. Further longitudinal studies are needed to evaluate sustained usage patterns, adaptability over time, and effects on career progression for disabled developers.
+
+Exploring multimodal interfaces that combine voice input with alternative modalities (e.g., gesture recognition or eye tracking) could cater to users with complex accessibility needs. Additionally, privacy-preserving architectures (such as local model inference) may mitigate data security concerns associated with cloud-based solutions.
+
+Validating our design guidelines through participatory design workshops and community engagement will strengthen their practical utility. Collaboration with open-source projects and industry partners may accelerate real-world adoption and refinement.
+
+In summary, this work lays the foundation for accessible developer tooling powered by AI but highlights important challenges that require ongoing research to fully realize equitable participation in software engineering.

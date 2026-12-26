@@ -1,0 +1,607 @@
+{
+  "schema": "llmbook.calib_median_sensitivity.v1",
+  "inputs": {
+    "main_json": "outputs/v03/ch06.json",
+    "stability_json": "outputs/v03/ch06_calibration_stability.json",
+    "bw_gb": 0.05,
+    "matmul_shape": 128,
+    "dtype_bytes": 2,
+    "headline": {
+      "batch": 8,
+      "seq": 512
+    },
+    "decode_context": 64
+  },
+  "frozen_single_run": {
+    "peak": {
+      "peak_tflops": 0.12671996173817102,
+      "bw_gbps": 24.40960488697651,
+      "ridge_point": 5.191397498030831,
+      "first_compute_batch": 8,
+      "decode": [
+        {
+          "batch": 1,
+          "bound": "memory",
+          "ai": 0.991513483946893,
+          "est_time_s": 0.011389174437162922
+        },
+        {
+          "batch": 2,
+          "bound": "memory",
+          "ai": 1.9663395953519716,
+          "est_time_s": 0.011485828848855541
+        },
+        {
+          "batch": 4,
+          "bound": "memory",
+          "ai": 3.867586920329093,
+          "est_time_s": 0.01167913767224078
+        },
+        {
+          "batch": 8,
+          "bound": "compute",
+          "ai": 7.487319095673942,
+          "est_time_s": 0.017401896163418362
+        },
+        {
+          "batch": 16,
+          "bound": "compute",
+          "ai": 14.072782344032582,
+          "est_time_s": 0.034803792326836724
+        },
+        {
+          "batch": 32,
+          "bound": "compute",
+          "ai": 25.119850924504284,
+          "est_time_s": 0.06960758465367345
+        },
+        {
+          "batch": 64,
+          "bound": "compute",
+          "ai": 41.34939030317431,
+          "est_time_s": 0.1392151693073469
+        },
+        {
+          "batch": 128,
+          "bound": "compute",
+          "ai": 61.08118543336923,
+          "est_time_s": 0.2784303386146938
+        }
+      ],
+      "headline_est_time_s": 28.559554805088396,
+      "headline_bound": "compute"
+    },
+    "median_frozen_run": {
+      "peak_tflops": 0.06476989358394286,
+      "bw_gbps": 24.31875861502543,
+      "ridge_point": 2.6633717045048737,
+      "first_compute_batch": 4,
+      "decode": [
+        {
+          "batch": 1,
+          "bound": "memory",
+          "ai": 0.991513483946893,
+          "est_time_s": 0.011431720360439513
+        },
+        {
+          "batch": 2,
+          "bound": "memory",
+          "ai": 1.9663395953519716,
+          "est_time_s": 0.011528735838793013
+        },
+        {
+          "batch": 4,
+          "bound": "compute",
+          "ai": 3.867586920329093,
+          "est_time_s": 0.01702309123869461
+        },
+        {
+          "batch": 8,
+          "bound": "compute",
+          "ai": 7.487319095673942,
+          "est_time_s": 0.03404618247738922
+        },
+        {
+          "batch": 16,
+          "bound": "compute",
+          "ai": 14.072782344032582,
+          "est_time_s": 0.06809236495477844
+        },
+        {
+          "batch": 32,
+          "bound": "compute",
+          "ai": 25.119850924504284,
+          "est_time_s": 0.13618472990955688
+        },
+        {
+          "batch": 64,
+          "bound": "compute",
+          "ai": 41.34939030317431,
+          "est_time_s": 0.27236945981911376
+        },
+        {
+          "batch": 128,
+          "bound": "compute",
+          "ai": 61.08118543336923,
+          "est_time_s": 0.5447389196382275
+        }
+      ],
+      "headline_est_time_s": 55.87573935828118,
+      "headline_bound": "compute"
+    }
+  },
+  "seven_round_median_calibration": {
+    "rounds": [
+      {
+        "round": 1,
+        "median_tflops": 0.15941862644925703,
+        "bw_median_gbps": 24.309418048708594,
+        "ridge_point": 6.55789563245945,
+        "first_compute_batch": 8,
+        "decode": [
+          {
+            "batch": 1,
+            "bound": "memory",
+            "ai": 0.991513483946893,
+            "est_time_s": 0.011436112844946063
+          },
+          {
+            "batch": 2,
+            "bound": "memory",
+            "ai": 1.9663395953519716,
+            "est_time_s": 0.01153316560018984
+          },
+          {
+            "batch": 4,
+            "bound": "memory",
+            "ai": 3.867586920329093,
+            "est_time_s": 0.011727271110677397
+          },
+          {
+            "batch": 8,
+            "bound": "compute",
+            "ai": 7.487319095673942,
+            "est_time_s": 0.013832559376001807
+          },
+          {
+            "batch": 16,
+            "bound": "compute",
+            "ai": 14.072782344032582,
+            "est_time_s": 0.027665118752003615
+          },
+          {
+            "batch": 32,
+            "bound": "compute",
+            "ai": 25.119850924504284,
+            "est_time_s": 0.05533023750400723
+          },
+          {
+            "batch": 64,
+            "bound": "compute",
+            "ai": 41.34939030317431,
+            "est_time_s": 0.11066047500801446
+          },
+          {
+            "batch": 128,
+            "bound": "compute",
+            "ai": 61.08118543336923,
+            "est_time_s": 0.22132095001602892
+          }
+        ],
+        "headline_est_time_s": 22.701648940075074
+      },
+      {
+        "round": 2,
+        "median_tflops": 0.06911029791559653,
+        "bw_median_gbps": 24.60243691893138,
+        "ridge_point": 2.8090834311789945,
+        "first_compute_batch": 4,
+        "decode": [
+          {
+            "batch": 1,
+            "bound": "memory",
+            "ai": 0.991513483946893,
+            "est_time_s": 0.011299906952960305
+          },
+          {
+            "batch": 2,
+            "bound": "memory",
+            "ai": 1.9663395953519716,
+            "est_time_s": 0.011395803794715217
+          },
+          {
+            "batch": 4,
+            "bound": "compute",
+            "ai": 3.867586920329093,
+            "est_time_s": 0.015953972725549104
+          },
+          {
+            "batch": 8,
+            "bound": "compute",
+            "ai": 7.487319095673942,
+            "est_time_s": 0.03190794545109821
+          },
+          {
+            "batch": 16,
+            "bound": "compute",
+            "ai": 14.072782344032582,
+            "est_time_s": 0.06381589090219641
+          },
+          {
+            "batch": 32,
+            "bound": "compute",
+            "ai": 25.119850924504284,
+            "est_time_s": 0.12763178180439283
+          },
+          {
+            "batch": 64,
+            "bound": "compute",
+            "ai": 41.34939030317431,
+            "est_time_s": 0.25526356360878566
+          },
+          {
+            "batch": 128,
+            "bound": "compute",
+            "ai": 61.08118543336923,
+            "est_time_s": 0.5105271272175713
+          }
+        ],
+        "headline_est_time_s": 52.366518468490995
+      },
+      {
+        "round": 3,
+        "median_tflops": 0.16398092060994132,
+        "bw_median_gbps": 24.605584782388174,
+        "ridge_point": 6.664378110099346,
+        "first_compute_batch": 8,
+        "decode": [
+          {
+            "batch": 1,
+            "bound": "memory",
+            "ai": 0.991513483946893,
+            "est_time_s": 0.011298461323259689
+          },
+          {
+            "batch": 2,
+            "bound": "memory",
+            "ai": 1.9663395953519716,
+            "est_time_s": 0.011394345896654941
+          },
+          {
+            "batch": 4,
+            "bound": "memory",
+            "ai": 3.867586920329093,
+            "est_time_s": 0.011586115043445446
+          },
+          {
+            "batch": 8,
+            "bound": "compute",
+            "ai": 7.487319095673942,
+            "est_time_s": 0.013447708476069575
+          },
+          {
+            "batch": 16,
+            "bound": "compute",
+            "ai": 14.072782344032582,
+            "est_time_s": 0.02689541695213915
+          },
+          {
+            "batch": 32,
+            "bound": "compute",
+            "ai": 25.119850924504284,
+            "est_time_s": 0.0537908339042783
+          },
+          {
+            "batch": 64,
+            "bound": "compute",
+            "ai": 41.34939030317431,
+            "est_time_s": 0.1075816678085566
+          },
+          {
+            "batch": 128,
+            "bound": "compute",
+            "ai": 61.08118543336923,
+            "est_time_s": 0.2151633356171132
+          }
+        ],
+        "headline_est_time_s": 22.070041311504838
+      },
+      {
+        "round": 4,
+        "median_tflops": 0.1658614365120471,
+        "bw_median_gbps": 24.47843792380366,
+        "ridge_point": 6.775817845417245,
+        "first_compute_batch": 8,
+        "decode": [
+          {
+            "batch": 1,
+            "bound": "memory",
+            "ai": 0.991513483946893,
+            "est_time_s": 0.011357148232471906
+          },
+          {
+            "batch": 2,
+            "bound": "memory",
+            "ai": 1.9663395953519716,
+            "est_time_s": 0.011453530853264294
+          },
+          {
+            "batch": 4,
+            "bound": "memory",
+            "ai": 3.867586920329093,
+            "est_time_s": 0.011646296094849072
+          },
+          {
+            "batch": 8,
+            "bound": "compute",
+            "ai": 7.487319095673942,
+            "est_time_s": 0.013295240065280822
+          },
+          {
+            "batch": 16,
+            "bound": "compute",
+            "ai": 14.072782344032582,
+            "est_time_s": 0.026590480130561645
+          },
+          {
+            "batch": 32,
+            "bound": "compute",
+            "ai": 25.119850924504284,
+            "est_time_s": 0.05318096026112329
+          },
+          {
+            "batch": 64,
+            "bound": "compute",
+            "ai": 41.34939030317431,
+            "est_time_s": 0.10636192052224658
+          },
+          {
+            "batch": 128,
+            "bound": "compute",
+            "ai": 61.08118543336923,
+            "est_time_s": 0.21272384104449316
+          }
+        ],
+        "headline_est_time_s": 21.81981398609878
+      },
+      {
+        "round": 5,
+        "median_tflops": 0.15990484176516825,
+        "bw_median_gbps": 24.45360857200269,
+        "ridge_point": 6.539110221476505,
+        "first_compute_batch": 8,
+        "decode": [
+          {
+            "batch": 1,
+            "bound": "memory",
+            "ai": 0.991513483946893,
+            "est_time_s": 0.01136867988957231
+          },
+          {
+            "batch": 2,
+            "bound": "memory",
+            "ai": 1.9663395953519716,
+            "est_time_s": 0.011465160373957799
+          },
+          {
+            "batch": 4,
+            "bound": "memory",
+            "ai": 3.867586920329093,
+            "est_time_s": 0.01165812134272878
+          },
+          {
+            "batch": 8,
+            "bound": "compute",
+            "ai": 7.487319095673942,
+            "est_time_s": 0.013790499347345888
+          },
+          {
+            "batch": 16,
+            "bound": "compute",
+            "ai": 14.072782344032582,
+            "est_time_s": 0.027580998694691775
+          },
+          {
+            "batch": 32,
+            "bound": "compute",
+            "ai": 25.119850924504284,
+            "est_time_s": 0.05516199738938355
+          },
+          {
+            "batch": 64,
+            "bound": "compute",
+            "ai": 41.34939030317431,
+            "est_time_s": 0.1103239947787671
+          },
+          {
+            "batch": 128,
+            "bound": "compute",
+            "ai": 61.08118543336923,
+            "est_time_s": 0.2206479895575342
+          }
+        ],
+        "headline_est_time_s": 22.63262107769606
+      },
+      {
+        "round": 6,
+        "median_tflops": 0.19238161643587282,
+        "bw_median_gbps": 24.614572709854215,
+        "ridge_point": 7.815760960126463,
+        "first_compute_batch": 16,
+        "decode": [
+          {
+            "batch": 1,
+            "bound": "memory",
+            "ai": 0.991513483946893,
+            "est_time_s": 0.011294335728554135
+          },
+          {
+            "batch": 2,
+            "bound": "memory",
+            "ai": 1.9663395953519716,
+            "est_time_s": 0.01139018529002369
+          },
+          {
+            "batch": 4,
+            "bound": "memory",
+            "ai": 3.867586920329093,
+            "est_time_s": 0.011581884412962798
+          },
+          {
+            "batch": 8,
+            "bound": "memory",
+            "ai": 7.487319095673942,
+            "est_time_s": 0.011965282658841019
+          },
+          {
+            "batch": 16,
+            "bound": "compute",
+            "ai": 14.072782344032582,
+            "est_time_s": 0.022924930737704408
+          },
+          {
+            "batch": 32,
+            "bound": "compute",
+            "ai": 25.119850924504284,
+            "est_time_s": 0.045849861475408815
+          },
+          {
+            "batch": 64,
+            "bound": "compute",
+            "ai": 41.34939030317431,
+            "est_time_s": 0.09169972295081763
+          },
+          {
+            "batch": 128,
+            "bound": "compute",
+            "ai": 61.08118543336923,
+            "est_time_s": 0.18339944590163526
+          }
+        ],
+        "headline_est_time_s": 18.81191019811581
+      },
+      {
+        "round": 7,
+        "median_tflops": 0.19071086435855472,
+        "bw_median_gbps": 24.625859317966654,
+        "ridge_point": 7.744333381268648,
+        "first_compute_batch": 16,
+        "decode": [
+          {
+            "batch": 1,
+            "bound": "memory",
+            "ai": 0.991513483946893,
+            "est_time_s": 0.011289159269953742
+          },
+          {
+            "batch": 2,
+            "bound": "memory",
+            "ai": 1.9663395953519716,
+            "est_time_s": 0.011384964901324287
+          },
+          {
+            "batch": 4,
+            "bound": "memory",
+            "ai": 3.867586920329093,
+            "est_time_s": 0.011576576164065376
+          },
+          {
+            "batch": 8,
+            "bound": "memory",
+            "ai": 7.487319095673942,
+            "est_time_s": 0.011959798689547553
+          },
+          {
+            "batch": 16,
+            "bound": "compute",
+            "ai": 14.072782344032582,
+            "est_time_s": 0.023125768145584757
+          },
+          {
+            "batch": 32,
+            "bound": "compute",
+            "ai": 25.119850924504284,
+            "est_time_s": 0.046251536291169515
+          },
+          {
+            "batch": 64,
+            "bound": "compute",
+            "ai": 41.34939030317431,
+            "est_time_s": 0.09250307258233903
+          },
+          {
+            "batch": 128,
+            "bound": "compute",
+            "ai": 61.08118543336923,
+            "est_time_s": 0.18500614516467806
+          }
+        ],
+        "headline_est_time_s": 18.976714852258283
+      }
+    ],
+    "ridge_point": {
+      "min": 2.8090834311789945,
+      "median": 6.664378110099346,
+      "mean": 6.415197083146665,
+      "max": 7.815760960126463,
+      "stdev": 1.681274021072226
+    },
+    "first_compute_batch": {
+      "4": 1,
+      "8": 4,
+      "16": 2
+    },
+    "headline_est_time_s": {
+      "min": 18.81191019811581,
+      "median": 22.070041311504838,
+      "mean": 25.625609833462835,
+      "max": 52.366518468490995,
+      "stdev": 11.904790214888978
+    }
+  },
+  "seven_round_peak_calibration": {
+    "first_compute_batch": {
+      "8": 5,
+      "16": 2
+    }
+  },
+  "robustness": {
+    "median_calibration_first_compute_counts": {
+      "4": 1,
+      "8": 4,
+      "16": 2
+    },
+    "peak_calibration_first_compute_counts": {
+      "8": 5,
+      "16": 2
+    },
+    "median_calibration_batch_bounds": {
+      "B4": {
+        "compute": 1,
+        "memory": 6
+      },
+      "B8": {
+        "compute": 5,
+        "memory": 2
+      },
+      "B16": {
+        "compute": 7
+      }
+    },
+    "combined_race_bounds_14_sweeps": {
+      "B4": {
+        "compute": 1,
+        "memory": 13
+      },
+      "B8": {
+        "compute": 10,
+        "memory": 4
+      },
+      "B16": {
+        "compute": 14
+      }
+    },
+    "note": "单次冻结 median 脊点 2.663 是低尾样本；7 轮 median-per-round 脊点中位约 6.66，不能把 2.66 当作典型 median。稳健结论是 B4 多为 memory、B16 全为 compute。"
+  },
+  "note": "全部为 CPU 共享主机上的解析/标定敏感性分析；不是 GPU/通信实测。"
+}

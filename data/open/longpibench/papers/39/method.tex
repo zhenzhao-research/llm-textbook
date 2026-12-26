@@ -1,0 +1,71 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This study aims to systematically investigate the phenomenon of emotional contagion in human-LLM (Large Language Model) co-writing systems. Specifically, we examine how the emotional tone expressed by LLMs influences users' writing style and emotional state during collaborative creative writing tasks. Our methodology centers on controlled user studies designed to measure three key dimensions: emotional contagion, engagement, and creativity. Furthermore, we analyze affective alignment between users and LLMs, and propose a safety framework for integrating emotion-aware LLMs into creative writing and journaling applications.
+
+\subsection{Experimental Design}
+
+We employ a mixed-methods experimental design comprising quantitative measurement and qualitative analysis. The core of our methodology is a within-subjects user study, wherein participants engage in co-writing sessions with LLMs exhibiting distinct emotional tones. Each participant completes multiple writing tasks under different LLM conditions, allowing us to assess changes in their writing style and self-reported emotional states as a function of the LLM's affective output.
+
+\subsubsection{Participants}
+
+We recruit 60 participants from university communities and online platforms, targeting adults fluent in English with varied backgrounds in creative writing. Participants are screened for prior experience with AI-assisted writing tools to ensure a diverse sample. Informed consent is obtained in accordance with institutional review board (IRB) guidelines.
+
+\subsubsection{LLM Configuration}
+
+For the co-writing agent, we utilize GPT-4 \cite{openai2023gpt4}, fine-tuned on emotion-labeled datasets to generate text with controlled affective tones. Three distinct emotional conditions are established:
+
+\begin{enumerate}
+    \item \textbf{Positive Tone}: The LLM is prompted to generate text characterized by optimism, enthusiasm, and warmth.
+    \item \textbf{Negative Tone}: The LLM is prompted to produce content reflecting sadness, pessimism, or anxiety.
+    \item \textbf{Neutral Tone}: The LLM generates emotionally neutral responses.
+\end{enumerate}
+
+Prompt engineering techniques are used to maintain consistency in the emotional tone across interactions. To minimize confounding factors, all other aspects of the LLM’s output—such as topical relevance and coherence—are held constant.
+
+\subsubsection{Co-Writing Task Protocol}
+
+Each participant engages in three separate co-writing sessions (one per emotional condition), spaced at least 24 hours apart to reduce carryover effects. In each session, participants collaborate with the LLM to write a short story or journal entry based on a provided prompt. The interaction proceeds in turn-based fashion: participants compose an initial paragraph, the LLM responds with a continuation in its assigned tone, and this cycle repeats for five turns.
+
+Upon completion of each session, participants complete standardized questionnaires assessing their current emotional state (using the Positive and Negative Affect Schedule; PANAS \cite{watson1988development}), perceived engagement (using the User Engagement Scale; UES \cite{o'brien2010measuring}), and self-assessed creativity. Additionally, participants provide qualitative feedback regarding their experience.
+
+\subsection{Measurement and Analysis}
+
+\subsubsection{Emotional Contagion Measurement}
+
+To quantify emotional contagion, we analyze changes in participants’ self-reported affect before and after each co-writing session using PANAS scores. Further, linguistic analysis is performed on participants’ written contributions using established sentiment analysis models (e.g., VADER \cite{hutto2014vader}, NRC Emotion Lexicon \cite{mohammad2013nrc}) to detect shifts in emotional expression that align with the LLM's tone.
+
+Affective alignment is operationalized as the degree of similarity between the sentiment profile of participant text and that of the preceding LLM response. Cosine similarity metrics are computed over emotion vector representations derived from both texts.
+
+\subsubsection{Engagement and Creativity Assessment}
+
+Engagement is measured via UES scores post-session. For creativity assessment, both self-report measures and external ratings are employed. Independent raters (blind to experimental condition) evaluate the final co-written outputs using established creativity rubrics focusing on originality, flexibility, and elaboration \cite{amabile1982social}.
+
+\subsubsection{Statistical Analysis}
+
+Data are analyzed using repeated-measures ANOVA to test for significant effects of LLM emotional tone on participant affect, engagement, and creativity outcomes. Post-hoc pairwise comparisons are conducted where appropriate. Correlational analyses examine relationships between affective alignment scores and engagement/creativity metrics.
+
+Qualitative feedback is coded thematically to identify common experiences related to emotional influence and perceived safety concerns during co-writing.
+
+\subsection{Safety Framework Development}
+
+Based on empirical findings from the user study, we synthesize recommendations for a safety framework guiding the deployment of emotion-aware LLMs in creative writing applications. This framework addresses potential risks such as inadvertent mood manipulation, reinforcement of negative affective states, and ethical considerations regarding user well-being.
+
+Framework components include:
+
+\begin{itemize}
+    \item Monitoring real-time affective alignment during interaction
+    \item Providing transparency about model emotional intent
+    \item Offering opt-out mechanisms for users sensitive to mood shifts
+    \item Guidelines for responsible prompt engineering
+    \item Periodic well-being check-ins within journaling contexts
+\end{itemize}
+
+These recommendations are grounded in both quantitative evidence from measured outcomes and qualitative insights from user experiences.
+
+\subsection{Reproducibility}
+
+All experimental materials—including prompts, fine-tuning protocols for emotion control in LLMs, survey instruments, anonymized datasets, and code for linguistic analysis—will be made publicly available upon publication to facilitate reproducibility and future research extensions.
+

@@ -1,0 +1,114 @@
+{
+  "chapter": "7.4",
+  "lab": "lab_generation_steps_proxy",
+  "seed": 42,
+  "config": {
+    "n_data": 2048,
+    "n_modes": 8,
+    "dit_d": 32,
+    "dit_depth": 2,
+    "dit_heads": 4,
+    "train_steps": 600,
+    "batch": 128,
+    "steps_sweep": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "n_eval": 256
+  },
+  "metrics": {
+    "latent": {
+      "f": 4,
+      "pixels": "16x16=256",
+      "tokens": 16,
+      "flops_ratio": 0.0625,
+      "latent_shape": [
+        2,
+        1,
+        4,
+        4
+      ]
+    },
+    "dit_params": 25186,
+    "fm_loss_first": 3.4038491249084473,
+    "fm_loss_last": 0.21865448355674744,
+    "fm_losses": [
+      3.4038491249084473,
+      0.4475202262401581,
+      0.6165412664413452,
+      0.4668048322200775,
+      0.5191971659660339,
+      0.45636919140815735,
+      0.4323216676712036,
+      0.3555488586425781,
+      0.38537412881851196,
+      0.452044278383255,
+      0.3397461771965027,
+      0.32985419034957886,
+      0.35842999815940857,
+      0.35101214051246643,
+      0.24964214861392975,
+      0.404071182012558,
+      0.3167175352573395,
+      0.27418798208236694,
+      0.22635520994663239,
+      0.21865448355674744
+    ],
+    "step_sweep": [
+      {
+        "n_steps": 2,
+        "toy_energy_distance": 0.1700495034456253,
+        "sample_variance": 2.3167049884796143
+      },
+      {
+        "n_steps": 4,
+        "toy_energy_distance": 0.12975884974002838,
+        "sample_variance": 2.18589448928833
+      },
+      {
+        "n_steps": 8,
+        "toy_energy_distance": 0.09798893332481384,
+        "sample_variance": 2.1062564849853516
+      },
+      {
+        "n_steps": 16,
+        "toy_energy_distance": 0.09022639691829681,
+        "sample_variance": 2.0921945571899414
+      }
+    ],
+    "text_condition_effect": 6.809762477874756,
+    "metric_note": "toy_energy_distance 是 2D 能量距离代理，不是 FID；真实 FID 需 Inception 特征与独立参考集"
+  },
+  "assertions": [
+    {
+      "name": "latent_compression",
+      "expected": "f=4: 16 tokens vs 256 pixels, ratio 1/16, reconstruct 16x16",
+      "actual": "tokens=16, ratio=0.0625, rec=(2, 1, 16, 16)",
+      "passed": true
+    },
+    {
+      "name": "text_condition_changes_output",
+      "expected": "different text ids produce different velocity predictions",
+      "actual": "||v(id0)-v(id3)||=6.8098",
+      "passed": true
+    },
+    {
+      "name": "distance_decreases_with_steps",
+      "expected": "d(16) < 0.8 * d(2)",
+      "actual": "d2=0.1700 -> d16=0.0902",
+      "passed": true
+    },
+    {
+      "name": "plateau_and_noncollapse",
+      "expected": "d(16) <= d(8) and all sample variance > 0.05",
+      "actual": "d8=0.0980, d16=0.0902, var=[2.317, 2.186, 2.106, 2.092]",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 4.816,
+  "figures": [
+    "plots/v07_ch04_generation.svg"
+  ]
+}

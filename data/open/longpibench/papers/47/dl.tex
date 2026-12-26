@@ -1,0 +1,31 @@
+
+\section{Discussion and Limitations}
+
+The proposed framework, \textit{LLM-Assisted Knowledge Graph Construction for Scientific Discovery}, demonstrates the potential of large language models (LLMs) to accelerate and enhance the extraction of structured relationships from scientific literature. By integrating hybrid rule-based and neural extraction approaches, our system achieves notable improvements in both precision and interpretability over purely neural or rule-based baselines. The resulting dynamic, domain-specific knowledge graphs facilitate advanced link prediction tasks, offering a powerful tool for uncovering previously undiscovered scientific relationships.
+
+A central takeaway from our work is that leveraging LLMs for knowledge graph construction can bridge the gap between unstructured textual information and structured representations suitable for computational analysis. Our experiments indicate that the hybrid approach not only mitigates common errors arising from model hallucinations but also improves the traceability of extracted facts—a key requirement for scientific validity and reproducibility. Furthermore, by contributing an evaluation dataset specifically tailored to assess knowledge graph completeness and accuracy in scientific domains, we address a critical bottleneck for benchmarking future research in this area.
+
+Despite these advances, several limitations warrant discussion. First, the framework’s performance is inherently tied to the quality and coverage of available scientific literature. Domain-specific jargon, implicit relationships, and evolving terminologies present persistent challenges to both rule-based and neural extraction components. While our hybrid method reduces certain types of errors, there remain cases where nuanced scientific claims are misrepresented or omitted due to ambiguous phrasing or insufficient context within source texts.
+
+Second, although LLMs have demonstrated remarkable capabilities in natural language understanding, they are susceptible to biases present in their training data. This can lead to systematic omissions or inaccuracies in extracted knowledge graphs, particularly for underrepresented subfields or emerging topics. Our evaluation dataset partially addresses this issue by providing coverage across multiple domains; however, it cannot fully eliminate bias introduced during pretraining or dataset selection.
+
+Third, scalability remains a practical concern. Processing large corpora with state-of-the-art LLMs is computationally intensive, and real-time updates to knowledge graphs may be constrained by resource availability. While recent advancements in model optimization and distributed inference offer promising avenues, further work is required to ensure that such systems are feasible for continual integration into scientific workflows at scale.
+
+Fourth, interpretability—while improved through hybridization—still poses significant challenges when tracing complex multi-hop relationships or resolving conflicting extractions. Automated provenance tracking and user-friendly visualization tools could further enhance transparency but were beyond the scope of this study.
+
+Finally, our link prediction component relies on the assumption that observed patterns in existing knowledge graphs generalize to undiscovered relationships. However, scientific discovery often involves paradigm shifts or novel hypotheses that defy historical trends. Incorporating mechanisms for uncertainty estimation or hypothesis generation may help extend the utility of our framework beyond incremental discovery.
+
+\subsection{Future Research Directions}
+
+Several promising directions emerge from our findings:
+
+\begin{itemize}
+    \item \textbf{Domain Adaptation}: Extending the framework to support rapid adaptation to new scientific fields or interdisciplinary domains using transfer learning or few-shot prompting.
+    \item \textbf{Interactive Extraction}: Integrating human-in-the-loop methods where domain experts validate or refine automatically extracted relationships to improve accuracy and trustworthiness.
+    \item \textbf{Temporal Dynamics}: Modeling temporal evolution of scientific knowledge graphs to capture how concepts and relationships change over time.
+    \item \textbf{Robustness to Ambiguity}: Developing techniques for handling ambiguous statements or conflicting evidence within scientific literature, possibly via probabilistic reasoning or consensus mechanisms.
+    \item \textbf{Open Benchmarking}: Expanding the evaluation dataset into an open benchmark platform supporting standardized assessment across diverse domains and extraction paradigms.
+    \item \textbf{Ethical Considerations}: Investigating ethical implications related to automated knowledge extraction—including issues of attribution, privacy, and misinformation—in collaborative scientific environments.
+\end{itemize}
+
+In summary, while our framework marks a significant step toward automating scientific knowledge graph construction with enhanced precision and interpretability, addressing its current limitations will require continued interdisciplinary effort. We hope that our contributions stimulate further research into robust, scalable, and trustworthy systems for accelerating scientific discovery.

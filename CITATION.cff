@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this textbook, code, or data, please cite it as below."
+type: book
+title: "大模型教科书（Large Model Textbook）"
+version: "2.3-B72-E1"
+date-released: "2026-12-27"
+authors:
+  - family-names: "赵"
+    given-names: "震"
+license: CC-BY-NC-SA-4.0
+abstract: >-
+  v2.3-B72-E1 电子教学版（非正式出版）。67 章、68 个 CPU Lab、10 个卷末项目、
+  附录 A–J、教师用书与 256 道练习册题；正文采用 CC BY-NC-SA 4.0，代码采用 MIT。
+  审稿与读者数据均为模拟（100 个模拟专家席位、1000 名模拟读者，is_simulated=true）；
+  真实外部验证为 0/1000 读者、0 家第三方机构；不构成正式出版审稿结论。
+keywords:
+  - large language models
+  - textbook
+  - LLM
+  - deep learning
+  - CPU-only labs
+  - open educational resources
+notes: >-
+  正文/插图/习题/附录/教师用书：CC BY-NC-SA 4.0；代码：MIT License；
+  第三方数据与模型：逐项遵循原数据卡与许可（见 data/open/README.md 与 LICENSES/）。
+  正式出版后请优先引用出版社版本。

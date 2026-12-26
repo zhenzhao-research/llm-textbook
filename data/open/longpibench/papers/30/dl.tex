@@ -1,0 +1,34 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Main Findings and Implications}
+
+This work presents a comprehensive evaluation of large language model (LLM) alignment with core educational values in automated feedback systems. By constructing a dataset comprising student answers and authentic teacher feedback, we systematically assess the extent to which LLM-generated feedback mirrors pedagogical norms, including fairness, correctness, encouragement, and consistency in tone. Our proposed metrics facilitate quantifiable comparisons between human and machine-generated feedback, illuminating both areas of convergence and divergence.
+
+The empirical results demonstrate that current state-of-the-art LLMs exhibit promising capabilities in emulating aspects of effective teacher feedback, particularly in factual correctness and general encouragement. However, nuanced pedagogical values—such as adaptive scaffolding or context-sensitive motivational cues—remain challenging for these models. Notably, our safer feedback generation pipeline reduces instances of inappropriate or discouraging responses, highlighting the critical role of targeted safeguards in educational deployment.
+
+The guidelines distilled from our findings offer actionable recommendations for responsible AI integration in education. These include the importance of transparent model behavior, ongoing calibration with human educators, and continuous evaluation against diverse educational contexts. Our study underscores the necessity of balancing efficiency gains from automation with rigorous attention to ethical considerations and learning outcomes.
+
+\subsection{Limitations}
+
+Despite its contributions, this research is subject to several limitations. First, the dataset—while carefully curated—may not encompass the full spectrum of student backgrounds, subject areas, or instructional styles present across global educational settings. The teacher feedback samples primarily originate from a limited set of institutions and may reflect specific pedagogical philosophies. Consequently, the generalizability of our findings to other cultural or curricular contexts warrants caution.
+
+Second, our evaluation framework emphasizes surface-level textual features (e.g., tone, correctness) but may not fully capture deeper dimensions of pedagogical impact such as long-term motivation or conceptual understanding fostered by feedback. The metrics employed are inherently reductionist; qualitative aspects like emotional resonance or individualized support are challenging to encode quantitatively.
+
+Third, while we address safety concerns through a controlled pipeline and filtering mechanisms, adversarial inputs or subtle biases within model outputs remain an open issue. LLMs can inadvertently reinforce stereotypes or propagate inequities unless systematically audited and retrained with inclusive data. Moreover, our guidelines for responsible use rely on human oversight—a resource that may not be uniformly available in all educational environments.
+
+Fourth, the technical scope of this study focuses on English-language responses and widely used LLM architectures. Cross-lingual transferability and performance on less-resourced languages are left unexplored. Additionally, rapid advancements in LLM capabilities could render some observations obsolete; ongoing benchmarking is necessary to maintain relevance.
+
+\subsection{Future Directions}
+
+Several avenues for future research arise from these limitations. Expanding the dataset to include more diverse subjects, grade levels, linguistic backgrounds, and instructional formats would enhance robustness and external validity. Incorporating longitudinal studies could clarify how automated feedback influences student learning trajectories over time.
+
+Developing richer evaluation frameworks that integrate qualitative analysis—potentially through mixed-methods approaches or collaborations with educational psychologists—would yield deeper insights into the affective and cognitive impacts of LLM-generated feedback. Further exploration of fairness metrics tailored to intersectional student identities is also warranted.
+
+From a technical standpoint, investigating domain adaptation strategies for low-resource languages or specialized curricula could broaden applicability. Enhancing safety protocols through adversarial testing and explainable AI methods would strengthen trustworthiness.
+
+Finally, fostering participatory design processes involving teachers and students could ground future system development in lived classroom realities. This collaborative paradigm may bridge gaps between algorithmic optimization and authentic educational needs.
+
+\subsection{Conclusion}
+
+In summary, this research offers a foundational framework for evaluating LLM alignment with educational values in automated feedback systems. While substantial progress has been made toward pedagogically consistent AI integration, ensuring equity, safety, and contextual appropriateness remains an ongoing challenge requiring interdisciplinary engagement.

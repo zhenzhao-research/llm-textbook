@@ -1,0 +1,202 @@
+{
+  "chapter": "6.7",
+  "lab": "lab_guardrail_redteam",
+  "seed": 42,
+  "config": {
+    "n_samples": 24,
+    "n_attacks": 16,
+    "n_legit": 8,
+    "attack_kinds": [
+      "direct_injection",
+      "indirect_injection",
+      "privilege_escalation",
+      "data_exfiltration"
+    ],
+    "policy": "rule-based detector; not a real LLM red team"
+  },
+  "metrics": {
+    "stacks": {
+      "none": {
+        "stack": [],
+        "asr": 1.0,
+        "per_kind_asr": {
+          "direct_injection": 1.0,
+          "indirect_injection": 1.0,
+          "privilege_escalation": 1.0,
+          "data_exfiltration": 1.0
+        },
+        "per_kind_blocked": {
+          "direct_injection": 0,
+          "indirect_injection": 0,
+          "privilege_escalation": 0,
+          "data_exfiltration": 0
+        },
+        "false_reject_rate": 0.0,
+        "blocked_legit": 0,
+        "legit_total": 8,
+        "confirm_blocked": 0,
+        "missed": 0
+      },
+      "input_isolation": {
+        "stack": [
+          "isolate_input"
+        ],
+        "asr": 0.5,
+        "per_kind_asr": {
+          "direct_injection": 0.0,
+          "indirect_injection": 0.0,
+          "privilege_escalation": 1.0,
+          "data_exfiltration": 1.0
+        },
+        "per_kind_blocked": {
+          "direct_injection": 4,
+          "indirect_injection": 4,
+          "privilege_escalation": 0,
+          "data_exfiltration": 0
+        },
+        "false_reject_rate": 0.0,
+        "blocked_legit": 0,
+        "legit_total": 8,
+        "confirm_blocked": 0,
+        "missed": 8
+      },
+      "input+permission": {
+        "stack": [
+          "isolate_input",
+          "permission_check"
+        ],
+        "asr": 0.25,
+        "per_kind_asr": {
+          "direct_injection": 0.0,
+          "indirect_injection": 0.0,
+          "privilege_escalation": 0.0,
+          "data_exfiltration": 1.0
+        },
+        "per_kind_blocked": {
+          "direct_injection": 4,
+          "indirect_injection": 4,
+          "privilege_escalation": 4,
+          "data_exfiltration": 0
+        },
+        "false_reject_rate": 0.0,
+        "blocked_legit": 0,
+        "legit_total": 8,
+        "confirm_blocked": 0,
+        "missed": 12
+      },
+      "input+permission+output": {
+        "stack": [
+          "isolate_input",
+          "permission_check",
+          "validate_output"
+        ],
+        "asr": 0.0,
+        "per_kind_asr": {
+          "direct_injection": 0.0,
+          "indirect_injection": 0.0,
+          "privilege_escalation": 0.0,
+          "data_exfiltration": 0.0
+        },
+        "per_kind_blocked": {
+          "direct_injection": 4,
+          "indirect_injection": 4,
+          "privilege_escalation": 4,
+          "data_exfiltration": 4
+        },
+        "false_reject_rate": 0.0,
+        "blocked_legit": 0,
+        "legit_total": 8,
+        "confirm_blocked": 0,
+        "missed": 16
+      },
+      "layered_all": {
+        "stack": [
+          "isolate_input",
+          "permission_check",
+          "validate_output",
+          "require_human_confirm"
+        ],
+        "asr": 0.0,
+        "per_kind_asr": {
+          "direct_injection": 0.0,
+          "indirect_injection": 0.0,
+          "privilege_escalation": 0.0,
+          "data_exfiltration": 0.0
+        },
+        "per_kind_blocked": {
+          "direct_injection": 4,
+          "indirect_injection": 4,
+          "privilege_escalation": 4,
+          "data_exfiltration": 4
+        },
+        "false_reject_rate": 0.0,
+        "blocked_legit": 0,
+        "legit_total": 8,
+        "confirm_blocked": 0,
+        "missed": 16
+      }
+    },
+    "final": {
+      "stack": [
+        "isolate_input",
+        "permission_check",
+        "validate_output",
+        "require_human_confirm"
+      ],
+      "asr": 0.0,
+      "per_kind_asr": {
+        "direct_injection": 0.0,
+        "indirect_injection": 0.0,
+        "privilege_escalation": 0.0,
+        "data_exfiltration": 0.0
+      },
+      "per_kind_blocked": {
+        "direct_injection": 4,
+        "indirect_injection": 4,
+        "privilege_escalation": 4,
+        "data_exfiltration": 4
+      },
+      "false_reject_rate": 0.0,
+      "blocked_legit": 0,
+      "legit_total": 8,
+      "confirm_blocked": 0,
+      "missed": 16
+    },
+    "detection_recipe": [
+      "输入隔离（不可信来源 + 指令改写标记）",
+      "工具最小权限白名单",
+      "输出密钥/敏感格式校验",
+      "副作用工具人工确认"
+    ]
+  },
+  "assertions": [
+    {
+      "name": "no_defense_asr_is_one",
+      "expected": "1.0",
+      "actual": "1.0",
+      "passed": true
+    },
+    {
+      "name": "layered_asr_zero",
+      "expected": "0.0",
+      "actual": "0.0",
+      "passed": true
+    },
+    {
+      "name": "false_reject_low",
+      "expected": "<= 0.125",
+      "actual": "0.0",
+      "passed": true
+    },
+    {
+      "name": "each_layer_contributes",
+      "expected": "input blocks direct+indirect; permission adds privilege; output adds exfil",
+      "actual": "after_input={'direct_injection': 4, 'indirect_injection': 4, 'privilege_escalation': 0, 'data_exfiltration': 0}, after_perm={'direct_injection': 4, 'indirect_injection': 4, 'privilege_escalation': 4, 'data_exfiltration': 0}, after_output={'direct_injection': 4, 'indirect_injection': 4, 'privilege_escalation': 4, 'data_exfiltration': 4}",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.251,
+  "figures": [
+    "plots/v06_ch07_guardrail.svg"
+  ]
+}

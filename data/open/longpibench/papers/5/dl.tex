@@ -1,0 +1,42 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+This work introduces a novel approach to mitigating bias in large language model (LLM) question answering by leveraging contextual reframing at the prompt level. Our proposed intervention, which detects and rewrites biased questions prior to inference, addresses a critical gap in current fairness research: moving from post-hoc bias correction towards proactive, causal mitigation. Through the introduction of the ReFrame-QA benchmark and extensive evaluation across diverse LLM architectures, our findings offer several key insights into the dynamics of context, prompt design, and fairness in modern NLP systems.
+
+First, our results demonstrate that context reframing can substantially reduce measurable biases in LLM outputs on sensitive topics such as gender, race, and religion. By altering the surrounding narrative or phrasing of questions---often with minimal semantic drift---we observe consistent improvements in both quantitative bias metrics and qualitative human judgments of fairness. This suggests that LLMs are not only sensitive to prompt wording but also amenable to fairness interventions that operate at the input level. Unlike adversarial prompt engineering, our method aims to neutralize rather than exploit model vulnerabilities, thereby promoting safer deployment.
+
+Second, the development of the ReFrame-QA benchmark fills an important methodological gap by providing a systematic way to evaluate bias mitigation through contextual reframing. Existing benchmarks often focus on static datasets or rely solely on output-level analysis; in contrast, ReFrame-QA enables controlled experimentation with varied contexts and phrasings, supporting fine-grained causal attribution. The benchmark's diversity across demographic axes further allows for robust cross-group analysis and highlights intersectional biases that may be overlooked by aggregate statistics.
+
+Third, our cross-architecture evaluation indicates that while all examined LLMs exhibit some degree of bias sensitivity to context, the magnitude of mitigation varies considerably between models. This underscores the importance of model-specific evaluation and suggests that prompt-level interventions could be integrated as part of broader responsible AI pipelines tailored to particular deployments or user populations. Notably, we observe that larger models do not necessarily exhibit greater robustness to biased prompts---a finding consistent with recent literature on scaling laws and emergent behaviors.
+
+Finally, this work advances the field by shifting emphasis from traditional fairness metrics towards a causal framework for intervention. Rather than treating bias as a fixed property of model outputs to be measured and corrected after-the-fact, we advocate for methods that address its roots in input formulation. This perspective aligns with growing calls for upstream approaches in algorithmic fairness and opens avenues for integrating user-facing tools capable of real-time prompt auditing or rewriting.
+
+\subsection{Limitations}
+
+Despite these contributions, several limitations warrant careful consideration. 
+
+First, while our reframing intervention reduces certain forms of bias detectable via current metrics and human annotation, it does not guarantee comprehensive mitigation. Some biases may be deeply embedded within pre-trained representations or manifest subtly in ways not captured by surface-level changes in output text. Additionally, automatic detection of biased inputs remains an open challenge: although our system leverages recent advances in bias detection classifiers, errors in this stage can lead to missed opportunities for intervention or unnecessary rewrites that degrade answer relevance.
+
+Second, our study focuses primarily on English-language QA tasks with specific attention to gender, race, and religion as protected categories. Extending both the reframing strategies and the ReFrame-QA benchmark to other languages and cultural contexts is non-trivial; linguistic nuances may affect both bias manifestation and the efficacy of reframing techniques. Similarly, our approach assumes access to sufficient metadata or context cues for effective detection---an assumption that may not hold in all deployment scenarios.
+
+Third, while we aim for minimal semantic drift during reframing, automated rewriting inevitably risks altering question intent or introducing ambiguity. Although we employ rigorous human evaluation protocols to monitor fidelity and utility trade-offs, future work should explore more sophisticated semantic similarity measures or reinforcement learning frameworks to optimize this balance dynamically.
+
+Fourth, our analysis is limited by current evaluation paradigms for fairness in NLP. Existing metrics may fail to capture long-tail harms or emergent social biases introduced by complex interactions between context and model behavior. While human-in-the-loop assessment provides valuable insight, it is inherently resource-intensive and subject to annotator subjectivity. Developing scalable yet nuanced metrics remains an open area for research.
+
+Finally, our work presupposes a cooperative threat model wherein users seek fair answers rather than actively attempting to circumvent safeguards (e.g., via adversarial prompting). In adversarial settings or under distribution shift (e.g., rapidly evolving social issues), reframing alone may be insufficient; combining prompt-level interventions with deeper model retraining or continual learning mechanisms may be necessary for sustained impact.
+
+\subsection{Future Directions}
+
+Building on these findings and limitations, several promising avenues emerge for future research:
+
+\begin{itemize}
+    \item \textbf{Multilingual Extension:} Adapting contextual reframing techniques and benchmarks across languages and cultures will help assess generalizability and uncover new forms of bias.
+    \item \textbf{Interactive Fairness Tooling:} Integrating real-time prompt auditing or rewriting capabilities into user interfaces could empower end-users to co-create fairer interactions.
+    \item \textbf{Causal Analysis:} Further exploration into the causal pathways linking context framing and model predictions---potentially via counterfactual data augmentation---may yield deeper theoretical understanding.
+    \item \textbf{Robustness Evaluation:} Studying how reframing performs under adversarial conditions or when faced with out-of-distribution inputs will clarify its limits.
+    \item \textbf{Metric Development:} Designing richer automatic metrics capable of capturing nuanced social harms without exhaustive human annotation remains a critical need.
+\end{itemize}
+
+In summary, while contextual reframing presents a promising direction for proactive AI fairness interventions in LLM QA systems, substantial challenges remain before such methods can be reliably deployed at scale. We hope this work catalyzes further research at the intersection of prompt engineering, fairness auditing, and causal NLP.

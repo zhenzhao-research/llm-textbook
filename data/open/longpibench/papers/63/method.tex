@@ -1,0 +1,68 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+Our proposed system, AI for Accessible Communication (AIAC), is designed to facilitate real-time translation and text simplification, with the goal of improving communication accessibility for individuals with disabilities or limited literacy. The methodology consists of three core modules: (1) speech recognition, (2) neural machine translation (NMT), and (3) text simplification. These modules are integrated into a unified pipeline capable of processing live or recorded speech, translating it into a target language, and simplifying the output to enhance readability and comprehension. In addition to system development, we introduce novel evaluation metrics tailored to measure translation accuracy, readability, and accessibility. To comprehensively assess our approach, we employ both automated benchmarks and user studies involving participants from relevant demographic groups.
+
+\subsection{System Architecture}
+
+The AIAC pipeline is composed of the following sequential modules:
+
+\begin{enumerate}
+    \item \textbf{Speech Recognition}: We utilize a state-of-the-art automatic speech recognition (ASR) model based on transformer architectures~\cite{dong2018speech}, fine-tuned on publicly available datasets such as LibriSpeech~\cite{panayotov2015librispeech} and Common Voice~\cite{ardila2020common}. The ASR module converts input audio signals into textual transcriptions in the source language.
+    \item \textbf{Neural Machine Translation}: The transcription is then processed by a transformer-based NMT model~\cite{vaswani2017attention}. Depending on the language pair, we employ pre-trained models from the MarianMT~\cite{junczys2018marian} or mBART~\cite{liu2020multilingual} families, further fine-tuned on parallel corpora relevant to accessible communication, such as OpenSubtitles~\cite{lison2016opensubtitles2016} and TED Talks~\cite{cettolo2012wit3}.
+    \item \textbf{Text Simplification}: The translated text is simplified using a sequence-to-sequence simplification model inspired by ACCESS~\cite{martin2020controllable} and T5~\cite{raffel2020exploring}. Training data includes the Newsela~\cite{xu2015problems} and WikiLarge~\cite{zhang2017sentence} corpora. We adapt these models to control for simplicity level and retain semantic fidelity.
+\end{enumerate}
+
+The system supports both batch and streaming modes, enabling real-time interaction. Each module is modularized to allow independent updates or substitution with improved algorithms.
+
+\subsection{Evaluation Metrics}
+
+To rigorously evaluate AIAC’s effectiveness, we propose a multi-faceted set of evaluation metrics:
+
+\begin{itemize}
+    \item \textbf{Translation Accuracy}: We use BLEU~\cite{papineni2002bleu}, METEOR~\cite{banerjee2005meteor}, and COMET~\cite{rei2020comet} scores to assess the fidelity of the translation component.
+    \item \textbf{Readability}: Readability is quantified via standard metrics such as Flesch-Kincaid Grade Level~\cite{kincaid1975derivation}, Dale-Chall Score~\cite{dale1948formula}, and SARI~\cite{xu2016optimizing}, specifically designed for evaluating text simplification.
+    \item \textbf{Accessibility}: We introduce an Accessibility Comprehension Score (ACS), computed via user study responses indicating perceived ease of understanding, confidence in comprehension, and time-to-understand.
+    \item \textbf{Latency}: For real-time usability, end-to-end system latency is measured from audio input to simplified text output.
+\end{itemize}
+
+These metrics provide comprehensive insight into both technical performance and practical accessibility outcomes.
+
+\subsection{Datasets}
+
+Our experiments leverage several benchmark datasets:
+
+\begin{itemize}
+    \item \textbf{Speech Recognition}: LibriSpeech~\cite{panayotov2015librispeech}, Common Voice~\cite{ardila2020common}.
+    \item \textbf{Machine Translation}: WMT’14 En-De/En-Fr datasets~\cite{bojar2014findings}, OpenSubtitles~\cite{lison2016opensubtitles2016}, TED Talks parallel corpus~\cite{cettolo2012wit3}.
+    \item \textbf{Text Simplification}: Newsela~\cite{xu2015problems}, WikiLarge~\cite{zhang2017sentence}.
+    \item \textbf{User Studies}: Custom speech recordings representing everyday conversational scenarios; human-annotated comprehension questions for evaluating accessibility.
+\end{itemize}
+
+All datasets are preprocessed for consistency in tokenization, normalization, and alignment across modules.
+
+\subsection{User Study Design}
+
+To evaluate real-world impact, we conduct user studies involving two target groups: (1) individuals with self-reported disabilities affecting reading or comprehension (e.g., dyslexia), and (2) adults with limited literacy skills. Participants are recruited through partnerships with local accessibility organizations and adult education centers.
+
+Each participant interacts with the AIAC system in controlled settings. Tasks include listening to short audio clips in a foreign language (with or without background noise), receiving translated-simplified outputs, and answering comprehension questions. We collect quantitative measures (accuracy on comprehension tasks, time taken) as well as qualitative feedback through Likert-scale surveys regarding perceived clarity and helpfulness.
+
+Ethical approval is obtained prior to recruitment. All participants provide informed consent.
+
+\subsection{Implementation Details}
+
+The system is implemented using PyTorch and HuggingFace Transformers libraries. Models are trained on NVIDIA A100 GPUs using mixed-precision training. Hyperparameters are selected via grid search on validation splits for each module. Inference pipelines are optimized for low-latency operation using ONNX Runtime.
+
+The entire pipeline is deployed as a web service with RESTful APIs to facilitate integration with assistive devices or third-party applications.
+
+\subsection{Baseline Comparison}
+
+For benchmarking purposes, we compare AIAC against several baselines:
+(1) direct ASR-to-NMT systems without simplification,
+(2) traditional rule-based simplification methods,
+and (3) existing commercial accessibility tools where applicable.
+Comparisons focus on both objective metrics (translation/simplification quality, latency) and subjective user experience measures.
+
+\vspace{-0.3cm}

@@ -1,0 +1,1135 @@
+{
+  "lab": "b37_anchor_probes",
+  "seed": 42,
+  "n_anchors": 14,
+  "chapters": [
+    "2.4",
+    "2.5",
+    "2.7",
+    "2.8",
+    "3.2",
+    "3.3",
+    "3.6"
+  ],
+  "probes": {
+    "vonarx2026memfim": {
+      "title": "MemFM: repeated-corpus LTR vs FIM memorization probe",
+      "kind": "empirical-mechanism",
+      "data": "WikiText-2 open excerpt",
+      "metrics": {
+        "snippet_chars": 160,
+        "repeat": 12,
+        "fillers": 40,
+        "repeat_ltr_acc": 0.9467,
+        "unique_ltr_acc": 0.8267,
+        "repeat_ltr_margin": 0.7922,
+        "unique_ltr_margin": 0.6887,
+        "repeat_fim_acc": 1.0,
+        "unique_fim_acc": 0.1429,
+        "repeat_fim_margin": 0.5357,
+        "unique_fim_margin": 0.0714,
+        "repeat_fim_seen_contexts": 7,
+        "unique_fim_seen_contexts": 7
+      },
+      "assertions": [
+        {
+          "name": "repeat_beats_unique_ltr",
+          "passed": true,
+          "detail": [
+            0.9466666666666667,
+            0.8266666666666667
+          ]
+        },
+        {
+          "name": "repeat_beats_unique_fim_decoy",
+          "passed": true,
+          "detail": [
+            1.0,
+            0.14285714285714285
+          ]
+        },
+        {
+          "name": "fim_contexts_seen",
+          "passed": true,
+          "detail": [
+            7,
+            7
+          ]
+        }
+      ],
+      "boundary": "字符 4-gram 计数探针，只验证“重复语料可被记忆、FIM 前后缀条件也能取出记忆”这一机制切面；不能声称复现了 MemFM 的 3.1x/1.3x 等论文训练结果。",
+      "anchor_id": "vonarx2026memfim",
+      "chapter": "2.4",
+      "short": "MemFM",
+      "runtime_sec": 0.1239
+    },
+    "teoh2026mtp": {
+      "title": "MTP gradient decomposition: KL self-distillation + residual",
+      "kind": "exact-identity",
+      "data": "random logits (algebraic)",
+      "metrics": {
+        "trials": [
+          {
+            "trial": 0,
+            "max_abs_identity_err": 6.938893903907228e-18,
+            "cos_ce_vs_kl": -0.0279,
+            "kl_norm": 0.2722,
+            "res_norm": 1.0262
+          },
+          {
+            "trial": 1,
+            "max_abs_identity_err": 5.204170427930421e-18,
+            "cos_ce_vs_kl": -0.3008,
+            "kl_norm": 0.2164,
+            "res_norm": 1.0153
+          },
+          {
+            "trial": 2,
+            "max_abs_identity_err": 1.1102230246251565e-16,
+            "cos_ce_vs_kl": 0.145,
+            "kl_norm": 0.2899,
+            "res_norm": 0.9375
+          },
+          {
+            "trial": 3,
+            "max_abs_identity_err": 1.1102230246251565e-16,
+            "cos_ce_vs_kl": 0.2545,
+            "kl_norm": 0.3822,
+            "res_norm": 0.9914
+          },
+          {
+            "trial": 4,
+            "max_abs_identity_err": 2.7755575615628914e-17,
+            "cos_ce_vs_kl": 0.0305,
+            "kl_norm": 0.5224,
+            "res_norm": 1.1093
+          }
+        ],
+        "identity": "grad CE(z_fut,y) == grad KL(p_main||p_fut) + (p_main - onehot)",
+        "max_abs_identity_err": 1.1102230246251565e-16
+      },
+      "assertions": [
+        {
+          "name": "exact_gradient_decomposition",
+          "passed": true,
+          "detail": 1.1102230246251565e-16
+        },
+        {
+          "name": "kl_term_nontrivial",
+          "passed": true
+        },
+        {
+          "name": "residual_term_nontrivial",
+          "passed": true
+        }
+      ],
+      "boundary": "5 组随机 logits 的代数恒等式验证，只确认 MTP 辅助 CE 的梯度分解；不涉及实际层数、吞吐或论文报告的优化收益，不能声称复现了 MTP 的 1.5x 训练加速。",
+      "anchor_id": "teoh2026mtp",
+      "chapter": "2.4",
+      "short": "MTP",
+      "runtime_sec": 0.0316
+    },
+    "naganuma2026schedules": {
+      "title": "Learning-rate schedule family sensitivity on convex quadratics",
+      "kind": "controlled-toy",
+      "data": "2-D quadratic (explicit)",
+      "metrics": {
+        "rows": [
+          {
+            "setting": "low_noise_lr0.03",
+            "lr": 0.03,
+            "sigma": 0.02,
+            "condition": 125.0,
+            "cosine": 0.058974,
+            "wsd": 0.04513,
+            "constant": 0.038512,
+            "winner": "constant"
+          },
+          {
+            "setting": "mid_noise_lr0.04",
+            "lr": 0.04,
+            "sigma": 1.0,
+            "condition": 125.0,
+            "cosine": 0.054288,
+            "wsd": 0.047711,
+            "constant": 0.077478,
+            "winner": "wsd"
+          },
+          {
+            "setting": "high_noise_lr0.04",
+            "lr": 0.04,
+            "sigma": 2.0,
+            "condition": 125.0,
+            "cosine": 0.059453,
+            "wsd": 0.063383,
+            "constant": 0.189716,
+            "winner": "cosine"
+          }
+        ],
+        "n_distinct_winners": 3,
+        "winners": [
+          "constant",
+          "cosine",
+          "wsd"
+        ]
+      },
+      "assertions": [
+        {
+          "name": "all_finite",
+          "passed": true
+        },
+        {
+          "name": "no_single_family_dominates",
+          "passed": true,
+          "detail": [
+            "constant",
+            "cosine",
+            "wsd"
+          ]
+        }
+      ],
+      "boundary": "在含梯度噪声的 2 维二次目标上跑 80 步 GD，只说明“schedule 排名依赖噪声/lr”；不是论文的大模型预训练扫描，不能据此给 WSD/cosine 排座次。",
+      "anchor_id": "naganuma2026schedules",
+      "chapter": "2.5",
+      "short": "Schedule family",
+      "runtime_sec": 0.0026
+    },
+    "li2026weightnorm": {
+      "title": "WeightNorm: weight decay shrinks scale-invariant weights",
+      "kind": "empirical-mechanism",
+      "data": "toy RMSNorm MLP (explicit)",
+      "metrics": {
+        "rows": [
+          {
+            "wd": 0.0,
+            "w1_norm": 10.9004,
+            "w2_norm": 7.9193,
+            "loss_end": 0.37142,
+            "grad_norm_end": 0.15953
+          },
+          {
+            "wd": 0.03,
+            "w1_norm": 9.7843,
+            "w2_norm": 7.1991,
+            "loss_end": 0.37896,
+            "grad_norm_end": 0.18772
+          },
+          {
+            "wd": 0.1,
+            "w1_norm": 7.6018,
+            "w2_norm": 5.8085,
+            "loss_end": 0.40627,
+            "grad_norm_end": 0.27001
+          },
+          {
+            "wd": 0.3,
+            "w1_norm": 3.6863,
+            "w2_norm": 3.4354,
+            "loss_end": 0.52592,
+            "grad_norm_end": 0.4567
+          },
+          {
+            "wd": 1.0,
+            "w1_norm": 0.5059,
+            "w2_norm": 1.5679,
+            "loss_end": 1.5669,
+            "grad_norm_end": 2.83942
+          }
+        ],
+        "corr_wd_vs_w1_norm": -0.9182
+      },
+      "assertions": [
+        {
+          "name": "norm_decreases_with_wd",
+          "passed": true,
+          "detail": [
+            10.9004,
+            0.5059
+          ]
+        },
+        {
+          "name": "all_losses_finite",
+          "passed": true
+        },
+        {
+          "name": "w2_norm_also_shrinks",
+          "passed": true
+        }
+      ],
+      "boundary": "2 层 RMSNorm 小网络的 120 步全批量训练，只验证“归一化让 wd 改有效权重范数”机制；未测论文的 Hessian 谱/边沿稳定现象，不能声称复现 weight-norm criticality 全量结论。",
+      "anchor_id": "li2026weightnorm",
+      "chapter": "2.5",
+      "short": "WeightNorm",
+      "runtime_sec": 0.1859
+    },
+    "qin2026cdscaling": {
+      "title": "CD scaling: sensitivity to effective-data multiplier eta",
+      "kind": "analytic-sensitivity",
+      "data": "Chinchilla formula + assumed eta",
+      "metrics": {
+        "budget_flops": 1e+21,
+        "rows": [
+          {
+            "eta": 1.0,
+            "params": 1824217696.8955524,
+            "tokens": 91363364663.27426,
+            "tokens_per_param": 50.08358641556659,
+            "predicted_loss": 2.328882940154319
+          },
+          {
+            "eta": 0.75,
+            "params": 1601963877.4000716,
+            "tokens": 104038966806.8924,
+            "tokens_per_param": 64.94463968547393,
+            "predicted_loss": 2.357736986734738
+          },
+          {
+            "eta": 0.5,
+            "params": 1333913396.6359777,
+            "tokens": 124945642713.37749,
+            "tokens_per_param": 93.66848179835388,
+            "predicted_loss": 2.4006306938629
+          },
+          {
+            "eta": 0.25,
+            "params": 975390685.4170865,
+            "tokens": 170871702137.89606,
+            "tokens_per_param": 175.1828315490112,
+            "predicted_loss": 2.4804358550223413
+          }
+        ],
+        "n_star_ratio_eta025_vs_eta100": 0.5346898492855338,
+        "loss_penalty_eta025": 0.15155291486802236
+      },
+      "assertions": [
+        {
+          "name": "smaller_eta_shrinks_model",
+          "passed": true
+        },
+        {
+          "name": "smaller_eta_raises_tokens",
+          "passed": true
+        },
+        {
+          "name": "loss_penalty_positive",
+          "passed": true
+        },
+        {
+          "name": "monotone_params_in_eta",
+          "passed": true
+        }
+      ],
+      "boundary": "把“有效数据比例 eta”作为显式假设代入 Chinchilla 闭式分配；测的是分配公式对 eta 的敏感性，不是论文拟合出的 eta 函数，不能用这些数字反推论文的 CD 曲线或数据价值结论。",
+      "anchor_id": "qin2026cdscaling",
+      "chapter": "2.7",
+      "short": "CD scaling",
+      "runtime_sec": 0.0
+    },
+    "roberts2026tt2": {
+      "title": "Train-to-test scaling: optimal D/N shifts under inference cost",
+      "kind": "analytic-sensitivity",
+      "data": "Chinchilla + assumed test-time gain",
+      "metrics": {
+        "budget_flops": 1e+20,
+        "objective": "min L(N,D) * K^(-gamma), cost = 6ND + c*N*K",
+        "gamma": 0.2,
+        "c_infer": 300000000.0,
+        "baseline_K1": {
+          "loss": 2.599849872234386,
+          "params": 643761250.9183359,
+          "tokens": 25889515162.47894,
+          "tokens_per_param": 40.21601972089361
+        },
+        "with_test_time_K": {
+          "objective": 0.7740352634712786,
+          "loss": 2.695347338503942,
+          "params": 239438857.1158623,
+          "tokens": 44007192698.058266,
+          "K": 512,
+          "tokens_per_param": 183.79302853405946
+        },
+        "over_training_ratio": 4.570144678901991,
+        "params_ratio": 0.37193735530726474
+      },
+      "assertions": [
+        {
+          "name": "test_time_raises_tokens_per_param",
+          "passed": true,
+          "detail": 4.570144678901991
+        },
+        {
+          "name": "test_time_shrinks_params",
+          "passed": true,
+          "detail": [
+            239438857.1158623,
+            643761250.9183359
+          ]
+        },
+        {
+          "name": "all_finite",
+          "passed": true
+        }
+      ],
+      "boundary": "用 Chinchilla 损失 + 假设的 test-time 缩放函数 L*K^-gamma 和线性采样成本做网格优化；只证明该模型下存在向过训练移动的机制，不代表论文的 TTT 拟合系数或真实推理成本。",
+      "anchor_id": "roberts2026tt2",
+      "chapter": "2.7",
+      "short": "Train-to-test",
+      "runtime_sec": 0.0016
+    },
+    "lin2026needle": {
+      "title": "Needle semantic interference: decoy similarity vs target evidence",
+      "kind": "mechanistic-simulation",
+      "data": "synthetic vectors (explicit)",
+      "metrics": {
+        "rows": [
+          {
+            "decoy_similarity": 0.0,
+            "access_top1": 1,
+            "attention_target_mass": 0.5828,
+            "decoy_mass": 0.0209,
+            "answer_top1": 1,
+            "out_dist_to_target": 0.4506
+          },
+          {
+            "decoy_similarity": 0.5,
+            "access_top1": 1,
+            "attention_target_mass": 0.5348,
+            "decoy_mass": 0.1016,
+            "answer_top1": 1,
+            "out_dist_to_target": 0.5008
+          },
+          {
+            "decoy_similarity": 0.8,
+            "access_top1": 1,
+            "attention_target_mass": 0.4553,
+            "decoy_mass": 0.2352,
+            "answer_top1": 1,
+            "out_dist_to_target": 0.6078
+          },
+          {
+            "decoy_similarity": 0.95,
+            "access_top1": 1,
+            "attention_target_mass": 0.395,
+            "decoy_mass": 0.3364,
+            "answer_top1": 1,
+            "out_dist_to_target": 0.7016
+          },
+          {
+            "decoy_similarity": 0.99,
+            "access_top1": 1,
+            "attention_target_mass": 0.3769,
+            "decoy_mass": 0.3668,
+            "answer_top1": 1,
+            "out_dist_to_target": 0.7312
+          },
+          {
+            "decoy_similarity": 0.999,
+            "access_top1": 0,
+            "attention_target_mass": 0.3728,
+            "decoy_mass": 0.3738,
+            "answer_top1": 0,
+            "out_dist_to_target": 0.7381
+          }
+        ],
+        "target_index": 5,
+        "decoy_index": 8
+      },
+      "assertions": [
+        {
+          "name": "high_similarity_hurts_target_mass",
+          "passed": true
+        },
+        {
+          "name": "decoy_mass_increases",
+          "passed": true
+        },
+        {
+          "name": "answer_flips_at_high_similarity",
+          "passed": true
+        }
+      ],
+      "boundary": "手工 softmax 注意力探针，用高相似 decoy 模拟 EMB-S 的语义竞争；只演示“证据被干扰”的机制，未训练神经模型、未复现论文的 87.2% 等读数。",
+      "anchor_id": "lin2026needle",
+      "chapter": "2.8",
+      "short": "Needle interference",
+      "runtime_sec": 0.0006
+    },
+    "chen2026iclhallucination": {
+      "title": "ICL hallucination: representation-use gap under prior strength",
+      "kind": "mechanistic-simulation",
+      "data": "synthetic Gaussian protos (explicit)",
+      "metrics": {
+        "n": 200,
+        "probe_acc": 1.0,
+        "rows": [
+          {
+            "beta_prior": 0.0,
+            "output_acc": 1.0,
+            "mean_margin": 8.7443
+          },
+          {
+            "beta_prior": 2.0,
+            "output_acc": 0.985,
+            "mean_margin": 8.7443
+          },
+          {
+            "beta_prior": 4.0,
+            "output_acc": 0.75,
+            "mean_margin": 8.7443
+          },
+          {
+            "beta_prior": 6.0,
+            "output_acc": 0.52,
+            "mean_margin": 8.7443
+          },
+          {
+            "beta_prior": 8.0,
+            "output_acc": 0.52,
+            "mean_margin": 8.7443
+          }
+        ],
+        "gap_at_beta4": 0.48
+      },
+      "assertions": [
+        {
+          "name": "representation_decodable",
+          "passed": true,
+          "detail": 1.0
+        },
+        {
+          "name": "output_drops_with_prior",
+          "passed": true,
+          "detail": [
+            1.0,
+            0.52
+          ]
+        },
+        {
+          "name": "gap_positive",
+          "passed": true
+        }
+      ],
+      "boundary": "固定随机 hidden 的 softmax 探针，只演示“表示可解码 != 生成会使用”的分离；不是 Transformer 内部机制定位，不能声称复现论文的 attention/FFN 干预结果。",
+      "anchor_id": "chen2026iclhallucination",
+      "chapter": "2.8",
+      "short": "ICL hallucination",
+      "runtime_sec": 0.0007
+    },
+    "wang2026mlafication": {
+      "title": "MLA conversion robustness with row-normalized Q/K",
+      "kind": "empirical-mechanism",
+      "data": "random MHA (explicit)",
+      "metrics": {
+        "rank": 64,
+        "base_svd_conversion": {
+          "cosine": 0.86936,
+          "rel_l2": 0.49436,
+          "max_abs": 1.28707
+        },
+        "row_normed_qk_conversion": {
+          "cosine": 0.85319,
+          "rel_l2": 0.5216,
+          "max_abs": 1.31079
+        }
+      },
+      "assertions": [
+        {
+          "name": "base_outputs_finite",
+          "passed": true
+        },
+        {
+          "name": "base_cosine_high",
+          "passed": true,
+          "detail": 0.86936
+        },
+        {
+          "name": "normed_conversion_finite",
+          "passed": true
+        }
+      ],
+      "boundary": "用随机 MHA 的权重行归一化近似 QKNorm 对转换的影响，只检查 SVD 转换的数值稳健性；未实现 Partial-RoPE/decoupled key，未测量论文的精度恢复幅度。",
+      "anchor_id": "wang2026mlafication",
+      "chapter": "3.2",
+      "short": "MLAfication",
+      "runtime_sec": 0.0363
+    },
+    "lin2026hybridrecast": {
+      "title": "Hybrid GQA/Mamba2 cache accounting vs context length",
+      "kind": "analytic-sensitivity",
+      "data": "explicit config ledger",
+      "metrics": {
+        "assumptions": {
+          "d_model": 4096,
+          "layers": 36,
+          "gqa_layers": 19,
+          "mamba_layers": 17,
+          "n_kv_heads": 8,
+          "d_head": 128,
+          "bytes_per_element": 2,
+          "mamba_state_bytes_per_layer": 1048576
+        },
+        "rows": [
+          {
+            "seq_len": 1024,
+            "full_gqa_bytes": 150994944,
+            "hybrid_bytes": 97517568,
+            "reduction_pct": 35.42
+          },
+          {
+            "seq_len": 2048,
+            "full_gqa_bytes": 301989888,
+            "hybrid_bytes": 177209344,
+            "reduction_pct": 41.32
+          },
+          {
+            "seq_len": 4096,
+            "full_gqa_bytes": 603979776,
+            "hybrid_bytes": 336592896,
+            "reduction_pct": 44.27
+          },
+          {
+            "seq_len": 8192,
+            "full_gqa_bytes": 1207959552,
+            "hybrid_bytes": 655360000,
+            "reduction_pct": 45.75
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "name": "reduction_grows_with_context",
+          "passed": true
+        },
+        {
+          "name": "reduction_material_at_8192",
+          "passed": true,
+          "detail": 45.75
+        },
+        {
+          "name": "positive_cache",
+          "passed": true
+        }
+      ],
+      "boundary": "按显式假设的层数/头数/状态字节做缓存账本推演；不是论文的 Qwen3-8B 配置，不能声称复现 35.0%/45.7% 的论文读数（本假设下读数不同）。",
+      "anchor_id": "lin2026hybridrecast",
+      "chapter": "3.2",
+      "short": "Hybrid recast",
+      "runtime_sec": 0.0
+    },
+    "zou2026kvbuffer": {
+      "title": "Chunked linear attention: state+buffer equivalence and footprint",
+      "kind": "exact-identity",
+      "data": "random q/k/v (explicit)",
+      "metrics": {
+        "seq_len": 128,
+        "d": 16,
+        "chunk": 32,
+        "max_abs_diff": 2.2737367544323206e-13,
+        "buffer_elements": 1792,
+        "full_kv_elements": 4096,
+        "buffer_ratio": 0.4375
+      },
+      "assertions": [
+        {
+          "name": "chunked_equals_full",
+          "passed": true,
+          "detail": 2.2737367544323206e-13
+        },
+        {
+          "name": "buffer_smaller_than_full_kv",
+          "passed": true,
+          "detail": [
+            1792,
+            4096
+          ]
+        }
+      ],
+      "boundary": "16 维、128 token 的手工线性注意力数值等价检查；只验证 block-state 算法的代数等价与缓冲账本，未训练语言模型，不声称复现 KVBuf 的墙钟或吞吐收益。",
+      "anchor_id": "zou2026kvbuffer",
+      "chapter": "3.3",
+      "short": "KVBuf",
+      "runtime_sec": 0.0058
+    },
+    "dong2026sffs": {
+      "title": "Sparse attention threshold + 8-bit softmax proxy trade-off",
+      "kind": "mechanistic-simulation",
+      "data": "random q/k/v (explicit)",
+      "metrics": {
+        "shape": [
+          1,
+          4,
+          64,
+          16
+        ],
+        "rows": [
+          {
+            "tau": 0.0,
+            "kept_frac": 0.5078,
+            "skipped_frac": 0.4922,
+            "top1_agree": 1.0,
+            "max_abs_err": 0.0117,
+            "mean_rel_err": 0.0033
+          },
+          {
+            "tau": 1.0,
+            "kept_frac": 0.0768,
+            "skipped_frac": 0.9232,
+            "top1_agree": 1.0,
+            "max_abs_err": 2.44642,
+            "mean_rel_err": 1.05962
+          },
+          {
+            "tau": 2.0,
+            "kept_frac": 0.2345,
+            "skipped_frac": 0.7655,
+            "top1_agree": 1.0,
+            "max_abs_err": 0.82164,
+            "mean_rel_err": 0.30857
+          },
+          {
+            "tau": 3.0,
+            "kept_frac": 0.3933,
+            "skipped_frac": 0.6067,
+            "top1_agree": 1.0,
+            "max_abs_err": 0.4803,
+            "mean_rel_err": 0.08738
+          },
+          {
+            "tau": 4.0,
+            "kept_frac": 0.4734,
+            "skipped_frac": 0.5266,
+            "top1_agree": 1.0,
+            "max_abs_err": 0.19979,
+            "mean_rel_err": 0.02767
+          },
+          {
+            "tau": 6.0,
+            "kept_frac": 0.5063,
+            "skipped_frac": 0.4937,
+            "top1_agree": 1.0,
+            "max_abs_err": 0.00879,
+            "mean_rel_err": 0.00337
+          }
+        ],
+        "quantization": "8-bit fixed-point exp proxy"
+      },
+      "assertions": [
+        {
+          "name": "tau0_top1_agree",
+          "passed": true,
+          "detail": 1.0
+        },
+        {
+          "name": "tau0_keeps_all_legal",
+          "passed": true,
+          "detail": 0.5078
+        },
+        {
+          "name": "sparsity_varies_with_tau",
+          "passed": true
+        },
+        {
+          "name": "all_errors_finite",
+          "passed": true
+        }
+      ],
+      "boundary": "随机注意力分数的稀疏阈值 + 8-bit 量化代理；只测稀疏/量化误差权衡，不含 FP8 硬件、训练稳定性和实际 kernel 速度，不能声称复现 SFFS 的端到端加速或精度。",
+      "anchor_id": "dong2026sffs",
+      "chapter": "3.3",
+      "short": "SFFS",
+      "runtime_sec": 0.0032
+    },
+    "lv2026rooflinecomm": {
+      "title": "Communication roofline: max(compute, memory, comm) by TP and link BW",
+      "kind": "analytic-sensitivity",
+      "data": "3.6 frozen peaks + assumed link BW",
+      "metrics": {
+        "assumptions": {
+          "params": 137800000.0,
+          "layers": 24,
+          "d_model": 2048,
+          "peak_tflops": 0.12671996173817102,
+          "mem_bw_gbs": 24.40960488697651,
+          "tokens": 128,
+          "compute_flops_per_token": "2*P/tp (decode proxy)"
+        },
+        "rows": [
+          {
+            "tp": 1,
+            "link_bw_gbs": 0.1,
+            "compute_sec": 0.27838392243906274,
+            "memory_sec": 0.022581274975658743,
+            "comm_sec": 0.0,
+            "bound_sec": 0.27838392243906274,
+            "bottleneck": "compute",
+            "comm_over_compute": 0.0
+          },
+          {
+            "tp": 1,
+            "link_bw_gbs": 1.0,
+            "compute_sec": 0.27838392243906274,
+            "memory_sec": 0.022581274975658743,
+            "comm_sec": 0.0,
+            "bound_sec": 0.27838392243906274,
+            "bottleneck": "compute",
+            "comm_over_compute": 0.0
+          },
+          {
+            "tp": 1,
+            "link_bw_gbs": 10.0,
+            "compute_sec": 0.27838392243906274,
+            "memory_sec": 0.022581274975658743,
+            "comm_sec": 0.0,
+            "bound_sec": 0.27838392243906274,
+            "bottleneck": "compute",
+            "comm_over_compute": 0.0
+          },
+          {
+            "tp": 2,
+            "link_bw_gbs": 0.1,
+            "compute_sec": 0.13919196121953137,
+            "memory_sec": 0.011290637487829372,
+            "comm_sec": 0.12582912,
+            "bound_sec": 0.13919196121953137,
+            "bottleneck": "compute",
+            "comm_over_compute": 0.904
+          },
+          {
+            "tp": 2,
+            "link_bw_gbs": 1.0,
+            "compute_sec": 0.13919196121953137,
+            "memory_sec": 0.011290637487829372,
+            "comm_sec": 0.012582912,
+            "bound_sec": 0.13919196121953137,
+            "bottleneck": "compute",
+            "comm_over_compute": 0.0904
+          },
+          {
+            "tp": 2,
+            "link_bw_gbs": 10.0,
+            "compute_sec": 0.13919196121953137,
+            "memory_sec": 0.011290637487829372,
+            "comm_sec": 0.0012582912,
+            "bound_sec": 0.13919196121953137,
+            "bottleneck": "compute",
+            "comm_over_compute": 0.009
+          },
+          {
+            "tp": 4,
+            "link_bw_gbs": 0.1,
+            "compute_sec": 0.06959598060976568,
+            "memory_sec": 0.005645318743914686,
+            "comm_sec": 0.18874368,
+            "bound_sec": 0.18874368,
+            "bottleneck": "comm",
+            "comm_over_compute": 2.712
+          },
+          {
+            "tp": 4,
+            "link_bw_gbs": 1.0,
+            "compute_sec": 0.06959598060976568,
+            "memory_sec": 0.005645318743914686,
+            "comm_sec": 0.018874368,
+            "bound_sec": 0.06959598060976568,
+            "bottleneck": "compute",
+            "comm_over_compute": 0.2712
+          },
+          {
+            "tp": 4,
+            "link_bw_gbs": 10.0,
+            "compute_sec": 0.06959598060976568,
+            "memory_sec": 0.005645318743914686,
+            "comm_sec": 0.0018874368,
+            "bound_sec": 0.06959598060976568,
+            "bottleneck": "compute",
+            "comm_over_compute": 0.0271
+          },
+          {
+            "tp": 8,
+            "link_bw_gbs": 0.1,
+            "compute_sec": 0.03479799030488284,
+            "memory_sec": 0.002822659371957343,
+            "comm_sec": 0.22020096,
+            "bound_sec": 0.22020096,
+            "bottleneck": "comm",
+            "comm_over_compute": 6.328
+          },
+          {
+            "tp": 8,
+            "link_bw_gbs": 1.0,
+            "compute_sec": 0.03479799030488284,
+            "memory_sec": 0.002822659371957343,
+            "comm_sec": 0.022020096,
+            "bound_sec": 0.03479799030488284,
+            "bottleneck": "compute",
+            "comm_over_compute": 0.6328
+          },
+          {
+            "tp": 8,
+            "link_bw_gbs": 10.0,
+            "compute_sec": 0.03479799030488284,
+            "memory_sec": 0.002822659371957343,
+            "comm_sec": 0.0022020096,
+            "bound_sec": 0.03479799030488284,
+            "bottleneck": "compute",
+            "comm_over_compute": 0.0633
+          },
+          {
+            "tp": 16,
+            "link_bw_gbs": 0.1,
+            "compute_sec": 0.01739899515244142,
+            "memory_sec": 0.0014113296859786714,
+            "comm_sec": 0.2359296,
+            "bound_sec": 0.2359296,
+            "bottleneck": "comm",
+            "comm_over_compute": 13.56
+          },
+          {
+            "tp": 16,
+            "link_bw_gbs": 1.0,
+            "compute_sec": 0.01739899515244142,
+            "memory_sec": 0.0014113296859786714,
+            "comm_sec": 0.02359296,
+            "bound_sec": 0.02359296,
+            "bottleneck": "comm",
+            "comm_over_compute": 1.356
+          },
+          {
+            "tp": 16,
+            "link_bw_gbs": 10.0,
+            "compute_sec": 0.01739899515244142,
+            "memory_sec": 0.0014113296859786714,
+            "comm_sec": 0.002359296,
+            "bound_sec": 0.01739899515244142,
+            "bottleneck": "compute",
+            "comm_over_compute": 0.1356
+          }
+        ],
+        "comm_bound_count": 4
+      },
+      "assertions": [
+        {
+          "name": "bound_is_max",
+          "passed": true
+        },
+        {
+          "name": "has_comm_bound_case",
+          "passed": true,
+          "detail": 4
+        },
+        {
+          "name": "has_compute_bound_case",
+          "passed": true
+        }
+      ],
+      "boundary": "解析 roofline 模型，使用 3.6 已冻结的 peak/mem_bw 读数与显式链路带宽假设；按 B39 口径这不是 GPU/通信实测，不计入硬件证据，也不能声称复现论文的 5.1-10.4x 拟合。",
+      "anchor_id": "lv2026rooflinecomm",
+      "chapter": "3.6",
+      "short": "Comm roofline",
+      "runtime_sec": 0.0
+    },
+    "singhania2026parallelism": {
+      "title": "Parallelism strategy enumeration: feasibility and latency model",
+      "kind": "analytic-sensitivity",
+      "data": "explicit 7B/8-GPU assumptions",
+      "metrics": {
+        "assumptions": {
+          "params": 7000000000.0,
+          "gpus": 8,
+          "batch": 1,
+          "seq": 512,
+          "capacity_gb": 80.0,
+          "memory_bytes_per_param": 16
+        },
+        "n_configs": 10,
+        "n_feasible": 9,
+        "rows": [
+          {
+            "tp": 1,
+            "pp": 1,
+            "dp": 8,
+            "weights_gb": 112.0,
+            "kv_gb": 0.537,
+            "act_gb": 1.074,
+            "total_gb": 113.61,
+            "feasible": false,
+            "compute_sec": 21.2121,
+            "comm_factor": 1.0,
+            "est_latency_sec": 21.2121
+          },
+          {
+            "tp": 1,
+            "pp": 2,
+            "dp": 4,
+            "weights_gb": 56.0,
+            "kv_gb": 0.268,
+            "act_gb": 0.537,
+            "total_gb": 56.81,
+            "feasible": true,
+            "compute_sec": 21.2121,
+            "comm_factor": 1.08,
+            "est_latency_sec": 22.9091
+          },
+          {
+            "tp": 1,
+            "pp": 4,
+            "dp": 2,
+            "weights_gb": 28.0,
+            "kv_gb": 0.134,
+            "act_gb": 0.268,
+            "total_gb": 28.4,
+            "feasible": true,
+            "compute_sec": 21.2121,
+            "comm_factor": 1.24,
+            "est_latency_sec": 26.303
+          },
+          {
+            "tp": 1,
+            "pp": 8,
+            "dp": 1,
+            "weights_gb": 14.0,
+            "kv_gb": 0.067,
+            "act_gb": 0.134,
+            "total_gb": 14.2,
+            "feasible": true,
+            "compute_sec": 21.2121,
+            "comm_factor": 1.56,
+            "est_latency_sec": 33.0909
+          },
+          {
+            "tp": 2,
+            "pp": 1,
+            "dp": 4,
+            "weights_gb": 56.0,
+            "kv_gb": 0.268,
+            "act_gb": 1.074,
+            "total_gb": 57.34,
+            "feasible": true,
+            "compute_sec": 21.2121,
+            "comm_factor": 1.02,
+            "est_latency_sec": 21.6364
+          },
+          {
+            "tp": 2,
+            "pp": 2,
+            "dp": 2,
+            "weights_gb": 28.0,
+            "kv_gb": 0.134,
+            "act_gb": 0.537,
+            "total_gb": 28.67,
+            "feasible": true,
+            "compute_sec": 21.2121,
+            "comm_factor": 1.1,
+            "est_latency_sec": 23.3333
+          },
+          {
+            "tp": 2,
+            "pp": 4,
+            "dp": 1,
+            "weights_gb": 14.0,
+            "kv_gb": 0.067,
+            "act_gb": 0.268,
+            "total_gb": 14.34,
+            "feasible": true,
+            "compute_sec": 21.2121,
+            "comm_factor": 1.26,
+            "est_latency_sec": 26.7273
+          },
+          {
+            "tp": 4,
+            "pp": 1,
+            "dp": 2,
+            "weights_gb": 28.0,
+            "kv_gb": 0.134,
+            "act_gb": 1.074,
+            "total_gb": 29.21,
+            "feasible": true,
+            "compute_sec": 21.2121,
+            "comm_factor": 1.06,
+            "est_latency_sec": 22.4849
+          },
+          {
+            "tp": 4,
+            "pp": 2,
+            "dp": 1,
+            "weights_gb": 14.0,
+            "kv_gb": 0.067,
+            "act_gb": 0.537,
+            "total_gb": 14.6,
+            "feasible": true,
+            "compute_sec": 21.2121,
+            "comm_factor": 1.14,
+            "est_latency_sec": 24.1818
+          },
+          {
+            "tp": 8,
+            "pp": 1,
+            "dp": 1,
+            "weights_gb": 14.0,
+            "kv_gb": 0.067,
+            "act_gb": 1.074,
+            "total_gb": 15.14,
+            "feasible": true,
+            "compute_sec": 21.2121,
+            "comm_factor": 1.14,
+            "est_latency_sec": 24.1818
+          }
+        ],
+        "best": {
+          "tp": 2,
+          "pp": 1,
+          "dp": 4,
+          "weights_gb": 56.0,
+          "kv_gb": 0.268,
+          "act_gb": 1.074,
+          "total_gb": 57.34,
+          "feasible": true,
+          "compute_sec": 21.2121,
+          "comm_factor": 1.02,
+          "est_latency_sec": 21.6364
+        }
+      },
+      "assertions": [
+        {
+          "name": "enumerated_configs",
+          "passed": true,
+          "detail": 10
+        },
+        {
+          "name": "some_feasible",
+          "passed": true,
+          "detail": 9
+        },
+        {
+          "name": "best_exists",
+          "passed": true
+        }
+      ],
+      "boundary": "纯解析显存/延迟枚举，参数与容量是显式假设；不含真实并行通信、流水线调度或硬件实测，不能声称复现论文的 13.2% 吞吐提升或具体最优并行配置。",
+      "anchor_id": "singhania2026parallelism",
+      "chapter": "3.6",
+      "short": "Parallelism",
+      "runtime_sec": 0.0
+    }
+  },
+  "assertions_total": 42,
+  "assertions_passed": 42,
+  "part_runtime_sec": {
+    "vonarx2026memfim": 0.1239,
+    "teoh2026mtp": 0.0316,
+    "naganuma2026schedules": 0.0026,
+    "li2026weightnorm": 0.1859,
+    "qin2026cdscaling": 0.0,
+    "roberts2026tt2": 0.0016,
+    "lin2026needle": 0.0006,
+    "chen2026iclhallucination": 0.0008,
+    "wang2026mlafication": 0.0363,
+    "lin2026hybridrecast": 0.0,
+    "zou2026kvbuffer": 0.0058,
+    "dong2026sffs": 0.0032,
+    "lv2026rooflinecomm": 0.0,
+    "singhania2026parallelism": 0.0
+  },
+  "runtime_sec": 0.3924,
+  "boundary_note": "14 个前沿锚点各做一个 CPU 最小探针，只验证机制切面，不替代论文全量实验；3.6 两个探针是解析模型，按 B39 口径不算 GPU/通信实测。"
+}

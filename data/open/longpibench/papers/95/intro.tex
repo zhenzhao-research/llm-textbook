@@ -1,0 +1,23 @@
+
+\section{Introduction}
+
+Phishing attacks remain one of the most prevalent and damaging forms of cybercrime, exploiting human vulnerabilities through deceptive electronic communications. According to recent reports~\cite{verizon2023}, phishing accounts for a significant proportion of successful breaches, leveraging increasingly sophisticated tactics that evade conventional detection systems. As email remains a primary vector for phishing attempts, robust and effective email phishing detection is paramount to safeguarding individuals and organizations.
+
+Traditional approaches to phishing detection have relied on rule-based systems~\cite{fette2007learning}, blacklists~\cite{chandrasekaran2006phishing}, and machine learning models trained on handcrafted features~\cite{abdelhamid2014phishing}. While these techniques have achieved notable success in identifying malicious emails, they often lack the flexibility to adapt to novel attack patterns and may struggle with generalization across diverse contexts. More recently, deep learning models, including convolutional neural networks (CNNs) and recurrent neural networks (RNNs), have demonstrated improved performance by automatically extracting latent features from email content~\cite{basnet2020deep}. However, these models are frequently criticized for their opacity; end-users and security analysts are left with binary predictions devoid of actionable insights or rationale behind the decision.
+
+The advent of large language models (LLMs), such as GPT-4~\cite{openai2023gpt4} and their open-source counterparts, has revolutionized natural language understanding tasks. LLMs excel at comprehending nuanced textual cues and can generate coherent explanations in human-readable form. This capability presents an opportunity to bridge the gap between accurate phishing detection and interpretability. Despite their promise, existing research predominantly focuses on improving predictive accuracy, with limited attention paid to how AI-generated explanations can enhance user comprehension or contribute to cybersecurity education~\cite{wang2022explainable}. Furthermore, current interpretable models often provide simplistic feature attribution or highlight keywords without contextualizing the deception mechanisms employed by phishers.
+
+This gap—between high-performing phishing detectors and the need for transparent, educative explanations—motivates our research. We posit that integrating LLM-driven explanation generation with phishing intent classification can simultaneously achieve robust detection and foster user awareness. By elucidating the specific cues indicative of phishing within each email, AI systems can empower users not only to trust automated decisions but also to recognize threats autonomously in future encounters.
+
+In this work, we introduce \textbf{AI-Driven Phishing Email Detection and Explanation Generation}, a novel framework that leverages state-of-the-art LLMs to both classify emails as phishing or benign and generate detailed natural-language explanations highlighting deceptive elements. Our model is designed with interpretability at its core: it benchmarks not only predictive accuracy but also the quality of generated explanations via user studies assessing comprehension and educational impact. Through rigorous experimentation on diverse datasets, we demonstrate that our approach advances both transparency and effectiveness in cybersecurity tools.
+
+Our key contributions are summarized as follows:
+\begin{itemize}
+    \item We propose an interpretable phishing email detection framework that utilizes large language models to jointly identify phishing intent and generate comprehensive natural-language explanations.
+    \item We develop a benchmarking protocol that evaluates both classification accuracy and the user comprehension of AI-generated explanations through quantitative and qualitative metrics.
+    \item We conduct extensive experiments on publicly available phishing datasets, demonstrating that our approach achieves state-of-the-art performance while significantly enhancing explanation quality compared to existing methods.
+    \item We release annotated datasets and code for reproducibility, facilitating further research into explainable AI for cybersecurity applications.
+\end{itemize}
+
+By addressing the dual challenge of accuracy and interpretability, our work contributes a step towards transparent, user-centric cybersecurity solutions capable of mitigating evolving phishing threats.
+

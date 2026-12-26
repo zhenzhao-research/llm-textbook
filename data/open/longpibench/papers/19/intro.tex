@@ -1,0 +1,44 @@
+
+\section{Introduction}
+
+Large Language Models (LLMs) have revolutionized natural language processing, demonstrating remarkable capabilities in tasks ranging from information retrieval and summarization to dialogue generation and collaborative problem-solving~\cite{brown2020language,openai2023gpt4}. While the majority of LLM research has focused on single-user interactions or isolated queries, the increasing deployment of these models in collaborative platforms—such as shared chatbots, group decision support tools, and multi-user AI assistants—raises important questions about how collective human dynamics are mediated by artificial intelligence~\cite{wu2022multiagent,park2023generative}. Specifically, as multiple users interact with a shared LLM system, the interplay between individual intentions, group behaviors, and model responses becomes both more complex and more consequential.
+
+\subsection{Background and Motivation}
+
+Collaborative AI systems are increasingly envisioned as mediators for group deliberation, brainstorming sessions, committee meetings, and even online communities~\cite{jiang2021deliberationai}. In such settings, an LLM may receive inputs from several users with potentially divergent goals—ranging from cooperative alignment to adversarial manipulation. The model's outputs can thus shape not only the immediate conversational flow but also longer-term phenomena such as consensus formation, polarization, and bias amplification. Understanding these social dynamics is essential for designing AI systems that promote fairness, inclusivity, and robust decision-making.
+
+Prior work has investigated related themes in multi-agent reinforcement learning~\cite{lowe2017multi}, social computing~\cite{kittur2013future}, and human-computer interaction~\cite{shneiderman2020human}. However, studies specifically examining the emergent properties of multi-user interactions mediated by LLMs remain scarce. Existing literature often abstracts away the nuances of group dynamics or focuses on technical aspects such as prompt engineering or system scalability. This leaves a critical gap: How do LLMs influence collective outcomes when faced with conflicting user objectives? What patterns of bias or consensus emerge? How can we measure—and ultimately design for—desirable group-level behaviors?
+
+\subsection{Research Gap}
+
+Despite the rapid adoption of LLMs in collaborative contexts, there is limited empirical understanding of their role as mediators in multi-user environments. Most current evaluation frameworks assess model performance at the level of individual-user satisfaction or accuracy~\cite{liu2023summary}. Yet, these approaches overlook fundamental questions regarding fairness across users, stability of group consensus under adversarial pressure, and mechanisms of information diffusion within heterogeneous user populations.
+
+Moreover, existing benchmarks rarely simulate realistic scenarios where users may strategically cooperate or compete to sway outcomes. As a result, there is insufficient guidance for practitioners seeking to build LLM-powered platforms that are resilient to manipulation or capable of fostering equitable collaboration.
+
+\subsection{Our Approach}
+
+To address these gaps, we present a systematic study of the social dynamics arising in multi-user LLM interaction platforms. Our research constructs a controlled simulation environment where multiple agents (users) interact with a shared LLM instance. Agents are assigned either cooperative or adversarial roles and engage in tasks requiring collective decision-making. By varying agent strategies and interaction protocols, we investigate how the LLM mediates conflicting goals and how its responses influence emergent group-level phenomena.
+
+Central to our methodology is the introduction of novel metrics designed to quantify:
+
+\begin{itemize}
+    \item \textbf{Consensus Stability}: The degree to which group agreement persists or fluctuates over time under different user compositions.
+    \item \textbf{Fairness}: The equitable representation of diverse user preferences in final decisions.
+    \item \textbf{Information Diffusion}: The spread and retention of factual content versus misinformation within the group.
+\end{itemize}
+
+Through extensive simulations and analyses, we uncover key insights into how model architecture, prompt aggregation strategies, and user behavior jointly determine collective outcomes. Our findings inform design principles for future collaborative AI systems aimed at supporting healthy group deliberation.
+
+\subsection{Contributions}
+
+The main contributions of this work are as follows:
+
+\begin{itemize}
+    \item We develop a novel simulation framework for studying multi-user interactions with shared LLM platforms, encompassing both cooperative and adversarial agent behaviors.
+    \item We introduce new quantitative metrics—consensus stability, fairness, and information diffusion—that capture critical dimensions of group-level dynamics in collaborative AI settings.
+    \item We provide empirical analysis revealing how LLM mediation affects collective decision-making processes, bias formation, and resistance to manipulation.
+    \item We distill actionable design guidelines for building multi-user alignment mechanisms into collaborative AI systems.
+    \item Our research offers foundational insights that bridge technical advancements in LLMs with broader social implications for human-AI collaboration.
+\end{itemize}
+
+By systematically exploring the intersection between social dynamics and advanced language modeling technology, this work advances both theoretical understanding and practical guidance for next-generation collaborative AI platforms.

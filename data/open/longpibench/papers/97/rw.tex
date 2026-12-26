@@ -1,0 +1,32 @@
+
+\section{Related Work}
+
+The task of detecting and explaining security misconfigurations in cloud infrastructure intersects multiple research domains, including automated configuration analysis, explainable AI for cybersecurity, large language models (LLMs) for code and configuration understanding, and benchmark dataset creation for infrastructure security. This section reviews key contributions in each area and discusses how our work advances the state of the art.
+
+\subsection{Automated Detection of Cloud Misconfigurations}
+
+Automated detection of misconfigurations in cloud environments has received considerable attention due to the increasing complexity and scale of cloud deployments. Early approaches focused on rule-based systems that encoded best practices for specific platforms such as AWS or Azure \cite{aws_config_rules, azure_security_center}. Tools like ScoutSuite \cite{scoutsuite} and CloudSploit \cite{cloudsploit} systematically analyze cloud configuration files to flag known insecure settings. More recent work leverages static and dynamic analysis techniques to uncover subtle vulnerabilities in Infrastructure-as-Code (IaC) scripts, such as Terraform or CloudFormation templates \cite{tfsec, cfn_nag}. These methods often rely on handcrafted rules or pattern matching, which can limit their adaptability to new threats or configurations.
+
+Several studies have explored machine learning approaches for identifying misconfigurations. For example, Sharma et al. \cite{sharma2020secbert} proposed SecBERT, a BERT-based model trained to classify security-relevant lines in IaC scripts. However, these approaches typically focus on detection accuracy rather than providing detailed explanations or remediation guidance. Our work extends this line by incorporating LLM-driven analysis that not only detects but also explains and suggests fixes for discovered issues.
+
+\subsection{Explainable AI for Security Automation}
+
+The adoption of AI-driven tools in cybersecurity raises important concerns about transparency and trustworthiness. Explainable AI (XAI) has emerged as a critical research area, with works such as Doshi-Velez and Kim \cite{doshi2017towards} outlining desiderata for interpretability in high-stakes domains. In cloud security automation, several systems provide textual rationales for flagged issues, often based on pre-written templates or heuristic mappings \cite{security_monkey, cloud_guardian}. While these explanations improve usability, they lack the adaptability and contextual depth achievable through generative models.
+
+Recent advances leverage neural architectures to generate natural language explanations for security findings. For instance, Wu et al. \cite{wu2022explainable} developed an explainable vulnerability scanner that produces human-readable reports by combining rule-based triggers with text generation modules. However, few existing works target infrastructure misconfiguration specifically or integrate remediation steps tailored to the context of detected issues. Our approach builds upon XAI principles by utilizing LLMs to synthesize nuanced explanations and actionable recommendations directly from configuration and log data.
+
+\subsection{Large Language Models for Code and Configuration Understanding}
+
+Large language models have demonstrated remarkable capabilities in program synthesis, code review, and automated documentation generation \cite{chen2021codex}. Recent efforts extend these abilities to configuration files used in DevOps and cloud environments. Finer et al. \cite{finer2023llm_iac} showed that LLMs can interpret IaC scripts and answer questions about their semantics. Other works investigate LLMs' proficiency in detecting anti-patterns or insecure constructs within configuration artifacts \cite{parvez2023llmsec}.
+
+Despite these advances, challenges remain regarding reliability, hallucination risk, and domain adaptation when applying LLMs to infrastructure security tasks. Most prior studies evaluate LLMs using synthetic benchmarks or narrow subsets of real-world configurations. Our research addresses these gaps by constructing a comprehensive annotated dataset of genuine misconfigurations and proposing a benchmark tailored for explainable cloud security automation.
+
+\subsection{Datasets and Benchmarks for Infrastructure Security}
+
+Robust evaluation of automated security tools depends on high-quality datasets that reflect realistic scenarios. Publicly available resources include the OWASP Cloud-Native Application Security Top 10 \cite{owasp_cloud_native}, curated lists of vulnerable configurations \cite{iac_sec_dataset}, and synthetic testbeds such as CloudGoat \cite{cloudgoat}. While valuable, these datasets often lack fine-grained annotations necessary for training explainable models or benchmarking explanation quality.
+
+Several works propose frameworks for evaluating the performance of AI systems in cybersecurity tasks \cite{cyber_benchmark_2022}, but there is limited support for infrastructure-specific misconfiguration detection coupled with explanation assessment. Our contribution fills this gap by releasing a novel dataset annotated with both misconfiguration types and human-readable rationales, enabling rigorous benchmarking of end-to-end explainable security automation systems.
+
+\smallskip
+
+In summary, prior work has advanced automated detection of cloud misconfigurations, explainable AI methods for security applications, LLM-powered code analysis, and dataset development for security benchmarks. However, integration of these strands—particularly with respect to explainability and remediation in real-world infrastructure—remains underexplored. Our project aims to bridge these areas through an AI assistant capable of detecting, explaining, and recommending fixes for security weaknesses in cloud configurations.

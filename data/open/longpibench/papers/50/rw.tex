@@ -1,0 +1,31 @@
+
+\section{Related Work}
+
+In this section, we review relevant literature spanning four major domains: (1) Bayesian hypothesis testing and automation, (2) Large Language Models (LLMs) in scientific workflows, (3) Human bias and explainability in statistical analysis, and (4) Benchmarks for automated hypothesis testing. Each subsection highlights the contributions and limitations of prior work as they relate to our proposed AI-augmented framework.
+
+\subsection{Bayesian Hypothesis Testing and Automation}
+
+Bayesian methods have long been advocated for their flexibility in statistical inference and ability to incorporate prior information \citep{gelman2013bayesian}. The process of selecting priors and designing tests, however, remains challenging, particularly for non-expert users. Recent works have explored the automation of Bayesian analysis pipelines \citep{carpenter2017stan, van2021automated}, with systems that facilitate model specification and inference. Automated approaches such as AutoStat \citep{wang2020autostat} attempt to reduce manual intervention in experimental setup, but often rely on pre-defined templates or heuristics that may not generalize across domains.
+
+The use of simulation-based inference (SBI) has further broadened the scope of Bayesian experimentation \citep{cranmer2020frontier}, enabling flexible test design even in complex models. Nevertheless, SBI frameworks typically require expert input for model selection, prior elicitation, and interpretation of results. Our work advances this line by integrating LLMs to guide these critical steps, seeking to democratize Bayesian hypothesis testing through intelligent automation.
+
+\subsection{Large Language Models in Scientific Reasoning and Experimentation}
+
+The emergence of LLMs has sparked considerable interest in their potential to support scientific reasoning tasks \citep{bran2023chemcrow}. LLMs have demonstrated capabilities in generating hypotheses, summarizing literature, and suggesting experimental designs \citep{singhal2022large, white2023chatgpt}. Recent studies have explored their utility in automating components of the research workflow, including data analysis \citep{gilardi2023chatgpt} and experimental documentation \citep{thorp2023chatgpt}.
+
+Despite these advances, the integration of LLMs into statistical modeling is still nascent. Works such as StatGPT \citep{yang2023statgpt} show promise in leveraging language models for assisting with statistical analyses; however, these systems often lack rigorous evaluation regarding bias reduction and scientific reasoning. Our framework distinguishes itself by systematically studying how LLM guidance can impact prior selection, test design, and interpretability within a Bayesian context.
+
+\subsection{Human Bias and Explainability in Statistical Analysis}
+
+Human bias in experimental design and statistical interpretation has been widely documented \citep{ioannidis2005most}. Choices made during prior selection or hypothesis formulation can inadvertently influence outcomes and compromise objectivity. Efforts to mitigate bias include standardized reporting protocols \citep{simmons2011false} and automated decision-support tools \citep{holzinger2017we}.
+
+Explainability has emerged as a crucial requirement for trustworthy AI systems in scientific applications \citep{doshi2017towards}. Existing explainable AI (XAI) techniques primarily focus on model transparency rather than elucidating the reasoning behind statistical decisions. Recent work explores interpretable approaches for Bayesian inference \citep{kuleshov2015bayesian}, yet few address the end-to-end explainability of automated hypothesis testing pipelines. Our contribution introduces an explainability layer powered by LLMs that provides rationale at each stage—prior selection, test design, result interpretation—aiming to foster greater trust and accountability in automated scientific reasoning.
+
+\subsection{Benchmarks for Automated Hypothesis Testing}
+
+The evaluation of automated hypothesis testing systems necessitates robust benchmarks reflecting diverse experimental scenarios. Prior initiatives have introduced datasets for statistical method comparison \citep{li2016comprehensive}, simulation-based inference challenges \citep{lueckmann2021benchmarking}, and meta-learning for scientific discovery \citep{schwab2019meta}. These benchmarks often target specific domains or limited aspects of automation.
+
+Recently, open-source platforms such as OpenML \citep{vanschoren2014openml} have facilitated broader reproducibility in machine learning experimentation but seldom address the unique requirements of hypothesis-testing automation—namely, prior elicitation guidance and experiment-level explainability. By proposing an open benchmark tailored to AI-augmented Bayesian experiments with transparent reasoning layers, our work seeks to fill a critical gap and enable rigorous evaluation of future automated scientific workflows.
+
+
+

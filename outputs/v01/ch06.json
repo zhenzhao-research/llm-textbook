@@ -1,0 +1,245 @@
+{
+  "chapter": "1.6",
+  "seed": 42,
+  "config": {
+    "corpus": {
+      "n_sentences": 600,
+      "train_sentences": 540,
+      "valid_sentences": 60
+    },
+    "tokenizer_target_vocab": 1000,
+    "tokenizer_actual_vocab": 779,
+    "gpt_config": {
+      "n_layer": 4,
+      "d_model": 128,
+      "n_head": 4,
+      "d_ff": 512,
+      "vocab_size": 779,
+      "max_seq_len": 64,
+      "tie_embeddings": true
+    },
+    "trainer": {
+      "seq_len": 64,
+      "batch_size": 16,
+      "total_steps": 160,
+      "chunk_steps": 20,
+      "lr": 0.003,
+      "min_lr": 0.0003,
+      "warmup_steps": 20,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "optimizer": "AdamW(beta1=0.9,beta2=0.95)",
+      "schedule": "linear warmup + cosine decay"
+    }
+  },
+  "metrics": {
+    "data": {
+      "train_chars": 25001,
+      "train_tokens": 3709,
+      "valid_tokens": 426,
+      "vocab_size": 779,
+      "bpe_merges": 519,
+      "vocab_plateau_note": "语料只保留频次>=2的合并，目标1000但实际词表小于1000。"
+    },
+    "model": {
+      "n_params": 1149440,
+      "param_count_formula": 1148416,
+      "param_breakdown": {
+        "token_embedding": 99712,
+        "attention": 262144,
+        "ffn": 786432,
+        "block_norm": 1024,
+        "final_norm": 128,
+        "output_head": 0
+      }
+    },
+    "training": {
+      "steps_completed": 160,
+      "tokens_seen": 163840,
+      "initial_valid_loss": 6.7273610432942705,
+      "initial_valid_ppl": 834.9409829859834,
+      "final_train_loss": 1.2256126344203948,
+      "final_valid_loss": 1.682435671488444,
+      "final_valid_ppl": 5.378640631318652,
+      "first_chunk_train_loss": 4.575633859634399,
+      "train_loss_reduction": 3.3500212252140043,
+      "valid_loss_reduction": 5.044925371805826,
+      "tokens_per_sec": 9281.406815587869,
+      "monitor": [
+        {
+          "step": 0,
+          "epoch": 0,
+          "train_loss_chunk": null,
+          "valid_loss": 6.7273610432942705,
+          "valid_ppl": 834.9409829859834,
+          "lr": 0.003
+        },
+        {
+          "step": 20,
+          "epoch": 1,
+          "train_loss_chunk": 4.575633859634399,
+          "valid_loss": 2.545452912648519,
+          "valid_ppl": 12.74900096245435,
+          "lr": 0.002865
+        },
+        {
+          "step": 40,
+          "epoch": 2,
+          "train_loss_chunk": 1.7534898936748504,
+          "valid_loss": 1.6985359191894531,
+          "valid_ppl": 5.46593895432332,
+          "lr": 0.0028791446879894017
+        },
+        {
+          "step": 60,
+          "epoch": 3,
+          "train_loss_chunk": 1.4659279525279998,
+          "valid_loss": 1.680771032969157,
+          "valid_ppl": 5.36969458697317,
+          "lr": 0.0025151820788797824
+        },
+        {
+          "step": 80,
+          "epoch": 4,
+          "train_loss_chunk": 1.3966863572597503,
+          "valid_loss": 1.5989923477172852,
+          "valid_ppl": 4.948044003685158,
+          "lr": 0.001979859548286157
+        },
+        {
+          "step": 100,
+          "epoch": 5,
+          "train_loss_chunk": 1.3480735123157501,
+          "valid_loss": 1.6228265762329102,
+          "valid_ppl": 5.0673934665042975,
+          "lr": 0.0013792042886925818
+        },
+        {
+          "step": 120,
+          "epoch": 6,
+          "train_loss_chunk": 1.3111122131347657,
+          "valid_loss": 1.6453944842020671,
+          "valid_ppl": 5.18305413668921,
+          "lr": 0.0008321834408148933
+        },
+        {
+          "step": 140,
+          "epoch": 7,
+          "train_loss_chunk": 1.2601825773715973,
+          "valid_loss": 1.6695783933003743,
+          "valid_ppl": 5.309928623706777,
+          "lr": 0.00044714119234570346
+        },
+        {
+          "step": 160,
+          "epoch": 8,
+          "train_loss_chunk": 1.2256126344203948,
+          "valid_loss": 1.682435671488444,
+          "valid_ppl": 5.378640631318652,
+          "lr": 0.00030033988282761613
+        }
+      ]
+    },
+    "reproducibility": {
+      "checkpoint_reload_eval_abs_diff": 0.0,
+      "same_seed_20step_rerun_abs_diff": 0.0,
+      "scope": "checkpoint 重载后评估；固定 seed 从零重跑前 20 步与主训练首 chunk 对比"
+    },
+    "samples": [
+      {
+        "prompt": "lily sees",
+        "greedy": {
+          "text": "lily seesand sits down.",
+          "n_tokens": 6,
+          "logprob": -0.854943624639418
+        },
+        "top_k": {
+          "text": "lily seesand sits down.",
+          "n_tokens": 6,
+          "logprob": -0.854943624639418
+        }
+      },
+      {
+        "prompt": "the fox finds",
+        "greedy": {
+          "text": "the fox findsand sits down.",
+          "n_tokens": 8,
+          "logprob": -0.7480438542843331
+        },
+        "top_k": {
+          "text": "the fox finds.",
+          "n_tokens": 7,
+          "logprob": -1.3012022335315123
+        }
+      }
+    ],
+    "files": {
+      "checkpoint": "outputs/checkpoints/v01_ch06_minigpt.pt",
+      "tokenizer": "outputs/checkpoints/v01_ch06_tokenizer.json"
+    },
+    "boundary_note": "这是模板合成语料上的 1.1M 参数级 mini-GPT 训练闭环验证；PPL 和样本质量不能外推到真实语料或通用对话能力。"
+  },
+  "assertions": [
+    {
+      "name": "vocab_in_byte_bpe_range",
+      "expected": "260 <= V <= 1000",
+      "actual": 779,
+      "passed": true
+    },
+    {
+      "name": "final_valid_loss_lt_initial",
+      "expected": "<",
+      "actual": [
+        1.682435671488444,
+        6.7273610432942705
+      ],
+      "passed": true
+    },
+    {
+      "name": "final_train_loss_lt_first_chunk",
+      "expected": "<",
+      "actual": [
+        1.2256126344203948,
+        4.575633859634399
+      ],
+      "passed": true
+    },
+    {
+      "name": "losses_finite",
+      "expected": "finite",
+      "actual": [
+        1.2256126344203948,
+        1.682435671488444
+      ],
+      "passed": true
+    },
+    {
+      "name": "checkpoint_reload_exact",
+      "expected": "<1e-7",
+      "actual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "same_seed_reproducible",
+      "expected": "<1e-6",
+      "actual": 0.0,
+      "passed": true
+    },
+    {
+      "name": "param_count_matches_formula_plus_norm_gains",
+      "expected": 1149440,
+      "actual": 1149440,
+      "passed": true
+    },
+    {
+      "name": "samples_nonempty",
+      "expected": "all len > prompt",
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "runtime_sec": 17.652496357000018,
+  "figures": [
+    "plots/v01_ch06_training_curve.svg"
+  ]
+}

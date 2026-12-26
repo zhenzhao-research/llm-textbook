@@ -1,0 +1,32 @@
+
+\section{Related Work}
+
+Recent advances in large language models (LLMs) have spurred research into their applications for social-emotional learning, negotiation, and conflict resolution. This section reviews related work across three primary domains: (1) LLMs in social interaction simulation, (2) computational models for negotiation and conflict resolution, and (3) evaluation of empathy and fairness in dialog systems.
+
+\subsection{LLMs for Social Interaction Simulation}
+
+The use of LLMs to simulate social interactions has gained significant attention due to their ability to generate coherent, contextually appropriate responses. Early work explored chatbots and conversational agents for mental health support and counseling \cite{fitzpatrick2017delivering, vandenberg2021using}, focusing on the feasibility of automated empathetic responses. More recently, studies have examined the role-playing capabilities of LLMs in various contexts, such as interviewing \cite{zhao2023large} and collaborative problem-solving \cite{liang2023task}. These works demonstrate that LLMs can effectively mimic human-like conversational patterns and emotional expressions, but often highlight limitations in maintaining consistency over extended dialogues or accurately simulating complex psychological states.
+
+Several projects have leveraged LLMs for training purposes, including social skills acquisition \cite{wei2022emergent} and perspective-taking exercises \cite{perez2022discovering}. However, few have specifically addressed conflict resolution or negotiation scenarios. The present work extends this line of research by systematically evaluating LLMs' capacity to adopt diverse emotional and cultural roles in tense situations, thus contributing novel insights into their utility as interactive training aids.
+
+\subsection{Computational Approaches to Negotiation and Conflict Resolution}
+
+Negotiation has long been a focus within artificial intelligence, with early systems relying on rule-based strategies or game-theoretic models \cite{kraus1997negotiation}. More recent approaches incorporate machine learning techniques to generate adaptive negotiation agents capable of reasoning about preferences, tactics, and outcomes \cite{lewis2017deal, he2018decoupling}. Data-driven dialogue systems have achieved promising results in structured bargaining environments, such as resource allocation tasks or contract negotiations.
+
+Conflict resolution in dialog systems typically involves modeling emotions, intent recognition, and response generation aimed at de-escalating tension \cite{zhou2018emotional}. Some works address multi-party interactions where agents must balance competing interests and maintain fairness \cite{budzianowski2019multiwoz}. Nevertheless, most existing datasets and benchmarks lack rich annotations for social-emotional factors relevant to real-world negotiations. Our project addresses this gap by introducing a dataset tailored to conflict resolution scenarios with explicit measures of empathy and fairness.
+
+\subsection{Empathy and Fairness Evaluation in Dialog Systems}
+
+Evaluating social-emotional competencies such as empathy and fairness within dialog systems remains an open challenge. Traditional metrics like BLEU or ROUGE focus on linguistic similarity rather than affective quality \cite{papineni2002bleu}. Recent efforts propose specialized frameworks for measuring empathy in text-based conversations \cite{rashkin2019towards}, including crowd-sourced ratings and automated classifiers. Studies have shown that neural conversational agents can exhibit rudimentary forms of empathy when trained on appropriate data, but struggle with nuanced or culturally-specific emotional cues \cite{liu2021towards}.
+
+Fairness is another critical dimension in negotiation-oriented dialog systems. Work on fairness has largely concentrated on resource distribution algorithms or bias mitigation within decision-making processes \cite{mehrabi2021survey}. In the context of LLM-powered negotiation simulations, ensuring equitable treatment of participants and avoiding reinforcement of harmful stereotypes is paramount. Our study builds upon these foundations by integrating both empathy and fairness assessments into the evaluation pipeline, facilitating a more holistic analysis of LLM performance in high-stakes interpersonal scenarios.
+
+\subsection{LLMs as Training Tools for Social-Emotional Learning}
+
+There is growing interest in leveraging LLMs as interactive tools for social-emotional learning (SEL), particularly in educational or therapeutic settings \cite{kumar2023can}. Prior work has investigated the use of conversational agents for practicing communication skills or emotional regulation \cite{sinha2020evaluating}. However, scalability and personalization remain persistent challenges. While some studies report positive outcomes from agent-mediated SEL interventions, they often rely on scripted or narrowly defined scenarios.
+
+Our project advances this literature by exploring dynamic role-play simulations with LLMs across diverse negotiation contexts. By analyzing model performance through the lens of empathy, fairness, and resolution effectiveness, we provide empirical evidence regarding the strengths and limitations of current LLM technology as a scalable training aid for SEL.
+
+
+
+

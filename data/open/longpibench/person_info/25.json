@@ -1,0 +1,75 @@
+{
+    "name": "Johanna Schneider",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Senior Financial Analyst",
+            "organization": "Deutsche Bank AG",
+            "job_duties": "Lead the financial planning and analysis team, overseeing quarterly forecasting and annual budgeting processes. Developed advanced financial models to support strategic decision-making and risk management initiatives. Collaborated with cross-functional teams to evaluate investment opportunities and streamline reporting workflows. Presented key findings to senior management, enabling data-driven business strategies. Mentored junior analysts and organized internal training sessions on best practices in financial analysis."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2022,
+            "position": "Financial Consultant",
+            "organization": "Commerzbank AG",
+            "job_duties": "Provided tailored financial advice to corporate clients regarding asset management and capital structuring. Conducted thorough market research and competitive analyses to inform client investment strategies. Designed comprehensive risk assessment frameworks for evaluating new products and services. Coordinated with compliance officers to ensure adherence to regulatory standards in all financial operations. Regularly delivered presentations at industry seminars, sharing insights on emerging trends in finance."
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2019,
+            "position": "Finance Intern",
+            "organization": "DZ BANK AG",
+            "job_duties": "Assisted in preparing monthly financial reports and reconciliations for the treasury department. Supported senior analysts in conducting credit risk assessments for institutional clients. Utilized Excel and SAP tools to automate routine data processing tasks, increasing efficiency by 20%. Participated in internal audit reviews, identifying areas for process improvement within the department. Contributed to team meetings by presenting research on macroeconomic factors affecting the German banking sector."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2016,
+            "end_year": 2018,
+            "degree": "M.Sc. in Finance",
+            "institution": "Goethe University Frankfurt",
+            "main_courses": [
+                "Corporate Finance",
+                "Risk Management",
+                "Financial Markets & Institutions",
+                "Quantitative Methods in Finance",
+                "Portfolio Theory"
+            ]
+        },
+        {
+            "start_year": 2013,
+            "end_year": 2016,
+            "degree": "B.Sc. in Business Administration (Finance)",
+            "institution": "Ludwig Maximilian University of Munich",
+            "main_courses": [
+                "Financial Accounting",
+                "Investment Analysis",
+                "Banking Operations",
+                "Econometrics",
+                "International Finance"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2021,
+            "paper_title": "The Impact of Regulatory Changes on German Banking Profitability",
+            "venue": "Journal of European Financial Studies"
+        },
+        {
+            "year": 2020,
+            "paper_title": "Machine Learning Applications in Credit Risk Assessment: A Case Study from Germany",
+            "venue": "Proceedings of the International Conference on Computational Finance"
+        }
+    ],
+    "skills": [
+        "Financial Modeling",
+        "Risk Assessment",
+        "Data Analysis (Excel, SAP, Python)",
+        "Corporate Finance Consulting",
+        "Regulatory Compliance",
+        "Public Speaking",
+        "Team Leadership"
+    ]
+}

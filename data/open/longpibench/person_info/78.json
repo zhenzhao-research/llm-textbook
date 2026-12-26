@@ -1,0 +1,52 @@
+{
+    "name": "Emily Carter",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": "Present",
+            "position": "Research Intern",
+            "organization": "GreenChem Solutions",
+            "job_duties": "Assisted in the development of eco-friendly catalysts for industrial chemical reactions. Conducted laboratory experiments to test the efficiency and stability of new catalyst formulations. Analyzed data using advanced chromatographic techniques and reported findings to senior chemists. Collaborated with a multidisciplinary team to troubleshoot experimental issues and optimize protocols. Prepared weekly presentations summarizing progress and proposed next steps for ongoing projects."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Analytical Chemistry Intern",
+            "organization": "Nova Laboratories",
+            "job_duties": "Supported quality control processes by performing routine analysis of chemical samples using HPLC and GC-MS. Assisted in developing new analytical methods for trace impurity detection in pharmaceutical products. Maintained detailed records of experimental procedures and results for regulatory compliance. Participated in team meetings to discuss challenges and brainstorm solutions for method optimization. Presented a final report outlining improvements made during the internship to laboratory management."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2021,
+            "position": "Laboratory Intern",
+            "organization": "Riverdale University Chemistry Department",
+            "job_duties": "Prepared reagents and set up equipment for undergraduate organic chemistry labs under supervision. Helped students understand safety protocols and proper handling of hazardous materials. Monitored ongoing experiments, recording observations and assisting with troubleshooting. Contributed to inventory management by tracking usage of chemicals and supplies. Organized and cleaned workspaces, ensuring compliance with departmental safety standards."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2023,
+            "degree": "B.Sc. in Chemistry",
+            "institution": "Riverdale University",
+            "main_courses": [
+                "Organic Chemistry",
+                "Analytical Chemistry",
+                "Physical Chemistry",
+                "Inorganic Chemistry",
+                "Environmental Chemistry",
+                "Instrumental Analysis"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Laboratory Techniques",
+        "Chromatography (HPLC, GC-MS)",
+        "Data Analysis",
+        "Chemical Synthesis",
+        "Safety Protocols",
+        "Report Writing",
+        "Team Collaboration"
+    ]
+}

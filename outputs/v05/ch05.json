@@ -1,0 +1,185 @@
+{
+  "chapter": "5.5",
+  "lab": "lab_deploy_cost",
+  "seed": 42,
+  "config": {
+    "hours": 24.0,
+    "hourly_cost": 2.0,
+    "peak_arrivals": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "tpot_s": 0.05,
+    "avg_output_tokens": 50,
+    "slo": 0.7
+  },
+  "metrics": {
+    "cost_rows": [
+      {
+        "name": "fp16_batch8",
+        "tokens_per_s": 800,
+        "success_rate": 0.98,
+        "retry_rate": 0.02,
+        "cost_per_1k_tokens": 0.0007227891156462585,
+        "effective_tokens": 66409411.76470588,
+        "total_cost": 48.0
+      },
+      {
+        "name": "int8_batch16",
+        "tokens_per_s": 1600,
+        "success_rate": 0.97,
+        "retry_rate": 0.03,
+        "cost_per_1k_tokens": 0.0003686998854524628,
+        "effective_tokens": 130187184.4660194,
+        "total_cost": 48.0
+      },
+      {
+        "name": "compiled_batch32",
+        "tokens_per_s": 2400,
+        "success_rate": 0.99,
+        "retry_rate": 0.01,
+        "cost_per_1k_tokens": 0.0002361578750467639,
+        "effective_tokens": 203253861.38613862,
+        "total_cost": 48.0
+      },
+      {
+        "name": "fp16_batch8_no_quant",
+        "tokens_per_s": 800,
+        "success_rate": 0.98,
+        "retry_rate": 0.15,
+        "cost_per_1k_tokens": 0.0008149092970521542,
+        "effective_tokens": 58902260.86956522,
+        "total_cost": 48.0
+      }
+    ],
+    "capacity_rows": [
+      {
+        "arrival_rate_peak": 0.5,
+        "offered_load": 1.25,
+        "replicas_required": 2,
+        "replicas": 2,
+        "utilization": 0.625,
+        "idle_ratio": 0.375,
+        "slo_met": true,
+        "slo_target": 0.7
+      },
+      {
+        "arrival_rate_peak": 1.0,
+        "offered_load": 2.5,
+        "replicas_required": 4,
+        "replicas": 4,
+        "utilization": 0.625,
+        "idle_ratio": 0.375,
+        "slo_met": true,
+        "slo_target": 0.7
+      },
+      {
+        "arrival_rate_peak": 2.0,
+        "offered_load": 5.0,
+        "replicas_required": 8,
+        "replicas": 8,
+        "utilization": 0.625,
+        "idle_ratio": 0.375,
+        "slo_met": true,
+        "slo_target": 0.7
+      },
+      {
+        "arrival_rate_peak": 4.0,
+        "offered_load": 10.0,
+        "replicas_required": 15,
+        "replicas": 15,
+        "utilization": 0.6666666666666666,
+        "idle_ratio": 0.33333333333333337,
+        "slo_met": true,
+        "slo_target": 0.7
+      }
+    ],
+    "underprovisioned": {
+      "offered_load": 10.0,
+      "replicas_required": 15,
+      "replicas": 3,
+      "utilization": 3.3333333333333335,
+      "idle_ratio": 0.0,
+      "slo_met": false,
+      "slo_target": 0.7
+    },
+    "stress_template": {
+      "baseline": {
+        "rps_mean": 0.8,
+        "rps_peak": 2.0,
+        "input_len": 512,
+        "output_len": 128
+      },
+      "scenarios": [
+        {
+          "name": "steady",
+          "concurrency": 16,
+          "duration_min": 20,
+          "pass": "TTFT p95 <= 800ms, TPOT p95 <= 80ms, error_rate <= 0.5%"
+        },
+        {
+          "name": "burst",
+          "concurrency": 64,
+          "duration_min": 5,
+          "pass": "TTFT p95 <= 1500ms, TPOT p95 <= 120ms, error_rate <= 1%"
+        },
+        {
+          "name": "long_context",
+          "concurrency": 8,
+          "input_len": 4096,
+          "output_len": 64,
+          "pass": "no OOM, TTFT p95 <= 2500ms"
+        }
+      ],
+      "metrics": [
+        "ttft_p50",
+        "ttft_p95",
+        "tpot_p50",
+        "tpot_p95",
+        "throughput_tokens_s",
+        "error_rate",
+        "gpu_mem_peak",
+        "queue_depth"
+      ],
+      "rollback_thresholds": {
+        "ttft_p95_ms": 1500,
+        "tpot_p95_ms": 120,
+        "error_rate": 0.01,
+        "gpu_mem_peak_ratio": 0.95,
+        "action": "halt canary and route traffic to previous version"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "quantization_reduces_unit_cost",
+      "expected": "int8 < fp16",
+      "actual": "0.000 < 0.001",
+      "passed": true
+    },
+    {
+      "name": "retries_raise_unit_cost",
+      "expected": "retry15% > retry2%",
+      "actual": "0.001 > 0.001",
+      "passed": true
+    },
+    {
+      "name": "capacity_plan_meets_slo",
+      "expected": "all slo_met=true",
+      "actual": "[True, True, True, True]",
+      "passed": true
+    },
+    {
+      "name": "underprovisioned_plan_flags_slo",
+      "expected": "slo_met=false",
+      "actual": "False",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.252,
+  "figures": [
+    "plots/v05_ch05_cost.svg"
+  ]
+}

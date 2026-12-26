@@ -1,0 +1,32 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+The results of our study demonstrate the potential of leveraging large language models (LLMs) for interpretable phishing email detection, with the added capability of generating natural-language explanations that elucidate deceptive cues. Our model not only achieves competitive accuracy compared to state-of-the-art baselines but also provides human-understandable rationales for its decisions. This dual approach addresses two critical needs in cybersecurity: reliable automated detection and enhanced user education through transparent AI explanations.
+
+A key takeaway from our experiments is the positive impact of explanation generation on user comprehension. Participants exposed to AI-generated explanations reported a better understanding of phishing tactics and higher confidence in their ability to identify malicious emails independently. This suggests that integrating explanation modules into phishing detection systems can play an essential role in end-user security awareness training, potentially reducing susceptibility to social engineering attacks.
+
+Furthermore, our benchmarking indicates that LLM-based detectors are adept at identifying subtle linguistic patterns and context-specific cues indicative of phishing intent. The qualitative analysis of generated explanations reveals that LLMs can highlight features such as urgent requests, suspicious hyperlinks, and abnormal sender information—elements commonly exploited by attackers. By surfacing these cues in plain language, our approach bridges the gap between technical threat detection and actionable user insight.
+
+Our study also contributes to ongoing discussions about transparency and trustworthiness in AI-driven security tools. Interpretability is increasingly recognized as a prerequisite for responsible deployment, especially in domains where false positives or negatives carry significant consequences. The proposed framework offers a blueprint for designing explainable cybersecurity systems that empower users rather than obfuscate decision-making processes.
+
+\subsection{Limitations}
+
+Despite these promising findings, several limitations warrant consideration. First, while our model generalizes well across benchmark datasets, its performance may degrade when confronted with novel phishing strategies or adversarially crafted emails designed to evade LLM scrutiny. Attackers continuously adapt their tactics, and models trained on historical data may lag behind emerging threats. Future work should explore mechanisms for continual learning and adaptation to evolving phishing paradigms.
+
+Second, the quality and utility of AI-generated explanations depend heavily on prompt design and fine-tuning procedures. In some cases, explanations may be overly generic or fail to capture the most salient deceptive cues, potentially leading to user misunderstanding or over-reliance on the system. Rigorous evaluation protocols—including user studies focused on explanation fidelity and effectiveness—are necessary to refine explanation generation strategies.
+
+Third, our user comprehension experiments were conducted under controlled laboratory conditions with participants possessing baseline digital literacy. Real-world environments feature greater heterogeneity in user expertise, attention levels, and threat exposure. Consequently, the observed improvements in comprehension may not fully extrapolate to broader populations or high-pressure scenarios where users are more susceptible to manipulation. Deploying such systems in production requires careful consideration of contextual factors influencing user behavior.
+
+Fourth, computational cost remains a practical constraint. Large-scale deployment of LLM-based detectors incurs significant resource overheads both during inference and retraining phases. While model distillation and optimization techniques offer potential remedies, there is an inherent trade-off between model complexity (and thus explanatory richness) and efficiency.
+
+Finally, ethical considerations must be addressed before widespread adoption. Overreliance on automated explanations could foster complacency or diminish critical thinking among users if not accompanied by continuous education efforts. Additionally, adversaries may attempt to reverse-engineer or manipulate explanation outputs to circumvent detection mechanisms.
+
+\subsection{Future Directions}
+
+To address these limitations, future research should investigate adaptive learning frameworks capable of real-time updating based on new phishing exemplars. Enhancing explanation generation via reinforcement learning from human feedback could improve relevance and clarity. Expanding user studies to diverse demographic groups and operational settings will yield deeper insights into explanation impact on long-term security behavior.
+
+Moreover, integrating multimodal signals (e.g., visual anomalies in attachments or metadata inconsistencies) alongside textual analysis may bolster detection robustness against sophisticated attacks. Collaborative approaches involving human-in-the-loop verification can further mitigate risks associated with automation bias.
+
+In summary, our work lays foundational groundwork for interpretable AI-driven phishing detection but highlights the need for ongoing interdisciplinary research spanning machine learning, human-computer interaction, and cybersecurity policy.

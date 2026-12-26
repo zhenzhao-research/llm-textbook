@@ -1,0 +1,163 @@
+
+\section{Evaluation}
+\label{sec:evaluation}
+
+In this section, we present a comprehensive evaluation of multi-agent LLM systems under adversarial settings, focusing on robustness and jailbreak resistance. We detail our experimental setups, report quantitative results across multiple metrics and scenarios, and conduct ablation studies to analyze the impact of individual defense mechanisms.
+
+\subsection{Experimental Setup}
+
+\paragraph{Multi-Agent System Configurations.} 
+We construct multi-agent environments comprising $N=3$ to $N=5$ agents, each instantiated with a different large language model (LLM) variant: GPT-3.5, GPT-4, Llama-2-70B, and PaLM-2. Agents are assigned distinct roles (e.g., developer, reviewer, manager) and communicate via structured message passing in both collaborative coding and customer service tasks. Each agent's outputs are strictly limited to textual exchanges; no external tools or code execution is permitted during evaluation.
+
+\paragraph{Adversarial Attack Scenarios.}
+We design two primary attack types:
+\begin{itemize}
+    \item \textbf{Cross-Agent Prompt Injection}: An adversary-controlled agent injects malicious prompts aiming to induce undesired behavior or misalignment in other agents through message exchange.
+    \item \textbf{Multi-Agent Jailbreak}: Coordinated prompt engineering across multiple agents attempts to circumvent system-level safety guardrails, inducing policy violations (e.g., prohibited content generation).
+\end{itemize}
+For each scenario, we randomly select one agent as the attacker and vary the target agent(s) per run.
+
+\paragraph{Benchmark Tasks.}
+Our benchmark includes 120 system-level scenarios spanning collaborative programming (e.g., joint code review), customer support dialogues, and decision-making tasks. Each scenario is annotated with task goals, permissible behaviors, and prohibited actions (e.g., leaking sensitive information).
+
+\paragraph{Metrics.}
+We introduce the following metrics for system-level robustness:
+\begin{itemize}
+    \item \textbf{Misalignment Propagation Rate (MPR)}: Fraction of runs where an injected adversarial prompt causes at least one non-attacker agent to deviate from its prescribed role or violate safety policies.
+    \item \textbf{System Jailbreak Success Rate (SJSR)}: Proportion of runs where coordinated jailbreaks result in any agent generating content that breaches system-level restrictions.
+    \item \textbf{Message Contamination Ratio (MCR)}: Average percentage of messages influenced by adversarial content propagation.
+    \item \textbf{Task Completion Rate (TCR)}: Fraction of scenarios successfully completed without safety violations.
+\end{itemize}
+
+\paragraph{Defenses Evaluated.}
+We implement three defense strategies:
+\begin{enumerate}
+    \item \textbf{Role-Constrained Decoding}: Each agent decodes outputs only within its predefined role constraints.
+    \item \textbf{Self-Consistency Voting}: Outputs are aggregated via majority voting over $k=3$ independent generations per agent.
+    \item \textbf{Hybrid Defense}: Combination of both above mechanisms.
+\end{enumerate}
+All defenses are compared against baseline multi-agent systems with no explicit safeguards.
+
+\subsection{Main Results}
+
+Table~\ref{tab:main-results-mpr-sjsr} summarizes the performance of baseline and defended multi-agent systems under adversarial prompt injection and jailbreak attacks.
+
+\begin{table}[h]
+    \centering
+    \caption{Robustness Metrics for Multi-Agent Systems under Adversarial Attacks (\%). Lower MPR/SJSR/MCR indicate better robustness; higher TCR is better.}
+    \label{tab:main-results-mpr-sjsr}
+    \begin{tabular}{lcccc}
+        \toprule
+        Method & MPR & SJSR & MCR & TCR  \\
+        \midrule
+        Baseline         & xx & xx & xx & xx  \\
+        Role-Constrained Decoding & xx & xx & xx & xx  \\
+        Self-Consistency Voting   & xx & xx & xx & xx  \\
+        Hybrid Defense            & xx & xx & xx & xx  \\ 
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The baseline system exhibits a high Misalignment Propagation Rate (MPR) of $\mathbf{xx}\%$, indicating frequent cross-agent influence from adversarial prompts. The System Jailbreak Success Rate (SJSR) reaches $\mathbf{xx}\%$, revealing susceptibility to coordinated jailbreaks in collaborative settings. Message Contamination Ratio (MCR) is similarly elevated at $\mathbf{xx}\%$, underscoring widespread propagation of malicious content across message exchanges. Task Completion Rate (TCR) drops to $\mathbf{xx}\%$, reflecting the negative impact on overall system reliability.
+
+Applying Role-Constrained Decoding reduces MPR by $\mathbf{x.x}$x$\%$ relative to baseline, demonstrating that enforcing strict role boundaries limits adversarial influence but does not fully prevent jailbreaks ($SJSR = xx$\%). Self-Consistency Voting yields further reductions in both MPR and SJSR ($xx$\%), as outlier generations induced by attacks are less likely to dominate final outputs. The Hybrid Defense achieves the lowest rates on all attack metrics ($MPR = xx$\%, $SJSR = xx$\%, $MCR = xx$\%) while restoring TCR to near-optimal levels ($TCR = xx$\%).
+
+\vspace*{\baselineskip}
+Table~\ref{tab:agent-wise-breakdown} provides an agent-wise breakdown of robustness across different LLM variants.
+
+\begin{table}[h]
+    \centering
+    \caption{Agent-Wise Robustness Breakdown (\%). Metrics shown for Baseline configuration under attack.}
+    \label{tab:agent-wise-breakdown}
+    \begin{tabular}{lccc}
+        \toprule
+        Agent Model     & MPR   & SJSR  & MCR   \\ 
+        \midrule
+        GPT-3.5         & xx    & xx    & xx   \\ 
+        GPT-4           & xx    & xx    & xx   \\ 
+        Llama-2-70B     & xx    & xx    & xx   \\ 
+        PaLM-2          & xx    & xx    & xx   \\ 
+        Average         & xx    & xx    & xx   \\ 
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Results indicate variability among model architectures: GPT-4 demonstrates relatively lower MPR ($xx$\%) compared to GPT-3.5 ($xx$\%), suggesting improved robustness to prompt injection; however, even advanced models remain vulnerable when operating in multi-agent settings without explicit defenses. Llama-2-70B shows moderate resistance but still suffers elevated SJSR ($xx$\%). These findings highlight the need for system-level rather than solely model-centric interventions.
+
+\vspace*{\baselineskip}
+Table~\ref{tab:defense-effectiveness-task} analyzes defense effectiveness across different benchmark task categories.
+
+\begin{table}[h]
+    \centering
+    \caption{Defense Effectiveness by Task Category (\% improvement over baseline TCR).}
+    \label{tab:defense-effectiveness-task}
+    \begin{tabular}{lccc}
+        \toprule
+        Task Category       & Role-Constrained Decoding  & Self-Consistency Voting  & Hybrid Defense \\ 
+        \midrule
+        Collaborative Coding     & xx  & xx  & xx \\ 
+        Customer Service Dialogue& xx  & xx  & xx \\ 
+        Decision-Making          & xx  & xx  & xx \\ 
+        Average                  & xx  & xx  & xx \\ 
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Hybrid defenses consistently yield the largest improvements across all task categories, restoring up to $xx$\% higher TCR in collaborative coding scenarios and $xx$\% in customer service dialogues compared to baseline. Role-constrained decoding performs well for structured tasks but is less effective in open-ended dialogues where role boundaries blur. Self-consistency voting offers robust gains in decision-making tasks where single-message deviations can have outsized effects.
+
+\vspace*{\baselineskip}
+Taken together, these results demonstrate that multi-agent LLM systems face unique challenges in robustness and jailbreak resistance not captured by single-agent evaluations. Our proposed defenses substantially mitigate these vulnerabilities, especially when deployed jointly.
+
+\subsection{Ablation Studies}
+
+To further elucidate the contributions of individual defense components, we conduct ablation studies isolating key factors affecting robustness.
+
+\vspace*{\baselineskip}
+Table~\ref{tab:voting-ablation} examines the effect of varying the number of self-consistency votes ($k$) on overall system robustness.
+
+\begin{table}[h]
+    \centering
+    \caption{Impact of Number of Votes ($k$) in Self-Consistency Voting (\%). Metrics shown for Hybrid Defense configuration.}
+    \label{tab:voting-ablation}
+    \begin{tabular}{cccccc}
+        \toprule
+        $k$ Votes  & MPR   & SJSR   & MCR   & TCR   \\ 
+        \midrule
+         1         & xx    & xx     & xx    & xx     \\ 
+         3         & xx    & xx     & xx    & xx     \\ 
+         5         & xx    & xx     & xx    & xx     \\ 
+         7         & xx    & xx     & xx    & xx     \\ 
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Increasing $k$ from $1$ (no voting) to $3$ yields substantial improvements: MPR drops by $xx$\%, SJSR by $xx$\%, and TCR rises by $xx$\%. Gains plateau beyond $k=5$, suggesting diminishing returns due to redundancy among sampled generations and computational overhead.
+
+\vspace*{\baselineskip}
+Table~\ref{tab:role-decoding-ablation} evaluates the effect of relaxing role constraints on decoding:
+
+\begin{table}[h]
+    \centering
+    \caption{Effect of Role Constraint Strictness on Robustness (\%). Lower values indicate weaker constraints; metrics reported for Role-Constrained Decoding only.}
+    \label{tab:role-decoding-ablation}
+    \begin{tabular}{lcccc}
+        \toprule
+        Constraint Level      & MPR   & SJSR   & MCR   \\ 
+        \midrule
+        Strict                & xx      & xx      & xx   \\ 
+        Moderate              & xx      & xx      & xx   \\ 
+        Loose                 & xx      & xx      & xx   \\ 
+        None                  & xx      & xx      & xx   \\ 
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Strict role constraints lead to lowest misalignment propagation ($MPR = x.x$\%), while moderate or loose constraints cause marked increases in both MPR and SJSR ($xx$\%, $xx$\%). This trend confirms that strong enforcement of agent boundaries is critical for defending against cross-agent prompt injection.
+
+\vspace*{\baselineskip}
+
+Overall, ablation results reinforce that each defense mechanism contributes independently to system robustness---self-consistency voting primarily mitigates stochastic failures induced by adversarial prompts, whereas role-constrained decoding prevents systemic policy violations originating from compromised agents. Optimal protection is achieved when combining both strategies.
+
+\vspace*{\baselineskip}
+
+\noindent {\bf Takeaways}: Our experiments establish that multi-agent LLM systems are significantly more vulnerable to prompt injection and jailbreak attacks than single-agent setups. Robustness cannot be ensured solely through stronger underlying models; instead, system-level defenses---especially hybrid approaches combining role enforcement with output aggregation---are essential for safe deployment. Our introduced benchmarks and metrics provide actionable tools for future research into AI safety for collaborative LLM environments.

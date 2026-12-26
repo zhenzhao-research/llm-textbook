@@ -1,0 +1,70 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+Our approach, \textit{AI-Augmented Hypothesis Testing with Bayesian Simulation Guidance}, introduces a novel framework that leverages large language models (LLMs) to assist and automate key components of the Bayesian hypothesis testing workflow. The methodology integrates LLMs into three critical stages: (1) prior selection, (2) experimental design, and (3) result interpretation. By employing LLMs as intelligent agents capable of synthesizing domain knowledge and statistical principles, our framework aims to reduce human-induced bias, improve the robustness and reproducibility of statistical inference, and enhance explainability in scientific reasoning.
+
+The core contribution is twofold: First, we present an automated pipeline for Bayesian hypothesis testing where LLMs actively guide experimenters through decision points traditionally susceptible to subjective bias. Second, we introduce an open benchmark suite designed to evaluate hypothesis-testing automation systems along multiple axes including accuracy, power, fairness, and transparency. This section details the architecture, algorithms, datasets, user study protocols, and evaluation metrics underpinning our methodology.
+
+\subsection{AI-Guided Bayesian Workflow}
+
+Our system orchestrates the Bayesian hypothesis testing process as follows:
+
+\begin{enumerate}
+    \item \textbf{Problem Formulation}: The user provides a scientific question or hypothesis alongside relevant contextual information. The LLM parses this input and suggests a suitable statistical model structure, including candidate priors and likelihood functions.
+    \item \textbf{Prior Selection via LLM Reasoning}: Instead of manual prior specification—which often reflects subjective beliefs—the LLM proposes prior distributions based on domain literature mining, empirical data synthesis, and transparent justification. The system presents multiple plausible priors with explanations for their appropriateness.
+    \item \textbf{Experimental Design Optimization}: Given the formulated model and priors, the LLM assists in designing the experiment by simulating potential outcomes under varying sample sizes and effect sizes. It recommends design parameters that optimize statistical power while controlling for Type I/II error rates. This step employs Bayesian simulation-based power analysis guided by natural language interaction.
+    \item \textbf{Automated Inference and Interpretation}: After data collection (real or synthetic), the system performs posterior inference using standard Bayesian computational tools (e.g., MCMC). The LLM interprets results in context, generating explanations that highlight uncertainties, limitations, and implications for scientific reasoning.
+    \item \textbf{Explainability Layer}: For each decision point—prior choice, design selection, interpretation—the LLM outputs natural language rationales traceable to source material or probabilistic logic. This layer enables transparent audit trails for downstream users or reviewers.
+\end{enumerate}
+
+Figure~\ref{fig:workflow} illustrates the end-to-end architecture of our AI-augmented Bayesian framework.
+
+\subsection{Benchmark Suite for Hypothesis-Testing Automation}
+
+To systematically evaluate the effectiveness of AI-guided hypothesis testing, we contribute a benchmark suite comprising diverse experimental scenarios:
+
+\begin{itemize}
+    \item \textbf{Synthetic Datasets}: We generate a battery of synthetic datasets simulating common statistical tasks (e.g., difference-of-means tests, regression analyses) with known ground-truth parameters. These datasets are used to assess accuracy and calibration of both prior selection and inference.
+    \item \textbf{Real-World Datasets}: The benchmark includes curated real-world datasets from domains such as biomedical research (e.g., clinical trials), social science experiments, and physics measurements. Each dataset is accompanied by canonical hypotheses from published literature.
+    \item \textbf{Automation Tasks}: For each scenario, we define automation tasks: prior elicitation, experiment design optimization, result interpretation. Performance is measured against expert-annotated references.
+    \item \textbf{Explainability Metrics}: We annotate each output with explainability scores using a rubric that quantifies clarity, completeness, and faithfulness of LLM-generated rationales.
+\end{itemize}
+
+The benchmark is publicly released for reproducibility and future extension.
+
+\subsection{User Study Protocol}
+
+To assess the impact of AI assistance on reducing human bias and improving statistical reasoning quality, we conduct a controlled user study involving participants with varying levels of statistical expertise:
+
+\begin{itemize}
+    \item Participants are randomly assigned to either the AI-assisted workflow or a conventional manual workflow for Bayesian hypothesis testing on selected benchmark tasks.
+    \item Each participant completes a set of experimental designs and interpretations; their choices are recorded alongside time-to-completion metrics.
+    \item We measure outcomes such as bias reduction (via divergence from expert consensus), statistical power achieved in design choices, interpretability ratings (using post-task questionnaires), and overall satisfaction.
+    \item Qualitative interviews are conducted to probe user trust in AI-generated explanations and perceived transparency.
+\end{itemize}
+
+All user studies are approved by institutional review boards; informed consent is obtained.
+
+\subsection{Technical Implementation}
+
+The core system is implemented using state-of-the-art transformer-based LLMs (e.g., GPT-4) accessed via API. Bayesian computation modules interface with probabilistic programming libraries such as PyMC3 or Stan for posterior sampling. The interaction between the user and the system occurs through a web-based front-end supporting both text-based queries and visualizations of simulation outcomes.
+
+For prior selection guidance, we employ prompt engineering techniques enabling the LLM to retrieve relevant literature passages and synthesize justifications grounded in empirical evidence. Experimental design recommendations utilize Monte Carlo simulations parameterized by candidate priors; the LLM translates simulation results into actionable advice. All system outputs—including intermediate rationales—are logged for auditability.
+
+\subsection{Evaluation Metrics}
+
+We evaluate our method along several dimensions:
+
+\begin{itemize}
+    \item \textbf{Accuracy}: Concordance of AI-assisted inferences with ground truth or expert consensus.
+    \item \textbf{Statistical Power}: Improvement in detection probability relative to manual designs under matched resource constraints.
+    \item \textbf{Bias Reduction}: Quantitative reduction in subjective variance across repeated trials.
+    \item \textbf{Explainability}: Human-rated clarity and transparency of AI-generated rationales.
+    \item \textbf{Efficiency}: Time-to-completion compared to baseline workflows.
+\end{itemize}
+
+Statistical analysis is performed using appropriate non-parametric tests due to sample size heterogeneity.
+
+In summary, our methodology integrates advanced LLMs into the Bayesian hypothesis testing lifecycle via principled automation pipelines, systematic benchmarking, rigorous user studies, and transparent explainability mechanisms.

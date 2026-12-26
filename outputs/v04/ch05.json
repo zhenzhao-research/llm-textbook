@@ -1,0 +1,76 @@
+{
+  "chapter": "4.5",
+  "lab": "lab_test_time_compute",
+  "seed": 42,
+  "config": {
+    "n_problems": 60,
+    "trials": 40,
+    "N_values": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "policy": "fixed categorical (p_correct=0.40)"
+  },
+  "metrics": {
+    "by_n": {
+      "1": {
+        "pass_at_n": 0.39625,
+        "best_of_n_orm": 0.39625,
+        "majority_vote": 0.39625,
+        "mean_length": 1.935
+      },
+      "2": {
+        "pass_at_n": 0.63375,
+        "best_of_n_orm": 0.63375,
+        "majority_vote": 0.37583333333333335,
+        "mean_length": 1.938125
+      },
+      "4": {
+        "pass_at_n": 0.8825,
+        "best_of_n_orm": 0.8825,
+        "majority_vote": 0.5041666666666667,
+        "mean_length": 1.9364583333333332
+      },
+      "8": {
+        "pass_at_n": 0.9795833333333333,
+        "best_of_n_orm": 0.9795833333333333,
+        "majority_vote": 0.6116666666666667,
+        "mean_length": 1.93875
+      }
+    },
+    "prm_ranking_accuracy": 1.0,
+    "single_sample_baseline": 0.4
+  },
+  "assertions": [
+    {
+      "name": "pass_rate_increases_with_n",
+      "expected": "N=8 > N=1",
+      "actual": "0.980 > 0.396",
+      "passed": true
+    },
+    {
+      "name": "self_consistency_beats_single",
+      "expected": "vote@8 > single 0.40",
+      "actual": "0.612",
+      "passed": true
+    },
+    {
+      "name": "diminishing_returns",
+      "expected": "p8-p4 < p2-p1",
+      "actual": "0.097 < 0.238",
+      "passed": true
+    },
+    {
+      "name": "prm_ranks_correct_first",
+      "expected": "> 0.95",
+      "actual": "1.000",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.395,
+  "figures": [
+    "plots/v04_ch05_test_time.svg"
+  ]
+}

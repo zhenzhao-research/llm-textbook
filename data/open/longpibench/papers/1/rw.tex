@@ -1,0 +1,46 @@
+
+\section{Related Work}
+
+The integration of large language models (LLMs) into smart home environments presents new opportunities and challenges at the intersection of natural language understanding, multi-device coordination, context-aware reasoning, and safe system orchestration. This section surveys relevant literature across four key areas: (1) Smart Home Automation and Multi-Device Coordination, (2) Natural Language Interfaces for IoT Environments, (3) Context Retention and Ambiguity Resolution in Conversational Systems, and (4) Safe AI Orchestration and Risk Management in Home Automation.
+
+\subsection{Smart Home Automation and Multi-Device Coordination}
+
+Traditional smart home automation systems have largely relied on rule-based engines, explicit device APIs, and centralized controllers to manage heterogeneous devices such as lighting, HVAC, security systems, and kitchen appliances~\cite{alam2012survey, cook2006smart}. Early approaches focused on interoperability via standard protocols (e.g., ZigBee, Z-Wave), with efforts to abstract device functionalities through middleware platforms~\cite{gubbi2013internet}. Projects like OpenHAB~\cite{openhab} and Home Assistant~\cite{homeassistant} exemplify open-source frameworks enabling device integration and basic automation through scripting or graphical interfaces.
+
+Recent work has explored distributed architectures for multi-device coordination~\cite{patel2020multi}, including edge-based computation to reduce latency and enhance privacy. Efforts such as Google's Nest ecosystem~\cite{nest} and Amazon's Alexa Smart Home~\cite{alexa} extend capabilities by incorporating cloud services for more advanced routines. However, these systems are often limited in semantic understanding and struggle with context retention across sessions or multi-modal inputs.
+
+Some research has investigated semantic mediation layers that enable higher-level intent recognition for device coordination~\cite{badii2019semantic}. While these approaches offer improvements over static rules or hardcoded routines, they typically lack robust mechanisms for handling ambiguous commands or dynamically adapting to evolving user contexts. Our proposed LLM-powered framework seeks to address these limitations by leveraging the flexible reasoning capabilities of foundation models for modular device orchestration.
+
+\subsection{Natural Language Interfaces for IoT Environments}
+
+Natural language processing (NLP) has become a central modality for user interaction in smart homes, with commercial voice assistants such as Amazon Alexa, Google Assistant, and Apple Siri driving widespread adoption~\cite{cowan2017voice}. These systems primarily employ intent classification pipelines based on keyword spotting, slot filling, and template matching~\cite{tur2011spoken}, which can lead to brittle performance in the face of linguistic variability or complex requests.
+
+Research efforts have attempted to improve the robustness of natural language interfaces through dialogue management systems that support multi-turn interactions~\cite{chen2021dialogue}. For example, studies have investigated contextual grounding of commands by tracking dialogue history or using explicit state representations~\cite{li2018deep}. More recently, transformer-based models have demonstrated superior performance in parsing user utterances and extracting actionable intents in conversational settings~\cite{radford2019language}.
+
+In the context of smart homes, several works have examined multimodal interaction combining speech with sensor data or environmental cues~\cite{yang2020multimodal}. However, comprehensive benchmarks capturing the full spectrum of natural home commands remain scarce. Existing datasets such as SMC-HOME~\cite{kumar2020smarthome} focus on limited device sets or scripted scenarios. Our project aims to fill this gap by proposing a benchmark encompassing diverse command types and ambiguity cases relevant to real-world smart home usage.
+
+Furthermore, while LLMs have shown promise as general-purpose semantic engines~\cite{brown2020language}, their deployment in interactive IoT environments is still nascent. Recent studies highlight challenges related to grounding generated actions in actual device states~\cite{qin2023toolllm}, emphasizing the need for reliable mapping from high-level intents to concrete API calls—a core focus of our orchestration protocol.
+
+\subsection{Context Retention and Ambiguity Resolution in Conversational Systems}
+
+Effective context retention is crucial for intelligent assistants operating in dynamic environments. Early dialogue systems employed finite-state machines or frame-based models with limited memory of prior exchanges~\cite{jurafsky2000speech}. Modern neural architectures leverage attention mechanisms and external memory modules to maintain richer conversational state over long sessions~\cite{sukhbaatar2015end}.
+
+LLMs such as GPT-3/4 exhibit emergent abilities for implicit context tracking within token windows~\cite{brown2020language}, but their reliability in real-time applications remains an active area of research. Studies on context-aware assistants for task-oriented domains report improvements in user satisfaction when temporal or situational context is preserved across commands~\cite{budzianowski2018multiwoz}.
+
+Ambiguity resolution—especially in the presence of vague or conflicting instructions—is another critical challenge. Prior work has explored clarification strategies via follow-up questions or confirmation prompts~\cite{liu2021dialogue}, as well as leveraging multimodal cues (e.g., sensor data) to disambiguate intent~\cite{kottur2021multimodal}. In smart home scenarios, ambiguity can arise from overlapping device functions (e.g., "turn it off") or concurrent schedules conflicting with manual commands.
+
+Several recent studies investigate integrating sensor streams with LLMs to enhance grounding and reduce misinterpretation risk~\cite{xie2023multimodal}. However, systematic evaluation of ambiguity resolution strategies—particularly those involving real-world safety constraints—remains limited. Our framework explicitly addresses this gap by combining multi-modal input fusion with LLM-driven clarification dialogues and conflict detection mechanisms.
+
+\subsection{Safe AI Orchestration and Risk Management in Home Automation}
+
+Safety assurance is paramount when deploying AI agents capable of controlling physical actuators within private residences. Previous research has highlighted vulnerabilities arising from over-permissive policies or adversarial command injection in voice-controlled systems~\cite{carlini2016hidden}. To mitigate risks associated with critical actions (e.g., unlocking doors), several projects advocate for layered authorization protocols or human-in-the-loop verification steps~\cite{sivaraman2022security}.
+
+Recent advances propose formal methods for verifying policy compliance within smart home controllers~\cite{zhang2022formal}, but scalability remains a challenge due to heterogeneous device semantics. LLMs introduce additional complexities related to interpretability and unpredictable generalization behavior; thus, safe orchestration requires explicit safeguards against unsafe output generation.
+
+Efforts such as SafePrompting~\cite{sun2023safe} explore prompt engineering techniques to constrain LLM behavior within predefined boundaries. Other works investigate runtime monitoring frameworks that intercept potentially hazardous commands before execution~\cite{sarkar2023runtime}. In addition, differential execution strategies—where sensitive operations are delegated to local hardware rather than cloud servers—have been proposed to balance latency with privacy preservation~\cite{kumar2019edgeai}.
+
+Despite these advances, there is a lack of standardized protocols tailored for LLM-mediated smart home orchestration addressing both functional correctness and safety guarantees. Our research contributes a novel orchestration protocol incorporating risk assessment heuristics, conflict resolution policies, and fallback mechanisms designed specifically for context-rich domestic environments.
+
+\vspace{0.2cm}
+In summary, while significant progress has been made across smart home automation platforms, natural language interfaces, context-aware dialogue systems, and safe AI orchestration methods, existing solutions fall short of delivering modular frameworks capable of robustly coordinating diverse devices under ambiguous or risky conditions using foundation models. Our work bridges these gaps by introducing an LLM-powered architecture that integrates semantic mediation, multi-modal input fusion, comprehensive benchmarking, and principled safety controls.
+

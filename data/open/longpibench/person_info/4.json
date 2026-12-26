@@ -1,0 +1,68 @@
+{
+    "name": "Rohan Srinivasan",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Quantitative Analyst",
+            "organization": "MathEdge Analytics Pvt. Ltd.",
+            "job_duties": "Developed and implemented mathematical models to optimize financial portfolios for institutional clients. Conducted statistical analysis on large datasets to identify market trends and inform investment strategies. Collaborated with software engineers to automate risk assessment processes using advanced mathematical algorithms. Presented analytical findings to senior management and contributed to strategic decision-making discussions. Led a small team in researching novel applications of stochastic calculus in financial forecasting."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2022,
+            "position": "Research Intern \u2013 Applied Mathematics",
+            "organization": "Institute of Mathematical Sciences, Chennai",
+            "job_duties": "Assisted senior researchers in the development of computational methods for solving partial differential equations relevant to physical modeling. Performed literature reviews and synthesized current research trends in applied mathematics. Designed and executed experiments to validate new numerical techniques for matrix computations. Prepared comprehensive reports detailing research progress and outcomes for group meetings. Contributed to collaborative projects, offering insights on optimization problems in mathematical physics."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2021,
+            "degree": "M.Sc. in Mathematics",
+            "institution": "Indian Institute of Science, Bangalore",
+            "main_courses": [
+                "Real Analysis",
+                "Probability Theory",
+                "Numerical Methods",
+                "Optimization Techniques",
+                "Stochastic Processes"
+            ]
+        },
+        {
+            "start_year": 2016,
+            "end_year": 2019,
+            "degree": "B.Sc. in Mathematics",
+            "institution": "University of Madras",
+            "main_courses": [
+                "Linear Algebra",
+                "Abstract Algebra",
+                "Differential Equations",
+                "Discrete Mathematics",
+                "Complex Analysis"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2022,
+            "paper_title": "Efficient Algorithms for Large-Scale Matrix Computations in Financial Modeling",
+            "venue": "International Journal of Applied Mathematics"
+        },
+        {
+            "year": 2023,
+            "paper_title": "Stochastic Optimization Approaches for Portfolio Risk Assessment",
+            "venue": "Proceedings of the Indian Conference on Mathematical Finance"
+        }
+    ],
+    "skills": [
+        "Mathematical Modeling",
+        "Statistical Analysis",
+        "Numerical Computing (MATLAB, Python)",
+        "Optimization Techniques",
+        "Research Writing",
+        "Team Collaboration",
+        "Data Visualization"
+    ]
+}

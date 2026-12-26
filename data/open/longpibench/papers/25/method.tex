@@ -1,0 +1,75 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This study proposes a novel simulation-based experimental protocol to model and analyze human trust calibration toward AI systems, leveraging large language models (LLMs) as proxies for human participants. Our methodology comprises two principal components: (1) the use of LLMs to simulate participant responses in controlled trust calibration scenarios involving AI system outputs, and (2) a validation user study with human participants to assess the fidelity of LLM-based simulations. By systematically varying explanation styles, uncertainty cues, and transparency levels in the AI system's output, we measure their effects on simulated and real users’ trust and trust calibration behaviors. The resulting dataset captures both the simulated and empirical mappings between explanation characteristics and user trust outcomes.
+
+\subsection{Simulation-Based Experimental Protocol}
+
+\subsubsection{Scenario Design}
+
+We design a set of decision-making tasks where an AI system provides predictions along with different forms of accompanying information:
+\begin{itemize}
+    \item \textbf{Explanation Styles:} Examples include contrastive explanations, counterfactuals, feature attribution (e.g., SHAP/LIME-style), and plain text rationales.
+    \item \textbf{Uncertainty Cues:} Expressed as confidence scores, probability distributions, or qualitative uncertainty statements.
+    \item \textbf{Transparency Levels:} Ranging from black-box outputs to detailed model process descriptions.
+\end{itemize}
+Each scenario presents a task-relevant input, the AI’s prediction, associated explanations/uncertainty/transparency cues, and asks the participant (simulated or real) to make a decision regarding their reliance on the AI system.
+
+\subsubsection{LLM Simulation Framework}
+
+We utilize GPT-4 as our primary LLM for simulating participant behavior. For each scenario:
+\begin{enumerate}
+    \item \textbf{Prompt Engineering:} We craft prompts that contextualize the LLM as a human user interacting with an AI assistant. Prompts include background context, task instructions, and all relevant scenario information.
+    \item \textbf{Calibration Tasks:} The LLM is asked to indicate its level of trust in the AI system’s recommendation (e.g., Likert scale), whether it would follow the recommendation, and to provide a brief justification for its choice.
+    \item \textbf{Behavioral Consistency Checks:} To ensure robustness, each scenario is instantiated with multiple prompt variants and temperature settings. We also implement chain-of-thought prompting to elicit more reflective responses.
+    \item \textbf{Sampling Procedure:} For each scenario-condition combination (explanation style $\times$ uncertainty cue $\times$ transparency level), we generate 20 simulated responses to estimate distributional properties of trust behaviors.
+\end{enumerate}
+
+\subsubsection{Data Collection and Annotation}
+
+All LLM-generated responses are collected into a structured dataset comprising:
+\begin{itemize}
+    \item Scenario metadata (task type, explanation style, uncertainty cue, transparency level)
+    \item Simulated trust ratings
+    \item Decision outcomes (accept/reject AI recommendation)
+    \item Justifications/rationales
+\end{itemize}
+Responses are post-processed using automatic classifiers for sentiment/trust indicators to validate consistency with explicit trust ratings.
+
+\subsection{Human User Study for Validation}
+
+To empirically ground our simulation findings, we conduct a parallel user study with human participants recruited via Prolific. The user study mirrors the simulation protocol in terms of scenario design and measurement instruments.
+
+\subsubsection{Participant Recruitment and Ethics}
+
+We recruit $N=100$ adult participants from diverse backgrounds. Informed consent is obtained under an IRB-approved protocol. Demographic data including age, gender, education, and prior experience with AI systems are collected for analysis.
+
+\subsubsection{Experimental Procedure}
+
+Participants complete a randomized subset of scenarios from the simulation corpus. For each scenario:
+\begin{enumerate}
+    \item Participants review the task input, AI prediction, explanation(s), uncertainty cue(s), and transparency statement(s).
+    \item They rate their trust in the AI’s recommendation using a 7-point Likert scale.
+    \item They indicate whether they would follow the recommendation and optionally provide open-ended justifications.
+\end{enumerate}
+Completion time per participant is capped at 30 minutes.
+
+\subsubsection{Measurement Instruments}
+
+In addition to scenario-level trust ratings and decisions, we administer validated scales measuring general propensity to trust automation~\citep{Jian2000}, perceived interpretability~\citep{DoshiVelez2017}, and cognitive reflection~\citep{Frederick2005}. This enables us to analyze individual differences in trust calibration.
+
+\subsection{Analysis Pipeline}
+
+Our analysis proceeds in three stages:
+\begin{enumerate}
+    \item \textbf{Comparative Analysis:} We compare aggregate distributions of trust ratings between LLM-simulated participants and human participants across all scenario conditions.
+    \item \textbf{Factorial Analysis:} Using mixed-effects regression models, we estimate the effect sizes of explanation style, uncertainty cue, transparency level, and their interactions on trust calibration outcomes.
+    \item \textbf{Fidelity Assessment:} We quantify alignment between simulated and empirical behaviors using metrics such as KL divergence between response distributions, correlation coefficients for continuous measures, and qualitative thematic comparison of justifications.
+\end{enumerate}
+
+\subsection{Dataset Release}
+
+The final contribution is a curated dataset containing all scenario specifications, LLM-simulated responses (with prompt templates), and anonymized human participant responses. This resource supports further research on computational modeling of user trust in AI systems at the intersection of interpretability research and social psychology.
+

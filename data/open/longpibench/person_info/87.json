@@ -1,0 +1,45 @@
+{
+    "name": "\u00c9milie Laurent",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "Capgemini France",
+            "job_duties": "Developed and tested new features for a web-based internal tool using JavaScript and React. Collaborated closely with senior engineers to optimize application performance and resolve technical issues. Participated in daily stand-up meetings and contributed to sprint planning sessions. Wrote comprehensive documentation for newly implemented modules, ensuring maintainability. Assisted in integrating RESTful APIs and performed code reviews for fellow interns."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Data Science Intern",
+            "organization": "Soci\u00e9t\u00e9 G\u00e9n\u00e9rale",
+            "job_duties": "Analyzed large datasets using Python and pandas to support financial decision-making processes. Built predictive models for customer segmentation under the supervision of data scientists. Prepared detailed reports summarizing findings and presented insights to the analytics team. Automated routine data cleaning tasks to improve workflow efficiency. Collaborated with IT staff to ensure secure handling of sensitive information."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2022,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Universit\u00e9 Paris-Saclay",
+            "main_courses": [
+                "Algorithms and Data Structures",
+                "Machine Learning",
+                "Database Systems",
+                "Web Development",
+                "Software Engineering"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Python",
+        "JavaScript",
+        "React",
+        "SQL",
+        "Data Analysis",
+        "Machine Learning",
+        "Team Collaboration",
+        "Problem Solving"
+    ]
+}

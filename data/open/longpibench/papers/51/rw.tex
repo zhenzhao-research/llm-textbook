@@ -1,0 +1,26 @@
+
+\section{Related Work}
+
+In this section, we review existing research relevant to automated model validation in computational biology, focusing on the intersection of natural language processing (NLP), large language models (LLMs), and scientific verification. We organize the discussion into three subsections: (1) Computational Model Validation Methods, (2) Literature Mining and Information Extraction in Biology, and (3) LLMs for Scientific Reasoning and Verification.
+
+\subsection{Computational Model Validation Methods}
+
+Model validation is a fundamental process in computational biology, ensuring that in silico models accurately reflect empirical biological phenomena. Traditional approaches involve statistical comparison of simulation outputs with curated experimental datasets \cite{dada2011validation}, manual expert review \cite{bartocci2016model}, or semi-automated frameworks such as MEMOTE for metabolic models \cite{lieven2020memote}. These methods typically require direct access to structured experimental data and domain expertise, limiting scalability and adaptability to new findings.
+
+Recent advances have sought to automate aspects of model validation using machine learning. For example, Rahman et al.~\cite{rahman2019machine} proposed supervised learning techniques to identify discrepancies between model predictions and observed data. However, these approaches rely on pre-existing annotated datasets and do not leverage the wealth of information available in published literature. Our work extends beyond these paradigms by enabling automated cross-referencing between simulation outputs and textual descriptions of empirical results, thus broadening the scope of validation sources.
+
+\subsection{Literature Mining and Information Extraction in Biology}
+
+The task of extracting relevant biological evidence from literature has been extensively studied within the biomedical NLP community. Named entity recognition (NER), relation extraction, and event detection methods have been applied to identify experimental findings from articles, abstracts, and supplementary materials \cite{zhang2017biomedical}. Large-scale efforts such as BioNLP Shared Tasks~\cite{kim2009overview} have established benchmarks for extracting molecular interactions and cellular processes from text.
+
+Several systems focus specifically on mining evidence for biological model assessment. For instance, Textpresso~\cite{muller2004textpresso} enables structured search across full-text publications to support curation tasks. More recently, deep learning-based approaches have improved accuracy in extracting complex experimental statements~\cite{li2020deep}. Nevertheless, most existing tools are designed for information retrieval or database construction rather than direct model validation. They often require manual interpretation to bridge extracted facts with simulation results. Our study addresses this gap by integrating automated literature mining with heuristic reasoning tailored for model verification.
+
+\subsection{LLMs for Scientific Reasoning and Verification}
+
+The emergence of large language models (LLMs) has transformed scientific NLP applications, including question answering~\cite{singhal2022large}, hypothesis generation~\cite{wang2023scientific}, and automated literature review~\cite{gao2023llm}. Recent works demonstrate that LLMs can synthesize knowledge across multiple documents and reason about experimental outcomes~\cite{taylor2022galactica}. Efforts such as SciFact~\cite{wadden2020scifact} provide datasets for fact-checking scientific claims against peer-reviewed publications, showcasing the feasibility of using LLMs for claim verification.
+
+However, the application of LLMs to computational biology model validation remains underexplored. While some studies investigate LLMs' ability to interpret biomedical texts~\cite{singhal2023large}, few address the challenge of mapping textual evidence directly to simulation outputs or designing heuristics for systematic verification. Our work builds upon these advances by proposing a framework where LLMs act as automated validators—cross-referencing model results with literature-derived facts—and introducing a benchmark dataset specific to this task. This approach moves beyond generic fact-checking toward domain-aware integration of empirical evidence into computational workflows.
+
+\vspace{1em}
+In summary, our study synthesizes prior research on computational model validation, literature mining, and LLM-based scientific reasoning. By bridging these domains, we introduce a novel methodology for automating the consistency assessment between biological simulations and published experiments.
+

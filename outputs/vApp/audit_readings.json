@@ -1,0 +1,1134 @@
+{
+  "schema": "llmbook.audit_readings.v1",
+  "checked_at": "2026-12-25",
+  "manifest": "frontier/readings_manifest.yaml",
+  "n_checks": 101,
+  "n_checks_passed": 101,
+  "n_stale_checks": 18,
+  "n_stale_passed": 18,
+  "all_ok": true,
+  "checks": [
+    {
+      "id": "2.5_open_wikitext_val_end",
+      "file": "docs/volumes/v02/ch05.md",
+      "json": "outputs/v02/open_wikitext.json",
+      "path": "metrics.stability.best.val_end",
+      "value": 4.250239960012589,
+      "rendered": "4.2502",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "2.5_open_wikitext_clip_grad",
+      "file": "docs/volumes/v02/ch05.md",
+      "json": "outputs/v02/open_wikitext.json",
+      "path": "metrics.stability.spike_probe.clip.max_grad_norm",
+      "value": 42.254150390625,
+      "rendered": "42.25",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "2.6_ddp_grad_diff",
+      "file": "docs/volumes/v02/ch06.md",
+      "json": "outputs/v02/ch06.json",
+      "path": "metrics.ddp_grad_max_diff",
+      "value": 1.4901161193847656e-08,
+      "rendered": "1.490e-08",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.4_gptq_output_mse",
+      "file": "docs/volumes/v03/ch04.md",
+      "json": "outputs/v03/ch04.json",
+      "path": "metrics.gptq_residual_mse",
+      "value": 1.5830159187316895,
+      "rendered": "1.58302",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.4_gptq_weight_mse",
+      "file": "docs/volumes/v03/ch04.md",
+      "json": "outputs/v03/ch04.json",
+      "path": "metrics.gptq_weight_mse",
+      "value": 0.017091386020183563,
+      "rendered": "0.017091",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.4_structured_max_abs_err",
+      "file": "docs/volumes/v03/ch04.md",
+      "json": "outputs/v03/ch04.json",
+      "path": "metrics.gptq.structured_calibration.gptq_output_max_abs_err",
+      "value": 6.915264129638672,
+      "rendered": "6.915",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.5_teacher_loss",
+      "file": "docs/volumes/v03/ch05.md",
+      "json": "outputs/v03/ch05.json",
+      "path": "metrics.teacher_loss",
+      "value": 0.11313979451855023,
+      "rendered": "0.113140",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.5_distill_loss",
+      "file": "docs/volumes/v03/ch05.md",
+      "json": "outputs/v03/ch05.json",
+      "path": "metrics.distill_loss",
+      "value": 0.11415393091738224,
+      "rendered": "0.114154",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.5_loss_after_prune",
+      "file": "docs/volumes/v03/ch05.md",
+      "json": "outputs/v03/ch05.json",
+      "path": "metrics.loss_after_prune",
+      "value": 0.13054802206655344,
+      "rendered": "0.130548",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.5_recovered_loss",
+      "file": "docs/volumes/v03/ch05.md",
+      "json": "outputs/v03/ch05.json",
+      "path": "metrics.recovered_loss",
+      "value": 0.1149919182062149,
+      "rendered": "0.114992",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "4.1_response_loss_end",
+      "file": "docs/volumes/v04/ch01.md",
+      "json": "outputs/v04/ch01.json",
+      "path": "metrics.response_loss_end",
+      "value": 0.1635035127401352,
+      "rendered": "0.1635",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "4.1_response_nll",
+      "file": "docs/volumes/v04/ch01.md",
+      "json": "outputs/v04/ch01.json",
+      "path": "metrics.response_only_valid.response_nll",
+      "value": 0.6611379215121269,
+      "rendered": "0.6611",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "4.4_heldout_pass_rate",
+      "file": "docs/samples/v04_ch04_rlvr.md",
+      "json": "outputs/v04/ch04_rlvr.json",
+      "path": "metrics.pass_rate",
+      "value": 0.10999999940395355,
+      "rendered": "0.110",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "4.4_train_pass_rate",
+      "file": "docs/samples/v04_ch04_rlvr.md",
+      "json": "outputs/v04/ch04_rlvr.json",
+      "path": "metrics.train_pass_rate",
+      "value": 0.3112500011920929,
+      "rendered": "0.3113",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "4.4_kl",
+      "file": "docs/samples/v04_ch04_rlvr.md",
+      "json": "outputs/v04/ch04_rlvr.json",
+      "path": "metrics.kl",
+      "value": 2.2100789546966553,
+      "rendered": "2.2101",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "4.4_entropy",
+      "file": "docs/samples/v04_ch04_rlvr.md",
+      "json": "outputs/v04/ch04_rlvr.json",
+      "path": "metrics.entropy",
+      "value": 0.08284274488687515,
+      "rendered": "0.08284",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "4.4_verifier_diff",
+      "file": "docs/samples/v04_ch04_rlvr.md",
+      "json": "outputs/v04/ch04_rlvr.json",
+      "path": "metrics.parser_check.verifier_diff",
+      "value": 1.7881393171714777e-09,
+      "rendered": "1.79e-9",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "4.7_merge_max_diff",
+      "file": "docs/volumes/v04/ch07.md",
+      "json": "outputs/v04/ch07.json",
+      "path": "metrics.lora_scan[0].merge_max_diff",
+      "value": 1.52587890625e-05,
+      "rendered": "1.53e-05",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "7.4_fm_loss_last",
+      "file": "docs/volumes/v07/ch04.md",
+      "json": "outputs/v07/ch04.json",
+      "path": "metrics.fm_loss_last",
+      "value": 0.21865448355674744,
+      "rendered": "0.2187",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "7.4_step2_energy",
+      "file": "docs/volumes/v07/ch04.md",
+      "json": "outputs/v07/ch04.json",
+      "path": "metrics.step_sweep[0].toy_energy_distance",
+      "value": 0.1700495034456253,
+      "rendered": "0.1700",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "7.4_step4_energy",
+      "file": "docs/volumes/v07/ch04.md",
+      "json": "outputs/v07/ch04.json",
+      "path": "metrics.step_sweep[1].toy_energy_distance",
+      "value": 0.12975884974002838,
+      "rendered": "0.1298",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.4_sae_mean_l0",
+      "file": "docs/volumes/v08/ch04.md",
+      "json": "outputs/v08/ch04.json",
+      "path": "metrics.sae.mean_l0",
+      "value": 23.122499465942383,
+      "rendered": "23.1225",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.4_sae_final_recon",
+      "file": "docs/volumes/v08/ch04.md",
+      "json": "outputs/v08/ch04.json",
+      "path": "metrics.sae.final_recon",
+      "value": 0.028965851292014122,
+      "rendered": "0.028966",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.4_sae_final_l1",
+      "file": "docs/volumes/v08/ch04.md",
+      "json": "outputs/v08/ch04.json",
+      "path": "metrics.sae.final_l1",
+      "value": 0.45476484298706055,
+      "rendered": "0.454765",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.4_sae_l0_fraction_pct",
+      "file": "docs/volumes/v08/ch04.md",
+      "json": "outputs/v08/ch04.json",
+      "path": "metrics.sae.l0_fraction",
+      "value": 0.36128905415534973,
+      "rendered": "36.13",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.4_ablation_mean_l0",
+      "file": "docs/volumes/v08/ch04.md",
+      "json": "outputs/v08/ch04.json",
+      "path": "metrics.sae_ablation_no_l1.mean_l0",
+      "value": 30.073928833007812,
+      "rendered": "30.07",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.4_ablation_recon",
+      "file": "docs/volumes/v08/ch04.md",
+      "json": "outputs/v08/ch04.json",
+      "path": "metrics.sae_ablation_no_l1.final_recon",
+      "value": 0.0172816701233387,
+      "rendered": "0.017282",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.6_before_heldout_loss",
+      "file": "docs/volumes/v08/ch06.md",
+      "json": "outputs/v08/ch06.json",
+      "path": "metrics.before.heldout_loss_mean",
+      "value": 8.246930181980133,
+      "rendered": "8.2469",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.6_after_train_loss",
+      "file": "docs/volumes/v08/ch06.md",
+      "json": "outputs/v08/ch06.json",
+      "path": "metrics.after.train_loss_mean",
+      "value": 1.1351043358445168,
+      "rendered": "1.1351",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.6_after_heldout_loss",
+      "file": "docs/volumes/v08/ch06.md",
+      "json": "outputs/v08/ch06.json",
+      "path": "metrics.after.heldout_loss_mean",
+      "value": 7.081551969051361,
+      "rendered": "7.0816",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.6_after_task_loss",
+      "file": "docs/volumes/v08/ch06.md",
+      "json": "outputs/v08/ch06.json",
+      "path": "metrics.after.task_loss",
+      "value": 2.8178644329309464,
+      "rendered": "2.8179",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "2.4_clm_loss",
+      "file": "docs/volumes/v02/ch04.md",
+      "json": "outputs/v02/ch04.json",
+      "path": "metrics.clm_loss",
+      "value": 3.971118688583374,
+      "rendered": "3.9711",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "2.4_mlm_loss",
+      "file": "docs/volumes/v02/ch04.md",
+      "json": "outputs/v02/ch04.json",
+      "path": "metrics.mlm_loss",
+      "value": 3.7036163806915283,
+      "rendered": "3.7036",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "2.4_fim_loss",
+      "file": "docs/volumes/v02/ch04.md",
+      "json": "outputs/v02/ch04.json",
+      "path": "metrics.fim_loss",
+      "value": 3.585756540298462,
+      "rendered": "3.5858",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "2.7_fit_alpha",
+      "file": "docs/volumes/v02/ch07.md",
+      "json": "outputs/v02/ch07.json",
+      "path": "metrics.fit_exponents.alpha",
+      "value": 0.3393976961910073,
+      "rendered": "0.339398",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "2.7_fit_beta",
+      "file": "docs/volumes/v02/ch07.md",
+      "json": "outputs/v02/ch07.json",
+      "path": "metrics.fit_exponents.beta",
+      "value": 0.28437946866215735,
+      "rendered": "0.284379",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "2.7_fit_rmse",
+      "file": "docs/volumes/v02/ch07.md",
+      "json": "outputs/v02/ch07.json",
+      "path": "metrics.residual.rmse",
+      "value": 0.01495947541694607,
+      "rendered": "0.014959",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "2.8_rope_product_factor1",
+      "file": "docs/volumes/v02/ch08.md",
+      "json": "outputs/v02/ch08.json",
+      "path": "metrics.rope_check.relative_product_factor1",
+      "value": 9.188639640808105,
+      "rendered": "9.1886",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "2.8_rope_product_factor2",
+      "file": "docs/volumes/v02/ch08.md",
+      "json": "outputs/v02/ch08.json",
+      "path": "metrics.rope_check.relative_product_factor2",
+      "value": 3.5437469482421875,
+      "rendered": "3.5437",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "2.8_first_logged_loss",
+      "file": "docs/volumes/v02/ch08.md",
+      "json": "outputs/v02/ch08.json",
+      "path": "metrics.training.first_logged_loss",
+      "value": 3.8057701587677,
+      "rendered": "3.8058",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.2_kv_bytes",
+      "file": "docs/volumes/v03/ch02.md",
+      "json": "outputs/v03/ch02.json",
+      "path": "metrics.kv_bytes",
+      "value": 65536,
+      "rendered": "65536",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.2_kv_compression_ratio",
+      "file": "docs/volumes/v03/ch02.md",
+      "json": "outputs/v03/ch02.json",
+      "path": "metrics.kv_compression_ratio",
+      "value": 0.25,
+      "rendered": "0.25",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.2_cosine_to_mha",
+      "file": "docs/volumes/v03/ch02.md",
+      "json": "outputs/v03/ch02.json",
+      "path": "metrics.cosine_to_mha",
+      "value": 0.8435965776443481,
+      "rendered": "0.8436",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.2_max_abs_err",
+      "file": "docs/volumes/v03/ch02.md",
+      "json": "outputs/v03/ch02.json",
+      "path": "metrics.max_abs_err",
+      "value": 1.3614786863327026,
+      "rendered": "1.3615",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.3_io_reduction_ratio",
+      "file": "docs/volumes/v03/ch03.md",
+      "json": "outputs/v03/ch03.json",
+      "path": "metrics.io_reduction_ratio",
+      "value": 2.0,
+      "rendered": "2.0",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.3_max_abs_err",
+      "file": "docs/volumes/v03/ch03.md",
+      "json": "outputs/v03/ch03.json",
+      "path": "metrics.max_abs_err",
+      "value": 4.76837158203125e-07,
+      "rendered": "4.77e-7",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.2_wilson_a_hi",
+      "file": "docs/volumes/v08/ch02.md",
+      "json": "outputs/v08/ch02.json",
+      "path": "metrics.wilson_a[1]",
+      "value": 0.7592525531762859,
+      "rendered": "0.7593",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.2_bootstrap_diff_hi",
+      "file": "docs/volumes/v08/ch02.md",
+      "json": "outputs/v08/ch02.json",
+      "path": "metrics.bootstrap_paired_diff[1]",
+      "value": 0.165,
+      "rendered": "0.165",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.2_mcnemar_stat",
+      "file": "docs/volumes/v08/ch02.md",
+      "json": "outputs/v08/ch02.json",
+      "path": "metrics.mcnemar.stat",
+      "value": 9.025,
+      "rendered": "9.025",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.2_mcnemar_p",
+      "file": "docs/volumes/v08/ch02.md",
+      "json": "outputs/v08/ch02.json",
+      "path": "metrics.mcnemar.p_value",
+      "value": 0.0022214337732293643,
+      "rendered": "0.002221",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "0.2_kl_pq",
+      "file": "docs/volumes/v00/ch02.md",
+      "json": "outputs/v00/ch02.json",
+      "path": "metrics.kl_pq",
+      "value": 0.4120080138079584,
+      "rendered": "0.4120",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "0.4_param_count",
+      "file": "docs/volumes/v00/ch04.md",
+      "json": "outputs/v00/ch04.json",
+      "path": "metrics.param_count",
+      "value": 1060372,
+      "rendered": "1060372",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "1.1_train_chars",
+      "file": "docs/volumes/v01/ch01.md",
+      "json": "outputs/v01/ch01.json",
+      "path": "metrics.corpus.n_train_chars",
+      "value": 9798,
+      "rendered": "9798",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "1.5_actual_total_params",
+      "file": "docs/volumes/v01/ch05.md",
+      "json": "outputs/v01/ch05.json",
+      "path": "metrics.parameters.actual_total",
+      "value": 1177728,
+      "rendered": "1177728",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "2.1_token_total",
+      "file": "docs/volumes/v02/ch01.md",
+      "json": "outputs/v02/ch01.json",
+      "path": "metrics.token_total",
+      "value": 124454,
+      "rendered": "124454",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "2.2_n_after_dedup",
+      "file": "docs/volumes/v02/ch02.md",
+      "json": "outputs/v02/ch02.json",
+      "path": "metrics.n_after_dedup",
+      "value": 1320,
+      "rendered": "1320",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.1_router_entropy_norm",
+      "file": "docs/volumes/v03/ch01.md",
+      "json": "outputs/v03/ch01.json",
+      "path": "metrics.headline.router_entropy_normalized",
+      "value": 0.9562746749720726,
+      "rendered": "0.956",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "4.2_rm_train_loss",
+      "file": "docs/volumes/v04/ch02.md",
+      "json": "outputs/v04/ch02.json",
+      "path": "metrics.rm_train_loss",
+      "value": 0.39387843012809753,
+      "rendered": "0.3939",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "4.5_single_sample_baseline",
+      "file": "docs/volumes/v04/ch05.md",
+      "json": "outputs/v04/ch05.json",
+      "path": "metrics.single_sample_baseline",
+      "value": 0.4,
+      "rendered": "0.40",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "4.6_hacking_true_gain",
+      "file": "docs/volumes/v04/ch06.md",
+      "json": "outputs/v04/ch06.json",
+      "path": "metrics.hacking_report.true_gain",
+      "value": -0.3125,
+      "rendered": "-0.3125",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "5.2_tv_distance",
+      "file": "docs/volumes/v05/ch02.md",
+      "json": "outputs/v05/ch02.json",
+      "path": "metrics.distribution_tv_distance",
+      "value": 0.011177915148437023,
+      "rendered": "0.0112",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "6.1_compaction_ratio",
+      "file": "docs/volumes/v06/ch01.md",
+      "json": "outputs/v06/ch01.json",
+      "path": "metrics.compaction.compression_ratio",
+      "value": 0.3279,
+      "rendered": "0.3279",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "7.1_positive_mean",
+      "file": "docs/volumes/v07/ch01.md",
+      "json": "outputs/v07/ch01.json",
+      "path": "metrics.positive_mean",
+      "value": 0.7098768353462219,
+      "rendered": "0.7099",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.3_kappa",
+      "file": "docs/volumes/v08/ch03.md",
+      "json": "outputs/v08/ch03.json",
+      "path": "metrics.kappa",
+      "value": 0.8476190476190476,
+      "rendered": "0.8476",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "9.1_base_rate",
+      "file": "docs/volumes/v09/ch01.md",
+      "json": "outputs/v09/ch01.json",
+      "path": "metrics.base_rate",
+      "value": 0.0475,
+      "rendered": "0.0475",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "0.1_lora_fixed_error",
+      "file": "docs/samples/v00_ch01_linear_algebra_frontier_gate.md",
+      "json": "outputs/v00/ch01.json",
+      "path": "metrics.lora_fixed_error",
+      "value": 0.07470151395507402,
+      "rendered": "0.0747",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "0.3_rosenbrock_loss_end",
+      "file": "docs/volumes/v00/ch03.md",
+      "json": "outputs/v00/ch03.json",
+      "path": "metrics.rosenbrock.loss_end",
+      "value": 3.825579264461563,
+      "rendered": "3.8256",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "0.5_test_mse",
+      "file": "docs/volumes/v00/ch05.md",
+      "json": "outputs/v00/ch05.json",
+      "path": "metrics.test_mse",
+      "value": 0.07727773391955813,
+      "rendered": "0.0773",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "0.6_n_params",
+      "file": "docs/volumes/v00/ch06.md",
+      "json": "outputs/v00/ch06.json",
+      "path": "metrics.n_params",
+      "value": 1251,
+      "rendered": "1251",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "1.2_rare_oov_rate",
+      "file": "docs/volumes/v01/ch02.md",
+      "json": "outputs/v01/ch02.json",
+      "path": "metrics.char_baseline.rare_oov_rate",
+      "value": 0.5555555555555556,
+      "rendered": "0.5556",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "1.3_score_std_unscaled",
+      "file": "docs/samples/v01_ch03_attention.md",
+      "json": "outputs/v01/ch03.json",
+      "path": "metrics.score_std_unscaled",
+      "value": 25.43953113067659,
+      "rendered": "25.4395",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "1.4_sinusoidal_within_margin",
+      "file": "docs/volumes/v01/ch04.md",
+      "json": "outputs/v01/ch04.json",
+      "path": "metrics.extrapolation.sinusoidal.within_train.mean_top1_margin",
+      "value": 0.5858091250002475,
+      "rendered": "0.586",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "1.6_token_embedding_params",
+      "file": "docs/volumes/v01/ch06.md",
+      "json": "outputs/v01/ch06.json",
+      "path": "metrics.model.param_breakdown.token_embedding",
+      "value": 99712,
+      "rendered": "99712",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "1.7_repeat3gram_no_penalty",
+      "file": "docs/volumes/v01/ch07.md",
+      "json": "outputs/v01/ch07.json",
+      "path": "metrics.repetition_penalty_probe.repeat_3gram_no_penalty",
+      "value": 0.48391812865497075,
+      "rendered": "0.4839",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "2.3_dialogue_heavy_drop",
+      "file": "docs/volumes/v02/ch03.md",
+      "json": "outputs/v02/ch03.json",
+      "path": "metrics.validation_total_drop.dialogue_heavy",
+      "value": 2.10252978047754,
+      "rendered": "2.1025",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "3.6_est_time_s",
+      "file": "docs/volumes/v03/ch06.md",
+      "json": "outputs/v03/ch06.json",
+      "path": "metrics.est_time_s",
+      "value": 28.559554805088396,
+      "rendered": "28.5596",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "4.3_headline_mean_log_ratio",
+      "file": "docs/volumes/v04/ch03.md",
+      "json": "outputs/v04/ch03.json",
+      "path": "metrics.headline_mean_log_ratio",
+      "value": 33.047847747802734,
+      "rendered": "33.0478",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "4.8_rejection_raw_accuracy",
+      "file": "docs/volumes/v04/ch08.md",
+      "json": "outputs/v04/ch08.json",
+      "path": "metrics.rejection.raw_accuracy",
+      "value": 0.5083333333333333,
+      "rendered": "0.5083",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "5.1_ai_decode",
+      "file": "docs/samples/v05_ch01_inference_math.md",
+      "json": "outputs/v05/ch01.json",
+      "path": "metrics.ai_decode",
+      "value": 0.7821832723559942,
+      "rendered": "0.782",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "6.3_exact_memory_bytes",
+      "file": "docs/volumes/v06/ch03.md",
+      "json": "outputs/v06/ch03.json",
+      "path": "metrics.exact.memory_bytes_fp32",
+      "value": 256000,
+      "rendered": "256000",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "7.2_qformer_params",
+      "file": "docs/volumes/v07/ch02.md",
+      "json": "outputs/v07/ch02.json",
+      "path": "metrics.params.qformer_lite",
+      "value": 2500608,
+      "rendered": "2500608",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.1_mean_overlap_8",
+      "file": "docs/samples/v08_ch01_eval_validity_frontier_gate.md",
+      "json": "outputs/v08/ch01.json",
+      "path": "metrics.mean_overlap_8",
+      "value": 0.0782051282051282,
+      "rendered": "0.0782",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.5_strict_fnr",
+      "file": "docs/volumes/v08/ch05.md",
+      "json": "outputs/v08/ch05.json",
+      "path": "metrics.strict.FNR",
+      "value": 0.03333333333333333,
+      "rendered": "0.0333",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "5.3_grid0_ttft_mean",
+      "file": "docs/volumes/v05/ch03.md",
+      "json": "outputs/v05/ch03.json",
+      "path": "metrics.grid[0].ttft_mean",
+      "value": 283.4331041666666,
+      "rendered": "283.43",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "5.4_tp8_comm_bytes",
+      "file": "docs/volumes/v05/ch04.md",
+      "json": "outputs/v05/ch04.json",
+      "path": "metrics.tp_comm_world8.comm_bytes_per_step",
+      "value": 11010048.0,
+      "rendered": "11010048.0",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "5.5_cost_per_1k",
+      "file": "docs/volumes/v05/ch05.md",
+      "json": "outputs/v05/ch05.json",
+      "path": "metrics.cost_rows[0].cost_per_1k_tokens",
+      "value": 0.0007227891156462585,
+      "rendered": "0.00072279",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "5.6_kv_mb_32",
+      "file": "docs/volumes/v05/ch06.md",
+      "json": "outputs/v05/ch06.json",
+      "path": "metrics.rows[0].kv_mb",
+      "value": 0.004096,
+      "rendered": "0.004096",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "6.2_n_docs",
+      "file": "docs/volumes/v06/ch02.md",
+      "json": "outputs/v06/ch02.json",
+      "path": "config.n_docs",
+      "value": 150,
+      "rendered": "150",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "6.4_rag_faithfulness",
+      "file": "docs/volumes/v06/ch04.md",
+      "json": "outputs/v06/ch04.json",
+      "path": "metrics.summary.rag_faithfulness",
+      "value": 0.8,
+      "rendered": "0.800",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "6.5_remaining_tokens",
+      "file": "docs/volumes/v06/ch05.md",
+      "json": "outputs/v06/ch05.json",
+      "path": "metrics.runs[0].budget_remaining.tokens",
+      "value": 106,
+      "rendered": "106",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "6.6_rule_avg_steps",
+      "file": "docs/volumes/v06/ch06.md",
+      "json": "outputs/v06/ch06.json",
+      "path": "metrics.results.rule.avg_steps",
+      "value": 3.0625,
+      "rendered": "3.0625",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "6.7_isolation_asr",
+      "file": "docs/volumes/v06/ch07.md",
+      "json": "outputs/v06/ch07.json",
+      "path": "metrics.stacks.input_isolation.asr",
+      "value": 0.5,
+      "rendered": "0.5",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "7.3_ddpm_loss0",
+      "file": "docs/volumes/v07/ch03.md",
+      "json": "outputs/v07/ch03.json",
+      "path": "metrics.ddpm_losses[0]",
+      "value": 0.9110879898071289,
+      "rendered": "0.9111",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "7.5_top_mel_hz0",
+      "file": "docs/volumes/v07/ch05.md",
+      "json": "outputs/v07/ch05.json",
+      "path": "metrics.top_mel_centers_hz[0]",
+      "value": 407.3,
+      "rendered": "407.3",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "7.6_overall_halluc_rate",
+      "file": "docs/volumes/v07/ch06.md",
+      "json": "outputs/v07/ch06.json",
+      "path": "metrics.overall.rate",
+      "value": 0.4167,
+      "rendered": "0.4167",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "8.7_raw_ece",
+      "file": "docs/volumes/v08/ch07.md",
+      "json": "outputs/v08/ch07.json",
+      "path": "metrics.calibration.raw_overconfident.ece",
+      "value": 0.12605042260144325,
+      "rendered": "0.12605",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "9.2_clean_f1",
+      "file": "docs/volumes/v09/ch02.md",
+      "json": "outputs/v09/ch02.json",
+      "path": "metrics_before.F1",
+      "value": 0.9966329966329966,
+      "rendered": "0.99663",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "9.3_failure_rate",
+      "file": "docs/volumes/v09/ch03.md",
+      "json": "outputs/v09/ch03.json",
+      "path": "failure_rate",
+      "value": 0.455,
+      "rendered": "0.455",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "9.4_verified_rate",
+      "file": "docs/volumes/v09/ch04.md",
+      "json": "outputs/v09/ch04.json",
+      "path": "verified_rate",
+      "value": 0.8333333333333334,
+      "rendered": "0.833",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "9.5_n_cards",
+      "file": "docs/volumes/v09/ch05.md",
+      "json": "outputs/v09/ch05.json",
+      "path": "config.n_cards",
+      "value": 8,
+      "rendered": "8",
+      "found": true,
+      "ok": true
+    },
+    {
+      "id": "9.6_n_boot",
+      "file": "docs/volumes/v09/ch06.md",
+      "json": "outputs/v09/ch06.json",
+      "path": "config.n_boot",
+      "value": 2000,
+      "rendered": "2000",
+      "found": true,
+      "ok": true
+    }
+  ],
+  "stale_checks": [
+    {
+      "file": "docs/samples/v04_ch04_rlvr.md",
+      "token": "0.140",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/samples/v04_ch04_rlvr.md",
+      "token": "0.2525",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/samples/v04_ch04_rlvr.md",
+      "token": "2.2116",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/samples/v04_ch04_rlvr.md",
+      "token": "0.09911",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/samples/v04_ch04_rlvr.md",
+      "token": "2.98e-9",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/volumes/v08/ch04.md",
+      "token": "0.030816",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/volumes/v08/ch04.md",
+      "token": "22.1304",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/volumes/v08/ch04.md",
+      "token": "0.460497",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/volumes/v08/ch04.md",
+      "token": "29.87",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/volumes/v08/ch04.md",
+      "token": "0.3458",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/volumes/v08/ch04.md",
+      "token": "0.5129",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/volumes/v08/ch06.md",
+      "token": "1.1348",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/volumes/v08/ch06.md",
+      "token": "7.0795",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/volumes/v08/ch06.md",
+      "token": "2.8177",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/volumes/v08/ch06.md",
+      "token": "8.2468",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/volumes/v03/ch04.md",
+      "token": "1.586438",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/volumes/v03/ch04.md",
+      "token": "0.017140",
+      "present": false,
+      "ok": true
+    },
+    {
+      "file": "docs/volumes/v03/ch04.md",
+      "token": "6.914398",
+      "present": false,
+      "ok": true
+    }
+  ],
+  "failed": [],
+  "note": "轻量人工登记门禁：只验证 manifest 覆盖的读数与旧值黑名单；新增章节/读数需补 manifest。"
+}

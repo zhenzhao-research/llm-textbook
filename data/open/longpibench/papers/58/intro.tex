@@ -1,0 +1,21 @@
+
+\section{Introduction}
+
+Simulation software plays a pivotal role in advancing scientific discovery and engineering design. Tools such as COMSOL Multiphysics and LAMMPS have become indispensable for modeling complex physical phenomena, enabling researchers to conduct experiments that would be prohibitively expensive, time-consuming, or impossible in the real world. However, leveraging the full potential of these platforms often demands specialized knowledge of domain-specific scripting languages, intricate configuration files, and detailed parameter settings. This steep learning curve can hinder accessibility, slow down research workflows, and present significant barriers for interdisciplinary collaboration.
+
+Recent advances in large language models (LLMs) have demonstrated remarkable capabilities in understanding and generating human language across diverse domains~\cite{brown2020language,chowdhery2022palm}. These models are increasingly being adopted as natural language interfaces (NLIs) to facilitate human-computer interaction in areas such as code generation~\cite{chen2021evaluating}, data analysis~\cite{liu2023llm}, and robotics control~\cite{huang2022inner}. Despite these successes, the integration of LLM-driven NLIs with scientific simulation software remains underexplored. Existing approaches typically focus on either predefined command templates or limited forms of interaction that do not fully harness the reasoning abilities of modern LLMs. Moreover, prior work has not systematically evaluated the accuracy, usability, and safety of LLM-powered interfaces in high-stakes scientific contexts where errors can propagate to flawed analyses or costly experimental follow-ups.
+
+This gap highlights an urgent need for systems that can bridge the divide between natural language intent and the technical requirements of simulation platforms. Such systems would empower a broader range of scientists and engineers—including those without deep programming expertise—to interact fluidly with sophisticated simulation tools. By translating natural language instructions into executable scripts and interpreting simulation outputs back into accessible descriptions, these interfaces could democratize access to advanced computational resources while maintaining rigorous standards of correctness and safety.
+
+In this work, we propose \textbf{LLM-Powered Natural Language Interface for Simulation Software}, a system that enables users to control complex simulation environments using conversational language. Our approach leverages state-of-the-art large language models to (1) parse user intents expressed in natural language; (2) generate corresponding simulation scripts tailored to specific platforms such as COMSOL or LAMMPS; and (3) interpret simulation results by summarizing outputs in clear, descriptive text. To ensure reliability and trustworthiness, our framework incorporates mechanisms for task verification and error mitigation, addressing the unique challenges posed by scientific computation. We conduct comprehensive evaluations of our system's task accuracy, usability through user studies, and safety via adversarial testing in representative physics and engineering scenarios.
+
+Our contributions are summarized as follows:
+
+\begin{itemize}
+    \item We introduce a novel end-to-end framework that integrates large language models with widely-used scientific simulation software, enabling seamless control through natural language commands.
+    \item We develop methods for translating free-form user intents into platform-specific simulation scripts and for converting complex simulation outputs into human-readable explanations.
+    \item We design and implement evaluation protocols assessing task accuracy, usability, and safety of LLM-driven interfaces in realistic physics and engineering use cases.
+    \item We provide an extensive empirical analysis—including both quantitative metrics and qualitative user feedback—demonstrating the effectiveness and limitations of our approach.
+\end{itemize}
+
+By bridging the gap between natural language understanding and scientific computation, our work aims to lower barriers to entry for simulation-driven research while promoting safer and more efficient workflows across disciplines.

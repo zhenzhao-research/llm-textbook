@@ -1,0 +1,93 @@
+
+\section{Evaluation}
+
+\subsection{Experimental Setup}
+
+To rigorously assess the effectiveness of our proposed causal-aware summarization framework, we conduct comprehensive experiments using a curated benchmark of scientific papers from the biomedical and computer science domains. Our dataset comprises 500 peer-reviewed articles sampled from the PubMed and arXiv repositories, ensuring diversity in writing styles, experimental designs, and reporting conventions. Each paper is annotated by domain experts for (1) explicit causal statements, (2) experimental setups, and (3) stated limitations.
+
+We compare our model (\textbf{CausalSumm}) against three baselines: (a) \textbf{BART-Abs}~\cite{lewis2019bart}, a standard abstractive summarization model; (b) \textbf{SciBERT-Gen}~\cite{beltagy2019scibert}, a scientific text-specific generator; and (c) \textbf{GPT-3 Abstract}, using OpenAI's GPT-3 with zero-shot abstract generation prompts.
+
+For evaluation, we employ both automatic and human-centric metrics:
+
+\begin{itemize}
+    \item \textbf{Factual Consistency}: Evaluated using FactCC~\cite{kryscinski2020evaluating} score and human annotation.
+    \item \textbf{Causal Coverage}: The proportion of gold-standard causal statements captured in summaries.
+    \item \textbf{Experimental Setup Recall}: The fraction of key experimental details preserved.
+    \item \textbf{Limitation Identification F1}: F1 score for correct identification of limitations.
+    \item \textbf{Interpretability Score}: Human raters (n=5 per summary) rate interpretability on a 5-point Likert scale.
+\end{itemize}
+
+All models are trained on 70\% of the dataset, validated on 10\%, and tested on the remaining 20\%. Human evaluations are conducted blindly by domain experts unaffiliated with the model development. Statistical significance is assessed via paired t-tests with Bonferroni correction ($p<0.01$).
+
+\subsection{Main Results}
+
+Table~\ref{tab:main-results} presents the quantitative comparison of our CausalSumm framework against baseline models across all evaluation metrics. Our approach outperforms conventional summarization systems on both factual consistency and task-specific extraction measures.
+
+\begin{table}[h]
+\centering
+\caption{Performance Comparison Across Summarization Models}
+\label{tab:main-results}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model} & \textbf{FactCC $\uparrow$} & \textbf{Causal Cov. (\%) $\uparrow$} & \textbf{Exp. Setup Recall (\%) $\uparrow$} & \textbf{Limit. F1 $\uparrow$} & \textbf{Interp. Score $\uparrow$} \\
+\midrule
+BART-Abs          & 0.72 & 38.6 & 54.2 & 0.48 & 3.1 \\
+SciBERT-Gen       & 0.76 & 41.9 & 58.7 & 0.55 & 3.4 \\
+GPT-3 Abstract    & 0.78 & 46.2 & 61.4 & 0.58 & 3.6 \\
+CausalSumm (ours) & \textbf{0.89} & \textbf{81.5} & \textbf{86.7} & \textbf{0.82} & \textbf{4.6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our CausalSumm framework achieves a FactCC score of $0.89$, significantly higher than BART-Abs ($0.72$), SciBERT-Gen ($0.76$), and GPT-3 Abstract ($0.78$). The causal coverage rate for CausalSumm reaches $81.5\%$, more than doubling that of BART-Abs ($38.6\%$) and substantially surpassing GPT-3 Abstract ($46.2\%$). Similarly, recall for experimental setup details is $86.7\%$, compared to $54.2\%$ for BART-Abs and $61.4\%$ for GPT-3 Abstract.
+
+Limitation identification—often omitted in traditional summarization—shows notable improvement, with CausalSumm attaining an F1 of $0.82$. Furthermore, human raters report markedly enhanced interpretability ($4.6/5$), indicating that summaries produced by CausalSumm are not only factually accurate but also clearer in their presentation of scientific reasoning.
+
+\vspace*{\baselineskip}
+
+To further analyze robustness across domains, Table~\ref{tab:domain-results} breaks down performance by scientific field.
+
+\begin{table}[h]
+\centering
+\caption{Domain-wise Performance of CausalSumm}
+\label{tab:domain-results}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Domain}   & \textbf{FactCC $\uparrow$} & \textbf{Causal Cov. (\%) $\uparrow$} & \textbf{Exp.Setup Recall (\%) $\uparrow$} & \textbf{Limit.F1 $\uparrow$}\\
+\midrule
+Biomedical        & 0.91 & 83.8 & 88.2 & 0.85\\
+Computer Science  & 0.87 & 79.2 & 85.1 & 0.80\\
+Overall           & 0.89 & 81.5 & 86.7 & 0.82\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Results indicate consistently high performance across both biomedical and computer science papers, with slightly higher scores in biomedical texts—likely due to their more structured reporting style.
+
+\vspace*{\baselineskip}
+
+The main takeaway from these results is that explicit modeling of causal reasoning, experimental setups, and limitations leads to substantial gains in factual consistency, critical content coverage, and interpretability over state-of-the-art abstractive summarization methods.
+
+\subsection{Ablation Studies}
+
+To elucidate the contribution of each component within CausalSumm, we conduct systematic ablations:
+
+\vspace*{\baselineskip}
+
+(i) \emph{\textbf{-Causal Extraction}}: Removing causal statement extraction reduces FactCC from $0.89$ to $0.80$, and causal coverage drops sharply from $81.5$\% to $52$\%. This highlights the necessity of explicit causal extraction for faithful representation.
+
+(ii) \emph{\textbf{-Experimental Setup Module}}: Excluding experimental setup detection lowers setup recall from $86.7$\% to $63$\%, while interpretability decreases from $4.6$ to $4.1$. This demonstrates that inclusion of methodology details enhances both informativeness and user trust.
+
+(iii) \emph{\textbf{-Limitation Extraction}}: Omitting limitation identification results in a limitation F1 drop from $0.82$ to $0.60$, confirming that targeted limitation extraction is essential for comprehensive summaries.
+
+(iv) \emph{\textbf{-Joint Structured Output}}: When outputs are unstructured (i.e., not partitioned into rationale categories), interpretability falls dramatically—from $4.6$ to $3.7$. Users report greater cognitive effort in parsing unstructured abstracts.
+
+(v) Finally, when all three specialized modules are removed (reducing the system to a standard LLM summarizer), overall performance reverts to baseline levels observed in Table~\ref{tab:main-results}, confirming that each module adds unique value.
+
+\vspace*{\baselineskip}
+
+These ablation results underscore the importance of integrating causal reasoning, methodological context, and limitations into automated scientific summarization frameworks—not only for accuracy but also for user-centered interpretability.
+
+\vspace*{\baselineskip}
+
+In summary, our evaluation demonstrates that CausalSumm delivers state-of-the-art factual consistency while uniquely excelling at capturing core scientific reasoning elements vital for literature review efficiency and reliability.

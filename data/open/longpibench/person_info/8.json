@@ -1,0 +1,58 @@
+{
+    "name": "Rohit Sharma",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Electrical Design Engineer",
+            "organization": "Larsen & Toubro Limited",
+            "job_duties": "Lead the design and development of electrical systems for industrial automation projects, ensuring compliance with safety standards and client specifications. Collaborated with cross-functional teams to integrate new technologies into existing workflows, resulting in a 15% increase in system efficiency. Conducted regular troubleshooting and maintenance of high-voltage equipment, minimizing downtime and optimizing operational reliability. Prepared detailed technical documentation and reports for project stakeholders, facilitating clear communication and project tracking. Mentored junior engineers and interns, providing guidance on circuit analysis, simulation software, and best practices in electrical engineering."
+        },
+        {
+            "start_year": 2021,
+            "end_year": 2022,
+            "position": "Intern \u2013 Power Systems",
+            "organization": "Tata Power Company Limited",
+            "job_duties": "Assisted senior engineers in performing load flow studies and short-circuit analysis for urban power distribution networks. Supported the implementation of smart grid solutions by configuring remote monitoring devices and analyzing real-time data trends. Participated in site visits to substations to inspect equipment installations and ensure adherence to safety protocols. Developed MATLAB scripts for simulating fault scenarios and evaluating system resilience under various conditions. Presented findings during weekly team meetings, contributing insights that improved project outcomes and operational planning."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2019,
+            "end_year": 2021,
+            "degree": "M.Tech in Electrical Engineering",
+            "institution": "Indian Institute of Technology Bombay",
+            "main_courses": [
+                "Power System Analysis",
+                "Advanced Control Systems",
+                "Renewable Energy Technologies",
+                "High Voltage Engineering",
+                "Digital Signal Processing"
+            ]
+        },
+        {
+            "start_year": 2015,
+            "end_year": 2019,
+            "degree": "B.Tech in Electrical Engineering",
+            "institution": "National Institute of Technology Karnataka",
+            "main_courses": [
+                "Electrical Machines",
+                "Circuit Theory",
+                "Microprocessors & Embedded Systems",
+                "Electromagnetic Fields",
+                "Instrumentation & Measurements"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Power System Design",
+        "MATLAB & Simulink",
+        "PLC Programming",
+        "AutoCAD Electrical",
+        "Project Management",
+        "Team Leadership",
+        "Technical Documentation",
+        "Troubleshooting High-Voltage Equipment"
+    ]
+}

@@ -1,0 +1,31 @@
+
+\section{Related Work}
+
+In this section, we situate our work within the broader context of research on human preference modeling, dataset generation for reinforcement learning from human feedback (RLHF), large language models (LLMs) as data generators, and evaluation methods for preference datasets. We identify key gaps that our proposed LLM-aided benchmark generation pipeline addresses.
+
+\subsection{Human Preference Modeling and RLHF Benchmarks}
+
+Human preference modeling is central to the development of AI systems aligned with user values and expectations. The RLHF paradigm~\cite{christiano2017deep} leverages human-annotated comparisons between model outputs to fine-tune agents via reward modeling. Recent advances in RLHF have led to significant improvements in natural language generation~\cite{stiennon2020learning, ouyang2022training}, dialogue systems~\cite{li2016deep}, and instruction-following models~\cite{wei2021finetuned}. These efforts typically rely on curated datasets such as OpenAI's WebGPT~\cite{webgpt}, Anthropic's HH-RLHF~\cite{bai2022training}, and Stanford's Alpaca~\cite{alpaca}, which collect human judgments over pairs or sets of candidate responses.
+
+However, the collection of high-quality preference data remains a bottleneck due to cost, scalability, and potential annotation biases~\cite{tamkin2023crowdsourcing}. While synthetic data augmentation techniques have been explored~\cite{sharma2023synthetic}, there is limited work on systematic, controlled generation of diverse and balanced benchmarks specifically tailored for preference modeling. Our work addresses this gap by leveraging LLMs to generate scalable preference datasets with explicit control over diversity and balance.
+
+\subsection{LLMs as Data Generators}
+
+Recent studies have demonstrated the utility of large language models as synthetic data generators across various domains, including question-answering~\cite{brown2020language}, code synthesis~\cite{chen2021evaluating}, and knowledge base construction~\cite{yu2022generate}. In particular, LLMs have shown remarkable ability to generate plausible text samples conditioned on prompts, enabling automated augmentation of training corpora~\cite{wang2022self}. Synthetic data produced by LLMs has been used to bootstrap downstream tasks where labeled examples are scarce or expensive to obtain~\cite{gao2023scaling}.
+
+Nevertheless, concerns remain regarding the fidelity, diversity, and representativeness of LLM-generated data compared to genuine human annotations~\cite{gilardi2023chatgpt}. Prior works have explored prompt engineering~\cite{reynolds2021prompt} and iterative refinement strategies~\cite{zhou2023lima} to improve quality. Yet, there is little research on leveraging LLMs specifically for generating controlled preference pairs suitable for RLHF pipelines. Our approach introduces a generative pipeline that incorporates explicit mechanisms for balancing and diversifying generated preferences, filling an important methodological gap.
+
+\subsection{Automatic and Human Evaluation of Preference Data}
+
+Evaluating the quality of preference datasets is crucial for reliable model training and benchmarking. Traditional approaches rely heavily on human annotators to assess clarity, relevance, and consistency of preference pairs~\cite{stiennon2020learning}. Automatic metrics such as perplexity, semantic similarity scores~\cite{reimers2019sentence}, and task-specific classifiers have also been employed to estimate data quality at scale. Some works investigate hybrid evaluation schemes combining both human review and automated scoring to achieve robust assessments while reducing annotation costs~\cite{santurkar2018computer}.
+
+Despite these advances, existing evaluations often focus narrowly on output quality rather than the underlying diversity or balance within the dataset itself. Recent works propose metrics for dataset diversity~\cite{simonoff2019measuring} and bias detection~\cite{sheng2019woman}, but application in the context of RLHF preference benchmarks remains limited. Our research extends these evaluation paradigms by systematically quantifying both quality and diversity through integrated human review and automatic analysis tailored for LLM-generated preference pairs.
+
+\subsection{Scalable Benchmark Generation Pipelines}
+
+The need for scalable benchmark creation has driven interest in automated dataset generation frameworks across machine learning subfields. Approaches such as Data Programming~\cite{ratner2017snorkel} and weak supervision pipelines enable rapid expansion of labeled corpora but often lack fine-grained control over content attributes relevant for specific tasks like preference modeling. Recent efforts in synthetic benchmarking include adversarial example generation~\cite{zhang2019adversarial} and scenario-based test suites for language understanding models~\cite{wang2019glue}. However, these frameworks rarely address the unique requirements of RLHF—namely, the collection of nuanced comparative judgments reflecting authentic human preferences.
+
+Our contribution builds upon these foundations by introducing an end-to-end generative pipeline that harnesses LLM capabilities for scalable production of diverse, balanced human preference benchmarks. By integrating rigorous evaluation protocols and supporting downstream RLHF workflows, our method provides a practical solution to longstanding challenges in benchmark generation for alignment research.
+
+% References cited above should be included in the bibliography.
+

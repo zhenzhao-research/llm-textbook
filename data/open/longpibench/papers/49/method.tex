@@ -1,0 +1,74 @@
+
+\section{Methodology}
+
+In this section, we detail the methodology employed by our system for data-driven scientific paper reproduction using Large Language Model (LLM) agents. The overarching goal of our approach is to automate the process of extracting computational experiment details from scientific publications and executing these experiments to evaluate reproducibility. Our method comprises four main components: (1) Paper Ingestion and Preprocessing, (2) Experiment Extraction via LLM Agents, (3) Automated Experiment Execution, and (4) Reproducibility Assessment and Benchmark Construction. Each component is described in detail below.
+
+\subsection{Paper Ingestion and Preprocessing}
+
+Our pipeline begins with the ingestion of scientific papers from publicly available repositories such as arXiv, ACL Anthology, and conference proceedings from venues like AAAI and ICLR. We focus on papers that describe computational experiments with publicly accessible code or datasets. To facilitate downstream processing, each paper is converted into a structured format using PDF parsing tools~\cite{grobid}. Textual content is segmented into logical sections (e.g., Abstract, Introduction, Methods, Results), and figures, tables, and mathematical formulas are extracted where feasible.
+
+To ensure the quality of input documents, we implement filtering criteria based on metadata completeness (e.g., presence of code links, dataset names) and clarity of experimental descriptions. Papers failing to meet minimal standards are excluded from further analysis. This preprocessing step yields a curated set of candidate papers suitable for automated experiment extraction.
+
+\subsection{Experiment Extraction via LLM Agents}
+
+At the core of our system lies a suite of LLM agents fine-tuned for scientific document understanding and information extraction. These agents are tasked with identifying key components necessary for experiment reproduction:
+
+\begin{itemize}
+    \item \textbf{Methods}: Extraction of model architectures, algorithmic steps, and experimental procedures.
+    \item \textbf{Datasets}: Identification of dataset names, sources, preprocessing steps, splits, and download instructions.
+    \item \textbf{Hyperparameters}: Parsing hyperparameter settings such as learning rates, batch sizes, number of epochs, optimizer types, random seeds, etc.
+    \item \textbf{Code References}: Locating URLs or repository links associated with implementation code.
+\end{itemize}
+
+We employ a multi-agent architecture wherein specialized sub-agents focus on different aspects of extraction. The agents utilize prompt engineering techniques tailored to the structure of scientific writing and leverage chain-of-thought reasoning to resolve ambiguities in textual descriptions~\cite{cot}. For papers lacking explicit code references but describing standard algorithms, the agents attempt to generate executable code fragments based on the methodological narrative.
+
+All extracted information is normalized into a unified schema comprising experiment configurations. The schema supports downstream automation by mapping paper contents to executable scripts or configuration files.
+
+\subsection{Automated Experiment Execution}
+
+Given the extracted experiment configurations, our system attempts to reproduce reported results through automated execution. For papers with linked source code repositories, we clone the codebase and verify its integrity using static analysis tools. The environment setup process leverages containerization technologies (e.g., Docker) to manage dependencies and ensure isolation between runs.
+
+For each experiment:
+
+\begin{enumerate}
+    \item Datasets are downloaded or prepared according to extracted instructions.
+    \item Hyperparameters are configured as per paper specifications.
+    \item Model training or inference is executed using either original code or agent-generated implementations.
+    \item Evaluation metrics are computed following reported procedures.
+\end{enumerate}
+
+Execution logs are collected for all stages to facilitate error diagnosis. Where reproduction fails due to missing dependencies or ambiguous instructions, failure modes are annotated for subsequent analysis.
+
+\subsection{Reproducibility Assessment}
+
+Upon completion of automated runs, our system compares reproduced results against those reported in the original papers. Comparison is performed at both aggregate (summary statistics) and granular levels (per-metric scores). We compute reproducibility gaps defined as the absolute difference between reported and reproduced values across key metrics (e.g., accuracy, F1 score).
+
+To account for stochasticity inherent in many computational experiments (e.g., random seed effects), we repeat each reproduction multiple times with different seeds where possible. Statistical significance tests (e.g., paired t-tests) are applied to assess whether observed differences fall within expected variability ranges.
+
+Results are aggregated into a reproducibility benchmark comprising:
+
+\begin{itemize}
+    \item A dataset of paper–code pairs annotated with reproduction outcomes (success/failure).
+    \item Quantitative measures of reproducibility gaps across papers and domains.
+    \item Qualitative notes on common failure modes encountered during reproduction.
+\end{itemize}
+
+This benchmark serves as both an evaluation resource for future work on reproducibility and a diagnostic tool for identifying systemic issues in computational science reporting.
+
+\subsection{Dataset Construction}
+
+As part of this study, we release two datasets:
+
+\begin{enumerate}
+    \item \textbf{Paper–Code Pair Dataset}: Contains metadata about ingested papers, extracted experiment configurations, associated code repositories or generated implementations, and reproduction outcomes.
+    \item \textbf{Reproducibility Gap Dataset}: Summarizes metric-level comparisons between reported and reproduced results along with contextual annotations describing observed discrepancies.
+\end{enumerate}
+
+All datasets are constructed in compliance with ethical guidelines regarding data sharing and privacy.
+
+\subsection{Limitations and User Study}
+
+To complement quantitative measurements, we conduct a user study involving domain experts who manually review selected reproductions. Participants assess extraction accuracy, execution fidelity, and reasons for irreproducibility where applicable. Feedback informs refinement of agent prompting strategies and benchmarking protocols.
+
+Our methodology thus combines automated measurement with expert-driven evaluation to provide a comprehensive picture of reproducibility challenges in computational science.
+

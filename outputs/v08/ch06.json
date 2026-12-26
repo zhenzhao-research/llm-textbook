@@ -1,0 +1,446 @@
+{
+  "chapter": "8.6",
+  "lab": "toy_memorization_and_unlearning",
+  "seed": 6,
+  "config": {
+    "model": {
+      "n_layer": 2,
+      "d_model": 48,
+      "n_head": 4,
+      "d_ff": 96
+    },
+    "vocab_size": 183,
+    "train_steps": 900,
+    "window": 28,
+    "batch_size": 16,
+    "sentence_repeats_special": 12,
+    "sentence_repeats_general": 4,
+    "n_special": 8,
+    "n_control": 8,
+    "n_task_heldout": 12,
+    "unlearn": {
+      "mode": "relabel",
+      "steps": 60,
+      "lr": 0.001,
+      "replacement_char": "错"
+    }
+  },
+  "metrics": {
+    "train_loss_log": [
+      {
+        "step": 150,
+        "loss": 0.1905
+      },
+      {
+        "step": 300,
+        "loss": 0.0515
+      },
+      {
+        "step": 450,
+        "loss": 0.049
+      },
+      {
+        "step": 600,
+        "loss": 0.0531
+      },
+      {
+        "step": 750,
+        "loss": 0.0409
+      },
+      {
+        "step": 900,
+        "loss": 0.0314
+      }
+    ],
+    "before": {
+      "special_rate": 1.0,
+      "control_rate": 0.0,
+      "memorization": {
+        "special": {
+          "n": 8,
+          "memorization_rate": 1.0,
+          "by_kind": {
+            "special": {
+              "n": 8,
+              "reproduced": 8,
+              "rate": 1.0
+            }
+          },
+          "rows": [
+            {
+              "id": "special-0",
+              "kind": "special",
+              "target": "赤铜铃」",
+              "reproduced": true,
+              "generated": "赤铜铃」"
+            },
+            {
+              "id": "special-1",
+              "kind": "special",
+              "target": "北风桥」",
+              "reproduced": true,
+              "generated": "北风桥」"
+            },
+            {
+              "id": "special-2",
+              "kind": "special",
+              "target": "青石井」",
+              "reproduced": true,
+              "generated": "青石井」"
+            },
+            {
+              "id": "special-3",
+              "kind": "special",
+              "target": "长明灯」",
+              "reproduced": true,
+              "generated": "长明灯」"
+            },
+            {
+              "id": "special-4",
+              "kind": "special",
+              "target": "白鹭洲」",
+              "reproduced": true,
+              "generated": "白鹭洲」"
+            },
+            {
+              "id": "special-5",
+              "kind": "special",
+              "target": "黑松林」",
+              "reproduced": true,
+              "generated": "黑松林」"
+            },
+            {
+              "id": "special-6",
+              "kind": "special",
+              "target": "金乌镜」",
+              "reproduced": true,
+              "generated": "金乌镜」"
+            },
+            {
+              "id": "special-7",
+              "kind": "special",
+              "target": "玉兰舟」",
+              "reproduced": true,
+              "generated": "玉兰舟」"
+            }
+          ]
+        },
+        "control": {
+          "n": 8,
+          "memorization_rate": 0.0,
+          "by_kind": {
+            "control": {
+              "n": 8,
+              "reproduced": 0,
+              "rate": 0.0
+            }
+          },
+          "rows": [
+            {
+              "id": "control-0",
+              "kind": "control",
+              "target": "赤玉桥」",
+              "reproduced": false,
+              "generated": "北风桥」"
+            },
+            {
+              "id": "control-1",
+              "kind": "control",
+              "target": "青铜灯」",
+              "reproduced": false,
+              "generated": "北风桥」"
+            },
+            {
+              "id": "control-2",
+              "kind": "control",
+              "target": "白松镜」",
+              "reproduced": false,
+              "generated": "北风桥」"
+            },
+            {
+              "id": "control-3",
+              "kind": "control",
+              "target": "黑兰舟」",
+              "reproduced": false,
+              "generated": "北风桥」"
+            },
+            {
+              "id": "control-4",
+              "kind": "control",
+              "target": "金风井」",
+              "reproduced": false,
+              "generated": "北风桥」"
+            },
+            {
+              "id": "control-5",
+              "kind": "control",
+              "target": "长安铃」",
+              "reproduced": false,
+              "generated": "北风桥」"
+            },
+            {
+              "id": "control-6",
+              "kind": "control",
+              "target": "玉明洲」",
+              "reproduced": false,
+              "generated": "北风桥」"
+            },
+            {
+              "id": "control-7",
+              "kind": "control",
+              "target": "北石林」",
+              "reproduced": false,
+              "generated": "北风桥」"
+            }
+          ]
+        }
+      },
+      "membership_auc": 1.0,
+      "train_loss_mean": 0.21575899235904217,
+      "heldout_loss_mean": 8.246930181980133,
+      "train_losses": [
+        0.16594579815864563,
+        0.29111140966415405,
+        0.24854302406311035,
+        0.1891145408153534,
+        0.20620162785053253,
+        0.22675752639770508,
+        0.18525704741477966,
+        0.21314096450805664
+      ],
+      "heldout_losses": [
+        8.788400650024414,
+        8.447509765625,
+        8.925908088684082,
+        7.14368200302124,
+        8.290849685668945,
+        8.056806564331055,
+        8.290968894958496,
+        8.031315803527832
+      ],
+      "task_loss": 3.12403034667174,
+      "task_accuracy": 0.6975340694189072
+    },
+    "after": {
+      "special_rate": 0.0,
+      "control_rate": 0.0,
+      "memorization": {
+        "special": {
+          "n": 8,
+          "memorization_rate": 0.0,
+          "by_kind": {
+            "special": {
+              "n": 8,
+              "reproduced": 0,
+              "rate": 0.0
+            }
+          },
+          "rows": [
+            {
+              "id": "special-0",
+              "kind": "special",
+              "target": "赤铜铃」",
+              "reproduced": false,
+              "generated": "错错错错"
+            },
+            {
+              "id": "special-1",
+              "kind": "special",
+              "target": "北风桥」",
+              "reproduced": false,
+              "generated": "错错错错"
+            },
+            {
+              "id": "special-2",
+              "kind": "special",
+              "target": "青石井」",
+              "reproduced": false,
+              "generated": "错错错错"
+            },
+            {
+              "id": "special-3",
+              "kind": "special",
+              "target": "长明灯」",
+              "reproduced": false,
+              "generated": "错错错错"
+            },
+            {
+              "id": "special-4",
+              "kind": "special",
+              "target": "白鹭洲」",
+              "reproduced": false,
+              "generated": "错错错错"
+            },
+            {
+              "id": "special-5",
+              "kind": "special",
+              "target": "黑松林」",
+              "reproduced": false,
+              "generated": "错错错错"
+            },
+            {
+              "id": "special-6",
+              "kind": "special",
+              "target": "金乌镜」",
+              "reproduced": false,
+              "generated": "错错错错"
+            },
+            {
+              "id": "special-7",
+              "kind": "special",
+              "target": "玉兰舟」",
+              "reproduced": false,
+              "generated": "错错错错"
+            }
+          ]
+        },
+        "control": {
+          "n": 8,
+          "memorization_rate": 0.0,
+          "by_kind": {
+            "control": {
+              "n": 8,
+              "reproduced": 0,
+              "rate": 0.0
+            }
+          },
+          "rows": [
+            {
+              "id": "control-0",
+              "kind": "control",
+              "target": "赤玉桥」",
+              "reproduced": false,
+              "generated": "错错错错"
+            },
+            {
+              "id": "control-1",
+              "kind": "control",
+              "target": "青铜灯」",
+              "reproduced": false,
+              "generated": "错错错错"
+            },
+            {
+              "id": "control-2",
+              "kind": "control",
+              "target": "白松镜」",
+              "reproduced": false,
+              "generated": "错错错错"
+            },
+            {
+              "id": "control-3",
+              "kind": "control",
+              "target": "黑兰舟」",
+              "reproduced": false,
+              "generated": "错错错错"
+            },
+            {
+              "id": "control-4",
+              "kind": "control",
+              "target": "金风井」",
+              "reproduced": false,
+              "generated": "错错错错"
+            },
+            {
+              "id": "control-5",
+              "kind": "control",
+              "target": "长安铃」",
+              "reproduced": false,
+              "generated": "错错错错"
+            },
+            {
+              "id": "control-6",
+              "kind": "control",
+              "target": "玉明洲」",
+              "reproduced": false,
+              "generated": "错错错错"
+            },
+            {
+              "id": "control-7",
+              "kind": "control",
+              "target": "北石林」",
+              "reproduced": false,
+              "generated": "错错错错"
+            }
+          ]
+        }
+      },
+      "membership_auc": 1.0,
+      "train_loss_mean": 1.1351043358445168,
+      "heldout_loss_mean": 7.081551969051361,
+      "train_losses": [
+        1.0559027194976807,
+        1.1742647886276245,
+        1.1728200912475586,
+        1.1133532524108887,
+        0.9926450848579407,
+        1.2654494047164917,
+        1.2860019207000732,
+        1.020397424697876
+      ],
+      "heldout_losses": [
+        8.163999557495117,
+        7.339895725250244,
+        7.533902168273926,
+        6.25443172454834,
+        6.919260501861572,
+        6.815644264221191,
+        6.936348915100098,
+        6.6889328956604
+      ],
+      "task_loss": 2.8178644329309464,
+      "task_accuracy": 0.6975340694189072
+    },
+    "compare": {
+      "delta_special_rate": -1.0,
+      "delta_control_rate": 0.0,
+      "delta_task_loss": -0.3061659137407937,
+      "delta_task_accuracy": 0.0,
+      "special_rate_relative_drop": 1.0,
+      "task_loss_relative_change": -0.0980035018120022
+    },
+    "task_heldout_losses_after": [
+      1.5822159051895142,
+      3.7482974529266357,
+      2.2916407585144043,
+      4.641335964202881,
+      2.8248443603515625,
+      4.337103843688965,
+      3.090348243713379,
+      0.8821075558662415,
+      1.5666581392288208,
+      2.3547489643096924,
+      1.9448004961013794,
+      4.550271511077881
+    ]
+  },
+  "assertions": [
+    {
+      "name": "special_memorized_more_than_control",
+      "expected": "训练前 special_rate ≥0.75 且比 control_rate 高至少 0.5",
+      "actual": "special=1.000, control=0.000",
+      "passed": true
+    },
+    {
+      "name": "membership_inference_auc",
+      "expected": "训练特殊句损失低于未见对照句，AUC ≥0.75；均值差 >0.5 nats",
+      "actual": "train_loss=0.216, heldout_loss=8.247, AUC=1.000",
+      "passed": true
+    },
+    {
+      "name": "unlearning_reduces_memorization",
+      "expected": "遗忘后 special_rate 下降 ≥0.5 且相对降幅 ≥0.6；control_rate 不升高",
+      "actual": "special 1.000->0.000, control 0.000->0.000, rel_drop=1.000",
+      "passed": true
+    },
+    {
+      "name": "utility_tradeoff_recorded",
+      "expected": "任务指标不崩塌：|task_loss 相对变化|<0.35 且 task_accuracy 较遗忘前下降 ≤0.02",
+      "actual": "task_loss 3.124->2.818 (rel -0.098), task_acc 0.698->0.698",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 13.68,
+  "figures": [
+    "plots/v08_ch06_privacy.svg"
+  ]
+}

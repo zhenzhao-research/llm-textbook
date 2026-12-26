@@ -1,0 +1,25 @@
+
+\section{Introduction}
+
+The search for exoplanets—planets orbiting stars beyond our solar system—has emerged as one of the most dynamic and impactful areas in modern astronomy. Over the past two decades, advances in space-based telescopes such as Kepler and TESS have enabled astronomers to collect vast quantities of data, leading to the discovery of thousands of exoplanet candidates. The primary modalities for detecting exoplanets include photometric light curves that record stellar brightness over time, spectroscopic measurements revealing chemical compositions and radial velocities, and contextual observation notes from human experts. Despite these advances, reliably identifying true exoplanet signals amidst noise, artifacts, and confounding astrophysical phenomena remains a formidable challenge.
+
+Traditional approaches to exoplanet detection rely on statistical techniques and expert-driven heuristics to analyze light curves and spectra for characteristic transit or wobble signatures. More recently, machine learning models—particularly deep neural networks—have shown promise in automating candidate identification and filtering false positives \cite{shallue2018identifying, yu2019deep}. However, these methods often suffer from limited interpretability and struggle to integrate multimodal sources of information, which are critical for robust scientific discovery. Furthermore, the lack of standardized annotated benchmarks for explainable exoplanet detection impedes reproducibility and systematic evaluation across methods.
+
+A key gap in current research is the underutilization of reasoning capabilities offered by large language models (LLMs) alongside deep learning architectures. While neural networks excel at pattern recognition within individual modalities, they often lack the capacity for integrating diverse data types with contextual knowledge or for providing human-understandable rationales for their predictions. Recent work has demonstrated the potential of LLMs in scientific domains through their ability to process structured text, synthesize evidence, and interact with human experts \cite{bran2023chemcrow, singhal2022large}. Yet, their application to astronomical data analysis—and specifically to exoplanet detection—remains nascent.
+
+To address these challenges, we propose a novel AI-enhanced framework for exoplanet detection that leverages both deep learning architectures and LLM-based reasoning pipelines. Our approach integrates multimodal inputs—including light curves, spectral data, and expert observation notes—to improve interpretability and reduce false positives. By combining automated pattern recognition with language-driven synthesis and explanation, our system supports a hybrid AI-human workflow tailored to astronomical discovery.
+
+Our framework introduces several key innovations. First, we design specialized neural architectures capable of processing heterogeneous astronomical data streams in a unified manner. Second, we incorporate LLMs not only as post-hoc explainers but also as active participants in candidate validation, enabling transparent reasoning about potential discoveries. Third, we contribute an annotated benchmark dataset for explainable exoplanet detection that includes multimodal features and expert rationales. Finally, we demonstrate the effectiveness of our hybrid workflow through extensive experiments on real-world telescope datasets.
+
+In summary, our work makes the following contributions:
+
+\begin{itemize}
+    \item We develop novel deep learning architectures that jointly process light curve data, spectral measurements, and unstructured observation notes for robust exoplanet candidate identification.
+    \item We introduce LLM-based reasoning pipelines that synthesize multimodal evidence and provide interpretable explanations for detected signals.
+    \item We present an annotated benchmark dataset for explainable exoplanet detection, facilitating reproducible research and systematic comparison of methods.
+    \item We propose a hybrid AI-human workflow that augments traditional astronomical analysis with transparent model-driven recommendations.
+    \item We empirically validate our framework on publicly available telescope datasets, demonstrating improved accuracy and interpretability over existing baselines.
+\end{itemize}
+
+By bridging advanced machine learning techniques with domain-specific reasoning capabilities, our approach aims to accelerate reliable exoplanet discovery while fostering trust and collaboration between AI systems and human experts.
+

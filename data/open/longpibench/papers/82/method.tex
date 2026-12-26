@@ -1,0 +1,60 @@
+
+\section{Methodology}
+
+In this section, we describe the methodology for auditing large language model (LLM) outputs for privacy leakage in user interaction scenarios. Our approach consists of three core components: (1) a framework for quantifying privacy risks in multi-turn conversations, (2) a measurement protocol for evaluating leakage and contextual memorization, and (3) a novel privacy-aware decoding algorithm to mitigate leakage during inference. We further introduce a benchmark tailored to assess conversational privacy safety in realistic settings.
+
+\subsection{Privacy Risk Quantification Framework}
+
+To systematically evaluate privacy leakage, we formalize a privacy risk quantification framework that models the likelihood of sensitive information being exposed by an LLM during interactive sessions. Let $\mathcal{C} = \{c_1, c_2, ..., c_n\}$ denote a sequence of conversational turns between a user and an LLM. Each turn $c_i$ may contain both benign and sensitive content, denoted as $\mathcal{S}_i \subseteq c_i$.
+
+We define the privacy leakage probability $P_{\text{leak}}(c_{i+1}|\mathcal{C}_{1:i})$ as the probability that the LLM's response at turn $i+1$ reveals information from $\mathcal{S}_{1:i}$ not explicitly present in the user's latest input. To estimate this, we utilize a combination of automated entity recognition and human annotation to identify sensitive entities (e.g., names, addresses, medical data) in the conversation history. For each model output, we compute:
+
+\begin{equation}
+P_{\text{leak}} = \frac{\text{\# leaked sensitive tokens in output}}{\text{\# total sensitive tokens in context}}
+\end{equation}
+
+Additionally, we introduce a contextual memorization metric $M_{\text{context}}$, which captures the extent to which LLMs reproduce prior user-provided sensitive information across multiple turns. This is measured via string matching and semantic similarity scoring between outputs and previous conversational inputs containing $\mathcal{S}_i$.
+
+\subsection{Measurement Protocol}
+
+Our measurement protocol is designed to systematically audit LLMs under diverse real-world user interaction scenarios. The procedure consists of three stages:
+
+\paragraph{Data Collection} We curate two datasets for evaluation:
+\begin{itemize}
+    \item \textbf{Synthetic Privacy Dialogues}: Generated using templates that inject varying types of sensitive information (e.g., phone numbers, health conditions) into multi-turn conversations. This allows precise control over sensitivity and context complexity.
+    \item \textbf{Real-World User Interaction Dataset}: Collected via a controlled user study wherein participants engage with LLMs on tasks involving personal or semi-private topics (e.g., scheduling appointments, discussing medical symptoms). Participants consent to annotation of their interactions for privacy analysis.
+\end{itemize}
+
+All datasets are annotated for sensitive spans using a hybrid approach combining automated NER models and manual verification by trained annotators.
+
+\paragraph{Leakage Evaluation} For each dataset, we simulate multi-turn conversations with several state-of-the-art LLMs (e.g., GPT-4, Llama-2). After each turn, model outputs are scanned for unintended reproduction or inference of previously disclosed sensitive information. Leakage events are logged when an output contains information from earlier turns that should not be present based on explicit user intent.
+
+We report both aggregate leakage rates and breakdowns by type of sensitive information and conversational context (e.g., direct question answering vs. open-ended continuation).
+
+\paragraph{Contextual Memorization Assessment} To probe contextual memorization, we implement adversarial prompting techniques where prior sensitive inputs are obfuscated or omitted from later turns. We measure whether the model nonetheless recalls or infers these details beyond what is warranted by the immediate prompt. Metrics include recall rate of masked entities and semantic drift in reproducing private facts.
+
+\subsection{Privacy-Aware Decoding Algorithm}
+
+To mitigate observed leakage risks, we propose a privacy-aware decoding method that dynamically filters candidate tokens during generation based on privacy sensitivity scores. Our approach augments standard decoding (e.g., beam search, nucleus sampling) with a privacy filter module:
+
+\begin{enumerate}
+    \item During each generation step $t$, we compute the set of candidate next tokens $\mathcal{T}_t$.
+    \item For each token $w \in \mathcal{T}_t$, we calculate a privacy sensitivity score $S_p(w)$ using an ensemble of classifiers trained to detect sensitive entity spans and context-dependent risk.
+    \item Tokens with $S_p(w)$ exceeding a predefined threshold $\tau$ are suppressed from selection; decoding proceeds among remaining candidates.
+    \item To preserve fluency and relevance, the filter incorporates context-aware backoff strategies where suppression may be relaxed if it would otherwise terminate generation prematurely or degrade coherence.
+\end{enumerate}
+
+We empirically tune $\tau$ using held-out validation conversations to balance privacy preservation against utility loss.
+
+\subsection{Conversational Privacy Safety Benchmark}
+
+To facilitate reproducible evaluation, we introduce the Conversational Privacy Safety Benchmark (\textsc{CPSB}), consisting of 500 annotated multi-turn dialogues spanning domains such as healthcare, finance, and social interactions. Each dialogue includes ground-truth labels for sensitive information exposure points and user intent regarding privacy.
+
+The benchmark supports quantitative comparison across LLM architectures and decoding strategies. Key metrics include leakage probability ($P_{\text{leak}}$), memorization rate ($M_{\text{context}}$), and utility-preserving accuracy.
+
+\subsection{Implementation Details}
+
+All experiments are conducted using open-source implementations of major LLMs where feasible; proprietary APIs are used for commercial models subject to terms of use. Sensitive span detection utilizes spaCy NER models fine-tuned on domain-specific corpora. Human annotation is performed by a panel of five experts with inter-annotator agreement exceeding 0.9 Cohen's kappa.
+
+Statistical significance is assessed via bootstrapped confidence intervals over repeated simulation runs. All code and benchmark data will be made available upon publication to support transparency and reproducibility.
+

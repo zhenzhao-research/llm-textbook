@@ -1,0 +1,38 @@
+
+\section{Related Work}
+
+In this section, we review prior research relevant to our study, focusing on three key areas: (1) ethical reasoning in artificial intelligence, (2) benchmarks and datasets for moral and cultural evaluation, and (3) bias detection and moral diversity in large language models.
+
+\subsection{Ethical Reasoning in Artificial Intelligence}
+
+The challenge of enabling artificial agents to perform ethical reasoning has attracted significant attention in the AI community. Early work in machine ethics sought to formalize moral decision-making processes using rule-based systems or logic programming~\cite{anderson2006machine, allen2000prolegomena}. With the advent of deep learning and large-scale pretrained models, recent research has explored the ability of LLMs to understand, generate, and justify ethical decisions~\cite{jiang2021can, srivastava2022beyond}. Studies such as \citet{lourie2021scruples} introduced datasets containing real-world moral dilemmas to probe model reasoning. Others have examined how LLMs align with established ethical frameworks (e.g., utilitarianism, deontology), analyzing their consistency and interpretability when faced with moral scenarios~\cite{hendrycks2021aligning, abid2021large}.
+
+However, most existing approaches are limited either by narrow scenario selection or by a lack of systematic categorization of alignment styles. Furthermore, the majority of prior work is focused on Western-centric dilemmas, overlooking cultural diversity in moral reasoning. Our work addresses these gaps by constructing a benchmark spanning multiple cultural contexts and explicitly quantifying alignment styles and consistency across cases.
+
+\subsection{Benchmarks and Datasets for Moral and Cultural Evaluation}
+
+A critical prerequisite for evaluating ethical reasoning in AI is the availability of high-quality benchmarks. The Moral Machine experiment~\cite{awad2018moral} stands as one of the first large-scale efforts to crowdsource human preferences over autonomous vehicle dilemmas globally, revealing significant cross-cultural variation. Similarly, datasets like Social Chemistry~\cite{forbes2020social} and Scruples~\cite{lourie2021scruples} provide annotated everyday scenarios with moral judgments, though they primarily sample from Western populations.
+
+Recent work has begun to address cross-cultural aspects more directly. \citet{jiang2021can} investigated whether LLMs can replicate culturally specific ethical norms by comparing model outputs to responses from diverse human groups. Nonetheless, there remains a scarcity of datasets that systematically balance dilemma types and cultural representation while facilitating granular analysis of ethical justification styles. Our proposed dataset extends this line of research by curating a diverse set of dilemmas from multiple cultures and annotating them for alignment style classification, thereby enabling robust evaluation across both content and context dimensions.
+
+\subsection{Bias Detection and Moral Diversity in Large Language Models}
+
+The deployment of LLMs in socially sensitive domains necessitates careful scrutiny of their biases and capacity for moral diversity. Prior studies have highlighted that pretrained models often reflect the biases present in their training data~\cite{sheng2019woman, abid2021large}, which may include implicit value judgments or skewed representations of moral norms. Recent advances have proposed methods for bias detection at both input and output levels~\cite{solaiman2021process}, as well as techniques for mitigating undesirable behaviors via fine-tuning or reinforcement learning from human feedback (RLHF)~\cite{ouyang2022training}.
+
+With respect to moral diversity, few works have systematically quantified the range or consistency of ethical reasoning exhibited by LLMs across different contexts. \citet{hendrycks2021aligning} evaluated models' responses to varied normative prompts but did not address cross-cultural or justification-level diversity. Some researchers have called for frameworks that go beyond binary correctness, emphasizing transparency in the reasoning process and pluralism in acceptable outcomes~\cite{gabriel2020artificial}. Our framework builds upon these foundations by providing metrics for both bias detection and measurement of alignment style distribution within and across cultures, aiming to promote more inclusive and reliable ethical AI systems.
+
+% Bibliography entries should be added to your BibTeX file:
+% - Anderson et al., "Machine Ethics: Creating an Ethical Intelligent Agent", AI Magazine 2006.
+% - Allen et al., "Prolegomena to any future artificial moral agent", Journal of Experimental & Theoretical Artificial Intelligence 2000.
+% - Jiang et al., "Can Machines Learn Morality? Benchmarking Model Reasoning on Ethical Dilemmas", NeurIPS 2021.
+% - Srivastava et al., "Beyond the Imitation Game: Quantifying and extrapolating the capabilities of language models", arXiv 2022.
+% - Lourie et al., "Scruples: A Corpus of Normative Judgments on 32,000 Real-life Moral Dilemmas", EMNLP 2021.
+% - Hendrycks et al., "Aligning AI With Shared Human Values", ICML 2021.
+% - Abid et al., "Large Language Models Implicitly Learn Human-like Value Judgments", arXiv 2021.
+% - Awad et al., "The Moral Machine Experiment", Nature 2018.
+% - Forbes et al., "Social Chemistry 101: Reasoning about Social Norms", EMNLP 2020.
+% - Sheng et al., "The Woman Worked Hard: Gender Bias in Pretrained Language Models", EMNLP 2019.
+% - Solaiman et al., "Process for Adapting Language Models to Society", NeurIPS 2021.
+% - Ouyang et al., "Training language models to follow instructions with human feedback", NeurIPS 2022.
+% - Gabriel, "Artificial Intelligence, Values and Alignment", Minds & Machines 2020.
+

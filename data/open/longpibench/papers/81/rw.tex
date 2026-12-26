@@ -1,0 +1,32 @@
+
+\section{Related Work}
+
+In this section, we review the existing literature relevant to our proposed framework for AI-powered detection of data poisoning in model training pipelines. Our work draws upon and advances research in several interconnected areas: (1) Data Poisoning Attacks and Defenses, (2) Anomaly Detection in Machine Learning Datasets, (3) Large Language Models for Data Reasoning, and (4) Explainable AI for Security Attribution.
+
+\subsection{Data Poisoning Attacks and Defenses}
+
+Data poisoning is a critical security threat in machine learning, wherein adversaries inject malicious samples into training datasets to compromise model integrity~\cite{biggio2012poisoning, steinhardt2017certified}. Early studies have characterized various forms of poisoning attacks, including label flipping~\cite{xiao2015feature}, backdoor attacks~\cite{gu2017badnets}, and clean-label attacks~\cite{shafahi2018poison}. These works highlight the vulnerability of deep learning systems to subtle manipulations that evade simple filtering mechanisms.
+
+Defensive strategies have evolved to counteract such threats. Approaches include robust training algorithms~\cite{steinhardt2017certified}, data sanitization techniques~\cite{tran2018spectral}, and adversarial detection frameworks~\cite{perisanidi2020deep}. However, many defenses are tailored to specific attack types or rely on manual feature engineering, limiting their scalability and generalizability. Recent benchmarks such as TROJAN-DATA~\cite{wang2021trojandata} offer standardized poisoned datasets for evaluation but do not address explainability or attribution. Our work builds upon these foundations by providing a unified benchmark and integrating explainable attribution within the detection pipeline.
+
+\subsection{Anomaly Detection in Machine Learning Datasets}
+
+Anomaly detection is a well-established field with extensive applications in identifying irregularities within large datasets~\cite{chandola2009anomaly}. In the context of machine learning security, unsupervised methods such as clustering-based outlier detection~\cite{liu2008isolation}, autoencoders~\cite{sakurada2014anomaly}, and density-based approaches~\cite{breunig2000lof} have been employed to flag suspicious samples prior to model training. More recent works leverage graph-based analysis~\cite{li2020graph} and representation learning to improve sensitivity to adversarial manipulation.
+
+Despite their utility, classical anomaly detectors often struggle with high-dimensional data typical of modern deep learning pipelines and may fail to capture semantic inconsistencies introduced by sophisticated poisoning attacks. Furthermore, they rarely provide actionable explanations or facilitate forensic analysis of detected anomalies. Our framework extends anomaly detection by coupling it with LLM-driven reasoning to enhance interpretability and robustness against adaptive adversaries.
+
+\subsection{Large Language Models for Data Reasoning}
+
+Large Language Models (LLMs), such as GPT-3~\cite{brown2020language} and LLaMA~\cite{touvron2023llama}, have demonstrated remarkable capabilities in natural language understanding, commonsense reasoning, and contextual inference. Recent research explores their application beyond text generation, including data validation~\cite{wu2023llmdata}, error correction~\cite{zhou2023llmcorrect}, and security analysis~\cite{kumar2023llmsecurity}. LLMs can synthesize complex relationships between samples and infer semantic anomalies that traditional models overlook.
+
+Integrating LLMs into data quality assessment remains a nascent area. Some preliminary studies utilize prompt-based queries for dataset auditing or employ LLMs as auxiliary agents in human-in-the-loop annotation workflows~\cite{santurkar2023diagnosing}. To our knowledge, few works have systematically harnessed LLMs for automated detection of data poisoning or provided mechanisms for explainable attribution at scale. Our approach leverages LLMs for both anomaly identification and explanatory reasoning, bridging this gap in current research.
+
+\subsection{Explainable AI for Security Attribution}
+
+Explainable Artificial Intelligence (XAI) seeks to make machine learning decisions transparent and interpretable, a requirement that is increasingly recognized in security-critical applications~\cite{doshi2017towards}. Attribution methods such as feature importance ranking~\cite{lundberg2017unified}, counterfactual explanations~\cite{wachter2017counterfactual}, and causal inference frameworks~\cite{pearl2009causality} have been adapted for adversarial example analysis and attack tracing.
+
+For data poisoning detection, explainability facilitates understanding the impact of malicious samples on downstream models and aids in accountability measures. While prior works offer visualization tools or post-hoc analysis of poisoned models~\cite{koh2017understanding}, there is limited support for direct attribution at the data sample level with human-readable explanations. Our contribution advances XAI by introducing an integrated pipeline that not only flags suspicious data but also provides structured rationale for poisoning attribution using both statistical evidence and LLM-generated insights.
+
+\vspace{-2mm}
+In summary, our work synthesizes advances across these domains to propose a comprehensive framework for robust, scalable, and explainable detection of data poisoning in AI training pipelines.
+

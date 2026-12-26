@@ -1,0 +1,105 @@
+
+\section{Methodology}
+\label{sec:method}
+
+In this section, we present the technical framework for AI-assisted policy generation and auditing, designed to facilitate ethical decision-making in organizational contexts. Our approach leverages large language models (LLMs) to automatically draft internal policies, integrates a human-in-the-loop (HITL) validation process, and introduces a metric for evaluating ethical compliance. The method is structured around three core components: (1) LLM-based policy drafting with context-aware prompting, (2) automated auditing for ethical and legal constraints, and (3) HITL validation and iterative refinement. Figure~\ref{fig:framework} illustrates the overall architecture of our system.
+
+\subsection{LLM-Based Policy Drafting}
+
+Our framework employs state-of-the-art LLMs as the primary engine for policy text generation. Given a set of organizational requirements and contextual information, the LLM generates draft policies tailored to specific domains such as data usage, fairness, or employee safety. The key steps in this component are as follows:
+
+\paragraph{Input Encoding}
+We formalize policy requirements as structured inputs comprising:
+\begin{itemize}
+    \item \textbf{Domain Specification}: The policy domain (e.g., data privacy).
+    \item \textbf{Constraints}: Ethical guidelines (e.g., non-discrimination), legal obligations (e.g., GDPR), and organizational values.
+    \item \textbf{Contextual Factors}: Organizational size, industry, jurisdiction, and prior incidents.
+\end{itemize}
+These elements are encoded into a prompt template that guides the LLM towards producing contextually relevant drafts.
+
+\paragraph{Prompt Engineering}
+We design prompts to elicit policy text that is not only syntactically correct but also sensitive to nuanced ethical considerations. For example, prompts include explicit instructions such as ``Draft a data usage policy that ensures compliance with GDPR and promotes transparency in employee data handling.'' We further augment prompts with few-shot examples where available.
+
+\paragraph{Generation Process}
+The LLM generates one or more candidate policy drafts per input specification. To promote diversity and coverage of plausible interpretations, we employ nucleus sampling ($p$-sampling) with temperature scaling during generation. Multiple candidates are retained for subsequent auditing.
+
+\subsection{Automated Auditing for Ethical and Legal Compliance}
+
+Recognizing the limitations of black-box LLM outputs, our method incorporates an automated auditing module that evaluates generated drafts against predefined ethical and legal criteria.
+
+\paragraph{Constraint Extraction}
+We curate a set of constraints from canonical sources:
+\begin{itemize}
+    \item International frameworks (e.g., Universal Declaration of Human Rights)
+    \item Domain-specific regulations (e.g., HIPAA, GDPR)
+    \item Organizational codes of ethics
+\end{itemize}
+These constraints are represented as checklists or logical rules amenable to automated analysis.
+
+\paragraph{Policy Analysis Pipeline}
+Each candidate draft undergoes multi-level analysis:
+\begin{enumerate}
+    \item \textbf{Textual Entailment}: We use transformer-based entailment models to assess whether key constraints are explicitly satisfied by the text.
+    \item \textbf{Named Entity Recognition (NER)}: To verify inclusion of required entities (e.g., roles responsible for enforcement).
+    \item \textbf{Rule-Based Parsing}: Regular expressions and symbolic logic match patterns indicative of compliance or violation.
+\end{enumerate}
+
+\paragraph{Ethical Compliance Metric}
+We propose an Ethical Compliance Score (\textsc{ECS}), defined as:
+\[
+\textsc{ECS}(P) = \frac{\sum_{i=1}^{N} w_i \cdot c_i(P)}{\sum_{i=1}^{N} w_i}
+\]
+where $P$ is a policy draft, $c_i(P)$ is a binary indicator for satisfaction of constraint $i$, $w_i$ is its importance weight, and $N$ is the total number of constraints. We empirically determine weights via expert consultation.
+
+\subsection{Human-in-the-Loop Validation Pipeline}
+
+To address potential gaps in machine evaluation and ensure practical acceptability, we integrate a human-in-the-loop review stage.
+
+\paragraph{Expert Reviewers}
+We recruit subject matter experts in organizational governance, law, and ethics to participate in the validation process. Each reviewer receives anonymized candidate drafts alongside constraint checklists.
+
+\paragraph{Review Workflow}
+The workflow proceeds as follows:
+\begin{enumerate}
+    \item Experts independently score each draft on clarity, feasibility, and ethical adequacy using Likert-scale rubrics.
+    \item Discrepancies between automated ECS scores and human judgments are flagged for discussion.
+    \item Where necessary, reviewers suggest revisions; these are fed back into the LLM via reinforcement learning from human feedback (RLHF).
+\end{enumerate}
+
+\paragraph{Iterative Refinement}
+The pipeline supports iterative cycles where revised drafts are re-audited both automatically and by humans until convergence on an acceptable version. This approach facilitates traceability and auditability in policy creation.
+
+\subsection{Measurement Protocol}
+
+To evaluate our framework’s efficacy, we conduct systematic measurements along two axes: quantitative assessment of compliance rates and qualitative analysis via user studies.
+
+\paragraph{Datasets}
+We construct a benchmark dataset comprising:
+\begin{itemize}
+    \item Real-world organizational policies sourced from public repositories.
+    \item Synthetic scenarios reflecting common ethical dilemmas.
+    \item Annotated constraints corresponding to each scenario/policy.
+\end{itemize}
+
+For each dataset item, we generate multiple LLM-drafted policies using our framework.
+
+\paragraph{User Studies}
+We conduct controlled studies with expert participants tasked with reviewing both LLM-generated and human-authored policies. Metrics collected include perceived ethical adequacy, clarity, usability, and trustworthiness. Inter-rater agreement statistics (Cohen’s $\kappa$) quantify reliability.
+
+\paragraph{Baseline Comparisons}
+We compare our approach against baseline methods:
+\begin{enumerate}
+    \item Unassisted human drafting
+    \item LLM generation without auditing or HITL validation
+    \item Rule-based template systems
+\end{enumerate}
+Performance is measured using ECS scores, human evaluation metrics, and time-to-completion.
+
+\subsection{Implementation Details}
+
+Our implementation utilizes open-source LLMs (e.g., GPT-3 derivatives or Llama 2), integrated with PyTorch for model inference. Auditing modules employ HuggingFace Transformers for entailment tasks and spaCy for NER. A web-based interface supports expert reviews with anonymized workflows to mitigate bias. All experiments are conducted under IRB-approved protocols ensuring participant confidentiality.
+
+\vspace{-0.5em}
+\subsection{Summary}
+
+By combining advanced language modeling techniques with automated constraint checking and rigorous human oversight, our methodology aims to make organizational policy drafting both scalable and ethically robust. The proposed pipeline enables systematic measurement of ethical compliance while supporting transparent audit trails—a critical advancement at the intersection of AI ethics and organizational governance.

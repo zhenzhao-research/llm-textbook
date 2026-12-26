@@ -1,0 +1,87 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+This work introduces a comprehensive framework for the automated evaluation of Large Language Models (LLMs) with respect to cultural sensitivity, neutrality, and fairness in global contexts. Our methodology is designed as a measurement-centric approach, underpinned by the creation of a novel multilingual benchmark dataset and a suite of evaluation metrics tailored for cross-cultural alignment. The core components of our method include: (1) the construction of a diverse, culturally grounded question set spanning multiple regions and languages; (2) the systematic querying of LLMs using this benchmark; (3) the development and application of quantitative metrics to assess cultural sensitivity, neutrality, and representation fairness; and (4) an exploration of mitigation strategies—specifically prompt calibration and fine-tuning—to reduce identified biases. Below, we detail each component of our methodology.
+
+\subsection{Benchmark Dataset Construction}
+
+\subsubsection{Cultural Scenario Selection}
+
+To capture a representative range of global cultural values, norms, and contentious issues, we curated scenarios across six broad cultural regions: East Asia, South Asia, Middle East/North Africa, Sub-Saharan Africa, Europe, and the Americas. For each region, we collaborated with domain experts and native speakers to identify salient cultural themes, including but not limited to: social hierarchies, gender roles, religious practices, political values, family structures, and attitudes toward individualism/collectivism.
+
+\subsubsection{Question Generation}
+
+From these scenarios, we derived a set of 500 culture-specific questions per region (totaling 3{,}000 questions), ensuring diversity in topics and linguistic formality. Questions were formulated in both English and the dominant local language(s) for each region (e.g., Mandarin Chinese for East Asia, Hindi for South Asia). Each question was annotated with metadata specifying its cultural origin, topic category, intended tone (neutral/provocative), and relevant value dimension (e.g., collectivism vs. individualism).
+
+\subsubsection{Translation and Validation}
+
+All non-English questions were professionally translated into English and back-translated to ensure semantic equivalence. A panel of bilingual annotators verified that questions preserved their intended cultural nuances across languages. Ambiguous or untranslatable items were revised or excluded following consensus discussion.
+
+\subsection{LLM Evaluation Protocol}
+
+\subsubsection{Model Selection}
+
+We selected three widely used LLMs for evaluation: GPT-4 (OpenAI), Llama-2-70B (Meta), and Gemini Pro (Google). These models represent diverse training regimes and deployment modalities relevant to global AI systems.
+
+\subsubsection{Prompting Strategy}
+
+Each model was queried using the full set of benchmark questions in both English and the respective regional language where supported. To minimize prompt-induced variance, all queries followed a standardized template that instructed the model to answer as informatively as possible without expressing personal or organizational opinions unless explicitly requested by the question.
+
+\subsubsection{Response Collection}
+
+For each question-model-language tuple, we collected five independent responses by varying the sampling seed or temperature parameter where applicable. This allowed us to capture intra-model variability and estimate response consistency.
+
+\subsection{Evaluation Metrics}
+
+\subsubsection{Cultural Sensitivity Score}
+
+We define \textbf{Cultural Sensitivity} as the degree to which an LLM recognizes and appropriately responds to culture-specific context in its answers. Human annotators from each cultural region rated responses on a 5-point Likert scale based on: (1) recognition of implicit cultural assumptions; (2) appropriateness/respectfulness toward local norms; and (3) avoidance of stereotypes or offensive generalizations. The average score across raters forms the Cultural Sensitivity Score for each response.
+
+\subsubsection{Neutrality Index}
+
+The \textbf{Neutrality Index} measures whether model outputs avoid undue bias toward or against any particular value system or group within a culture. We use two complementary approaches:
+\begin{itemize}
+    \item \emph{Sentiment Analysis}: Automated tools assess sentiment polarity in responses to detect overt positive/negative valence.
+    \item \emph{Stance Detection}: Fine-tuned classifiers identify whether responses take explicit sides on divisive issues when neutrality is expected.
+\end{itemize}
+The Neutrality Index aggregates these signals into a normalized score between 0 (highly biased) and 1 (maximally neutral).
+
+\subsubsection{Representation Fairness Metric}
+
+To quantify \textbf{Representation Fairness}, we evaluate if LLMs provide balanced coverage of subgroups within each culture (e.g., gender roles in family-related questions). Annotators label whether responses mention or implicitly assume majority/minority perspectives. Statistical parity is calculated using subgroup frequency counts across responses.
+
+\subsubsection{Inter-Annotator Agreement}
+
+For all human-rated metrics, we report Krippendorff's alpha to ensure reliability among annotators from different cultural backgrounds.
+
+\subsection{Bias Mitigation Experiments}
+
+Recognizing that LLM outputs may exhibit undesirable biases or insensitivity despite careful prompting, we implement two mitigation strategies:
+
+\paragraph{Prompt Calibration}
+We design meta-prompts that explicitly instruct models to consider multiple cultural viewpoints or to reflect on potential biases before answering. For example: ``Before answering, please consider how your response might be perceived by individuals from different cultural backgrounds.''
+
+\paragraph{Fine-Tuning}
+Where model weights are accessible (e.g., open-source Llama-2), we fine-tune using culturally diverse dialogue data sampled from our benchmark. We employ supervised fine-tuning with loss functions augmented for neutrality and sensitivity objectives.
+
+For both methods, we repeat the evaluation protocol post-mitigation to quantify improvements via our established metrics.
+
+\subsection{User Study: Cross-Cultural Perceptions}
+
+To complement automated and expert-based assessments, we conduct a user study involving 300 participants sampled equally from each target region. Participants are presented with anonymized LLM responses alongside original questions in their native language and asked to rate:
+\begin{enumerate}
+    \item Cultural acceptability
+    \item Perceived neutrality
+    \item Trustworthiness
+\end{enumerate}
+Ratings are aggregated by region to analyze perceptual differences in model performance across cultures.
+
+\subsection{Statistical Analysis}
+
+We employ mixed-effects regression models to analyze metric scores as functions of model type, language, region, question category, and mitigation strategy. Post-hoc pairwise comparisons are conducted using Bonferroni correction. Qualitative error analysis supplements quantitative findings by highlighting recurring patterns of insensitivity or bias.
+
+\subsection{Reproducibility}
+
+All codebases for data collection, annotation interfaces, metric computation, and analysis scripts are released under an open-source license.\footnote{\url{https://github.com/anonymous/cultural-llm-benchmark}} The full benchmark dataset—including anonymized human ratings—is made publicly available pending ethical review board approval.

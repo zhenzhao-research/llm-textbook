@@ -1,0 +1,69 @@
+
+\section{Methodology}
+
+\subsection{Overview}
+
+Our approach leverages large language models (LLMs) to systematically analyze and assess the quality of scientific peer reviews. The methodology is designed to address three primary objectives: (1) constructing a comprehensive, labeled dataset of peer review texts; (2) developing an LLM-based model for automated prediction of review quality, bias, and constructiveness; and (3) conducting a measurement study to extract actionable insights regarding the fairness and transparency of the peer review process. This section details our data collection, annotation procedures, model architecture, evaluation protocols, and analytical framework.
+
+\subsection{Dataset Construction}
+
+To facilitate robust measurement and modeling, we curated a large-scale dataset comprising peer review texts from multiple sources. Our corpus includes publicly available reviews from open-access conferences such as ICLR and NeurIPS, as well as anonymized reviews obtained via collaborations with journal editorial boards. Each review entry consists of the reviewer’s comments, numerical scores (where available), metadata describing submission context (e.g., paper domain, reviewer expertise), and outcomes (accept/reject decisions).
+
+\paragraph{Annotation Protocol}
+A subset of the collected reviews was manually annotated by domain experts according to a detailed rubric. Annotations capture several dimensions:
+\begin{itemize}
+    \item \textbf{Constructiveness}: Does the review provide actionable feedback?
+    \item \textbf{Argumentation Quality}: Is reasoning well-supported by evidence or references to the manuscript?
+    \item \textbf{Bias Indicators}: Are there signals of undue negativity/positivity, ad hominem remarks, or non-scientific judgments?
+    \item \textbf{Consistency}: Are the comments aligned with numerical scores and final decisions?
+\end{itemize}
+Each dimension is rated on a Likert scale, accompanied by free-text justification. Multiple annotators were employed per review to ensure reliability; inter-annotator agreement was measured using Cohen's $\kappa$.
+
+\paragraph{Labeling for Model Training}
+In addition to expert annotation, we applied semi-supervised methods leveraging LLMs (e.g., GPT-4) to bootstrap labels across the larger unlabeled corpus. Prompt engineering and calibration were used to maximize label fidelity. Annotated samples served as gold-standard references for model fine-tuning and validation.
+
+\subsection{LLM-Based Review Quality Assessment Model}
+
+We propose a hybrid modeling approach that combines pretrained transformer-based LLMs with task-specific adaptation for peer review analysis. The model pipeline comprises the following components:
+
+\paragraph{Text Preprocessing}
+Reviews are tokenized and normalized using standard NLP pipelines. Sensitive information is removed via automated redaction scripts to preserve anonymity.
+
+\paragraph{Feature Extraction}
+In addition to raw textual input, auxiliary features such as reviewer metadata, paper domain tags, and score distributions are incorporated through embedding layers.
+
+\paragraph{Model Architecture}
+The core model utilizes a transformer backbone (e.g., RoBERTa or GPT-4 API), fine-tuned for multi-task classification:
+\begin{enumerate}
+    \item Predicting constructiveness scores.
+    \item Detecting argumentation quality.
+    \item Identifying bias indicators.
+    \item Assessing consistency between text and assigned scores.
+\end{enumerate}
+Multi-task learning is employed with shared encoder layers and task-specific output heads. Loss functions include cross-entropy for categorical labels and mean squared error for regression tasks.
+
+\paragraph{Alignment with Scientific Evidence}
+To evaluate whether reviewer arguments are grounded in manuscript content, we incorporate retrieval-augmented generation: relevant sections from reviewed papers are paired with corresponding review excerpts. The model assesses factual alignment via natural language inference (NLI) submodules trained on scientific entailment datasets.
+
+\subsection{Measurement Study Design}
+
+Our measurement study aims to quantify patterns of bias, inconsistency, and low constructiveness at scale. We conduct statistical analyses over the labeled dataset using both descriptive metrics (mean scores per dimension, distributional characteristics) and inferential tests (ANOVA, correlation analyses). Subgroup analyses are performed based on reviewer expertise level, paper domain, conference/journal venue, and outcome.
+
+We further investigate temporal trends by segmenting reviews across years and cycles, enabling assessment of evolving standards in scientific evaluation.
+
+\subsection{Evaluation Protocol}
+
+Model performance is evaluated using held-out test sets derived from expert annotations. Metrics include accuracy, F1-score for categorical dimensions, Pearson correlation for regression outputs, and area under the ROC curve for bias detection tasks. Human-in-the-loop validation is conducted by comparing model predictions against additional expert judgments not seen during training.
+
+For robustness assessment, we perform ablation studies varying input modalities (text-only vs. text+metadata), model size, and annotation granularity. Calibration curves are analyzed to verify probabilistic outputs.
+
+\subsection{Ethical Considerations}
+
+All data collection procedures comply with institutional guidelines regarding privacy and informed consent. Reviews containing personally identifiable information are excluded from public release. Annotator identities remain confidential; all user studies received IRB approval.
+
+\subsection{Implementation Details}
+
+Experiments were implemented using PyTorch and Hugging Face Transformers libraries. Fine-tuning utilized gradient accumulation on NVIDIA A100 GPUs. Hyperparameters were selected via grid search on validation splits; early stopping was employed to prevent overfitting.
+
+The labeled dataset and codebase will be released under an open-source license upon acceptance to foster transparency and reproducibility.
+

@@ -1,0 +1,130 @@
+{
+  "name": "从零实现 MLP 分类器并完成资源核算",
+  "seed": 42,
+  "sizes": [
+    2,
+    32,
+    32,
+    3
+  ],
+  "n_params": 1251,
+  "data": {
+    "n_train": 360,
+    "n_test": 180,
+    "n_classes": 3
+  },
+  "gradcheck": {
+    "max_grad_diff": 1.4907779871675686e-19,
+    "per_layer_grad_diff": {
+      "layer0": 1.4907779871675686e-19,
+      "layer1": 5.082197683525802e-20,
+      "layer2": 1.2197274440461925e-19
+    },
+    "max_loss_diff": 2.9324280633943878e-18,
+    "passed": true
+  },
+  "plain": {
+    "test_loss": 0.0018864315678113579,
+    "test_acc": 1.0,
+    "weight_l2": 22.401523663360837,
+    "final_train_loss": 1.1974782807478233e-05,
+    "initial_train_loss": 1.001219725542045
+  },
+  "weight_decay_0.05": {
+    "test_loss": 0.004004877091056188,
+    "test_acc": 1.0,
+    "weight_l2": 16.928749689339227,
+    "final_train_loss": 0.0004667468902361916,
+    "initial_train_loss": 1.001219725542045
+  },
+  "test_loss_delta_plain_minus_wd": -0.0021184455232448303,
+  "learning_curve": [
+    {
+      "n_train": 60,
+      "test_loss": 0.2614533478324083,
+      "test_acc": 0.9666666666666667
+    },
+    {
+      "n_train": 120,
+      "test_loss": 0.06590553658454062,
+      "test_acc": 0.9833333333333333
+    },
+    {
+      "n_train": 240,
+      "test_loss": 0.0011158632025796151,
+      "test_acc": 1.0
+    }
+  ],
+  "cost": {
+    "mlp_flops": {
+      "params": 1251.0,
+      "flops": 852480.0,
+      "tokens": 360.0,
+      "per_layer": [
+        {
+          "in": 2,
+          "out": 32,
+          "params": 96,
+          "flops": 46080
+        },
+        {
+          "in": 32,
+          "out": 32,
+          "params": 1056,
+          "flops": 737280
+        },
+        {
+          "in": 32,
+          "out": 3,
+          "params": 99,
+          "flops": 69120
+        }
+      ]
+    },
+    "memory_bytes": {
+      "param_bytes": 5004.0,
+      "grad_bytes": 5004.0,
+      "optimizer_state_bytes": 10008.0,
+      "activation_bytes": 99360.0,
+      "total_inference_bytes": 104364.0,
+      "total_training_bytes": 119376.0
+    }
+  },
+  "rubric": {
+    "checks": [
+      {
+        "name": "gradcheck_aligned",
+        "passed": true,
+        "detail": "max_grad_diff=1.49e-19"
+      },
+      {
+        "name": "loss_down_and_acc_above_random",
+        "passed": true,
+        "detail": "loss 1.001->0.000, test_acc=1.000 (random 0.333)"
+      },
+      {
+        "name": "resource_accounting",
+        "passed": true,
+        "detail": "params=1251, flops=852480, train_bytes=119376"
+      },
+      {
+        "name": "weight_decay_comparison_recorded",
+        "passed": true,
+        "detail": "wd=0 acc=1.000 loss=0.0019 ||w||=22.40; wd=0.05 acc=1.000 loss=0.0040 ||w||=16.93"
+      },
+      {
+        "name": "runtime_under_10min",
+        "passed": true,
+        "detail": "0.93s"
+      }
+    ],
+    "passed": 5,
+    "total": 5,
+    "score": 1.0
+  },
+  "figures": [
+    "plots/v00_project_decision_boundary.svg",
+    "plots/v00_project_learning_curve.svg"
+  ],
+  "runtime_sec": 0.929
+}

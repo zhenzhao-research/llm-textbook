@@ -1,0 +1,32 @@
+
+\section{Related Work}
+
+The intersection of artificial intelligence and education has garnered significant attention in recent years, with particular focus on the development of intelligent tutoring systems (ITS), large language model (LLM)-powered educational tools, adaptive feedback mechanisms, and fairness considerations in AI-driven learning environments. In this section, we review prior work across these domains and situate our contributions within the broader landscape.
+
+\subsection{Intelligent Tutoring Systems and Scaffolding Strategies}
+
+Intelligent Tutoring Systems (ITS) have a rich history in educational technology, aiming to provide personalized instruction and feedback to learners~\cite{anderson1995architecture, koedinger2013data}. Early ITS approaches relied on rule-based expert models to diagnose student misconceptions and deliver targeted hints~\cite{corbett1994knowledge}. More recent systems leverage data-driven methods to adaptively scaffold student learning by modulating the level of support based on performance~\cite{vanlehn2006tutor}. The concept of scaffolding, rooted in Vygotskian theory~\cite{wood1976role}, emphasizes providing incremental assistance that fades as learners gain competence.
+
+While ITS research has demonstrated efficacy in improving learning outcomes~\cite{pane2014effectiveness}, most traditional systems are constrained by domain-specific knowledge representations and limited flexibility in interaction. Recent advances incorporate conversational agents and natural language understanding to facilitate richer dialogue with students~\cite{graesser2018conversational}. However, there remains an ongoing challenge in balancing guidance with learner autonomy; excessive help can foster dependency, whereas insufficient support may hinder progress~\cite{chi2001learning}. Our work builds upon these foundations by leveraging LLMs for dynamic scaffolding, aiming to optimize the granularity of assistance in real time according to user skill and frustration signals.
+
+\subsection{Large Language Models in Educational Contexts}
+
+The emergence of large language models such as GPT-3 and GPT-4 has opened new possibilities for AI-driven educational tools~\cite{zhu2023chatgpt, bommasani2021opportunities}. LLMs exhibit impressive capabilities in generating explanations, answering questions, and simulating Socratic dialogue~\cite{kasneci2023chatgpt}. Several studies have investigated their potential as tutors or study aids, highlighting both opportunities and challenges~\cite{gilson2023does, qian2022assessing}.
+
+Despite their fluency, concerns persist regarding factual accuracy, pedagogical appropriateness, and the risk of students relying on direct answers rather than engaging in deeper reasoning~\cite{madaan2023selfrefine}. Some works explore prompting strategies that encourage LLMs to offer hints or partial solutions instead of full answers~\cite{wang2023selfprompting}, while others integrate LLMs into multi-agent or human-in-the-loop frameworks for enhanced adaptivity~\cite{park2023generative}. Our framework extends this line of research by incorporating explicit feedback loops that adjust response granularity based on detected learner frustration and skill level, fostering co-creation between human learners and AI tutors.
+
+\subsection{Adaptive Feedback Mechanisms}
+
+Effective feedback is central to educational success~\cite{hattie2007power}, with adaptive feedback shown to improve engagement and learning gains~\cite{shute2008focus}. In computational settings, adaptive feedback mechanisms range from rule-based approaches that tailor hints to error patterns~\cite{kumar2019adaptive} to reinforcement learning techniques that optimize intervention timing and content~\cite{sarikaya2017reinforcement}.
+
+Recent work explores the use of affective computing and behavioral signals (e.g., hesitation, frustration) to inform adaptive responses from AI tutors~\cite{d2017affective, malhotra2020detecting}. For instance, some systems monitor facial expressions or interaction logs to infer emotional states and adjust support accordingly. However, most existing models are limited either by narrow domain focus or simplistic adaptation schemes. Our proposed framework leverages both explicit user input (e.g., self-reported frustration) and implicit behavioral cues (e.g., response latency) to dynamically calibrate LLM-generated scaffolding, advancing the state-of-the-art in responsive educational AI.
+
+\subsection{Fairness and Equity in AI-Assisted Learning}
+
+As AI-powered educational tools proliferate, concerns about fairness and equity have come to the fore~\cite{holstein2019student, baker2022algorithmic}. Prior studies document disparities in system effectiveness across demographic groups due to biases in training data or differential access to technology~\cite{baker2018algorithmic}. Ensuring equitable outcomes requires careful evaluation of engagement levels, learning gains, and the nature of assistance provided by AI tutors.
+
+Some works propose fairness-aware design principles for ITS~\cite{liu2022fairness} or introduce post-hoc auditing mechanisms for LLM-based applications~\cite{suresh2019framework}. User studies examining demographic effects are increasingly common but often lack rigorous controls for confounding variables. In our research, we conduct a controlled study measuring not only aggregate learning gains but also engagement and fairness metrics across diverse student populations. This approach enables us to assess whether dynamic scaffolding via LLM tutor feedback loops can mitigate disparities observed in prior systems.
+
+\vspace{1em}
+In summary, our work bridges multiple strands of related research: it advances intelligent tutoring through LLM-powered adaptive scaffolding; refines feedback mechanisms using user-centered signals; and foregrounds fairness considerations through empirical evaluation. By synthesizing these threads into a unified framework for human-AI co-creation in education, we contribute novel insights into balancing autonomy and assistance for diverse learners.
+

@@ -1,0 +1,68 @@
+
+\section{Methodology}
+
+In this section, we describe the methodology for AI-Guided Vulnerability Prioritization in Large Codebases. Our approach leverages large language models (LLMs) to reason about software vulnerabilities beyond traditional syntax-level analysis, enabling nuanced ranking based on exploitability, severity, and dependency impact. We present a hybrid reasoning model that combines code semantics with threat context and introduce an annotated dataset of vulnerability reasoning cases to facilitate evaluation and reproducibility.
+
+\subsection{Overview}
+
+The proposed method consists of three principal components: (1) automated vulnerability extraction and representation from large codebases, (2) hybrid reasoning via LLMs augmented with domain-specific knowledge for prioritization, and (3) construction and utilization of an annotated dataset for training and evaluation. Figure~\ref{fig:method-overview} illustrates the overall workflow.
+
+\subsection{Vulnerability Extraction and Representation}
+
+Given a large codebase as input, our system first applies static analysis tools to identify potential vulnerability candidates. Unlike prior work focusing solely on syntactic patterns or predefined rules, we extract enriched representations that include semantic information such as data flow, control flow, API usage, and contextual metadata (e.g., affected dependencies, external interfaces).
+
+Each candidate vulnerability is represented as a tuple $(C, M, D)$ where $C$ denotes the relevant code snippet(s), $M$ captures the semantic metadata extracted via program analysis (including call graphs and dependency relations), and $D$ includes auxiliary documentation or commit history if available. This enriched representation enables downstream reasoning tasks to go beyond surface-level features.
+
+\subsection{Hybrid Reasoning Model}
+
+To prioritize vulnerabilities effectively, we propose a hybrid reasoning framework that integrates code semantics with threat intelligence using LLMs. Our model operates in two stages:
+
+\paragraph{Stage 1: Contextual Understanding}
+We fine-tune a state-of-the-art LLM (e.g., GPT-4 or Llama-3) on our annotated dataset to perform contextual understanding of each vulnerability instance. The input to the model comprises $(C, M, D)$ tuples along with supplementary threat context derived from public vulnerability databases (e.g., CVE records) and security advisories. The output is a structured reasoning trace detailing exploitability factors (e.g., required attacker capabilities), severity assessment (e.g., potential impact), and dependency reach (e.g., transitive risk through libraries).
+
+\paragraph{Stage 2: Multi-Factor Ranking}
+Based on the reasoning traces produced in Stage 1, we employ a multi-factor ranking algorithm that scores each vulnerability according to three dimensions:
+\begin{itemize}
+    \item \textbf{Exploitability}: Likelihood that an attacker can successfully exploit the vulnerability.
+    \item \textbf{Severity}: Estimated impact on confidentiality, integrity, availability, and business logic.
+    \item \textbf{Dependency Impact}: Extent to which the vulnerability affects critical dependencies or propagates across the codebase.
+\end{itemize}
+We aggregate these scores using a learned weighting scheme calibrated against historical incident data. This produces a prioritized list of vulnerabilities tailored to the specific operational context of the target codebase.
+
+\subsection{Annotated Dataset Construction}
+
+To support training and evaluation of our reasoning model, we curate an annotated dataset comprising real-world vulnerability cases from diverse open-source projects. Each case includes:
+\begin{enumerate}
+    \item The source code fragment containing the vulnerability.
+    \item Semantic metadata extracted via program analysis.
+    \item Threat context information sourced from CVE records and advisories.
+    \item Expert-provided annotations detailing exploitability rationale, severity judgment, dependency impact analysis, and recommended mitigation strategies.
+\end{enumerate}
+Annotations are collected from certified security analysts following a standardized protocol to ensure consistency. The dataset contains over 2,000 fully annotated cases spanning multiple programming languages (Python, JavaScript, C/C++, Java).
+
+\subsection{Model Training and Evaluation}
+
+We fine-tune the LLM using supervised learning on the annotated dataset. The objective is to maximize agreement between model-generated reasoning traces and expert annotations across all three prioritization dimensions. For evaluation, we employ both quantitative metrics (precision@k for top-ranked vulnerabilities; mean reciprocal rank; agreement rate with experts) and qualitative analysis via user studies involving professional software engineers.
+
+Ablation experiments are conducted to assess the contribution of semantic enrichment ($M$), threat context augmentation ($D$), and multi-factor ranking relative to baseline methods such as purely syntax-based detection or single-factor scoring.
+
+\subsection{Measurement Protocol}
+
+To evaluate real-world effectiveness, we conduct measurements on several large-scale open-source repositories (e.g., TensorFlow, Kubernetes). For each repository:
+\begin{itemize}
+    \item We run our pipeline to extract vulnerabilities and produce prioritization rankings.
+    \item Rankings are compared against those produced by established tools such as Snyk and CodeQL.
+    \item We measure time-to-mitigation for high-priority vulnerabilities identified by our method versus baselines in collaboration with project maintainers.
+    \item Feedback is solicited via surveys from maintainers regarding perceived accuracy and utility of our prioritization.
+\end{itemize}
+All measurement protocols comply with ethical guidelines for responsible disclosure.
+
+\subsection{Implementation Details}
+
+Our pipeline is implemented in Python using HuggingFace Transformers for LLM integration. Static analysis modules leverage open-source frameworks such as CodeQL and Semgrep. Data processing scripts ensure privacy-preserving handling of sensitive code fragments during annotation.
+
+Hyperparameters for LLM fine-tuning are selected via grid search on validation splits of the annotated dataset. Model checkpoints are made publicly available for reproducibility.
+
+\subsection{Summary}
+
+In summary, our methodology combines automated extraction of semantically rich vulnerability representations with hybrid reasoning via LLMs enhanced by threat intelligence. By leveraging an expertly annotated dataset and rigorous measurement protocols on real-world codebases, we demonstrate substantial improvements in vulnerability prioritization accuracy over existing approaches.

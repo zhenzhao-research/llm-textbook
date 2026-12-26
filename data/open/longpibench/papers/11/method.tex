@@ -1,0 +1,89 @@
+
+\section{Methodology}
+
+In this section, we detail the methodological framework developed to diagnose and mitigate hallucination phenomena in large language model (LLM)-driven data analysis assistants. Our approach combines rigorous measurement of LLM outputs with a technical verification mechanism designed to enhance reliability in practical domains such as finance, healthcare, and scientific research.
+
+\subsection{Overview}
+
+Our methodology is composed of three principal components: (1) construction of a controlled evaluation dataset encompassing chart interpretations and code-based data queries; (2) systematic measurement and annotation of LLM outputs for factual consistency, reasoning soundness, and error typology; and (3) development of an automated verification mechanism that cross-checks LLM-generated analytical insights against computed ground truth. The overall pipeline is illustrated in Figure~\ref{fig:pipeline}.
+
+\subsection{Evaluation Dataset Construction}
+
+To ensure reproducibility and comprehensive coverage of real-world scenarios, we curate a controlled dataset specifically tailored for data analytics tasks. The dataset comprises two main modalities:
+
+\begin{itemize}
+    \item \textbf{Chart Interpretation Tasks:} A collection of visualizations (e.g., bar charts, line graphs, scatter plots) generated from publicly available datasets in finance (e.g., stock prices), healthcare (e.g., patient statistics), and scientific research (e.g., experimental results). Each chart is accompanied by ground-truth descriptions and insights annotated by domain experts.
+    \item \textbf{Code-Based Data Query Tasks:} A suite of tabular datasets along with corresponding SQL or Python/pandas queries designed to extract meaningful information. For each query, the correct output and an expert-written natural language interpretation are provided.
+\end{itemize}
+
+The dataset spans over 500 unique tasks across the three domains, balancing complexity and representativeness. All data sources are selected to be free of personally identifiable information and licensed for academic use.
+
+\subsection{Measurement Framework}
+
+We operationalize hallucination assessment through a multi-faceted measurement framework:
+
+\subsubsection{Prompting Protocol}
+
+Each task in the dataset is transformed into a prompt suitable for LLM-driven assistants. Prompts are constructed to mimic realistic user interactions, requesting insights or explanations based on either a chart visualization or a code-based query result. We evaluate multiple state-of-the-art LLMs (including GPT-4, Claude 3 Opus, and Llama-3) under identical prompting conditions to assess generalizability.
+
+\subsubsection{Annotation Schema}
+
+LLM outputs are annotated along three dimensions:
+
+\begin{enumerate}
+    \item \textbf{Factual Consistency:} Whether the output aligns with the ground truth derived from the underlying data.
+    \item \textbf{Reasoning Soundness:} Whether the logical steps taken by the LLM are valid given the task context.
+    \item \textbf{Error Typology:} Classification of errors into categories such as misinterpretation, fabrication, omission, or computational mistake.
+\end{enumerate}
+
+Annotations are performed by trained experts using a double-blind protocol. Inter-annotator agreement is calculated using Cohen's kappa statistic to ensure reliability.
+
+\subsubsection{Quantitative Metrics}
+
+We introduce several quantitative metrics to measure hallucination prevalence and severity:
+
+\begin{itemize}
+    \item \textbf{Hallucination Rate (HR):} Proportion of outputs containing at least one factual inconsistency.
+    \item \textbf{Reasoning Error Rate (RER):} Fraction of outputs exhibiting unsound reasoning.
+    \item \textbf{Error Severity Index (ESI):} Weighted score reflecting the impact of detected errors on end-user decision making.
+\end{itemize}
+
+Statistical analysis is conducted to compare performance across models, task types, and domains.
+
+\subsection{Verification Mechanism}
+
+To mitigate hallucination, we propose an automated verification module that operates in tandem with LLM-generated analysis. The module comprises two stages:
+
+\subsubsection{Ground Truth Computation}
+
+For each task prompt, the system computes ground truth insights directly from raw data. In chart interpretation tasks, this involves parsing visualization metadata and applying analytical routines (e.g., trend detection algorithms). For code-based queries, the system executes the query against the tabular dataset using reliable back-end engines such as SQLite or pandas.
+
+\subsubsection{Cross-Checking Algorithm}
+
+LLM outputs are parsed into structured representations using semantic parsing techniques. The verification module then cross-checks key assertions made by the LLM against computed ground truth values. Discrepancies are flagged according to predefined thresholds for numerical deviation and semantic mismatch.
+
+The algorithm supports both strict equality checks for quantitative statements (e.g., ``The average value is 24'') and fuzzy matching for qualitative insights (e.g., ``There is an upward trend''). For ambiguous cases, the module employs rule-based heuristics informed by domain-specific knowledge.
+
+Feedback from the verification module can be used in two modes:
+\begin{enumerate}
+    \item \textbf{Post-hoc Evaluation:} Reporting hallucination instances for subsequent analysis.
+    \item \textbf{Interactive Correction:} Prompting the LLM to revise its output when discrepancies are detected.
+\end{enumerate}
+
+\subsection{Implementation Details}
+
+The entire pipeline is implemented using Python 3.11 with integration to popular LLM APIs via standardized interfaces. Visualization parsing leverages libraries such as Matplotlib and Plotly for metadata extraction. Code-based query execution utilizes pandas for Python scripts and SQLite for SQL queries.
+
+The verification module includes custom parsers built atop spaCy for natural language processing and semantic extraction. Rule sets for cross-checking are maintained per domain and can be extended based on user feedback.
+
+All experiments are run on machines equipped with NVIDIA RTX 4090 GPUs where applicable. Reproducibility is ensured via open-source code repositories and detailed documentation accompanying the dataset release.
+
+\subsection{User Study Design}
+
+To assess real-world utility, we conduct a user study involving professional analysts from finance, healthcare, and research sectors ($n=30$). Participants interact with both baseline LLM assistants and our enhanced system incorporating verification feedback. We collect quantitative measures (task completion time, error rate reduction) as well as qualitative feedback through structured interviews.
+
+Ethical approval has been obtained from our institutional review board. All participants provide informed consent prior to engagement.
+
+\subsection{Summary}
+
+In summary, our methodology provides a comprehensive framework for diagnosing hallucination in LLM-driven data analysis assistants through controlled measurement, expert annotation, quantitative metrics, and technical verification mechanisms. The integration of automated cross-checking offers actionable mitigation strategies that enhance reliability across diverse application domains.

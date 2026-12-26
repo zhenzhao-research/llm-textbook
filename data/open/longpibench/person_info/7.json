@@ -1,0 +1,58 @@
+{
+    "name": "Li Wei",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2023,
+            "position": "Software Engineering Intern",
+            "organization": "Tencent",
+            "job_duties": "Collaborated with a team of engineers to develop new features for the company's cloud storage platform. Implemented and optimized backend APIs using Python and Golang, resulting in improved data retrieval speeds by 15%. Assisted in debugging and resolving issues reported by QA, ensuring higher software reliability before deployment. Participated in daily stand-up meetings and contributed to sprint planning discussions to align team goals. Documented technical workflows and created internal guides for future interns."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2022,
+            "position": "Machine Learning Intern",
+            "organization": "Alibaba DAMO Academy",
+            "job_duties": "Supported the research team in building machine learning models for image classification tasks. Preprocessed large datasets using Python libraries such as pandas and scikit-learn to ensure data quality. Conducted experiments to compare different neural network architectures and summarized findings in weekly reports. Enhanced model performance by tuning hyperparameters and integrating advanced regularization techniques. Collaborated with senior researchers to present results in internal seminars and received feedback for further improvement."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2024,
+            "degree": "M.Sc. in Computer Science",
+            "institution": "Tsinghua University",
+            "main_courses": [
+                "Machine Learning",
+                "Deep Learning",
+                "Distributed Systems",
+                "Natural Language Processing",
+                "Data Mining"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Computer Science",
+            "institution": "Shanghai Jiao Tong University",
+            "main_courses": [
+                "Algorithms",
+                "Operating Systems",
+                "Database Systems",
+                "Computer Networks",
+                "Software Engineering"
+            ]
+        }
+    ],
+    "publications": [],
+    "skills": [
+        "Python programming",
+        "Machine learning",
+        "Deep learning frameworks (TensorFlow, PyTorch)",
+        "Data analysis",
+        "Algorithm design",
+        "Team collaboration",
+        "Problem solving",
+        "Linux environment"
+    ]
+}

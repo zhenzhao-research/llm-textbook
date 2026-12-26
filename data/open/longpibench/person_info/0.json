@@ -1,0 +1,90 @@
+{
+    "name": "Johannes Schneider",
+    "work_experience": [
+        {
+            "start_year": 2022,
+            "end_year": "Present",
+            "position": "Research Scientist",
+            "organization": "Max Planck Institute for Physics",
+            "job_duties": "Lead experimental investigations in condensed matter physics, focusing on quantum materials. Designed and implemented novel measurement techniques to enhance data accuracy. Collaborated with international teams on joint research projects and published findings in peer-reviewed journals. Mentored junior researchers and supervised master's students in laboratory work. Presented results at major conferences and contributed to grant writing efforts."
+        },
+        {
+            "start_year": 2019,
+            "end_year": 2022,
+            "position": "Junior Physicist",
+            "organization": "Fraunhofer Institute for Applied Physics",
+            "job_duties": "Conducted simulations of particle interactions using advanced computational models. Assisted in the development of instrumentation for high-energy experiments. Authored technical reports summarizing experimental outcomes and challenges. Facilitated interdisciplinary communication between physicists and engineers to optimize project workflow. Supported outreach programs aimed at promoting physics among university students."
+        },
+        {
+            "start_year": 2018,
+            "end_year": 2019,
+            "position": "Physics Intern",
+            "organization": "Deutsches Elektronen-Synchrotron (DESY)",
+            "job_duties": "Participated in data collection for synchrotron radiation experiments. Processed large datasets using Python and MATLAB to identify significant trends. Assisted senior scientists in calibrating detectors and maintaining laboratory equipment. Prepared presentations summarizing research progress for weekly group meetings. Developed documentation for experimental protocols to support future interns."
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2018,
+            "position": "Intern, Experimental Physics",
+            "organization": "Siemens AG, Research Division",
+            "job_duties": "Supported a team investigating semiconductor properties under varying conditions. Analyzed material samples using electron microscopy and spectroscopy techniques. Documented experiment setups and ensured compliance with safety standards. Collaborated with engineers to troubleshoot equipment malfunctions during tests. Contributed to the drafting of internal research memos and reports."
+        },
+        {
+            "start_year": 2016,
+            "end_year": 2017,
+            "position": "Physics Intern",
+            "organization": "Technical University of Munich, Department of Physics",
+            "job_duties": "Assisted in laboratory research on nanostructures and their optical properties. Collected and analyzed spectroscopic data from various sample preparations. Helped develop software scripts for automated data analysis workflows. Presented findings during departmental seminars to faculty and students. Engaged in literature reviews to support ongoing experimental design."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2017,
+            "end_year": 2019,
+            "degree": "M.Sc. in Physics",
+            "institution": "Ludwig-Maximilians-Universit\u00e4t M\u00fcnchen",
+            "main_courses": [
+                "Condensed Matter Physics",
+                "Quantum Mechanics II",
+                "Advanced Laboratory Methods",
+                "Statistical Physics",
+                "Computational Physics"
+            ]
+        },
+        {
+            "start_year": 2014,
+            "end_year": 2017,
+            "degree": "B.Sc. in Physics",
+            "institution": "University of Heidelberg",
+            "main_courses": [
+                "Classical Mechanics",
+                "Electromagnetism",
+                "Thermodynamics",
+                "Mathematical Methods for Physicists",
+                "Introduction to Quantum Mechanics"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2021,
+            "paper_title": "Quantum Coherence Effects in Low-Dimensional Materials",
+            "venue": "Journal of Applied Physics"
+        },
+        {
+            "year": 2020,
+            "paper_title": "Advancements in Synchrotron Radiation Measurement Techniques",
+            "venue": "European Physical Journal B"
+        }
+    ],
+    "skills": [
+        "Experimental Design",
+        "Data Analysis (Python, MATLAB)",
+        "Scientific Writing",
+        "Spectroscopy Techniques",
+        "Team Leadership",
+        "Quantum Mechanics",
+        "Instrumentation Development",
+        "Presentation Skills"
+    ]
+}

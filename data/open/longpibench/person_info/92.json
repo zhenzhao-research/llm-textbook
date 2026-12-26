@@ -1,0 +1,69 @@
+{
+    "name": "Camila Rodr\u00edguez P\u00e9rez",
+    "work_experience": [
+        {
+            "start_year": 2023,
+            "end_year": 2024,
+            "position": "Research Intern - Molecular Biology",
+            "organization": "Instituto Nacional de Biotecnolog\u00eda",
+            "job_duties": "Assisted in designing and executing experiments focused on gene expression analysis in plant cells. Utilized PCR and gel electrophoresis techniques to validate results and ensure accuracy. Collaborated with senior researchers to optimize protocols for DNA extraction and purification. Prepared detailed reports summarizing experimental outcomes and presented findings at weekly lab meetings. Contributed to the drafting of a manuscript for publication based on research conducted during the internship."
+        },
+        {
+            "start_year": 2022,
+            "end_year": 2023,
+            "position": "Intern - Cellular Biology Laboratory",
+            "organization": "Universidad Aut\u00f3noma de Madrid",
+            "job_duties": "Supported ongoing projects investigating cellular response mechanisms to environmental stressors. Performed cell culture maintenance, including media preparation and contamination control. Assisted in fluorescence microscopy imaging and quantitative data analysis using specialized software. Coordinated with team members to troubleshoot experimental issues and propose solutions. Participated in literature reviews to identify recent advances relevant to the laboratory\u2019s research focus."
+        }
+    ],
+    "education": [
+        {
+            "start_year": 2021,
+            "end_year": 2023,
+            "degree": "M.Sc. in Molecular Biology",
+            "institution": "Universidad Aut\u00f3noma de Madrid",
+            "main_courses": [
+                "Advanced Molecular Genetics",
+                "Biostatistics",
+                "Cell Signaling Pathways",
+                "Genomics and Proteomics",
+                "Laboratory Techniques in Molecular Biology"
+            ]
+        },
+        {
+            "start_year": 2017,
+            "end_year": 2021,
+            "degree": "B.Sc. in Biology",
+            "institution": "Universidad Nacional de Colombia",
+            "main_courses": [
+                "General Biology",
+                "Microbiology",
+                "Biochemistry",
+                "Ecology",
+                "Genetics"
+            ]
+        }
+    ],
+    "publications": [
+        {
+            "year": 2024,
+            "paper_title": "Regulation of Gene Expression in Drought-Stressed Maize Cells",
+            "venue": "Journal of Plant Molecular Biology"
+        },
+        {
+            "year": 2023,
+            "paper_title": "Cellular Adaptations to Oxidative Stress: Insights from Fluorescence Microscopy",
+            "venue": "Proceedings of the Spanish Society for Cell Biology"
+        }
+    ],
+    "skills": [
+        "PCR and Gel Electrophoresis",
+        "Cell Culture Techniques",
+        "Fluorescence Microscopy",
+        "Data Analysis (R, GraphPad Prism)",
+        "Scientific Writing",
+        "Team Collaboration",
+        "Literature Review",
+        "Genetic Engineering Basics"
+    ]
+}

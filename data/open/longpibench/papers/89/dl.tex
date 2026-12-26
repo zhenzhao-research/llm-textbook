@@ -1,0 +1,30 @@
+
+\section{Discussion and Limitations}
+
+Our study provides a comprehensive examination of model extraction attacks targeting large language model (LLM) APIs, focusing on both characterization and defense. By systematically benchmarking extraction strategies and introducing entropy profiling and query fingerprinting as detection mechanisms, we offer actionable insights for LLM service providers to mitigate adversarial risks. In this section, we discuss the implications of our findings, the limitations of our approach, and potential avenues for future research.
+
+\subsection{Main Takeaways}
+
+First, our empirical analysis demonstrates that sophisticated adversaries can approximate LLM behaviors with surprising fidelity using only API query access. We show that even black-box probing, when orchestrated strategically, allows attackers to reconstruct substantial portions of the target model's functionality. This underscores the urgent need for robust monitoring and defense at the API level, especially as LLMs are increasingly deployed in sensitive domains.
+
+Second, our proposed detection mechanisms---entropy profiling and query fingerprinting---exhibit promising efficacy in identifying suspicious usage patterns indicative of extraction attempts. Entropy profiling leverages statistical irregularities in response distributions, while fingerprinting analyzes temporal and semantic patterns in queries to flag anomalous activity. Our defensive auditing tool operationalizes these concepts, enabling real-time flagging and retrospective analysis of API traffic. The benchmarking framework we introduce further establishes a baseline for evaluating both attack potency and defense effectiveness across a range of adversarial tactics.
+
+\subsection{Limitations}
+
+Despite these contributions, several limitations warrant discussion. Foremost is the assumption regarding adversary capabilities and intentions. Our threat model primarily considers attackers who aim to reconstruct functional equivalence rather than exact parameter duplication or intellectual property theft. There may exist more advanced adversaries capable of bypassing current detection schemes through adaptive querying or distributed attacks that evade profiling thresholds.
+
+Another limitation concerns the generalizability of our findings across different LLM architectures and deployment contexts. While our experiments cover representative models and commonly used API configurations, the landscape of LLMs is rapidly evolving. Variations in model size, training data, prompt engineering techniques, and API rate-limiting policies could impact both attack feasibility and defense reliability. Additionally, our entropy-based methods may be less effective against attacks that mimic benign user behavior or employ low-frequency probing strategies over extended periods.
+
+Our detection mechanisms also rely on certain assumptions about query semantics and traffic regularity. In production environments with diverse user bases and dynamic workloads, distinguishing malicious extraction from legitimate high-volume usage may be challenging. False positives could inadvertently penalize genuine users or disrupt service availability if not carefully managed.
+
+Lastly, ethical considerations must be acknowledged. While our work aims to enhance security for LLM providers, there is a risk that publishing detailed benchmarks and detection methodologies could inform adversaries or lead to an arms race between attackers and defenders. Responsible disclosure practices should be adopted when deploying such tools in real-world systems.
+
+\subsection{Future Directions}
+
+The limitations identified above suggest multiple avenues for future research. One promising direction is the development of adaptive detection frameworks that incorporate online learning to continuously refine profiling thresholds based on evolving attack strategies and legitimate usage trends. Incorporating richer contextual signals---such as user authentication metadata or cross-service behavioral correlations---may further improve accuracy.
+
+Exploring defenses beyond passive monitoring also merits attention. For example, proactive response techniques such as dynamic API throttling, output perturbation, or challenge-response protocols could complement auditing tools to deter extraction attempts without degrading service quality for benign users.
+
+Extending our benchmark suite to cover emerging extraction paradigms---including transfer learning-based attacks or collaborative querying by multiple adversaries---would provide deeper insights into attack surfaces and resilience measures. Finally, investigating privacy-preserving auditing methods could help reconcile security needs with regulatory requirements around user data handling.
+
+In summary, while our work advances understanding of LLM model extraction risks and presents effective defensive tools, ongoing vigilance and innovation are required to keep pace with evolving threats in this rapidly changing domain.

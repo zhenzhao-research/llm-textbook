@@ -1,0 +1,22 @@
+=== ch05_distill_prune ===
+3.5 Lab done: teacher=0.116110 student=0.135814 distill=0.116862 params 11360->8800 prune_loss=0.116862->0.136222->0.117730 runtime=8.622s
+assertions 6 / 6
+=== ch06_roofline ===
+3.6 Lab done: ridge=19.4246 FLOP/B peak=0.1794 TFLOP/s bw=9.23 GB/s
+  headline B=8 T=512 AI=1338.3 bound=compute mfu=1.00 est_time=20.18s memW=275.6MB memA=2428.5MB
+  decode B= 1 AI=0.992 bound=memory  mfu=0.051 est_time=0.0301s
+  decode B= 2 AI=1.966 bound=memory  mfu=0.101 est_time=0.0304s
+  decode B= 4 AI=3.868 bound=memory  mfu=0.199 est_time=0.0309s
+  decode B= 8 AI=7.487 bound=memory  mfu=0.385 est_time=0.0319s
+  decode B=16 AI=14.073 bound=memory  mfu=0.724 est_time=0.0339s
+  decode B=32 AI=25.120 bound=compute mfu=1.000 est_time=0.0492s
+  decode B=64 AI=41.349 bound=compute mfu=1.000 est_time=0.0984s
+  decode B=128 AI=61.081 bound=compute mfu=1.000 est_time=0.1967s
+assertions 6 / 6
+=== project_v03_7b_design ===
+project vol03_7b_design done: 0.0 s
+params 7110397952 ridge 153.02 train_ai 2868.32
+mha/gqa/mla kv GB @8k: 4.295 0.5369 0.2684
+times ms B64: {'mha': 141.785, 'gqa_g4': 23.826, 'mla_r512': 15.4, 'mla_r512_rope64': 16.453}
+days 1024@40%: 4.45 unsharded_recomp GB: 141.96 fsdp8 GB: 29.97
+assertions 9 / 9

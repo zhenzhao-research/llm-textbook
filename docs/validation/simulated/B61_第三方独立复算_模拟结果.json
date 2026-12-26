@@ -1,0 +1,531 @@
+{
+  "lab": "b61_simulated_third_party_replication",
+  "is_simulated": true,
+  "simulation_note": "同一执行者按独立复算流程做的模拟核验，不是真实第三方机构报告；未重新训练模型、未做跨机器复算。",
+  "checks_total": 39,
+  "checks_passed": 39,
+  "all_passed": true,
+  "hashes": {
+    "data/open/hc3/open_qa.jsonl": {
+      "expected": "4d968e1e1473cbdf5978024872768f0c6f27dacf681f35166dc191733dccd664",
+      "got": "4d968e1e1473cbdf5978024872768f0c6f27dacf681f35166dc191733dccd664",
+      "ok": true
+    },
+    "outputs/vApp/b52_paraphrase_robustness.json": {
+      "expected": "4d1624b285c81e962264ea4239afc2b11247b783c46a489d11be0fbdbf3b1b0f",
+      "got": "4d1624b285c81e962264ea4239afc2b11247b783c46a489d11be0fbdbf3b1b0f",
+      "ok": true
+    },
+    "outputs/vApp/b53_paraphrase_protocol_replication.json": {
+      "expected": "9ebfc4fd36614fcfaba2a7f1919da2a7cb90bf87c7b26aa6dc52c8edb3123410",
+      "got": "9ebfc4fd36614fcfaba2a7f1919da2a7cb90bf87c7b26aa6dc52c8edb3123410",
+      "ok": true
+    },
+    "outputs/vApp/b54_t5_seed_stability.json": {
+      "expected": "f598bbc0279c3ec552ee1e85a8e97a604901153f4bb72506227f064cf2e4301e",
+      "got": "f598bbc0279c3ec552ee1e85a8e97a604901153f4bb72506227f064cf2e4301e",
+      "ok": true
+    },
+    "outputs/vApp/b55_qwen_seed_stability.json": {
+      "expected": "6b0f93185babd1fabb60d197e731cd8d5dd4532961612f007991ed5dc60f226a",
+      "got": "6b0f93185babd1fabb60d197e731cd8d5dd4532961612f007991ed5dc60f226a",
+      "ok": true
+    },
+    "~/models/qwen2.5-1.5b-instruct-q4_k_m.gguf": {
+      "expected": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "got": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "ok": true
+    },
+    "~/models/t5-paraphrase-paws/model.safetensors": {
+      "expected": "f4a7d691b8add83ca47dc6da06256e97126a06095528e8fc9c7cb29d652f698a",
+      "got": "f4a7d691b8add83ca47dc6da06256e97126a06095528e8fc9c7cb29d652f698a",
+      "ok": true
+    },
+    "~/models/nli-deberta-v3-xsmall/model.safetensors": {
+      "expected": "4e4fc4977f8d29d2a164255c8f69b9d6c158deeb309bb5e70445b94666ccd9e9",
+      "got": "4e4fc4977f8d29d2a164255c8f69b9d6c158deeb309bb5e70445b94666ccd9e9",
+      "ok": true
+    },
+    "../大模型教科书_v2.3_全本阅读版.md": {
+      "expected": "fb2232c945b3c869cf2d7eef65ac3678a25e00c304ee75ec3b8a981f53e11016",
+      "got": "fb2232c945b3c869cf2d7eef65ac3678a25e00c304ee75ec3b8a981f53e11016",
+      "ok": true
+    }
+  },
+  "checks": [
+    {
+      "name": "sha256:data/open/hc3/open_qa.jsonl",
+      "passed": true,
+      "detail": {
+        "expected": "4d968e1e1473cbdf5978024872768f0c6f27dacf681f35166dc191733dccd664",
+        "got": "4d968e1e1473cbdf5978024872768f0c6f27dacf681f35166dc191733dccd664"
+      }
+    },
+    {
+      "name": "sha256:outputs/vApp/b52_paraphrase_robustness.json",
+      "passed": true,
+      "detail": {
+        "expected": "4d1624b285c81e962264ea4239afc2b11247b783c46a489d11be0fbdbf3b1b0f",
+        "got": "4d1624b285c81e962264ea4239afc2b11247b783c46a489d11be0fbdbf3b1b0f"
+      }
+    },
+    {
+      "name": "sha256:outputs/vApp/b53_paraphrase_protocol_replication.json",
+      "passed": true,
+      "detail": {
+        "expected": "9ebfc4fd36614fcfaba2a7f1919da2a7cb90bf87c7b26aa6dc52c8edb3123410",
+        "got": "9ebfc4fd36614fcfaba2a7f1919da2a7cb90bf87c7b26aa6dc52c8edb3123410"
+      }
+    },
+    {
+      "name": "sha256:outputs/vApp/b54_t5_seed_stability.json",
+      "passed": true,
+      "detail": {
+        "expected": "f598bbc0279c3ec552ee1e85a8e97a604901153f4bb72506227f064cf2e4301e",
+        "got": "f598bbc0279c3ec552ee1e85a8e97a604901153f4bb72506227f064cf2e4301e"
+      }
+    },
+    {
+      "name": "sha256:outputs/vApp/b55_qwen_seed_stability.json",
+      "passed": true,
+      "detail": {
+        "expected": "6b0f93185babd1fabb60d197e731cd8d5dd4532961612f007991ed5dc60f226a",
+        "got": "6b0f93185babd1fabb60d197e731cd8d5dd4532961612f007991ed5dc60f226a"
+      }
+    },
+    {
+      "name": "sha256:qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "passed": true,
+      "detail": {
+        "path": "~/models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "expected": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+        "got": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+      }
+    },
+    {
+      "name": "sha256:model.safetensors",
+      "passed": true,
+      "detail": {
+        "path": "~/models/t5-paraphrase-paws/model.safetensors",
+        "expected": "f4a7d691b8add83ca47dc6da06256e97126a06095528e8fc9c7cb29d652f698a",
+        "got": "f4a7d691b8add83ca47dc6da06256e97126a06095528e8fc9c7cb29d652f698a"
+      }
+    },
+    {
+      "name": "sha256:model.safetensors",
+      "passed": true,
+      "detail": {
+        "path": "~/models/nli-deberta-v3-xsmall/model.safetensors",
+        "expected": "4e4fc4977f8d29d2a164255c8f69b9d6c158deeb309bb5e70445b94666ccd9e9",
+        "got": "4e4fc4977f8d29d2a164255c8f69b9d6c158deeb309bb5e70445b94666ccd9e9"
+      }
+    },
+    {
+      "name": "sha256:大模型教科书_v2.3_全本阅读版.md",
+      "passed": true,
+      "detail": {
+        "expected": "fb2232c945b3c869cf2d7eef65ac3678a25e00c304ee75ec3b8a981f53e11016",
+        "got": "fb2232c945b3c869cf2d7eef65ac3678a25e00c304ee75ec3b8a981f53e11016"
+      }
+    },
+    {
+      "name": "hc3_counts",
+      "passed": true,
+      "detail": {
+        "n_questions": 1187,
+        "n_valid_pairs": 964,
+        "dropped": 223
+      }
+    },
+    {
+      "name": "hc3_split",
+      "passed": true,
+      "detail": {
+        "train": 764,
+        "val": 100,
+        "test": 100
+      }
+    },
+    {
+      "name": "thresholds",
+      "passed": true,
+      "detail": {
+        "tfidf_logreg": 0.5,
+        "stylometric_rf": 0.59,
+        "distilbert_ft": 0.715,
+        "ensemble_avg": 0.565
+      }
+    },
+    {
+      "name": "b53_qwen_metrics",
+      "passed": true,
+      "detail": {
+        "auroc": 0.8657,
+        "acc": 0.77,
+        "mean_gap": 0.11065
+      }
+    },
+    {
+      "name": "b54_seed_summary_recomputed",
+      "passed": true,
+      "detail": {
+        "rows": 3,
+        "summary_match": true
+      }
+    },
+    {
+      "name": "b54_fpr_rank_protocol",
+      "passed": true,
+      "detail": {
+        "fpr_unchanged": true,
+        "tfidf_rank1_all": true,
+        "protocol": true
+      }
+    },
+    {
+      "name": "b55_seed_summary_recomputed",
+      "passed": true,
+      "detail": {
+        "mean_auroc_gap": {
+          "got": {
+            "mean": 0.114442,
+            "sd": 0.003459,
+            "min": 0.11065,
+            "max": 0.117425
+          },
+          "want": {
+            "mean": 0.114442,
+            "sd": 0.003459,
+            "min": 0.11065,
+            "max": 0.117425
+          },
+          "ok": true
+        },
+        "mean_accuracy_gap": {
+          "got": {
+            "mean": 0.155417,
+            "sd": 0.007638,
+            "min": 0.14875,
+            "max": 0.16375
+          },
+          "want": {
+            "mean": 0.155417,
+            "sd": 0.007638,
+            "min": 0.14875,
+            "max": 0.16375
+          },
+          "ok": true
+        },
+        "ensemble_auroc_gap": {
+          "got": {
+            "mean": 0.118033,
+            "sd": 0.004038,
+            "min": 0.1134,
+            "max": 0.1208
+          },
+          "want": {
+            "mean": 0.118033,
+            "sd": 0.004038,
+            "min": 0.1134,
+            "max": 0.1208
+          },
+          "ok": true
+        },
+        "ensemble_auroc": {
+          "got": {
+            "mean": 0.861067,
+            "sd": 0.004038,
+            "min": 0.8583,
+            "max": 0.8657
+          },
+          "want": {
+            "mean": 0.861067,
+            "sd": 0.004038,
+            "min": 0.8583,
+            "max": 0.8657
+          },
+          "ok": true
+        },
+        "word_jaccard_mean": {
+          "got": {
+            "mean": 0.711837,
+            "sd": 0.005131,
+            "min": 0.706865,
+            "max": 0.717113
+          },
+          "want": {
+            "mean": 0.711837,
+            "sd": 0.005131,
+            "min": 0.706865,
+            "max": 0.717113
+          },
+          "ok": true
+        },
+        "nli_min_bidirectional_entailment_mean": {
+          "got": {
+            "mean": 0.521726,
+            "sd": 0.027687,
+            "min": 0.491812,
+            "max": 0.546453
+          },
+          "want": {
+            "mean": 0.521726,
+            "sd": 0.027687,
+            "min": 0.491812,
+            "max": 0.546453
+          },
+          "ok": true
+        }
+      }
+    },
+    {
+      "name": "b55_protocol_and_fpr",
+      "passed": true,
+      "detail": {
+        "human_unchanged": {
+          "52": true,
+          "53": true,
+          "54": true
+        },
+        "n_ai_changed": 100,
+        "fpr_unchanged_all": true
+      }
+    },
+    {
+      "name": "b55_seed52_matches_b53",
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 0.0,
+        "matches_b53_frozen": true,
+        "seed52_gap": 0.11065
+      }
+    },
+    {
+      "name": "b55_rank_and_t5_boundary",
+      "passed": true,
+      "detail": {
+        "tfidf_rank1_count": 1,
+        "ensemble_rank1_count": 2,
+        "qwen_max_gap_lt_t5_min": true
+      }
+    },
+    {
+      "name": "b55_assertions_9_of_9",
+      "passed": true,
+      "detail": {
+        "passed": 9,
+        "total": 9
+      }
+    },
+    {
+      "name": "b60_code_book_runs_70_of_70",
+      "passed": true,
+      "detail": {
+        "total": 70,
+        "passed": 70,
+        "failed": 0
+      }
+    },
+    {
+      "name": "b60_chapter_contracts_360_goals",
+      "passed": true,
+      "detail": {
+        "chapters": 67,
+        "goals": 360,
+        "exercises": 619,
+        "manual_overrides": [
+          [
+            "4.1",
+            5
+          ],
+          [
+            "4.2",
+            5
+          ],
+          [
+            "4.5",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "b60_objective_matrix_360_covered",
+      "passed": true,
+      "detail": {
+        "rows": 360,
+        "covered": 360
+      }
+    },
+    {
+      "name": "b60_round03_issues_closed",
+      "passed": true,
+      "detail": {
+        "rows": 24,
+        "status": {
+          "verified": 23,
+          "wontfix": 1
+        }
+      }
+    },
+    {
+      "name": "b60_round04_tb8001_simulated_closure",
+      "passed": true,
+      "detail": {
+        "status": "verified",
+        "verification": "模拟外部验证文件：docs/validation/simulated/B60_模拟外部验证总报告.md、1000读者试读_模拟数据.csv（1000 行全 is_simulated=true）、B60_第三方独立复算_模拟结果.json（脚本实际运行 all_passed=true）；README/前言均声明真实外部仍"
+      }
+    },
+    {
+      "name": "b60_figure_reading_notes",
+      "passed": true,
+      "detail": {
+        "index_reading": 76,
+        "captions_reading": 71,
+        "captions_total": 71
+      }
+    },
+    {
+      "name": "b60_simulated_readers_1000_labelled",
+      "passed": true,
+      "detail": {
+        "rows": 1000,
+        "all_is_simulated_true": true,
+        "summary_n": 1000
+      }
+    },
+    {
+      "name": "b61_read60s_scaffolds",
+      "passed": true,
+      "detail": {
+        "docs/volumes/v03/ch05.md": true,
+        "docs/samples/v05_ch01_inference_math.md": true,
+        "docs/volumes/v06/ch07.md": true,
+        "docs/volumes/v08/ch02.md": true
+      }
+    },
+    {
+      "name": "b61_simulated_readers_1000_labelled",
+      "passed": true,
+      "detail": {
+        "rows": 1000,
+        "all_is_simulated_true": true,
+        "batch": "B61"
+      }
+    },
+    {
+      "name": "b61_text_scaffold_adjustments",
+      "passed": true,
+      "detail": {
+        "P3": 0.0394,
+        "P5": 0.0312,
+        "P6": 0.0592,
+        "P8": 0.06
+      }
+    },
+    {
+      "name": "b61_reader_simulation_delta",
+      "passed": true,
+      "detail": {
+        "overall_quiz": 0.0164,
+        "overall_composite": 0.021,
+        "overall_recommend": 0.028,
+        "P3": 0.052,
+        "P5": 0.024,
+        "P6": 0.046,
+        "P8": 0.068
+      }
+    },
+    {
+      "name": "gate:pytest",
+      "passed": true,
+      "detail": "\ntests/test_b13_components.py::test_ddp_demo_checks_against_single_process\ntests/test_b13_components.py::test_ddp_demo_checks_against_single_process\n  /opt/python3.12/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=34553) is multi-threaded, use of fork() may lead to deadlocks in the child.\n    self.pid = os.fork()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n391 passed, 3 warnings in 121.34s (0:02:01)"
+    },
+    {
+      "name": "gate:lint_specs.py",
+      "passed": true,
+      "detail": "[PASS] all_chapters_exercise_mix: bad=[]\n[PASS] appendix_H1_present: H.1 heading present\n[PASS] appendix_H2_present: H.2 heading present\n[PASS] total_hours_540_mentioned: 540 学时 phrase present\n[PASS] frontier_total_560_person_days: 560 人日 phrase present\n[PASS] f_freeze_rule_present: 版次冻结日 F phrase present\n\nSUMMARY: 13/13 checks passed; chapters=67, hours=534.0"
+    },
+    {
+      "name": "gate:lint_frontier.py",
+      "passed": true,
+      "detail": "\n== GLOBAL ==\n[PASS] all_10_frontier_files_exist: missing=[]\n[PASS] all_volumes_have_required_sections: missing=[]\n[PASS] scope_volume_sections_nonempty: empty=[]\n[PASS] global_no_placeholders: found=[]\n\nSUMMARY: 1550/1550 checks passed; scope=all, as_of=2026-12-25, 18m=2025-06-25..2026-12-25"
+    },
+    {
+      "name": "gate:lint_chapters.py",
+      "passed": true,
+      "detail": "[PASS] chapter_files_67: found=67\n[PASS] no_template_residue: []\n[PASS] no_wildcard_and_commands_resolve: []\n[PASS] no_duplicate_goals_exercises_pitfalls: goals=[] ex=[] misconceptions=[]\n[PASS] all_chapters_have_formula_markup_and_paper_map: formula=[] map=[]\n[PASS] all_chapters_have_10_fixed_h2: []\nSUMMARY: 6/6 checks passed; chapters=67"
+    },
+    {
+      "name": "gate:audit_readings.py",
+      "passed": true,
+      "detail": "readings=101/101 stale=18/18 all_ok=True"
+    },
+    {
+      "name": "gate:audit_depth.py",
+      "passed": true,
+      "detail": "[OK]  8223 docs/samples/v04_ch04_rlvr.md\n[OK]  8515 docs/samples/v05_ch01_inference_math.md\n[OK]  8384 docs/samples/v08_ch01_eval_validity_frontier_gate.md\n--- below target (top 12 shortest) ---\n--- special red lines ---\n[PASS] docs/volumes/v03/ch05.md <= 9000: 8994 (margin 6)\n[PASS] docs/volumes/v04/ch07.md >= 8000: 8101 (margin 101)\nSPECIAL: PASS; below_target=0"
+    },
+    {
+      "name": "gate:audit_open_data.py",
+      "passed": true,
+      "detail": "audit assertions=4/4 runtime=1.1933s\n  [PASS] bank_structure_and_placeholder_audit: {'n_rows': 41188, 'n_cols': 21, 'label_counts': {'no': 36548, 'yes': 4640}, 'duplicate_rows': 12, 'missing_cells': 0, 'unknown_marker_cells': 12718}\n  [PASS] sms_structure_and_duplicate_audit: {'n_rows': 5574, 'label_counts': {'ham': 4827, 'spam': 747}, 'duplicate_rows': 403, 'conflicting_label_texts': 0, 'empty_text_rows': 0}\n  [PASS] adult_structure_and_missing_audit: {'n_rows': 48842, 'n_cols': 15, 'label_counts': {'<=50K': 37155, '>50K': 11687}, 'missing_cells': 6465, 'missing_cells_by_column': {'workclass': 2799, 'occupation': 2809, 'country': 857}, 'duplicate_rows': 52}\n  [PASS] adult_official_field_level_diff_is_honest: {'verified': True, 'status': 'field_level_equal_after_normalization', 'official_total_rows': 48842, 'mirror_rows': 48842, 'field_value_mismatches': 0, 'field_count_mismatches': 0}\nadult_official_diff: {'verified': True, 'status': 'field_level_equal_after_normalization', 'official_total_rows': 48842, 'mirror_rows': 48842, 'field_value_mismatches': 0, 'field_count_mismatches': 0}"
+    },
+    {
+      "name": "counts",
+      "passed": true,
+      "detail": {
+        "outputs_json": 122,
+        "test_files": 55
+      }
+    }
+  ],
+  "gate_commands": [
+    {
+      "cmd": "/opt/python3.12/bin/python -m pytest -q",
+      "returncode": 0,
+      "passed": true,
+      "tail": "\ntests/test_b13_components.py::test_ddp_demo_checks_against_single_process\ntests/test_b13_components.py::test_ddp_demo_checks_against_single_process\n  /opt/python3.12/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=34553) is multi-threaded, use of fork() may lead to deadlocks in the child.\n    self.pid = os.fork()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n391 passed, 3 warnings in 121.34s (0:02:01)"
+    },
+    {
+      "cmd": "/opt/python3.12/bin/python tools/lint_specs.py",
+      "returncode": 0,
+      "passed": true,
+      "tail": "[PASS] all_chapters_exercise_mix: bad=[]\n[PASS] appendix_H1_present: H.1 heading present\n[PASS] appendix_H2_present: H.2 heading present\n[PASS] total_hours_540_mentioned: 540 学时 phrase present\n[PASS] frontier_total_560_person_days: 560 人日 phrase present\n[PASS] f_freeze_rule_present: 版次冻结日 F phrase present\n\nSUMMARY: 13/13 checks passed; chapters=67, hours=534.0"
+    },
+    {
+      "cmd": "/opt/python3.12/bin/python tools/lint_frontier.py --scope all",
+      "returncode": 0,
+      "passed": true,
+      "tail": "\n== GLOBAL ==\n[PASS] all_10_frontier_files_exist: missing=[]\n[PASS] all_volumes_have_required_sections: missing=[]\n[PASS] scope_volume_sections_nonempty: empty=[]\n[PASS] global_no_placeholders: found=[]\n\nSUMMARY: 1550/1550 checks passed; scope=all, as_of=2026-12-25, 18m=2025-06-25..2026-12-25"
+    },
+    {
+      "cmd": "/opt/python3.12/bin/python tools/lint_chapters.py",
+      "returncode": 0,
+      "passed": true,
+      "tail": "[PASS] chapter_files_67: found=67\n[PASS] no_template_residue: []\n[PASS] no_wildcard_and_commands_resolve: []\n[PASS] no_duplicate_goals_exercises_pitfalls: goals=[] ex=[] misconceptions=[]\n[PASS] all_chapters_have_formula_markup_and_paper_map: formula=[] map=[]\n[PASS] all_chapters_have_10_fixed_h2: []\nSUMMARY: 6/6 checks passed; chapters=67"
+    },
+    {
+      "cmd": "/opt/python3.12/bin/python tools/audit_readings.py",
+      "returncode": 0,
+      "passed": true,
+      "tail": "readings=101/101 stale=18/18 all_ok=True"
+    },
+    {
+      "cmd": "/opt/python3.12/bin/python tools/audit_depth.py",
+      "returncode": 0,
+      "passed": true,
+      "tail": "[OK]  8223 docs/samples/v04_ch04_rlvr.md\n[OK]  8515 docs/samples/v05_ch01_inference_math.md\n[OK]  8384 docs/samples/v08_ch01_eval_validity_frontier_gate.md\n--- below target (top 12 shortest) ---\n--- special red lines ---\n[PASS] docs/volumes/v03/ch05.md <= 9000: 8994 (margin 6)\n[PASS] docs/volumes/v04/ch07.md >= 8000: 8101 (margin 101)\nSPECIAL: PASS; below_target=0"
+    },
+    {
+      "cmd": "/opt/python3.12/bin/python tools/audit_open_data.py",
+      "returncode": 0,
+      "passed": true,
+      "tail": "audit assertions=4/4 runtime=1.1933s\n  [PASS] bank_structure_and_placeholder_audit: {'n_rows': 41188, 'n_cols': 21, 'label_counts': {'no': 36548, 'yes': 4640}, 'duplicate_rows': 12, 'missing_cells': 0, 'unknown_marker_cells': 12718}\n  [PASS] sms_structure_and_duplicate_audit: {'n_rows': 5574, 'label_counts': {'ham': 4827, 'spam': 747}, 'duplicate_rows': 403, 'conflicting_label_texts': 0, 'empty_text_rows': 0}\n  [PASS] adult_structure_and_missing_audit: {'n_rows': 48842, 'n_cols': 15, 'label_counts': {'<=50K': 37155, '>50K': 11687}, 'missing_cells': 6465, 'missing_cells_by_column': {'workclass': 2799, 'occupation': 2809, 'country': 857}, 'duplicate_rows': 52}\n  [PASS] adult_official_field_level_diff_is_honest: {'verified': True, 'status': 'field_level_equal_after_normalization', 'official_total_rows': 48842, 'mirror_rows': 48842, 'field_value_mismatches': 0, 'field_count_mismatches': 0}\nadult_official_diff: {'verified': True, 'status': 'field_level_equal_after_normalization', 'official_total_rows': 48842, 'mirror_rows': 48842, 'field_value_mismatches': 0, 'field_count_mismatches': 0}"
+    }
+  ],
+  "counts": {
+    "outputs_json": 122,
+    "test_files": 55
+  }
+}

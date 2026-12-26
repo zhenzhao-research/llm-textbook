@@ -1,0 +1,65 @@
+
+\section{Method}
+
+\subsection{Overview}
+
+This work presents a comprehensive methodology for developing and evaluating LLM-assisted coding tools tailored to enhance accessibility for software developers with disabilities. The proposed system leverages large language models (LLMs) to translate voice commands and natural-language intent into actionable code edits within integrated development environments (IDEs). Our approach encompasses three primary components: (1) the construction of accessibility-oriented datasets for coding commands, (2) the design and implementation of an LLM-driven interaction pipeline, and (3) a multi-faceted evaluation framework assessing usability, efficiency, and accessibility through user studies involving participants with diverse disabilities.
+
+\subsection{Accessibility-Oriented Dataset Construction}
+
+A central contribution of this work is the creation of novel datasets specifically designed to capture the needs and interactions of developers with disabilities. We constructed two complementary datasets:
+
+\begin{enumerate}
+    \item \textbf{Voice Command Dataset}: This dataset comprises transcriptions and audio recordings of coding-related voice commands collected from users with vision and mobility impairments. Participants were asked to perform typical development tasks (e.g., refactoring code, navigating files, invoking editor actions) using their preferred phrasing. Commands were annotated with corresponding IDE actions and contextual metadata (e.g., intent category, user profile).
+    \item \textbf{Natural-Language Intent Dataset}: To capture broader accessibility requirements, we collected natural-language descriptions of desired code edits and development actions from a diverse set of users. Each entry in this dataset links an intent statement to specific code transformations or IDE operations.
+\end{enumerate}
+
+Data collection was conducted in collaboration with accessibility advocacy groups and through targeted outreach to developer communities. All participants provided informed consent, and protocols were approved by an institutional review board (IRB). The final datasets contain 2,500+ annotated samples spanning multiple programming languages and IDEs.
+
+\subsection{LLM-Assisted Interaction Pipeline}
+
+We developed a modular system that interfaces with popular IDEs and incorporates LLMs for processing user input. The pipeline consists of the following stages:
+
+\begin{itemize}
+    \item \textbf{Input Acquisition}: The system accepts spoken commands via microphone or typed natural-language input. Speech recognition modules transcribe audio to text using state-of-the-art automatic speech recognition (ASR) models fine-tuned on our voice command dataset.
+    \item \textbf{Intent Parsing}: Transcribed or written inputs are fed into a fine-tuned LLM (e.g., GPT-4, CodeLlama), which maps them to structured intent representations using few-shot learning based on our annotated datasets.
+    \item \textbf{Action Generation}: Parsed intents are translated into executable code edits or IDE actions through a rules-based engine supplemented by LLM inference when ambiguity arises. The engine supports granular operations such as line insertion/deletion, function refactoring, navigation commands, and configuration changes.
+    \item \textbf{Feedback Loop}: After executing an action, the system provides multimodal feedback (auditory confirmation, screen reader output, visual highlights) tailored to the user's accessibility preferences. Users can issue corrective commands or request further assistance.
+\end{itemize}
+
+The system architecture emphasizes extensibility: new intents can be incorporated by updating dataset entries and retraining the LLM components. For integration testing, plugins were implemented for VSCode and PyCharm.
+
+\subsection{Evaluation Framework}
+
+To rigorously assess the effectiveness of our approach, we designed a mixed-methods evaluation comprising quantitative measurements and qualitative feedback.
+
+\subsubsection{User Study Design}
+
+We recruited 35 participants (20 with self-reported vision impairments, 10 with mobility impairments, 5 control) representing varied programming experience levels. Each participant completed a sequence of coding tasks within our instrumented IDE environment under three conditions: (1) standard keyboard/mouse interaction; (2) conventional voice command interface; (3) our LLM-assisted tool.
+
+Task completion time, error rate, command coverage, and cognitive workload (NASA-TLX survey) were recorded for each condition. Sessions were video/audio recorded for post-hoc analysis.
+
+\subsubsection{Usability and Accessibility Metrics}
+
+Usability was measured using the System Usability Scale (SUS), while accessibility impact was assessed via custom questionnaires addressing barriers encountered during task execution. Additional metrics included:
+
+\begin{itemize}
+    \item \textbf{Efficiency}: Mean task completion time per condition.
+    \item \textbf{Accuracy}: Percentage of correctly executed commands/actions.
+    \item \textbf{Command Coverage}: Fraction of unique command types successfully supported by the system.
+    \item \textbf{Subjective Satisfaction}: Likert-scale ratings on ease-of-use and perceived empowerment.
+\end{itemize}
+
+Qualitative interviews were conducted after each session to gather insights into unmet needs and improvement opportunities.
+
+\subsection{Dataset Release and Guideline Formulation}
+
+All datasets created during this research will be released under a permissive license to facilitate reproducibility and future work. Data documentation includes detailed annotation guidelines reflecting accessibility best practices.
+
+Based on empirical findings from the user study, we synthesized design guidelines for inclusive developer tools. These guidelines address interaction modality selection, error recovery mechanisms, customizable feedback options, and language model adaptation strategies for accessibility contexts.
+
+\subsection{Implementation Details}
+
+All core components were implemented in Python using open-source libraries where possible. ASR models were built upon Mozilla DeepSpeech; LLMs utilized HuggingFace Transformers infrastructure. Plugins interfaced with IDE APIs via official extension frameworks. Source code is available in a public repository to enable community verification.
+
+In summary, our methodology integrates dataset creation, technical innovation in LLM-driven interfaces, rigorous measurement via user studies, and actionable guidance for accessible tool design. This holistic approach aims not only to advance technical capabilities but also to foster inclusive practices in software development environments.

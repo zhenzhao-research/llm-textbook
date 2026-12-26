@@ -1,0 +1,40 @@
+
+\section{Discussion and Limitations}
+
+\subsection{Discussion}
+
+Our work demonstrates the potential of Large Language Models (LLMs) to enhance personalized nutrition and health recommendation systems by integrating diverse dietary, biometric, and behavioral data. The proposed framework leverages LLMs not only for generating tailored meal and fitness plans but also for providing transparent, explainable rationales behind each recommendation. Through rigorous evaluation on our newly introduced benchmark, we establish that LLM-driven systems can surpass traditional rule-based or shallow learning approaches in both personalization and user satisfaction.
+
+A key takeaway from our study is the central role of safety and accountability in deploying AI-driven health applications. By systematically analyzing model outputs for factual accuracy, clinical relevance, and bias mitigation, we underscore the importance of robust guardrails when models interact with sensitive health domains. Our benchmarking suite facilitates standardized assessment of these dimensions, enabling reproducibility and fair comparison across future works in wellness AI.
+
+We also highlight the significance of explainability in fostering user trust. Our system generates natural language rationales that elucidate the connections between input health parameters and suggested interventions. User studies indicate that such explanations increase perceived reliability and engagement, supporting the hypothesis that transparency is a prerequisite for widespread adoption of AI in personal health management.
+
+Finally, our investigation into model accountability reveals promising directions for integrating human-in-the-loop oversight and post-hoc auditing mechanisms. These tools are essential for ensuring that recommendations remain within clinically accepted guidelines, especially as models are updated or retrained on new data distributions.
+
+\subsection{Limitations}
+
+Despite encouraging results, several limitations must be acknowledged. First, our approach relies heavily on the availability and quality of individual health and dietary data. In real-world scenarios, users may provide incomplete or inaccurate self-reported information, which could compromise recommendation validity. Future research should address robust handling of missing or noisy data, potentially through probabilistic modeling or active learning techniques.
+
+Second, while our benchmark covers a diverse array of dietary profiles and health conditions, it cannot encompass the full spectrum of human variability. Certain populations---such as those with rare metabolic disorders or complex multi-morbidity cases---may not be adequately represented. Expanding the dataset to include broader demographic and clinical diversity remains an important direction for subsequent work.
+
+Third, although our system incorporates basic safety checks against known contraindications and allergies, it does not yet perform real-time cross-validation with electronic health records or clinical decision support systems. Integration with such infrastructures would be necessary for deployment in medical contexts where patient safety is paramount.
+
+Fourth, our evaluation of explainability focuses primarily on user perception rather than objective measures of clinical interpretability. While qualitative feedback suggests increased trust, further studies are needed to assess whether explanations genuinely improve understanding among healthcare professionals or lead to better health outcomes.
+
+Additionally, the current implementation assumes static user preferences and health goals over short time horizons. Longitudinal adaptation---where recommendations evolve as users' conditions change---is an open challenge requiring ongoing monitoring and dynamic model updating.
+
+Lastly, ethical considerations around privacy, consent, and data governance are only partially addressed in this work. As personalized wellness AI becomes more prevalent, frameworks for secure data management and transparent algorithmic accountability will be essential to safeguard user interests.
+
+\subsection{Future Directions}
+
+Building upon these findings and limitations, several avenues warrant further exploration:
+
+\begin{itemize}
+    \item \textbf{Robust Data Integration:} Developing methods to seamlessly incorporate heterogeneous sources such as wearable devices, laboratory tests, and lifestyle logs while mitigating errors from self-reporting.
+    \item \textbf{Clinical Collaboration:} Partnering with healthcare providers to validate recommendations in controlled trials and integrate expert feedback into model refinement.
+    \item \textbf{Longitudinal Studies:} Extending evaluation protocols to track long-term effects on user adherence, satisfaction, and measurable health outcomes.
+    \item \textbf{Advanced Explainability Techniques:} Investigating causal inference methods or counterfactual reasoning to enhance explanation fidelity for both laypersons and clinicians.
+    \item \textbf{Ethical Frameworks:} Establishing standardized practices for privacy-preserving data collection and algorithmic transparency in personalized wellness applications.
+\end{itemize}
+
+In summary, our research lays foundational groundwork for accountable AI-driven personalized nutrition systems but underscores the necessity of multidisciplinary efforts to address remaining technical, clinical, and ethical challenges.

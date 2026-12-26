@@ -1,0 +1,117 @@
+{
+  "chapter": "5.6",
+  "lab": "lab_edge_deploy",
+  "seed": 42,
+  "config": {
+    "ctx_lengths": [
+      32,
+      128,
+      512
+    ],
+    "model_params": 33216,
+    "fallback_used": true,
+    "rss_delta_mb": 2.0,
+    "download_attempted": false
+  },
+  "metrics": {
+    "rows": [
+      {
+        "seq_len": 32,
+        "kv_bytes": 4096.0,
+        "kv_mb": 0.004096,
+        "forward_ms": 0.5610511001577834,
+        "tpot_ms_proxy": 0.5610511001577834,
+        "budget_total_mb": 8.72128,
+        "peak_mem_mb": 10.72128
+      },
+      {
+        "seq_len": 128,
+        "kv_bytes": 16384.0,
+        "kv_mb": 0.016384,
+        "forward_ms": 2.383311599987792,
+        "tpot_ms_proxy": 2.383311599987792,
+        "budget_total_mb": 8.733568,
+        "peak_mem_mb": 10.733568
+      },
+      {
+        "seq_len": 512,
+        "kv_bytes": 65536.0,
+        "kv_mb": 0.065536,
+        "forward_ms": 8.540726699720835,
+        "tpot_ms_proxy": 8.540726699720835,
+        "budget_total_mb": 8.78272,
+        "peak_mem_mb": 10.78272
+      }
+    ],
+    "model_configs": [
+      {
+        "params_b": 1.5,
+        "bits": 4,
+        "weight_gb": 0.75,
+        "kv_gb": 0.134217728,
+        "total_gb": 1.286870912,
+        "fits_8gb": true
+      },
+      {
+        "params_b": 1.5,
+        "bits": 16,
+        "weight_gb": 3.0,
+        "kv_gb": 0.134217728,
+        "total_gb": 3.536870912,
+        "fits_8gb": true
+      },
+      {
+        "params_b": 7.0,
+        "bits": 4,
+        "weight_gb": 3.5,
+        "kv_gb": 0.268435456,
+        "total_gb": 4.17108864,
+        "fits_8gb": true
+      },
+      {
+        "params_b": 7.0,
+        "bits": 16,
+        "weight_gb": 14.0,
+        "kv_gb": 0.268435456,
+        "total_gb": 14.67108864,
+        "fits_8gb": false
+      }
+    ],
+    "private_deployment_checklist": [
+      "数据不出域：输入/输出/日志是否落盘或回传云端",
+      "模型与适配器来源校验、版本与哈希",
+      "更新通道与回滚责任，离线设备的签名验证",
+      "日志留存、脱敏与访问权限，合规要求按实际法规复核"
+    ]
+  },
+  "assertions": [
+    {
+      "name": "kv_scales_linearly",
+      "expected": "kv(512) / kv(32) == 16",
+      "actual": "16.00",
+      "passed": true
+    },
+    {
+      "name": "long_context_increases_budget",
+      "expected": "budget(512) > budget(32)",
+      "actual": "8.78 > 8.72",
+      "passed": true
+    },
+    {
+      "name": "seven_b_4bit_fits_8gb",
+      "expected": "True",
+      "actual": "True",
+      "passed": true
+    },
+    {
+      "name": "seven_b_fp16_does_not_fit_8gb",
+      "expected": "False",
+      "actual": "False",
+      "passed": true
+    }
+  ],
+  "runtime_sec": 0.375,
+  "figures": [
+    "plots/v05_ch06_edge.svg"
+  ]
+}
