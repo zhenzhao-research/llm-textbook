@@ -1,0 +1,108 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "targets": [
+    {
+      "path": "README.md",
+      "mode": "full",
+      "notice_count": 1,
+      "forbidden_hits": 0,
+      "pointer_found": null,
+      "pointer_term_found": null,
+      "pointer_link_found": null,
+      "file_sha256": "057bd403a13d638f5eab7ffede64b2cf5400d92af85b6db9e628992de3fbc476",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "path": "book/README.md",
+      "mode": "full",
+      "notice_count": 1,
+      "forbidden_hits": 0,
+      "pointer_found": null,
+      "pointer_term_found": null,
+      "pointer_link_found": null,
+      "file_sha256": "6121d19d44d126222f001c6d67b33f61da5aae08ea8f1e0b364417631707b8f5",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "path": "book/大模型教科书_v2.3_全本阅读版.md",
+      "mode": "full",
+      "notice_count": 1,
+      "forbidden_hits": 0,
+      "pointer_found": null,
+      "pointer_term_found": null,
+      "pointer_link_found": null,
+      "file_sha256": "7581923e23df2bbba3c926edd2867faf1773f2e6575ebf2b2a44d55d0947721d",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+      "mode": "full",
+      "notice_count": 1,
+      "forbidden_hits": 0,
+      "pointer_found": null,
+      "pointer_term_found": null,
+      "pointer_link_found": null,
+      "file_sha256": "4b5aff3537fdcf17cc11ea675fc67ee870a14e698996653bcf7d9a1458c44776",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "path": "docs/EDITION_E1_20261227.md",
+      "mode": "full",
+      "notice_count": 1,
+      "forbidden_hits": 0,
+      "pointer_found": null,
+      "pointer_term_found": null,
+      "pointer_link_found": null,
+      "file_sha256": "d1f36930593d74967af671d703d3f79fd9fb9bb40dc08dfe02b031da127954ca",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "path": "docs/RELEASE_v2.3-E1.md",
+      "mode": "pointer",
+      "notice_count": 0,
+      "forbidden_hits": 0,
+      "pointer_found": true,
+      "pointer_term_found": true,
+      "pointer_link_found": true,
+      "file_sha256": "22ba2f2aae1a5b01a36ebcef6c3bb5a017423a50af2c0ec5ec643676afe79c05",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "path": "publication/delivery_readme.md",
+      "mode": "full",
+      "notice_count": 1,
+      "forbidden_hits": 0,
+      "pointer_found": null,
+      "pointer_term_found": null,
+      "pointer_link_found": null,
+      "file_sha256": "a2740b8a31044e4a7d8a754e340ba8bceafb6c461a4712263f11e0ef470ffb21",
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "files_checked": 7,
+  "error_count": 0,
+  "warning_count": 0,
+  "rule_counts": {
+    "simulated_process_claims": 0,
+    "repeated_slogan": 0,
+    "internal_round": 0,
+    "process_language": 0
+  },
+  "hits": [],
+  "notice_path": "publication/disclosure_block.md",
+  "notice_sha256": "35a2f2d350089a712f23202ef284f31fa35a8216d58962cbaab564609a64bec2",
+  "notice_file_sha256": "923080f63a9e92c722e094769a99df6186604e2e6ffa7be40fbd3a412b143cae",
+  "notice_profile": "public_electronic_teaching_edition",
+  "config_path": "review/round_26/checks/disclosure_check.json",
+  "config_sha256": "3d2d9bd15d8d4cfe05c9a9f074c535b9a580aa078835f9f2a29e5b2318203904",
+  "root": "/home/user/Doubao/chats/38461897580526082/llm-textbook"
+}

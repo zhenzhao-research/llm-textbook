@@ -1,0 +1,42 @@
+== Front matter hours audit (2026-12-28, round_26) ==
+67 chapters parsed: 67, total chapter hours = 534.0h
+path A: 19 chapters, chapter-hours sum = 153.0h, table claim = ~70h, delta = +83.0h
+path B: 41 chapters, chapter-hours sum = 322.0h, table claim = ~180h, delta = +142.0h
+path C: 28 chapters, chapter-hours sum = 222.5h, table claim = ~120h, delta = +102.5h
+path D: 34 chapters, chapter-hours sum = 269.5h, table claim = ~120h, delta = +149.5h
+
+== Chapter Lab entry audit ==
+2.7: python -m in ## Lab 规格 = False; package_map row = | 2.7 | `docs/volumes/v02/ch07.md` | `llmbook/perf/scaling.py`、`data/scaling_points_chinchilla.csv`、`labs/v02/ch07_scaling.py` | — | `outputs/v02/ch07.json`；`plots/v02_ch07_scaling
+2.8: python -m in ## Lab 规格 = False; package_map row = | 2.8 | `docs/volumes/v02/ch08.md` | `llmbook/nn/longctx.py`、`llmbook/nn/gpt.py`、`labs/v02/ch08_longctx.py` | — | `outputs/v02/ch08.json`；`plots/v02_ch08_longctx.svg` |
+3.2: python -m in ## Lab 规格 = False; package_map row = | 3.2 | `docs/volumes/v03/ch02.md` | `llmbook/nn/mla.py`、`labs/v03/ch02_attention_variants.py` | — | `outputs/v03/ch02.json`；`plots/v03_ch02_attention_variants.svg` |
+3.3: python -m in ## Lab 规格 = False; package_map row = | 3.3 | `docs/volumes/v03/ch03.md` | `llmbook/nn/attention.py`、`llmbook/perf/memory.py`、`labs/v03/ch03_flash_attention.py` | — | `outputs/v03/ch03.json`；`plots/v03_ch03_flash_atten
+3.4: python -m in ## Lab 规格 = False; package_map row = | 3.4 | `docs/volumes/v03/ch04.md` | `llmbook/nn/quant.py`、`labs/v03/ch04_quantization.py` | — | `outputs/v03/ch04.json`；`plots/v03_ch04_quantization.svg` |
+
+== CITATION.cff disclosure pattern check ==
+simulated_process_claims: 3 hit(s) -> ['100 个模拟专家席位', 'is_simulated=true', 'is_simulated=true']
+repeated_slogan: 0 hit(s) -> []
+internal_round: 0 hit(s) -> []
+process_language: 0 hit(s) -> []
+CITATION.cff in disclosure targets: False
+CITATION.cff in reader scan targets: False
+
+== Public docs residual terms (sample) ==
+docs/README_DETAILED.md:64: - 历史编写规划归档：`docs/大模型教科书编写总规划_v2.3_前沿覆盖修订版.md` 保留 v2.3 编写阶段的 `B0`–`B25` 批次与旧书名说明，仅作为 `tools/lint_specs.py` 的结构基线，不代表当前完成状态。
+docs/STYLEGUIDE.md:59: - 审稿包：每轮新建 `review/round_NN/`，不得复用上一轮“已修复”结论；模拟角色必须标 `is_simulated=true`，不得冒充真人读者、教师试讲或第三方机构。
+SECURITY.md:7: - 教材中可能暴露真实读者/试读者身份的信息（本书的“1000 名读者”为模拟数据，不含真人个人信息）。
+
+== Git / GitHub Release state ==
+?? review/round_26/
+f9c3945 (HEAD -> main) docs: 归档 round_25 阶段 9 复核与发布证据
+96b596d fix: 按 round_24 审核意见大修 E1 发布资产与读者层
+825e7ea (origin/main) fix: 修复 E1 发布包图片与许可附件并补充发布前彩排记录
+GitHub Release tag=v2.3-E1 published=2026-12-26T22:07:07Z
+  llm-textbook_v2.3-E1_teaching-edition_20261227.zip size=36928500 sha256=sha256:a8a4ebff807f3bbd6bd5edce2a8a128dddefcddbd7f34803e94197fadb32c25a
+  llm-textbook_v2.3-E1_teaching-edition_A4.pdf size=20320395 sha256=sha256:65d45a9bf412a354d742a700acd4241c42de79ff9b83b148c84384c2244322d7
+  SHA256SUMS.txt size=228 sha256=sha256:69b0299956f05c60ebb62d5582d68f7635e3e848e8205e26ef28ee68fe15c07e
+  body_head=# v2.3-E1 电子教学版（GitHub Release）  **发布日期**：2026-12-27   **性质**：电子教学版 / 非正式出版；模拟审稿，非正式审稿结论；模拟法务审阅，非真实律师意见。无 ISBN，未经出版社三审三校。  ## 发布资产  | 资产 | 大小 | SHA-256 | |---|---:|---| | `llm-textbook_v2.3-E1_teaching-edition_A4.pdf` | 20,320,395 字节 | `65d45a9bf412a354d742a70
+
+== Local hashes ==
+dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf: bytes=20318280 sha256=4b5aff3537fdcf17cc11ea675fc67ee870a14e698996653bcf7d9a1458c44776
+dist/大模型教科书_v2.3-E1_电子教学版_20261227.zip: bytes=36887909 sha256=a53dced33a96988b2e7687aa0996be77ae3aeeff9e2ac99447e77b3ab607df10
+book/大模型教科书_v2.3_全本阅读版.md: bytes=3931204 sha256=7581923e23df2bbba3c926edd2867faf1773f2e6575ebf2b2a44d55d0947721d

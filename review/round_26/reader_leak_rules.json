@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "targets": [
+    "README.md",
+    "book/README.md",
+    "docs/EDITION_E1_20261227.md",
+    "docs/RELEASE_v2.3-E1.md",
+    "docs/V2.3.1_ERRATA.md",
+    "AI_GENERATION_DISCLOSURE.md",
+    "publication/delivery_readme.md",
+    "book/大模型教科书_v2.3_全本阅读版.md",
+    "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf"
+  ],
+  "exclude": [
+    "review/**",
+    "legal/**",
+    "reports/**",
+    "logs/**",
+    "internal/**",
+    "outputs/**",
+    "**/__pycache__/**"
+  ],
+  "patterns": [
+    {
+      "id": "internal_batch",
+      "label": "内部批次号（本书历史批次 B33–B79）",
+      "regex": "\\bB(?:3[3-9]|[4-7]\\d)\\b",
+      "severity": "error"
+    },
+    {
+      "id": "internal_round",
+      "label": "内部轮次号",
+      "regex": "\\bround_\\d+\\b",
+      "severity": "error"
+    },
+    {
+      "id": "work_log",
+      "label": "工作日志措辞",
+      "regex": "工作日志|过程日志|内部复盘|内部批次|本轮修改|审稿包路径",
+      "severity": "error"
+    },
+    {
+      "id": "abs_path",
+      "label": "绝对路径",
+      "regex": "/home/|/Users/|[A-Za-z]:\\\\Users",
+      "severity": "error"
+    },
+    {
+      "id": "private_url",
+      "label": "私有或临时链接",
+      "regex": "localhost|127\\.0\\.0\\.1|file://",
+      "severity": "error"
+    },
+    {
+      "id": "review_internal",
+      "label": "审稿内部标记",
+      "regex": "（模拟）|\\(模拟\\)|issue_log\\.csv|review_manifest\\.json|gate_runner",
+      "severity": "error"
+    },
+    {
+      "id": "false_claim",
+      "label": "虚假/越界声明",
+      "regex": "(?:本书|本教材|本版|该教材).{0,20}(?<!等于)(?<!非)(?<!未)(?<!不是)(?<!不构成)(?:已|已经)?正式出版(?!前|后|或|/|三审三校)|审稿通过|(?:已|通过了?)真实(?:外部|读者)验证|真实读者验证通过|真实外部验证通过",
+      "severity": "error"
+    }
+  ],
+  "allowlist": []
+}

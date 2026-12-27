@@ -1,0 +1,6 @@
+audit assertions=4/4 runtime=0.6641s
+  [PASS] bank_structure_and_placeholder_audit: {'n_rows': 41188, 'n_cols': 21, 'label_counts': {'no': 36548, 'yes': 4640}, 'duplicate_rows': 12, 'missing_cells': 0, 'unknown_marker_cells': 12718}
+  [PASS] sms_structure_and_duplicate_audit: {'n_rows': 5574, 'label_counts': {'ham': 4827, 'spam': 747}, 'duplicate_rows': 403, 'conflicting_label_texts': 0, 'empty_text_rows': 0}
+  [PASS] adult_structure_and_missing_audit: {'n_rows': 48842, 'n_cols': 15, 'label_counts': {'<=50K': 37155, '>50K': 11687}, 'missing_cells': 6465, 'missing_cells_by_column': {'workclass': 2799, 'occupation': 2809, 'country': 857}, 'duplicate_rows': 52}
+  [PASS] adult_official_field_level_diff_is_honest: {'verified': True, 'status': 'field_level_equal_after_normalization', 'official_total_rows': 48842, 'mirror_rows': 48842, 'field_value_mismatches': 0, 'field_count_mismatches': 0}
+adult_official_diff: {'verified': True, 'status': 'field_level_equal_after_normalization', 'official_total_rows': 48842, 'mirror_rows': 48842, 'field_value_mismatches': 0, 'field_count_mismatches': 0}

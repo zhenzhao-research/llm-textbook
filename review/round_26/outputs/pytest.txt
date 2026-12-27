@@ -1,0 +1,18 @@
+........................................................................ [ 17%]
+........................................................................ [ 34%]
+........................................................................ [ 51%]
+........................................................................ [ 69%]
+........................................................................ [ 86%]
+.........................................................                [100%]
+=============================== warnings summary ===============================
+../../../../.local/lib/python3.12/site-packages/peft/import_utils.py:52
+  /home/user/.local/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+    warnings.warn(
+
+tests/test_volume2_components.py::test_ddp_demo_checks_against_single_process
+tests/test_volume2_components.py::test_ddp_demo_checks_against_single_process
+  /opt/python3.12/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=39406) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+417 passed, 3 warnings in 131.69s (0:02:11)
