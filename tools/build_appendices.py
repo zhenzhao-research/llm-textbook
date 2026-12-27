@@ -491,13 +491,13 @@ def build_E() -> str:
 |---|---|---|
 | `lint_frontier.py` 失败“coverage 缺章” | 新章未登记 anchors/coverage | 写 `new_anchors.json` → `register_anchors.py` → 重跑 lint |
 | 失败“时间窗外/证据等级” | published 超出 18m/12m 窗口或 tier 非 B | 换近作或按规范豁免并记录 reason |
-| 渲染缺“论文地图”或 H2 数不对 | 章 md 不是 10 个固定 H2 | 对照模板补齐，跑 `render_chapters.py --chapters ...` 重生成 |
+| 渲染缺“论文地图”或 H2 数不对 | 章 md 不是 10 个固定 H2 | 对照当前章节模板手工补齐；历史脚本 `tools/render_chapters.py` 已废弃，不要用它批量覆盖正文 |
 | JSON 断言失败 | 随机种子/阈值/数据变化 | 不硬编码绕过；检查改动是否合理，更新实现并记录 |
 | 正文出现未核实占位符 | 占位符残留 | 删除或补真实来源；无来源不写 arXiv 编号 |
 
 ## E.6 环境与依赖
 
-- 推荐 Python 3.11/3.12，`pip install numpy scipy matplotlib torch pytest pyyaml`；无 GPU 也能跑完全部 CPU Lab（耗时较长的 9.3/9.6 约 30s，其余 <30s）。
+- 要求 Python 3.12；按 README 安装依赖（`pip install -r requirements-lock.txt`，开发安装可用 `pip install -e .`）。无 GPU 也能跑完全部 CPU Lab。
 - 所有脚本从仓库根以 `python -m labs.vNN.chMM_slug` 运行；路径问题先确认当前目录不是 `labs/`。
 - 复现失败时先保存 `python -V`、`pip freeze`、命令、`outputs/` JSON 与错误日志，再开 issue/ERRATA 条目。
 """

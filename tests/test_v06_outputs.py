@@ -1,4 +1,4 @@
-"""卷 6 应用 Lab 输出契约与组件测试（B13）。"""
+"""卷 6 应用 Lab 输出契约与组件测试。"""
 
 from __future__ import annotations
 

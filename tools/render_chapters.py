@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""从 v2.3 总规划章节块渲染正式章（B26 修订：完整解析规划字段、精确路径、实测读数）。
+"""历史章节渲染器（已废弃）：从旧规划章节块生成模板章。
 
-用法：python tools/render_chapters.py --plan <plan.md> --chapters 4.1,4.2
+默认拒绝写入，避免用旧模板覆盖当前正文；仅保留作历史对照。当前章节请直接维护
+`docs/volumes/` 与 `docs/samples/`，不要再用本脚本批量重生成。
 """
 
 from __future__ import annotations
@@ -15,7 +16,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PLAN = ROOT.parent / "大模型教科书编写总规划_v2.3_前沿覆盖修订版.md"
+DEFAULT_PLAN = ROOT / "docs" / "大模型教科书编写总规划_v2.3_前沿覆盖修订版.md"
 
 
 def parse_blocks(text: str) -> dict[str, dict]:
@@ -353,7 +354,7 @@ def anchor_section(ch: str, anchors_data: dict) -> str:
     return "\n".join(out)
 
 
-def render_block(block: dict, anchors_data: dict, code_paths: str, batch: str = "B26") -> str:
+def render_block(block: dict, anchors_data: dict, code_paths: str, batch: str = "v2.3-E1") -> str:
     f = extract_fields(block["lines"])
     ch, title = block["id"], block["title"]
     art = locate_artifacts(ch)
@@ -458,9 +459,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", type=Path, default=DEFAULT_PLAN)
     ap.add_argument("--chapters", required=True, help="逗号分隔，如 4.1,4.2,4.3")
-    ap.add_argument("--batch", default="B26")
+    ap.add_argument("--batch", default="v2.3-E1")
     ap.add_argument("--code-map", type=Path, default=None)
+    ap.add_argument("--allow-legacy-overwrite", action="store_true",
+                    help="显式允许这个已废弃的渲染器覆盖章节文件（仅用于历史对照）")
     args = ap.parse_args()
+    if not args.allow_legacy_overwrite:
+        raise SystemExit("render_chapters.py 已废弃：为避免旧模板覆盖当前正文，默认拒绝写入；"
+                         "确需历史对照请显式加 --allow-legacy-overwrite。")
     blocks = parse_blocks(args.plan.read_text(encoding="utf-8"))
     anchors_data = yaml.safe_load((ROOT / "frontier/anchors.yaml").read_text(encoding="utf-8"))
     code_map = {}

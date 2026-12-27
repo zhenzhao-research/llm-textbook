@@ -1,4 +1,4 @@
-"""B33 深度扩写进度：卷 9 六章达到 8000 中文字符，保留结构、实测读数与引用。"""
+"""卷 9 六章的深度扩写、结构、实测读数与引用检查。"""
 import json
 import re
 from pathlib import Path

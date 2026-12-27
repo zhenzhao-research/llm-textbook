@@ -1,4 +1,4 @@
-"""B1.6 组件测试：蒸馏/剪枝（3.5）、roofline/显存（3.6）与卷 3 项目输出。"""
+"""组件测试：蒸馏/剪枝（3.5）、roofline/显存（3.6）与卷 3 项目输出。"""
 
 from __future__ import annotations
 

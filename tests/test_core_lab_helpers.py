@@ -1,4 +1,4 @@
-"""B1.0 新增 Lab 的纯函数测试：0.1 lowrank、8.1 audit、4.4 两位数解析。"""
+"""核心 Lab 纯函数测试：0.1 lowrank、8.1 audit、4.4 两位数解析。"""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""卷 3 CPU Lab 输出契约测试（B1.4 覆盖 3.1；B1.5/B1.6 扩展到 3.2–3.6 与卷 3 项目）。"""
+"""卷 3 CPU Lab 输出契约测试（覆盖 3.1–3.6 与卷 3 项目）。"""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def test_v03_outputs_required_fields():
     assert len(data["assertions"]) == 6 and all(a["passed"] for a in data["assertions"])
 
 
-# ---------------- B1.5 / B1.6：3.2–3.6 合约 ----------------
+# ---------------- 3.2–3.6 合约 ----------------
 @pytest.mark.parametrize("ch", ["ch01", "ch02", "ch03", "ch04", "ch05", "ch06"])
 def test_v03_all_lab_outputs_contract(ch):
     data = json.loads((ROOT / "outputs" / "v03" / f"{ch}.json").read_text(encoding="utf-8"))
@@ -106,7 +106,7 @@ def test_34_quantization_and_gptq_metrics():
     assert m["gptq_residual_mse"] == pytest.approx(1.583015919, rel=1e-5)
     assert m["naive_residual_mse"] == pytest.approx(44.82523346, rel=1e-5)
     assert m["gptq_residual_cosine"] == pytest.approx(0.99979317, rel=1e-5)
-    # 顶层 weight MSE 与 structured calibration 对齐（B1.6 修正后的口径）
+    # 顶层 weight MSE 与 structured calibration 对齐
     g = m["gptq"]
     assert m["gptq_weight_mse"] == pytest.approx(g["structured_calibration"]["gptq_weight_mse"])
     assert m["naive_weight_mse"] == pytest.approx(g["structured_calibration"]["naive_weight_mse"])

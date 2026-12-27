@@ -1,4 +1,4 @@
-"""B25 收口测试：附录 A–G、H.2 Lab、补齐鲁 1/2/4/5 项目与 10 个项目齐全性。"""
+"""附录 A–G、H.2 Lab、补齐鲁 1/2/4/5 项目与 10 个项目齐全性检查。"""
 from __future__ import annotations
 
 import json

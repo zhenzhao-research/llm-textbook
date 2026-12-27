@@ -7,8 +7,8 @@
 
 | 资产 | 大小 | SHA-256 |
 |---|---:|---|
-| `llm-textbook_v2.3-E1_teaching-edition_A4.pdf` | 20,325,447 字节 | `4caa69a9dd8f2f585310ea3f3f3014ece48ada8da6fef79cc05ffff361a62836` |
-| `llm-textbook_v2.3-E1_teaching-edition_20261227.zip` | 35,941,307 字节 | `333085cc08b4d4e5603998554f818d50d1e8402a92044411d80f155e916f0cec` |
+| `llm-textbook_v2.3-E1_teaching-edition_A4.pdf` | 20,325,453 字节 | `080d3788c240d936b39e4690c43c3baf62937253ae636eced41f2f4856b261f1` |
+| `llm-textbook_v2.3-E1_teaching-edition_20261227.zip` | 35,941,373 字节 | `90d1bf6dd82e7c195c4d84c67d2f246382616228452722c0a9b836f25865b396` |
 | `SHA256SUMS.txt` | — | 校验 PDF 与 zip 两个资产 |
 
 > GitHub Release 资产名使用 ASCII 文件名以兼容下载链接与跨平台工具；zip 包内的 PDF、Markdown 与文档仍使用原中文文件名，SHA-256 与内容不变。

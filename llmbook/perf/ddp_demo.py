@@ -67,7 +67,7 @@ def _flat_grads(model: nn.Module) -> torch.Tensor:
 
 
 def _single_process_reference() -> dict[str, Any]:
-    torch.set_num_threads(1)  # B40: 与 DDP worker 同线程数，避免参考梯度归约顺序抖动
+    torch.set_num_threads(1)  # 与 DDP worker 同线程数，避免参考梯度归约顺序抖动
     x, y = _make_batch()
     model = _make_model()
     model.load_state_dict(_init_state())

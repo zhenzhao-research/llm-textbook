@@ -1,4 +1,4 @@
-"""B1.4 组件测试：Scaling Laws、长上下文/RoPE、MoE 路由。"""
+"""组件测试：Scaling Laws、长上下文/RoPE、MoE 路由。"""
 
 from __future__ import annotations
 

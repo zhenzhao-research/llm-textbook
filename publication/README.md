@@ -8,7 +8,7 @@
 |---|---|
 | `build_publication.py` | 主构建脚本：抽取正文、Pandoc 转 LaTeX、后处理、注入模板 |
 | `book_template.tex` | E1 模板：封面、版本页、页眉、封底、PDF 元数据；页脚保持纯页码 |
-| `book_e1.tex` | 用当前模板生成的 LaTeX 源（5,004,362 字节，SHA-256 `d3ddc42a6fa5154057c819d790e08c94dce1faa76f2732a248e3bf9df034df59`），供核对 |
+| `book_e1.tex` | 用当前模板生成的 LaTeX 源（5,004,413 字节，SHA-256 `538e7bedd0c17f1834c0216a90dde5e5b69a3b5db06fb22b6a1c164db64e8b07`），供核对 |
 | `book_e1_chapters.txt` | `book_e1.tex` 的章节目录元数据 |
 | `plots_png/` | 76 张图的 PNG 版本（由 `plots/` 的 SVG 转换） |
 | `convert_svgs.py` | 从 `plots/` SVG 生成 `plots_png/` 的**可选**辅助脚本；需要 `playwright` 与 Chromium（可用 `CHROMIUM_BIN` 指定，默认 `/usr/local/bin/chromium`） |
@@ -48,8 +48,8 @@ xelatex -interaction=nonstopmode -halt-on-error book_e1.tex
 - 1,502 页，A4
 - 0 error、0 Missing character、0 LaTeX Warning
 - 73 处 overfull
-- SHA-256 `4caa69a9dd8f2f585310ea3f3f3014ece48ada8da6fef79cc05ffff361a62836`
-- 大小 20,325,447 字节
+- SHA-256 `080d3788c240d936b39e4690c43c3baf62937253ae636eced41f2f4856b261f1`
+- 大小 20,325,453 字节
 
 不同系统字体/工具链版本可能导致分页或哈希略有差异；以“1,502 页、0 error、0 Missing character”和正文一致性为准。
 

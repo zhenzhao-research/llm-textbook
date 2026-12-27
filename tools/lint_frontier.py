@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v2.3 前沿覆盖 lint（B0 门禁）。
+"""v2.3 前沿覆盖 lint。
 
 检查项：
 - coverage.yaml：67 章单一事实源、required/exempt 分支、FAST/STABLE 复核时效；
@@ -354,7 +354,7 @@ def run_lint(root: Path, scope: str, chapter: str | None, as_of_override: date |
     add("all_10_frontier_files_exist", not missing_vols, f"missing={missing_vols}")
     add("all_volumes_have_required_sections", not missing_sections, f"missing={missing_sections}")
 
-    # scope 相关卷的内容非空（B0 样章卷）
+    # scope 相关卷的内容非空（样章卷）
     scope_vols = sorted({volume_of(ch) for ch in target})
     empty_sections = []
     for vol in scope_vols:

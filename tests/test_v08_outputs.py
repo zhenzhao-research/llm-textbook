@@ -1,4 +1,4 @@
-"""卷 8 评测、可解释性、安全与隐私 Lab 输出契约与组件测试（B16）。"""
+"""卷 8 评测、可解释性、安全与隐私 Lab 输出契约与组件测试。"""
 from __future__ import annotations
 
 import json

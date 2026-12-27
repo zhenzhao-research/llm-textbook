@@ -1,4 +1,4 @@
-"""B69 薄弱章练习册与模拟结果一致性检查。"""
+"""补充练习册 6（薄弱章错题回炉）与模拟结果一致性检查。"""
 from __future__ import annotations
 
 import csv

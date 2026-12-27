@@ -44,8 +44,8 @@ python -m pytest -q
 
 阅读入口：
 
-1. 想先读全书：`book/大模型教科书_v2.3_全本阅读版.md`（26,090 行、3,931,767 字节，SHA-256 `ecc892073013303da8c011f52f0fd76d832002f1e92d8362539f5a4d4b0345a9`）
-2. 想看电子教学版 PDF：见 GitHub Releases 的 `v2.3-E1` 资产（不放进 git 历史；A4、1,502 页、20,325,447 字节，SHA-256 `4caa69a9dd8f2f585310ea3f3f3014ece48ada8da6fef79cc05ffff361a62836`）
+1. 想先读全书：`book/大模型教科书_v2.3_全本阅读版.md`（26,090 行、3,931,813 字节，SHA-256 `dfb45a8453e01357f09660bc6d63f9bb598f948dc560644ff8b3051878719f79`）
+2. 想看电子教学版 PDF：见 GitHub Releases 的 `v2.3-E1` 资产（不放进 git 历史；A4、1,502 页、20,325,453 字节，SHA-256 `080d3788c240d936b39e4690c43c3baf62937253ae636eced41f2f4856b261f1`）
 3. 想按章读 + 跑代码：`docs/PACKAGE_MAP.md` 有 67 章的正文 → 模块 → Lab → 输出 → 图 对照表
 4. 想备课/教学：`docs/teacher_guide.md`、`docs/chapter_contracts.md`、`docs/appendices/`
 5. 想了解版本与边界：`docs/EDITION_E1_20261227.md`、`docs/RELEASE_v2.3-E1.md`、`docs/README_DETAILED.md`
@@ -71,7 +71,7 @@ python -m pytest -q
 ├── plots/                        76 张 SVG 图
 ├── frontier/                     前沿锚点台账与分域快照
 ├── papers/                       BibTeX 文献库
-├── logs/                         历史运行日志
+├── logs/                         历史运行日志归档（见 logs/README.md）
 ├── dist/                         （不入 git）发布资产：E1 PDF / zip
 ├── CITATION.cff                  引用信息
 ├── CONTRIBUTING.md               勘误与贡献指南

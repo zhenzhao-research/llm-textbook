@@ -1,4 +1,4 @@
-"""卷 4 CPU Lab 输出契约与后训练组件测试（B10 起）。"""
+"""卷 4 CPU Lab 输出契约与后训练组件测试。"""
 
 from __future__ import annotations
 

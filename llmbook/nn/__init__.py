@@ -1,4 +1,4 @@
-"""B0 子包：神经网络基础模块。"""
+"""神经网络基础模块子包。"""
 
 from .attention import (
     MultiHeadAttention,

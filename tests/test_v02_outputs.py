@@ -1,4 +1,4 @@
-"""卷 2 CPU Lab 输出契约测试（不重跑训练，只校验冻结的 JSON/SVG；B1.4 扩到 2.7–2.8）。"""
+"""卷 2 CPU Lab 输出契约测试（不重跑训练，只校验冻结的 JSON/SVG；覆盖 2.7–2.8）。"""
 
 from __future__ import annotations
 

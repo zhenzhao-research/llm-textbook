@@ -1,4 +1,4 @@
-"""B65 扩面自测练习册与模拟结果一致性检查。"""
+"""补充练习册 2（扩面自测）与模拟结果一致性检查。"""
 from __future__ import annotations
 
 import csv

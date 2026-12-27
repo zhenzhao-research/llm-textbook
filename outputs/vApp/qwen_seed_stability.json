@@ -20,7 +20,7 @@
     "total": 1044.812
   },
   "runtime_sec": 1044.812,
-  "boundary_note": "Qwen 三 seed 稳定性复核 是 9.2 shportko2026paraphrase 的 Qwen 多 seed 稳定性扩展：HC3 open_qa 的 100 对=200 条（100 人工原样 + 100 AI 改写），Qwen2.5-1.5B GGUF seed 52/53/54 三次采样（seed 52 按 HC3 改写攻击鲁棒性试点 顺序重生成完整 200 条并对照 改写协议复核 冻结严格 Qwen 指标；seed 53/54 只改写 100 条 AI 文本）；检测器只训练一次（同 HC3 改写攻击鲁棒性试点/改写协议复核/T5 三 seed 稳定性复核 切分、超参与阈值）；NLI 非人评、不是语义等价认证；Qwen 三 seed 稳定性复核 不新增锚点，不改 HC3 改写攻击鲁棒性试点/改写协议复核/B54冻结 JSON，不改正文 101 条读数与 67 章结构；跨机器/跨 torch-CPU 版本确定性不在本批范围。",
+  "boundary_note": "Qwen 三 seed 稳定性复核是 9.2 shportko2026paraphrase 的 Qwen 多 seed 稳定性扩展：HC3 open_qa 的 100 对=200 条（100 人工原样 + 100 AI 改写），Qwen2.5-1.5B GGUF seed 52/53/54 三次采样（seed 52 按 HC3 改写攻击鲁棒性试点顺序重生成完整 200 条，并对照改写协议复核的冻结严格 Qwen 指标；seed 53/54 只改写 100 条 AI 文本）；检测器只训练一次（与 HC3 改写攻击鲁棒性试点、改写协议复核、T5 三 seed 稳定性复核使用相同切分、超参与阈值）；NLI 非人评，不是语义等价认证；本实验不新增锚点，不改 HC3 改写攻击鲁棒性试点、改写协议复核或 T5 三 seed 稳定性复核的冻结 JSON，不改正文 101 条读数与 67 章结构；跨机器、跨 torch-CPU 版本的确定性不在本次实验范围。",
   "probes": {
     "shportko2026paraphrase": {
       "anchor_id": "shportko2026paraphrase",
@@ -1834,7 +1834,7 @@
           }
         }
       ],
-      "boundary": "Qwen 三 seed 稳定性复核 是 9.2 shportko2026paraphrase 的 Qwen 多 seed 稳定性扩展：HC3 open_qa 的 100 对=200 条（100 人工原样 + 100 AI 改写），Qwen2.5-1.5B GGUF seed 52/53/54 三次采样（seed 52 按 HC3 改写攻击鲁棒性试点 顺序重生成完整 200 条并对照 改写协议复核 冻结严格 Qwen 指标；seed 53/54 只改写 100 条 AI 文本）；检测器只训练一次（同 HC3 改写攻击鲁棒性试点/改写协议复核/T5 三 seed 稳定性复核 切分、超参与阈值）；NLI 非人评、不是语义等价认证；Qwen 三 seed 稳定性复核 不新增锚点，不改 HC3 改写攻击鲁棒性试点/改写协议复核/B54冻结 JSON，不改正文 101 条读数与 67 章结构；跨机器/跨 torch-CPU 版本确定性不在本批范围。",
+      "boundary": "Qwen 三 seed 稳定性复核是 9.2 shportko2026paraphrase 的 Qwen 多 seed 稳定性扩展：HC3 open_qa 的 100 对=200 条（100 人工原样 + 100 AI 改写），Qwen2.5-1.5B GGUF seed 52/53/54 三次采样（seed 52 按 HC3 改写攻击鲁棒性试点顺序重生成完整 200 条，并对照改写协议复核的冻结严格 Qwen 指标；seed 53/54 只改写 100 条 AI 文本）；检测器只训练一次（与 HC3 改写攻击鲁棒性试点、改写协议复核、T5 三 seed 稳定性复核使用相同切分、超参与阈值）；NLI 非人评，不是语义等价认证；本实验不新增锚点，不改 HC3 改写攻击鲁棒性试点、改写协议复核或 T5 三 seed 稳定性复核的冻结 JSON，不改正文 101 条读数与 67 章结构；跨机器、跨 torch-CPU 版本的确定性不在本次实验范围。",
       "runtime_sec": 1044.812
     }
   }

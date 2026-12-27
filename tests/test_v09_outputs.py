@@ -1,4 +1,4 @@
-"""卷 9 行业与前沿 Lab 输出契约、组件与前沿章节测试（B25）。"""
+"""卷 9 行业与前沿 Lab 输出契约、组件与前沿章节测试。"""
 from __future__ import annotations
 
 import json

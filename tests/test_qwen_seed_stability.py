@@ -34,7 +34,7 @@ def test_top_level_and_nine_assertions():
     assert all(a["passed"] for a in p["assertions"])
     assert "NLI 非人评" in p["boundary"]
     assert "不改正文 101 条读数" in p["boundary"]
-    assert "跨机器/跨 torch-CPU 版本确定性不在本批范围" in p["boundary"]
+    assert "跨机器、跨 torch-CPU 版本的确定性不在本次实验范围" in p["boundary"]
 
 
 def test_provenance_cold_repro_and_strict_protocol():

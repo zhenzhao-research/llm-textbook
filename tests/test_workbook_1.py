@@ -1,4 +1,4 @@
-"""B64 薄弱章自测练习册与模拟结果一致性检查。"""
+"""补充练习册 1（薄弱章自测）与模拟结果一致性检查。"""
 from __future__ import annotations
 
 import json

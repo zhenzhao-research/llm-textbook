@@ -1,4 +1,4 @@
-"""卷 7 多模态 Lab 输出契约与组件测试（B14）。"""
+"""卷 7 多模态 Lab 输出契约与组件测试。"""
 
 from __future__ import annotations
 

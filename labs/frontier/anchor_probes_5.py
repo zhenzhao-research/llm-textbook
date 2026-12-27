@@ -743,9 +743,9 @@ def main() -> dict[str, Any]:
         "assertions_passed": sum(int(a["passed"]) for a in all_assertions),
         "part_runtime_sec": part_runtime,
         "runtime_sec": round(time.perf_counter() - t0, 4),
-        "boundary_note": ("14 个 前沿锚点探针 IV 剩余 P0 CPU 候选锚点各做一个 CPU 最小机制探针；只验证机制切面，"
+        "boundary_note": ("14 个前沿锚点探针 IV 的剩余 P0 CPU 候选锚点各做一个 CPU 最小机制探针；只验证机制切面，"
                           "不是论文全量实验复现；所有探针为确定性合成/解析小样本，不含 GPU/集群实测；"
-                          "P0 中 lovig2026decoupled（AMP 状态演化）未在本轮实现，仍留作候选。"),
+                          "lovig2026decoupled（AMP 状态演化）不在本探针范围，由后续探针 V 补充。"),
     }
     write_json(OUT_PATH, result)
     return result

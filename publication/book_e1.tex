@@ -26998,7 +26998,7 @@ token：\(\hat A_t=A_i\)。若使用旧策略 \(\pi_{\text{old}}\)
   \end{itemize}
 \item
   \textbf{状态与争议}：2025 年的 DAPO（arXiv:\allowbreak{}2503.\allowbreak{}14476）与
-  GSPO（arXiv:\allowbreak{}2507.\allowbreak{}18071）作为扩展背景保留在论文地图，但不占本批 2
+  GSPO（arXiv:\allowbreak{}2507.\allowbreak{}18071）作为扩展背景保留在论文地图，但不占本章 2
   条锚点配额；2026 年的争论集中在三处：clip ratio
   目标是否最优、验证器噪声下的相变、长度偏置与熵坍缩的药方。
 \item
@@ -65560,8 +65560,8 @@ anchors/\allowbreak{}coverage & 写 \texttt{new\_\allowbreak{}anchors.\allowbrea
 失败``时间窗外/证据等级'' & published 超出 18m/12m 窗口或 tier 非 B &
 换近作或按规范豁免并记录 reason \\
 渲染缺``论文地图''或 H2 数不对 & 章 md 不是 10 个固定 H2 &
-对照模板补齐，跑 \texttt{render\_\allowbreak{}chapters.\allowbreak{}py\ -\/\allowbreak{}-chapters\ ...}
-重生成 \\
+对照当前章节模板手工补齐；历史脚本 \texttt{tools/\allowbreak{}render\_\allowbreak{}chapters.\allowbreak{}py}
+已废弃，不要用它批量覆盖正文 \\
 JSON 断言失败 & 随机种子/阈值/数据变化 &
 不硬编码绕过；检查改动是否合理，更新实现并记录 \\
 正文出现未核实占位符 & 占位符残留 & 删除或补真实来源；无来源不写 arXiv
@@ -65573,10 +65573,9 @@ JSON 断言失败 & 随机种子/阈值/数据变化 &
 \begin{itemize}
 \tightlist
 \item
-  推荐 Python
-  3.11/3.12，\texttt{pip\ install\ numpy\ scipy\ matplotlib\allowbreak{}\ torch\ pytest\ pyyaml}；无
-  GPU 也能跑完全部 CPU Lab（耗时较长的 9.3/9.6 约 30s，其余
-  \textless30s）。
+  要求 Python 3.12；按 README
+  安装依赖（\texttt{pip\ install\ -r\ requiremen\allowbreak{}ts-lock.\allowbreak{}txt}，开发安装可用
+  \texttt{pip\ install\ -e\ .}）。无 GPU 也能跑完全部 CPU Lab。
 \item
   所有脚本从仓库根以 \texttt{python\ -m\ labs.\allowbreak{}vNN.\allowbreak{}chMM\_\allowbreak{}slug}
   运行；路径问题先确认当前目录不是 \texttt{labs/}。

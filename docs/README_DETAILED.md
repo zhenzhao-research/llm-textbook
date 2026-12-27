@@ -57,6 +57,8 @@ cd publication && python build_publication.py --out book_e1.tex
 ## 6. 审阅与过程材料
 
 - 模拟审稿、模拟法务与模拟读者记录保存在 `review/`、`legal/`、`docs/validation/`、`reports/`；这些过程档案保留各自轮次编号，不是教材正文，也不是真实外部评审、真实律师意见或真实读者数据。
+- 历史编写规划归档：`docs/大模型教科书编写总规划_v2.3_前沿覆盖修订版.md` 保留 v2.3 编写阶段的 `B0`–`B25` 批次与旧书名说明，仅作为 `tools/lint_specs.py` 的结构基线，不代表当前完成状态。
+- 历史运行日志：`logs/` 保留内部批次文件名与旧路径，属于过程归档，不是当前运行说明；见 `logs/README.md`。
 - 真实外部验证：0/1000 读者、0 家第三方机构。
 - AI 辅助生成与审阅披露：`AI_GENERATION_DISCLOSURE.md`。
 - 许可说明：`LICENSE`、`NOTICE`、`LICENSES/`、`data/README.md`。

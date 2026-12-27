@@ -1,4 +1,4 @@
-"""B0 前沿 lint 的正反例测试（tools/lint_frontier.py）。"""
+"""前沿覆盖 lint 的正反例测试（tools/lint_frontier.py）。"""
 
 from __future__ import annotations
 
@@ -62,7 +62,7 @@ def test_each_gate_sample_branch_passes(ch):
 
 
 def test_all_scope_passes_when_67_chapters_are_migrated():
-    """B25 收口后全库 67 章已迁移，all scope 必须零失败（旧版曾断言迁移前失败）。"""
+    """全库 67 章覆盖已齐备，all scope 必须零失败。"""
     checks, summary = LINT.run_lint(ROOT, "all", None, AS_OF)
     assert summary["failed"] == 0, _failed(checks)[:5]
     assert summary["passed"] >= 1500

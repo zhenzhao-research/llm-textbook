@@ -1,4 +1,4 @@
-"""卷 5 推理与服务 CPU Lab 输出契约与组件测试（B9/B12）。"""
+"""卷 5 推理与服务 CPU Lab 输出契约与组件测试。"""
 
 from __future__ import annotations
 

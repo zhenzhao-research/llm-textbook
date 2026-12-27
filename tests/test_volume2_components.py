@@ -1,4 +1,4 @@
-"""B1.3 组件单测：2.4 objectives、2.5 stability、2.6 parallel / ddp_demo。"""
+"""组件单测：2.4 objectives、2.5 stability、2.6 parallel / ddp_demo。"""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
-"""《大模型：从原理到系统》配套代码包（B0）。
+"""《大模型教科书》配套代码包。
 
-所有模块只依赖 CPU；B0 冻结以下公共接口：
+所有模块只依赖 CPU；公共接口如下：
 - llmbook.nn.attention: ScaledDotProductAttention, MultiHeadAttention, softmax_grad
 - llmbook.nn.rope: apply_rope
 - llmbook.posttrain.grpo: grpo_advantages, grpo_loss, kl_penalty

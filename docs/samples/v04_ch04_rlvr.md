@@ -319,7 +319,7 @@ L_{\text{CLIP}}=-\mathbb E\left[\sum_t\min\left(\rho_t\hat A,\ \operatorname{cli
 - **前沿锚点（≥2 条，18 个月内，至少 1 条在 12 个月内）**：
   - `zhang2026conspo`：*Revisiting Reinforcement Learning with Verifiable Rewards from a Contrastive Perspective*，arXiv:2605.12969，2026-05-13，B 级/预印本，状态“争议”，阅读层级 `extension`。关系：用序列级对数概率对比目标挑战 GRPO 的 clip ratio 路线，本章保留 GRPO 作为教学基线并把它标为争议前沿。核验：2026-12-25。
   - `rad2026rlver`：*Rate or Fate? RLVεR: Reinforcement Learning with Verifiable Noisy Rewards*，arXiv:2601.04411，2026-01-07，B 级/预印本，状态“争议”，阅读层级 `debate`。关系：验证器有噪声时，学习/崩溃由 Youden 指数 \(J=\mathrm{TPR}-\mathrm{FPR}\) 的符号决定；提醒 Lab B 的“验证器干净”假设，并支撑本章的 KL/熵/通过率监控。核验：2026-12-25。
-- **状态与争议**：2025 年的 DAPO（arXiv:2503.14476）与 GSPO（arXiv:2507.18071）作为扩展背景保留在论文地图，但不占本批 2 条锚点配额；2026 年的争论集中在三处：clip ratio 目标是否最优、验证器噪声下的相变、长度偏置与熵坍缩的药方。
+- **状态与争议**：2025 年的 DAPO（arXiv:2503.14476）与 GSPO（arXiv:2507.18071）作为扩展背景保留在论文地图，但不占本章 2 条锚点配额；2026 年的争论集中在三处：clip ratio 目标是否最优、验证器噪声下的相变、长度偏置与熵坍缩的药方。
 - **检索记录**：2026-12-25 按 v2.3 §7.4 执行，查询式、背景核验与排除记录见 `frontier/search_log.md`；台账 `frontier/anchors.yaml`，覆盖状态 `frontier/coverage.yaml`（4.4 required/FAST，`last_verified_at: 2026-12-25`）。
 
 ## 章末验收

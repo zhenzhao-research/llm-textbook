@@ -56,7 +56,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT_PATH = ROOT / "outputs/vApp/paraphrase_protocol_replication.json"
 PARAPHRASE_ROBUSTNESS_JSON = ROOT / "outputs/vApp/paraphrase_robustness.json"
 T5_CACHE_PATH = Path("/tmp/protocol_replication_t5_ai_cache.json")
-SEED_B53 = 53
+RANDOM_SEED = 53
 
 T5_DIR = Path(os.environ.get("LLMBOOK_MODELS_DIR", str(Path.home() / "models"))) / "t5-paraphrase-paws"
 T5_REPO = "Vamsi/T5_Paraphrase_Paws"
@@ -123,7 +123,7 @@ def t5_paraphrase(texts: list[str]) -> tuple[list[str], dict[str, Any]]:
         model = T5ForConditionalGeneration.from_pretrained(str(T5_DIR))
         model.eval()
         torch.set_num_threads(min(4, os.cpu_count() or 1))
-        torch.manual_seed(SEED_B53)
+        torch.manual_seed(RANDOM_SEED)
         B = 8
         for start in range(0, len(need), B):
             ids = need[start : start + B]
@@ -536,7 +536,7 @@ def main() -> dict[str, Any]:
     )
     result: dict[str, Any] = {
         "lab": "paraphrase_protocol_replication",
-        "seed": SEED_B53,
+        "seed": RANDOM_SEED,
         "paraphrase_robustness_seed": SEED,
         "n_anchors": 0,
         "chapters": ["9.2"],

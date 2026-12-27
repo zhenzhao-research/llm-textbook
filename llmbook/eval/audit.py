@@ -1,4 +1,4 @@
-"""8.1 评测科学的最小审计函数（n-gram 污染检查与基准卡片；B1.0 已配独立 Lab）。"""
+"""8.1 评测科学的最小审计函数（n-gram 污染检查与基准卡片）。"""
 
 from __future__ import annotations
 

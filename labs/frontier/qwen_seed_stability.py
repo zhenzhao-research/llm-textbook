@@ -1,11 +1,12 @@
-"""Qwen 三 seed 稳定性复核 前沿扩展（9.2，0 新锚点）：Qwen 第一改写器多 seed 稳定性。
+"""9.2 前沿扩展：Qwen 三 seed 稳定性复核（0 新锚点）。
 
-改写协议复核 的严格 AI-only Qwen 只来自 HC3 改写攻击鲁棒性试点 的单个 seed 52；T5 三 seed 稳定性复核 补了 T5 的 3 seed 稳定性，但 Qwen 仍是
-单 seed。Qwen 三 seed 稳定性复核 在同一严格协议下（100 条人工测试原样、只改写 100 条 AI 测试）用同一 Qwen2.5-1.5B
-GGUF、同一 prompt/温度/top-p 生成 seed 52/53/54 三次采样，检测器只训练一次（与 HC3 改写攻击鲁棒性试点/改写协议复核/T5 三 seed 稳定性复核
-同一训练切分、超参、阈值），复算质量、双向 NLI、四检测器 AUROC/acc/FPR/gap/排名：
-1. seed 52 的同时重生成按 HC3 改写攻击鲁棒性试点 同样的全 200 条顺序执行，并逐项对照 改写协议复核 冻结严格 Qwen 指标；
-2. seed 53/54 新采样只改写 100 条 AI 文本；
+在严格协议下（100 条人工测试原样、只改写 100 条 AI 测试），用 Qwen2.5-1.5B
+GGUF 和同一 prompt/温度/top-p 生成 seed 52/53/54 三次采样；检测器只训练一次，
+与 HC3 改写攻击鲁棒性试点、改写协议复核、T5 三 seed 稳定性复核使用相同切分、
+超参与阈值，复算质量、双向 NLI 与四检测器 AUROC/acc/FPR/gap/排名：
+1. seed 52 按 HC3 改写攻击鲁棒性试点相同的全 200 条顺序重生成，并逐项对照
+   改写协议复核的冻结严格 Qwen 指标；
+2. seed 53/54 只改写 100 条 AI 文本；
 3. 汇总三 seed 的均值/标准差/极值、排名与 FPR 稳定性；
 4. 记录生成耗时、completion tokens、token/s 与进程峰值 RSS。
 
@@ -13,8 +14,9 @@ GGUF、同一 prompt/温度/top-p 生成 seed 52/53/54 三次采样，检测器�
     QWEN_SEED_REUSE_CACHE=1 python -u -m labs.frontier.qwen_seed_stability
     QWEN_SEED_NO_CACHE=1 python -u -m labs.frontier.qwen_seed_stability   # 删除/忽略缓存，三 seed 全重生成
 输出：outputs/vApp/qwen_seed_stability.json
-边界：仍 HC3 open_qa 100 对=200 条、两个小改写器、单阈值；NLI 非人评；Qwen 三 seed 稳定性复核 不新增锚点、不改
-HC3 改写攻击鲁棒性试点/改写协议复核/T5 三 seed 稳定性复核 冻结 JSON，不改正文 101 条读数；跨机器/跨 torch-CPU 版本确定性不在本批范围。
+边界：HC3 open_qa 100 对=200 条、两个小改写器、单阈值；NLI 非人评；不新增锚点，
+不改 HC3 改写攻击鲁棒性试点、改写协议复核、T5 三 seed 稳定性复核的冻结 JSON，
+不改正文 101 条读数；跨机器、跨 torch-CPU 版本的确定性不在本次实验范围。
 """
 
 from __future__ import annotations
@@ -497,11 +499,12 @@ def main() -> dict[str, Any]:
         "total": runtime_sec,
     }
     boundary = (
-        "Qwen 三 seed 稳定性复核 是 9.2 shportko2026paraphrase 的 Qwen 多 seed 稳定性扩展：HC3 open_qa 的 100 对=200 条"
-        "（100 人工原样 + 100 AI 改写），Qwen2.5-1.5B GGUF seed 52/53/54 三次采样（seed 52 按 HC3 改写攻击鲁棒性试点 顺序"
-        "重生成完整 200 条并对照 改写协议复核 冻结严格 Qwen 指标；seed 53/54 只改写 100 条 AI 文本）；检测器只训练一次"
-        "（同 HC3 改写攻击鲁棒性试点/改写协议复核/T5 三 seed 稳定性复核 切分、超参与阈值）；NLI 非人评、不是语义等价认证；Qwen 三 seed 稳定性复核 不新增锚点，不改 HC3 改写攻击鲁棒性试点/改写协议复核/T5 三 seed 稳定性复核"
-        "冻结 JSON，不改正文 101 条读数与 67 章结构；跨机器/跨 torch-CPU 版本确定性不在本批范围。"
+        'Qwen 三 seed 稳定性复核是 9.2 shportko2026paraphrase 的 Qwen 多 seed 稳定性扩展：HC3 open_qa 的 100 对=200 条'
+        '（100 人工原样 + 100 AI 改写），Qwen2.5-1.5B GGUF seed 52/53/54 三次采样（seed 52 按 HC3 改写攻击鲁棒性试点顺序'
+        '重生成完整 200 条，并对照改写协议复核的冻结严格 Qwen 指标；seed 53/54 只改写 100 条 AI 文本）；检测器只训练一次'
+        '（与 HC3 改写攻击鲁棒性试点、改写协议复核、T5 三 seed 稳定性复核使用相同切分、超参与阈值）；NLI 非人评，'
+        '不是语义等价认证；本实验不新增锚点，不改 HC3 改写攻击鲁棒性试点、改写协议复核或 T5 三 seed 稳定性复核的冻结 JSON，'
+        '不改正文 101 条读数与 67 章结构；跨机器、跨 torch-CPU 版本的确定性不在本次实验范围。'
     )
     payload = {
         "lab": "qwen_seed_stability",

@@ -3,7 +3,7 @@
 运行：python -m labs.v01.ch03_attention
 输出：outputs/v01/ch03.json，plots/v01_ch03_attention_single_head.svg，
       plots/v01_ch03_attention_heads.svg
-CPU 预算：≤ 10 分钟（B0 实测见 JSON runtime_sec）。
+CPU 预算：≤ 10 分钟（实测见 JSON runtime_sec）。
 """
 
 from __future__ import annotations
