@@ -1,0 +1,69 @@
+{
+  "round": "round_23",
+  "title": "大模型教科书 v2.3-E1 电子教学版（v2.3.2 新评审轮）",
+  "stage": 9,
+  "profile": "full",
+  "textbook_type": "self-study",
+  "target": "code+book",
+  "decision": "BLOCK",
+  "blocking_open": 1,
+  "major_open": 3,
+  "criteria": [
+    {
+      "name": "manifest_complete",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "scout_card_valid",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "evidence_complete",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "code_runnable",
+      "passed": true,
+      "detail": "ok 68 | failed 0 | missing 0 | stale 0"
+    },
+    {
+      "name": "simulation_boundary_declared",
+      "passed": true,
+      "detail": "declared real external count: readers=0, institutions=0 (declared only; not proof of real trial)"
+    },
+    {
+      "name": "release_rehearsal_complete",
+      "passed": false,
+      "detail": "rehearsal feedback rows missing/invalid required fields: row 2: role_id=P01, row 2: severity=polish, row 3: role_id=P02, row 3: severity=polish, row 4: role_id=P03, row 4: severity=polish, row 5: role_id=P04, row 5: severity=polish; rehearsal feedback missing round coverage: 2; rehearsal feedback missing required roles: T14, T16, T5"
+    },
+    {
+      "name": "release_evidence_present",
+      "passed": true,
+      "detail": "release manifest and 4 stage-9 evidence kinds present: release_manifest.json"
+    },
+    {
+      "name": "release_prerequisites_complete",
+      "passed": true,
+      "detail": "stage4.coverage=PASS (coverage 100% (threshold 95%)); stage4.blueprint_coverage=PASS (blueprint covers 360/360 objectives); stage8.cold_read_filled=PASS (non-empty lines: 18 (need >=8))"
+    }
+  ],
+  "criteria_failed": [
+    "release_rehearsal_complete"
+  ],
+  "metrics": {
+    "objective_total": 360,
+    "objective_covered": 360,
+    "coverage": 1.0,
+    "code": {
+      "ok": 68,
+      "stale": 0,
+      "failed": 0,
+      "missing": 0
+    }
+  },
+  "decision_md": "/home/user/Doubao/chats/38461897580526082/llm-textbook/review/round_23/outputs/gate_decision_stage9.md",
+  "decision_log": "/home/user/Doubao/chats/38461897580526082/llm-textbook/review/round_23/decision_log.csv"
+}

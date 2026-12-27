@@ -1,0 +1,2 @@
+[0.1] wrote outputs/v00/ch01.json in 0.755s; all_passed=True; errors=[0.9162, 0.6824, 0.0747, 0.0568]
+exit=0 elapsed_sec=1418ms

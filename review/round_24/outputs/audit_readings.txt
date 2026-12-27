@@ -1,0 +1,2 @@
+readings=101/101 stale=18/18 all_ok=True
+exit=0

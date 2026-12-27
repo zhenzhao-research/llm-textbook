@@ -85,9 +85,9 @@
   bookmarksopenlevel=0,
   pdfpagemode=UseOutlines,
   pdfdisplaydoctitle=true,
-  pdftitle={大模型教科书（v2.3-E1）电子教学版（模拟审稿，非正式审稿结论）},
+  pdftitle={大模型教科书（v2.3-E1）电子教学版},
   pdfauthor={赵震},
-  pdfsubject={从数学基础、语言模型、训练与对齐、推理系统，到 RAG/Agent、多模态、评测与领域风险},
+  pdfsubject={电子教学版（非正式出版）；含 AI 辅助生成内容},
   pdfkeywords={大语言模型, 教材, Transformer, 预训练, 对齐, 推理系统, RAG, Agent, 多模态, 评测, 安全}
 ]{hyperref}
 
@@ -301,8 +301,6 @@
   % 电子教学版声明
   \node[anchor=north west,text=bookgold,font=\sffamily\bfseries\fontsize{11}{15}\selectfont]
     at ([xshift=27mm,yshift=-198mm]current page.north west) {电子教学版（非正式出版）};
-  \node[anchor=north west,text=white!86!booknavy,font=\sffamily\fontsize{9.5}{13}\selectfont]
-    at ([xshift=27mm,yshift=-207mm]current page.north west) {审稿性质：模拟审稿\enspace·\enspace 非正式审稿结论\enspace·\enspace 未经真人三审三校};
   % 版本徽标
   \draw[bookgold,line width=0.8pt,rounded corners=1mm]
     ([xshift=27mm,yshift=-232mm]current page.north west) rectangle ++(38mm,13mm);
@@ -331,20 +329,18 @@
 \vspace{9mm}
 {\fontsize{9.5}{16.2}\selectfont
 \renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}p{22mm}p{123mm}@{}}
+\begin{tabular}{@{}p{30mm}p{115mm}@{}}
 \textbf{\sffamily 版\qquad 本} & v2.3-E1（2026-12-27；电子教学版）\\
-\textbf{\sffamily 审稿性质} & \textbf{模拟审稿、非正式审稿结论}：100 个模拟专家席位 + 1000 名模拟读者；未经过真人三审三校或真实第三方认证 \\
 \textbf{\sffamily 内\qquad 容} & 前言与阅读指南；67 章正文（卷 0--9）；8 册补充练习册；附录 A--J；教师用书；章节契约；全书图索引 \\
 \textbf{\sffamily 规\qquad 模} & 约 3.9 MB 原始 Markdown；67 章、68 个 CPU Lab、10 个卷末项目；正文与图表共 \pageref{LastPage} 页（另含封面、版本页与目录）\\
 \textbf{\sffamily 著作权人} & 赵震（2026）\\
 \textbf{\sffamily 许\qquad 可} & 正文、插图、习题、附录与教师用书采用 CC BY-NC-SA 4.0；代码采用 MIT License。第三方数据与模型逐项遵循原数据卡与许可 \\
 \textbf{\sffamily 排版说明} & XeLaTeX + Pandoc 自动排版；开本 A4（210\,mm $\times$ 297\,mm），正文思源宋体 / Noto Serif CJK SC，标题思源黑体 / Noto Sans CJK SC，西文与数学 TeX Gyre Pagella \\
-\textbf{\sffamily 验证边界} & 1000 名模拟读者与模拟第三方独立复算均为模拟数据（\texttt{is\_simulated=true}），真实外部验证为 0/1000 读者、0 家第三方机构，不构成真实外部证据 \\
-\textbf{\sffamily AI 披露} & 正文、代码、图表与文档在编写过程中使用了 AI 辅助生成与修订；不构成真人审稿、正式出版三审三校或第三方独立认证 \\
+\textbf{\sffamily 生成与审阅说明} & %%DISCLOSURE_BODY%% \\
 \textbf{\sffamily 反馈渠道} & 仓库根目录 \texttt{CONTRIBUTING.md}、\texttt{docs/V2.3.1\_ERRATA.md} 与 errata issue 模板 \\
 \end{tabular}\par}
 \vfill
-{\sffamily\footnotesize\color{bookgray} 本页为版本记录页；电子教学版公开版本号 v2.3-E1；章节结构、公式、题号与实验读数以本版为准；模拟审稿不等于正式出版审稿。\par}
+{\sffamily\footnotesize\color{bookgray} 本页为版本记录页；电子教学版公开版本号 v2.3-E1；章节结构、公式、题号与实验读数以本版为准。\par}
 
 % ======================= 目录 =======================
 \clearpage
@@ -377,7 +373,7 @@
     {一本从数学基础、语言模型、训练与对齐、推理系统，讲到 RAG/Agent、多模态、评测与领域风险的 67 章教材。全书配 68 个可在无 GPU 的 CPU 环境运行的章节 Lab、10 个卷末综合项目，以及覆盖学习目标、习题与章末验收的显式闭环。\\[7pt]
      读者对象：计算机与 AI 方向的本科高年级、硕士生、工程实践者，以及需要系统补齐大模型知识栈的从业者。};
   \node[anchor=south west,text=bookgold,font=\sffamily\fontsize{9}{12}\selectfont]
-    at ([xshift=24mm,yshift=45mm]current page.south west) {电子教学版\enspace·\enspace 模拟审稿，非正式审稿结论};
+    at ([xshift=24mm,yshift=45mm]current page.south west) {电子教学版};
   \node[anchor=south west,text=white,font=\sffamily\bfseries\fontsize{13}{16}\selectfont]
     at ([xshift=24mm,yshift=30mm]current page.south west) {大模型教科书};
   \node[anchor=south west,text=white!65!booknavy,font=\sffamily\fontsize{9}{12}\selectfont]

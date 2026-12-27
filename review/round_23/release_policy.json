@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "title": "大模型教科书",
+  "edition": "v2.3-E1",
+  "release_date": "2026-12-27",
+  "delivery_type": "public_electronic_teaching_edition",
+  "review": {
+    "round": "round_22",
+    "decision": "PASS",
+    "simulated": true,
+    "report": "review/round_22/review_report_full.md",
+    "open_items": [
+      "PDF 仍有 73 处 overfull，Tagged: no；正式出版前建议清理与无障碍专项（已知限制，不阻断电子教学版）",
+      "正文“检索记录”保留前沿锚点溯源信息并引用仓库台账；正式出版前可评估压缩为附录或网页链接（已知限制）"
+    ]
+  },
+  "source": {
+    "repo": "https://github.com/zhenzhao-research/llm-textbook",
+    "branch": "main",
+    "base_commit": "eb9191d",
+    "target_commit": "fa3392e",
+    "worktree": "dirty: local pre-release rehearsal fixes (uncommitted; not pushed)"
+  },
+  "build": {
+    "toolchain": [
+      "python 3.12",
+      "Pandoc",
+      "XeLaTeX (two passes)"
+    ],
+    "commands": [
+      "python3 tools/build_full_reading.py",
+      "cd publication && python3 build_publication.py --out book_e1.tex",
+      "cd publication && xelatex -interaction=nonstopmode -halt-on-error book_e1.tex (two passes)"
+    ],
+    "lock_level": "direct_dependencies",
+    "reproducibility_claim": "not_claimed",
+    "notes": "requirements-lock.txt 固定 16 个直接依赖，不含传递依赖与文件哈希，不是完整可复现锁；PDF 1,505 页、73 处 overfull、Tagged: no；未验证位级可复现。本次候选由 fa3392e 基线 + 工作区未提交的彩排修复构建：包内新增 plots/ 76 张 SVG 与两份教学 CSV，更新 EDITION/交付清单/RELEASE 与 zip 哈希；PDF 未变。"
+  },
+  "artifacts": [
+    {
+      "name": "llm-textbook_v2.3-E1_teaching-edition_A4.pdf",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+      "role": "pdf",
+      "pages": null,
+      "url": ""
+    },
+    {
+      "name": "llm-textbook_v2.3-E1_teaching-edition_20261227.zip",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_20261227.zip",
+      "role": "zip",
+      "pages": null,
+      "url": "",
+      "member_sources": [
+        {
+          "member": "01_电子教学版/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+          "source": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf"
+        },
+        {
+          "member": "02_全本阅读版/大模型教科书_v2.3_全本阅读版.md",
+          "source": "book/大模型教科书_v2.3_全本阅读版.md"
+        },
+        {
+          "member": "04_构建脚本与源/大模型教科书_v2.3_全本阅读版.md",
+          "source": "book/大模型教科书_v2.3_全本阅读版.md"
+        },
+        {
+          "member": "04_构建脚本与源/work_publish/build_publication.py",
+          "source": "publication/build_publication.py"
+        },
+        {
+          "member": "04_构建脚本与源/work_publish/book_e1.tex",
+          "source": "publication/book_e1.tex"
+        },
+        {
+          "member": "04_构建脚本与源/work_publish/book_template.tex",
+          "source": "publication/book_template.tex"
+        },
+        {
+          "member": "04_构建脚本与源/work_publish/convert_svgs.py",
+          "source": "publication/convert_svgs.py"
+        },
+        {
+          "member": "04_构建脚本与源/work_publish/book_e1_chapters.txt",
+          "source": "publication/book_e1_chapters.txt"
+        },
+        {
+          "member": "03_说明与许可/AI_GENERATION_DISCLOSURE.md",
+          "source": "AI_GENERATION_DISCLOSURE.md"
+        },
+        {
+          "member": "03_说明与许可/LICENSE",
+          "source": "LICENSE"
+        },
+        {
+          "member": "03_说明与许可/NOTICE",
+          "source": "NOTICE"
+        },
+        {
+          "member": "README_仓库首页.md",
+          "source": "README.md"
+        },
+        {
+          "member": "03_说明与许可/电子教学版说明_20261227.md",
+          "source": "docs/EDITION_E1_20261227.md"
+        },
+        {
+          "member": "03_说明与许可/data/scaling_points_chinchilla.csv",
+          "source": "data/scaling_points_chinchilla.csv"
+        },
+        {
+          "member": "03_说明与许可/data/scaling_published_coefficients.csv",
+          "source": "data/scaling_published_coefficients.csv"
+        },
+        {
+          "member": "plots/v00_ch01_lowrank_error.svg",
+          "source": "plots/v00_ch01_lowrank_error.svg"
+        }
+      ]
+    },
+    {
+      "name": "大模型教科书_v2.3-E1_电子教学版_SHA256SUMS.txt",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_SHA256SUMS.txt",
+      "role": "checksums",
+      "pages": null,
+      "url": ""
+    },
+    {
+      "name": "大模型教科书_v2.3_全本阅读版.md",
+      "path": "book/大模型教科书_v2.3_全本阅读版.md",
+      "role": "markdown",
+      "pages": null,
+      "url": ""
+    }
+  ],
+  "reader_layer": {
+    "clean": true,
+    "violations": 0,
+    "scan_report": "review/round_22/reader_scan_report.md"
+  },
+  "disclosures": {
+    "simulated_review": true,
+    "real_external_readers": 0,
+    "real_external_institutions": 0,
+    "ai_assistance": "正文、代码、图表与文档使用过 AI 辅助生成与修订；不构成真人审稿、正式出版三审三校或第三方独立认证。详见 AI_GENERATION_DISCLOSURE.md。",
+    "non_formal_publication": true
+  },
+  "errata_url": "docs/V2.3.1_ERRATA.md",
+  "changelog_url": "CHANGELOG.md",
+  "notes": "发布前模拟彩排（9B-1）已完成，rounds=2；全部为模拟，不是真实外部试读；未 commit、未推 GitHub、未更新 Release。",
+  "checks": {
+    "require_source_commit": true,
+    "required_roles": [
+      "pdf",
+      "zip",
+      "markdown",
+      "checksums"
+    ],
+    "require_clean_reader_layer": true
+  },
+  "rehearsal": {
+    "status": "complete",
+    "simulated": true,
+    "rounds": 2,
+    "candidate_sha256": "a8a4ebff807f3bbd6bd5edce2a8a128dddefcddbd7f34803e94197fadb32c25a",
+    "open_blocking": 0,
+    "open_major": 0,
+    "report_path": "review/round_22/release_rehearsal_report.md",
+    "feedback_log": "review/round_22/rehearsal_feedback_log.csv"
+  }
+}

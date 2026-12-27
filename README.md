@@ -7,12 +7,13 @@
 [![License: CC BY-NC-SA 4.0 + MIT](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0%20%2B%20MIT-lightgrey.svg)](LICENSE)
 [![CPU only](https://img.shields.io/badge/CPU-only-green.svg)](#快速开始)
 
-> **项目性质与边界**
-> - 本仓库为 **电子教学版（非正式出版）**，未经出版社三审三校，无 ISBN。
-> - 审稿、读者调研与法务材料采用 **模拟流程**：非真实同行评审，亦非真实律师意见；真实外部验证为 0。
-> - 正文、代码、图表与文档使用过 AI 辅助生成与修订；不构成第三方独立认证。
->
-> 审计与过程材料见 `review/README.md`、`legal/README.md`、`reports/README.md` 与 `docs/validation/simulated/README.md`；AI 使用说明见 `AI_GENERATION_DISCLOSURE.md`。
+<!-- disclosure:start -->
+# 生成与审阅说明
+
+本版正文、代码、图表与文档在编写和修订过程中使用了 AI 辅助生成与编辑，最终内容由作者组织与确认。文中的审稿、法务与读者数据均为模拟，不是真人评审、真实律师意见或真实试读；真实外部读者与机构验证为 0。本版为非正式出版电子教学版，无 ISBN，未经出版社三审三校。
+<!-- disclosure:end -->
+
+审计与过程材料归档在 `review/`、`legal/`、`reports/` 与 `docs/validation/simulated/`；完整披露说明见 `AI_GENERATION_DISCLOSURE.md`。
 
 ## 这本书是什么
 
@@ -20,7 +21,7 @@
 - **68 个 CPU Lab**：全部可在无 GPU 的 Linux 环境运行；固定 seed、离线数据、不需要付费 API。
 - **完整的教学闭环**：360 条学习目标、619 道原习题、8 册 256 道补充练习册、10 个卷末项目、章节契约与验收映射。
 - **可核验的证据链**：122 个输出 JSON、76 张 SVG、134 条前沿锚点（132 条 arXiv 链接 + 2 条非 arXiv 链接）、源码/LaTeX/PDF 构建脚本。
-- **公开的模拟审稿记录**：22 轮模拟审稿、4 轮模拟法务与 1000 名合成读者记录保留在 `review/`、`legal/`、`docs/validation/simulated/`；均为模拟流程，非真实外部评审。
+- **公开的模拟审阅归档**：历史审稿、模拟法务与模拟读者材料保留在 `review/`、`legal/`、`docs/validation/simulated/`；均为流程自测归档，不是真实外部评审。
 
 ## 快速开始
 
@@ -46,8 +47,8 @@ python -m pytest -q
 
 阅读入口：
 
-1. 想先读全书：`book/大模型教科书_v2.3_全本阅读版.md`（26,090 行、3,931,801 字节，SHA-256 `d2dc80e654df225e7ede57c176b883acd0f699df568140e5eff24bb94a00901c`）
-2. 想看电子教学版 PDF：见 GitHub Releases 的 `v2.3-E1` 资产（不放进 git 历史；A4、1,505 页、20,320,395 字节，SHA-256 `65d45a9bf412a354d742a700acd4241c42de79ff9b83b148c84384c2244322d7`）
+1. 想先读全书：`book/大模型教科书_v2.3_全本阅读版.md`（26,088 行、3,931,204 字节，SHA-256 `7581923e23df2bbba3c926edd2867faf1773f2e6575ebf2b2a44d55d0947721d`）
+2. 想看电子教学版 PDF：见 GitHub Releases 的 `v2.3-E1` 资产（不放进 git 历史；A4、1,505 页、20,318,280 字节，SHA-256 `4b5aff3537fdcf17cc11ea675fc67ee870a14e698996653bcf7d9a1458c44776`）
 3. 想按章读 + 跑代码：`docs/PACKAGE_MAP.md` 有 67 章的正文 → 模块 → Lab → 输出 → 图 对照表
 4. 想备课/教学：`docs/teacher_guide.md`、`docs/chapter_contracts.md`、`docs/appendices/`
 5. 想了解版本与边界：`docs/EDITION_E1_20261227.md`、`docs/RELEASE_v2.3-E1.md`、`docs/README_DETAILED.md`
@@ -89,12 +90,11 @@ python -m pytest -q
 | 正文 | 67 章、68 个 CPU Lab、10 个卷末项目、619 道原习题、8 册 256 道补充练习册、76 张 SVG、134 条前沿锚点 |
 | 本版说明 | 公开版本号 v2.3-E1；67 章正文、68 个 CPU Lab、10 个卷末项目、附录 A–J、教师用书与 8 册补充练习册同版发布 |
 | 测试 | 417 项通过（`python -m pytest -q`） |
-| 审稿与法务 | `review/` 22 轮模拟审稿；`legal/` 4 轮模拟法务（8 角色 32 席）；均为模拟流程，非真实同行评审或律师意见，详见 `review/README.md` 与 `legal/README.md` |
-| 模拟读者 | 1000 名合成读者；理解 0.8953 / 五点 4.1159 / 推荐 8.5470（**模拟，非实测**） |
-| 真实外部验证 | **0/1000 读者、0 家机构** |
+| 审稿与法务 | 审稿、法务与读者记录均为模拟流程归档，不是真实同行评审、律师意见或试读 |
+| 真实外部验证 | **0 名真实外部读者、0 家真实外部机构** |
 | 许可 | 正文/插图/习题/附录/教师用书：CC BY-NC-SA 4.0；代码：MIT；第三方数据：各自数据卡 |
 
-所有模拟结果均带 `is_simulated=true`；对外引用时请不要写成真实试读、真实第三方复算或真实律师意见。详见 `docs/validation/simulated/README.md`、`review/README.md` 与 `legal/README.md`。
+模拟材料仅用于流程自测，不应被表述为真实试读、真实第三方复算或真实律师意见。材料归档见 `docs/validation/simulated/README.md`、`review/README.md` 与 `legal/README.md`。
 
 ## 许可与使用
 
@@ -107,7 +107,7 @@ python -m pytest -q
 
 当前引用信息见 `CITATION.cff`。建议格式：
 
-> 赵震.《大模型教科书》v2.3-E1 电子教学版（模拟审稿，非正式审稿结论）[EB/OL]. 2026-12-27.
+> 赵震.《大模型教科书》v2.3-E1 电子教学版[EB/OL]. 2026-12-27.
 
 引用具体章节或数据时，请同时注明公开版本号 `v2.3-E1` 与对应 SHA-256；正式出版后以出版社版本为准。
 

@@ -1,0 +1,68 @@
+{
+  "round": "round_22",
+  "title": "大模型教科书 v2.3-E1 电子教学版（发布前模拟彩排 9B-1）",
+  "stage": 9,
+  "profile": "full",
+  "textbook_type": "self-study",
+  "target": "code+book",
+  "decision": "BLOCK",
+  "blocking_open": 0,
+  "major_open": 0,
+  "criteria": [
+    {
+      "name": "manifest_complete",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "scout_card_valid",
+      "passed": true,
+      "detail": "N/A (T17 not active)"
+    },
+    {
+      "name": "evidence_complete",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "code_runnable",
+      "passed": true,
+      "detail": "ok 68 | failed 0 | missing 0 | stale 0"
+    },
+    {
+      "name": "simulation_boundary_declared",
+      "passed": true,
+      "detail": "declared real external count: readers=0, institutions=0 (declared only; not proof of real trial)"
+    },
+    {
+      "name": "release_rehearsal_complete",
+      "passed": false,
+      "detail": "rehearsal feedback rows missing/invalid required fields: row 2: role_id=P01, row 2: severity=polish, row 3: role_id=P02, row 3: severity=polish, row 4: role_id=P03, row 4: severity=polish, row 5: role_id=P04, row 5: severity=polish; rehearsal feedback missing round coverage: 2; rehearsal feedback missing required roles: T14, T16, T5"
+    },
+    {
+      "name": "release_evidence_present",
+      "passed": true,
+      "detail": "release manifest and 4 stage-9 evidence kinds present: release_manifest.json"
+    },
+    {
+      "name": "release_prerequisites_complete",
+      "passed": false,
+      "detail": "stage4.coverage=FAIL (objective_matrix.csv has no rows); stage4.blueprint_coverage=FAIL (objective_matrix.csv has no objective_id); stage8.cold_read_filled=PASS (non-empty lines: 11 (need >=8))"
+    }
+  ],
+  "criteria_failed": [
+    "release_rehearsal_complete",
+    "release_prerequisites_complete"
+  ],
+  "metrics": {
+    "objective_total": 0,
+    "objective_covered": 0,
+    "coverage": null,
+    "code": {
+      "ok": 68,
+      "stale": 0,
+      "failed": 0,
+      "missing": 0
+    }
+  }
+}

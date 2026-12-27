@@ -329,7 +329,7 @@ def publication_copyedit(md: str) -> str:
         "约 30 分钟",
         "## 当前版本与外部验证边界",
         "v2.3-E1",
-        "勘误条目（errata issue）",
+        "勘误与反馈",
     ]
     missing = [x for x in required if x not in md]
     if missing:
@@ -1032,7 +1032,15 @@ def main() -> None:
     tpl = TEMPLATE.read_text(encoding="utf-8")
     if "%%HIGHLIGHT_MACROS%%" not in tpl or "%%BODY%%" not in tpl:
         raise SystemExit("template placeholders missing")
-    tex = tpl.replace("%%HIGHLIGHT_MACROS%%", macros.strip()).replace("%%BODY%%", body)
+    if "%%DISCLOSURE_BODY%%" not in tpl:
+        raise SystemExit("template disclosure placeholder missing")
+    sys.path.insert(0, str(ROOT / "tools"))
+    from disclosure_source import notice_latex  # noqa: E402
+    tex = (
+        tpl.replace("%%HIGHLIGHT_MACROS%%", macros.strip())
+        .replace("%%DISCLOSURE_BODY%%", notice_latex())
+        .replace("%%BODY%%", body)
+    )
     out_path = PUB / args.out
     out_path.write_text(tex, encoding="utf-8")
     print(f"Wrote {out_path} ({len(tex):,} chars)")

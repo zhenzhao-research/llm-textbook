@@ -14,7 +14,7 @@
 | 测试文件 | 63 个 `test_*.py` | `tests/` |
 | 输出 JSON | 122 个（含章节 Lab、前沿试点、附录/复现/审计） | `outputs/` |
 | 插图 | 76 个 SVG | `plots/` |
-| 工具脚本 | 26 个 | `tools/` |
+| 工具脚本 | 29 个 | `tools/` |
 | 文献库 | 133 条 BibTeX | `papers/bibliography.bib` |
 | 前沿锚点 | 134 条 / 133 篇唯一作品 | `frontier/anchors.yaml`、`docs/appendices/B_paper_map.md` |
 | 审稿与法务 | 模拟审稿包与模拟法务复核（全部为模拟，非真实评审或法律意见） | `review/`、`legal/` |

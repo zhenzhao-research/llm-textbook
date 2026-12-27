@@ -363,14 +363,11 @@ def check_zip_members(errors: list[str]) -> None:
                 errors.append(f"release zip: SHA256SUMS references missing member: {rel}")
             elif hashlib.sha256(files[name]).hexdigest() != digest:
                 errors.append(f"release zip: SHA256SUMS digest mismatch: {rel}")
-        # 2) duplicate copies of the same logical file must not conflict
-        #    (README.md appears in different subdirs legitimately; only check the book md duplicates)
-        logical_dupes = {"大模型教科书_v2.3_全本阅读版.md"}
+        # 2) same basename across directories must not carry conflicting contents
         groups: dict[str, set[str]] = {}
         for name, data in files.items():
             base = Path(name).name
-            if base in logical_dupes:
-                groups.setdefault(base, set()).add(hashlib.sha256(data).hexdigest())
+            groups.setdefault(base, set()).add(hashlib.sha256(data).hexdigest())
         for base, shas in groups.items():
             if len(shas) > 1:
                 errors.append(f"release zip: same basename has conflicting contents: {base}")
@@ -387,15 +384,19 @@ def check_zip_members(errors: list[str]) -> None:
             "03_说明与许可/AI_GENERATION_DISCLOSURE.md": "AI_GENERATION_DISCLOSURE.md",
             "03_说明与许可/LICENSE": "LICENSE",
             "03_说明与许可/NOTICE": "NOTICE",
-            "03_说明与许可/LICENSES/README.md": "LICENSES/README.md",
+            "03_说明与许可/LICENSES/README_许可说明.md": "LICENSES/README.md",
             "03_说明与许可/LICENSES/MIT.txt": "LICENSES/MIT.txt",
             "03_说明与许可/电子教学版说明_20261227.md": "docs/EDITION_E1_20261227.md",
-            "03_说明与许可/data/README.md": "data/README.md",
-            "03_说明与许可/data/open/README.md": "data/open/README.md",
+            "03_说明与许可/data/README_数据说明.md": "data/README.md",
+            "03_说明与许可/data/open/README_开放数据说明.md": "data/open/README.md",
             "03_说明与许可/data/open/prompt_injections/DATA_CARD.md": "data/open/prompt_injections/DATA_CARD.md",
             "03_说明与许可/data/scaling_points_chinchilla.csv": "data/scaling_points_chinchilla.csv",
             "03_说明与许可/data/scaling_published_coefficients.csv": "data/scaling_published_coefficients.csv",
             "03_说明与许可/papers/bibliography.bib": "papers/bibliography.bib",
+            "04_构建脚本与源/publication/disclosure_block.md": "publication/disclosure_block.md",
+            "04_构建脚本与源/tools/disclosure_source.py": "tools/disclosure_source.py",
+            "04_构建脚本与源/tools/sync_disclosure.py": "tools/sync_disclosure.py",
+            "README_交付清单.md": "publication/delivery_readme.md",
             "README_仓库首页.md": "README.md",
         }
         for rel, src in mapping.items():

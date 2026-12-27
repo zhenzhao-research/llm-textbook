@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "rule_counts": {
+    "internal_batch": 0,
+    "internal_round": 0,
+    "work_log": 0,
+    "abs_path": 0,
+    "private_url": 0,
+    "review_internal": 0,
+    "false_claim": 0
+  },
+  "rule_severity": {
+    "internal_batch": "error",
+    "internal_round": "error",
+    "work_log": "error",
+    "abs_path": "error",
+    "private_url": "error",
+    "review_internal": "error",
+    "false_claim": "error"
+  },
+  "hits": [],
+  "files_scanned": 7,
+  "files_skipped": 0,
+  "error_count": 0,
+  "warning_count": 0,
+  "root_display": ".",
+  "targets": [
+    "README.md",
+    "docs/EDITION_E1_20261227.md",
+    "docs/RELEASE_v2.3-E1.md",
+    "docs/V2.3.1_ERRATA.md",
+    "AI_GENERATION_DISCLOSURE.md",
+    "book/大模型教科书_v2.3_全本阅读版.md",
+    "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf"
+  ]
+}

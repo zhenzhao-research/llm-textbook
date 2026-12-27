@@ -1,0 +1,70 @@
+{
+  "ok": false,
+  "errors": [
+    "archive[llm-textbook_v2.3-E1_teaching-edition_20261227.zip]: same basename 'README.md' has conflicting contents across members",
+    "rehearsal feedback rows missing/invalid required fields: row 2: role_id=P01, row 2: severity=polish, row 3: role_id=P02, row 3: severity=polish, row 4: role_id=P03, row 4: severity=polish, row 5: role_id=P04, row 5: severity=polish",
+    "rehearsal feedback missing round coverage: 2",
+    "rehearsal feedback missing required roles: T14, T16, T5",
+    "rehearsal feedback needs at least one of roles: T13 or T15"
+  ],
+  "warnings": [],
+  "checks": [
+    {
+      "name": "identity",
+      "ok": true,
+      "detail": "大模型教科书 v2.3-E1 / public_electronic_teaching_edition"
+    },
+    {
+      "name": "review",
+      "ok": true,
+      "detail": "round=round_22 decision=PASS simulated=True record=—"
+    },
+    {
+      "name": "source_build",
+      "ok": true,
+      "detail": "commit=fa3392e lock=direct_dependencies"
+    },
+    {
+      "name": "checksums_file",
+      "ok": true,
+      "detail": "2 checksum line(s) matched artifacts"
+    },
+    {
+      "name": "archive_members",
+      "ok": false,
+      "detail": "1 archive(s), 175 member(s) checked; member set equality, all-basename conflicts and inner SHA256SUMS enforced"
+    },
+    {
+      "name": "artifacts_local",
+      "ok": true,
+      "detail": "4 artifact(s) checked against local files"
+    },
+    {
+      "name": "required_roles",
+      "ok": true,
+      "detail": "required=['pdf', 'zip', 'markdown', 'checksums'] seen=['checksums', 'markdown', 'pdf', 'zip']"
+    },
+    {
+      "name": "reader_layer",
+      "ok": true,
+      "detail": "clean=True violations=0 report=review/round_22/reader_scan_report.md verified=True"
+    },
+    {
+      "name": "disclosures",
+      "ok": true,
+      "detail": "simulated=True non_formal=True readers=0 institutions=0"
+    },
+    {
+      "name": "rehearsal",
+      "ok": false,
+      "detail": "status=complete rounds=2 candidate=a8a4ebff807f… simulated=True code_roles_required=False"
+    }
+  ],
+  "summary": {
+    "title": "大模型教科书",
+    "edition": "v2.3-E1",
+    "decision": "PASS",
+    "artifacts": 4,
+    "checks": 10
+  }
+}

@@ -1,0 +1,8 @@
+date: 2026-12-28
+baseline: 825e7ea
+lab01: python3 -m labs.v00.ch01_lowrank -> exit 0; all_passed=True; errors=[0.9162,0.6824,0.0747,0.0568]
+zip_extract_files: 175
+inner_sha256sum: 173/173 OK
+markdown_svg_links: 147 refs, 76 unique, missing 0
+pdf: 1505 pages, 20320395 bytes, sha256 65d45a9bf412a354d742a700acd4241c42de79ff9b83b148c84384c2244322d7
+zip: 36928500 bytes, sha256 a8a4ebff807f3bbd6bd5edce2a8a128dddefcddbd7f34803e94197fadb32c25a

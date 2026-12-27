@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "book" / "大模型教科书_v2.3_全本阅读版.md"
 sys.path.insert(0, str(ROOT / "tools"))
 import build_appendices as ba  # noqa: E402
+from disclosure_source import notice_markdown  # noqa: E402
 
 VOL_NAMES = {
     0: "第 0 卷 数学与工程基础",
@@ -53,6 +54,8 @@ def main() -> None:
         "",
         "> 合并自仓库 `docs/`：前言与阅读指南、67 章正文（62 章正式稿 + 5 份样章）、8 册补充练习册、附录 A–J、教师用书、章节契约。生成时间：2026-12-27（v2.3-E1）。",
         "> 代码、Lab、JSON 与门禁在仓库根目录；本文件按顺序连续阅读；图片位于 `plots/`（链接写作 `../plots/`）。",
+        "",
+        notice_markdown(),
         "",
         "## 总目录",
         "",

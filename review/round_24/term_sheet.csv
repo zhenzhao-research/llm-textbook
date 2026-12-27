@@ -1,0 +1,13 @@
+term_en,term_zh,definition,first_use,keep_en,source,status,notes
+perplexity,困惑度,交叉熵的指数，衡量语言模型平均分支不确定性；比较要求同分词器,0.2,perplexity 可保留英文,docs/SYMBOLS.md,covered,
+KV cache,键值缓存,自回归推理缓存历史 K/V，减少重复计算,5.1,keep_en,docs/SYMBOLS.md,covered,
+LoRA,低秩适配,用低秩分解 W≈W0+BA 做参数高效微调,0.1,keep_en,docs/SYMBOLS.md,covered,
+RoPE,旋转位置编码,以旋转矩阵注入相对位置的编码,1.4,keep_en,docs/SYMBOLS.md,covered,
+DPO,直接偏好优化,用偏好对直接优化策略，不需显式奖励模型,4.3,keep_en,docs/SYMBOLS.md,covered,
+RAG,检索增强生成,先检索外部证据再生成,6.4,keep_en,docs/SYMBOLS.md,covered,
+MoE,混合专家,稀疏路由到专家子网络,3.1,keep_en,docs/SYMBOLS.md,covered,
+MFU,模型算力利用率,实际吞吐与硬件峰值算力之比,3.6,keep_en,docs/SYMBOLS.md,covered,
+FLOPs,浮点运算次数,计算量单位，需与硬件 FLOP/s 区分,0.4,keep_en,docs/SYMBOLS.md,covered,
+ECE,期望校准误差,预测置信度与准确率的加权差,8.2,keep_en,docs/SYMBOLS.md,covered,
+pass@k,前 k 次通过率,代码生成评测中 n 次采样至少一次通过的无偏估计,9.3,keep_en,docs/SYMBOLS.md,covered,
+SAE,稀疏自编码器,用于可解释性特征提取的稀疏字典模型,8.4,keep_en,docs/SYMBOLS.md,covered,

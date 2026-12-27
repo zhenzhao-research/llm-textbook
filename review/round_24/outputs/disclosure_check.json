@@ -1,0 +1,477 @@
+{
+  "ok": false,
+  "errors": [
+    "README.md: 完整声明出现 0 次（要求恰好 1 次）",
+    "README.md: simulated_process_claims 命中（第 23 行）：22 轮模拟审稿",
+    "README.md: simulated_process_claims 命中（第 23 行）：4 轮模拟法务",
+    "README.md: simulated_process_claims 命中（第 23 行）：1000 名合成读者",
+    "README.md: simulated_process_claims 命中（第 92 行）：22 轮模拟审稿",
+    "README.md: simulated_process_claims 命中（第 92 行）：4 轮模拟法务",
+    "README.md: simulated_process_claims 命中（第 93 行）：1000 名合成读者",
+    "README.md: simulated_process_claims 命中（第 97 行）：is_simulated=true",
+    "README.md: repeated_slogan 命中（第 110 行）：模拟审稿，非正式审稿结论",
+    "book/大模型教科书_v2.3_全本阅读版.md: 完整声明出现 0 次（要求恰好 1 次）",
+    "book/大模型教科书_v2.3_全本阅读版.md: simulated_process_claims 命中（第 194 行）：is_simulated=true",
+    "book/大模型教科书_v2.3_全本阅读版.md: simulated_process_claims 命中（第 234 行）：1000 名合成读者",
+    "book/大模型教科书_v2.3_全本阅读版.md: simulated_process_claims 命中（第 234 行）：is_simulated=true",
+    "book/大模型教科书_v2.3_全本阅读版.md: simulated_process_claims 命中（第 23074 行）：is_simulated=true",
+    "book/大模型教科书_v2.3_全本阅读版.md: simulated_process_claims 命中（第 24773 行）：is_simulated=true",
+    "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf: 完整声明出现 0 次（要求恰好 1 次）",
+    "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf: simulated_process_claims 命中（第 46 行）：100 个模拟专家席位",
+    "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf: simulated_process_claims 命中（第 70 行）：is_simulated=true",
+    "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf: simulated_process_claims 命中（第 315 行）：is_simulated=\n     true",
+    "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf: simulated_process_claims 命中（第 407 行）：1000 名合成读者",
+    "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf: simulated_process_claims 命中（第 408 行）：is_simulated=true",
+    "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf: simulated_process_claims 命中（第 69543 行）：is_simulated=true",
+    "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf: simulated_process_claims 命中（第 73301 行）：is_simulated=true",
+    "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf: repeated_slogan 命中（第 79060 行）：模拟审稿，非正式审稿结论",
+    "docs/EDITION_E1_20261227.md: 完整声明出现 0 次（要求恰好 1 次）",
+    "docs/EDITION_E1_20261227.md: simulated_process_claims 命中（第 31 行）：100 个模拟专家席位",
+    "docs/EDITION_E1_20261227.md: simulated_process_claims 命中（第 32 行）：is_simulated=true",
+    "docs/EDITION_E1_20261227.md: repeated_slogan 命中（第 6 行）：模拟审稿，非正式审稿结论",
+    "docs/EDITION_E1_20261227.md: repeated_slogan 命中（第 48 行）：模拟审稿，非正式审稿结论",
+    "docs/RELEASE_v2.3-E1.md: 指针载体缺少指向「生成与审阅说明」/完整披露的指针",
+    "docs/RELEASE_v2.3-E1.md: 指针载体缺少可核验的完整披露链接/URL（不能只写关键词）",
+    "docs/RELEASE_v2.3-E1.md: simulated_process_claims 命中（第 32 行）：22 轮模拟审稿",
+    "docs/RELEASE_v2.3-E1.md: simulated_process_claims 命中（第 32 行）：100 个模拟专家席位",
+    "docs/RELEASE_v2.3-E1.md: simulated_process_claims 命中（第 33 行）：4 轮模拟法务",
+    "docs/RELEASE_v2.3-E1.md: simulated_process_claims 命中（第 33 行）：8 个角色 32 个席位",
+    "docs/RELEASE_v2.3-E1.md: simulated_process_claims 命中（第 34 行）：1000 名合成读者",
+    "docs/RELEASE_v2.3-E1.md: simulated_process_claims 命中（第 34 行）：is_simulated=true",
+    "docs/RELEASE_v2.3-E1.md: repeated_slogan 命中（第 4 行）：模拟审稿，非正式审稿结论",
+    "docs/RELEASE_v2.3-E1.md: repeated_slogan 命中（第 16 行）：模拟审稿，非正式审稿结论",
+    "docs/RELEASE_v2.3-E1.md: repeated_slogan 命中（第 27 行）：模拟审稿，非正式审稿结论"
+  ],
+  "warnings": [],
+  "targets": [
+    {
+      "path": "README.md",
+      "mode": "full",
+      "notice_count": 0,
+      "forbidden_hits": 8,
+      "pointer_found": null,
+      "pointer_term_found": null,
+      "pointer_link_found": null,
+      "file_sha256": "47f59dc0c4ed9758dba550cb6eae1c1be7b7d06c730d1e0ea5aa03407f693025",
+      "ok": false,
+      "errors": [
+        "完整声明出现 0 次（要求恰好 1 次）",
+        "simulated_process_claims 命中（第 23 行）：22 轮模拟审稿",
+        "simulated_process_claims 命中（第 23 行）：4 轮模拟法务",
+        "simulated_process_claims 命中（第 23 行）：1000 名合成读者",
+        "simulated_process_claims 命中（第 92 行）：22 轮模拟审稿",
+        "simulated_process_claims 命中（第 92 行）：4 轮模拟法务",
+        "simulated_process_claims 命中（第 93 行）：1000 名合成读者",
+        "simulated_process_claims 命中（第 97 行）：is_simulated=true",
+        "repeated_slogan 命中（第 110 行）：模拟审稿，非正式审稿结论"
+      ]
+    },
+    {
+      "path": "book/大模型教科书_v2.3_全本阅读版.md",
+      "mode": "full",
+      "notice_count": 0,
+      "forbidden_hits": 5,
+      "pointer_found": null,
+      "pointer_term_found": null,
+      "pointer_link_found": null,
+      "file_sha256": "d2dc80e654df225e7ede57c176b883acd0f699df568140e5eff24bb94a00901c",
+      "ok": false,
+      "errors": [
+        "完整声明出现 0 次（要求恰好 1 次）",
+        "simulated_process_claims 命中（第 194 行）：is_simulated=true",
+        "simulated_process_claims 命中（第 234 行）：1000 名合成读者",
+        "simulated_process_claims 命中（第 234 行）：is_simulated=true",
+        "simulated_process_claims 命中（第 23074 行）：is_simulated=true",
+        "simulated_process_claims 命中（第 24773 行）：is_simulated=true"
+      ]
+    },
+    {
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+      "mode": "full",
+      "notice_count": 0,
+      "forbidden_hits": 8,
+      "pointer_found": null,
+      "pointer_term_found": null,
+      "pointer_link_found": null,
+      "file_sha256": "65d45a9bf412a354d742a700acd4241c42de79ff9b83b148c84384c2244322d7",
+      "ok": false,
+      "errors": [
+        "完整声明出现 0 次（要求恰好 1 次）",
+        "simulated_process_claims 命中（第 46 行）：100 个模拟专家席位",
+        "simulated_process_claims 命中（第 70 行）：is_simulated=true",
+        "simulated_process_claims 命中（第 315 行）：is_simulated=\n     true",
+        "simulated_process_claims 命中（第 407 行）：1000 名合成读者",
+        "simulated_process_claims 命中（第 408 行）：is_simulated=true",
+        "simulated_process_claims 命中（第 69543 行）：is_simulated=true",
+        "simulated_process_claims 命中（第 73301 行）：is_simulated=true",
+        "repeated_slogan 命中（第 79060 行）：模拟审稿，非正式审稿结论"
+      ]
+    },
+    {
+      "path": "docs/EDITION_E1_20261227.md",
+      "mode": "full",
+      "notice_count": 0,
+      "forbidden_hits": 4,
+      "pointer_found": null,
+      "pointer_term_found": null,
+      "pointer_link_found": null,
+      "file_sha256": "13d19bfd639b724331652fa1cfd83472372331f7ef614ac68e8e53fa2996ff58",
+      "ok": false,
+      "errors": [
+        "完整声明出现 0 次（要求恰好 1 次）",
+        "simulated_process_claims 命中（第 31 行）：100 个模拟专家席位",
+        "simulated_process_claims 命中（第 32 行）：is_simulated=true",
+        "repeated_slogan 命中（第 6 行）：模拟审稿，非正式审稿结论",
+        "repeated_slogan 命中（第 48 行）：模拟审稿，非正式审稿结论"
+      ]
+    },
+    {
+      "path": "docs/RELEASE_v2.3-E1.md",
+      "mode": "pointer",
+      "notice_count": 0,
+      "forbidden_hits": 9,
+      "pointer_found": false,
+      "pointer_term_found": false,
+      "pointer_link_found": false,
+      "file_sha256": "4825237d070a373067cdbd5ed571705edaa26fb4267c39ad4a5641ca37cd7bd7",
+      "ok": false,
+      "errors": [
+        "指针载体缺少指向「生成与审阅说明」/完整披露的指针",
+        "指针载体缺少可核验的完整披露链接/URL（不能只写关键词）",
+        "simulated_process_claims 命中（第 32 行）：22 轮模拟审稿",
+        "simulated_process_claims 命中（第 32 行）：100 个模拟专家席位",
+        "simulated_process_claims 命中（第 33 行）：4 轮模拟法务",
+        "simulated_process_claims 命中（第 33 行）：8 个角色 32 个席位",
+        "simulated_process_claims 命中（第 34 行）：1000 名合成读者",
+        "simulated_process_claims 命中（第 34 行）：is_simulated=true",
+        "repeated_slogan 命中（第 4 行）：模拟审稿，非正式审稿结论",
+        "repeated_slogan 命中（第 16 行）：模拟审稿，非正式审稿结论",
+        "repeated_slogan 命中（第 27 行）：模拟审稿，非正式审稿结论"
+      ]
+    }
+  ],
+  "files_checked": 5,
+  "error_count": 40,
+  "warning_count": 0,
+  "rule_counts": {
+    "simulated_process_claims": 27,
+    "repeated_slogan": 7,
+    "internal_round": 0,
+    "process_language": 0
+  },
+  "hits": [
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "README.md",
+      "line": 23,
+      "match": "22 轮模拟审稿",
+      "context": "- **公开的模拟审稿记录**：22 轮模拟审稿、4 轮模拟法务与 1000 名合成读者记录保留在 `review/`、`legal/`、`docs/validation/simulated/`；均为模拟流程，非真实外部评审。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "README.md",
+      "line": 23,
+      "match": "4 轮模拟法务",
+      "context": "- **公开的模拟审稿记录**：22 轮模拟审稿、4 轮模拟法务与 1000 名合成读者记录保留在 `review/`、`legal/`、`docs/validation/simulated/`；均为模拟流程，非真实外部评审。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "README.md",
+      "line": 23,
+      "match": "1000 名合成读者",
+      "context": "- **公开的模拟审稿记录**：22 轮模拟审稿、4 轮模拟法务与 1000 名合成读者记录保留在 `review/`、`legal/`、`docs/validation/simulated/`；均为模拟流程，非真实外部评审。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "README.md",
+      "line": 92,
+      "match": "22 轮模拟审稿",
+      "context": "| 审稿与法务 | `review/` 22 轮模拟审稿；`legal/` 4 轮模拟法务（8 角色 32 席）；均为模拟流程，非真实同行评审或律师意见，详见 `review/README.md` 与 `legal/README.md` |"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "README.md",
+      "line": 92,
+      "match": "4 轮模拟法务",
+      "context": "| 审稿与法务 | `review/` 22 轮模拟审稿；`legal/` 4 轮模拟法务（8 角色 32 席）；均为模拟流程，非真实同行评审或律师意见，详见 `review/README.md` 与 `legal/README.md` |"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "README.md",
+      "line": 93,
+      "match": "1000 名合成读者",
+      "context": "| 模拟读者 | 1000 名合成读者；理解 0.8953 / 五点 4.1159 / 推荐 8.5470（**模拟，非实测**） |"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "README.md",
+      "line": 97,
+      "match": "is_simulated=true",
+      "context": "所有模拟结果均带 `is_simulated=true`；对外引用时请不要写成真实试读、真实第三方复算或真实律师意见。详见 `docs/validation/simulated/README.md`、`review/README.md` 与 `legal/README.md`。"
+    },
+    {
+      "rule": "repeated_slogan",
+      "label": "旧模拟审稿口号",
+      "severity": "error",
+      "path": "README.md",
+      "line": 110,
+      "match": "模拟审稿，非正式审稿结论",
+      "context": "> 赵震.《大模型教科书》v2.3-E1 电子教学版（模拟审稿，非正式审稿结论）[EB/OL]. 2026-12-27."
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "book/大模型教科书_v2.3_全本阅读版.md",
+      "line": 194,
+      "match": "is_simulated=true",
+      "context": "- 不冒充真人读者试读、教师试讲或第三方独立复算；所有模拟结果均显式标注 `is_simulated=true`，不构成真实外部证据。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "book/大模型教科书_v2.3_全本阅读版.md",
+      "line": 234,
+      "match": "1000 名合成读者",
+      "context": "- **模拟读者**：1000 名合成读者，报告见 `docs/validation/simulated/README.md` 与同目录摘要 JSON；总体理解为 0.8953，推荐度为 8.5470，`is_simulated=true`。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "book/大模型教科书_v2.3_全本阅读版.md",
+      "line": 234,
+      "match": "is_simulated=true",
+      "context": "- **模拟读者**：1000 名合成读者，报告见 `docs/validation/simulated/README.md` 与同目录摘要 JSON；总体理解为 0.8953，推荐度为 8.5470，`is_simulated=true`。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "book/大模型教科书_v2.3_全本阅读版.md",
+      "line": 23074,
+      "match": "is_simulated=true",
+      "context": "- **试讲记录为模拟**（`is_simulated=true`），不是真人教师试讲，也不构成教学效果实证。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "book/大模型教科书_v2.3_全本阅读版.md",
+      "line": 24773,
+      "match": "is_simulated=true",
+      "context": "> **声明**：以下是依据章节文本与 Lab 结构生成的**模拟试讲记录**（`is_simulated=true`），不是真人教师试讲，也不构成教学效果实证；真实试讲仍为 0 场。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+      "line": 46,
+      "match": "100 个模拟专家席位",
+      "context": "审稿性质      模拟审稿、非正式审稿结论：100 个模拟专家席位 + 1000 名模拟读者；未经过真人三"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+      "line": 70,
+      "match": "is_simulated=true",
+      "context": "验证边界      1000 名模拟读者与模拟第三方独立复算均为模拟数据（is_simulated=true）"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+      "line": 315,
+      "match": "is_simulated=\n     true",
+      "context": "• 不冒充真人读者试读、教师试讲或第三方独立复算；所有模拟结果均显式标注 is_simulated="
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+      "line": 407,
+      "match": "1000 名合成读者",
+      "context": "• 模拟读者：1000 名合成读者，报告见 docs/validation/simulated/README.md 与同目录摘要"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+      "line": 408,
+      "match": "is_simulated=true",
+      "context": "JSON；总体理解为 0.8953，推荐度为 8.5470，is_simulated=true。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+      "line": 69543,
+      "match": "is_simulated=true",
+      "context": "• 试讲记录为模拟（is_simulated=true），不是真人教师试讲，也不构成教学效果实证。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+      "line": 73301,
+      "match": "is_simulated=true",
+      "context": "声明：以下是依据章节文本与 Lab 结构生成的模拟试讲记录（is_simulated=true），不是真人教师"
+    },
+    {
+      "rule": "repeated_slogan",
+      "label": "旧模拟审稿口号",
+      "severity": "error",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+      "line": 79060,
+      "match": "模拟审稿，非正式审稿结论",
+      "context": "电子教学版 ・ 模拟审稿，非正式审稿结论"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "docs/EDITION_E1_20261227.md",
+      "line": 31,
+      "match": "100 个模拟专家席位",
+      "context": "- 本书的教材审稿团复审是 **100 个模拟专家席位的模拟审稿**；**不是**真人专家评审，**不是**出版社三审三校。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "docs/EDITION_E1_20261227.md",
+      "line": 32,
+      "match": "is_simulated=true",
+      "context": "- 1000 名“模拟读者”是合成数据（`is_simulated=true`），**不是**真实试读；真实外部读者验证为 0/1000，真实第三方机构为 0 家。"
+    },
+    {
+      "rule": "repeated_slogan",
+      "label": "旧模拟审稿口号",
+      "severity": "error",
+      "path": "docs/EDITION_E1_20261227.md",
+      "line": 6,
+      "match": "模拟审稿，非正式审稿结论",
+      "context": "**审稿性质**：**模拟审稿，非正式审稿结论**。未经过真人三审三校、出版社审稿或真实第三方独立认证。"
+    },
+    {
+      "rule": "repeated_slogan",
+      "label": "旧模拟审稿口号",
+      "severity": "error",
+      "path": "docs/EDITION_E1_20261227.md",
+      "line": 48,
+      "match": "模拟审稿，非正式审稿结论",
+      "context": "> 赵震.《大模型教科书》v2.3-E1 电子教学版（模拟审稿，非正式审稿结论）[EB/OL]. 2026-12-27."
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "docs/RELEASE_v2.3-E1.md",
+      "line": 32,
+      "match": "22 轮模拟审稿",
+      "context": "- **模拟审稿**：22 轮模拟审稿；当前 v2.3-E1 对应的最近一轮为 100 个模拟专家席位；均为模拟流程，非真实同行评审。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "docs/RELEASE_v2.3-E1.md",
+      "line": 32,
+      "match": "100 个模拟专家席位",
+      "context": "- **模拟审稿**：22 轮模拟审稿；当前 v2.3-E1 对应的最近一轮为 100 个模拟专家席位；均为模拟流程，非真实同行评审。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "docs/RELEASE_v2.3-E1.md",
+      "line": 33,
+      "match": "4 轮模拟法务",
+      "context": "- **模拟法务**：4 轮模拟法务审阅，8 个角色 32 个席位；**不是真实律师、不构成法律意见**；正式出版或商用前仍需真实律师意见。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "docs/RELEASE_v2.3-E1.md",
+      "line": 33,
+      "match": "8 个角色 32 个席位",
+      "context": "- **模拟法务**：4 轮模拟法务审阅，8 个角色 32 个席位；**不是真实律师、不构成法律意见**；正式出版或商用前仍需真实律师意见。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "docs/RELEASE_v2.3-E1.md",
+      "line": 34,
+      "match": "1000 名合成读者",
+      "context": "- **模拟读者**：1000 名合成读者（`is_simulated=true`）；理解 0.8953 / 五点 4.1159 / 推荐 8.5470（模拟，非实测）。"
+    },
+    {
+      "rule": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "severity": "error",
+      "path": "docs/RELEASE_v2.3-E1.md",
+      "line": 34,
+      "match": "is_simulated=true",
+      "context": "- **模拟读者**：1000 名合成读者（`is_simulated=true`）；理解 0.8953 / 五点 4.1159 / 推荐 8.5470（模拟，非实测）。"
+    },
+    {
+      "rule": "repeated_slogan",
+      "label": "旧模拟审稿口号",
+      "severity": "error",
+      "path": "docs/RELEASE_v2.3-E1.md",
+      "line": 4,
+      "match": "模拟审稿，非正式审稿结论",
+      "context": "**性质**：电子教学版 / 非正式出版；模拟审稿，非正式审稿结论；模拟法务审阅，非真实律师意见。无 ISBN，未经出版社三审三校。"
+    },
+    {
+      "rule": "repeated_slogan",
+      "label": "旧模拟审稿口号",
+      "severity": "error",
+      "path": "docs/RELEASE_v2.3-E1.md",
+      "line": 16,
+      "match": "模拟审稿，非正式审稿结论",
+      "context": "PDF 为 A4、1,505 页；元数据标题为“大模型教科书（v2.3-E1）电子教学版（模拟审稿，非正式审稿结论）”。"
+    },
+    {
+      "rule": "repeated_slogan",
+      "label": "旧模拟审稿口号",
+      "severity": "error",
+      "path": "docs/RELEASE_v2.3-E1.md",
+      "line": 27,
+      "match": "模拟审稿，非正式审稿结论",
+      "context": "按已确认方案，**不逐页加页脚声明**，页脚保持纯页码；“模拟审稿，非正式审稿结论”保留在封面、版本页和封底。"
+    }
+  ],
+  "notice_path": "review/round_24/checks/expected_notice.md",
+  "notice_sha256": "35a2f2d350089a712f23202ef284f31fa35a8216d58962cbaab564609a64bec2",
+  "notice_file_sha256": "923080f63a9e92c722e094769a99df6186604e2e6ffa7be40fbd3a412b143cae",
+  "notice_profile": "public_electronic_teaching_edition",
+  "config_path": "review/round_24/checks/disclosure_check.json",
+  "config_sha256": "24b33908ec552399bc3376507983fe13fa233e6c26cb637adaa756290034e841",
+  "root": "/home/user/Doubao/chats/38461897580526082/llm-textbook"
+}
