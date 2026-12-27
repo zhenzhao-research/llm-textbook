@@ -50,6 +50,7 @@
 - 固定 `seed`；单章 Lab ≤10 分钟；输出经 `write_json` 写到 `outputs/vNN/chMM.json`，顶层含 `chapter/seed/config/metrics/assertions/runtime_sec`；断言含 `name/expected/actual/passed`。
 - 同一台云主机、同一 Python/依赖版本下稳定复现；跨机器/跨 torch/CPU 版本确定性不纳入指标。
 - 图由 Lab 生成到 `plots/`；正文数值必须来自最近一次输出或冻结 JSON，改代码后重跑并同步正文、附录 D 与契约。
+- 章节 Lab 会就地重写已跟踪的 `outputs/` 与 `plots/`（个别 Lab 还会写 checkpoint）；重跑后工作区出现改动是预期行为，应检查差异并在提交前决定是同步正文还是还原，而不要把未核对的重跑结果直接提交。
 
 ## 6. 文档体系与修订闭环
 

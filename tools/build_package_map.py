@@ -90,7 +90,7 @@ def main() -> None:
         lab_sec = re.search(r"^## Lab 规格[^\n]*\n(.*?)(?=^## |\Z)", text, flags=re.M | re.S)
         labtxt = lab_sec.group(1) if lab_sec else ""
         cmds = sorted(set(re.findall(r"python -m ([A-Za-z0-9_.]+)", labtxt)))
-        outs = sorted(set(re.findall(r"outputs/[A-Za-z0-9_./-]+\.json", labtxt)))
+        outs = sorted(set(re.findall(r"outputs/[A-Za-z0-9_./-]+\.(?:jsonl|json)", labtxt)))
         figs = []
         for s in re.findall(r"plots/([A-Za-z0-9_]+)\.svg", text):
             if s not in figs:

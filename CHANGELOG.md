@@ -6,6 +6,7 @@
 - 全本阅读版 Markdown、LaTeX 源、电子教学版 PDF 与发布 zip 从同一批源文件生成；公开版本号统一为 `v2.3-E1`。
 - 新增 `docs/EXPERIMENT_INDEX.md`，集中列出前沿与公开数据实验的章节、脚本入口与冻结输出。
 - 文档与接口说明按 v2.3-E1 当前内容统一：`docs/API_CONTRACT.md`、`docs/OUTPUT_SCHEMA.md`、`docs/README_DETAILED.md`、`docs/STYLEGUIDE.md`、`docs/V2.3.1_ERRATA.md`。
+- 阅读层修订：修复教师用书与附录 D 的句末截断、补全 3 处失效路径/实现引用、对齐包版本号 `2.3.1`，新增仓库一致性 CI 门禁（生成物漂移、行内路径、版本与哈希），并重建全本、LaTeX、PDF 与 zip 资产。
 - 审稿、法务与读者数据均为模拟流程；真实外部验证为 0。
 
 ## v2.3（编辑定稿）

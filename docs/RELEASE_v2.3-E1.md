@@ -7,13 +7,13 @@
 
 | 资产 | 大小 | SHA-256 |
 |---|---:|---|
-| `llm-textbook_v2.3-E1_teaching-edition_A4.pdf` | 20,325,453 字节 | `080d3788c240d936b39e4690c43c3baf62937253ae636eced41f2f4856b261f1` |
-| `llm-textbook_v2.3-E1_teaching-edition_20261227.zip` | 35,941,373 字节 | `90d1bf6dd82e7c195c4d84c67d2f246382616228452722c0a9b836f25865b396` |
+| `llm-textbook_v2.3-E1_teaching-edition_A4.pdf` | 20,320,289 字节 | `d6293cb5e79dfd6325048af59f832acce393ecbf7b9e36398b20a19f23f858cb` |
+| `llm-textbook_v2.3-E1_teaching-edition_20261227.zip` | 35,933,656 字节 | `fcb594e70edf3ff919372b27b2bd068c68af4374c2c894272e4add824c9e0bc4` |
 | `SHA256SUMS.txt` | — | 校验 PDF 与 zip 两个资产 |
 
 > GitHub Release 资产名使用 ASCII 文件名以兼容下载链接与跨平台工具；zip 包内的 PDF、Markdown 与文档仍使用原中文文件名，SHA-256 与内容不变。
 
-PDF 为 A4、1,502 页；元数据标题为“大模型教科书（v2.3-E1）电子教学版（模拟审稿，非正式审稿结论）”。
+PDF 为 A4、1,505 页；元数据标题为“大模型教科书（v2.3-E1）电子教学版（模拟审稿，非正式审稿结论）”。
 
 完整 zip 包含：电子教学版 PDF、全本阅读版 Markdown、版本说明与许可、构建脚本与源（含 LaTeX 源与 76 张 PNG 图）、交付清单与包内 `SHA256SUMS.txt`。包内 `SHA256SUMS.txt` 覆盖 95 个文件（不含交付清单与 SHA 文件自身）。
 

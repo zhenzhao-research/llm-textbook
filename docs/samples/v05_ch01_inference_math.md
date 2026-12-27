@@ -309,7 +309,7 @@ CPU 标定与合成小模型对比的误差为 68.07%，为什么仍认为公式
   - `behnam2026bridgekv`：*BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation*，arXiv:2611.11761，2026-11-09，B 级/预印本，状态“争议”，阅读层级 `instructor`。关系：prefill/decode 可用不同规模模型并通过 KV 翻译衔接，提醒本章“同一模型两阶段”假设；成本字段可扩展，基础公式不变。核验：2026-12-25。
   - `aws2026elasticache`：*Announcing distributed KV caching for self-hosted LLMs with Amazon ElastiCache*，AWS Database Blog，2026-11-18，C 级/厂商官方工程报告（非同行评审），状态“争议”，阅读层级 `debate`。关系：分布式 KV cache 可降低 TTFT/成本，作为系统级工程线索；厂商自评数字不进入正文结论，本条满足 C 类章至少 1 条 C 级来源的要求。核验：2026-12-25。
 - **状态与争议**：KV cache 容量与 prefill/decode 分解是成熟教学结论；争议在于 KV 管理目标（命中率 vs 显存占用）、prefill 与 decode 是否必须同模型、分布式缓存的收益边界。三个锚点均按“争议”登记，正文不把厂商数字当结论。
-- **检索记录**：2026-12-25 按 v2.3 §7.4 执行，查询式与排除记录见 `frontier/search_log.md`；台账 `frontier/anchors.yaml`，覆盖状态 `frontier/coverage.yaml`（5.1 required/STABLE，C 类）。
+- **检索记录**：2026-12-25 执行文献检索，查询式与排除记录见 `frontier/search_log.md`；台账 `frontier/anchors.yaml`，覆盖状态 `frontier/coverage.yaml`（5.1 required/STABLE，C 类）。
 
 ## 章末验收
 

@@ -9,4 +9,4 @@
 - llmbook.perf.flops: count_flops, flops_mlp, roofline
 """
 
-__version__ = "0.1.0-b0"
+__version__ = "2.3.1"

@@ -107,3 +107,4 @@ if __name__ == "__main__":
     for c in r["stale_checks"]:
         if not c["ok"]:
             print("STALE", c)
+    raise SystemExit(0 if r["all_ok"] else 1)

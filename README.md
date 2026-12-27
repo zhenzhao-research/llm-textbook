@@ -24,7 +24,7 @@
 
 ## 快速开始
 
-要求 Python 3.12（`>=3.12,<3.13`）。**不需要 GPU，不需要联网**（模型权重不随仓库分发）。主要依赖：`numpy`、`scipy`、`sympy`、`matplotlib`、`torch`（CPU）、`pandas`、`scikit-learn`、`transformers`、`peft`、`huggingface_hub`、`pyarrow` 等，完整清单见 `requirements-lock.txt`（已含测试与前沿 Lab 依赖；可选 `playwright`+Chromium 仅用于 `publication/convert_svgs.py`）。
+要求 Python 3.12（`>=3.12,<3.13`）。**68 个章节 Lab 为 CPU 实现，运行时不联网、不调用付费 API，也不下载模型权重**；首次安装依赖需要联网（`pip install -r requirements-lock.txt`）。主要依赖见 `requirements-lock.txt`（已含测试与前沿试点依赖）：该文件固定 16 个直接依赖的版本，不含传递依赖与文件哈希，是版本锁定清单而非完整可复现构建锁；其中 `torch==2.16.0` 未限定 CPU 专用 wheel，无 GPU 的 Linux 环境可直接运行。`labs/frontier/` 的前沿公开数据试点不在 68 个章节 Lab 内：本机缓存缺少固定模型或数据时会通过 `huggingface_hub` 下载，内存占用也更高。可选 `playwright`+Chromium 仅用于 `publication/convert_svgs.py`。
 
 ```bash
 python3.12 -m venv .venv
@@ -36,6 +36,8 @@ python -m labs.v00.ch01_lowrank
 # 期望：退出码 0，生成 outputs/v00/ch01.json 与两张 SVG
 ```
 
+> 注意：章节 Lab 会重写已跟踪的 `outputs/` JSON 与 `plots/` SVG，个别 Lab 还会生成较大的 checkpoint；因此重跑后 `git status` 出现改动属于正常的复现差异。提交前不要把无意重跑产生的改动当作正文修订；需要恢复干净工作区时，可先核对差异，再用 `git checkout -- outputs plots`。
+
 运行测试（基线 415 项；按 `requirements-lock.txt` 安装后无需额外装包）：
 
 ```bash
@@ -44,8 +46,8 @@ python -m pytest -q
 
 阅读入口：
 
-1. 想先读全书：`book/大模型教科书_v2.3_全本阅读版.md`（26,090 行、3,931,813 字节，SHA-256 `dfb45a8453e01357f09660bc6d63f9bb598f948dc560644ff8b3051878719f79`）
-2. 想看电子教学版 PDF：见 GitHub Releases 的 `v2.3-E1` 资产（不放进 git 历史；A4、1,502 页、20,325,453 字节，SHA-256 `080d3788c240d936b39e4690c43c3baf62937253ae636eced41f2f4856b261f1`）
+1. 想先读全书：`book/大模型教科书_v2.3_全本阅读版.md`（26,090 行、3,931,747 字节，SHA-256 `88c26460d502af25c3326743c1dbfcb020edd8c649d8def6b1e4cf7aab2d2793`）
+2. 想看电子教学版 PDF：见 GitHub Releases 的 `v2.3-E1` 资产（不放进 git 历史；A4、1,505 页、20,320,289 字节，SHA-256 `d6293cb5e79dfd6325048af59f832acce393ecbf7b9e36398b20a19f23f858cb`）
 3. 想按章读 + 跑代码：`docs/PACKAGE_MAP.md` 有 67 章的正文 → 模块 → Lab → 输出 → 图 对照表
 4. 想备课/教学：`docs/teacher_guide.md`、`docs/chapter_contracts.md`、`docs/appendices/`
 5. 想了解版本与边界：`docs/EDITION_E1_20261227.md`、`docs/RELEASE_v2.3-E1.md`、`docs/README_DETAILED.md`

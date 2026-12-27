@@ -28,9 +28,23 @@ def bullets(text: str) -> list[str]:
     return [re.sub(r"^[-*]\s*", "", x).strip() for x in text.splitlines() if re.match(r"^\s*[-*]\s+\S", x)]
 
 
+SENTENCE_RE = re.compile(r"[^。！？]+[。！？]?")
+
+
 def clip(s: str, n: int = 70) -> str:
+    """返回完整句子组成的前缀；不从小数、公式或半句话中间截断。"""
     s = re.sub(r"\s+", " ", s).strip().replace("|", "／")
-    return s if len(s) <= n else s[: n - 1] + "…"
+    if len(s) <= n:
+        return s
+    out = ""
+    for m in SENTENCE_RE.finditer(s):
+        sent = m.group(0).strip()
+        if out and len(out) + len(sent) > n:
+            break
+        out += sent
+        if len(out) >= n:
+            break
+    return out or s
 
 
 def main() -> None:
@@ -86,7 +100,7 @@ def main() -> None:
                "  6. 章末验收清单与作业。",
                "- **课堂提问**："]
         for i, g in enumerate(goals[:3], 1):
-            md.append(f"  - Q{i}：{clip(g, 80)}（追问：如果去掉其中一个假设，结论会怎样？）")
+            md.append(f"  - Q{i}：{clip(g, 80).rstrip('。！？')}（追问：如果去掉其中一个假设，结论会怎样？）")
         if not goals:
             md.append("  - Q1：本章解决什么问题？")
         md += ["- **作业建议**："]
@@ -98,7 +112,7 @@ def main() -> None:
         else:
             md.append("  - 本章无习题记录，按章末验收自拟 3 题。")
         md += ["- **评分标准**：概念与假设 25；推导/公式 25；实验与复现（命令/seed/JSON 断言）25；边界与验证方式 25。",
-               "- **常见错误**：" + "；".join(clip(x, 55) for x in traps[:3]) if traps else "- **常见错误**：见正文“常见误区”。", ""]
+               "- **常见错误**：" + "；".join(clip(x, 55).rstrip("。！？；") for x in traps[:3]) if traps else "- **常见错误**：见正文“常见误区”。", ""]
     md += [
         "## 4. 题库与组卷建议",
         "",

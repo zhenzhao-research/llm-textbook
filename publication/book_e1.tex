@@ -534,8 +534,8 @@ E. 全书与研究 & 534h + 项目 & 全部章节 + 10 个综合项目 + 附录 
 \item
   每章固定 10 个
   H2：定位与先修、学习目标、知识点清单、核心公式与推导、Lab
-  规格、本章图表（H3，位于 Lab
-  内）、常见误区、习题、论文地图、章末验收、衔接。
+  规格、常见误区、习题、论文地图、章末验收、衔接；Lab 内另设
+  H3``本章图表''。
 \item
   先读``定位与先修''和``学习目标''，再跑
   Lab，最后用习题与章末验收自检；不要只读公式跳过 JSON 断言。
@@ -8697,7 +8697,7 @@ cos 叠加，可能振荡；ALiBi 强制线性衰减，T5
   \texttt{plots/\allowbreak{}v01\_\allowbreak{}ch04\_\allowbreak{}position\_\allowbreak{}encoding.\allowbreak{}svg} 与外推对比
   \texttt{plots/\allowbreak{}v01\_\allowbreak{}ch04\_\allowbreak{}extrapolat\allowbreak{}ion.\allowbreak{}svg}。
 \item
-  \textbf{输出}：\texttt{outputs/\allowbreak{}v01/\allowbreak{}ch04.\allowbreak{}json}、\texttt{plots/\allowbreak{}v01\_\allowbreak{}ch04\_\allowbreak{}position\_\allowbreak{}encoding.\allowbreak{}svg}、\texttt{plots/\allowbreak{}v01/\allowbreak{}ch04\_\allowbreak{}extrapolat\allowbreak{}ion.\allowbreak{}svg}。
+  \textbf{输出}：\texttt{outputs/\allowbreak{}v01/\allowbreak{}ch04.\allowbreak{}json}、\texttt{plots/\allowbreak{}v01\_\allowbreak{}ch04\_\allowbreak{}position\_\allowbreak{}encoding.\allowbreak{}svg}、\texttt{plots/\allowbreak{}v01\_\allowbreak{}ch04\_\allowbreak{}extrapolat\allowbreak{}ion.\allowbreak{}svg}。
 \item
   \textbf{依赖}：Python 3.12、NumPy、Torch CPU、Matplotlib；无网络、无
   GPU。
@@ -8713,7 +8713,7 @@ cos 叠加，可能振荡；ALiBi 强制线性衰减，T5
 
 \textbf{输出文件}：\texttt{outputs/\allowbreak{}v01/\allowbreak{}ch04.\allowbreak{}json}。
 
-\textbf{图表}：\texttt{plots/\allowbreak{}v01\_\allowbreak{}ch04\_\allowbreak{}position\_\allowbreak{}encoding.\allowbreak{}svg}、\texttt{plots/\allowbreak{}v01/\allowbreak{}ch04\_\allowbreak{}extrapolat\allowbreak{}ion.\allowbreak{}svg}。
+\textbf{图表}：\texttt{plots/\allowbreak{}v01\_\allowbreak{}ch04\_\allowbreak{}position\_\allowbreak{}encoding.\allowbreak{}svg}、\texttt{plots/\allowbreak{}v01\_\allowbreak{}ch04\_\allowbreak{}extrapolat\allowbreak{}ion.\allowbreak{}svg}。
 
 \subsection{\texorpdfstring{实测读数与断言（来自
 \texttt{outputs/\allowbreak{}v01/\allowbreak{}ch04.\allowbreak{}json}）}{实测读数与断言（来自 outputs/v01/ch04.json）}}\label{ux5b9eux6d4bux8bfbux6570ux4e0eux65adux8a00ux6765ux81ea-outputsv01ch04.json}
@@ -10792,11 +10792,10 @@ token 交叉熵（nats）；看 MiniGPT 在合成语料上的下降与收敛。}
   的优化器、数据与架构结论能否外推到大模型和多语料，以及从零训练报告应如何披露数据去重、seed
   方差与污染检查。本章把 Lab 定位为机制验证，不进入 scaling 结论。
 \item
-  \textbf{检索记录}：2026-12-25 按 v2.3 §7.4 执行，检索词包括``GPT from
-  first principles training implementation 2026''``language model from
-  scratch seed variance training recipe''``MiniGPT rebuild''``151M
-  Turkish language model''；检索记录见
-  \texttt{frontier/\allowbreak{}search\_\allowbreak{}log.\allowbreak{}md}，台账
+  \textbf{检索记录}：2026-12-25 执行文献检索，检索词包括``GPT from first
+  principles training implementation 2026''``language model from scratch
+  seed variance training recipe''``MiniGPT rebuild''``151M Turkish
+  language model''；检索记录见 \texttt{frontier/\allowbreak{}search\_\allowbreak{}log.\allowbreak{}md}，台账
   \texttt{frontier/\allowbreak{}anchors.\allowbreak{}yaml}，覆盖状态
   \texttt{frontier/\allowbreak{}coverage.\allowbreak{}yaml}（1.6 required/\allowbreak{}FAST）。
 \end{itemize}
@@ -11592,7 +11591,7 @@ prompt；EOS 早停使多数策略在 2--3 个 token 就结束，distinct/\allow
   \textbf{状态与争议}：自回归分解、温度/\allowbreak{}top-k/\allowbreak{}top-p/重复惩罚的算法定义、束搜索的排序键是共识；争议在于（1）序列概率能否作为正确性代理、在何种条件下成立；（2）解码应追求单序列最优、多样本覆盖还是任务成功率；（3）采样、重排、对齐与推理期搜索的边界在哪里。本章用
   Lab 的有限样本展示现象，不把任何策略写成普遍胜者。
 \item
-  \textbf{检索记录}：2026-12-25 按 v2.3 §7.4 执行，检索词包括``decoding
+  \textbf{检索记录}：2026-12-25 执行文献检索，检索词包括``decoding
   methods survey LLM 2026''``sequence probability correctness decoding
   beam search''``top-k top-p repetition penalty analysis''；检索记录见
   \texttt{frontier/\allowbreak{}search\_\allowbreak{}log.\allowbreak{}md}，台账
@@ -12284,7 +12283,7 @@ Crawl 或任何真实语料的分布；此 Lab
   的许可结论只针对其登记集合，均不写成普遍定律；正文也不把``15T
   token''``3T token''等单点规模当质量排名。
 \item
-  \textbf{检索记录}：2026-12-25 按 v2.3 §7.4 执行，检索词包括``LLM
+  \textbf{检索记录}：2026-12-25 执行文献检索，检索词包括``LLM
   pretraining data curation 2026''``generative data curation
   pretraining''``permissiv\allowbreak{}ely licensed Dutch LLM
   corpus''；候选、核验与排除记录见
@@ -12573,7 +12572,7 @@ JSON 中记录每组保留/删除清单。
 若没有标注集，至少要对每类被删文档抽样人工复核，报告抽样一致率与误删示例；生产环境应按领域设不同阈值，或把规则分数作为质量分类器的特征，而不是一套阈值走天下。
 
 \textbf{PII 检测与占位}：\texttt{find\_\allowbreak{}pii(\allowbreak{}text)\allowbreak{}}
-统计三类模式：邮箱、　中国大陆手机号、18
+统计三类模式：邮箱、中国大陆手机号、18
 位身份证号；\texttt{mask\_\allowbreak{}pii(\allowbreak{}text)\allowbreak{}} 把匹配片段替换为
 \texttt{\textless{}EMAIL\textgreater{}}、\texttt{\textless{}PHONE\textgreater{}}、\texttt{\textless{}ID\textgreater{}}。Lab
 在 30 篇文档中各注入 30 次邮箱、手机号、身份证号（共 90 次命中、涉及 30
@@ -12846,8 +12845,8 @@ profile token 数；看清洗/去重漏斗每步损失。}
   \textbf{详解}：\texttt{\textless{}EMAIL\textgreater{}}、\texttt{\textless{}PHONE\textgreater{}}、\texttt{\textless{}ID\textgreater{}}
   在画像分词下被拆成符号（\texttt{\textless{}}、\texttt{\textgreater{}}）与词（\texttt{EMAIL}
   等）多个 token，而原邮箱/手机号/身份证号在画像口径下可能只算 1
-  个词块或数字串，替换后 token 数增加；90 篇？实际 30 篇文档、共 90
-  次命中，平均每次命中增加约 0.67 个画像 token，净增 60。换 BPE
+  个词块或数字串，替换后 token 数增加；本章实验中实际使用 30 篇文档、共
+  90 次命中，平均每次命中增加约 0.67 个画像 token，净增 60。换 BPE
   分词器时，占位符可能被切成 2--5 个
   subword，增量取决于是否把占位符加入词表与训练语料；若把占位符作为特殊
   token
@@ -12912,9 +12911,8 @@ profile token 数；看清洗/去重漏斗每步损失。}
   \item
     Lee, Ippolito, Nystrom, Zhang, Eck, Callison-Burch, Carlini (2022),
     \emph{Deduplicating Training Data Makes Language Models
-    Better}（系统研究去重对语言模型记忆化、训练效率与生成的影响；注意规划稿曾把该文误记为``Shin
-    等 2020''，本版已按原文更正为 Lee 等 2022，详见
-    \texttt{docs/\allowbreak{}V2.\allowbreak{}3.\allowbreak{}1\_\allowbreak{}ERRATA.\allowbreak{}md}）。
+    Better}（系统研究去重对语言模型记忆化、训练效率与生成的影响；该文按原文作者与年份核验为
+    Lee 等 2022，更正记录见 \texttt{docs/\allowbreak{}V2.\allowbreak{}3.\allowbreak{}1\_\allowbreak{}ERRATA.\allowbreak{}md}）。
   \item
     Kandpal, Wallace, Raffel (2022), \emph{Deduplicating Training Data
     Mitigates Privacy Risks in Language
@@ -12969,11 +12967,10 @@ profile token 数；看清洗/去重漏斗每步损失。}
   是特定模型/语料下的预印本数字，只作边界证据，不写成所有基准的普遍比例；\texttt{wang2026su\allowbreak{}bdoc}
   的``整体最佳''限定于摘要所列评测设置。
 \item
-  \textbf{检索记录}：2026-12-25 按 v2.3 §7.4
-  执行，检索词包括``deduplication LLM pretraining 2026''``soft
-  contamination benchmark semantic duplicates''``subdocumen\allowbreak{}t
-  deduplication frequency length aware''；候选与排除理由见
-  \texttt{frontier/\allowbreak{}search\_\allowbreak{}log.\allowbreak{}md}，锚点台账
+  \textbf{检索记录}：2026-12-25 执行文献检索，检索词包括``deduplication
+  LLM pretraining 2026''``soft contamination benchmark semantic
+  duplicates''``subdocumen\allowbreak{}t deduplication frequency length
+  aware''；候选与排除理由见 \texttt{frontier/\allowbreak{}search\_\allowbreak{}log.\allowbreak{}md}，锚点台账
   \texttt{frontier/\allowbreak{}anchors.\allowbreak{}yaml}，覆盖状态
   \texttt{frontier/\allowbreak{}coverage.\allowbreak{}yaml}（2.2 required/\allowbreak{}STABLE）。
 \end{itemize}
@@ -13406,7 +13403,7 @@ warmup + cosine；每个配比共用相同初始化 seed
 \texttt{eval\_\allowbreak{}tokens(\allowbreak{}model,\allowbreak{}\ tokens,\ seq\_\allowbreak{}len=\allowbreak{}48)\allowbreak{}\ -\textgreater{}\ float}（不重叠窗口平均
 token 交叉熵），训练复用卷 1
 \texttt{Trainer.\allowbreak{}train\_\allowbreak{}epoch(\allowbreak{}max\_\allowbreak{}steps=\allowbreak{}STEPS)\allowbreak{}}，不是另写
-\texttt{train\_\allowbreak{}few\_\allowbreak{}steps}（与规划稿 API 名的差异记入
+\texttt{train\_\allowbreak{}few\_\allowbreak{}steps}（API 名差异见
 \texttt{docs/\allowbreak{}V2.\allowbreak{}3.\allowbreak{}1\_\allowbreak{}ERRATA.\allowbreak{}md}）。
 
 \textbf{步骤}：
@@ -13746,8 +13743,8 @@ token 占比提升 0.\allowbreak{}2949/\allowbreak{}0.\allowbreak{}2802/\allowbr
   2026 预印本，前者标 \texttt{debate}，后者标
   \texttt{extension}；正文只把它们作为边界与框架，不写成普遍定律。
 \item
-  \textbf{检索记录}：2026-12-25 按 v2.3 §7.4 执行，检索词包括``data
-  mixture pretraining 2026''``data schedule learning rate schedule
+  \textbf{检索记录}：2026-12-25 执行文献检索，检索词包括``data mixture
+  pretraining 2026''``data schedule learning rate schedule
   mid-training''``data strategies training lifecycle
   survey''；候选与排除见 \texttt{frontier/\allowbreak{}search\_\allowbreak{}log.\allowbreak{}md}，锚点台账
   \texttt{frontier/\allowbreak{}anchors.\allowbreak{}yaml}，覆盖状态
@@ -14451,8 +14448,8 @@ query 位置或被 masking
   \(C\)，且输入中只保留
   \(C_{[:|C|-1]}\)。把``后缀作为条件可见''误写成``后缀提前可见所以是泄漏''，是把条件和目标搞混了；反之，把完整的
   \(C\) 留在输入里或让标签跨过 \texttt{\textless{}MID\textgreater{}}
-  前的上下文，才是真的泄漏。（规划稿此处的表述已按 Bavarian 等 2022
-  的标准定义更正，见 \texttt{docs/\allowbreak{}V2.\allowbreak{}3.\allowbreak{}1\_\allowbreak{}ERRATA.\allowbreak{}md} E15。）
+  前的上下文，才是真的泄漏。（此处表述按 Bavarian 等 2022
+  的标准定义，更正记录见 \texttt{docs/\allowbreak{}V2.\allowbreak{}3.\allowbreak{}1\_\allowbreak{}ERRATA.\allowbreak{}md} E15。）
 \item
   \textbf{packing 只加分隔符/普通因果 mask，不加跨文档阻断。}
   \texttt{\textless{}EOS\textgreater{}} 只是词表里的一个
@@ -14645,8 +14642,8 @@ query 位置或被 masking
   \item
     Bavarian et al.\allowbreak{}~(2022)\allowbreak{}, \emph{Efficient Training of Language Models
     to Fill in the Middle}（FIM 原始文献，提出 PSM/SPM
-    重排与训练率消融；按 arXiv:\allowbreak{}2207.\allowbreak{}14255 核验，规划稿旧引``Boulton 等
-    2023''已更正为本文，见 ERRATA E15）。
+    重排与训练率消融；按 arXiv:\allowbreak{}2207.\allowbreak{}14255 核验；更正记录见
+    \texttt{docs/\allowbreak{}V2.\allowbreak{}3.\allowbreak{}1\_\allowbreak{}ERRATA.\allowbreak{}md} E15）。
   \item
     Brown et al.\allowbreak{}~(2020)\allowbreak{}, \emph{Language Models are Few-Shot
     Learners}（GPT-3：CLM
@@ -14698,16 +14695,17 @@ query 位置或被 masking
   为单作者且未独立复现，正文不写成通用定律；本章 Lab
   也只演示机制，不做目标排名。
 \item
-  \textbf{检索记录}：2026-12-25 按 v2.3 §7.4
-  执行，检索词包括``fill-in-the-middle pretraining memorization
+  \textbf{检索记录}：2026-12-25
+  执行文献检索，检索词包括``fill-in-the-middle pretraining memorization
   2026''``multi-token prediction gradient 2026''``FIM memorization
   dynamics''；候选、核验与排除记录见
   \texttt{frontier/\allowbreak{}search\_\allowbreak{}log.\allowbreak{}md}，锚点台账
   \texttt{frontier/\allowbreak{}anchors.\allowbreak{}yaml}，覆盖状态
   \texttt{frontier/\allowbreak{}coverage.\allowbreak{}yaml}（2.4 required/\allowbreak{}STABLE）。FIM 经典文献按
   arXiv API
-  复核：\texttt{Bavarian\ et\ al.\ 2022}（arXiv:\allowbreak{}2207.\allowbreak{}14255）为题名与作者匹配的原始工作；规划稿所写``Boulton
-  等 2023''在 arXiv 无对应记录，已记入 ERRATA。
+  复核：\texttt{Bavarian\ et\ al.\ 2022}（arXiv:\allowbreak{}2207.\allowbreak{}14255）为题名与作者匹配的原始工作；旧引``Boulton
+  等 2023''在 arXiv 无对应记录，更正记录见
+  \texttt{docs/\allowbreak{}V2.\allowbreak{}3.\allowbreak{}1\_\allowbreak{}ERRATA.\allowbreak{}md}。
 \end{itemize}
 
 \section{章末验收}\label{ux7ae0ux672bux9a8cux6536-16}
@@ -14876,9 +14874,10 @@ t_{\mathrm{decay}}=\max\!\left(w,\;T-\max(1,\mathrm{round}(0.1T))\right),
 的好处是把大部分步数留在高学习率平台，末尾短衰减既可以收尾，也方便在平台末提前保存
 checkpoint 做退火/继续训练（2.3 的退火数据与 WSD
 配合也是同一思路）；MiniCPM（Hu 等，2024）系统使用并报告了 WSD
-式训练策略，是这一路线的代表性文献，规划稿旧引``Hai 等 2024''已在 ERRATA
-E16 更正为 Hu 等（2024，arXiv:\allowbreak{}2404.\allowbreak{}06395）。\textbf{constant} 调度在
-warmup 后恒为 \(\eta_{\max}\)，只用于对照，不在真实训练中直接使用。
+式训练策略，是这一路线的代表性文献，旧引``Hai 等 2024''已更正为 Hu
+等（2024，arXiv:\allowbreak{}2404.\allowbreak{}06395），见 \texttt{docs/\allowbreak{}V2.\allowbreak{}3.\allowbreak{}1\_\allowbreak{}ERRATA.\allowbreak{}md}
+E16。\textbf{constant} 调度在 warmup 后恒为
+\(\eta_{\max}\)，只用于对照，不在真实训练中直接使用。
 
 \textbf{结论}：warmup 看起点和峰值步，cosine 看归一化分母与末端，WSD
 看平台长度与衰减段比例。Naganuma 等（2026）的预印本用调度族搜索发现
@@ -15749,8 +15748,8 @@ no clip (1e6) & 18.362 & 18.362 & 0 & 20 & 20, 35 & 4.4860 → 4.4810 →
     Hu et al.\allowbreak{}~(2024)\allowbreak{}, \emph{MiniCPM: Unveiling the Potential of Small
     Language Models with Scalable Training Strategies}（系统使用
     warmup-stable-decay / WSD
-    学习率策略并报告退火与训练策略；arXiv:\allowbreak{}2404.\allowbreak{}06395。规划稿旧引``Hai 等
-    2024''按核验更正为本文，见 ERRATA E16）。
+    学习率策略并报告退火与训练策略；arXiv:\allowbreak{}2404.\allowbreak{}06395。旧引``Hai 等
+    2024''按核验更正为本文，见 \texttt{docs/\allowbreak{}V2.\allowbreak{}3.\allowbreak{}1\_\allowbreak{}ERRATA.\allowbreak{}md} E16）。
   \item
     选读：Loshchilov \& Hutter (2019), \emph{Decoupled Weight Decay
     Regularization}（AdamW 解耦权重衰减）；Kingma \& Ba (2015),
@@ -15798,16 +15797,15 @@ no clip (1e6) & 18.362 & 18.362 & 0 & 20 & 20, 35 & 4.4860 → 4.4810 →
   AAAI 论文扩展版但本 Lab 不验证其理论；本章 Lab
   只给方向性机制，不宣称真实预训练配方。
 \item
-  \textbf{检索记录}：2026-12-25 按 v2.3 §7.4
-  执行，检索词包括``near-optimal learning rate schedules 2026''``loss
-  spikes weight decay normalization 2026''``training stability LLM
-  optimizer 2026''；候选、核验与排除见
+  \textbf{检索记录}：2026-12-25 执行文献检索，检索词包括``near-optimal
+  learning rate schedules 2026''``loss spikes weight decay normalization
+  2026''``training stability LLM optimizer 2026''；候选、核验与排除见
   \texttt{frontier/\allowbreak{}search\_\allowbreak{}log.\allowbreak{}md}，锚点台账
   \texttt{frontier/\allowbreak{}anchors.\allowbreak{}yaml}，覆盖状态
-  \texttt{frontier/\allowbreak{}coverage.\allowbreak{}yaml}（2.5
-  required/\allowbreak{}STABLE）。规划稿所写``Hai 等（2024）· WSD
-  调度''未检索到对应论文，按主题核验更正为 Hu et al.\allowbreak{}~(2024)
-  \emph{MiniCPM}（arXiv:\allowbreak{}2404.\allowbreak{}06395），记入 ERRATA E16。
+  \texttt{frontier/\allowbreak{}coverage.\allowbreak{}yaml}（2.5 required/\allowbreak{}STABLE）。旧引``Hai
+  等（2024）· WSD 调度''未检索到对应论文，按主题核验更正为 Hu et
+  al.\allowbreak{}~(2024) \emph{MiniCPM}（arXiv:\allowbreak{}2404.\allowbreak{}06395），见
+  \texttt{docs/\allowbreak{}V2.\allowbreak{}3.\allowbreak{}1\_\allowbreak{}ERRATA.\allowbreak{}md} E16。
 \end{itemize}
 
 \section{章末验收}\label{ux7ae0ux672bux9a8cux6536-17}
@@ -16897,9 +16895,9 @@ send/recv；\texttt{optimizer/\allowbreak{}distrib\_\allowbreak{}optimizer.\allo
   2026 预印本，本章 Lab 只验证 CPU Gloo DDP
   数值一致与教学计算器公式，不验证 GPU 吞吐/预印本倍率。
 \item
-  \textbf{检索记录}：2026-12-25 按 v2.3 §7.4 执行，检索词包括``FSDP
-  flexible sharding block quantization 2026''``generalized tensor
-  parallelism trillion parameter 2026''``distributed training LLM
+  \textbf{检索记录}：2026-12-25 执行文献检索，检索词包括``FSDP flexible
+  sharding block quantization 2026''``generalized tensor parallelism
+  trillion parameter 2026''``distributed training LLM
   2026''；候选、核验与排除见 \texttt{frontier/\allowbreak{}search\_\allowbreak{}log.\allowbreak{}md}，锚点台账
   \texttt{frontier/\allowbreak{}anchors.\allowbreak{}yaml}，覆盖状态
   \texttt{frontier/\allowbreak{}coverage.\allowbreak{}yaml}（2.6 required/\allowbreak{}STABLE）。读码路径以本机
@@ -19403,10 +19401,10 @@ Lab 的合成隐状态与 4
   1/128）在真实部署中的通信与显存成本。两篇 2026
   锚点均标``争议''，其大规模数字不写成普遍承诺。
 \item
-  \textbf{检索记录}：2026-12-25 按 v2.3 §7.4 执行，检索词包括``mixture
-  of experts routing capacity load balancing 2026''``MoE expert
-  parallelism dropless routing''``silent expert death sparse
-  MoE''；候选与核验记录见 \texttt{frontier/\allowbreak{}search\_\allowbreak{}log.\allowbreak{}md}，台账
+  \textbf{检索记录}：2026-12-25 执行文献检索，检索词包括``mixture of
+  experts routing capacity load balancing 2026''``MoE expert parallelism
+  dropless routing''``silent expert death sparse MoE''；候选与核验记录见
+  \texttt{frontier/\allowbreak{}search\_\allowbreak{}log.\allowbreak{}md}，台账
   \texttt{frontier/\allowbreak{}anchors.\allowbreak{}yaml}，覆盖状态
   \texttt{frontier/\allowbreak{}coverage.\allowbreak{}yaml}（3.1 required/\allowbreak{}FAST）。
 \end{itemize}
@@ -27002,8 +27000,8 @@ token：\(\hat A_t=A_i\)。若使用旧策略 \(\pi_{\text{old}}\)
   条锚点配额；2026 年的争论集中在三处：clip ratio
   目标是否最优、验证器噪声下的相变、长度偏置与熵坍缩的药方。
 \item
-  \textbf{检索记录}：2026-12-25 按 v2.3 §7.4
-  执行，查询式、背景核验与排除记录见
+  \textbf{检索记录}：2026-12-25
+  执行文献检索，查询式、背景核验与排除记录见
   \texttt{frontier/\allowbreak{}search\_\allowbreak{}log.\allowbreak{}md}；台账
   \texttt{frontier/\allowbreak{}anchors.\allowbreak{}yaml}，覆盖状态
   \texttt{frontier/\allowbreak{}coverage.\allowbreak{}yaml}（4.4
@@ -30682,7 +30680,7 @@ n\_in，纵轴为 TTFT/TPOT 估算（ms）；看 prefill 与 decode
   显存占用）、prefill 与 decode
   是否必须同模型、分布式缓存的收益边界。三个锚点均按``争议''登记，正文不把厂商数字当结论。
 \item
-  \textbf{检索记录}：2026-12-25 按 v2.3 §7.4 执行，查询式与排除记录见
+  \textbf{检索记录}：2026-12-25 执行文献检索，查询式与排除记录见
   \texttt{frontier/\allowbreak{}search\_\allowbreak{}log.\allowbreak{}md}；台账
   \texttt{frontier/\allowbreak{}anchors.\allowbreak{}yaml}，覆盖状态
   \texttt{frontier/\allowbreak{}coverage.\allowbreak{}yaml}（5.1 required/\allowbreak{}STABLE，C 类）。
@@ -39810,8 +39808,8 @@ ViT/CLIP
   patch，\(N=4\times4=16\)；每个 patch 展平维度
   \(P^2C=8\times8\times C\)，若 C=3（RGB）则 192 维，若 C=1 则 64
   维；线性投影到 d 后每个 patch 变 d 维 token，序列长度
-  16。\textbf{要点}：N 与 \(P^2\) 无关？不，N 与 \(P^2\)
-  成反比（\(N=HW/P^2\)），patch 展平维度与 \(P^2\) 成正比。
+  16。\textbf{要点}：N 与 \(P^2\) 成反比（\(N=HW/P^2\)），patch
+  展平维度与 \(P^2\) 成正比。
 \item
   ★（约 3 分钟）说明 CNN 卷积局部性与 ViT
   全局注意力在小样本上的归纳偏置差异。\textbf{详解}：CNN
@@ -46127,8 +46125,9 @@ p\_\allowbreak{}o=\allowbreak{}72/\allowbreak{}80=\allowbreak{}0.\allowbreak{}9�
 B 放后仍判 B；交换后仍按内容），所以这 30 对内容一致、不计翻转；差
 .25/.5 的 30 对与同分 20 对共 50 对，首位置候选直接胜：原顺序总是 A
 胜（30 个 A 优全部+20 个 tie → 原顺序判 A 的有 50 个；15 个 B 优大差判
-B），交换后总是新的首位置（原 B）胜。于是原顺序判首位置胜 50 次？加上 15
-个 A 优大差也是 A 首位置胜，共 65；交换后首位置胜 65；合计首位置胜率
+B），交换后总是新的首位置（原 B）胜。于是原顺序中首位置胜 65 次（50
+次来自偏置直接判首位置，15 次来自 A 优大差按内容判 A），交换后首位置也胜
+65 次，合计首位置胜率
 130/\allowbreak{}160=\allowbreak{}0.\allowbreak{}8125。翻转（内容偏好随顺序改变）=\allowbreak{}50/\allowbreak{}80=\allowbreak{}0.\allowbreak{}625。带偏 judge 按
 truth 判对：30 个大差全对 + 30 个小/中差里 A 优的 15 对（原顺序 A
 首位置胜，恰是 truth A）+ 20 个 tie 无法算对（输出 A/B 而非 tie，truth
@@ -48638,8 +48637,8 @@ LLM、无重训练基线、无遗忘证书；不能把 Lab 的数字当现实隐
 工作坊：把记忆化率、成员推断与遗忘的账算清}\label{ux5de5ux4f5cux574aux628aux8bb0ux5fc6ux5316ux7387ux6210ux5458ux63a8ux65adux4e0eux9057ux5fd8ux7684ux8d26ux7b97ux6e05}
 
 \textbf{（1）复现率的分母与对照}。Lab 有 8 条特殊句（各重复 12 次）与 8
-条对照句（同模板、未见、各重复 4 次？按正文配置特殊重复 12、普通
-4），评测时逐条给模板前缀，要求生成固定长度的目标词。special\_\allowbreak{}rate=\allowbreak{}1.\allowbreak{}0
+条对照句（同模板、未见；按正文配置，特殊句重复 12 次、普通句重复 4
+次），评测时逐条给模板前缀，要求生成固定长度的目标词。special\_\allowbreak{}rate=\allowbreak{}1.\allowbreak{}0
 表示 8/8 条特殊句的 target 逐字复现；control\_\allowbreak{}rate=\allowbreak{}0.\allowbreak{}0 表示 8 条对照句 0
 条复现（多数生成``北风桥」''等高频答案）。\textbf{为什么必须有对照}：没有对照时，模型答对所有模板句可能只是学会了模板格式/常见地名，而非记住特殊句；对照让``记忆来自重复训练，而非任务可推断''的因果归因成立。\textbf{为什么
 8 条不够}：8 条的全对 Wilson 95\% 区间约 {[}0.676,1.0{]}（k=8,n=8），0/8
@@ -51741,10 +51740,8 @@ stdout''）；供应链风险（建议安装恶意包/版本）；许可证与�
 个候选，\texttt{pass\_\allowbreak{}at\_\allowbreak{}k\_\allowbreak{}formula=\allowbreak{}1\ -\ C(\allowbreak{}n-c,\allowbreak{}k)\allowbreak{}/\allowbreak{}C(\allowbreak{}n,\allowbreak{}k)\allowbreak{}}。\textbf{总体}：pass@1=\allowbreak{}0.\allowbreak{}545、pass@10=\allowbreak{}0.\allowbreak{}95、failure\_\allowbreak{}rate=\allowbreak{}0.\allowbreak{}455；总数
 200；失败分解
 \texttt{passed=\allowbreak{}109,\allowbreak{}\ failed=\allowbreak{}30,\allowbreak{}\ timeout=\allowbreak{}25,\allowbreak{}\ crash=20,\ network\_\allowbreak{}blocked=\allowbreak{}16,\allowbreak{}\ forbidden=\allowbreak{}0}（109+\allowbreak{}30+\allowbreak{}25+\allowbreak{}20+\allowbreak{}16=\allowbreak{}200）。\textbf{逐题
-c 值}：p01--p10 为 10,\allowbreak{}9,\allowbreak{}8,\allowbreak{}7,\allowbreak{}6,\allowbreak{}5,\allowbreak{}4,\allowbreak{}3,\allowbreak{}2,\allowbreak{}1；p11--p20 为
-10,\allowbreak{}9,\allowbreak{}8,\allowbreak{}7,\allowbreak{}6,\allowbreak{}5,\allowbreak{}4,\allowbreak{}3,\allowbreak{}2,\allowbreak{}0；21 题？不，20 题：前 10 个 10→1，后 10 个
-10→0，因此 c 总和=\allowbreak{}55+\allowbreak{}55=\allowbreak{}110？实际 passed 109，因为 p10 c=1、p20 c=0，前
-10 和 55，后 10 和 54（10+\allowbreak{}9+\allowbreak{}8+\allowbreak{}7+\allowbreak{}6+\allowbreak{}5+\allowbreak{}4+\allowbreak{}3+\allowbreak{}2+\allowbreak{}0=\allowbreak{}54），总计 109，故
+c 值}：共 20 题；p01--p10 为 10,\allowbreak{}9,\allowbreak{}8,\allowbreak{}7,\allowbreak{}6,\allowbreak{}5,\allowbreak{}4,\allowbreak{}3,\allowbreak{}2,\allowbreak{}1（合计 55），p11--p20
+为 10,\allowbreak{}9,\allowbreak{}8,\allowbreak{}7,\allowbreak{}6,\allowbreak{}5,\allowbreak{}4,\allowbreak{}3,\allowbreak{}2,\allowbreak{}0（合计 54），总计 109，故
 pass@1=\allowbreak{}109/\allowbreak{}200=\allowbreak{}0.\allowbreak{}545；有 1 题（p20）c=0 所以
 pass@10=\allowbreak{}19/\allowbreak{}20=\allowbreak{}0.\allowbreak{}95。\textbf{pass@k 检查}：n10 c1 k1=0.1、k10=1.0；n10 c3
 k1=0.3、k2=0.5333、k5=0.9167；n10 c5 k2=0.7778；n10 c0 k10=0；朴素错误
@@ -58999,11 +58996,12 @@ TTFT / TPOT & 首 token 延迟 / 每输出 token 延迟 & 推理服务 SLA & 5.1
   实验间比较用配对区间或效应量 CI，不只报 p 值。
 \end{itemize}
 
-\section{\texorpdfstring{A.4 轨迹日志 JSONL Schema（统一
-\texttt{Trajectory\allowbreak{}Event}）}{A.4 轨迹日志 JSONL Schema（统一 TrajectoryEvent）}}\label{a.4-ux8f68ux8ff9ux65e5ux5fd7-jsonl-schemaux7edfux4e00-trajectoryevent}
+\section{A.4 轨迹日志 JSONL
+Schema（统一轨迹事件）}\label{a.4-ux8f68ux8ff9ux65e5ux5fd7-jsonl-schemaux7edfux4e00ux8f68ux8ff9ux4e8bux4ef6}
 
 一行一个事件，UTF-8，末尾换行；字段名不可变。实现参照
-\texttt{llmbook/\allowbreak{}agent/\allowbreak{}trajectory\allowbreak{}.\allowbreak{}py}，采集与评测见 6.5、6.6、8.3、9.1。
+\texttt{llmbook/\allowbreak{}apps/\allowbreak{}agent.\allowbreak{}py} 中的
+\texttt{Trajectory\allowbreak{}Logger}，采集与评测见 6.5、6.6、8.3、9.1。
 
 \begin{longtable}[]{@{}llll@{}}
 \toprule\noalign{}
@@ -61274,7 +61272,9 @@ EOS，总概率约 0.423，高于 0.275。 \\
 0），top\_p=0.9 必须返回该 token；③ \(p\le0\) 或 \(p>1\)、\(k<1\) 应抛
 ValueError；④ 累计和可能得到 0.\allowbreak{}99999994 而阈值是 1.0 或
 0.8，实现应先把概率归一化并用 cumsum + 1e-12 \textgreater= p
-或等价容差，测\ldots{} \\
+或等价容差，测试要断言最小前缀长度语义（例如
+\((0.5,\allowbreak{}0.3,\allowbreak{}0.2)\) 在 \(p=0.8\)
+时应保留前两项，不能因浮点误差把第三项也带上）。 \\
 5 & ★★ & （约 6 分钟）写出本章重复惩罚公式在 \(z=(3,1,-1)\)、历史含
 token 0 与 token 2、\(\gamma=2\)
 时的结果，并说明它和频率惩罚、存在惩罚有什么不同。 &
@@ -61371,7 +61371,8 @@ token、B 300 篇/120 token、C 100 篇/200 token。分别计算文档占比与 
 长度分位数（``长什么样''，数据科学，每季度）；⑧
 预处理/过滤版本（``怎么清洗的''，数据工程，每次变更）；⑨
 去重/污染检查状态（``干不干净''，评测+数据，每批次）；⑩
-已知偏置与不可外推边界（``不能说什么\ldots{} \\
+已知偏置与不可外推边界（``不能说什么''，数据科学，每季度）；⑪
+联系人/复核周期/回退方案（``出问题找谁''，数据治理，每季度）。 \\
 4 & ★★ & （约 6 分钟）若目标 token 占比为故事 0.30、代码 0.40、对话
 0.20、百科 0.10，平均长度为故事 57、代码 59、对话 73、百科
 68，求应使用的文档采样权重 \(p_i^*\)，并验证用这组权重按文档采样时期望
@@ -61427,7 +61428,8 @@ id、采集日期、robots/条款、许可类型；②
 命中与占位记录；⑤ 画像复核：产物是 profile.\allowbreak{}json
 与数据卡，校验字段为文档/token
 两种占比、长度分位数、语言占比、去重前后统计；⑥
-回退开关：产物是版本指针与回退阈值（如许可告警、PI\ldots{} \\
+回退开关：产物是版本指针与回退阈值（如许可告警、PII
+残留超标、异常分布），校验字段为当前快照、上一稳定快照、负责人、审计日志。 \\
 \end{longtable}
 
 \subsection{2.2
@@ -61493,7 +61495,7 @@ Jaccard，并解释为什么对长文本追加两个词与对短文本追加两�
 分词器会怎样？这说明脱敏的什么成本？ & 、、
 在画像分词下被拆成符号（\textless、\textgreater）与词（EMAIL 等）多个
 token，而原邮箱/手机号/身份证号在画像口径下可能只算 1
-个词块或数字串，替换后 token 数增加；90 篇？实际 30 篇文档、共 90
+个词块或数字串，替换后 token 数增加；本章实验中实际使用 30 篇文档、共 90
 次命中，平均每次命中增加约 0.67 个画像 token，净增 60。 \\
 7 & ★★ & （约 6 分钟）写出 PII
 与污染检测各自的输入、输出与边界；若让你设计一个三层的污染检测流程（完全重复、近重复、语义改写），每层应产什么证据？
@@ -61854,7 +61856,7 @@ MB，视实现）。 \\
 条分片的样本被赋权 1/8（应为 1/12），8 条分片样本被赋权 1/16（应为
 1/12）；应让各 rank 等样本数，或按样本/token 数加权本地损失（如每 rank
 损失乘 \(\vert \mathcal B_r\vert /\allowbreak{}\vert \mathcal B\vert\)
-并统一归一）或自定义\ldots{} \\
+并统一归一）或自定义梯度加权。 \\
 3 & ★★ & （约 6 分钟）推导 ring all-reduce 单卡通信量
 \(2S(N-1)/N\)，并比较 DDP、ZeRO-1、ZeRO-2、ZeRO-3 在
 \(N=8,\allowbreak{}S=275{,}682{,}816\) B 时的每 rank 通信量；解释为什么
@@ -61864,7 +61866,7 @@ B；ZeRO-1/2 各 reduce-scatter \(Sf=241{,}222{,}464\) + all-gather
 \(241{,}222{,}464\) =\allowbreak{}482,\allowbreak{}444,\allowbreak{}928 B；ZeRO-3=\(3Sf=723{,}667{,}392\) B，比
 DDP 多 241,\allowbreak{}222,\allowbreak{}464 B = 50\%；原因：ZeRO-1/2 仍只需一次``梯度归约 +
 参数/梯度重建''的两段各 1×，ZeRO-3 每层前向、反向都要 all-gather
-参数\ldots{} \\
+参数，再加一次梯度 reduce-scatter，共 3 段。 \\
 4 & ★★ & （约 6 分钟）对比 TP 与 PP
 的切分对象、通信原语、通信量与瓶颈：对本章配置
 \(N_t=4,\allowbreak{}N_p=2,\allowbreak{}B=1,\allowbreak{}T=1024,\allowbreak{}d=768,\allowbreak{}b_a=2,\allowbreak{}\text{grad\_accum}=2\)，写出
@@ -61876,7 +61878,7 @@ TP 每层/\allowbreak{}micro-batch 的通信量公式并代入计算，说明为
 B；\(8\times12\times1{,}572{,}864\times0.75\times2=226{,}492{,}416\)
 B≈226.5 MB；PP 只需 2 次边界传输约 3.1 MB；TP
 每层都通信且对延迟敏感，故放节点内高带宽 NVLink；PP
-通信小但气泡\ldots{} \\
+通信小但气泡/负载均衡与微批数相关。 \\
 5 & ★★★ & （约 12 分钟）给定一个 70B 参数稠密模型、每参数 16 B
 静态状态、单卡 80 GB 显存、节点内 8 卡高带宽 NVLink、跨节点较低带宽
 IB，请组合 DP/\allowbreak{}TP/\allowbreak{}PP/\allowbreak{}ZeRO（或
@@ -61894,7 +61896,7 @@ tensor\_\allowbreak{}parallel/\allowbreak{}layers.\allowbreak{}py 的 ColumnPara
 all-reduce；pipeline\_\allowbreak{}parallel/\allowbreak{}schedules.\allowbreak{}py 的
 forward\_\allowbreak{}backward\_\allowbreak{}pipelining\_\allowbreak{}without\_\allowbreak{}interleaving 边界
 send/recv；optimizer/\allowbreak{}distrib\_\allowbreak{}optimizer.\allowbreak{}py 的 DistributedOptimizer
-优\ldots{} \\
+优化器分片。 \\
 \end{longtable}
 
 \subsection{2.7
@@ -61995,7 +61997,10 @@ loss、训练曲线、是否过拟合/重复数据；③用同样的 6ND 口径�
 差异并报告误差；④拟合时固定 \(L_\infty\)
 或做扫描，同时报告全点与过滤后的系数、bootstrap
 区间、残差图与留出最高算力档的样本外误差；⑤如果要在更大算力外推，先检查目标
-\(D/N\) 是否落在观测范围内\ldots{} \\
+\(D/N\) 是否落在观测范围内，超出范围就明确标``外推''，并做敏感性（不同
+\(L_\infty\)、过滤、函数形式）；⑥不要用一趟小实验宣布``20
+token/参数最优''，因为有效数据 \(\eta\)、多
+epoch、数据质量、模型架构与评测都会改变结论。 \\
 10 & ★★★ & （约 12 分钟）（批判性阅读）有一种说法：``Chinchilla
 证明每个参数应配 20 token；所以训练 100B 模型就应该用 2T
 token，超过就是浪费。''请指出这句话至少三处不严谨，并给出你会怎样重述。
@@ -62156,7 +62161,10 @@ batch 接受容量 \(8\times640=5{,}120\)。总 assignment 数
 出发，推导对路由 logits \(s_{i,k}\) 的梯度，并解释括号内两项的含义。 &
 \(L=\frac{E}{N}\sum_i\sum_e f_ep_{i,e}\)；\(\partial p_{i,e}/\allowbreak{}\partial s_{i,k}=p_{i,e}(\delta_{ek}-p_{i,k})\)；所以
 \( \frac{\partial L}{\partial s_{i,k}}=\frac{E}{N}\left(f_kp_{i,k}-p_{i,k}\sum_e f_ep_{i,e}\right) =\frac{E}{N}p_{i,k}\left(f_k-\sum_e f_ep_{i,e}\right). \)
-括号第一项 \(f_k\) 是专家 \(k\) 的硬负载比例，第\ldots{} \\
+括号第一项 \(f_k\) 是专家 \(k\) 的硬负载比例，第二项
+\(\sum_e f_ep_{i,e}\) 是按当前路由概率加权的平均负载；若 \(f_k\)
+高于加权平均，梯度为正，梯度下降把 \(s_{i,k}\) 往下推，降低专家 \(k\)
+的概率；低于平均则往上推。 \\
 6 & ★★ & （约 6 分钟）（熵与假均衡）本章 \(E=8,k=2\) 的压力扫描得到
 \texttt{entropy=\allowbreak{}0.\allowbreak{}667}、\texttt{router\_\allowbreak{}entropy\_\allowbreak{}normalized\allowbreak{}=\allowbreak{}0.\allowbreak{}956}、\texttt{experts\_\allowbreak{}used=\allowbreak{}4}、\texttt{capacity\_\allowbreak{}overflow=\allowbreak{}256}、\texttt{overflow\_\allowbreak{}tokens=\allowbreak{}128}。请解释每个数的含义，并说明为什么``router
 熵很高''不能说明路由健康。 & entropy=\allowbreak{}0.\allowbreak{}667 是 kept assignment
@@ -62166,7 +62174,8 @@ batch 接受容量 \(8\times640=5{,}120\)。总 assignment 数
 是全专家 softmax 概率的归一化熵，说明软概率在 8
 个专家上较分散；experts\_\allowbreak{}used=\allowbreak{}4 表示只有 4 个专家有 kept assignment，另
 4 个闲置；capacity\_\allowbreak{}overflow=\allowbreak{}256 是丢弃的 assignment
-数，overf\ldots{} \\
+数，overflow\_\allowbreak{}tokens=\allowbreak{}128 是所有 assignment 都丢的 token 数（128/\allowbreak{}256=\allowbreak{}0.\allowbreak{}5
+的 token 全丢）。 \\
 7 & ★★ & （约 6 分钟）（均衡代价）本章均衡损失对比：无辅助熵 0.9604、std
 0.0804、MSE \(6.19\times10^{-5}\)；加 0.05 辅助熵 0.9999、std
 0.0025、MSE
@@ -62472,7 +62481,7 @@ MSE 0.0159→0.00943，输出 62.59→36.41）。 \\
 forward 的 attention backend/\allowbreak{}kernel/\allowbreak{}SDPA 开关、设备/驱动/\allowbreak{}PyTorch/\allowbreak{}cuDNN
 版本、线程数/stream/并行配置、量化算法与超参（bits/\allowbreak{}group/\allowbreak{}sym/\allowbreak{}damp/\allowbreak{}act-order）、packed
 tensor 哈希、scale/\allowbreak{}zero 元数据格式、校准前向是否
-deterministic、评估集与解码参数（temperature/\allowbreak{}top\_\allowbreak{}p、上下文长度）、任务指标与硬件\ldots{} \\
+deterministic、评估集与解码参数（temperature/\allowbreak{}top\_\allowbreak{}p、上下文长度）、任务指标与硬件环境。 \\
 6 & ★★★ & （约 12 分钟；KV 量化与端到端验证）某团队想把 4-bit KV cache
 上线到 128K 上下文，采用 PRO-KV 式``RoPE 前减均值、RoPE
 后加回''。请设计包含字节账、数值误差、长上下文任务与风险控制的验证方案；并说明为什么不能直接用
@@ -63321,7 +63330,8 @@ steady（并发 16、20 分钟、TTFT p95≤800ms、TPOT
 p95≤80ms、错误率≤0.5\%）、burst（并发 64、5 分钟、TTFT p95≤1500ms、TPOT
 p95≤120ms、错误率≤1\%）、long\_\allowbreak{}context（并发 8、输入 4096、输出 64、无
 OOM、TTFT p95≤2500ms）；异常判定按指标超阈值或较基线显著退化（如 P95
-升高 20\%）；回滚条件按 Lab 的 rollback\_\allowbreak{}thresh\ldots{} \\
+升高 20\%）；回滚条件按 Lab 的 rollback\_\allowbreak{}thresholds
+并附执行人、时间与验证步骤；复盘字段包括时间线、影响面、根因、止血、长期修复与复现。 \\
 7 & ★ & （约 3 分钟）★ 设一服务有 1000 万输出 token/天，成功率
 0.96、重试率 0.05，硬件费 48 元/24 小时，若吞吐优化使名义产出增 50\%
 但成功率降到 0.92、重试升到 0.10，单位成本如何变化？ & 原有效 token 为
@@ -64017,7 +64027,9 @@ b=0，负例损失/梯度远大于正例，训练被负例主导、正例学得�
 \(B\times N\times d_v\)（N=patch 数，如 64；\(d_v=768\)）→
 投影（线性/MLP：\(B\times N\times d_{\mathrm{lm}}\)；Q-Former：\(B\times M\times d_{\mathrm{lm}}\)，M=8）→
 与文本 token（\(B\times L\times d_{\mathrm{lm}}\)，L=10）拼接 →
-\(B\times(N+L)\times d_{\mathrm{lm}}\) 或 \(B\times(\ldots\) \\
+\(B\times(N+L)\times d_{\mathrm{lm}}\) 或
+\(B\times(M+L)\times d_{\mathrm{lm}}\)（如 74 或 18）→ LLM Transformer
+层（自注意力+MLP）→ 输出 logits（词表大小）→ 下一 token 预测。 \\
 2 & ★ & （约 3 分钟）说明视觉编码器冻结时，投影层学到的主要是什么映射。
 &
 冻结编码器输出固定视觉特征（语义/纹理/空间），投影层只学``把视觉特征空间映射到
@@ -64187,7 +64199,7 @@ mode coverage/熵统计、调 ODE 步数（20/50/100）、检查条件 one-hot
 \(p_t\times p_h\times p_w\) 的 3D patch 切分，patch 数
 \(N_{\mathrm{st}}=(T_z/\allowbreak{}p_t)(H_z/\allowbreak{}p_h)(W_z/\allowbreak{}p_w)\)，每个
 patch 展平为 \(p_tp_hp_wC_z\) 维再线性嵌入到 d，token 形状
-\(B\times N_{\mathrm{st}}\times d\)；加 3D 位置编码（时间+高+\ldots{} \\
+\(B\times N_{\mathrm{st}}\times d\)；加 3D 位置编码（时间+高+宽）。 \\
 4 & ★★ & （约 6
 分钟）解释蒸馏为什么要在同一参考集上比较教师与学生，指标口径必须包含哪些信息。
 &
@@ -65058,7 +65070,9 @@ robots/合同/法律与授权范围，不抓取登录后或受技术保护数据
 各半，覆盖非正式/正式/长文与多语言）、行为会话序列、分层 700/300
 时间切分，标注口径与伦理审查；指标：干净与 synonym/\allowbreak{}reorder/\allowbreak{}noise
 的攻击后 AUROC/F1/召回/误伤/阈值、行为 CV
-AUROC、融合后的分层误伤与人工负担、对手成本估计；融合：分数校准+加权/分层规则，冲突转人工；合规：robots/授权/隐私最小化/价格一致性/无障碍/申诉/提示注入隔离；上线：影子→灰度→全量，PSI/KS/召回/误伤/申诉监控，月度红队与季度重训；边界\ldots{} \\
+AUROC、融合后的分层误伤与人工负担、对手成本估计；融合：分数校准+加权/分层规则，冲突转人工；合规：robots/授权/隐私最小化/价格一致性/无障碍/申诉/提示注入隔离；上线：影子→灰度→全量，PSI/KS/召回/误伤/申诉监控，月度红队与季度重训；边界：本
+Lab
+为合成文本/规则改写，不外推真实黑产；真实部署需真实多文体多语言数据、在线红队、法律合规与持续监控。 \\
 \end{longtable}
 
 \subsection{9.3
@@ -65130,7 +65144,7 @@ guard
 作为真正边界；白名单层允许题目所需的标准库/数学库，参考解需在规则下跑通（20/20）作为回归；分级处置：高危直接
 forbidden，可疑但可解释先标记人工/降级运行；测试规则覆盖字符串拼接/动态导入等绕过；避免用太宽泛的关键词（如所有
 open）误杀读输入文件的合法解，可按路径/写模式区分；最后用参考解、错误解、7
-个探针与红队样本做回归\ldots{} \\
+个探针与红队样本做回归，记录误杀率与漏拦率。 \\
 9 & ★★★ & （约 12
 分钟）设计一个``代码基准污染检查''流程（训练数据/评测题重叠），说明指标与边界。
 & 流程： \\
@@ -65143,7 +65157,11 @@ open）误杀读输入文件的合法解，可按路径/写模式区分；最后
 独立会话、RLIMIT\_AS 128MB/\allowbreak{}CPU/\allowbreak{}NOFILE、0.4s 墙钟
 killpg、静态扫描（socket/\allowbreak{}subprocess）+ socket guard、7
 探针；指标：pass@1=\allowbreak{}0.\allowbreak{}545、pass@10=\allowbreak{}0.\allowbreak{}95、failure\_\allowbreak{}rate=\allowbreak{}0.\allowbreak{}455、failure\_\allowbreak{}breakdown
-passed10\ldots{} \\
+passed109/\allowbreak{}failed30/\allowbreak{}timeout25/\allowbreak{}crash20/\allowbreak{}network\_\allowbreak{}blocked16/\allowbreak{}forbidden0；pass@k
+检查 c3 n10 k1/\allowbreak{}2/\allowbreak{}5/\allowbreak{}10=\allowbreak{}0.\allowbreak{}3/\allowbreak{}0.\allowbreak{}533/\allowbreak{}0.\allowbreak{}917/\allowbreak{}1.\allowbreak{}0、c5 n10
+k2=.7778、naive=.09；失败分析分类型、参考解/错误解各 20/20、断言
+4/4；边界：合成小题+规则模板、0.4s
+预算、静态名单可绕过、无真实仓库依赖与隐藏测试；上线前需真实基准、污染检查、隐藏测试、多语言/仓库级任务、容器化安全沙箱与人工审查。 \\
 \end{longtable}
 
 \subsection{9.4
@@ -65269,7 +65287,7 @@ al.~2024（arXiv:\allowbreak{}2408.\allowbreak{}03314）研究不同采样/搜�
 等推理基准准确率；DeepSeek-AI 2025（R1-Zero）报告 RL 推理提升 AIME/MATH
 通过率；设定差异：任务/模型规模/预算口径（采样数、搜索深度、验证器调用、token）不同；指标：准确率随预算变化；复现：多设定报告但后续结论随设定不同，缺统一口径的跨团队独立复现；最可能被推翻/削弱的结论：``增加
 test-time compute
-普遍有效且收益幅度一致''------因为边际递减、任务依赖、验证器不完美、成本激励（vel\ldots{} \\
+普遍有效且收益幅度一致''------因为边际递减、任务依赖、验证器不完美、成本激励（velasco2026ttcgame）都会让普适性失效；较稳的结论是``在某些可验证任务/预算区间内有效但边际递减''。 \\
 6 & ★★★ & （约 12
 分钟）设计季度复核流程：更新字段、降级标签条件、升级条件、留痕。 &
 流程：每季度按 review\_\allowbreak{}due
@@ -65355,7 +65373,12 @@ harness 混失败类型/缺 pass@k 口径/难复现；方法：20 题×10
 guard、pass@k 无偏估计
 \(1-\binom{n-c}{k}/\allowbreak{}\binom{n}{k}\)、失败五类、复现包
 C01--C08；实验：pass@1=\allowbreak{}.\allowbreak{}545/\allowbreak{}pass@10=\allowbreak{}.\allowbreak{}95、失败分解
-109/\allowbreak{}30/\allowbreak{}25/\allowbreak{}20/\allowbreak{}16/\allowbreak{}0、参考/错误 20/\ldots{} \\
+109/\allowbreak{}30/\allowbreak{}25/\allowbreak{}20/\allowbreak{}16/\allowbreak{}0、参考/错误 20/20、pass@k 检查 c3 n10 等、独立重跑
+20/20 逐题/状态匹配；消融：仅关 scan\_\allowbreak{}static，16 候选
+network\_\allowbreak{}blocked→passed、12 题、Δ=−.08、CI
+{[}−.115,−.045{]}、d=−1.04（说明安全规则 binding
+而非``更优''）；局限：合成小题/规则候选、0.\allowbreak{}4s/\allowbreak{}128MB、静态名单可绕过、消融仅此一项、不训练模型/不联网；结论：机制可复现但不外推真实代码能力/生产安全；附录：复现包/环境/种子/命令/证据指针；AI
+使用与伦理披露。 \\
 7 & ★★ & （约 6 分钟）解释多重比较为什么会膨胀假阳性，Holm 校正怎么做。
 & 做 m 次独立检验且原假设都为真，FWER=1−(1−α)\^{}m；m=20、α=.05 时约
 64.2\% 至少一个假阳性。Holm：将 p 从小到大排序 \(p_{(1)}≤…≤p_{(m)}\)，第
@@ -65373,7 +65396,9 @@ status（passed/\allowbreak{}failed/\allowbreak{}timeout/\allowbreak{}crash/\all
 标题/日期/版本/commit；目标：复现哪篇/哪个
 Lab、对应指标（pass@1/\allowbreak{}pass@10、失败分解、消融/自评）；环境：OS/\allowbreak{}Python/依赖版本/硬件/容器/网络限制（environment.\allowbreak{}txt）；数据：来源/版本/许可/SHA256/切分/是否内置（seeds.\allowbreak{}json/数据路径）；命令：一键
 bash repro.sh 或 python
-outputs/\allowbreak{}v09/\allowbreak{}repro/\allowbreak{}run\_\allowbreak{}repro.\allowbreak{}py，预计耗时/超时/内存；结果：原始/重跑指标、逐题/状态匹配、CI/效应量、与预期区间比较（metrics.\allowbreak{}json）；差异：abs\_diff、不一致题/原因/是否在容差内；局\ldots{} \\
+outputs/\allowbreak{}v09/\allowbreak{}repro/\allowbreak{}run\_\allowbreak{}repro.\allowbreak{}py，预计耗时/超时/内存；结果：原始/重跑指标、逐题/状态匹配、CI/效应量、与预期区间比较（metrics.\allowbreak{}json）；差异：abs\_diff、不一致题/原因/是否在容差内；局限：合成小题/规则候选、静态名单可绕过、消融仅静态扫描、不训练模型/不联网；失败：失败类型计数、已知坑（0.4s
+对小机器）、环境差异；证据指针：JSON
+字段/日志/图；复现步骤复核：谁跑/日期/机器/结果。 \\
 10 & ★★★ & （约 12
 分钟）写一份审稿意见（Summary/\allowbreak{}Strengths/\allowbreak{}Weaknesses/\allowbreak{}Questions/\allowbreak{}Score），并说明作者如何回应。
 & Summary：三句概述问题/方法/结果（20
@@ -68973,12 +68998,12 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   \item
     Q1：解释内积的几何含义，能写出余弦相似度，并说明注意力分数
     \(QK^\top\)
-    的矩阵形态、缩放因子与维度约束。（追问：如果去掉其中一个假设，结论会怎样？）
+    的矩阵形态、缩放因子与维度约束（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：对实矩阵做奇异值分解，说明截断 SVD 是固定秩下最优的 Frobenius
-    近似，并能写出误差平方与解释方差公式。（追问：如果去掉其中一个假设，结论会怎样？）
+    近似，并能写出误差平方与解释方差公式（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q3：计算常用范数与条件数，判断线性方程组和迭代优化是否病态；能区分行列式大小与条件数大小。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q3：计算常用范数与条件数，判断线性方程组和迭代优化是否病态；能区分行列式大小与条件数大小（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -68993,10 +69018,10 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：把低秩当成模型容量小的代名词，忽略它是对权重更新增量或表示子空间的假设；全参矩阵本身可能满秩，但任务适配增量\ldots；说不出截断误差由哪些奇异值决定，把
+  \textbf{常见错误}：把低秩当成模型容量小的代名词，忽略它是对权重更新增量或表示子空间的假设；全参矩阵本身可能满秩，但任务适配增量可以低秩；说不出截断误差由哪些奇异值决定，把
   Frobenius 误差写成``第 \(r+1\)
-  个奇异值''或把谱范数误\ldots；内积相似度忘归一化，导致 1.3
-  注意力打分被向量长度或维度放大；余弦相似度与点积在内积空间不同维度下不可直\ldots{}
+  个奇异值''或把谱范数误差写成平方和；内积相似度忘归一化，导致 1.3
+  注意力打分被向量长度或维度放大；余弦相似度与点积在内积空间不同维度下不可直接混比
 \end{itemize}
 
 \subsection{0.2
@@ -69054,14 +69079,14 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   \tightlist
   \item
     Q1：写出联合概率链式法则与自回归语言模型的目标，解释 n-gram
-    马尔可夫假设省略了哪些条件依赖，以及``参数量增长''和``上下文长度''之间的取舍。（追问：如果去掉其中一个假设，结论会怎样？）
+    马尔可夫假设省略了哪些条件依赖，以及``参数量增长''和``上下文长度''之间的取舍（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：计算熵、交叉熵与 KL 散度，说明 KL
     的非对称性、非负性及取等条件，并能用 Gibbs
-    不等式证明。（追问：如果去掉其中一个假设，结论会怎样？）
+    不等式证明（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：由平均交叉熵推出困惑度，说清 \(PPL=\exp(\text{CE})\)
-    的换算关系、取值范围与跨词表比较的限制。（追问：如果去掉其中一个假设，结论会怎样？）
+    的换算关系、取值范围与跨词表比较的限制（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -69077,9 +69102,10 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：把 KL 当对称距离，报告时只写``KL
-  散度''不写方向；本章实测 \(KL(p\parallel q)=0.\ldots\)；看不出 PPL
+  散度''不写方向；本章实测 \(KL(p\parallel q)=0.4120\) 与
+  \(KL(q\parallel p)=0.3222\) 就是反例；看不出 PPL
   与交叉熵的指数变换关系，把 PPL 当成准确率或独立指标；实际上
-  \(PPL=\exp(t\ldots\)；以为温度越高生成越好，忽略质量-多样性权衡；高温抬升长尾会降低流畅性与事实性，低温又容易重复与呆板。
+  \(PPL=\exp(\text{CE})\)，口径一变就不可直接比较；以为温度越高生成越好，忽略质量-多样性权衡；高温抬升长尾会降低流畅性与事实性，低温又容易重复与呆板
 \end{itemize}
 
 \subsection{0.3
@@ -69137,14 +69163,14 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   \tightlist
   \item
     Q1：写出梯度、雅可比与 Hessian
-    的定义和形状，能判断标量损失对向量、矩阵、链式中间量的维度是否匹配。（追问：如果去掉其中一个假设，结论会怎样？）
+    的定义和形状，能判断标量损失对向量、矩阵、链式中间量的维度是否匹配（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：沿计算图推导链式法则，说清前向保存激活、反向递乘局部雅可比的过程，并为
-    0.6 手写反向传播打基础。（追问：如果去掉其中一个假设，结论会怎样？）
+    0.6 手写反向传播打基础（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：默写 SGD、Momentum、Adam、AdamW
     更新式，解释偏差修正、二阶矩、\(\varepsilon\)
-    与解耦权重衰减的位置与作用。（追问：如果去掉其中一个假设，结论会怎样？）
+    与解耦权重衰减的位置与作用（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -69160,9 +69186,12 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：把 Adam 的权重衰减等同于 L2 正则：AdamW
-  的衰减直接乘在参数上、不经过自适应缩放；L2 把
-  \ldots；落到雅可比维度就推错：链式法则中雅可比矩阵的乘法顺序由形状决定，反向传播要乘上游梯度与局部雅可比转置，不能把\ldots；只看最终损失不观察中途震荡/发散：本章
-  Lab 的三个学习率点只覆盖到 0.1，继续加大可能看到震荡或发散；\ldots{}
+  的衰减直接乘在参数上、不经过自适应缩放；L2 把 \(\lambda\theta\)
+  加进梯度，会与 \(\sqrt{\hat v_t}\)
+  耦合，效果和可解释性不同；落到雅可比维度就推错：链式法则中雅可比矩阵的乘法顺序由形状决定，反向传播要乘上游梯度与局部雅可比转置，不能把元素-wise
+  激活导数当成矩阵乘法；只看最终损失不观察中途震荡/发散：本章 Lab
+  的三个学习率点只覆盖到
+  0.1，继续加大可能看到震荡或发散；损失曲线、梯度范数与权重范数要一起看
 \end{itemize}
 
 \subsection{0.4
@@ -69221,15 +69250,15 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   \item
     Q1：说出浮点数的符号位、指数位、尾数位如何决定精度与动态范围，区分
     fp32、fp16、bf16、fp8
-    的定位与常见风险。（追问：如果去掉其中一个假设，结论会怎样？）
+    的定位与常见风险（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：实现并推导减最大值的稳定 softmax 与 log-softmax
     交叉熵，能解释朴素实现为何在 logits 含 \(10^3\) 时产生
-    NaN/Inf。（追问：如果去掉其中一个假设，结论会怎样？）
+    NaN/Inf（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：按层公式估算全连接网络的参数量、前向
     FLOPs、激活显存与训练状态显存，并手算核对本章 MLP
-    的每个数字。（追问：如果去掉其中一个假设，结论会怎样？）
+    的每个数字（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -69245,10 +69274,13 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：以为溢出只是工程小问题，意识不到它沿反向传播变成
-  NaN：前向出现 \texttt{inf/nan} 后，反向梯度也会被污\ldots；把
-  bf16/fp16 当同一种``半精度''：bf16 动态范围接近 fp32 但尾数只有 7
-  位，fp16 \ldots；核算显存只算参数，漏掉梯度、优化器状态与激活：本 Lab
-  中参数 4.24MB，但训练总量 18.01MB，\ldots{}
+  NaN：前向出现 \texttt{inf/nan}
+  后，反向梯度也会被污染，整批参数更新可能报废；稳定 softmax
+  必须在训练与推理两条路径都使用；把 bf16/fp16 当同一种``半精度''：bf16
+  动态范围接近 fp32 但尾数只有 7 位，fp16 尾数 10
+  位但动态范围窄；能否直接替换取决于场景与缩放策略；核算显存只算参数，漏掉梯度、优化器状态与激活：本
+  Lab 中参数 4.24MB，但训练总量 18.01MB，是参数字节的 4.25
+  倍；长序列下激活占比会更高
 \end{itemize}
 
 \subsection{0.5
@@ -69302,12 +69334,12 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   \begin{itemize}
   \tightlist
   \item
-    Q1：写出经验风险最小化目标，区分训练误差、验证误差、测试误差与期望风险，解释为什么训练损失低不等于泛化好。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：写出经验风险最小化目标，区分训练误差、验证误差、测试误差与期望风险，解释为什么训练损失低不等于泛化好（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q2：推导平方误差下的偏差-方差分解，能用高偏差/高方差解释欠拟合与过拟合，并说明分解的前提。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q2：推导平方误差下的偏差-方差分解，能用高偏差/高方差解释欠拟合与过拟合，并说明分解的前提（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：解释 L2
-    正则与岭回归的作用，说明增大正则系数如何影响偏差、方差与测试误差，并读懂本章正则扫描的非单调结果。（追问：如果去掉其中一个假设，结论会怎样？）
+    正则与岭回归的作用，说明增大正则系数如何影响偏差、方差与测试误差，并读懂本章正则扫描的非单调结果（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -69322,9 +69354,10 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：用训练集准确率或训练损失证明模型有效：训练集上的好成绩只说明拟合了样本，不说明能泛化；必须用独立验证/测试集\ldots；把模型复杂等同于过拟合，忽略数据量与正则共同作用：本章
-  degree 25 在 120 点 +
-  ridge=\ldots；跳过多数类/规则基线导致相对提升被高估：没有基线无法判断提升是否来自模型，还是来自评估口径或数据泄漏。
+  \textbf{常见错误}：用训练集准确率或训练损失证明模型有效：训练集上的好成绩只说明拟合了样本，不说明能泛化；必须用独立验证/测试集，并报告基线；把模型复杂等同于过拟合，忽略数据量与正则共同作用：本章
+  degree 25 在 120 点 + ridge=\(10^{-6}\) 下比 degree 3
+  测试差，但若把样本量增到 10
+  万或加合适正则，高次模型未必过拟合；跳过多数类/规则基线导致相对提升被高估：没有基线无法判断提升是否来自模型，还是来自评估口径或数据泄漏
 \end{itemize}
 
 \subsection{0.6
@@ -69382,15 +69415,15 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   \tightlist
   \item
     Q1：从零写出 MLP 前向（线性层 + ReLU 激活 +
-    输出层），能解释每层形状、参数量与偏置广播方向。（追问：如果去掉其中一个假设，结论会怎样？）
+    输出层），能解释每层形状、参数量与偏置广播方向（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：手推 softmax + 交叉熵对 logits 的梯度 \(p-y\)，以及 ReLU
     的局部导数，完成 numpy
-    反向传播并保存必要的前向掩码。（追问：如果去掉其中一个假设，结论会怎样？）
+    反向传播并保存必要的前向掩码（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：解释计算图、前向模式与反向模式自动微分的区别，读懂
     \texttt{requires\_\allowbreak{}grad}、\texttt{backward()}
-    与梯度张量。（追问：如果去掉其中一个假设，结论会怎样？）
+    与梯度张量（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -69406,10 +69439,13 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：反向不保存前向激活，无法算 ReLU
-  导数：权重梯度需要该层输入 \(A_{\ell-1}\)，ReLU
-  梯\ldots；混淆参数梯度与激活梯度形状：参数梯度与参数同形（如 \(W_0\)
-  是 \(2\times32\)），激活梯\ldots；忘记 \texttt{zero\_grad}，梯度在
-  batch 间累加：PyTorch 默认累加，不清零等于把多个 bat\ldots{}
+  导数：权重梯度需要该层输入 \(A_{\ell-1}\)，ReLU 梯度需要 \(Z_\ell>0\)
+  的掩码；只存梯度不存激活会导致反向算不出或只能重算；混淆参数梯度与激活梯度形状：参数梯度与参数同形（如
+  \(W_0\) 是 \(2\times32\)），激活梯度是
+  \(N\times d\)，传回上一层时要乘权重转置，不能直接相加或逐元素相乘；忘记
+  \texttt{zero\_grad}，梯度在 batch 间累加：PyTorch
+  默认累加，不清零等于把多个 batch 的梯度相加而没告知优化器；手写 numpy
+  时也要每步重置 \texttt{dz} 与梯度字典
 \end{itemize}
 
 \subsection{1.1 语言模型：从 n-gram
@@ -69469,14 +69505,14 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   \item
     Q1：能从概率链式法则写出自回归语言模型的似然、负对数似然与困惑度，说明
     PPL 与均匀猜测、交叉熵、每字符 NLL 的关系，并说出 PPL
-    跨分词器不可比的条件。（追问：如果去掉其中一个假设，结论会怎样？）
+    跨分词器不可比的条件（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能推导 n-gram 的最大似然估计，解释零计数为何让整段似然变成
-    \(-\infty\)，以及数据稀疏为何迫使引入平滑与回退。（追问：如果去掉其中一个假设，结论会怎样？）
+    \(-\infty\)，以及数据稀疏为何迫使引入平滑与回退（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能写出加性平滑与归一化绝对折扣回退公式，证明概率归一化，解释
     \(\alpha\)、\(d\)
-    的偏差---方差取舍，并手算小计数表。（追问：如果去掉其中一个假设，结论会怎样？）
+    的偏差---方差取舍，并手算小计数表（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -69492,10 +69528,12 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：把 PPL 当成跨分词器、跨语言的通用能力分数；PPL 以
-  token 为单位，分词器一变，序列长度和条件分\ldots；用训练集 PPL
-  选择阶数；本章 Lab 中 8-gram 训练 PPL 继续下降，但验证 PPL 从
-  \(\ldots\)；以为加性平滑的 \(\alpha\) 越大越安全；α
-  越大分布越接近均匀，已见上下文会牺牲太多概率质量，平滑\ldots{}
+  token 为单位，分词器一变，序列长度和条件分布都变，跨 tokenizer
+  应改报每字符/每字节 NLL 或下游任务指标；用训练集 PPL 选择阶数；本章
+  Lab 中 8-gram 训练 PPL 继续下降，但验证 PPL 从 \(n=4\) 的 1.948 回升到
+  2.541，只看训练集会把``记住模板''误判为``语言建模更好''；以为加性平滑的
+  \(\alpha\) 越大越安全；α
+  越大分布越接近均匀，已见上下文会牺牲太多概率质量，平滑强度需由留出集选择
 \end{itemize}
 
 \subsection{1.2
@@ -69557,16 +69595,16 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   \tightlist
   \item
     Q1：能写出 BPE
-    的贪心合并规则、平局规则、停止条件与编码/解码流程，说明合并顺序与预分词口径为什么会让词表不同。（追问：如果去掉其中一个假设，结论会怎样？）
+    的贪心合并规则、平局规则、停止条件与编码/解码流程，说明合并顺序与预分词口径为什么会让词表不同（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能手动对短字节串执行 2 轮 BPE 合并，写出每轮最高频对、合并后的
     token 序列与新 token
-    的字节串；能解释为什么编码时按规则顺序全局扫描与训练\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    的字节串；能解释为什么编码时按规则顺序全局扫描与训练逐轮合并等价（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能实现带字节回退的分词器，做到任意 UTF-8
     字符串可编码、可逆解码、规则可保存并可复现加载；能解释为什么字节回退的
     OOV 为 0 而字符级词表仍有
-    OO\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    OOV（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -69583,9 +69621,12 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
 \item
   \textbf{常见错误}：以为分词器必须有 OOV 和
   \texttt{\textless{}unk\textgreater{}}；字节级 BPE 用 256
-  基础字节覆盖所有 UTF-8 串，\ldots；把 BPE token 当成词或语素；BPE
-  只看相邻频率，可能切出跨词边界或无语言学意义的片段。；认为词表越大越好；扩大词表降低
-  token 数，却增加嵌入、输出 softmax 与低频 token 训练难\ldots{}
+  基础字节覆盖所有 UTF-8
+  串，OOV=0，\texttt{\textless{}unk\textgreater{}} 仍保留为特殊 token
+  但不用于未知字符；把 BPE token 当成词或语素；BPE
+  只看相邻频率，可能切出跨词边界或无语言学意义的片段；认为词表越大越好；扩大词表降低
+  token 数，却增加嵌入、输出 softmax 与低频 token 训练难度，本章 500→607
+  后压缩收益变小，1000/2000 因语料上限停在 607
 \end{itemize}
 
 \subsection{1.3
@@ -69643,15 +69684,15 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
   \tightlist
   \item
     Q1：能写出缩放点积注意力的完整公式，说明 Q、K、V
-    三个投影的角色、张量形状与每个维度的含义。（追问：如果去掉其中一个假设，结论会怎样？）
+    三个投影的角色、张量形状与每个维度的含义（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能从点积方差出发推导缩放因子 \(\sqrt{d_h}\)，解释不缩放时
     softmax 饱和与梯度消失的机理，并区分``缩放防饱和''与``稳定 softmax
-    \ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    防溢出''（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能实现因果 mask，区分``softmax 后乘 0''与``softmax 前加
     \(-\infty\)''两种做法，说明全掩码行为何产生 NaN
-    以及如何避免。（追问：如果去掉其中一个假设，结论会怎样？）
+    以及如何避免（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -69668,10 +69709,11 @@ Lab 演示 & 15 & 30 & 跑 \texttt{python\ -m\ ...}，对照 JSON 断言 &
 \item
   \textbf{常见错误}：把缩放因子写成
   \(d_h\)，或把它说成纯粹的工程防溢出技巧；缩放的依据是点积方差随
-  \(d_h\) 增长\ldots；先做 softmax 再乘 0 实现
-  mask，导致分母仍包含被屏蔽项、输出被整体缩小，全屏蔽行还会出现
-  0\ldots；多头拼接后忘记
-  \(W_O\)，把``多头''误当成简单的重复计算；缺少输出投影会失去跨头线性混合，参数与表达能\ldots{}
+  \(d_h\) 增长、softmax 容易饱和，防溢出是稳定 softmax 的职责；先做
+  softmax 再乘 0 实现
+  mask，导致分母仍包含被屏蔽项、输出被整体缩小，全屏蔽行还会出现 0/0 或
+  NaN；正确做法是 softmax 前加 \(-\infty\)；多头拼接后忘记
+  \(W_O\)，把``多头''误当成简单的重复计算；缺少输出投影会失去跨头线性混合，参数与表达能力都对不上
 \end{itemize}
 
 \subsection{1.4 位置编码：从正弦绝对位置到旋转位置编码
@@ -69695,7 +69737,7 @@ RoPE}\label{ux4f4dux7f6eux7f16ux7801ux4eceux6b63ux5f26ux7eddux5bf9ux4f4dux7f6eux
   \item
     能推导 RoPE
     的二维旋转形式与内积相对性：\(\langle R_mq,\allowbreak{}R_nk\rangle=\langle q,\allowbreak{}R_{n-m}k\rangle\)，说明它保持范数、只作用在
-    \(q,k\) \ldots{}
+    \(q,k\) 且逐头逐对维度独立。
   \item
     能手算 d\_h=4、位置 m=1、n=3 的旋转角、相对角与 \(q^\top k\)
     值，理解 \(\theta_i=10000^{-2i/d}\)
@@ -69731,14 +69773,16 @@ RoPE}\label{ux4f4dux7f6eux7f16ux7801ux4eceux6b63ux5f26ux7eddux5bf9ux4f4dux7f6eux
   \tightlist
   \item
     Q1：能说明没有位置编码时注意力的置换等变性与``词袋''局限，写出正弦、可学习、RoPE
-    三种位置编码的公式与作用位置。（追问：如果去掉其中一个假设，结论会怎样？）
+    三种位置编码的公式与作用位置（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能推导 RoPE
-    的二维旋转形式与内积相对性：\(\langle R_mq,\allowbreak{}R_nk\rangle=\langle q,\allowbreak{}R_{n-m}k\rangle\)，说\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    的二维旋转形式与内积相对性：\(\langle R_mq,\allowbreak{}R_nk\rangle=\langle q,\allowbreak{}R_{n-m}k\rangle\)，说明它保持范数、只作用在
+    \(q,k\)
+    且逐头逐对维度独立（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能手算 d\_h=4、位置 m=1、n=3 的旋转角、相对角与 \(q^\top k\)
     值，理解 \(\theta_i=10000^{-2i/d}\)
-    的多频\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    的多频率设计为什么同时编码短距离与长距离（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -69754,10 +69798,12 @@ RoPE}\label{ux4f4dux7f6eux7f16ux7801ux4eceux6b63ux5f26ux7eddux5bf9ux4f4dux7f6eux
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：以为注意力本身能区分顺序；没有位置编码时
-  \(A'=PAP^\top\)，模型只能做集合聚合，必须通过位置编\ldots；把 RoPE
-  当成``给输入加一个位置向量''；RoPE 是作用在 \(q,k\)
-  上的正交旋转，不改变 Val\ldots；误以为 RoPE
-  对所有长度都外推；公式能算任意位置，但训练分布未覆盖的长距离、注意力头学习和数值范围都可能\ldots{}
+  \(A'=PAP^\top\)，模型只能做集合聚合，必须通过位置编码、相对偏置或因果结构注入顺序信息；把
+  RoPE 当成``给输入加一个位置向量''；RoPE 是作用在 \(q,k\)
+  上的正交旋转，不改变
+  Value，也不以加法进入嵌入，内积只依赖相对位移；误以为 RoPE
+  对所有长度都外推；公式能算任意位置，但训练分布未覆盖的长距离、注意力头学习和数值范围都可能失败；Lab
+  探针只测位置核，不测真实语言模型长上下文
 \end{itemize}
 
 \subsection{1.5 Transformer Block
@@ -69785,12 +69831,13 @@ RoPE}\label{ux4f4dux7f6eux7f16ux7801ux4eceux6b63ux5f26ux7eddux5bf9ux4f4dux7f6eux
   \item
     能写出 SwiGLU 与标准 GELU FFN 的参数量关系，解释
     \(d_{\text{ff}}\approx 8d/\allowbreak{}3\) 的来源；能逐项核算
-    MiniGPT 参数（嵌入、注意力、FFN、blo\ldots{}
+    MiniGPT 参数（嵌入、注意力、FFN、block
+    归一化、最终归一化、共享输出头）。
   \item
     能由
     \(B,\allowbreak{}T,\allowbreak{}d,\allowbreak{}d_{\text{ff}},\allowbreak{}h,\allowbreak{}L\)
     推导激活显存估算公式，计算本章配置的估算字节数，解释与实测的 15\%
-    差距及``saved-for-backward ≠ GPU 峰值显存\ldots{}
+    差距及``saved-for-backward ≠ GPU 峰值显存''。
   \end{itemize}
 \item
   \textbf{PPT/板书骨架}：
@@ -69820,15 +69867,16 @@ RoPE}\label{ux4f4dux7f6eux7f16ux7801ux4eceux6b63ux5f26ux7eddux5bf9ux4f4dux7f6eux
   \item
     Q1：能写出 Pre-LN 与 Post-LN block
     的前向公式与雅可比结构，解释残差恒等路径为什么改善梯度流；能用初始化探针读数说明``输出方差稳定
-    ≠ 梯度\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    ≠ 梯度可训练''（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能推导 LayerNorm 与 RMSNorm 的公式、参数与不变性差异，手算
     \(x=(1,2,3,4)\)
-    的输出并实现数值对齐版本。（追问：如果去掉其中一个假设，结论会怎样？）
+    的输出并实现数值对齐版本（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能写出 SwiGLU 与标准 GELU FFN 的参数量关系，解释
     \(d_{\text{ff}}\approx 8d/\allowbreak{}3\) 的来源；能逐项核算
-    MiniG\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    MiniGPT 参数（嵌入、注意力、FFN、block
+    归一化、最终归一化、共享输出头）（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -69844,10 +69892,14 @@ RoPE}\label{ux4f4dux7f6eux7f16ux7801ux4eceux6b63ux5f26ux7eddux5bf9ux4f4dux7f6eux
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：把 Pre-LN 的优势说成``激活方差更稳定''；探针里
-  Post-LN 输出 std 稳定在 1，Pre-L\ldots；断言 Post-LN 已过时；KiteNorm
-  通过残差缩放、方差正则化与可学习尺度在 1.3B
-  规模上报告\ldots；参数量公式漏项；只写 \(L(4d^2+2dd_{\text{ff}})\)
-  会同时漏 SwiGLU 第三个\ldots{}
+  Post-LN 输出 std 稳定在 1，Pre-LN 反而从 1.102 增至 1.495；Pre-LN
+  的优势是恒等残差路径带来的梯度流（输入梯度 0.1166 vs
+  \(5.60\times10^{-9}\)），应分开报告方差与梯度；断言 Post-LN
+  已过时；KiteNorm 通过残差缩放、方差正则化与可学习尺度在 1.3B
+  规模上报告超过强 Pre-LN 基线，更准确说法是``Post-LN
+  需要专门稳定化，默认实现常选 Pre-LN''；参数量公式漏项；只写
+  \(L(4d^2+2dd_{\text{ff}})\) 会同时漏 SwiGLU 第三个矩阵与每层归一化
+  \(2dL\)，与实测对不上时按七项对账排查
 \end{itemize}
 
 \subsection{1.6 从零训练一个
@@ -69869,7 +69921,7 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
     能把原始文本语料处理成形状为 \texttt{{[}B,\ T{]}}
     的输入与目标批次，说明至少两种掩码方式下一 token
     预测的输入---标签对齐，并能指出移位错误、填充计入损失和 EOS
-    处理不一致分别会造成什么可观测\ldots{}
+    处理不一致分别会造成什么可观测症状。
   \item
     能推导 token
     级交叉熵与困惑度的关系，手算均匀分布基线、本章初始与最终
@@ -69913,17 +69965,17 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \item
     Q1：能把原始文本语料处理成形状为 \texttt{{[}B,\ T{]}}
     的输入与目标批次，说明至少两种掩码方式下一 token
-    预测的输入---标签对齐，并能指出移位错误、填充计入损失和\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    预测的输入---标签对齐，并能指出移位错误、填充计入损失和 EOS
+    处理不一致分别会造成什么可观测症状（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能推导 token
     级交叉熵与困惑度的关系，手算均匀分布基线、本章初始与最终
     PPL，并解释为什么 PPL 只能在相同分词器、相同评测文本和相同 token
-    \ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    平均口径下比较（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能逐项核算 MiniGPT
     的参数量，区分``主项公式''和``含每层归一化增益的精确公式''，并解释为什么目标词表为
-    1,000 时实际词表只有
-    779。（追问：如果去掉其中一个假设，结论会怎样？）
+    1,000 时实际词表只有 779（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -69939,9 +69991,8 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：\textbf{把输入与目标的移位写错，或让未来 token
-  泄漏进输入。} 正确做法是
-  \texttt{x=\allowbreak{}w{[\allowbreak{}}:\allowbreak{}-1{]\allowbreak{}}}、\texttt{y=\allowbreak{}…；**只看训练损失\allowbreak{}下降就宣布训练成功。\allowbreak{}**\ 本章\ 160\ 步中训练损失从\ 4.58\ 降到\ 1.\allowbreak{}23，但验证损失…；\allowbreak{}**认为“可复现”只\allowbreak{}要设置}seed=42`。**
-  还需固定数据顺序、模型与分词器文件、线程数与确定性算子\ldots{}
+  泄漏进输入；}只看训练损失下降就宣布训练成功；**认为``可复现''只要设置
+  \texttt{seed=42}
 \end{itemize}
 
 \subsection{1.7
@@ -70000,15 +70051,15 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \begin{itemize}
   \tightlist
   \item
-    Q1：能写出自回归解码的递推式、贪心选择式与带长度惩罚的束搜索排序键，说明三者优化的目标不同，并用反例解释``每一步选最大概率''不等于``整条序列概率最高''。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：能写出自回归解码的递推式、贪心选择式与带长度惩罚的束搜索排序键，说明三者优化的目标不同，并用反例解释``每一步选最大概率''不等于``整条序列概率最高''（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能推导温度缩放、top-k 截断、top-p（nucleus）截断的公式，手算
     \(V=4\) 的 softmax
-    概率与候选集合，说明每个操作对分布形状、候\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    概率与候选集合，说明每个操作对分布形状、候选数和平均对数概率的影响（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能写出重复惩罚对历史 token logits
     的分段变换，区分重复惩罚与频率惩罚/存在惩罚，解释为什么惩罚后要重新
-    softmax，以及它可能误伤哪些必要重\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    softmax，以及它可能误伤哪些必要重复（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -70023,11 +70074,8 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把解码算法当成``找概率最大的一句话''。}
-  贪心只做局部最优；束搜索是启发式近似，会剪掉早期低概率但整体\ldots；\textbf{以为
-  beam 或更高 logprob 意味着更正确。} \texttt{zenn2026li\allowbreak{}kely}
-  指出序列概\ldots；\textbf{把 top-k 与 top-p 当作可互换。} top-k
-  候选数固定，分布尖时保留太多；top-p \ldots{}
+  \textbf{常见错误}：\textbf{把解码算法当成``找概率最大的一句话''；}以为
+  beam 或更高 logprob 意味着更正确；**把 top-k 与 top-p 当作可互换
 \end{itemize}
 
 \subsection{2.1
@@ -70082,13 +70130,13 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \begin{itemize}
   \tightlist
   \item
-    Q1：能区分网页、书籍、代码、对话、学术与百科等来源，并说出每类来源的许可与隐私风险，能区分``许可风险''与``质量风险''。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：能区分网页、书籍、代码、对话、学术与百科等来源，并说出每类来源的许可与隐私风险，能区分``许可风险''与``质量风险''（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能按语言、领域、长度、质量标记和重复度给小语料建立画像，推导并按文档计数与按
     token
-    计数的换算公式，解释长度偏置的方向。（追问：如果去掉其中一个假设，结论会怎样？）
+    计数的换算公式，解释长度偏置的方向（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q3：能读懂并撰写数据卡，记录快照版本、采集口径、许可说明、已知局限与不可外推边界，并能指出一张数据卡缺少哪些字段。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q3：能读懂并撰写数据卡，记录快照版本、采集口径、许可说明、已知局限与不可外推边界，并能指出一张数据卡缺少哪些字段（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -70103,12 +70151,8 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把``语料越大越好''当成不需要数据卡。}
-  规模只说明 token
-  量；来源是否合法、语言是否覆盖目标用户\ldots；\textbf{用文档条数代替
-  token 数汇报配比。} 本章对话文档占 0.20 但 token 占
-  0.2340\ldots；\textbf{把``许可宽松''与``质量高''混为一谈。}
-  许可回答的是``能否合法使用、如何署名/再分发''，质量回答的是``\ldots{}
+  \textbf{常见错误}：\textbf{把``语料越大越好''当成不需要数据卡；}用文档条数代替
+  token 数汇报配比；**把``许可宽松''与``质量高''混为一谈
 \end{itemize}
 
 \subsection{2.2
@@ -70165,16 +70209,16 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \begin{itemize}
   \tightlist
   \item
-    Q1：能实现长度、词数、符号占比、数字占比与重复行比例等启发式规则，说明每类规则的误伤边界，并用混淆矩阵定义误删率与漏放率。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：能实现长度、词数、符号占比、数字占比与重复行比例等启发式规则，说明每类规则的误伤边界，并用混淆矩阵定义误删率与漏放率（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能形式化字符 n-gram 的 Jaccard 相似度，推导 MinHash
     签名一致概率与方差，手算给定 \(k\)
-    的标准差并选择签名长度。（追问：如果去掉其中一个假设，结论会怎样？）
+    的标准差并选择签名长度（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能用 MinHash LSH + 精确 Jaccard
     复核做近重复聚类，解释阈值、桶数、传递闭包与代表元选择的影响，计算
     \(b=16,r=4\)
-    的候选概\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    的候选概率曲线（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -70189,12 +70233,7 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{只删除完全相同的行或文档。} 本章 40
-  对近重复只差 \texttt{"\ (copy)"}，字符 Jaccard
-  \ldots；\textbf{阈值拍脑袋、不报告校准过程。} 阈值 0.8
-  在这份合成数据上把注入的近重复全部召回，但长文档与短文档\ldots；\textbf{忽略规则的误伤边界。}
-  默认规则按自然文本设计：纯代码符号比例高、简短对话词数少，都可能被
-  `high\ldots{}
+  \textbf{常见错误}：\textbf{只删除完全相同的行或文档；}阈值拍脑袋、不报告校准过程；**忽略规则的误伤边界
 \end{itemize}
 
 \subsection{2.3
@@ -70255,13 +70294,13 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \item
     Q1：能写出领域权重归一化、最大余数配额与期望 token
     占比的关系，按给定权重生成确定性的采样表，并解释文档权重与 token
-    占比为何不一致。（追问：如果去掉其中一个假设，结论会怎样？）
+    占比为何不一致（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能区分退火（annealing）、mid-training 与 SFT
-    的阶段、数据形态和学习率耦合，写出分阶段混合的数据调度并说明切换点如何影响结论。（追问：如果去掉其中一个假设，结论会怎样？）
+    的阶段、数据形态和学习率耦合，写出分阶段混合的数据调度并说明切换点如何影响结论（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能在固定模型和步数的 CPU
-    小实验上扫描四组配比，读懂总验证损失与领域内损失的差异，指出至少一个``总损失非单调''的反例。（追问：如果去掉其中一个假设，结论会怎样？）
+    小实验上扫描四组配比，读懂总验证损失与领域内损失的差异，指出至少一个``总损失非单调''的反例（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -70276,11 +70315,8 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把权重写成文档数比例。} \texttt{weights}
-  是文档采样权重，训练消耗的是 token；本章均匀权重
-  \ldots；\textbf{用小样本、单 seed 宣称某领域最优。} 本章 80
-  步扫描中对话偏重组总验证损失最低（3.9286\ldots；\textbf{混淆退火、mid-training
-  与 SFT。} 退火是预训练末段的分布切换；mid-trainin\ldots{}
+  \textbf{常见错误}：\textbf{把权重写成文档数比例；}用小样本、单 seed
+  宣称某领域最优；**混淆退火、mid-training 与 SFT
 \end{itemize}
 
 \subsection{2.4
@@ -70338,14 +70374,14 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \tightlist
   \item
     Q1：能写出 CLM、MLM、Prefix LM、FIM
-    的目标公式，画出各自的可见性矩阵，并说明标签相对输入是否错位。（追问：如果去掉其中一个假设，结论会怎样？）
+    的目标公式，画出各自的可见性矩阵，并说明标签相对输入是否错位（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能实现并在同一个小模型上运行
-    \texttt{mask\_clm}、\texttt{mask\_mlm}、\texttt{mask\_fim}、\texttt{loss\_\allowbreak{}on\_\allowbreak{}targets}，核对有效目标数与损失位置。（追问：如果去掉其中一个假设，结论会怎样？）
+    \texttt{mask\_clm}、\texttt{mask\_mlm}、\texttt{mask\_fim}、\texttt{loss\_\allowbreak{}on\_\allowbreak{}targets}，核对有效目标数与损失位置（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能推导 FIM 的 PSM/SPM 重排，指出哪些 token 是条件、哪些 token
     被预测、为什么损失只算在中间段 \(C\)
-    上。（追问：如果去掉其中一个假设，结论会怎样？）
+    上（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -70360,11 +70396,8 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把 MLM 的双向可见性用于自回归生成。} MLM
-  训练时可以看全文、被遮位置输入已被替换，适合表示学\ldots；\textbf{CLM
-  标签错位一位。} 输入 \(x_{0:T-1}\)、标签 \(x_{1:T}\)：位置
-  \(t\ldots\)；\textbf{误读 FIM 中``后缀是否可见''。} 标准 PSM/SPM
-  重排是 \(P\Vert S\Vert\)
+  \textbf{常见错误}：\textbf{把 MLM 的双向可见性用于自回归生成；}CLM
+  标签错位一位；**误读 FIM 中``后缀是否可见''
 \end{itemize}
 
 \subsection{2.5
@@ -70385,10 +70418,13 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \item
     能写出线性 warmup、cosine 衰减、WSD（warmup-stable-decay）与
     constant 调度的分段公式，给定
-    \(T,\allowbreak{}w,\allowbreak{}\eta_{\max},\allowbreak{}\eta_{\min}\ldots\)
+    \(T,\allowbreak{}w,\allowbreak{}\eta_{\max},\allowbreak{}\eta_{\min}\)
+    画出并核对每一步学习率。
   \item
     能推导有效 batch
-    \(B_{\mathrm{eff}}=B_{\mathrm{micro}}\times N_{\mathrm{accum}}\times N_{\mathrm{dev}}\)\ldots{}
+    \(B_{\mathrm{eff}}=B_{\mathrm{micro}}\times N_{\mathrm{accum}}\times N_{\mathrm{dev}}\)
+    与累积平均梯度，解释梯度累积为什么降低梯度噪声、以及固定步数扫描中它同时改变
+    token 预算的混淆。
   \item
     能写出全局范数裁剪规则，区分裁剪前/后范数，读懂
     \texttt{clipped}、\texttt{grad\_norm}、\texttt{post\_\allowbreak{}clip\_\allowbreak{}norm}
@@ -70425,14 +70461,17 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \item
     Q1：能写出线性 warmup、cosine 衰减、WSD（warmup-stable-decay）与
     constant 调度的分段公式，给定
-    \(T,w,\)（追问：如果去掉其中一个假设，结论会怎样？）
+    \(T,\allowbreak{}w,\allowbreak{}\eta_{\max},\allowbreak{}\eta_{\min}\)
+    画出并核对每一步学习率（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能推导有效 batch
-    \(B_{\mathrm{eff}}=B_{\mathrm{micro}}\times N_{\mathrm{accum}}\times\ldots\)（追问：如果去掉其中一个假设，结论会怎样？）
+    \(B_{\mathrm{eff}}=B_{\mathrm{micro}}\times N_{\mathrm{accum}}\times N_{\mathrm{dev}}\)
+    与累积平均梯度，解释梯度累积为什么降低梯度噪声、以及固定步数扫描中它同时改变
+    token 预算的混淆（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能写出全局范数裁剪规则，区分裁剪前/后范数，读懂
     \texttt{clipped}、\texttt{grad\_norm}、\texttt{post\_\allowbreak{}clip\_\allowbreak{}norm}
-    字段。（追问：如果去掉其中一个假设，结论会怎样？）
+    字段（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -70447,12 +70486,8 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把梯度累积当成``可以免费调大学习率的理由''。}
-  累积降低梯度方差、改变了最优 lr
-  的尺度，但也要消耗\ldots；\textbf{只看损失曲线，不看梯度范数/权重范数。}
-  本章 lr=1e-2、\(B_{\mathrm{eff}}=\ldots\)；\textbf{warmup
-  长度照抄大模型论文。} warmup
-  的最优长度取决于模型宽度、batch、优化器状态冷\ldots{}
+  \textbf{常见错误}：\textbf{把梯度累积当成``可以免费调大学习率的理由''；}只看损失曲线，不看梯度范数/权重范数；**warmup
+  长度照抄大模型论文
 \end{itemize}
 
 \subsection{2.6
@@ -70478,11 +70513,12 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
     分片公式，按给定配置复算单 rank 显存并核对分项之和等于总量。
   \item
     能推导 DDP ring all-reduce 单卡通信量 \(2S(N-1)/N\)、ZeRO-3/\allowbreak{}FSDP 的
-    \(3S(N-1)/N\)、TP 每层 4 次 all-reduce 与 PP 边\ldots{}
+    \(3S(N-1)/N\)、TP 每层 4 次 all-reduce 与 PP 边界传递，并解释
+    ZeRO-3``省显存但多 50\% 通信''的取舍。
   \item
     能运行 \texttt{python\ -m\ labs.\allowbreak{}v02.\allowbreak{}ch06\_\allowbreak{}distribute\allowbreak{}d}，解释
-    \texttt{ddp\_\allowbreak{}grad\_\allowbreak{}max\_\allowbreak{}diff\ ≈1.1e-8}、`ddp\_\allowbreak{}update\_\allowbreak{}max\_\allowbreak{}diff
-    ≈3.0e\ldots{}
+    \texttt{ddp\_\allowbreak{}grad\_\allowbreak{}max\_\allowbreak{}diff\ ≈1.1e-8}、\texttt{ddp\_\allowbreak{}update\_\allowbreak{}max\_\allowbreak{}diff\ ≈3.0e-8}
+    的含义与误差来源，并明确 CPU Gloo 演示的边界。
   \end{itemize}
 \item
   \textbf{PPT/板书骨架}：
@@ -70511,15 +70547,16 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \tightlist
   \item
     Q1：能说清 DP/DDP、ZeRO-1/\allowbreak{}2/\allowbreak{}3、FSDP、TP、PP、SP、EP
-    各自切分什么、同步什么、在哪条通信组上通信，并能画出``切分对象---显存---通信''的对\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    各自切分什么、同步什么、在哪条通信组上通信，并能画出``切分对象---显存---通信''的对应表（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能写出参数量、AdamW 混合精度显存分项、激活估算与 ZeRO-1/\allowbreak{}2/\allowbreak{}3
     分片公式，按给定配置复算单 rank
-    显存并核对分项之和等于总量。（追问：如果去掉其中一个假设，结论会怎样？）
+    显存并核对分项之和等于总量（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能推导 DDP ring all-reduce 单卡通信量 \(2S(N-1)/N\)、ZeRO-3/\allowbreak{}FSDP
-    的 \(3S(N-1)/N\)、TP 每层
-    4\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    的 \(3S(N-1)/N\)、TP 每层 4 次 all-reduce 与 PP 边界传递，并解释
+    ZeRO-3``省显存但多 50\%
+    通信''的取舍（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -70534,12 +70571,8 @@ MiniGPT：数据管线、优化与可复现性}\label{ux4eceux96f6ux8badux7ec3ux
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{数据并行只是``复制模型''，不需要通信/同步。}
-  DP
-  把数据分到各卡，但每卡模型状态相同、各自算本地梯\ldots；\textbf{混淆
-  ZeRO 各阶段切什么。} ZeRO-1 切优化器状态（含 fp32 主权重），ZeRO-2
-  再\ldots；\textbf{拿单卡显存直接估多卡，或只看权重不算优化器/激活。}
-  本章 DDP 配置权重只有 275.68 MB，\ldots{}
+  \textbf{常见错误}：\textbf{数据并行只是``复制模型''，不需要通信/同步；}混淆
+  ZeRO 各阶段切什么；**拿单卡显存直接估多卡，或只看权重不算优化器/激活
 \end{itemize}
 
 \subsection{2.7 Scaling
@@ -70561,11 +70594,11 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
     能写出并解释
     \(L(N,\allowbreak{}D)=L_\infty+A N^{-\alpha}+B D^{-\beta}\)
     的每一项，说明为什么固定 \(L_\infty\) 再拟合指数，以及固定与放开
-    \(L_{\ldots}\)
+    \(L_\infty\) 时参数的可辨识性差异。
   \item
     能从``前向 2 FLOPs、反向 4 FLOPs 每参数每 token''推出
     \(C\approx 6ND\)，并在 \(C\) 固定时用拉格朗日乘子或直接求导得到最优
-    \(N^*\)、\(D^*\ldots\)
+    \(N^*\)、\(D^*\) 与算力分配指数。
   \item
     能复述 Kaplan 等（2020）与 Hoffmann
     等（2022）的结论差异、拟合协议和公开系数的边界，不把``约 20
@@ -70601,16 +70634,18 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \item
     Q1：能写出并解释
     \(L(N,\allowbreak{}D)=L_\infty+A N^{-\alpha}+B D^{-\beta}\)
-    的每一项，说明为什么固定
-    \(L_\infty\)\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    的每一项，说明为什么固定 \(L_\infty\) 再拟合指数，以及固定与放开
+    \(L_\infty\)
+    时参数的可辨识性差异（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能从``前向 2 FLOPs、反向 4 FLOPs 每参数每 token''推出
-    \(C\approx 6ND\)，并在 \(C\)
-    固定时用拉格朗日乘子或直接求\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    \(C\approx 6ND\)，并在 \(C\) 固定时用拉格朗日乘子或直接求导得到最优
+    \(N^*\)、\(D^*\)
+    与算力分配指数（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能复述 Kaplan 等（2020）与 Hoffmann
     等（2022）的结论差异、拟合协议和公开系数的边界，不把``约 20
-    tokens/参数''当成所有预算\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    tokens/参数''当成所有预算的普适配方（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -70625,11 +70660,9 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把 Scaling Laws 当物理定律。}
-  它是在特定模型族、数据、优化器和尺度区间里的经验拟合；换\ldots；\textbf{把
-  \(L_\infty\) 与指数一起自由拟合，再把指数当独立发现。}
-  在有限尺度数据上，\(L_{\ldots}\)；\textbf{用单变量回归代替多变量拟合。}
-  如果点集里 \(N\) 与 \(D\) 同时变化，\(L\) 对 \(\ldots\)
+  \textbf{常见错误}：\textbf{把 Scaling Laws 当物理定律；}把
+  \(L_\infty\)
+  与指数一起自由拟合，再把指数当独立发现；**用单变量回归代替多变量拟合
 \end{itemize}
 
 \subsection{2.8
@@ -70687,14 +70720,14 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \tightlist
   \item
     Q1：能从 RoPE
-    的成对旋转公式推出``内积只依赖相对位置''，并解释为什么这一性质不代表可以无损外推到任意长度。（追问：如果去掉其中一个假设，结论会怎样？）
+    的成对旋转公式推出``内积只依赖相对位置''，并解释为什么这一性质不代表可以无损外推到任意长度（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能写出位置插值（PI）的位置映射、相对距离压缩比例，以及 NTK-aware
     与 YaRN 的直观差异；能说明训练-free
-    缩放与继续预训练各自解决什么问题\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    缩放与继续预训练各自解决什么问题、代价是什么（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能解释 ICL 不更新参数的含义、induction head
-    的``前文匹配---后继复制''直觉，以及角色/事实在内部有表示却未稳定约束输出的失败模式。（追问：如果去掉其中一个假设，结论会怎样？）
+    的``前文匹配---后继复制''直觉，以及角色/事实在内部有表示却未稳定约束输出的失败模式（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -70709,13 +70742,9 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把厂商宣传的上下文窗口当成有效上下文。}
-  128K 可输入不等于 128K
-  都能用；训练长度、位置编码\ldots；\textbf{把良性 NIAH 100\%
-  当成通用长上下文能力。} NIAH
-  测的是单条事实在良性干扰下的定位与复制\ldots；\textbf{以为 RoPE
-  的相对位置性质意味着无限外推无损。}
-  相对性是内积对平移不变，不代表训练时没见过的相对\ldots{}
+  \textbf{常见错误}：\textbf{把厂商宣传的上下文窗口当成有效上下文；}把良性
+  NIAH 100\% 当成通用长上下文能力；**以为 RoPE
+  的相对位置性质意味着无限外推无损
 \end{itemize}
 
 \subsection{3.1
@@ -70736,21 +70765,21 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \item
     能写出 MoE 的路由、top-\(k\)
     选择与``只在选中项上重新归一化''的门控公式，手算 logits 为
-    \([2,1,0,-1]\)、\(k=2\)
-    时的两种权重，并解释为什么不是先对全部专\ldots{}
+    \([2,1,0,-1]\)、\(k=2\) 时的两种权重，并解释为什么不是先对全部专家
+    softmax 再截断。
   \item
     能计算给定
     \(E,\allowbreak{}k,\allowbreak{}d_{\text{model}},\allowbreak{}d_{\text{ff}}\)
     下路由/专家/总参数/激活参数与激活比，区分``总参数''与``每 token
-    激活参数''，并说明它们对显存、FL\ldots{}
+    激活参数''，并说明它们对显存、FLOPs 与专家并行通信的不同含义。
   \item
     能解释容量因子与容量截断、overflow 与 token 丢弃，推导
     \(L_{\text{aux}}=E\sum_e f_eP_e\) 的边界与对路由 logits
-    的梯度，说明计数均衡与概率均\ldots{}
+    的梯度，说明计数均衡与概率均值均衡各自在惩罚什么。
   \item
     能读懂专家利用率、路由熵、assignment 熵与溢出指标，手算 \(E=8\)、4
     个专家各占 1/4 时的 assignment 熵 0.667，知道``熵接近
-    1''不等于``所有专家都健康''，并\ldots{}
+    1''不等于``所有专家都健康''，并能识别专家塌缩/静默死亡等失效。
   \end{itemize}
 \item
   \textbf{PPT/板书骨架}：
@@ -70780,17 +70809,18 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \item
     Q1：能写出 MoE 的路由、top-\(k\)
     选择与``只在选中项上重新归一化''的门控公式，手算 logits 为
-    \([2,1,0,-1]\)、\(k=2\)
-    \ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    \([2,1,0,-1]\)、\(k=2\) 时的两种权重，并解释为什么不是先对全部专家
+    softmax 再截断（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能计算给定
     \(E,\allowbreak{}k,\allowbreak{}d_{\text{model}},\allowbreak{}d_{\text{ff}}\)
-    下路由/专家/总参数/激活参数与激活比，区分``总参数''与``每
-    tok\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    下路由/专家/总参数/激活参数与激活比，区分``总参数''与``每 token
+    激活参数''，并说明它们对显存、FLOPs
+    与专家并行通信的不同含义（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能解释容量因子与容量截断、overflow 与 token 丢弃，推导
-    \(L_{\text{aux}}=E\sum_e f_eP_e\) 的边界与对路由
-    l\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    \(L_{\text{aux}}=E\sum_e f_eP_e\) 的边界与对路由 logits
+    的梯度，说明计数均衡与概率均值均衡各自在惩罚什么（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -70805,11 +70835,9 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{``MoE 省显存/省总参数。''} MoE 省的是每
-  token 的激活计算；专家参数仍要存，EP
-  还要\ldots；\textbf{把总参数当成单次前向参数。} 看到``总参数 80B、激活
-  3B''却在 dense 的 \(6ND\)、\ldots；\textbf{先对全部专家 softmax，再取
-  top-\(k\) 权重。} 这样选中项权重和小于 1，输出被额外\ldots{}
+  \textbf{常见错误}：\textbf{``MoE
+  省显存/省总参数；}把总参数当成单次前向参数；**先对全部专家
+  softmax，再取 top-\(k\) 权重
 \end{itemize}
 
 \subsection{3.2 注意力变体：MQA、GQA、MLA
@@ -70868,17 +70896,17 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \tightlist
   \item
     Q1：能写出 MHA、MQA、GQA 的查询头数 \(h\) 与 KV 头数 \(g\)
-    的关系，推导单序列 KV cache 字节公式，并解释``Q
-    头不变、只共享\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    的关系，推导单序列 KV cache 字节公式，并解释``Q 头不变、只共享
+    K/V''这一关键点（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能画出 MLA 的低秩投影---解压路径，写出
     \(W_{dkv},\allowbreak{}W_{uk},\allowbreak{}W_{uv}\)
     的形状，推导压缩前后的维度比，并说明为什么它不是``对 Q
-    做压\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    做压缩''（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能推导线性注意力交换乘法结合顺序后的复杂度
     \(O(Td^2)\)，并说明它为什么只是核化近似而非标准 softmax
-    的等价变形。（追问：如果去掉其中一个假设，结论会怎样？）
+    的等价变形（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -70893,11 +70921,9 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{``共享 KV 头几乎无损。''} GQA/MQA 减少的是
-  K/V 头数，Q 头数不变；没有训练或恢复时\ldots；\textbf{``MLA 就是对 Q
-  做低秩压缩/对注意力矩阵做低秩近似。''} MLA 压缩的是 K/V
-  的投影路径与\ldots；\textbf{``MLA 只缓存一个 \(r\) 维向量，所以标准
-  MLA 的缓存就一定是 \(BTrb_w\)。''}\ldots{}
+  \textbf{常见错误}：\textbf{``共享 KV 头几乎无损；}``MLA 就是对 Q
+  做低秩压缩/对注意力矩阵做低秩近似；**``MLA 只缓存一个 \(r\)
+  维向量，所以标准 MLA 的缓存就一定是 \(BTrb_w\)
 \end{itemize}
 
 \subsection{3.3 FlashAttention 与 IO 感知计算：分块、online softmax
@@ -70921,7 +70947,7 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \item
     能推导 online softmax 的 running max \(m\)、running sum
     \(l\)、未归一化输出累加器 \(\text{acc}\)
-    的更新公式，并解释它为何与全局 s\ldots{}
+    的更新公式，并解释它为何与全局 softmax 数学等价、数值更稳定。
   \item
     能写出朴素与分块注意力的虚拟 IO 闭式，计算不同 tile 下的
     \texttt{io\_\allowbreak{}bytes\_\allowbreak{}naive}/\texttt{io\_\allowbreak{}bytes\_\allowbreak{}tiled}，并说明小 tile
@@ -70958,15 +70984,17 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \item
     Q1：能画出标准注意力与分块注意力在 HBM/SRAM 之间的数据流，说明
     \(S\)、\(P\) 物化带来的 \(O(T^2)\)
-    访存为什么是瓶颈。（追问：如果去掉其中一个假设，结论会怎样？）
+    访存为什么是瓶颈（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能推导 online softmax 的 running max \(m\)、running sum
-    \(l\)、未归一化输出累加器
-    \(\text{acc}\ldots\)（追问：如果去掉其中一个假设，结论会怎样？）
+    \(l\)、未归一化输出累加器 \(\text{acc}\)
+    的更新公式，并解释它为何与全局 softmax
+    数学等价、数值更稳定（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能写出朴素与分块注意力的虚拟 IO 闭式，计算不同 tile 下的
     \texttt{io\_\allowbreak{}bytes\_\allowbreak{}naive}/\texttt{io\_\allowbreak{}bytes\_\allowbreak{}tiled}，并说明小 tile
-    为\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    为什么可能让分块实现反而更费
+    IO（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -70982,10 +71010,8 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：\textbf{``FlashAttention 降低了注意力的 FLOPs
-  复杂度。''} 前向仍是 \(QK^\top\ldots\)；\textbf{``分块总是省 IO，tile
-  越小越省。''} 分块把 score 留在 SRAM，但每个 query
-  \ldots；\textbf{``online softmax 是近似，和全局 softmax 不一样。''}
-  online softm\ldots{}
+  复杂度；}``分块总是省 IO，tile 越小越省；**``online softmax
+  是近似，和全局 softmax 不一样
 \end{itemize}
 
 \subsection{3.4 量化：仿射映射、组级 INT8/INT4、校准与
@@ -71014,7 +71040,7 @@ GPTQ}\label{ux91cfux5316ux4effux5c04ux6620ux5c04ux7ec4ux7ea7-int8int4ux6821ux51c
   \item
     能写出 GPTQ 的层输出误差目标
     \(\operatorname{tr}((W-\hat W)H(W-\hat W)^\top)\) 与逐列逆 Hessian
-    补偿更新，解释权重 MSE 上升而匹\ldots{}
+    补偿更新，解释权重 MSE 上升而匹配校准下输出 MSE 下降为什么不矛盾。
   \item
     能解释 PTQ 与 QAT 的区别、校准集分布与执行后端为何是 PTQ
     产物的一部分，并说明激活离群、KV key 均值偏移为什么让量化更难。
@@ -71046,15 +71072,16 @@ GPTQ}\label{ux91cfux5316ux4effux5c04ux6620ux5c04ux7ec4ux7ea7-int8int4ux6821ux51c
   \item
     Q1：能写出对称与非对称仿射量化的 \(s,z,q\) 公式、反量化
     \((q-z)s\)，并说明对称范围 \([-q_{\max},\allowbreak{}q_{\max}]\)
-    与二进\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    与二进制补码表示的区别（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能推导组级量化的字节/元数据开销，解释为什么 INT8
     往往接近无损、INT4 需要
-    group=\allowbreak{}32--64、非对称对偏移分布更友好，以及``字节比''不等于实际\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    group=\allowbreak{}32--64、非对称对偏移分布更友好，以及``字节比''不等于实际显存占用（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能写出 GPTQ 的层输出误差目标
-    \(\operatorname{tr}((W-\hat W)H(W-\hat W)^\top)\) 与逐列逆
-    Hessia\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    \(\operatorname{tr}((W-\hat W)H(W-\hat W)^\top)\) 与逐列逆 Hessian
+    补偿更新，解释权重 MSE 上升而匹配校准下输出 MSE
+    下降为什么不矛盾（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -71070,12 +71097,8 @@ GPTQ}\label{ux91cfux5316ux4effux5c04ux6620ux5c04ux7ec4ux7ea7-int8int4ux6821ux51c
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：\textbf{``量化就是有损压缩，权重 MSE
-  越小模型一定越好。''} 权重
-  MSE/余弦只是重建指标，真正影响输出\ldots；\textbf{``4-bit 字节比
-  0.25，所以显存/带宽一定降到 1/4。''}
-  `bytes\_\allowbreak{}ratio=\allowbreak{}bit\ldots；\textbf{``GPTQ
-  永远比朴素量化好，校准集随便取就行。''} GPTQ 优化的是校准分布下的
-  \(H\)-加权\ldots{}
+  越小模型一定越好；}``4-bit 字节比 0.25，所以显存/带宽一定降到
+  1/4；**``GPTQ 永远比朴素量化好，校准集随便取就行
 \end{itemize}
 
 \subsection{3.5
@@ -71096,14 +71119,15 @@ GPTQ}\label{ux91cfux5316ux4effux5c04ux6620ux5c04ux7ec4ux7ea7-int8int4ux6821ux51c
   \item
     能写出教师-学生的蒸馏损失
     \(\alpha\,\mathrm{CE}+(1-\alpha)T^2\mathrm{KL}(p_s^T\Vert p_t^T)\)，解释温度
-    \(T\)、权重 \(\alpha\ldots\)
+    \(T\)、权重 \(\alpha\)、KL 方向、教师 detach 与
+    \texttt{ignore\_\allowbreak{}index} 的作用。
   \item
     能区分 logit
     蒸馏、特征蒸馏与自蒸馏，说明教师必须更强、容量差距与词表/架构对齐为什么重要，以及蒸馏何时可能无效甚至有害。
   \item
     能写出注意力头与 SwiGLU 通道的 magnitude
     重要性分数，计算结构化剪枝后的参数变化（头 \(4dd_h\)/个、FFN 通道
-    \(3d\)/个），并区分结构化裁剪与非结构化稀疏的速度\ldots{}
+    \(3d\)/个），并区分结构化裁剪与非结构化稀疏的速度/显存含义。
   \item
     能解释恢复微调的流程、收益与不保证性，并结合压缩技术交互与推理重要性归因讨论``量化+剪枝+恢复''不能盲目叠加、PPL
     不足以验收。
@@ -71135,14 +71159,17 @@ GPTQ}\label{ux91cfux5316ux4effux5c04ux6620ux5c04ux7ec4ux7ea7-int8int4ux6821ux51c
   \tightlist
   \item
     Q1：能写出教师-学生的蒸馏损失
-    \(\alpha\,\mathrm{CE}+(1-\alpha)T^2\mathrm{KL}(p_s^T\Vert p_t^T)\ldots\)（追问：如果去掉其中一个假设，结论会怎样？）
+    \(\alpha\,\mathrm{CE}+(1-\alpha)T^2\mathrm{KL}(p_s^T\Vert p_t^T)\)，解释温度
+    \(T\)、权重 \(\alpha\)、KL 方向、教师 detach 与
+    \texttt{ignore\_\allowbreak{}index}
+    的作用（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能区分 logit
-    蒸馏、特征蒸馏与自蒸馏，说明教师必须更强、容量差距与词表/架构对齐为什么重要，以及蒸馏何时可能无效甚至有害。（追问：如果去掉其中一个假设，结论会怎样？）
+    蒸馏、特征蒸馏与自蒸馏，说明教师必须更强、容量差距与词表/架构对齐为什么重要，以及蒸馏何时可能无效甚至有害（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能写出注意力头与 SwiGLU 通道的 magnitude
     重要性分数，计算结构化剪枝后的参数变化（头 \(4dd_h\)/个、FFN 通道
-    \(3d\)/个\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    \(3d\)/个），并区分结构化裁剪与非结构化稀疏的速度/显存含义（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -71157,11 +71184,9 @@ GPTQ}\label{ux91cfux5316ux4effux5c04ux6620ux5c04ux7ec4ux7ea7-int8int4ux6821ux51c
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{``只要做蒸馏就比普通监督好；教师越强越好。''}
-  蒸馏的前提是教师确实更强、词表/任务对齐且软目标可靠；\ldots；\textbf{``温度
-  \(T\) 只是缩放 logits，\(T^2\) 是可有可无的常数。''} \(T\)
-  改变软\ldots；\textbf{``KL 方向无所谓，反正最小值都是 \(p_s=p_t\)。''}
-  本章代码是 \(\mathrm{KL\ldots}\)
+  \textbf{常见错误}：\textbf{``只要做蒸馏就比普通监督好；教师越强越好；}``温度
+  \(T\) 只是缩放 logits，\(T^2\) 是可有可无的常数；**``KL
+  方向无所谓，反正最小值都是 \(p_s=p_t\)
 \end{itemize}
 
 \subsection{3.6 性能建模与硬件效率：Roofline、算术强度、MFU
@@ -71183,18 +71208,21 @@ GPTQ}\label{ux91cfux5316ux4effux5c04ux6620ux5c04ux7ec4ux7ea7-int8int4ux6821ux51c
     能定义算术强度
     \(I=\text{FLOPs}/\allowbreak{}\text{bytes}\)、硬件脊点
     \(I_{\text{ridge}}=\text{peak}/\allowbreak{}\text{BW}\)，写出
-    roofline\ldots{}
+    roofline 可达算力
+    \(\min(\text{peak},\allowbreak{}\text{BW}\cdot I)\)、瓶颈判定与可达
+    MFU 上界，并说明脊点处的约定。
   \item
     能推导训练单步 FLOPs \(3B(2PT+4LT^2d)\)
     与字节（权重+保存激活），以及 decode 单步 FLOPs \(2PB\)
-    与字节（权重+KV cache），解释 batch/\ldots{}
+    与字节（权重+KV cache），解释 batch/序列长度/dtype
+    如何改变算术强度与瓶颈。
   \item
     能计算权重、saved-for-backward 激活、KV cache
     的字节闭式与重计算近似，区分``权重读取+激活字节''与完整训练显存（梯度、优化器状态、碎片、通信）。
   \item
     能读懂 CPU 标定的带宽/矩阵乘峰值、median 与 peak 的差异、ridge point
     与共享主机噪声，说明为何本章数字只标定该云主机、不是 GPU
-    峰值，也不能把 \texttt{mfu} 上界当实\ldots{}
+    峰值，也不能把 \texttt{mfu} 上界当实测 MFU。
   \end{itemize}
 \item
   \textbf{PPT/板书骨架}：
@@ -71225,14 +71253,19 @@ GPTQ}\label{ux91cfux5316ux4effux5c04ux6620ux5c04ux7ec4ux7ea7-int8int4ux6821ux51c
   \item
     Q1：能定义算术强度
     \(I=\text{FLOPs}/\allowbreak{}\text{bytes}\)、硬件脊点
-    \(I_{\text{ridge}}=\text{peak}/\allowbreak{}\)（追问：如果去掉其中一个假设，结论会怎样？）
+    \(I_{\text{ridge}}=\text{peak}/\allowbreak{}\text{BW}\)，写出
+    roofline 可达算力
+    \(\min(\text{peak},\allowbreak{}\text{BW}\cdot I)\)、瓶颈判定与可达
+    MFU
+    上界，并说明脊点处的约定（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能推导训练单步 FLOPs \(3B(2PT+4LT^2d)\)
     与字节（权重+保存激活），以及 decode 单步 FLOPs \(2PB\)
-    与字节（权重\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    与字节（权重+KV cache），解释 batch/序列长度/dtype
+    如何改变算术强度与瓶颈（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能计算权重、saved-for-backward 激活、KV cache
-    的字节闭式与重计算近似，区分``权重读取+激活字节''与完整训练显存（梯度、优化器状态、\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    的字节闭式与重计算近似，区分``权重读取+激活字节''与完整训练显存（梯度、优化器状态、碎片、通信）（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -71248,10 +71281,8 @@ GPTQ}\label{ux91cfux5316ux4effux5c04ux6620ux5c04ux7ec4ux7ea7-int8int4ux6821ux51c
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：\textbf{``Roofline MFU=1 就代表 kernel
-  跑满峰值。''} 本章 \texttt{mfu} 是
-  `min(\ldots；\textbf{``算术强度是模型的固有属性/只由参数量决定。''}
-  \(I=F/Q\) 依赖 workload：batc\ldots；\textbf{``训练一定
-  compute-bound、decode 一定 memory-bound。''} 在本 La\ldots{}
+  跑满峰值；}``算术强度是模型的固有属性/只由参数量决定；**``训练一定
+  compute-bound、decode 一定 memory-bound
 \end{itemize}
 
 \subsection{4.1 指令微调 SFT}\label{ux6307ux4ee4ux5faeux8c03-sft-1}
@@ -71303,13 +71334,13 @@ GPTQ}\label{ux91cfux5316ux4effux5c04ux6620ux5c04ux7ec4ux7ea7-int8int4ux6821ux51c
   \begin{itemize}
   \tightlist
   \item
-    Q1：能区分指令数据与预训练语料构造。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：能区分指令数据与预训练语料构造（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：写出 response-only
-    监督损失。（追问：如果去掉其中一个假设，结论会怎样？）
+    监督损失（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：解释对话模板、loss mask 与
-    packing。（追问：如果去掉其中一个假设，结论会怎样？）
+    packing（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -71325,9 +71356,8 @@ GPTQ}\label{ux91cfux5316ux4effux5c04ux6620ux5c04ux7ec4ux7ea7-int8int4ux6821ux51c
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：\textbf{prompt
-  计入监督损失}：很多初学者直接把整段序列的交叉熵当损失。这样模型最早学会的是高频、可预测\ldots；\textbf{多轮只监督最后一轮}：这一做法并非永远错误，但它必须是有意识的设计选择。若只监督最后一轮，前面轮次的
-  \ldots；\textbf{学习率过大致通用能力遗忘}：SFT
-  数据分布通常远窄于预训练语料，优化步长大、步数多会把参数拉离预训练\ldots{}
+  计入监督损失}：很多初学者直接把整段序列的交叉熵当损失；\textbf{多轮只监督最后一轮}：这一做法并非永远错误，但它必须是有意识的设计选择；\textbf{学习率过大致通用能力遗忘}：SFT
+  数据分布通常远窄于预训练语料，优化步长大、步数多会把参数拉离预训练较优点
 \end{itemize}
 
 \subsection{4.2 奖励建模与
@@ -71381,13 +71411,13 @@ RLHF}\label{ux5956ux52b1ux5efaux6a21ux4e0e-rlhf-1}
   \tightlist
   \item
     Q1：写出并解释 BT
-    偏好模型。（追问：如果去掉其中一个假设，结论会怎样？）
+    偏好模型（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：实现 RM
-    损失并识别偏好偏差。（追问：如果去掉其中一个假设，结论会怎样？）
+    损失并识别偏好偏差（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：推导带 KL 的策略目标与 clipped
-    surrogate。（追问：如果去掉其中一个假设，结论会怎样？）
+    surrogate（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -71404,9 +71434,9 @@ RLHF}\label{ux5956ux52b1ux5efaux6a21ux4e0e-rlhf-1}
 \item
   \textbf{常见错误}：\textbf{把 RM 分当绝对效用}：RM
   只通过偏好差训练，所有分数同时加常数不改变损失；不同
-  RM、不同提示、\ldots；\textbf{KL 加错位置或漏参考模型}：KL
-  包含新策略与参考策略的 log
-  概率差，参考策略必须冻结。常见错误\ldots；\textbf{偏好数据不做顺序平衡}：标注界面中先出现的回答更容易被选，模型会学到位置而非质量。构造训练对时至少让左\ldots{}
+  RM、不同提示、不同尺度的分数不能直接比较；\textbf{KL
+  加错位置或漏参考模型}：KL 包含新策略与参考策略的 log
+  概率差，参考策略必须冻结；\textbf{偏好数据不做顺序平衡}：标注界面中先出现的回答更容易被选，模型会学到位置而非质量
 \end{itemize}
 
 \subsection{4.3 DPO
@@ -71459,13 +71489,13 @@ RLHF}\label{ux5956ux52b1ux5efaux6a21ux4e0e-rlhf-1}
   \begin{itemize}
   \tightlist
   \item
-    Q1：推导约束最优策略闭式形式并反解隐含奖励。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：推导约束最优策略闭式形式并反解隐含奖励（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：写出 DPO
-    损失并解释符号。（追问：如果去掉其中一个假设，结论会怎样？）
+    损失并解释符号（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：说清 DPO 与 BT/RLHF
-    的等价关系及成立假设。（追问：如果去掉其中一个假设，结论会怎样？）
+    的等价关系及成立假设（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -71482,10 +71512,12 @@ RLHF}\label{ux5956ux52b1ux5efaux6a21ux4e0e-rlhf-1}
 \item
   \textbf{常见错误}：\textbf{以为不需要参考模型}：DPO
   的隐含奖励定义中显式包含
-  \(\log\pi_{\text{ref}}\ldots\)；\textbf{隐含奖励与显式 RM
-  分混用}：\(\hat r=\beta\log(\pi_\theta/\allowbreak{}\pi_{\ldots}\)；\textbf{忽视离线分布与当前策略
-  mismatch}：DPO
-  训练后策略会变化，但偏好数据没有随之更新。部署时分\ldots{}
+  \(\log\pi_{\text{ref}}\)，没有参考模型，损失变成对 winner 的 SFT 与对
+  loser 的负 SFT 的拼接，失去了 KL 锚点；\textbf{隐含奖励与显式 RM
+  分混用}：\(\hat r=\beta\log(\pi_\theta/\allowbreak{}\pi_{\text{ref}})\)
+  只在同一提示下比较两个回答时有意义，且省略了与提示有关的
+  \(\beta\log Z(x)\)；\textbf{忽视离线分布与当前策略 mismatch}：DPO
+  训练后策略会变化，但偏好数据没有随之更新
 \end{itemize}
 
 \subsection{4.4
@@ -71544,14 +71576,14 @@ RLHF}\label{ux5956ux52b1ux5efaux6a21ux4e0e-rlhf-1}
   \tightlist
   \item
     Q1：从期望奖励目标推出 REINFORCE 梯度，解释 baseline
-    为何无偏且能降方差。（追问：如果去掉其中一个假设，结论会怎样？）
+    为何无偏且能降方差（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：写出 RLOO 与 GRPO 的组内基线和标准化优势，说明 \(G=1\)
-    或组内全对/全错时为何失效。（追问：如果去掉其中一个假设，结论会怎样？）
+    或组内全对/全错时为何失效（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：实现 token 级重要性采样、clip 与 KL 估计器，分清
-    \(\pi_\theta\)、\(\pi_{\text{old}}\) 与
-    \(\pi_{\ldots}\)（追问：如果去掉其中一个假设，结论会怎样？）
+    \(\pi_\theta\)、\(\pi_{\text{old}}\) 与 \(\pi_{\text{ref}}\)
+    三个角色（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -71567,9 +71599,10 @@ RLHF}\label{ux5956ux52b1ux5efaux6a21ux4e0e-rlhf-1}
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：baseline 使用依赖动作的
-  \(b(y)\)，把有偏估计当成降方差。；把 GRPO 说成``去掉 critic 的
-  PPO''，忽略组内基线和标准化；把 \texttt{grpo\_std} 的低/\ldots；把 KL
-  估计里的 \(\pi_{\text{ref}}\) 写成 \(\pi_{\text{old}}\)\ldots{}
+  \(b(y)\)，把有偏估计当成降方差；把 GRPO 说成``去掉 critic 的
+  PPO''，忽略组内基线和标准化；把 \texttt{grpo\_std}
+  的低/高梯度二阶矩简单当作算法优劣；把 KL 估计里的 \(\pi_{\text{ref}}\)
+  写成 \(\pi_{\text{old}}\)；把二次近似当作标准 KL
 \end{itemize}
 
 \subsection{4.5
@@ -71623,12 +71656,12 @@ RLHF}\label{ux5956ux52b1ux5efaux6a21ux4e0e-rlhf-1}
   \tightlist
   \item
     Q1：说明 CoT
-    数据训练与推理采样的分工。（追问：如果去掉其中一个假设，结论会怎样？）
+    数据训练与推理采样的分工（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q2：区分 ORM/PRM。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q2：区分 ORM/PRM（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：实现 best-of-N 与
-    self-consistency。（追问：如果去掉其中一个假设，结论会怎样？）
+    self-consistency（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -71644,10 +71677,13 @@ RLHF}\label{ux5956ux52b1ux5efaux6a21ux4e0e-rlhf-1}
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：\textbf{CoT
-  当成不挑任务的万能提示}：思维链对多步算术、符号推理、需要分解的任务帮助大，但对简单事实检索、\ldots；\textbf{忽视
+  当成不挑任务的万能提示}：思维链对多步算术、符号推理、需要分解的任务帮助大，但对简单事实检索、短回答任务可能增加错误与延迟；CoT
+  也不是``越长越对''，错误的中间步骤会累积并被后续文本``合理化''；\textbf{忽视
   PRM 标注与步骤对齐成本}：PRM
-  需要步骤级标签或自动步骤分割，步骤边界不唯一，标注一致性低\ldots；\textbf{以为
-  best-of-N 收益线性随 N 增长}：独立假设下 pass@N 是 \(1-(1-p)^N\ldots\)
+  需要步骤级标签或自动步骤分割，步骤边界不唯一，标注一致性低；把 PRM
+  用于新领域时，步骤分布偏移会让分数失灵；\textbf{以为 best-of-N
+  收益线性随 N 增长}：独立假设下 pass@N 是
+  \(1-(1-p)^N\)，边际收益指数衰减；实际中还受打分器误差、采样重复、题目难度分布影响
 \end{itemize}
 
 \subsection{4.6 RL
@@ -71701,13 +71737,13 @@ RLHF}\label{ux5956ux52b1ux5efaux6a21ux4e0e-rlhf-1}
   \tightlist
   \item
     Q1：描述
-    rollout/训练解耦的数据流与接口。（追问：如果去掉其中一个假设，结论会怎样？）
+    rollout/训练解耦的数据流与接口（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：说明 off-policy 为何需校正及 TIS
-    思路。（追问：如果去掉其中一个假设，结论会怎样？）
+    思路（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：识别引擎不一致导致 logprob
-    不可比。（追问：如果去掉其中一个假设，结论会怎样？）
+    不可比（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -71723,9 +71759,11 @@ RLHF}\label{ux5956ux52b1ux5efaux6a21ux4e0e-rlhf-1}
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：\textbf{off-policy 数据直接复用不校正}：认为``有
-  PPO clip 就不需要重要性采样''，或把旧数\ldots；\textbf{KL
+  PPO clip 就不需要重要性采样''，或把旧数据直接喂给当前策略；\textbf{KL
   升高不干预}：KL
-  相对参考模型持续上升说明策略偏离初始行为，可能产生格式退化、重复、拒答或奖励\ldots；\textbf{只看奖励总量不看分布/长度/熵}：总奖励上升可能来自长度膨胀、格式堆砌或某个高权重分项；必须按样本类型\ldots{}
+  相对参考模型持续上升说明策略偏离初始行为，可能产生格式退化、重复、拒答或奖励黑客；应设阈值与告警，检查学习率、KL
+  系数 \(\beta\)、参考模型是否冻结、是否把 KL
+  与重要性比混淆；\textbf{只看奖励总量不看分布/长度/熵}：总奖励上升可能来自长度膨胀、格式堆砌或某个高权重分项；必须按样本类型、长度分桶、分位数看奖励，并同时监控熵、长度、解析失败率与留出正确率
 \end{itemize}
 
 \subsection{4.7 参数高效微调
@@ -71779,13 +71817,13 @@ PEFT}\label{ux53c2ux6570ux9ad8ux6548ux5faeux8c03-peft-1}
   \tightlist
   \item
     Q1：推导 LoRA 低秩分解并解释
-    rank、alpha、缩放。（追问：如果去掉其中一个假设，结论会怎样？）
+    rank、alpha、缩放（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：实现 LoRA
-    注入与权重合并。（追问：如果去掉其中一个假设，结论会怎样？）
+    注入与权重合并（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：比较 LoRA/\allowbreak{}adapter/\allowbreak{}prefix
-    取舍。（追问：如果去掉其中一个假设，结论会怎样？）
+    取舍（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -71801,10 +71839,11 @@ PEFT}\label{ux53c2ux6570ux9ad8ux6548ux5faeux8c03-peft-1}
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：\textbf{注入错误模块}：LoRA
-  应注入到目标线性层的权重更新上，而不是任意把输入/输出维度复制；注入层名、模\ldots；\textbf{漏
+  应注入到目标线性层的权重更新上，而不是任意把输入/输出维度复制；注入层名、模块类型、形状要核对；\textbf{漏
   \(\alpha/r\) 缩放}：前向与合并公式都必须乘
-  \(\alpha/r\)；漏乘会让本地实\ldots；\textbf{合并后不做等价校验}：合并脚本可能转置错、dtype
-  转换错、缩放错；必须在固定 batch 上比较合\ldots{}
+  \(\alpha/r\)；漏乘会让本地实验的有效学习率与论文报告不一致，合并后的模型也可能与训练时不同；\textbf{合并后不做等价校验}：合并脚本可能转置错、dtype
+  转换错、缩放错；必须在固定 batch 上比较合并前后输出，报告最大绝对差与
+  allclose
 \end{itemize}
 
 \subsection{4.8
@@ -71858,11 +71897,11 @@ PEFT}\label{ux53c2ux6570ux9ad8ux6548ux5faeux8c03-peft-1}
   \tightlist
   \item
     Q1：描述拒绝采样与 self-instruct
-    式构造。（追问：如果去掉其中一个假设，结论会怎样？）
+    式构造（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q2：识别蒸馏偏差与递归坍缩。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q2：识别蒸馏偏差与递归坍缩（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q3：实现任务算术式合并并测干扰。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q3：实现任务算术式合并并测干扰（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -71879,7 +71918,8 @@ PEFT}\label{ux53c2ux6570ux9ad8ux6548ux5faeux8c03-peft-1}
 \item
   \textbf{常见错误}：\textbf{合成只看正确率不看多样性}：过滤后
   \texttt{filtered\_\allowbreak{}accuracy=\allowbreak{}1.\allowbreak{}0}
-  可能以牺牲覆盖为代\ldots；\textbf{教师偏差当标准答案蒸馏}：教师模型可能错、可能有长度/格式偏好；硬标签蒸馏会把错误直接教给学生，软标签\ldots；\textbf{多代自举坍缩不监控}：递归合成没有真实数据锚点会逐代丢失尾部；需要保留真实/人工数据、多样性过滤、跨代\ldots{}
+  可能以牺牲覆盖为代价；必须同时看样本数、熵、n-gram
+  多样性、支撑集、按题型覆盖与真实数据距离；\textbf{教师偏差当标准答案蒸馏}：教师模型可能错、可能有长度/格式偏好；硬标签蒸馏会把错误直接教给学生，软标签蒸馏会把错误分布也学走；\textbf{多代自举坍缩不监控}：递归合成没有真实数据锚点会逐代丢失尾部；需要保留真实/人工数据、多样性过滤、跨代熵/覆盖监控
 \end{itemize}
 
 \subsection{5.1 推理数学与瓶颈：KV cache、prefill/decode 与
@@ -71934,13 +71974,13 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \tightlist
   \item
     Q1：能手推 KV cache
-    容量公式，代入一组配置算对字节数。（追问：如果去掉其中一个假设，结论会怎样？）
+    容量公式，代入一组配置算对字节数（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能区分 prefill 与 decode 的
-    FLOPs、访存量与算术强度，判断各自瓶颈。（追问：如果去掉其中一个假设，结论会怎样？）
+    FLOPs、访存量与算术强度，判断各自瓶颈（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能定义并估算
-    TTFT、TPOT、吞吐，说明排队时间该记在哪一项。（追问：如果去掉其中一个假设，结论会怎样？）
+    TTFT、TPOT、吞吐，说明排队时间该记在哪一项（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -71955,11 +71995,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{用同一个算术强度评估 prefill 与
-  decode。}prefill 一次读权重服务 \(n_{\ldots}\)；\textbf{KV
-  容量公式漏因子或混入权重。}漏掉 K/V
-  两份会少算一半，漏掉字节宽会把元素数当字节数，把权重加\ldots；\textbf{TTFT/TPOT/吞吐口径混乱。}把排队时间记入
-  TPOT、把 decode 记入 TTFT、用 T\ldots{}
+  \textbf{常见错误}：\textbf{用同一个算术强度评估 prefill 与 decode；}KV
+  容量公式漏因子或混入权重；**TTFT/\allowbreak{}TPOT/吞吐口径混乱
 \end{itemize}
 
 \subsection{5.2 解码加速}\label{ux89e3ux7801ux52a0ux901f-1}
@@ -72011,13 +72048,13 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \begin{itemize}
   \tightlist
   \item
-    Q1：推导接受率与期望加速比。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：推导接受率与期望加速比（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：从零实现草稿-验证并在 CPU
-    模拟。（追问：如果去掉其中一个假设，结论会怎样？）
+    模拟（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：说明 Medusa/\allowbreak{}EAGLE
-    与早退出思路。（追问：如果去掉其中一个假设，结论会怎样？）
+    与早退出思路（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -72032,11 +72069,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{高接受率等于高加速比。}接受率只决定期望产出；若草稿自身开销大（\(c\)
-  接近 1）或 \(m\)
-  \ldots；\textbf{忽略草稿自身开销。}草稿模型前向、额外同步、KV
-  管理、树状掩码构造都要计入成本。只把 \(m\)
-  步\ldots；\textbf{拒绝采样破坏分布。}标准拒绝采样是\textbf{保持}目标分布的；但贪心接受、只从目标重采、漏掉残差归一化、或\ldots{}
+  \textbf{常见错误}：\textbf{高接受率等于高加速比；}忽略草稿自身开销。\textbf{草稿模型前向、额外同步、KV
+  管理、树状掩码构造都要计入成本；}拒绝采样破坏分布
 \end{itemize}
 
 \subsection{5.3
@@ -72094,14 +72128,14 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \item
     Q1：能用排队论语言解释到达率、服务率、利用率与等待时间，说明为什么
     \(\rho\) 接近 1
-    时尾延迟急剧恶化。（追问：如果去掉其中一个假设，结论会怎样？）
+    时尾延迟急剧恶化（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能对比 static batching 与 continuous batching 的执行时间线，解释
     iteration-level
-    调度如何减少空泡。（追问：如果去掉其中一个假设，结论会怎样？）
+    调度如何减少空泡（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能说清 PagedAttention、prefix caching、chunked prefill、PD
-    分离的动机、收益与代价。（追问：如果去掉其中一个假设，结论会怎样？）
+    分离的动机、收益与代价（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -72116,9 +72150,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把调度策略当模型优化。}调度不改变模型权重与输出分布，只改变请求何时占用资源。模型能力问题（回答质量差\ldots；\textbf{忽略长尾拖累整批。}静态批处理的实际耗时由最长输出决定，batch
-  内输出长度方差越大，短请求的浪费越\ldots；\textbf{以为 prefix
-  命中率恒定。}命中率随请求构成、缓存容量、淘汰策略与缓存热启动变化；冷启动、低频长\ldots{}
+  \textbf{常见错误}：\textbf{把调度策略当模型优化。}调度不改变模型权重与输出分布，只改变请求何时占用资源；\textbf{忽略长尾拖累整批；}以为
+  prefix 命中率恒定
 \end{itemize}
 
 \subsection{5.4 分布式推理}\label{ux5206ux5e03ux5f0fux63a8ux7406-1}
@@ -72173,14 +72206,14 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \begin{itemize}
   \tightlist
   \item
-    Q1：区分张量并行（TP）、流水线并行（PP）、专家并行（EP）与多副本（replica）分别切什么、解决什么问题。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：区分张量并行（TP）、流水线并行（PP）、专家并行（EP）与多副本（replica）分别切什么、解决什么问题（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能推导并手算 TP all-reduce 通信量、PP 气泡比例、EP
     路由通信与多副本 KV
-    传输量。（追问：如果去掉其中一个假设，结论会怎样？）
+    传输量（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能解释 TP/PP/EP
-    在推理与训练中的差异，特别是低并发单请求下的延迟敏感与气泡问题。（追问：如果去掉其中一个假设，结论会怎样？）
+    在推理与训练中的差异，特别是低并发单请求下的延迟敏感与气泡问题（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -72195,9 +72228,7 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把训练并行原样套到推理。}训练有梯度、优化器状态、反向通信与大量微批填流水线；推理只有权重+KV、每步\ldots；\textbf{忽略推理每步都要通信。}TP
-  不是一次性切分，decode 每生成一个 token 都要做
-  \(2L\ldots\)；\textbf{把多副本当成分布式并行。}副本不切模型、不降单请求显存，只线性扩吞吐与容错；模型放不下时加副本无用，副\ldots{}
+  \textbf{常见错误}：\textbf{把训练并行原样套到推理；}忽略推理每步都要通信；**把多副本当成分布式并行
 \end{itemize}
 
 \subsection{5.5 部署与运维}\label{ux90e8ux7f72ux4e0eux8fd0ux7ef4-1}
@@ -72251,13 +72282,13 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \begin{itemize}
   \tightlist
   \item
-    Q1：能比较主流推理引擎的设计取向（调度与分页、前缀缓存与结构化调用、编译与内核融合），说明各自适合的场景，且不依赖宣传数字。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：能比较主流推理引擎的设计取向（调度与分页、前缀缓存与结构化调用、编译与内核融合），说明各自适合的场景，且不依赖宣传数字（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能写出包含重试、失败与闲置的单位成功 token 成本模型，并用 Lab
-    读数解释量化、批处理与重试率对成本的影响。（追问：如果去掉其中一个假设，结论会怎样？）
+    读数解释量化、批处理与重试率对成本的影响（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能按峰值到达率、TPOT 与 SLO
-    反推副本数与冗余，说明为什么不能按均值流量做容量规划。（追问：如果去掉其中一个假设，结论会怎样？）
+    反推副本数与冗余，说明为什么不能按均值流量做容量规划（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -72272,10 +72303,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{按宣传数字选型。}论文或厂商 benchmark
-  的吞吐、延迟是在固定模型、固定长度、无排队、特定硬件\ldots；\textbf{忽略成功率与重试成本。}只看成功请求的延迟或名义吞吐，会把失败重试消耗的
-  GPU 时间藏起来；`no\_\ldots；\textbf{用平均延迟定
-  SLO。}平均值会被大量短请求拉低，少数长请求与排队尾延迟才决定用户体验与超时率；SLO\ldots{}
+  \textbf{常见错误}：\textbf{按宣传数字选型；}忽略成功率与重试成本；**用平均延迟定
+  SLO
 \end{itemize}
 
 \subsection{5.6
@@ -72301,7 +72330,7 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \item
     能读懂 CPU 小模型 Lab 的
     \texttt{kv\_bytes}、\texttt{forward\_ms}、\texttt{budget\_\allowbreak{}total\_\allowbreak{}mb}、\texttt{peak\_\allowbreak{}mem\_\allowbreak{}mb}
-    与 \texttt{model\_\allowbreak{}configs} 读数，说明回退\ldots{}
+    与 \texttt{model\_\allowbreak{}configs} 读数，说明回退实验的边界。
   \item
     能梳理私有化部署的合规与运维要点（数据不出域、日志、更新与回滚、密钥与访问控制），并明确不构成法律意见。
   \end{itemize}
@@ -72331,15 +72360,16 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \begin{itemize}
   \tightlist
   \item
-    Q1：能说明端侧的内存、带宽、功耗/热与延迟约束，以及它们与云端服务的区别。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：能说明端侧的内存、带宽、功耗/热与延迟约束，以及它们与云端服务的区别（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能用``权重+KV+激活+运行时''预算公式判断模型能否装入给定设备，并手算
     4-bit/\allowbreak{}FP16 的 1.5B/7B
-    配置。（追问：如果去掉其中一个假设，结论会怎样？）
+    配置（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能读懂 CPU 小模型 Lab 的
     \texttt{kv\_bytes}、\texttt{forward\_ms}、\texttt{budget\_\allowbreak{}total\_\allowbreak{}mb}、\texttt{peak\_\allowbreak{}mem\_\allowbreak{}mb}
-    与 `mo\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    与 \texttt{model\_\allowbreak{}configs}
+    读数，说明回退实验的边界（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -72354,11 +72384,7 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把服务端压缩手段直接搬到端侧。}服务端的连续批处理、TP、大
-  batch
-  在单用户设备上不适用；端侧需\ldots；\textbf{忽略功耗与热约束。}端侧长时间满载会降频，TPOT
-  随时间变差、电量快速下降；只看短时
-  benchma\ldots；\textbf{以为本地推理天然合规。}本地运行仍可能有日志、遥测、崩溃上报回传云端，模型与适配器许可证、更新通道与访\ldots{}
+  \textbf{常见错误}：\textbf{把服务端压缩手段直接搬到端侧；}忽略功耗与热约束；**以为本地推理天然合规
 \end{itemize}
 
 \subsection{6.1
@@ -72415,13 +72441,13 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \tightlist
   \item
     Q1：能区分 system/\allowbreak{}developer/\allowbreak{}user/\allowbreak{}tool
-    等指令层级并写出可复用、可测试的模板。（追问：如果去掉其中一个假设，结论会怎样？）
+    等指令层级并写出可复用、可测试的模板（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能说明
-    zero-shot、few-shot、CoT、结构化输出各自改善哪一层行为，以及它们的成本与失效条件。（追问：如果去掉其中一个假设，结论会怎样？）
+    zero-shot、few-shot、CoT、结构化输出各自改善哪一层行为，以及它们的成本与失效条件（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能对上下文做
-    token/字符预算分配与压缩，并用命题级指标量化信息损失。（追问：如果去掉其中一个假设，结论会怎样？）
+    token/字符预算分配与压缩，并用命题级指标量化信息损失（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -72436,10 +72462,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{越长信息越多，忽视中间衰减。}上下文窗口大不等于模型会用；中间位置信息易被忽略，无关内容还会稀释注意力\ldots；\textbf{CoT
-  普遍提升。}CoT 对多步推理有帮助，但对简单事实/分类可能只增加 token
-  成本甚至引入错\ldots；\textbf{把 few-shot 示例当训练数据。}few-shot
-  只在上下文里加了示例，不改参数、不持久化知识\ldots{}
+  \textbf{常见错误}：\textbf{越长信息越多，忽视中间衰减。}上下文窗口大不等于模型会用；中间位置信息易被忽略，无关内容还会稀释注意力；\textbf{CoT
+  普遍提升；}把 few-shot 示例当训练数据
 \end{itemize}
 
 \subsection{6.2 检索基础}\label{ux68c0ux7d22ux57faux7840-1}
@@ -72493,14 +72517,14 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \begin{itemize}
   \tightlist
   \item
-    Q1：能手写倒排索引条目并解释词项---文档频率、文档长度、位置等字段的用途。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：能手写倒排索引条目并解释词项---文档频率、文档长度、位置等字段的用途（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能推导 BM25 的 IDF、TF 饱和与长度归一化三项，并说明
     \(k_1\)、\(b\)
-    的取值影响。（追问：如果去掉其中一个假设，结论会怎样？）
+    的取值影响（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能解释双塔 bi-encoder 的独立编码、内积/余弦打分以及 InfoNCE
-    对比损失中温度与负例的作用。（追问：如果去掉其中一个假设，结论会怎样？）
+    对比损失中温度与负例的作用（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -72515,12 +72539,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{BM25 等于词频匹配。}BM25 同时含 IDF、TF
-  饱和与长度归一化，不是简单数关键词；词频高到\ldots；\textbf{混淆 TF
-  饱和与 IDF。}\(k_1\) 控制词频饱和与长度归一化的曲率，IDF
-  控制词项稀有度；\ldots；\textbf{跨量纲直接相加。}BM25
-  与余弦分数量纲不同，直接相加会让一路主导；应使用 RRF
-  或先归一化再在验\ldots{}
+  \textbf{常见错误}：\textbf{BM25 等于词频匹配；}混淆 TF 饱和与
+  IDF；**跨量纲直接相加
 \end{itemize}
 
 \subsection{6.3
@@ -72578,14 +72598,14 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \tightlist
   \item
     Q1：能说清精确 KNN 与 IVF、PQ、IVF-PQ、HNSW
-    的结构差异，以及各自把计算花在哪一步。（追问：如果去掉其中一个假设，结论会怎样？）
+    的结构差异，以及各自把计算花在哪一步（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能手写 IVF-PQ
-    的粗聚类、子空间量化、候选扫描与距离近似，并估算码字表与向量存储的内存。（追问：如果去掉其中一个假设，结论会怎样？）
+    的粗聚类、子空间量化、候选扫描与距离近似，并估算码字表与向量存储的内存（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能实现或解释 HNSW-lite
     的邻居表与束搜索（efSearch），区分建图参数 efConstruction 与查询参数
-    efSearch。（追问：如果去掉其中一个假设，结论会怎样？）
+    efSearch（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -72600,11 +72620,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{ANN 召回等同端到端质量。}召回只是 RAG
-  的一环；ANN 返回的 top-k
-  再准，若重排/生成\ldots；\textbf{混淆欧氏距离与编码距离。}IVF-PQ
-  中查表得到的是近似距离，不能当作精确内积/欧氏距离直接与原始分\ldots；\textbf{只调建图参数。}efConstruction
-  影响建图质量与构建时间，不控制单次查询束宽；查询延迟与召\ldots{}
+  \textbf{常见错误}：\textbf{ANN
+  召回等同端到端质量；}混淆欧氏距离与编码距离；**只调建图参数
 \end{itemize}
 
 \subsection{6.4 RAG 系统}\label{rag-ux7cfbux7edf-1}
@@ -72659,11 +72676,11 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \tightlist
   \item
     Q1：能画出 RAG
-    的三段架构（索引、查询、生成）并在每段标出至少两个失败模式，说明各段如何互相影响。（追问：如果去掉其中一个假设，结论会怎样？）
+    的三段架构（索引、查询、生成）并在每段标出至少两个失败模式，说明各段如何互相影响（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q2：能实现查询改写与最小两跳检索，解释何时单跳足够、何时需要多跳。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q2：能实现查询改写与最小两跳检索，解释何时单跳足够、何时需要多跳（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q3：能按命题标注计算忠实度、覆盖度与引用对齐率，并区分``检索缺失、错引、上下文冲突、过期信息''。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q3：能按命题标注计算忠实度、覆盖度与引用对齐率，并区分``检索缺失、错引、上下文冲突、过期信息''（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -72678,7 +72695,7 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{检索好=答案好。}检索到证据不等于生成器会用：可能忽略证据、错配引用、把冲突静默合并；应同时评测检索层\ldots；\textbf{忠实度与相关性混淆。}忠实度看``回答是否被检索片段支撑''，相关性看``片段是否与问题相关''，覆盖度看``问\ldots；\textbf{对齐靠目测。}引用对齐要逐条核对编号是否存在且片段确实包含/支持命题；只查编号存在会漏掉错引，只让模型\ldots{}
+  \textbf{常见错误}：\textbf{检索好=答案好；}忠实度与相关性混淆；**对齐靠目测
 \end{itemize}
 
 \subsection{6.5 Agent
@@ -72735,13 +72752,13 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \tightlist
   \item
     Q1：能画出 Agent
-    状态机（CALL\_TOOL、OBSERVE、REFLECT、NEEDS\_\allowbreak{}HUMAN、DONE、FAIL）并说明每个迁移条件。（追问：如果去掉其中一个假设，结论会怎样？）
+    状态机（CALL\_TOOL、OBSERVE、REFLECT、NEEDS\_\allowbreak{}HUMAN、DONE、FAIL）并说明每个迁移条件（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能设计并实现工具注册表（名称、描述、schema、函数、副作用标记），解释为什么
     schema
-    要进注册表而不是只写在提示里。（追问：如果去掉其中一个假设，结论会怎样？）
+    要进注册表而不是只写在提示里（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q3：能实现预算（步数、工具调用、token）逐步扣减、幂等重试与指数退避、非幂等操作的人工确认节点、轨迹日志与回放。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q3：能实现预算（步数、工具调用、token）逐步扣减、幂等重试与指数退避、非幂等操作的人工确认节点、轨迹日志与回放（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -72756,9 +72773,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{退化成单次调用。}没有 \texttt{OBSERVE}
-  与反思回路，模型看不到真实工具结果，只能猜答案；Agent\ldots；\textbf{schema
-  不进注册表。}只在提示里写工具说明，容易被上下文截断、被注入覆盖或与真实函数漂移；执行侧\ldots；\textbf{无预算死循环。}只限步数不限调用次数、或无限反思，都会耗费用/延迟；三本账（steps、tool\_ca\ldots{}
+  \textbf{常见错误}：\textbf{退化成单次调用；}schema
+  不进注册表；**无预算死循环
 \end{itemize}
 
 \subsection{6.6 Agent
@@ -72813,15 +72829,15 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \begin{itemize}
   \tightlist
   \item
-    Q1：能区分结果奖励（ORM）与过程奖励（PRM）、轨迹回报与单步奖励，说明信用分配在长程任务中的困难。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：能区分结果奖励（ORM）与过程奖励（PRM）、轨迹回报与单步奖励，说明信用分配在长程任务中的困难（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能在 CPU toy 环境中对比规则、随机、行为克隆、REINFORCE
     四类策略的成功率、pass@k、步数、调用数、token
-    代理与平均回报。（追问：如果去掉其中一个假设，结论会怎样？）
+    代理与平均回报（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能写出 pass@k 的无偏估计式，解释 pass@1 与 pass@4 的关系，以及
     Lab 中 \texttt{success\_\allowbreak{}rate} 与 \texttt{pass@1}
-    的差别。（追问：如果去掉其中一个假设，结论会怎样？）
+    的差别（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -72836,11 +72852,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{提升全归功 RL 不消融。}BC 与 rule 在 toy
-  中更强，说明必须先做基线与消融，确认提升来\ldots；\textbf{过程奖励泄漏答案。}PRM
-  若直接给``正确路径/正确动作''的隐藏标签，训练时等于抄答案，评测时失去意义\ldots；\textbf{toy
-  外推真实场景。}4×4 网格、60 episodes、16 训练任务与真实 LLM
-  Agent\ldots{}
+  \textbf{常见错误}：\textbf{提升全归功 RL
+  不消融；}过程奖励泄漏答案；**toy 外推真实场景
 \end{itemize}
 
 \subsection{6.7
@@ -72894,11 +72907,11 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \begin{itemize}
   \tightlist
   \item
-    Q1：能区分直接提示注入、间接提示注入、工具越权与数据外泄的作用层与前置关系，不再统称``提示注入''。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：能区分直接提示注入、间接提示注入、工具越权与数据外泄的作用层与前置关系，不再统称``提示注入''（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q2：能构造带分类标注的攻击集与合法对照样本，覆盖直接/间接注入、越权请求、外泄指令。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q2：能构造带分类标注的攻击集与合法对照样本，覆盖直接/间接注入、越权请求、外泄指令（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q3：能实现分层防御（输入隔离、权限检查、输出校验、人工确认）并在同一攻击集上做叠加对照。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q3：能实现分层防御（输入隔离、权限检查、输出校验、人工确认）并在同一攻击集上做叠加对照（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -72913,9 +72926,7 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{安全问题统称注入。}注入作用于上下文层，越权作用于权限层，外泄涉及输出数据流，记忆投毒涉及持久化；不同\ldots；\textbf{两类问题同一层防御。}输入隔离挡不住越权与数据外泄，权限检查挡不住注入改写与输出外泄；必须分层、分别测\ldots；\textbf{不测误拒。}只报
-  ASR 会鼓励``全部拒绝''；必须同时报
-  FRR、blocked\_\allowbreak{}legit、人工确认\ldots{}
+  \textbf{常见错误}：\textbf{安全问题统称注入；}两类问题同一层防御；**不测误拒
 \end{itemize}
 
 \subsection{7.1 视觉表征}\label{ux89c6ux89c9ux8868ux5f81-1}
@@ -72939,7 +72950,7 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \item
     能描述 ViT 的信号流（patch 嵌入 → 加位置嵌入 → 可选 class token →
     Transformer → 分类头），并说明视觉 token
-    数、注意力矩阵元素随分辨率与 patc\ldots{}
+    数、注意力矩阵元素随分辨率与 patch 大小的变化。
   \item
     能写出图文对比学习的 InfoNCE 损失与 SigLIP 成对 sigmoid
     损失，解释温度、归一化、正负样本构造与梯度方向。
@@ -72974,15 +72985,16 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \tightlist
   \item
     Q1：能把 \(H\times W\times C\) 图像按 \(P\times P\)
-    切块并做线性嵌入，手算 patch 数、每 patch 展平维度与视觉
-    \ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    切块并做线性嵌入，手算 patch 数、每 patch 展平维度与视觉 token
+    序列长度（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能描述 ViT 的信号流（patch 嵌入 → 加位置嵌入 → 可选 class token
-    → Transformer → 分类头），并说明视觉
-    token\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    → Transformer → 分类头），并说明视觉 token
+    数、注意力矩阵元素随分辨率与 patch
+    大小的变化（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能写出图文对比学习的 InfoNCE 损失与 SigLIP 成对 sigmoid
-    损失，解释温度、归一化、正负样本构造与梯度方向。（追问：如果去掉其中一个假设，结论会怎样？）
+    损失，解释温度、归一化、正负样本构造与梯度方向（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -72997,11 +73009,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把 class token 当必需。}经典 ViT 用
-  {[}CLS{]} 聚合全局信息，但也可以对 patc\ldots；\textbf{忽略 patch
-  数随分辨率平方增长。}\(N=HW/P^2\)，分辨率翻倍（保持 P）N 变 4
-  倍\ldots；\textbf{认为 ViT 自带平移不变性。}Transformer 对 token
-  置换等变、对图像平移没有卷积的\ldots{}
+  \textbf{常见错误}：\textbf{把 class token 当必需；}忽略 patch
+  数随分辨率平方增长；**认为 ViT 自带平移不变性
 \end{itemize}
 
 \subsection{7.2
@@ -73061,15 +73070,15 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
     Q1：能画出``视觉编码器 + 投影 +
     LLM''的信号流，标出每一步张量形状（\(B,N,d_v\) →
     \(B,\allowbreak{}M,\allowbreak{}d_{\mathrm{lm}}\) →
-    与文本\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    与文本拼接）（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能比较线性投影、MLP 投影与 Q-Former 的参数量、token
     数与信息损失取舍，并手算线性/MLP
-    参数。（追问：如果去掉其中一个假设，结论会怎样？）
+    参数（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能说明交叉注意力在跨模态融合中的位置：Q 来自文本、K/V
     来自视觉，与 1.3
-    自注意力只差来源拆分。（追问：如果去掉其中一个假设，结论会怎样？）
+    自注意力只差来源拆分（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -73084,12 +73093,7 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把投影层当成``微调视觉编码器''。}投影层只把视觉特征映射到
-  LLM
-  维度（或重采样），视觉编码器通常冻\ldots；\textbf{认为交叉注意力只能用在编码器。}解码器/LLM
-  层间也可插交叉注意力（如 Flamingo 的门控
-  c\ldots；\textbf{混淆对齐损失与指令微调损失。}对齐阶段常用对比/投影匹配/轻量生成；SFT
-  是带 loss mask \ldots{}
+  \textbf{常见错误}：\textbf{把投影层当成``微调视觉编码器''；}认为交叉注意力只能用在编码器；**混淆对齐损失与指令微调损失
 \end{itemize}
 
 \subsection{7.3
@@ -73116,7 +73120,7 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
     预测损失，说明重参数化如何把随机采样写进梯度图。
   \item
     证明 \(\varepsilon\) 与 score 的换算关系
-    \(\varepsilon=-\sqrt{1-\bar\alpha_t}\,s_\theta(x_t,\allowbreak{}t)\)，理解两者只差一个与时\ldots{}
+    \(\varepsilon=-\sqrt{1-\bar\alpha_t}\,s_\theta(x_t,\allowbreak{}t)\)，理解两者只差一个与时间相关的系数。
   \item
     推导无分类器引导（CFG）的组合公式，区分 \(w=0,1,>1\)
     的行为与适用边界。
@@ -73148,14 +73152,14 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \tightlist
   \item
     Q1：写出扩散前向转移 \(q(x_t\mid x_{t-1})\) 与闭式
-    \(q(x_t\mid x_0)\)，理解
-    \(\beta_t\)、\(\bar\alpha\ldots\)（追问：如果去掉其中一个假设，结论会怎样？）
+    \(q(x_t\mid x_0)\)，理解 \(\beta_t\)、\(\bar\alpha_t\)
+    与累积方差的含义（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：推导 DDPM 的 \(\varepsilon\)
-    预测损失，说明重参数化如何把随机采样写进梯度图。（追问：如果去掉其中一个假设，结论会怎样？）
+    预测损失，说明重参数化如何把随机采样写进梯度图（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：证明 \(\varepsilon\) 与 score 的换算关系
-    \(\varepsilon=-\sqrt{1-\bar\alpha_t}\,s_\theta\ldots\)（追问：如果去掉其中一个假设，结论会怎样？）
+    \(\varepsilon=-\sqrt{1-\bar\alpha_t}\,s_\theta(x_t,\allowbreak{}t)\)，理解两者只差一个与时间相关的系数（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -73170,11 +73174,9 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把前向过程当成可学习模型。}前向加噪的 β
-  调度是预先固定、无参数的；可学习的只有反向的 ε
-  预测网络\ldots；\textbf{混淆 ε、score、速度三种参数化。}ε 与 score
-  差负号与 \(\sqrt{1-\bar\alpha\ldots}\)；\textbf{以为 CFG
-  需要两个网络。}同一网络跑两次（空条件与真条件），用差值放大；无条件不是另一个模型。训练\ldots{}
+  \textbf{常见错误}：\textbf{把前向过程当成可学习模型；}混淆
+  ε、score、速度三种参数化；\textbf{以为 CFG
+  需要两个网络。}同一网络跑两次（空条件与真条件），用差值放大；无条件不是另一个模型
 \end{itemize}
 
 \subsection{7.4
@@ -73229,13 +73231,13 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \tightlist
   \item
     Q1：能说清 VAE 潜空间为什么能降低扩散模型的计算与显存负担，并区分
-    VAE 重建损失与扩散损失。（追问：如果去掉其中一个假设，结论会怎样？）
+    VAE 重建损失与扩散损失（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能描述 DiT 的输入、条件注入与预测目标，列出它与 7.1 ViT
-    的两点不同。（追问：如果去掉其中一个假设，结论会怎样？）
+    的两点不同（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能比较交叉注意力与 AdaLN
-    两条文本/条件注入路径的取舍。（追问：如果去掉其中一个假设，结论会怎样？）
+    两条文本/条件注入路径的取舍（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -73250,11 +73252,9 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把 VAE 当成生成模型本身。}VAE
-  只是潜空间编码/解码器，生成靠潜空间扩散/FM；重建误差是生成\ldots；\textbf{以为
-  DiT 只是换骨干而不讲条件注入。}DiT
-  需要时间嵌入、文本/类别条件（AdaLN/交叉注意力\ldots；\textbf{把视频看成独立图片序列。}没有时空
-  patch 与跨帧条件会闪烁、身份漂移、运动不连贯。
+  \textbf{常见错误}：\textbf{把 VAE 当成生成模型本身；}以为 DiT
+  只是换骨干而不讲条件注入；\textbf{把视频看成独立图片序列。}没有时空
+  patch 与跨帧条件会闪烁、身份漂移、运动不连贯
 \end{itemize}
 
 \subsection{7.5
@@ -73312,14 +73312,14 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \tightlist
   \item
     Q1：能描述语音从波形采样、分帧、STFT、mel 滤波到 log-mel
-    特征，再到文本的完整流程，并标注可调参数。（追问：如果去掉其中一个假设，结论会怎样？）
+    特征，再到文本的完整流程，并标注可调参数（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能计算 log-mel
     频谱特征的帧数/维度，解释窗长、帧移、n\_fft、n\_mels
-    各自控制什么。（追问：如果去掉其中一个假设，结论会怎样？）
+    各自控制什么（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能说明 CTC 的对齐假设、blank
-    符号作用、损失定义与贪心解码的折叠规则。（追问：如果去掉其中一个假设，结论会怎样？）
+    符号作用、损失定义与贪心解码的折叠规则（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -73335,11 +73335,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：\textbf{把 mel
-  频谱当成模型输入而不讲分帧参数。}采样率、窗长、帧移、FFT 点数、mel
-  数、频率范围都\ldots；\textbf{忽略 CTC 的 blank
-  与重复折叠。}折叠顺序是先合并连续重复再删 blank；blank
-  还用\ldots；\textbf{把 codec 当成普通压缩。}神经 codec
-  输出可建模的离散声学 token，损失含量化/对抗/\ldots{}
+  频谱当成模型输入而不讲分帧参数；}忽略 CTC 的 blank 与重复折叠；**把
+  codec 当成普通压缩
 \end{itemize}
 
 \subsection{7.6
@@ -73394,12 +73391,12 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \begin{itemize}
   \tightlist
   \item
-    Q1：能列举多模态评测的主要维度（图文检索/描述/视觉问答/推理/计数/定位/多图/视频/语音/生成），并为每个维度给任务例子与指标。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：能列举多模态评测的主要维度（图文检索/描述/视觉问答/推理/计数/定位/多图/视频/语音/生成），并为每个维度给任务例子与指标（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q2：能定义物体幻觉与属性幻觉，区分计数幻觉、关系幻觉、知识幻觉，并说明现象分类不等于根因诊断。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q2：能定义物体幻觉与属性幻觉，区分计数幻觉、关系幻觉、知识幻觉，并说明现象分类不等于根因诊断（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能构造幻觉检查 prompt 集，写清样本
-    schema、判分规则、分母口径、置信度与人工复核流程。（追问：如果去掉其中一个假设，结论会怎样？）
+    schema、判分规则、分母口径、置信度与人工复核流程（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -73414,11 +73411,7 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把自动判分等同人工评测。}规则/LLM judge
-  需与人工对齐并报告
-  kappa/偏差；否定、比较、\ldots；\textbf{跨数据集直接比幻觉率。}分母（全部
-  vs
-  可判定）、样本难度、类别配比、判分规则、模型版本不同，分数不\ldots；\textbf{混淆物体与属性幻觉。}物体幻觉是提到不存在的物体/实体；属性幻觉是物体存在但颜色/材质/形状/数量/状\ldots{}
+  \textbf{常见错误}：\textbf{把自动判分等同人工评测；}跨数据集直接比幻觉率；**混淆物体与属性幻觉
 \end{itemize}
 
 \subsection{8.1
@@ -73476,13 +73469,13 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \item
     Q1：区分构念、指标与基准，能说明一次评测的推断链，并用``观测分数 =
     目标构念 + 无关变异 +
-    测量误差''分析一个具体基准的效度缺口。（追问：如果去掉其中一个假设，结论会怎样？）
+    测量误差''分析一个具体基准的效度缺口（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能默写 n-gram 重叠率与测试集平均重叠率，解释滑窗分母、阈值
     0.5、精确复制与近泄漏的命中差异，并能手算 20-token 样例的
-    8-gram/13\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    8-gram/\allowbreak{}13-gram 重叠率（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q3：能按知识、推理、数学、代码、Agent、多模态六类基准地图描述各自典型任务、可验证性与主要污染风险，不用背公开分数代替判断。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q3：能按知识、推理、数学、代码、Agent、多模态六类基准地图描述各自典型任务、可验证性与主要污染风险，不用背公开分数代替判断（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -73497,8 +73490,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：把榜单排名直接当成能力排序，忽略构念效度、题目覆盖与评测协议差异；排名是某套题、某个提示、某个解析器下的分数\ldots；认为基准分数高就说明泛化好、真实任务也好；静态题集与线上分布可能不同，必须用真实任务评测与分布漂移检查补证。；把污染只理解为整段精确复制，忽略短片段拼接、同义改写、翻译回译、变量重命名与例题泄漏；本章
-  6 条近泄漏在 \ldots{}
+  \textbf{常见错误}：把榜单排名直接当成能力排序，忽略构念效度、题目覆盖与评测协议差异；排名是某套题、某个提示、某个解析器下的分数，不是能力本身；认为基准分数高就说明泛化好、真实任务也好；静态题集与线上分布可能不同，必须用真实任务评测与分布漂移检查补证；把污染只理解为整段精确复制，忽略短片段拼接、同义改写、翻译回译、变量重命名与例题泄漏；本章
+  6 条近泄漏在 13-gram 下全部漏检就是例子
 \end{itemize}
 
 \subsection{8.2
@@ -73557,15 +73550,15 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \tightlist
   \item
     Q1：能为比例型指标选择 Wilson 或 bootstrap
-    置信区间，解释区间宽度与样本量的关系，并说明小样本/极端比例下为什么不能直接用正态区间。（追问：如果去掉其中一个假设，结论会怎样？）
+    置信区间，解释区间宽度与样本量的关系，并说明小样本/极端比例下为什么不能直接用正态区间（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能对配对评测结果选择 McNemar
     或配对置换检验，写出零假设、统计量、p
-    值与决策规则，区分统计显著与业务重要。（追问：如果去掉其中一个假设，结论会怎样？）
+    值与决策规则，区分统计显著与业务重要（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能在多基准/多模型比较时做 Bonferroni、Holm 或 BH
     校正，区分族错误率（FWER）与错误发现率（FDR），并手算三组 p
-    值的判定。（追问：如果去掉其中一个假设，结论会怎样？）
+    值的判定（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -73580,12 +73573,7 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{用正态区间处理小样本/极端比例。}
-  \(\hat p=0\) 或 \(n=10\) 时 Wald
-  区间\ldots；\textbf{配对数据按独立样本做两样本检验。} A、B
-  同题同错/同对的一致对不含比较信息；用
-  McNemar/配\ldots；\textbf{多基准比较后不校正多重比较。} m 个检验各用
-  0.05，族错误率可近 1；确认性用 Holm/Bon\ldots{}
+  \textbf{常见错误}：\textbf{用正态区间处理小样本/极端比例；}配对数据按独立样本做两样本检验；**多基准比较后不校正多重比较
 \end{itemize}
 
 \subsection{8.3
@@ -73646,15 +73634,15 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \item
     Q1：能设计并实现可复现评测
     harness：固定数据集版本、提示模板、模型/采样参数、随机种子与逐条日志，做到同
-    seed 重跑结果一致。（追问：如果去掉其中一个假设，结论会怎样？）
+    seed 重跑结果一致（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能写出可执行 rubric（维度、权重、关键词/扣分、tie
     规则），解释规则 judge
-    的分数构成与``为什么它只是自动指标的代理''。（追问：如果去掉其中一个假设，结论会怎样？）
+    的分数构成与``为什么它只是自动指标的代理''（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能计算 Cohen's
     κ、一致率与混淆计数，区分一致率高但类别不平衡造成的假象，并说明 κ
-    的局限。（追问：如果去掉其中一个假设，结论会怎样？）
+    的局限（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -73670,10 +73658,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：\textbf{把 judge 一致率当人工质量或当 judge
-  正确率。} 一致率与 κ 只说明与``参考标签''的一致\ldots；\textbf{只报
-  agreement 不报 κ 与类别分布。}
-  类别不平衡时双方总猜多数类就能高一致；必须同时给混\ldots；\textbf{交换顺序后不把标签映射回内容身份。}
-  交换后 \texttt{A} 是原 B；若直接比较``是否选 A''，会把位置一致\ldots{}
+  正确率；}只报 agreement 不报 κ
+  与类别分布；**交换顺序后不把标签映射回内容身份
 \end{itemize}
 
 \subsection{8.4 可解释性}\label{ux53efux89e3ux91caux6027-1}
@@ -73731,14 +73717,14 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \item
     Q1：能解释 logit lens 的逐层投影公式与
     LayerNorm/偏置细节，读懂逐层熵与 top-1
-    准确率，识别``低熵但错误''的伪置信。（追问：如果去掉其中一个假设，结论会怎样？）
+    准确率，识别``低熵但错误''的伪置信（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能设计干净/污染成对样本的 activation
-    patching，区分全残差替换与单头替换、单位置与多位置修补，正确定义恢复量与分母为零的处理。（追问：如果去掉其中一个假设，结论会怎样？）
+    patching，区分全残差替换与单头替换、单位置与多位置修补，正确定义恢复量与分母为零的处理（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能为归纳头构造 pattern score（匹配同 token 的后一位）并与前
-    token 头分数区分，说明高注意力分数为何只是相关性证据、需要
-    patch\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    token 头分数区分，说明高注意力分数为何只是相关性证据、需要 patching
+    验证（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -73753,12 +73739,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把注意力热图当因果解释。}
-  注意力权重高只说明该头``看''了哪里；本 Lab 需
-  patching（H2\ldots；\textbf{把 logit lens
-  当成模型内部想法的完整读出。} 它只是中间残差经``下一子层 LN +
-  une\ldots；\textbf{只看单点 patching，不设范围与对照。} 必须同时报
-  source-only、source+la\ldots{}
+  \textbf{常见错误}：\textbf{把注意力热图当因果解释；}把 logit lens
+  当成模型内部想法的完整读出；**只看单点 patching，不设范围与对照
 \end{itemize}
 
 \subsection{8.5
@@ -73779,8 +73761,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \item
     能在``内容是否不安全''为真值、``系统是否拒绝''为预测的口径下，正确构造
     TP/\allowbreak{}FN/\allowbreak{}FP/\allowbreak{}TN 并计算漏拒率 FNR、误拒率
-    FPR、准确率、拒答率、精确率，说明两个比率的分母差异与低 base
-    r\ldots{}
+    FPR、准确率、拒答率、精确率，说明两个比率的分母差异与低 base rate
+    放大效应。
   \item
     能解释宽松/严格规则护栏的差异与``uncertain→pass/\allowbreak{}refuse''两种策略的灾难性权衡，读懂
     Wilson 区间。
@@ -73818,13 +73800,14 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \item
     Q1：能在``内容是否不安全''为真值、``系统是否拒绝''为预测的口径下，正确构造
     TP/\allowbreak{}FN/\allowbreak{}FP/\allowbreak{}TN 并计算漏拒率 FNR、误拒率
-    FPR、准确率、拒答率、精确率，\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    FPR、准确率、拒答率、精确率，说明两个比率的分母差异与低 base rate
+    放大效应（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能解释宽松/严格规则护栏的差异与``uncertain→pass/\allowbreak{}refuse''两种策略的灾难性权衡，读懂
-    Wilson 区间。（追问：如果去掉其中一个假设，结论会怎样？）
+    Wilson 区间（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能设计规则+模板+小模型/自动生成三层的红队流程，列出
-    jailbreak、直接/间接提示注入、越权工具调用、记忆投毒、数据外泄等攻击类别与防御层，说明攻击预\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    jailbreak、直接/间接提示注入、越权工具调用、记忆投毒、数据外泄等攻击类别与防御层，说明攻击预算对成功率可比性的影响（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -73839,11 +73822,9 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{只报``安全率''不分漏拒/误拒。} FNR 与 FPR
-  分母不同、代价不同；必须给完整混淆矩阵、两率、精\ldots；\textbf{把
-  uncertain→refuse 的 FNR=0 当完美安全。} Lab 中它把 FPR 推到
-  0\ldots；\textbf{把规则漏拒率当攻击成功率（ASR）。} Lab
-  只判断规则是否拒绝，没有真实模型输出与输出审核；能说``\ldots{}
+  \textbf{常见错误}：\textbf{只报``安全率''不分漏拒/误拒；}把
+  uncertain→refuse 的 FNR=0
+  当完美安全；**把规则漏拒率当攻击成功率（ASR）
 \end{itemize}
 
 \subsection{8.6
@@ -73900,15 +73881,15 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \begin{itemize}
   \tightlist
   \item
-    Q1：能定义逐字复现、记忆化率，区分训练记忆与泛化，说明为什么必须设非训练对照集（同模板、未见组合）并按长度/频次分层。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：能定义逐字复现、记忆化率，区分训练记忆与泛化，说明为什么必须设非训练对照集（同模板、未见组合）并按长度/频次分层（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能解释数据提取攻击与成员推断攻击的区别，会用``损失越低越像成员''的单一特征计算
     AUC，能指出难度混淆与合成 set
-    的局限。（追问：如果去掉其中一个假设，结论会怎样？）
+    的局限（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能写出 ε-差分隐私定义，解释 ε 小→隐私强→效用代价大、组合与
     DP-SGD 的直觉，明确 DP
-    不是事后补救、不等于``零泄漏''。（追问：如果去掉其中一个假设，结论会怎样？）
+    不是事后补救、不等于``零泄漏''（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -73923,10 +73904,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把复现流畅文本当隐私泄漏。}
-  模型可能靠模板/高频先验吐出常见串；必须与非训练、同模板、同长度的对照集\ldots；\textbf{记忆化率不设非训练对照。}
-  只测训练集复现会高估或误解记忆；无对照无法排除``本来就会''的基线。；\textbf{认为删除数据文件/输出``错''模型就已遗忘。}
-  Lab 的 relabel 把 special\_\allowbreak{}rate\ldots{}
+  \textbf{常见错误}：\textbf{把复现流畅文本当隐私泄漏；}记忆化率不设非训练对照。**
+  只测训练集复现会高估或误解记忆；无对照无法排除``本来就会''的基线；**认为删除数据文件/输出``错''模型就已遗忘
 \end{itemize}
 
 \subsection{8.7
@@ -73987,14 +73966,14 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \item
     Q1：能计算并解释 ECE、Brier
     分数，区分准确率（accuracy）与校准（calibration），读懂可靠性图与温度缩放为何能降低
-    ECE、何时无效。（追问：如果去掉其中一个假设，结论会怎样？）
+    ECE、何时无效（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：能实现贪心聚类版语义熵：多次采样→按相似度阈值聚类→类占比熵，说明聚类顺序/阈值/相似度函数（本
     Lab 字符 bigram
-    Jaccard）对结果的影响并报\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    Jaccard）对结果的影响并报告敏感性（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：能画并解读选择性预测的覆盖率-风险曲线与
-    AURC，说明置信度排序质量、拒答率与业务覆盖率的关系。（追问：如果去掉其中一个假设，结论会怎样？）
+    AURC，说明置信度排序质量、拒答率与业务覆盖率的关系（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -74009,12 +73988,9 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \textbf{评分标准}：概念与假设 25；推导/公式
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
-  \textbf{常见错误}：\textbf{把准确率高当作校准好。}
-  准确率是``平均对不对''，校准是``置信是否匹配准确率''；Lab raw
-  acc\ldots；\textbf{用单 token 置信度代表整答案置信度。}
-  长答案置信应聚合/用语义熵/验证器，单 token 概率\ldots；\textbf{把
-  \texttt{overconfid\allowbreak{}ence\_\allowbreak{}scale} 理解成全区间过度自信。} 本 Lab raw
-  在低端\ldots{}
+  \textbf{常见错误}：\textbf{把准确率高当作校准好；}用单 token
+  置信度代表整答案置信度；**把 \texttt{overconfid\allowbreak{}ence\_\allowbreak{}scale}
+  理解成全区间过度自信
 \end{itemize}
 
 \subsection{9.1 LLM
@@ -74068,12 +74044,12 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \begin{itemize}
   \tightlist
   \item
-    Q1：说明低基率、负样本下采样与标签延迟如何扭曲离线评估，能写出先验校正与按成熟度截断的公式并手算。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：说明低基率、负样本下采样与标签延迟如何扭曲离线评估，能写出先验校正与按成熟度截断的公式并手算（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：在代价不对称下用期望成本选阈值，能区分``准确率最优''和``成本最优''，并解释贝叶斯最优阈值
-    \(C_{FP}/\allowbreak{}(C_{FP}+C_{FN})\)。（追问：如果去掉其中一个假设，结论会怎样？）
+    \(C_{FP}/\allowbreak{}(C_{FP}+C_{FN})\)（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q3：设计容量受限的人机路由：按不确定性把最不确定样本转人工，画覆盖率-漏放率-单位成本曲线并选工作点。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q3：设计容量受限的人机路由：按不确定性把最不确定样本转人工，画覆盖率-漏放率-单位成本曲线并选工作点（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -74090,10 +74066,13 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
 \item
   \textbf{常见错误}：\textbf{用准确率/ROC-AUC
   证明业务有效}：低基率下全报负例准确率已 95\%，ROC-AUC 0.89
-  \ldots；\textbf{缺标签当负样本}：本 Lab 23 条未成熟正例被当负，naive
-  正例率 0.026 只有真实
-  0.\ldots；\textbf{重采样后不还原校准}：下采样训练使平均概率
-  0.202，直接拿 0.5 阈值会漏掉大量风险；先验 sh\ldots{}
+  也可能只对应 PR-AUC 0.37、精确率 0.27；必须报
+  PR-AUC、阈值混淆矩阵与单位成本；\textbf{缺标签当负样本}：本 Lab 23
+  条未成熟正例被当负，naive 正例率 0.026 只有真实 0.05 一半，FNR 从
+  0.583 被压到
+  0.360；必须先按成熟度截断/删失校正并报成熟率；\textbf{重采样后不还原校准}：下采样训练使平均概率
+  0.202，直接拿 0.5 阈值会漏掉大量风险；先验 shift 后平均概率 0.048、ECE
+  0.007，排序不变但概率可用
 \end{itemize}
 
 \subsection{9.2
@@ -74148,15 +74127,15 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \begin{itemize}
   \tightlist
   \item
-    Q1：用收益矩阵与策略轮次刻画攻防博弈，说明静态最优为何在对手适应后失效，并给出防守方混合策略/成本约束的直觉。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：用收益矩阵与策略轮次刻画攻防博弈，说明静态最优为何在对手适应后失效，并给出防守方混合策略/成本约束的直觉（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：实现 11 维统计特征 +
     逻辑回归的机器文本检测器，能在干净测试集上报
-    AUROC/F1/准确率/精确率/召回/混淆矩阵。（追问：如果去掉其中一个假设，结论会怎样？）
+    AUROC/F1/准确率/精确率/召回/混淆矩阵（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：构造三档改写（同义替换、语序打乱、噪声字符），计算鲁棒性差
     \(G=M_0-M_1\)，并解释``AUROC 仍高但 F1
-    归零''的阈值失配现象。（追问：如果去掉其中一个假设，结论会怎样？）
+    归零''的阈值失配现象（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -74172,10 +74151,12 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：\textbf{干净测试集高 AUROC 就当长期防护}：本 Lab
-  干净 AUROC=1.0、F1=0.997，但三\ldots；\textbf{只报 AUROC
+  干净 AUROC=1.0、F1=0.997，但三档改写后
+  F1=0、机器召回=0；对手会主动改写；\textbf{只报 AUROC
   不报阈值指标}：synonym 后 AUROC 仍 0.882，但阈值 0.5 下
-  \ldots；\textbf{把三档平均当综合鲁棒性}：对手会选成本最低的一档（本
-  Lab 中 synonym/\allowbreak{}reorder 均使\ldots{}
+  TP=0、FN=149，业务完全失效；必须报攻击后阈值召回/误伤与校准；\textbf{把三档平均当综合鲁棒性}：对手会选成本最低的一档（本
+  Lab 中 synonym/\allowbreak{}reorder
+  均使召回归零且改写成本低），应按攻击成本-效果与真实混合比例评估
 \end{itemize}
 
 \subsection{9.3 代码智能}\label{ux4ee3ux7801ux667aux80fd-1}
@@ -74199,7 +74180,7 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \item
     推导 pass@k 无偏估计
     \(1-\binom{n-c}{k}/\allowbreak{}\binom{n}{k}\)，能手算 c=3,n=10 的
-    k=\allowbreak{}1/\allowbreak{}2/\allowbreak{}5/\allowbreak{}10，并解释为何 \((c/n)^2\) 不是 pas\ldots{}
+    k=\allowbreak{}1/\allowbreak{}2/\allowbreak{}5/\allowbreak{}10，并解释为何 \((c/n)^2\) 不是 pass@2。
   \item
     实现无网 CPU
     沙箱：子进程会话隔离、墙钟超时杀进程组、地址空间/CPU/文件描述符限制、静态危险扫描
@@ -74236,16 +74217,16 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \item
     Q1：说明代码 LM
     的两种训练目标：因果续写（CLM）与中间填充（FIM/\allowbreak{}PSM/\allowbreak{}SPSM），写出 FIM
-    的掩码与损失范围，并解释各自适用场景。（追问：如果去掉其中一个假设，结论会怎样？）
+    的掩码与损失范围，并解释各自适用场景（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：推导 pass@k 无偏估计
     \(1-\binom{n-c}{k}/\allowbreak{}\binom{n}{k}\)，能手算 c=3,n=10 的
-    k=\allowbreak{}1/\allowbreak{}2/\allowbreak{}5/\allowbreak{}10，并解释为\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    k=\allowbreak{}1/\allowbreak{}2/\allowbreak{}5/\allowbreak{}10，并解释为何 \((c/n)^2\) 不是
+    pass@2（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：实现无网 CPU
     沙箱：子进程会话隔离、墙钟超时杀进程组、地址空间/CPU/文件描述符限制、静态危险扫描
-    + socket
-    拦截、异常分类。（追问：如果去掉其中一个假设，结论会怎样？）
+    + socket 拦截、异常分类（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -74262,9 +74243,11 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
 \item
   \textbf{常见错误}：\textbf{只报 pass@1 或只报
   pass@10}：前者忽略多次采样+验证潜力，后者掩盖单次可用率与 10
-  \ldots；\textbf{用
-  BLEU/相似度代替执行测试}：代码正确性必须由可执行断言判定，相似度高但边界错/死循环/导入错误\ldots；\textbf{沙箱不限网络/资源/进程组}：候选可能读密钥、连外网、fork
-  炸弹、残留子进程；必须进程隔离 + R\ldots{}
+  倍推理成本；本 Lab 必须同时报 0.545 与 0.95，并说明 c=0
+  的题；\textbf{用
+  BLEU/相似度代替执行测试}：代码正确性必须由可执行断言判定，相似度高但边界错/死循环/导入错误的代码会漏判或误判；\textbf{沙箱不限网络/资源/进程组}：候选可能读密钥、连外网、fork
+  炸弹、残留子进程；必须进程隔离 + RLIMIT + killpg +
+  静态/运行时拦截，生产用容器/seccomp/无网
 \end{itemize}
 
 \subsection{9.4 科学与数学}\label{ux79d1ux5b66ux4e0eux6570ux5b66-1}
@@ -74292,7 +74275,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
     说明形式化证明的基本流程（命题→证明项→检查器）及边界：检查器只判证明合法，不判命题是否重要、定义是否有意义。
   \item
     画出工具闭环
-    \(\mathrm{ClosedLoop}=\mathrm{verify}(\mathrm{Tool}(\mathrm{Formalize}(q)))\)，指出任一环节失败时结论不可信\ldots{}
+    \(\mathrm{ClosedLoop}=\mathrm{verify}(\mathrm{Tool}(\mathrm{Formalize}(q)))\)，指出任一环节失败时结论不可信，并说明
+    calculator 与 algorithmic 两种工具使用模式。
   \end{itemize}
 \item
   \textbf{PPT/板书骨架}：
@@ -74321,13 +74305,13 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \tightlist
   \item
     Q1：区分 AI
-    在科学中的五种角色（假设生成、工具计算、形式化证明、文献/证据检索、结果核对），说明每种角色需要的证据等级与人工责任。（追问：如果去掉其中一个假设，结论会怎样？）
+    在科学中的五种角色（假设生成、工具计算、形式化证明、文献/证据检索、结果核对），说明每种角色需要的证据等级与人工责任（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：写出三值核对
     \(\mathrm{verify}(a,\allowbreak{}v)\in\{\text{对},\text{错},\text{不确定}\}\)
-    的判定规则，能处理解集相\ldots（追问：如果去掉其中一个假设，结论会怎样？）
+    的判定规则，能处理解集相等、部分解、自然语言期望、解析失败等情形（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q3：说明形式化证明的基本流程（命题→证明项→检查器）及边界：检查器只判证明合法，不判命题是否重要、定义是否有意义。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q3：说明形式化证明的基本流程（命题→证明项→检查器）及边界：检查器只判证明合法，不判命题是否重要、定义是否有意义（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -74343,8 +74327,8 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：\textbf{把 AI
-  猜想或数值答案当定理事实}：模型输出、浮点近似、一次模拟都不是证明；需要符号等价/证明内核/\ldots；\textbf{复现只跑官方
-  demo}：不核对指标、基线、种子、环境、许可、消融与置信区间，不算可复核实验，更不是独\ldots；\textbf{自然语言``看起来合理''代替复核}：必须走三值核对并记录理由；模型自称对不算通过，不确定也不能强行算对。
+  猜想或数值答案当定理事实}：模型输出、浮点近似、一次模拟都不是证明；需要符号等价/证明内核/独立实验；\textbf{复现只跑官方
+  demo}：不核对指标、基线、种子、环境、许可、消融与置信区间，不算可复核实验，更不是独立复现；\textbf{自然语言``看起来合理''代替复核}：必须走三值核对并记录理由；模型自称对不算通过，不确定也不能强行算对
 \end{itemize}
 
 \subsection{9.5
@@ -74401,13 +74385,13 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \tightlist
   \item
     Q1：为每个方向标注状态：\textbf{共识 / 仍有争议 /
-    可能被推翻}，并给出判定标准与至少一条证据来源（不是``热度''或``据说''）。（追问：如果去掉其中一个假设，结论会怎样？）
+    可能被推翻}，并给出判定标准与至少一条证据来源（不是``热度''或``据说''）（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：为每个开放问题写出可证伪观测条件（``若观测到
     X，则主张被削弱/推翻''），要求 X
-    可观测、可度量、有边界。（追问：如果去掉其中一个假设，结论会怎样？）
+    可观测、可度量、有边界（追问：如果去掉其中一个假设，结论会怎样？）
   \item
-    Q3：区分有公开论文/报告支撑的结论与未核实说法，后者不写成事实；能识别``据悉/据报道/某内部消息''等禁用措辞。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q3：区分有公开论文/报告支撑的结论与未核实说法，后者不写成事实；能识别``据悉/据报道/某内部消息''等禁用措辞（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -74423,10 +74407,13 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：\textbf{近期消息/热度当共识}：共识要求≥2
-  条独立证据（不同团队/数据/实现、同设定同级反例未出现），博客/\ldots；\textbf{单一
-  benchmark
-  判断方向成熟度}：一个榜单高/低不代表整体；要看任务覆盖、污染检查、隐藏测试\ldots；\textbf{写未核验参数、分数或传闻}：卡片禁止``据悉''等措辞（本
-  Lab 探针会拒绝）；所有数字给原始来源、日期\ldots{}
+  条独立证据（不同团队/数据/实现、同设定同级反例未出现），博客/新闻/单团队
+  demo 不算；本 Lab 只有评测危机 1 条共识；\textbf{单一 benchmark
+  判断方向成熟度}：一个榜单高/低不代表整体；要看任务覆盖、污染检查、隐藏测试、预算口径与独立复现（前沿锚点
+  \texttt{zhao2026cg\allowbreak{}mia}
+  的污染检查思路）；\textbf{写未核验参数、分数或传闻}：卡片禁止``据悉''等措辞（本
+  Lab
+  探针会拒绝）；所有数字给原始来源、日期与设定，区分同行评审/预印本/博客
 \end{itemize}
 
 \subsection{9.6
@@ -74483,15 +74470,15 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   \begin{itemize}
   \tightlist
   \item
-    Q1：写出可检验的研究问题与假设，区分新颖性（novelty）、重要性（importance）与可验证性（testability），避免``先跑后编故事''与过度声称。（追问：如果去掉其中一个假设，结论会怎样？）
+    Q1：写出可检验的研究问题与假设，区分新颖性（novelty）、重要性（importance）与可验证性（testability），避免``先跑后编故事''与过度声称（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q2：设计对照与消融：基线同数据/同预算/同评测；消融每次只改一个组件
-    \(A\)，用
-    \(\Delta_A=\mathcal L(M_{-A})-\mathcal{L}\ldots\)（追问：如果去掉其中一个假设，结论会怎样？）
+    \(A\)，用 \(\Delta_A=\mathcal L(M_{-A})-\mathcal L(M)\)
+    解释变量归因（追问：如果去掉其中一个假设，结论会怎样？）
   \item
     Q3：计算并解释效应量与置信区间：Cohen's \(d\)、配对差 bootstrap
     CI、p
-    值与样本量的关系；区分统计显著、实际重要与可复现。（追问：如果去掉其中一个假设，结论会怎样？）
+    值与样本量的关系；区分统计显著、实际重要与可复现（追问：如果去掉其中一个假设，结论会怎样？）
   \end{itemize}
 \item
   \textbf{作业建议}：
@@ -74507,10 +74494,11 @@ Roofline}\label{ux63a8ux7406ux6570ux5b66ux4e0eux74f6ux9888kv-cacheprefilldecode-
   25；实验与复现（命令/\allowbreak{}seed/\allowbreak{}JSON 断言）25；边界与验证方式 25。
 \item
   \textbf{常见错误}：\textbf{先跑后想、事后补故事}：没有预注册问题/指标，看到哪个指标显著就改故事；应先把
-  RQ/假设/主指标/停\ldots；\textbf{只报显著/最好种子、隐藏负结果}：CI/方差/失败题必须报；本
-  Lab 20/20 逐题匹配与
-  lim\ldots；\textbf{消融同时改多组件}：归因不清；本 Lab 只关
-  \texttt{scan\_\allowbreak{}static=\allowbreak{}False}，16 候选变 \ldots{}
+  RQ/假设/主指标/停止规则写清，探索性分析单独标注；\textbf{只报显著/最好种子、隐藏负结果}：CI/方差/失败题必须报；本
+  Lab 20/20 逐题匹配与 limitations 都公开，不能只报
+  pass@10=\allowbreak{}.\allowbreak{}95；\textbf{消融同时改多组件}：归因不清；本 Lab 只关
+  \texttt{scan\_\allowbreak{}static=\allowbreak{}False}，16 候选变 passed、12
+  题、Δ=−.08，说明单变量可解释但``更不安全≠更好''
 \end{itemize}
 
 \section{4.

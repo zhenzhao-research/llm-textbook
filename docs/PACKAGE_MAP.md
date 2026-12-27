@@ -14,7 +14,7 @@
 | 测试文件 | 63 个 `test_*.py` | `tests/` |
 | 输出 JSON | 122 个（含章节 Lab、前沿试点、附录/复现/审计） | `outputs/` |
 | 插图 | 76 个 SVG | `plots/` |
-| 工具脚本 | 25 个 | `tools/` |
+| 工具脚本 | 26 个 | `tools/` |
 | 文献库 | 133 条 BibTeX | `papers/bibliography.bib` |
 | 前沿锚点 | 134 条 / 133 篇唯一作品 | `frontier/anchors.yaml`、`docs/appendices/B_paper_map.md` |
 | 审稿与法务 | 模拟审稿包与模拟法务复核（全部为模拟，非真实评审或法律意见） | `review/`、`legal/` |
@@ -96,7 +96,7 @@ llm-textbook/
 | 6.2 | `docs/volumes/v06/ch02.md` | `llmbook/apps/retrieval.py`、`labs/v06/ch02_retrieval.py` | `python -m labs.v06.ch02_retrieval` | `outputs/v06/ch02.json`；`plots/v06_ch02_retrieval.svg` |
 | 6.3 | `docs/volumes/v06/ch03.md` | `llmbook/apps/vector_index.py`、`labs/v06/ch03_vector_index.py` | `python -m labs.v06.ch03_vector_index` | `outputs/v06/ch03.json`；`plots/v06_ch03_vector.svg` |
 | 6.4 | `docs/volumes/v06/ch04.md` | `llmbook/apps/rag.py`、`labs/v06/ch04_rag.py` | `python -m labs.v06.ch04_rag` | `outputs/v06/ch04.json`；`plots/v06_ch04_rag.svg` |
-| 6.5 | `docs/volumes/v06/ch05.md` | `llmbook/apps/agent.py`、`labs/v06/ch05_agent.py` | `python -m labs.v06.ch05_agent` | `outputs/v06/ch05.json`、`outputs/v06/v6_ch5_trajectory.json`；`plots/v06_ch05_agent.svg` |
+| 6.5 | `docs/volumes/v06/ch05.md` | `llmbook/apps/agent.py`、`labs/v06/ch05_agent.py` | `python -m labs.v06.ch05_agent` | `outputs/v06/ch05.json`、`outputs/v06/v6_ch5_trajectory.jsonl`；`plots/v06_ch05_agent.svg` |
 | 6.6 | `docs/volumes/v06/ch06.md` | `llmbook/apps/agent_rl.py`、`labs/v06/ch06_agent_rl.py` | `python -m labs.v06.ch06_agent_rl` | `outputs/v06/ch06.json`；`plots/v06_ch06_agent_rl.svg` |
 | 6.7 | `docs/volumes/v06/ch07.md` | `llmbook/apps/guardrail.py`、`labs/v06/ch07_guardrail.py` | `python -m labs.v06.ch07_guardrail` | `outputs/v06/ch07.json`；`plots/v06_ch07_guardrail.svg` |
 | 7.1 | `docs/volumes/v07/ch01.md` | `llmbook/multimodal/vision.py`、`labs/v07/ch01_vision.py` | `python -m labs.v07.ch01_vision` | `outputs/v07/ch01.json`；`plots/v07_ch01_vision.svg` |

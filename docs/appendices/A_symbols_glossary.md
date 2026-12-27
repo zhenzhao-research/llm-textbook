@@ -100,9 +100,9 @@
 
 口径规则：① 任何比例指标必须同时报告样本数 `n` 与区间（小样本用 Wilson 或 bootstrap）；② 分类报告同时给 ROC-AUC 与 PR-AUC 并说明正例基率；③ pass@k 必须写明 `n`、`k`、`c` 与估计公式；④ 成本/延迟必须写清硬件、批大小与单位；⑤ 实验间比较用配对区间或效应量 CI，不只报 p 值。
 
-## A.4 轨迹日志 JSONL Schema（统一 `TrajectoryEvent`）
+## A.4 轨迹日志 JSONL Schema（统一轨迹事件）
 
-一行一个事件，UTF-8，末尾换行；字段名不可变。实现参照 `llmbook/agent/trajectory.py`，采集与评测见 6.5、6.6、8.3、9.1。
+一行一个事件，UTF-8，末尾换行；字段名不可变。实现参照 `llmbook/apps/agent.py` 中的 `TrajectoryLogger`，采集与评测见 6.5、6.6、8.3、9.1。
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|

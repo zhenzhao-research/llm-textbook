@@ -81,3 +81,19 @@ def test_anchor_metadata_and_dependencies_are_consistent():
     assert "sympy" in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     readme = (ROOT / "docs/README_DETAILED.md").read_text(encoding="utf-8")
     assert "pip install" in readme and "sympy" in readme
+
+
+def test_package_version_matches_pyproject():
+    import tomllib
+    import llmbook
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert llmbook.__version__ == project["project"]["version"] == "2.3.1"
+
+
+def test_generated_reading_docs_are_not_sentence_truncated():
+    teacher = (ROOT / "docs/teacher_guide.md").read_text(encoding="utf-8")
+    assert "…" not in teacher
+    answers = (ROOT / "docs/appendices/D_exercise_answers.md").read_text(encoding="utf-8")
+    assert not re.search(r"…\s*\|\s*$", answers, re.M)
+    assert "90 篇？实际" not in answers
+    assert "21 题？不" not in answers
