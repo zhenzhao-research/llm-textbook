@@ -1,0 +1,71 @@
+{
+  "ok": false,
+  "errors": [
+    "review.decision=BLOCK is not releasable"
+  ],
+  "warnings": [],
+  "checks": [
+    {
+      "name": "identity",
+      "ok": true,
+      "detail": "大模型教科书 v2.3-E1 / public_electronic_teaching_edition"
+    },
+    {
+      "name": "review",
+      "ok": false,
+      "detail": "round=round_27 decision=BLOCK simulated=True record=—"
+    },
+    {
+      "name": "source_build",
+      "ok": true,
+      "detail": "commit=94f6929 lock=direct_dependencies"
+    },
+    {
+      "name": "checksums_file",
+      "ok": true,
+      "detail": "2 checksum line(s) matched artifacts"
+    },
+    {
+      "name": "archive_members",
+      "ok": true,
+      "detail": "1 archive(s), 178 member(s) checked; member set equality, all-basename conflicts and inner SHA256SUMS enforced"
+    },
+    {
+      "name": "artifacts_local",
+      "ok": true,
+      "detail": "4 artifact(s) checked against local files"
+    },
+    {
+      "name": "required_roles",
+      "ok": true,
+      "detail": "required=['pdf', 'zip', 'markdown', 'checksums'] seen=['checksums', 'markdown', 'pdf', 'zip']"
+    },
+    {
+      "name": "reader_layer",
+      "ok": true,
+      "detail": "clean=True violations=0 report=review/round_27/outputs/reader_scan.md verified=True"
+    },
+    {
+      "name": "disclosures",
+      "ok": true,
+      "detail": "simulated=True non_formal=True readers=0 institutions=0"
+    },
+    {
+      "name": "disclosure_check",
+      "ok": true,
+      "detail": "clean=True report=review/round_27/outputs/disclosure_check.md targets=8 profile=public_electronic_teaching_edition notice_digest_match=True"
+    },
+    {
+      "name": "rehearsal",
+      "ok": true,
+      "detail": "status=complete rounds=1 candidate=a7eb38e5fa1f… simulated=True code_roles_required=True"
+    }
+  ],
+  "summary": {
+    "title": "大模型教科书",
+    "edition": "v2.3-E1",
+    "decision": "BLOCK",
+    "artifacts": 4,
+    "checks": 11
+  }
+}

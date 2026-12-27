@@ -1,0 +1,74 @@
+chapters=67 target=8000 reached=67 below=0
+[OK]  8428 docs/volumes/v00/ch02.md
+[OK]  8272 docs/volumes/v00/ch03.md
+[OK]  8274 docs/volumes/v00/ch04.md
+[OK]  8926 docs/volumes/v00/ch05.md
+[OK]  8571 docs/volumes/v00/ch06.md
+[OK]  8904 docs/volumes/v01/ch01.md
+[OK]  8799 docs/volumes/v01/ch02.md
+[OK]  8882 docs/volumes/v01/ch04.md
+[OK]  8287 docs/volumes/v01/ch05.md
+[OK]  8155 docs/volumes/v01/ch06.md
+[OK]  8387 docs/volumes/v01/ch07.md
+[OK]  8125 docs/volumes/v02/ch01.md
+[OK]  8637 docs/volumes/v02/ch02.md
+[OK]  8858 docs/volumes/v02/ch03.md
+[OK]  8816 docs/volumes/v02/ch04.md
+[OK]  8793 docs/volumes/v02/ch05.md
+[OK]  8292 docs/volumes/v02/ch06.md
+[OK]  8580 docs/volumes/v02/ch07.md
+[OK]  8668 docs/volumes/v02/ch08.md
+[OK]  9032 docs/volumes/v03/ch01.md
+[OK]  8555 docs/volumes/v03/ch02.md
+[OK]  8604 docs/volumes/v03/ch03.md
+[OK]  8430 docs/volumes/v03/ch04.md
+[OK]  8992 docs/volumes/v03/ch05.md
+[OK]  8799 docs/volumes/v03/ch06.md
+[OK]  8763 docs/volumes/v04/ch01.md
+[OK]  8104 docs/volumes/v04/ch02.md
+[OK]  8097 docs/volumes/v04/ch03.md
+[OK]  8193 docs/volumes/v04/ch05.md
+[OK]  8237 docs/volumes/v04/ch06.md
+[OK]  8101 docs/volumes/v04/ch07.md
+[OK]  8104 docs/volumes/v04/ch08.md
+[OK]  8117 docs/volumes/v05/ch02.md
+[OK]  8110 docs/volumes/v05/ch03.md
+[OK]  8108 docs/volumes/v05/ch04.md
+[OK]  8109 docs/volumes/v05/ch05.md
+[OK]  8116 docs/volumes/v05/ch06.md
+[OK]  8122 docs/volumes/v06/ch01.md
+[OK]  8094 docs/volumes/v06/ch02.md
+[OK]  8104 docs/volumes/v06/ch03.md
+[OK]  8387 docs/volumes/v06/ch04.md
+[OK]  8283 docs/volumes/v06/ch05.md
+[OK]  8204 docs/volumes/v06/ch06.md
+[OK]  9152 docs/volumes/v06/ch07.md
+[OK]  8507 docs/volumes/v07/ch01.md
+[OK]  8829 docs/volumes/v07/ch02.md
+[OK]  8352 docs/volumes/v07/ch03.md
+[OK]  8354 docs/volumes/v07/ch04.md
+[OK]  8292 docs/volumes/v07/ch05.md
+[OK]  8454 docs/volumes/v07/ch06.md
+[OK]  8806 docs/volumes/v08/ch02.md
+[OK]  8342 docs/volumes/v08/ch03.md
+[OK]  8614 docs/volumes/v08/ch04.md
+[OK]  8933 docs/volumes/v08/ch05.md
+[OK]  9154 docs/volumes/v08/ch06.md
+[OK]  8836 docs/volumes/v08/ch07.md
+[OK]  8514 docs/volumes/v09/ch01.md
+[OK] 10543 docs/volumes/v09/ch02.md
+[OK]  8410 docs/volumes/v09/ch03.md
+[OK]  8390 docs/volumes/v09/ch04.md
+[OK]  9857 docs/volumes/v09/ch05.md
+[OK]  8982 docs/volumes/v09/ch06.md
+[OK]  8332 docs/samples/v00_ch01_linear_algebra_frontier_gate.md
+[OK]  8286 docs/samples/v01_ch03_attention.md
+[OK]  8223 docs/samples/v04_ch04_rlvr.md
+[OK]  8684 docs/samples/v05_ch01_inference_math.md
+[OK]  8390 docs/samples/v08_ch01_eval_validity_frontier_gate.md
+--- below target (top 12 shortest) ---
+--- special red lines ---
+[PASS] docs/volumes/v03/ch05.md <= 9000: 8992 (margin 8)
+[PASS] docs/volumes/v04/ch07.md >= 8000: 8101 (margin 101)
+SPECIAL: PASS; below_target=0
+rc=0

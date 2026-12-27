@@ -1,0 +1,1131 @@
+{
+  "schema_version": "1.0",
+  "generator": "textbook-review-release 2.5.2",
+  "title": "大模型教科书",
+  "edition": "v2.3-E1",
+  "release_date": "2026-12-28",
+  "delivery_type": "public_electronic_teaching_edition",
+  "review": {
+    "round": "round_27",
+    "decision": "BLOCK",
+    "simulated": true,
+    "real_review_record": "",
+    "report": "review/round_27/review_report_full.md",
+    "open_items": [
+      "TB-9-015：GitHub Release v2.3-E1 仍为旧资产与旧正文，未获用户上传授权，公开下载副本与本地候选不一致。"
+    ]
+  },
+  "source": {
+    "repo": "https://github.com/zhenzhao-research/llm-textbook",
+    "branch": "main",
+    "base_commit": "f9c3945",
+    "target_commit": "94f6929"
+  },
+  "build": {
+    "toolchain": [
+      "python 3.12",
+      "Pandoc",
+      "XeLaTeX (two passes)"
+    ],
+    "commands": [
+      "python3 tools/sync_disclosure.py --check",
+      "python3 tools/build_teacher_guide.py",
+      "python3 tools/build_package_map.py",
+      "python3 tools/build_appendices.py",
+      "python3 tools/build_chapter_contracts.py",
+      "python3 tools/build_figure_index.py",
+      "python3 tools/build_full_reading.py",
+      "cd publication && python3 build_publication.py --out book_e1.tex",
+      "cd publication && xelatex -interaction=nonstopmode -halt-on-error book_e1.tex (two passes)",
+      "python3 tools/build_release_zip.py"
+    ],
+    "lock_level": "direct_dependencies",
+    "reproducibility_claim": "not_claimed",
+    "notes": "requirements-lock.txt 固定 16 个直接依赖，不含传递依赖与文件哈希，不是完整可复现锁；PDF 1,505 页、73 处 overfull、Tagged: no；未验证位级可复现。本版在 f9c3945 基线上完成 v2.5.2 round_26 六项问题中的五项源修复（CITATION、学习路径学时、5 章 Lab 入口、PACKAGE_MAP 核心模块、公开维护文档过程词），全量重建生成器、PDF 与 zip（178 成员、包内 SHA256SUMS 176 行、同名 basename 冲突 0）。公开 GitHub Release 尚未更新，故本轮阶段 9 仍为 BLOCK。"
+  },
+  "artifacts": [
+    {
+      "name": "llm-textbook_v2.3-E1_teaching-edition_A4.pdf",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+      "role": "pdf",
+      "bytes": 20319093,
+      "pages": 1505,
+      "sha256": "0d96a60982dff737a5b7adb3c9846b8c81c6dd30409ae8fcfbbbbd30dd2a9473",
+      "url": ""
+    },
+    {
+      "name": "llm-textbook_v2.3-E1_teaching-edition_20261227.zip",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_20261227.zip",
+      "role": "zip",
+      "bytes": 36889051,
+      "pages": null,
+      "sha256": "a7eb38e5fa1f471e8c9114098146f431123ccd70b5dab529dfc33437618b9a4a",
+      "url": "",
+      "members": [
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/01_电子教学版/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+          "bytes": 20319093,
+          "sha256": "0d96a60982dff737a5b7adb3c9846b8c81c6dd30409ae8fcfbbbbd30dd2a9473"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/02_全本阅读版/大模型教科书_v2.3_全本阅读版.md",
+          "bytes": 3932086,
+          "sha256": "a9c5d1f8a2f9f22105c4a3f983767d3caeeb00d09327fb2427892b6fd6e32d7b"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/AI_GENERATION_DISCLOSURE.md",
+          "bytes": 1471,
+          "sha256": "616b83d8c4d0832a6d2db6783f8cf2e3b674be50814eca608245c8eb00700d72"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/LICENSE",
+          "bytes": 3479,
+          "sha256": "6b83ed9eaffe4c9d1740175b84cc2b8e90b9da204f829bd275cb5bdd670795fb"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/LICENSES/MIT.txt",
+          "bytes": 1093,
+          "sha256": "e3d81de0a9f1dc57575262098a2ae0bc4331c9074e93b1c32560052fec47caed"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/LICENSES/README_许可说明.md",
+          "bytes": 513,
+          "sha256": "8f8e01cdfe328efb35ed7fd5e8b2897c60b646aa51f33a229dcf7126f14b9933"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/NOTICE",
+          "bytes": 1097,
+          "sha256": "7f4eb782ac429f95f325bb787cb010732971c9f8f720c25373d714ae1f45a278"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/data/README_数据说明.md",
+          "bytes": 3304,
+          "sha256": "daaa361df4e159aac4990ca98a67ee3226e9e246933c1469028854fc04d56afb"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/data/open/README_开放数据说明.md",
+          "bytes": 5815,
+          "sha256": "57ddd47afa158179ad0badd5bcdc44c0f8b5aa9ade91c14bd1bfb914995a493f"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/data/open/prompt_injections/DATA_CARD.md",
+          "bytes": 2364,
+          "sha256": "eac1e3c97235b2b40e103ac14948c8b01536a97dd6d630c0d7588c69ca53007d"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/data/scaling_points_chinchilla.csv",
+          "bytes": 71742,
+          "sha256": "95c1098dc1fe450ee7a797b75b3723164291f9ab47bc96740c8c70b9e91e0e69"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/data/scaling_published_coefficients.csv",
+          "bytes": 2239,
+          "sha256": "24eb41d12eccec531e0068a57856639d0949384def3fc0a1a013339e6e929d66"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/papers/bibliography.bib",
+          "bytes": 68049,
+          "sha256": "65a98a23a771494fb725468387590c3d604765361d4187be0fcbf16c3ef9ed49"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/电子教学版说明_20261227.md",
+          "bytes": 4249,
+          "sha256": "798cae3f025d0f3cc107b8f626fc5120681eab5b842df358ae3161405b5514be"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/publication/disclosure_block.md",
+          "bytes": 402,
+          "sha256": "923080f63a9e92c722e094769a99df6186604e2e6ffa7be40fbd3a412b143cae"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/tools/disclosure_source.py",
+          "bytes": 1444,
+          "sha256": "662706ac33df1ebf7fae42ca4205749df79d705bd51c752116a608a08d50bb20"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/tools/sync_disclosure.py",
+          "bytes": 1776,
+          "sha256": "84cba82f3fad6f7ef29f1382d62800fd881e114559d5adabc69dee9f4098d676"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/book_e1.tex",
+          "bytes": 5003397,
+          "sha256": "5e850cc250478df0de41a5a51c503e0df6b06e7b5cb7e239c876715e86197dc2"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/book_e1_chapters.txt",
+          "bytes": 4484,
+          "sha256": "0ee2abc17ab8e3bbcaf808c275c614e917d3de04e3c1bb81b047f2febdab02fa"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/book_template.tex",
+          "bytes": 16251,
+          "sha256": "ab1aaf0a99f5c08f702bbffa5a1e7c88d4e5021b714b70f880a4ec502f9a03c6"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/build_publication.py",
+          "bytes": 38643,
+          "sha256": "cfa6a7d4aee62f9d22515ee5d296363dcd7457bdca1655e42165f359df3089b0"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/convert_svgs.py",
+          "bytes": 1428,
+          "sha256": "f38b4fc308a5ab938e1915b06c7e2419b6303e438afa10b8e370a646f25043f9"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v00_ch01_lowrank_error.png",
+          "bytes": 98419,
+          "sha256": "5c075f225532d4b5499ce64c0b55665205744219ad2cdd288e02d4df3cebdd52"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v00_ch01_singular_spectrum.png",
+          "bytes": 118065,
+          "sha256": "d02a6db0cd6a45771cb4ef2b20c35445aea3a26d0216020adf974219dec928c8"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v00_ch02_prob.png",
+          "bytes": 161934,
+          "sha256": "3176d65667db4eaafba10fd10b8f6036e64e5196c5235afcd6138e25989f3c65"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v00_ch03_optim.png",
+          "bytes": 391418,
+          "sha256": "c771b484fae3be3c219ace7b0e16836fd69ee8c10079b5906f8f07687c9cdfb0"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v00_ch04_numerics.png",
+          "bytes": 171568,
+          "sha256": "44a99d8405df07dab473b03abc7dbe2e31d716e01b05c8355ef958ca3595b837"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v00_ch05_ml_basics.png",
+          "bytes": 282337,
+          "sha256": "09af38cbc2fef57ef7ccdd98daa58c51e4048f8fc145c10d9453b320938ba8a3"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v00_ch06_mlp.png",
+          "bytes": 231625,
+          "sha256": "b9f5c27a4e7cb304c738eee7b131ab85f6f84b497b17c75bdaff12160cfc5bd8"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v00_project_decision_boundary.png",
+          "bytes": 256778,
+          "sha256": "fc3343380dd1317c21dc8012192786bf91cd44d1c471b466e5800173ff9cb5b0"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v00_project_learning_curve.png",
+          "bytes": 135087,
+          "sha256": "042210ba2a93cdfafe1ec63d3704bbce63692b1fd44b6c46e0e6d8d1e3463e6d"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v01_ch01_ngram_ppl.png",
+          "bytes": 190140,
+          "sha256": "80bb3cb994a6966781d828191b393622fb61c1931ac7e9ebface2e7e1fa127b1"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v01_ch02_bpe_scan.png",
+          "bytes": 221195,
+          "sha256": "78809901d21b59dc03c40bdf75cb93b1d008978296e712612841a66355e8bd8b"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v01_ch03_attention_heads.png",
+          "bytes": 81462,
+          "sha256": "9866172adc274e0c72739556766b4ba2c155ce34abd0e69b3d001b983b65ad72"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v01_ch03_attention_single_head.png",
+          "bytes": 54829,
+          "sha256": "6f8438f8610effa8893361edac7a9bc26640b2f09e0ecb0b62f5995f867b9172"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v01_ch04_extrapolation.png",
+          "bytes": 114043,
+          "sha256": "4a5b27cec8eb5e6f1db0290854bf4393382e1f86c2cac4907a6d3cedb2f96175"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v01_ch04_position_encoding.png",
+          "bytes": 172409,
+          "sha256": "8fe0afa7a4573494b1ebffa5077f1a78e23202739624cf11986291142485cf90"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v01_ch05_block_structure.png",
+          "bytes": 104128,
+          "sha256": "212858ee031c64c2ad3b66c6330d98e5daa8e2799a9f726190efbcb22c8bdf0c"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v01_ch06_training_curve.png",
+          "bytes": 106217,
+          "sha256": "cae515d8eecc884ee3d324ae60470ac276fbf52f77e85088bb369541c14fe547"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v01_ch07_strategy_table.png",
+          "bytes": 166281,
+          "sha256": "f7aa4215c9ba225f1c57e4748a820504b1ab0c27c897856b17e3dffa35a65033"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v02_ch01_profile.png",
+          "bytes": 135496,
+          "sha256": "85a27db30dab0662739156892ae642e22ca9564105a6fa5465671e5768df7683"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v02_ch02_clean_dedup.png",
+          "bytes": 121830,
+          "sha256": "38d5fb1ddf06881542f161f9a0081a5b2b8d5647a365d6cb18c2aa60374cc09c"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v02_ch03_mix.png",
+          "bytes": 232749,
+          "sha256": "3987120f407bed29f03c2f22d4e22e971fb7f0664b76246409be35d3117d9ced"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v02_ch04_objectives.png",
+          "bytes": 236795,
+          "sha256": "9087dae3baafb94281d62f9af7712c6cabc22dd814590ec79f09109fb1939aa2"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v02_ch05_stability.png",
+          "bytes": 365995,
+          "sha256": "a87037db92471139e3bad08c7d566963a67f73e2d6869924e93a4f5ef0cbcaed"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v02_ch06_distributed.png",
+          "bytes": 189164,
+          "sha256": "fa7df2885dd4fd78908c1cbc9d34f6247b15889a53c3299a71aa67d1205b880a"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v02_ch07_scaling.png",
+          "bytes": 703911,
+          "sha256": "3825a0ed7c72a8f5e3ee5381822e2f38fd82e9945028c088f3a3550b8e07fe57"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v02_ch08_longctx.png",
+          "bytes": 220246,
+          "sha256": "90104a119efb01d1b97f547f51dbe2bc7cc17285778f6533c3d4021535426c90"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v02_open_wikitext.png",
+          "bytes": 238250,
+          "sha256": "8ebe40c8e315284da14813fcabb0e1c1d32b18bdf57eb75a43f533732d2c3850"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v03_ch01_moe.png",
+          "bytes": 178181,
+          "sha256": "3711af8dba2bba3ba5e32e06bb2b73ce20edd6f99caab1d7fb0f457cccb47cd5"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v03_ch02_attention_variants.png",
+          "bytes": 230415,
+          "sha256": "de0f8c6bce857e5dc29fe62d8805a96d3e14d9622025e79c0addc0cd282905a6"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v03_ch03_flash_attention.png",
+          "bytes": 192757,
+          "sha256": "dd41b77f33a4304dce0f2274137b9858ca70d8fd34f30e6644acc390a8d386f4"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v03_ch04_quantization.png",
+          "bytes": 156062,
+          "sha256": "e4f96bb80bf27b6fbb9ba11f6f39cc97c1c4583c04a58b52a9a5f79d4f8b2fd8"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v03_ch05_distill_prune.png",
+          "bytes": 202515,
+          "sha256": "b5405e7ad83e3b52042685255f69dc49422805ce51cf735036a632a83ebeb712"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v03_ch06_roofline.png",
+          "bytes": 333527,
+          "sha256": "53f05d1f52b4f3579f33e03944c90933795a8ca5329441807240491d5cc0c848"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v04_ch01_sft_curves.png",
+          "bytes": 113945,
+          "sha256": "ac84f3cc79ddca4da26708160c3d8e8477e7f5f06afff493f67eb92e5c7b71f4"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v04_ch02_reward_ppo.png",
+          "bytes": 163406,
+          "sha256": "72522ef755608afdd9292cb51f519522482bbf009da33897fb227329cfc7b80b"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v04_ch03_dpo_beta.png",
+          "bytes": 117174,
+          "sha256": "1daa2449bc327c1405a65536ba9da15477e81f89100198dfc8ec37608f09a5ca"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v04_ch04_bandit_reward.png",
+          "bytes": 208486,
+          "sha256": "e0e1ae194e9d093c83da2738165fb2bdc8b1af0ffa9217b596caf99f0e130e36"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v04_ch04_rlvr_monitor.png",
+          "bytes": 182682,
+          "sha256": "387fd08233256c47086fc838234489ffcdb1534863b4b988d3c84b1756d0afc4"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v04_ch05_test_time.png",
+          "bytes": 117353,
+          "sha256": "8cfb7bc0f09766114a6020bfc847aa2377cb396ec3d740acd1dafb27e1f091a9"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v04_ch06_hacking.png",
+          "bytes": 147964,
+          "sha256": "34a5a7db261f726b1ed79905b85b513702eea3cea2adfb83e71469d5ecee7a45"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v04_ch07_lora_scan.png",
+          "bytes": 102039,
+          "sha256": "dc474f91320683706e00ae4b7c2e10bd72af3781bffa4a315f1df1c797ed1461"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v04_ch08_synth_merge.png",
+          "bytes": 176362,
+          "sha256": "f0a04ba30f14a18647a015d9f9dc280309c87cc963f7b695b557c6c6f5dcb824"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v05_ch01_scaling.png",
+          "bytes": 135042,
+          "sha256": "5e035ec54311dffd15ea4b372ac4ca77674aeee1f44b6f452c4c4ef991cef3b6"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v05_ch02_speculative.png",
+          "bytes": 159216,
+          "sha256": "9373a85d6d33b7a945da1a6dfc70621ced47c12a8ffd7db88e5037d874021e25"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v05_ch03_scheduler.png",
+          "bytes": 148065,
+          "sha256": "cf6bfe8a407a3a392e190202275a5c0722e23c407ad48b96e8cbfc943583ec55"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v05_ch04_parallel.png",
+          "bytes": 115733,
+          "sha256": "a39e7582d61394aeb4361e2fe94724a1b06f69d558e04575a20ecf706011bcea"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v05_ch05_cost.png",
+          "bytes": 202096,
+          "sha256": "81b466f52af227eda8ba992722f787bcb5f773fd283117a604b19e6059199f86"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v05_ch06_edge.png",
+          "bytes": 130736,
+          "sha256": "dc678a75df873c602d4b9d76edb6d116ece8e94c2f9413fc5a529a4b12dfd57a"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v06_ch01_prompt.png",
+          "bytes": 93764,
+          "sha256": "52f7ba01ae61b5d49736390138fea5b4017495b057c50a4dd99d776e4d2f1d30"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v06_ch02_retrieval.png",
+          "bytes": 119401,
+          "sha256": "8d3cd0e47ef0ba26dbfc0bcad15c1bd12c35e9aee0eafd7cb99be682c1b248b8"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v06_ch03_vector.png",
+          "bytes": 132056,
+          "sha256": "bf51b692bd1988574599483af18bcbde51924006be31a00bf14979ae475a1ffb"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v06_ch04_rag.png",
+          "bytes": 97168,
+          "sha256": "16ebb4e6da4bb8e39856c48e21bb950e90787ee437a28e983ab1ea186594a3fd"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v06_ch05_agent.png",
+          "bytes": 69939,
+          "sha256": "d8a10ff2daeea787f85a797df40eb7b269ab8c435c8c3c2b86adf7c0d58434c5"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v06_ch06_agent_rl.png",
+          "bytes": 134259,
+          "sha256": "d6b1a310496cb252d45a8ef61e2c1fdf30aad45e366a9543491f4a52f797ba35"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v06_ch07_guardrail.png",
+          "bytes": 101187,
+          "sha256": "ec520554d91097c3ae042081b9fd21f445e20137bb79bf82870c795b223ba7a8"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v06_project_rag_guardrail.png",
+          "bytes": 103204,
+          "sha256": "ebc3cb3bdc1498a60ce673b9de03444d3026c7606d173e869923214f961398a4"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v07_ch01_vision.png",
+          "bytes": 150520,
+          "sha256": "225e18fac6db2b6a89efc5dc985a2e948ac253a581755c62ef89eae76e1a4e1d"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v07_ch02_architecture.png",
+          "bytes": 129549,
+          "sha256": "5b431f8e285ca724cab9322451950c2a43e3bcdeec3d90c77002e0a51e89e43b"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v07_ch03_diffusion.png",
+          "bytes": 338201,
+          "sha256": "ac202639391597b9ed3afbd43aa2dc0d9ed6d1e3ff7b5c1e1680977c69d6bd7c"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v07_ch04_generation.png",
+          "bytes": 278310,
+          "sha256": "1fe0871e65b7a1cba0951d2aeaa2afd39d45135e0a50e7f6b0e574e20988eb1c"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v07_ch05_audio.png",
+          "bytes": 135202,
+          "sha256": "c0963d4b8cf8db7505d99bfb7bf54a188fe3f8d6f31183694f9c587a19edf66d"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v07_ch06_hallucination.png",
+          "bytes": 73640,
+          "sha256": "2669dc6c1351579f0de99d0e723725fbc12f64342a07d95140ab5d2cf31643dd"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v07_project_eval_dashboard.png",
+          "bytes": 210048,
+          "sha256": "fc09a5c24530a23b21fc55c3f18b0b440f1a5ae98454e93f805c11b8b6c825fb"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v08_ch01_overlap_audit.png",
+          "bytes": 118286,
+          "sha256": "9d9c1f3d28b70e4c7348323624c6ef11a4954ff65d4e08cf7563bd5d9a09001a"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v08_ch02_stats.png",
+          "bytes": 183880,
+          "sha256": "95c384f60b22f55ca12b384cb07677d9a84a6de5dc2836bb1f50a2688cab3d14"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v08_ch03_harness.png",
+          "bytes": 137704,
+          "sha256": "0bdd3fdb0dec740057efef4aefdd46c85abf36ba319feeb7b0861040cb2d30c7"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v08_ch04_interp.png",
+          "bytes": 261009,
+          "sha256": "9619416403b3d9eeab5da7398efb1fa5d5bce4f7b4d4a7fb93686b80d1a8956d"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v08_ch05_redteam.png",
+          "bytes": 141791,
+          "sha256": "6c14e11a850379f4397b45d9bdf6d320a04a224ae7a4d96c0952cc121784d4bc"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v08_ch06_privacy.png",
+          "bytes": 137717,
+          "sha256": "d6c7f378b87f2c4bf7b1a5f3219d901903890823be7ec19088ceda1660ec7092"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v08_ch07_uncertainty.png",
+          "bytes": 257644,
+          "sha256": "537ea85144126c754673ed3cf9c39d23f5a851464a2111c07cfa9293c7d7134b"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v09_ch01_risk.png",
+          "bytes": 223350,
+          "sha256": "97418926b292ff7df5939618c1f31c98cd279163a3137becc500438a9b30b09c"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v09_ch02_adversarial.png",
+          "bytes": 170651,
+          "sha256": "dad0ef6b394e15c38c9a17970b60865f91e2e1f8087929fffe3d8b1790a8cc0c"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v09_ch03_codesandbox.png",
+          "bytes": 118895,
+          "sha256": "883f63d99b759b16e63611ee2db8e2c10de27f64365f64f33984950283f00ea6"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v09_ch04_science.png",
+          "bytes": 82408,
+          "sha256": "894d03d4a2c391f7c821c2c0ae8f5f04f44c680fd151c8c9ae245888cd7a5253"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v09_ch05_frontier.png",
+          "bytes": 118863,
+          "sha256": "04be4153e5cadf8c8af6ec35f7283c43318e59d55693558ff725b02749ac4b80"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/plots_png/v09_ch06_repro.png",
+          "bytes": 155897,
+          "sha256": "1ba4aee23183a5c446a1f6c11a8ddb851df7943682d7dd114fc099100361f386"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/大模型教科书_v2.3_全本阅读版.md",
+          "bytes": 3932086,
+          "sha256": "a9c5d1f8a2f9f22105c4a3f983767d3caeeb00d09327fb2427892b6fd6e32d7b"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/README_交付清单.md",
+          "bytes": 3562,
+          "sha256": "e9dc63dec78c534c8788877f04afe0fd0bedc8cff118a86950c08a24b6e06396"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/README_仓库首页.md",
+          "bytes": 9621,
+          "sha256": "46f4521c8d1407fc234aaba93b931e7908623d312745012d7cebbbfbaba05ba5"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/SHA256SUMS.txt",
+          "bytes": 20629,
+          "sha256": "cd177fea3033352ce53d41fb7a90c185c238c643b8ab517257a10209524c3790"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v00_ch01_lowrank_error.svg",
+          "bytes": 44213,
+          "sha256": "b2999af3335ac14be282aea988224dae3e3199b5531906f33b31aeb6ce4a32e7"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v00_ch01_singular_spectrum.svg",
+          "bytes": 58448,
+          "sha256": "eddd5b486f3188dc2be5fb645c589fa6ac501b5337d1365186a65f4a807b7e3f"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v00_ch02_prob.svg",
+          "bytes": 67710,
+          "sha256": "0d4259181810fba63d5dc575bf8006c1f31d1c83c161dd967df2956b6b0cfe3e"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v00_ch03_optim.svg",
+          "bytes": 136601,
+          "sha256": "cc818199e3cf3ebd5ac92aad8ce3ef9f66a423a03060dd616b88381ba5e920cd"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v00_ch04_numerics.svg",
+          "bytes": 75100,
+          "sha256": "eb101186dc34db9ad76657bee22b60b19f4c6ed3795221a6a0f1771195ef28fb"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v00_ch05_ml_basics.svg",
+          "bytes": 110362,
+          "sha256": "d41216677462a545e4bf459b2be9f8387b86b63bd90a75baa16c6d5e4a613c93"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v00_ch06_mlp.svg",
+          "bytes": 143881,
+          "sha256": "b7226e4563f4e01c0657bf03bd1d8b371e011bbf7f34db5c5ab99958bea96a48"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v00_project_decision_boundary.svg",
+          "bytes": 168920,
+          "sha256": "0b863a4b0b3d385c210bd78d6e90b15f038f5415b9779646cc894361ddab2ecd"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v00_project_learning_curve.svg",
+          "bytes": 56530,
+          "sha256": "94f5504a869ab2a8a447cf64a7bfc49fb6a71b0291ae3183053ad5497f75a329"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v01_ch01_ngram_ppl.svg",
+          "bytes": 68979,
+          "sha256": "1e957281f62383a7e770be76d31a3814e0c94be73c3332fd9ca07e6f020c40c4"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v01_ch02_bpe_scan.svg",
+          "bytes": 75081,
+          "sha256": "7c51e64b987a9c171c388bddd2d552227e758f761aa9431edeee4e93811c3dc3"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v01_ch03_attention_heads.svg",
+          "bytes": 43372,
+          "sha256": "950bd8a753bceae7d227c919b13aeec9dc29baafa8405945b5b7aa62099e5db4"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v01_ch03_attention_single_head.svg",
+          "bytes": 31211,
+          "sha256": "3247a60e16f22dc6386f8c16fd0b4bb95837a6aed3a7ec58bdeef33e52b0dbe9"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v01_ch04_extrapolation.svg",
+          "bytes": 47240,
+          "sha256": "26358168d6a8fc3bba928636b8b37369c77cdd781504e05e59da4578bf065503"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v01_ch04_position_encoding.svg",
+          "bytes": 69267,
+          "sha256": "e682ee74e01f6acaa0c44dbc167fd2f515a5e2f4164086ffa863d24deef3b8d8"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v01_ch05_block_structure.svg",
+          "bytes": 38616,
+          "sha256": "1d7fa3b14a906a82897b3d15200a64d6aa159403a8d280221285ade8210d0bf4"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v01_ch06_training_curve.svg",
+          "bytes": 44342,
+          "sha256": "ff8151a06e9190669d4e882ed45b8cb47ec046a3d7934d796f7c87bd9ebd3c21"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v01_ch07_strategy_table.svg",
+          "bytes": 70145,
+          "sha256": "e8e85d3a86425074ec6d9efd8902f740f3858a9962a7ec9b313b616555022349"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v02_ch01_profile.svg",
+          "bytes": 61851,
+          "sha256": "b52036a0298419b64858890f14f8993596b68d52350137897606a90a61a064aa"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v02_ch02_clean_dedup.svg",
+          "bytes": 50656,
+          "sha256": "5ad7ffe387feb1b1b0666ee02816ee86dcde933c32ad46b0a59f93f809b923f5"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v02_ch03_mix.svg",
+          "bytes": 74851,
+          "sha256": "ac591b677d9221aa07df6c8facf0f37dc4a50b6562d5971378527c18fad6d986"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v02_ch04_objectives.svg",
+          "bytes": 75867,
+          "sha256": "47cb9016b001b740149c3c86210a7b098043d6ec8811be451bd7b7396ea4d296"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v02_ch05_stability.svg",
+          "bytes": 92489,
+          "sha256": "901c22c1f54b992d912255db856502e4bef2334fcbea8cec568b8b534c5498f8"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v02_ch06_distributed.svg",
+          "bytes": 78256,
+          "sha256": "931c39e708127cd5544653d838bd7448a56d9f62ff3f04247fa75a51e3e45dc8"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v02_ch07_scaling.svg",
+          "bytes": 247812,
+          "sha256": "c1c46efa9b72110e40c1ae4794b3922ae26fa17a0b8001238bb1abde5bdbe22a"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v02_ch08_longctx.svg",
+          "bytes": 77284,
+          "sha256": "7b4279b9e3274eeb4ca20aa2f1e211179a17054850864b254112ed4e27c82eb5"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v02_open_wikitext.svg",
+          "bytes": 67469,
+          "sha256": "5589ca12fdc978b15353f0a9d4baee54788d54c98dd1c5caa105e6a12876765c"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v03_ch01_moe.svg",
+          "bytes": 81260,
+          "sha256": "0133c6faee0b59807e21cce618cd10c6fdb3e28cc3f9731872bac369701ee789"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v03_ch02_attention_variants.svg",
+          "bytes": 93905,
+          "sha256": "55968b2ad93a7bec161b6fd9d63be2c306a193ed7856e0794b8000f8f35d5ac2"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v03_ch03_flash_attention.svg",
+          "bytes": 65762,
+          "sha256": "fce01944e819c42170c06ac70e66c2c22e800537382db45240d10cfc07c0ac87"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v03_ch04_quantization.svg",
+          "bytes": 54087,
+          "sha256": "3a5caea90235f90229fdafa1d339cdf36a9c9c55b461b22d8227048bb4e0dfbb"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v03_ch05_distill_prune.svg",
+          "bytes": 65165,
+          "sha256": "a382b8ee252b1a5d0f3e9338e217deb7340ef4033ff72cf62336036901772432"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v03_ch06_roofline.svg",
+          "bytes": 138993,
+          "sha256": "aa82aa6e3ca6f4453e465de2f4aa4442c6757fe5acba4bd4342072bf10158460"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v04_ch01_sft_curves.svg",
+          "bytes": 39681,
+          "sha256": "354b3e8552d7fd1eb1e8ee2151f884c92f8b00a5d8b13d5f39ad5b1b4eed5f34"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v04_ch02_reward_ppo.svg",
+          "bytes": 53952,
+          "sha256": "7e6c3313904f118057829da24bc2ac62958b537a3c8f573d02e3afb37a96e6b0"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v04_ch03_dpo_beta.svg",
+          "bytes": 48518,
+          "sha256": "6d92710a56928a9811143047b3618b2b969c782157f39cf079159708eb3c418d"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v04_ch04_bandit_reward.svg",
+          "bytes": 56219,
+          "sha256": "a852c2aa96e0a55e9bfff7429c981cfd9a0646215214b4040864f9b885f7e2ab"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v04_ch04_rlvr_monitor.svg",
+          "bytes": 64130,
+          "sha256": "02be7af726dad11b39703bf34f616ad7afb1ed5d550d283ba98b8ac9604ca1a1"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v04_ch05_test_time.svg",
+          "bytes": 41079,
+          "sha256": "0e84c0f8babbe771543f8c6207ac79292270ba9a183b7b1da1576f16be2d82de"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v04_ch06_hacking.svg",
+          "bytes": 55873,
+          "sha256": "cb8eb63b8bc7139cfc5ffca8f6d23f08bb70b046cddeff362a053a1ab443c481"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v04_ch07_lora_scan.svg",
+          "bytes": 47453,
+          "sha256": "fbfe2195c386a125d2edf6254bd89df83dfa0b244e741779fa31bf4bc1db45fa"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v04_ch08_synth_merge.svg",
+          "bytes": 62892,
+          "sha256": "91a57434daa7eed8703dfac9e33a21f294cb0fa76db1fe55499e56290a030559"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v05_ch01_scaling.svg",
+          "bytes": 49420,
+          "sha256": "e977f415b4470b8cd3d695708ce8f741533e440d2f426439dbd5e7f2251796a1"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v05_ch02_speculative.svg",
+          "bytes": 41826,
+          "sha256": "08b434a053dc1b4e3199d628c043811b5b302fba4c1dbb55d71705a3abdaa491"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v05_ch03_scheduler.svg",
+          "bytes": 51530,
+          "sha256": "8decaf00caa5b09f74fa4f53b219cc20c9317e2fbf5ee3e74c80222b05e5c846"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v05_ch04_parallel.svg",
+          "bytes": 51832,
+          "sha256": "44086a5e4236a242c66f4aff4d74f20c4fc6d43da2578b6b9f8ac0acc598a528"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v05_ch05_cost.svg",
+          "bytes": 67000,
+          "sha256": "94870ea36e1895b4eebfeb85bfb219873603f64f79e9a07d7255da165e4b3de4"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v05_ch06_edge.svg",
+          "bytes": 48884,
+          "sha256": "940f59373471c6742fbbaa40c9807d50e3ef7c7daaee374f620e404175a26bea"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v06_ch01_prompt.svg",
+          "bytes": 41861,
+          "sha256": "cbf8c16a70ba3b20ffa813876c37601689ba90d5dcbf8b23aa259255496b15d5"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v06_ch02_retrieval.svg",
+          "bytes": 55747,
+          "sha256": "1137d962a95d0645d0dd08976c0284f4b92a85650be8db80efcf18825c71abda"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v06_ch03_vector.svg",
+          "bytes": 57009,
+          "sha256": "73c86f37d63c3790212c4a74c71addfda52386dd9eb01fdbede01fa0d636d9f9"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v06_ch04_rag.svg",
+          "bytes": 48712,
+          "sha256": "c6fac2e5550192c60dfb7d91fe3ee6f2fe48c8864eceebf8b77b295116d207d0"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v06_ch05_agent.svg",
+          "bytes": 44568,
+          "sha256": "4243ac77ce9ffb34ce1f2f63933f3c8f3706d0adf98ab9d050c92b002c33db23"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v06_ch06_agent_rl.svg",
+          "bytes": 55840,
+          "sha256": "566c524db31e5e4b27ea336abf8917f4013fd422abb32d28f7ba72648fbaa3f5"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v06_ch07_guardrail.svg",
+          "bytes": 54510,
+          "sha256": "a672f979aa19b8f5edd8c7d0e1600a8a7e921bc44c163c067f902ee426048f83"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v06_project_rag_guardrail.svg",
+          "bytes": 42142,
+          "sha256": "5e208b094e734be598d6d0f92cc9f6fafc944dd07081cb9734a0d0ee03c7203a"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v07_ch01_vision.svg",
+          "bytes": 56754,
+          "sha256": "2ca20bc952fd9f8aa93f0df32ff5c7f914025a1334d466dd8a0d3d36f4a81f1b"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v07_ch02_architecture.svg",
+          "bytes": 53866,
+          "sha256": "da9ca6398c249db34cb63044ccb9590b101306facff1cc028b6bd41802aefb82"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v07_ch03_diffusion.svg",
+          "bytes": 395665,
+          "sha256": "cde45cec5f18d19a87abb3b73a8a405fc44b6cdfca052368cbaba054186e31d5"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v07_ch04_generation.svg",
+          "bytes": 140054,
+          "sha256": "bd31c39258c1f9be85b0914bc613624e28df6d65d8beee47d62b791d2d73f329"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v07_ch05_audio.svg",
+          "bytes": 54761,
+          "sha256": "a389061b0bed332737b36da1f848f89be82e5a74a7c5f7ed520bca0f0cf9c53f"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v07_ch06_hallucination.svg",
+          "bytes": 38073,
+          "sha256": "678b442aa3bb0def3740aa6325dc1a58db974b70ea33dff0d97427ecd7e524f8"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v07_project_eval_dashboard.svg",
+          "bytes": 72729,
+          "sha256": "b196e2bdaddedc410e79615226785c4f39038334351241c14d38363467366611"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v08_ch01_overlap_audit.svg",
+          "bytes": 49361,
+          "sha256": "c8db6f87d63e3ab0bb594eb3f9a79344380201169755f1efac32ef97f570e854"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v08_ch02_stats.svg",
+          "bytes": 56010,
+          "sha256": "41c18c101ea634365b45fffc14218d236572f782ce38ca4570842b99d61e8742"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v08_ch03_harness.svg",
+          "bytes": 52807,
+          "sha256": "eeea2cfeac90aeb99cd58be10620838c8084fcc1a9ff3fc75422ea4ef0609aa7"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v08_ch04_interp.svg",
+          "bytes": 88959,
+          "sha256": "84eb5bff1b4663096a8bd277c396e0a30c1a8f656b0ce5d6a2ac4529580b630d"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v08_ch05_redteam.svg",
+          "bytes": 53938,
+          "sha256": "dc44527a59c6b4b590524ea74d09907a026946a4827ee34d6bb6f8b42385fbe7"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v08_ch06_privacy.svg",
+          "bytes": 59237,
+          "sha256": "7c196a15d337c47f2b48a3342ef2b66aae6956741f3eb3e92c41ac06cd6dacd0"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v08_ch07_uncertainty.svg",
+          "bytes": 93961,
+          "sha256": "2534ef5ae8e97c9afeed50ffa150c5840da40381730797a11f5881c3fb209762"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v09_ch01_risk.svg",
+          "bytes": 80965,
+          "sha256": "a9dfbd4e1e3859c5dec39bf6000ddca9e9fa5a363a375d5e44a93e1d7d5bc2bf"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v09_ch02_adversarial.svg",
+          "bytes": 70604,
+          "sha256": "6ab368e3910f1fd9529e8396c5af6a188cddf17aae2f7b1b064bf8435886a1fe"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v09_ch03_codesandbox.svg",
+          "bytes": 57000,
+          "sha256": "80b9fca1b226018a3bcce8b8d17d53a227f3176f448b6ee0000fe78e2d26f665"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v09_ch04_science.svg",
+          "bytes": 53316,
+          "sha256": "312172c93a5d21833e56b5c108d547da53a332ed9501f6814a3f455e4db2bf83"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v09_ch05_frontier.svg",
+          "bytes": 71338,
+          "sha256": "b0d9ff4ed1966342612856a4794286165f197339ba73ed1b765e10e909d01684"
+        },
+        {
+          "path": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v09_ch06_repro.svg",
+          "bytes": 76401,
+          "sha256": "8feda6610fd49116677aa96abe9dcc1bccdcefc9b3d5554608cb606bd2d5d5d7"
+        }
+      ],
+      "member_sources": [
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/01_电子教学版/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+          "source_path": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+          "source_bytes": 20319093,
+          "source_sha256": "0d96a60982dff737a5b7adb3c9846b8c81c6dd30409ae8fcfbbbbd30dd2a9473"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/02_全本阅读版/大模型教科书_v2.3_全本阅读版.md",
+          "source_path": "book/大模型教科书_v2.3_全本阅读版.md",
+          "source_bytes": 3932086,
+          "source_sha256": "a9c5d1f8a2f9f22105c4a3f983767d3caeeb00d09327fb2427892b6fd6e32d7b"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/大模型教科书_v2.3_全本阅读版.md",
+          "source_path": "book/大模型教科书_v2.3_全本阅读版.md",
+          "source_bytes": 3932086,
+          "source_sha256": "a9c5d1f8a2f9f22105c4a3f983767d3caeeb00d09327fb2427892b6fd6e32d7b"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/publication/disclosure_block.md",
+          "source_path": "publication/disclosure_block.md",
+          "source_bytes": 402,
+          "source_sha256": "923080f63a9e92c722e094769a99df6186604e2e6ffa7be40fbd3a412b143cae"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/tools/disclosure_source.py",
+          "source_path": "tools/disclosure_source.py",
+          "source_bytes": 1444,
+          "source_sha256": "662706ac33df1ebf7fae42ca4205749df79d705bd51c752116a608a08d50bb20"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/tools/sync_disclosure.py",
+          "source_path": "tools/sync_disclosure.py",
+          "source_bytes": 1776,
+          "source_sha256": "84cba82f3fad6f7ef29f1382d62800fd881e114559d5adabc69dee9f4098d676"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/build_publication.py",
+          "source_path": "publication/build_publication.py",
+          "source_bytes": 38643,
+          "source_sha256": "cfa6a7d4aee62f9d22515ee5d296363dcd7457bdca1655e42165f359df3089b0"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/book_e1.tex",
+          "source_path": "publication/book_e1.tex",
+          "source_bytes": 5003397,
+          "source_sha256": "5e850cc250478df0de41a5a51c503e0df6b06e7b5cb7e239c876715e86197dc2"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/book_template.tex",
+          "source_path": "publication/book_template.tex",
+          "source_bytes": 16251,
+          "source_sha256": "ab1aaf0a99f5c08f702bbffa5a1e7c88d4e5021b714b70f880a4ec502f9a03c6"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/convert_svgs.py",
+          "source_path": "publication/convert_svgs.py",
+          "source_bytes": 1428,
+          "source_sha256": "f38b4fc308a5ab938e1915b06c7e2419b6303e438afa10b8e370a646f25043f9"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/04_构建脚本与源/work_publish/book_e1_chapters.txt",
+          "source_path": "publication/book_e1_chapters.txt",
+          "source_bytes": 4484,
+          "source_sha256": "0ee2abc17ab8e3bbcaf808c275c614e917d3de04e3c1bb81b047f2febdab02fa"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/AI_GENERATION_DISCLOSURE.md",
+          "source_path": "AI_GENERATION_DISCLOSURE.md",
+          "source_bytes": 1471,
+          "source_sha256": "616b83d8c4d0832a6d2db6783f8cf2e3b674be50814eca608245c8eb00700d72"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/电子教学版说明_20261227.md",
+          "source_path": "docs/EDITION_E1_20261227.md",
+          "source_bytes": 4249,
+          "source_sha256": "798cae3f025d0f3cc107b8f626fc5120681eab5b842df358ae3161405b5514be"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/LICENSES/README_许可说明.md",
+          "source_path": "LICENSES/README.md",
+          "source_bytes": 513,
+          "source_sha256": "8f8e01cdfe328efb35ed7fd5e8b2897c60b646aa51f33a229dcf7126f14b9933"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/data/README_数据说明.md",
+          "source_path": "data/README.md",
+          "source_bytes": 3304,
+          "source_sha256": "daaa361df4e159aac4990ca98a67ee3226e9e246933c1469028854fc04d56afb"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/data/open/README_开放数据说明.md",
+          "source_path": "data/open/README.md",
+          "source_bytes": 5815,
+          "source_sha256": "57ddd47afa158179ad0badd5bcdc44c0f8b5aa9ade91c14bd1bfb914995a493f"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/data/scaling_points_chinchilla.csv",
+          "source_path": "data/scaling_points_chinchilla.csv",
+          "source_bytes": 71742,
+          "source_sha256": "95c1098dc1fe450ee7a797b75b3723164291f9ab47bc96740c8c70b9e91e0e69"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/03_说明与许可/data/scaling_published_coefficients.csv",
+          "source_path": "data/scaling_published_coefficients.csv",
+          "source_bytes": 2239,
+          "source_sha256": "24eb41d12eccec531e0068a57856639d0949384def3fc0a1a013339e6e929d66"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/README_仓库首页.md",
+          "source_path": "README.md",
+          "source_bytes": 9621,
+          "source_sha256": "46f4521c8d1407fc234aaba93b931e7908623d312745012d7cebbbfbaba05ba5"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/README_交付清单.md",
+          "source_path": "publication/delivery_readme.md",
+          "source_bytes": 3562,
+          "source_sha256": "e9dc63dec78c534c8788877f04afe0fd0bedc8cff118a86950c08a24b6e06396"
+        },
+        {
+          "member": "大模型教科书_v2.3-E1_电子教学版_20261227/plots/v00_ch01_lowrank_error.svg",
+          "source_path": "plots/v00_ch01_lowrank_error.svg",
+          "source_bytes": 44213,
+          "source_sha256": "b2999af3335ac14be282aea988224dae3e3199b5531906f33b31aeb6ce4a32e7"
+        }
+      ]
+    },
+    {
+      "name": "大模型教科书_v2.3-E1_电子教学版_SHA256SUMS.txt",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_SHA256SUMS.txt",
+      "role": "checksums",
+      "bytes": 228,
+      "pages": null,
+      "sha256": "275bbc2c20a3fc76b2cf9e52ec010392836525855816351f659b9dfd5c3f9305",
+      "url": ""
+    },
+    {
+      "name": "大模型教科书_v2.3_全本阅读版.md",
+      "path": "book/大模型教科书_v2.3_全本阅读版.md",
+      "role": "markdown",
+      "bytes": 3932086,
+      "pages": null,
+      "sha256": "a9c5d1f8a2f9f22105c4a3f983767d3caeeb00d09327fb2427892b6fd6e32d7b",
+      "url": ""
+    }
+  ],
+  "reader_layer": {
+    "clean": true,
+    "violations": 0,
+    "scan_report": "review/round_27/outputs/reader_scan.md",
+    "disclosure_report": "review/round_27/outputs/disclosure_check.md"
+  },
+  "disclosures": {
+    "simulated_review": true,
+    "real_external_readers": 0,
+    "real_external_institutions": 0,
+    "ai_assistance": "本版正文、代码、图表与文档在编写和修订过程中使用了 AI 辅助生成与编辑，最终内容由作者组织与确认。文中的审稿、法务与读者数据均为模拟，不是真人评审、真实律师意见或真实试读；真实外部读者与机构验证为 0。本版为非正式出版电子教学版，无 ISBN，未经出版社三审三校。",
+    "non_formal_publication": true
+  },
+  "errata_url": "docs/V2.3.1_ERRATA.md",
+  "changelog_url": "CHANGELOG.md",
+  "notes": "round_27 复审（模拟）：round_26 的 5 条源问题已修复并在当前候选复核通过；TB-9-010 对应的公开 GitHub Release 仍为旧资产（未获用户上传授权，未 push、未改 Release），故保留为未关 blocking。发布前模拟彩排 rounds=1 完成，全部为模拟，不是真实外部试读。",
+  "rehearsal": {
+    "status": "complete",
+    "simulated": true,
+    "rounds": 1,
+    "candidate_sha256": "a7eb38e5fa1f471e8c9114098146f431123ccd70b5dab529dfc33437618b9a4a",
+    "open_blocking": 0,
+    "open_major": 0,
+    "report_path": "review/round_27/release_rehearsal_report.md",
+    "feedback_log": "review/round_27/rehearsal_feedback_log.csv",
+    "code_roles_required": true
+  }
+}

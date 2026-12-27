@@ -1,0 +1,58 @@
+== round_27 独立机检与状态对比（2026-12-28） ==
+章节解析数=67; 全书章首建议学时合计=534.0h
+路径 A 快速建立全景: 表声明=153h; 核心章=19; 章首学时求和=153.0h; delta=0.0h
+路径 B 系统主业课: 表声明=322h + 4 个项目; 核心章=41（卷0–5全部）; 章首学时求和=322.0h; delta=0.0h
+路径 C 推理与系统方向: 表声明=222.5h; 核心章=28; 章首学时求和=222.5h; delta=0.0h
+路径 D 后训练与评测方向: 表声明=269.5h; 核心章=34; 章首学时求和=269.5h; delta=0.0h
+路径 E 全书与研究: 表声明=534h + 项目; 核心章=67; 章首学时求和=534.0h; delta=0.0h
+首通命令 python3 -m labs.v00.ch01_lowrank: rc=0; stdout_tail=[0.1] wrote outputs/v00/ch01.json in 0.916s; all_passed=True; errors=[0.9162, 0.6824, 0.0747, 0.0568]
+首通命令复核后已用 git checkout -- 恢复被 Lab 重写的 outputs/v00/ch01.json 与 2 个 SVG 图，工作区恢复干净（避免把运行副产物混入候选）。
+docs/volumes/v02/ch07.md: lab_run_cmd=True; first=**运行**：`python -m labs.v02.ch07_scaling`
+docs/volumes/v02/ch08.md: lab_run_cmd=True; first=**运行**：`python -m labs.v02.ch08_longctx`
+docs/volumes/v03/ch02.md: lab_run_cmd=True; first=**运行**：`python -m labs.v03.ch02_attention_variants`
+docs/volumes/v03/ch03.md: lab_run_cmd=True; first=**运行**：`python -m labs.v03.ch03_flash_attention`
+docs/volumes/v03/ch04.md: lab_run_cmd=True; first=**运行**：`python -m labs.v03.ch04_quantization`
+PACKAGE_MAP 0.1: | 0.1 | `docs/samples/v00_ch01_linear_algebra_frontier_gate.md` | llmbook/foundations/linalg.py、labs/v00/ch01_lowrank.py、tests/test_linalg_audit.py、tests/test_v00_outputs.py | `python -m labs.v00.ch01
+PACKAGE_MAP 4.4: | 4.4 | `docs/samples/v04_ch04_rlvr.md` | llmbook/posttrain/grpo.py、labs/v04/ch04_bandit.py、labs/v04/ch04_rlvr.py | `python -m labs.v04.ch04_bandit`、`python -m labs.v04.ch04_rlvr` | `outputs/v04/ch04_
+PACKAGE_MAP 5.1: | 5.1 | `docs/samples/v05_ch01_inference_math.md` | llmbook/inference/kvcache.py、llmbook/perf/roofline.py、labs/v05/ch01_inference.py | `python -m labs.v05.ch01_inference` | `outputs/v05/ch01.json`；`pl
+PACKAGE_MAP 2.7: | 2.7 | `docs/volumes/v02/ch07.md` | llmbook/perf/scaling.py、data/scaling_points_chinchilla.csv、labs/v02/ch07_scaling.py | `python -m labs.v02.ch07_scaling` | `outputs/v02/ch07.json`；`plots/v02_ch07_s
+PACKAGE_MAP 2.8: | 2.8 | `docs/volumes/v02/ch08.md` | llmbook/nn/longctx.py、llmbook/nn/gpt.py、labs/v02/ch08_longctx.py | `python -m labs.v02.ch08_longctx` | `outputs/v02/ch08.json`；`plots/v02_ch08_longctx.svg` |
+PACKAGE_MAP 3.2: | 3.2 | `docs/volumes/v03/ch02.md` | llmbook/nn/mla.py、labs/v03/ch02_attention_variants.py | `python -m labs.v03.ch02_attention_variants` | `outputs/v03/ch02.json`；`plots/v03_ch02_attention_variants.s
+PACKAGE_MAP 3.3: | 3.3 | `docs/volumes/v03/ch03.md` | llmbook/nn/attention.py、llmbook/perf/memory.py、labs/v03/ch03_flash_attention.py | `python -m labs.v03.ch03_flash_attention` | `outputs/v03/ch03.json`；`plots/v03_ch
+PACKAGE_MAP 3.4: | 3.4 | `docs/volumes/v03/ch04.md` | llmbook/nn/quant.py、labs/v03/ch04_quantization.py | `python -m labs.v03.ch04_quantization` | `outputs/v03/ch04.json`；`plots/v03_ch04_quantization.svg` |
+CITATION 模式 100 个模拟专家席位: hit=False
+CITATION 模式 22 轮: hit=False
+CITATION 模式 is_simulated=true: hit=False
+CITATION 模式 1000 readers: hit=False
+CITATION 模式 pointer disclosure: hit=True
+公开文档 docs/README_DETAILED.md: residual_hits=[]
+公开文档 docs/STYLEGUIDE.md: residual_hits=[]
+公开文档 SECURITY.md: residual_hits=[]
+HASH book/大模型教科书_v2.3_全本阅读版.md: bytes=3932086 sha256=a9c5d1f8a2f9f22105c4a3f983767d3caeeb00d09327fb2427892b6fd6e32d7b
+HASH dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf: bytes=20319093 sha256=0d96a60982dff737a5b7adb3c9846b8c81c6dd30409ae8fcfbbbbd30dd2a9473
+HASH dist/大模型教科书_v2.3-E1_电子教学版_20261227.zip: bytes=36889051 sha256=a7eb38e5fa1f471e8c9114098146f431123ccd70b5dab529dfc33437618b9a4a
+HASH publication/book_e1.tex: bytes=5003397 sha256=5e850cc250478df0de41a5a51c503e0df6b06e7b5cb7e239c876715e86197dc2
+HASH CITATION.cff: bytes=1186 sha256=c94b62898fc0aa4ef0abbd3244e7131fd95c7388bd471d8f141a9facbefb74eb
+HASH docs/README_DETAILED.md: bytes=3215 sha256=febbb7d244a9b4673041da194aab8f2e867609f96ee50cc44e1c3b813d88bbeb
+HASH docs/STYLEGUIDE.md: bytes=5920 sha256=ff972434dc9202dc735b49cd39bd6aad0ccf4731970285149196a52ffe079a10
+HASH SECURITY.md: bytes=1376 sha256=e72157110ae81c8d7f888670fcada5aa59b6b74ddc230c117d9492b112075a5e
+== Git 状态 ==
+$ git status --short
+M outputs/v00/ch01.json
+ M plots/v00_ch01_lowrank_error.svg
+ M plots/v00_ch01_singular_spectrum.svg
+?? review/round_27/
+$ git log --oneline -4
+94f6929 docs: 归档 round_26 阶段 9 全书复审
+52fe6c9 fix: 按 round_26 审稿意见修复读者层、学时与 Lab 入口并重建 E1 资产
+f9c3945 docs: 归档 round_25 阶段 9 复核与发布证据
+96b596d fix: 按 round_24 审核意见大修 E1 发布资产与读者层
+$ git rev-parse origin/main
+825e7ea1be839b2cb49e3d4bf83a4732af810068
+== GitHub Release 状态（mcp get_release_by_tag v2.3-E1，2026-12-28 查询） ==
+tag=v2.3-E1 published=2026-12-26T22:07:07Z
+旧资产 PDF: 20,320,395 bytes sha256=65d45a9bf412a354d742a700acd4241c42de79ff9b83b148c84384c2244322d7
+旧资产 zip: 36,928,500 bytes sha256=a8a4ebff807f3bbd6bd5edce2a8a128dddefcddbd7f34803e94197fadb32c25a
+旧正文仍含：22 轮、100 个模拟专家席位、1000 名合成读者（is_simulated=true）
+本地候选 PDF: 20,319,093 bytes sha256=0d96a60982dff737a5b7adb3c9846b8c81c6dd30409ae8fcfbbbbd30dd2a9473；zip: 36,889,051 bytes sha256=a7eb38e5fa1f471e8c9114098146f431123ccd70d5b... [candidate digest a7eb38e5fa1f471e8c9114098146f431123ccd70b5dab529dfc33437618b9a4a]
+结论：公开 Release 与本地候选不一致，且公开正文仍是旧模拟审稿/读者口径（TB-9-015 未关闭）。

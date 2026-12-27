@@ -1,0 +1,8 @@
+[PASS] chapter_files_67: found=67
+[PASS] no_template_residue: []
+[PASS] no_wildcard_and_commands_resolve: []
+[PASS] no_duplicate_goals_exercises_pitfalls: goals=[] ex=[] misconceptions=[]
+[PASS] all_chapters_have_formula_markup_and_paper_map: formula=[] map=[]
+[PASS] all_chapters_have_10_fixed_h2: []
+SUMMARY: 6/6 checks passed; chapters=67
+lint_chapters_rc=0

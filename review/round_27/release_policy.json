@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "title": "大模型教科书",
+  "edition": "v2.3-E1",
+  "release_date": "2026-12-28",
+  "delivery_type": "public_electronic_teaching_edition",
+  "review": {
+    "round": "round_27",
+    "decision": "BLOCK",
+    "simulated": true,
+    "report": "review/round_27/review_report_full.md",
+    "open_items": [
+      "TB-9-015：GitHub Release v2.3-E1 仍为旧资产与旧正文，未获用户上传授权，公开下载副本与本地候选不一致。"
+    ]
+  },
+  "source": {
+    "repo": "https://github.com/zhenzhao-research/llm-textbook",
+    "branch": "main",
+    "base_commit": "f9c3945",
+    "target_commit": "94f6929",
+    "worktree": "clean（已跟踪源码；review/round_27 为未提交审稿归档）"
+  },
+  "build": {
+    "toolchain": [
+      "python 3.12",
+      "Pandoc",
+      "XeLaTeX (two passes)"
+    ],
+    "commands": [
+      "python3 tools/sync_disclosure.py --check",
+      "python3 tools/build_teacher_guide.py",
+      "python3 tools/build_package_map.py",
+      "python3 tools/build_appendices.py",
+      "python3 tools/build_chapter_contracts.py",
+      "python3 tools/build_figure_index.py",
+      "python3 tools/build_full_reading.py",
+      "cd publication && python3 build_publication.py --out book_e1.tex",
+      "cd publication && xelatex -interaction=nonstopmode -halt-on-error book_e1.tex (two passes)",
+      "python3 tools/build_release_zip.py"
+    ],
+    "lock_level": "direct_dependencies",
+    "reproducibility_claim": "not_claimed",
+    "notes": "requirements-lock.txt 固定 16 个直接依赖，不含传递依赖与文件哈希，不是完整可复现锁；PDF 1,505 页、73 处 overfull、Tagged: no；未验证位级可复现。本版在 f9c3945 基线上完成 v2.5.2 round_26 六项问题中的五项源修复（CITATION、学习路径学时、5 章 Lab 入口、PACKAGE_MAP 核心模块、公开维护文档过程词），全量重建生成器、PDF 与 zip（178 成员、包内 SHA256SUMS 176 行、同名 basename 冲突 0）。公开 GitHub Release 尚未更新，故本轮阶段 9 仍为 BLOCK。"
+  },
+  "artifacts": [
+    {
+      "name": "llm-textbook_v2.3-E1_teaching-edition_A4.pdf",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+      "role": "pdf",
+      "pages": 1505,
+      "url": ""
+    },
+    {
+      "name": "llm-textbook_v2.3-E1_teaching-edition_20261227.zip",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_20261227.zip",
+      "role": "zip",
+      "pages": null,
+      "url": "",
+      "member_sources": [
+        {
+          "member": "01_电子教学版/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+          "source": "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf"
+        },
+        {
+          "member": "02_全本阅读版/大模型教科书_v2.3_全本阅读版.md",
+          "source": "book/大模型教科书_v2.3_全本阅读版.md"
+        },
+        {
+          "member": "04_构建脚本与源/大模型教科书_v2.3_全本阅读版.md",
+          "source": "book/大模型教科书_v2.3_全本阅读版.md"
+        },
+        {
+          "member": "04_构建脚本与源/publication/disclosure_block.md",
+          "source": "publication/disclosure_block.md"
+        },
+        {
+          "member": "04_构建脚本与源/tools/disclosure_source.py",
+          "source": "tools/disclosure_source.py"
+        },
+        {
+          "member": "04_构建脚本与源/tools/sync_disclosure.py",
+          "source": "tools/sync_disclosure.py"
+        },
+        {
+          "member": "04_构建脚本与源/work_publish/build_publication.py",
+          "source": "publication/build_publication.py"
+        },
+        {
+          "member": "04_构建脚本与源/work_publish/book_e1.tex",
+          "source": "publication/book_e1.tex"
+        },
+        {
+          "member": "04_构建脚本与源/work_publish/book_template.tex",
+          "source": "publication/book_template.tex"
+        },
+        {
+          "member": "04_构建脚本与源/work_publish/convert_svgs.py",
+          "source": "publication/convert_svgs.py"
+        },
+        {
+          "member": "04_构建脚本与源/work_publish/book_e1_chapters.txt",
+          "source": "publication/book_e1_chapters.txt"
+        },
+        {
+          "member": "03_说明与许可/AI_GENERATION_DISCLOSURE.md",
+          "source": "AI_GENERATION_DISCLOSURE.md"
+        },
+        {
+          "member": "03_说明与许可/电子教学版说明_20261227.md",
+          "source": "docs/EDITION_E1_20261227.md"
+        },
+        {
+          "member": "03_说明与许可/LICENSES/README_许可说明.md",
+          "source": "LICENSES/README.md"
+        },
+        {
+          "member": "03_说明与许可/data/README_数据说明.md",
+          "source": "data/README.md"
+        },
+        {
+          "member": "03_说明与许可/data/open/README_开放数据说明.md",
+          "source": "data/open/README.md"
+        },
+        {
+          "member": "03_说明与许可/data/scaling_points_chinchilla.csv",
+          "source": "data/scaling_points_chinchilla.csv"
+        },
+        {
+          "member": "03_说明与许可/data/scaling_published_coefficients.csv",
+          "source": "data/scaling_published_coefficients.csv"
+        },
+        {
+          "member": "README_仓库首页.md",
+          "source": "README.md"
+        },
+        {
+          "member": "README_交付清单.md",
+          "source": "publication/delivery_readme.md"
+        },
+        {
+          "member": "plots/v00_ch01_lowrank_error.svg",
+          "source": "plots/v00_ch01_lowrank_error.svg"
+        }
+      ]
+    },
+    {
+      "name": "大模型教科书_v2.3-E1_电子教学版_SHA256SUMS.txt",
+      "path": "dist/大模型教科书_v2.3-E1_电子教学版_SHA256SUMS.txt",
+      "role": "checksums",
+      "pages": null,
+      "url": ""
+    },
+    {
+      "name": "大模型教科书_v2.3_全本阅读版.md",
+      "path": "book/大模型教科书_v2.3_全本阅读版.md",
+      "role": "markdown",
+      "pages": null,
+      "url": ""
+    }
+  ],
+  "reader_layer": {
+    "clean": true,
+    "violations": 0,
+    "scan_report": "review/round_27/outputs/reader_scan.md",
+    "disclosure_report": "review/round_27/outputs/disclosure_check.md"
+  },
+  "disclosures": {
+    "simulated_review": true,
+    "real_external_readers": 0,
+    "real_external_institutions": 0,
+    "ai_assistance": "本版正文、代码、图表与文档在编写和修订过程中使用了 AI 辅助生成与编辑，最终内容由作者组织与确认。文中的审稿、法务与读者数据均为模拟，不是真人评审、真实律师意见或真实试读；真实外部读者与机构验证为 0。本版为非正式出版电子教学版，无 ISBN，未经出版社三审三校。",
+    "non_formal_publication": true
+  },
+  "errata_url": "docs/V2.3.1_ERRATA.md",
+  "changelog_url": "CHANGELOG.md",
+  "notes": "round_27 复审（模拟）：round_26 的 5 条源问题已修复并在当前候选复核通过；TB-9-010 对应的公开 GitHub Release 仍为旧资产（未获用户上传授权，未 push、未改 Release），故保留为未关 blocking。发布前模拟彩排 rounds=1 完成，全部为模拟，不是真实外部试读。",
+  "checks": {
+    "require_source_commit": true,
+    "required_roles": [
+      "pdf",
+      "zip",
+      "markdown",
+      "checksums"
+    ],
+    "require_clean_reader_layer": true
+  },
+  "rehearsal": {
+    "status": "complete",
+    "simulated": true,
+    "rounds": 1,
+    "candidate_sha256": "a7eb38e5fa1f471e8c9114098146f431123ccd70b5dab529dfc33437618b9a4a",
+    "open_blocking": 0,
+    "open_major": 0,
+    "report_path": "review/round_27/release_rehearsal_report.md",
+    "feedback_log": "review/round_27/rehearsal_feedback_log.csv",
+    "code_roles_required": true
+  }
+}
