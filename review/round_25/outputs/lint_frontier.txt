@@ -1,0 +1,136 @@
+[PASS] coverage_has_baseline_scope: coverage entries=67, baseline_scope=['0.1', '1.3', '4.4', '5.1', '8.1']
+[PASS] bib_file_exists: /home/user/Doubao/chats/38461897580526082/llm-textbook/papers/bibliography.bib
+[PASS] bib_has_entries: entries=133
+
+== 0.1 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=exempt
+[PASS] baseline_policy_class_freshness_match: expected={'policy': 'exempt', 'chapter_class': 'A', 'freshness': 'EXEMPT'}, got={'policy': 'exempt', 'chapter_class': 'A', 'freshness': 'EXEMPT'}
+[PASS] chapter_doc_exists: docs/samples/v00_ch01_linear_algebra_frontier_gate.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v00_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] exempt_reason_nonempty: len=110
+[PASS] exempt_approved_by: approved_by=前沿主编
+[PASS] exempt_approved_at: approved_at=2026-12-25
+[PASS] exempt_revisit_not_expired: revisit_on=2027-06-30, as_of=2026-12-25
+[PASS] exempt_revisit_le_1y: days_left=187
+[PASS] exempt_no_anchors: anchors=0
+[PASS] exempt_phrase_in_frontier: need '本卷无强近作章：0.1'
+[PASS] exempt_phrase_in_chapter_doc: need '本卷无强近作章：0.1'
+[PASS] exempt_excluded_candidates_logged: excluded=2
+
+== 1.3 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] baseline_policy_class_freshness_match: expected={'policy': 'required', 'chapter_class': 'A', 'freshness': 'STABLE'}, got={'policy': 'required', 'chapter_class': 'A', 'freshness': 'STABLE'}
+[PASS] chapter_doc_exists: docs/samples/v01_ch03_attention.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v01_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=STABLE, age_days=0, limit=180
+[PASS] anchors_count_ge_2: count=2
+[PASS] anchor_bibkeys_unique: keys=['lai2026msa2', 'kubicek2026lsa']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=2
+[PASS] anchor_in_18m_window_ge_1: in_18m=2 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=2 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=2
+[PASS] anchor_reading_debate_le_1: debate=0
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=2/2
+[PASS] anchor_verified_recent: bad=[]
+[PASS] anchor_ledger: lai2026msa2:2026-12-04; kubicek2026lsa:2026-10-30
+
+== 4.4 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] baseline_policy_class_freshness_match: expected={'policy': 'required', 'chapter_class': 'B', 'freshness': 'FAST'}, got={'policy': 'required', 'chapter_class': 'B', 'freshness': 'FAST'}
+[PASS] chapter_doc_exists: docs/samples/v04_ch04_rlvr.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v04_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=FAST, age_days=0, limit=90
+[PASS] anchors_count_ge_2: count=2
+[PASS] anchor_bibkeys_unique: keys=['zhang2026conspo', 'rad2026rlver']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=2
+[PASS] anchor_in_18m_window_ge_1: in_18m=2 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=2 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=1
+[PASS] anchor_reading_debate_le_1: debate=1
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=2/2
+[PASS] anchor_verified_recent: bad=[]
+[PASS] anchor_ledger: zhang2026conspo:2026-05-13; rad2026rlver:2026-01-07
+
+== 5.1 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] baseline_policy_class_freshness_match: expected={'policy': 'required', 'chapter_class': 'C', 'freshness': 'STABLE'}, got={'policy': 'required', 'chapter_class': 'C', 'freshness': 'STABLE'}
+[PASS] chapter_doc_exists: docs/samples/v05_ch01_inference_math.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v05_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=STABLE, age_days=0, limit=180
+[PASS] anchors_count_ge_2: count=3
+[PASS] anchor_bibkeys_unique: keys=['li2026atrium', 'behnam2026bridgekv', 'aws2026elasticache']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=3
+[PASS] anchor_in_18m_window_ge_1: in_18m=3 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=3 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=1
+[PASS] anchor_reading_debate_le_1: debate=1
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=3/3
+[PASS] anchor_verified_recent: bad=[]
+[PASS] class_C_has_C_tier_source: C-tier count=1
+[PASS] anchor_ledger: li2026atrium:2026-12-23; behnam2026bridgekv:2026-11-09; aws2026elasticache:2026-11-18
+
+== 8.1 ==
+[PASS] coverage_entry_exists: coverage entry present
+[PASS] policy_required_or_exempt: policy=required
+[PASS] baseline_policy_class_freshness_match: expected={'policy': 'required', 'chapter_class': 'C', 'freshness': 'FAST'}, got={'policy': 'required', 'chapter_class': 'C', 'freshness': 'FAST'}
+[PASS] chapter_doc_exists: docs/samples/v08_ch01_eval_validity_frontier_gate.md
+[PASS] chapter_doc_has_paper_map: 论文地图（v2.3） heading present
+[PASS] chapter_doc_no_placeholders: banned=[]
+[PASS] frontier_file_exists: frontier/v08_FRONTIER.md
+[PASS] frontier_no_placeholders: banned=[]
+[PASS] last_verified_at_present: last_verified_at=2026-12-25
+[PASS] freshness_window: freshness=FAST, age_days=0, limit=90
+[PASS] anchors_count_ge_2: count=3
+[PASS] anchor_bibkeys_unique: keys=['lbath2026trace', 'schaeffer2026contamination', 'aiindex2026']
+[PASS] anchor_fields_complete: problems=[]
+[PASS] anchor_evidence_tier_abc_ge_2: valid_abc=3
+[PASS] anchor_in_18m_window_ge_1: in_18m=3 (2025-06-25..2026-12-25)
+[PASS] anchor_in_12m_window_ge_1: in_12m=3 (2025-12-25..2026-12-25)
+[PASS] anchor_status_valid: bad=[]
+[PASS] anchor_reading_valid: bad=[]
+[PASS] anchor_reading_extension_le_2: extension=1
+[PASS] anchor_reading_debate_le_1: debate=1
+[PASS] anchor_relation_nonempty: bad=[]
+[PASS] anchor_dates_in_window: bad=[], in_18=3/3
+[PASS] anchor_verified_recent: bad=[]
+[PASS] class_C_has_C_tier_source: C-tier count=1
+[PASS] anchor_ledger: lbath2026trace:2026-12-08; schaeffer2026contamination:2026-01-07; aiindex2026:2026-04-13
+
+== GLOBAL ==
+[PASS] all_10_frontier_files_exist: missing=[]
+[PASS] all_volumes_have_required_sections: missing=[]
+[PASS] scope_volume_sections_nonempty: empty=[]
+[PASS] global_no_placeholders: found=[]
+
+SUMMARY: 122/122 checks passed; scope=baseline, as_of=2026-12-25, 18m=2025-06-25..2026-12-25
