@@ -18,31 +18,31 @@ from llmbook.utils.jsonio import write_json
 ANCHORS = ROOT / "frontier/anchors.yaml"
 TRIAGE = ROOT / "frontier/anchor_triage.yaml"
 PROBE_SOURCES = [
-    ROOT / "outputs/vApp/b37_anchor_probes.json",
-    ROOT / "outputs/vApp/b41_anchor_probes.json",
-    ROOT / "outputs/vApp/b42_anchor_probes.json",
-    ROOT / "outputs/vApp/b43_anchor_probes.json",
-    ROOT / "outputs/vApp/b44_anchor_probes.json",
-    ROOT / "outputs/vApp/b45_anchor_probes.json",
-    ROOT / "outputs/vApp/b46_domain_data_pilots.json",
-    ROOT / "outputs/vApp/b47_longpibench_pilot.json",
-    ROOT / "outputs/vApp/b48_leaderboards_pilot.json",
-    ROOT / "outputs/vApp/b49_compression_pilot.json",
-    ROOT / "outputs/vApp/b51_sae_steering_pilot.json",
-    ROOT / "outputs/vApp/b52_paraphrase_robustness.json",
+    ROOT / "outputs/vApp/anchor_probes_1.json",
+    ROOT / "outputs/vApp/anchor_probes_2.json",
+    ROOT / "outputs/vApp/anchor_probes_3.json",
+    ROOT / "outputs/vApp/anchor_probes_4.json",
+    ROOT / "outputs/vApp/anchor_probes_5.json",
+    ROOT / "outputs/vApp/anchor_probes_6.json",
+    ROOT / "outputs/vApp/domain_data_pilots.json",
+    ROOT / "outputs/vApp/longpibench_pilot.json",
+    ROOT / "outputs/vApp/leaderboards_pilot.json",
+    ROOT / "outputs/vApp/compression_pilot.json",
+    ROOT / "outputs/vApp/sae_steering_pilot.json",
+    ROOT / "outputs/vApp/paraphrase_robustness.json",
 ]
-SRC_LABELS = {"b37_anchor_probes.json": "前沿锚点探针 I",
-              "b41_anchor_probes.json": "前沿锚点探针 II",
-              "b42_anchor_probes.json": "前沿锚点探针 III",
-              "b43_anchor_probes.json": "前沿锚点探针 IV",
-              "b44_anchor_probes.json": "前沿锚点探针 V",
-              "b45_anchor_probes.json": "前沿锚点探针 VI",
-              "b46_domain_data_pilots.json": "领域数据试点",
-              "b47_longpibench_pilot.json": "LongPIBench 提示注入试点",
-              "b48_leaderboards_pilot.json": "CODS 榜单预测效度试点",
-              "b49_compression_pilot.json": "SmolLM2-135M 压缩交互试点",
-              "b51_sae_steering_pilot.json": "tiny-SAE steering 试点",
-              "b52_paraphrase_robustness.json": "HC3 改写攻击鲁棒性试点"}
+SRC_LABELS = {"anchor_probes_1.json": "前沿锚点探针 I",
+              "anchor_probes_2.json": "前沿锚点探针 II",
+              "anchor_probes_3.json": "前沿锚点探针 III",
+              "anchor_probes_4.json": "前沿锚点探针 IV",
+              "anchor_probes_5.json": "前沿锚点探针 V",
+              "anchor_probes_6.json": "前沿锚点探针 VI",
+              "domain_data_pilots.json": "领域数据试点",
+              "longpibench_pilot.json": "LongPIBench 提示注入试点",
+              "leaderboards_pilot.json": "CODS 榜单预测效度试点",
+              "compression_pilot.json": "SmolLM2-135M 压缩交互试点",
+              "sae_steering_pilot.json": "tiny-SAE steering 试点",
+              "paraphrase_robustness.json": "HC3 改写攻击鲁棒性试点"}
 
 OUT_JSON = ROOT / "outputs/vApp/anchor_verification_levels.json"
 OUT_MD = ROOT / "frontier/ANCHOR_LEVELS.md"
@@ -57,12 +57,12 @@ def _short(text: str, n: int = 110) -> str:
 
 
 _BOUNDARY_LABELS = {
-    "B39": "统一口径", "B40": "统一口径",
-    "B46": "领域数据试点", "B47": "LongPIBench 提示注入试点",
-    "B48": "CODS 榜单预测效度试点", "B49": "SmolLM2-135M 压缩交互试点",
-    "B50": "压缩稳定性实验", "B51": "tiny-SAE steering 试点",
-    "B52": "HC3 改写攻击鲁棒性试点", "B53": "改写协议复核",
-    "B54": "T5 三 seed 稳定性复核", "B55": "Qwen 三 seed 稳定性复核",
+    "广度证据复核": "统一口径", "复现审计": "统一口径",
+    "领域数据试点": "领域数据试点", "LongPIBench 提示注入试点": "LongPIBench 提示注入试点",
+    "CODS 榜单预测效度试点": "CODS 榜单预测效度试点", "SmolLM2-135M 压缩交互试点": "SmolLM2-135M 压缩交互试点",
+    "压缩稳定性实验": "压缩稳定性实验", "tiny-SAE steering 试点": "tiny-SAE steering 试点",
+    "HC3 改写攻击鲁棒性试点": "HC3 改写攻击鲁棒性试点", "改写协议复核": "改写协议复核",
+    "T5 三 seed 稳定性复核": "T5 三 seed 稳定性复核", "Qwen 三 seed 稳定性复核": "Qwen 三 seed 稳定性复核",
 }
 
 

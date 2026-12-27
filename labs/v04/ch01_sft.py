@@ -104,7 +104,7 @@ def exact_match(model, examples: list[dict]) -> float:
 
 def main() -> dict:
     t0 = time.perf_counter()
-    torch.set_num_threads(1)  # B40: 固定单线程，保证 SFT 损失与 exact_match 可复跑
+    torch.set_num_threads(1)  # 固定单线程：固定单线程，保证 SFT 损失与 exact_match 可复跑
     torch.manual_seed(SEED)
     random.seed(SEED)
     pairs = make_pairs(240, SEED)

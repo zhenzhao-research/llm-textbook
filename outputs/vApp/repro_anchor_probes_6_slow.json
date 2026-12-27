@@ -1,0 +1,381 @@
+{
+  "schema": "llmbook.repro_audit.v2",
+  "scope": "selected 10 targets",
+  "runs_per_chapter": 2,
+  "comparison_policy": {
+    "runtime_sec": "ignored",
+    "ignored_timing_key_tokens": [
+      "runtime",
+      "elapsed",
+      "timing",
+      "wall_clock",
+      "wallclock",
+      "duration",
+      "latency",
+      "p50_ms",
+      "p95_ms",
+      "forward_ms",
+      "tpot_ms",
+      "rss_delta",
+      "peak_mem_mb",
+      "tokens_per_sec"
+    ],
+    "floats": "rtol=1e-6, atol=1e-9",
+    "3.6": "compare hardware-invariant fields only; calibration is stochastic",
+    "5.1": "compare hardware-invariant structural fields only; CPU bandwidth/FLOPs calibration is stochastic",
+    "note": "复现审计 auto-discovery targets compare full JSON except wall-clock/latency/RSS keys and 3.6/5.1 calibration-derived fields; semantic metrics are still compared"
+  },
+  "all_ok": true,
+  "results": [
+    {
+      "chapter": "v01/ch06_train_gpt",
+      "module": "labs.v01.ch06_train_gpt",
+      "output": "outputs/v01/ch06.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 28.715231131999644,
+          "runtime_sec": 22.247341034000783,
+          "assertions_all_passed": true,
+          "n_assertions": 8,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 26.47268263800015,
+          "runtime_sec": 20.858569453999735,
+          "assertions_all_passed": true,
+          "n_assertions": 8,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v02/ch02_dedup",
+      "module": "labs.v02.ch02_dedup",
+      "output": "outputs/v02/ch02.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 19.947679978999986,
+          "runtime_sec": 19.081458532000397,
+          "assertions_all_passed": true,
+          "n_assertions": 7,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 19.64227059699988,
+          "runtime_sec": 18.728576526000325,
+          "assertions_all_passed": true,
+          "n_assertions": 7,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v02/ch03_mix",
+      "module": "labs.v02.ch03_mix",
+      "output": "outputs/v02/ch03.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 31.70576457199968,
+          "runtime_sec": 25.227674146000027,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 31.835190968999996,
+          "runtime_sec": 25.390831218999665,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v02/ch05_stability",
+      "module": "labs.v02.ch05_stability",
+      "output": "outputs/v02/ch05.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 23.000634435999928,
+          "runtime_sec": 16.479202305999934,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 22.081061241000498,
+          "runtime_sec": 16.52254611399985,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v02/ch08_longctx",
+      "module": "labs.v02.ch08_longctx",
+      "output": "outputs/v02/ch08.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 49.37414690500009,
+          "runtime_sec": 42.97024646799946,
+          "assertions_all_passed": true,
+          "n_assertions": 5,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 57.30542780500036,
+          "runtime_sec": 50.71875283400004,
+          "assertions_all_passed": true,
+          "n_assertions": 5,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v04/ch04_rlvr",
+      "module": "labs.v04.ch04_rlvr",
+      "output": "outputs/v04/ch04_rlvr.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 25.370233665999876,
+          "runtime_sec": 18.58091248599976,
+          "assertions_all_passed": true,
+          "n_assertions": 7,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 23.205407087999447,
+          "runtime_sec": 17.667728664000606,
+          "assertions_all_passed": true,
+          "n_assertions": 7,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v08/ch04_interp",
+      "module": "labs.v08.ch04_interp",
+      "output": "outputs/v08/ch04.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 28.507291410000107,
+          "runtime_sec": 21.87,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 27.086880118999943,
+          "runtime_sec": 21.3,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v08/ch06_privacy",
+      "module": "labs.v08.ch06_privacy",
+      "output": "outputs/v08/ch06.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 23.12314060600056,
+          "runtime_sec": 16.8,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 20.059889989999647,
+          "runtime_sec": 14.47,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v09/ch03_codesandbox",
+      "module": "labs.v09.ch03_codesandbox",
+      "output": "outputs/v09/ch03.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 34.402064510000855,
+          "runtime_sec": 33.309,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 35.44603485500011,
+          "runtime_sec": 33.983,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v09/ch06_repro",
+      "module": "labs.v09.ch06_repro",
+      "output": "outputs/v09/ch06.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 33.39865383399956,
+          "runtime_sec": 30.625,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 33.108944591999716,
+          "runtime_sec": 30.387,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    }
+  ]
+}

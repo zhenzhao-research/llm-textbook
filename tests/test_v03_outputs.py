@@ -23,7 +23,7 @@ def test_v03_lab_output_contract():
     assert json.loads(json.dumps(data, ensure_ascii=False)) == data
 
 
-def test_b14_v03_outputs_required_fields():
+def test_v03_outputs_required_fields():
     data = json.loads((ROOT / "outputs" / "v03" / "ch01.json").read_text(encoding="utf-8"))
     m = data["metrics"]
     for key in ("experts_used", "entropy", "capacity_overflow", "active_params", "total_params", "scan", "balanced_vs_unbalanced"):
@@ -54,7 +54,7 @@ def test_v03_all_lab_outputs_contract(ch):
     assert json.loads(json.dumps(data, ensure_ascii=False)) == data
 
 
-def test_b15_32_attention_variants_metrics():
+def test_32_attention_variants_metrics():
     data = json.loads((ROOT / "outputs" / "v03" / "ch02.json").read_text(encoding="utf-8"))
     m = data["metrics"]
     assert m["headline_scheme"] == "MLA-r64"
@@ -74,7 +74,7 @@ def test_b15_32_attention_variants_metrics():
     assert all(r["cosine_to_mha"] <= 1.0 + 1e-6 for r in scan)
 
 
-def test_b15_33_flash_attention_io_metrics():
+def test_33_flash_attention_io_metrics():
     data = json.loads((ROOT / "outputs" / "v03" / "ch03.json").read_text(encoding="utf-8"))
     m = data["metrics"]
     assert m["headline_tile"] == 16
@@ -97,7 +97,7 @@ def test_b15_33_flash_attention_io_metrics():
         assert r["io_bytes_naive"] == 4 * q + 4 * 8 * 64 * 64 * 4
 
 
-def test_b15_34_quantization_and_gptq_metrics():
+def test_34_quantization_and_gptq_metrics():
     data = json.loads((ROOT / "outputs" / "v03" / "ch04.json").read_text(encoding="utf-8"))
     m = data["metrics"]
     assert m["bits"] == 4 and m["group_size"] == 64 and m["bytes_ratio"] == pytest.approx(0.25)
@@ -123,7 +123,7 @@ def test_b15_34_quantization_and_gptq_metrics():
     assert {(r["bits"], r["group_size"], r["sym"]) for r in m["scan"]} == expected_scan
 
 
-def test_b16_35_distill_prune_metrics():
+def test_35_distill_prune_metrics():
     data = json.loads((ROOT / "outputs" / "v03" / "ch05.json").read_text(encoding="utf-8"))
     m = data["metrics"]
     assert m["teacher_loss"] < m["student_loss"]
@@ -146,7 +146,7 @@ def test_b16_35_distill_prune_metrics():
     assert m["curves"]["distilled_student"][-1]["val_ce"] == pytest.approx(m["distill_loss"], rel=1e-5)
 
 
-def test_b16_36_roofline_metrics_and_consistency():
+def test_36_roofline_metrics_and_consistency():
     data = json.loads((ROOT / "outputs" / "v03" / "ch06.json").read_text(encoding="utf-8"))
     m, hw = data["metrics"], data["hardware"]
     assert hw["peak_flops"] == pytest.approx(hw["peak_tflops"] * 1e12)

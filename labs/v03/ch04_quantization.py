@@ -93,7 +93,7 @@ def _draw(path: Path, scan: list[dict[str, Any]], gptq: dict[str, Any]) -> None:
 
 def main() -> dict[str, Any]:
     t0 = time.perf_counter()
-    torch.set_num_threads(1)  # B40: 固定单线程，避免 BLAS 线程归约带来量化边界抖动
+    torch.set_num_threads(1)  # 固定单线程：固定单线程，避免 BLAS 线程归约带来量化边界抖动
     torch.manual_seed(SEED)
     g = torch.Generator().manual_seed(SEED)
     W = torch.randn(OUT_F, IN_F, generator=g)

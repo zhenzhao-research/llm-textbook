@@ -1,10 +1,10 @@
-"""B39 开放数据 Lab：在 WikiText-2 真实文本上复核 2.4/2.5/2.8 的核心机制（CPU，seed=42）。
+"""开放数据 Lab：在 WikiText-2 真实文本上复核 2.4/2.5/2.8 的核心机制（CPU，seed=42）。
 
 运行：python -m labs.v02.open_wikitext
 输出：outputs/v02/open_wikitext.json，plots/v02_open_wikitext.svg
 
 数据：`data/open/wikitext2/train_first8000_raw.txt`（WikiText-2 raw train 前 8,000 行，
-CC BY-SA 3.0，来源与 SHA 见同目录 README）。本 Lab 是 B37 合成数据 Lab 的**补充复核**，
+CC BY-SA 3.0，来源与 SHA 见同目录 README）。本 Lab 是合成数据 Lab 的**补充复核**，
 不替换冻结的 2.4/2.5/2.8 主 JSON；所有模型仍是 CPU 小模型，结论只到机制与统计口径。
 """
 

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def _load_lint():
     path = ROOT / "tools" / "lint_frontier.py"
-    spec = importlib.util.spec_from_file_location("lint_frontier_b0", path)
+    spec = importlib.util.spec_from_file_location("lint_frontier_baseline", path)
     mod = importlib.util.module_from_spec(spec)
     assert spec and spec.loader
     spec.loader.exec_module(mod)
@@ -38,8 +38,8 @@ def _failed(checks: list[dict]) -> list[str]:
     return [c["name"] for c in checks if not c["passed"]]
 
 
-def test_b0_scope_passes_and_covers_five_gate_samples():
-    checks, summary = LINT.run_lint(ROOT, "b0", None, AS_OF)
+def test_baseline_scope_passes_and_covers_five_gate_samples():
+    checks, summary = LINT.run_lint(ROOT, "baseline", None, AS_OF)
     assert _failed(checks) == []
     assert summary["failed"] == 0
     assert summary["target_chapters"] == ["0.1", "1.3", "4.4", "5.1", "8.1"]
@@ -48,7 +48,7 @@ def test_b0_scope_passes_and_covers_five_gate_samples():
 
 @pytest.mark.parametrize("ch", ["1.3", "4.4", "5.1", "0.1", "8.1"])
 def test_each_gate_sample_branch_passes(ch):
-    checks, summary = LINT.run_lint(ROOT, "b0", ch, AS_OF)
+    checks, summary = LINT.run_lint(ROOT, "baseline", ch, AS_OF)
     assert _failed(checks) == []
     assert summary["target_chapters"] == [ch]
     names = {c["name"] for c in checks}
@@ -78,7 +78,7 @@ def test_anchor_outside_18m_window_fails(tmp_path):
     txt = txt.replace('published: "2026-12-04"', 'published: "2024-01-01"')
     txt = txt.replace('published: "2026-10-30"', 'published: "2024-01-01"')
     p.write_text(txt, encoding="utf-8")
-    checks, summary = LINT.run_lint(root, "b0", "1.3", AS_OF)
+    checks, summary = LINT.run_lint(root, "baseline", "1.3", AS_OF)
     assert summary["failed"] > 0
     failed = _failed(checks)
     assert "anchor_in_18m_window_ge_1" in failed
@@ -92,7 +92,7 @@ def test_class_c_without_c_tier_source_fails(tmp_path):
     txt = p.read_text(encoding="utf-8")
     assert 'evidence_tier: "C"' in txt
     p.write_text(txt.replace('evidence_tier: "C"', 'evidence_tier: "B"'), encoding="utf-8")
-    checks, _ = LINT.run_lint(root, "b0", "5.1", AS_OF)
+    checks, _ = LINT.run_lint(root, "baseline", "5.1", AS_OF)
     assert "class_C_has_C_tier_source" in _failed(checks)
 
 
@@ -101,7 +101,7 @@ def test_exempt_missing_phrase_fails(tmp_path):
     for rel in ["frontier/v00_FRONTIER.md", "docs/samples/v00_ch01_linear_algebra_frontier_gate.md"]:
         p = root / rel
         p.write_text(p.read_text(encoding="utf-8").replace("本卷无强近作章：0.1", ""), encoding="utf-8")
-    checks, _ = LINT.run_lint(root, "b0", "0.1", AS_OF)
+    checks, _ = LINT.run_lint(root, "baseline", "0.1", AS_OF)
     failed = _failed(checks)
     assert "exempt_phrase_in_frontier" in failed
     assert "exempt_phrase_in_chapter_doc" in failed
@@ -112,7 +112,7 @@ def test_fast_chapter_stale_verification_fails(tmp_path):
     p = root / "frontier" / "coverage.yaml"
     txt = p.read_text(encoding="utf-8")
     p.write_text(txt.replace('last_verified_at: "2026-12-25"', 'last_verified_at: "2026-08-01"'), encoding="utf-8")
-    checks, _ = LINT.run_lint(root, "b0", "4.4", AS_OF)
+    checks, _ = LINT.run_lint(root, "baseline", "4.4", AS_OF)
     assert "freshness_window" in _failed(checks)
 
 
@@ -120,7 +120,7 @@ def test_placeholder_in_chapter_fails(tmp_path):
     root = _copy_repo(tmp_path)
     p = root / "docs" / "samples" / "v01_ch03_attention.md"
     p.write_text(p.read_text(encoding="utf-8") + "\nTODO\n", encoding="utf-8")
-    checks, _ = LINT.run_lint(root, "b0", "1.3", AS_OF)
+    checks, _ = LINT.run_lint(root, "baseline", "1.3", AS_OF)
     assert "chapter_doc_no_placeholders" in _failed(checks)
 
 
@@ -131,7 +131,7 @@ def test_bib_without_frontier_keyword_fails(tmp_path):
     old = "keywords = {frontier, attention, sparse-attention}"
     assert old in txt
     p.write_text(txt.replace(old, "keywords = {attention}"), encoding="utf-8")
-    checks, _ = LINT.run_lint(root, "b0", "1.3", AS_OF)
+    checks, _ = LINT.run_lint(root, "baseline", "1.3", AS_OF)
     assert "anchor_fields_complete" in _failed(checks)
     detail = next(c["detail"] for c in checks if c["name"] == "anchor_fields_complete")
     assert "bib_without_frontier_keyword" in detail

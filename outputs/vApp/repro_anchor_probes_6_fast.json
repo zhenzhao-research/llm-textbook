@@ -1,0 +1,2061 @@
+{
+  "schema": "llmbook.repro_audit.v2",
+  "scope": "all chapter labs (58 targets, baseline<= 10.0s)",
+  "runs_per_chapter": 2,
+  "comparison_policy": {
+    "runtime_sec": "ignored",
+    "ignored_timing_key_tokens": [
+      "runtime",
+      "elapsed",
+      "timing",
+      "wall_clock",
+      "wallclock",
+      "duration",
+      "latency",
+      "p50_ms",
+      "p95_ms",
+      "forward_ms",
+      "tpot_ms",
+      "rss_delta",
+      "peak_mem_mb",
+      "tokens_per_sec"
+    ],
+    "floats": "rtol=1e-6, atol=1e-9",
+    "3.6": "compare hardware-invariant fields only; calibration is stochastic",
+    "5.1": "compare hardware-invariant structural fields only; CPU bandwidth/FLOPs calibration is stochastic",
+    "note": "复现审计 auto-discovery targets compare full JSON except wall-clock/latency/RSS keys and 3.6/5.1 calibration-derived fields; semantic metrics are still compared"
+  },
+  "all_ok": true,
+  "results": [
+    {
+      "chapter": "v00/ch01_lowrank",
+      "module": "labs.v00.ch01_lowrank",
+      "output": "outputs/v00/ch01.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.9257782599997881,
+          "runtime_sec": 0.9761753100001442,
+          "assertions_all_passed": true,
+          "n_assertions": 5,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.818824828000288,
+          "runtime_sec": 0.9736258469993118,
+          "assertions_all_passed": true,
+          "n_assertions": 5,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v00/ch02_prob",
+      "module": "labs.v00.ch02_prob",
+      "output": "outputs/v00/ch02.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.345879247999619,
+          "runtime_sec": 0.389,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.1762261500007298,
+          "runtime_sec": 0.347,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v00/ch03_optim",
+      "module": "labs.v00.ch03_optim",
+      "output": "outputs/v00/ch03.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.4375373820003006,
+          "runtime_sec": 0.583,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.412013221000052,
+          "runtime_sec": 0.522,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v00/ch04_numerics",
+      "module": "labs.v00.ch04_numerics",
+      "output": "outputs/v00/ch04.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 7.0802971610000895,
+          "runtime_sec": 0.567,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.989965443999608,
+          "runtime_sec": 0.576,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v00/ch05_ml_basics",
+      "module": "labs.v00.ch05_ml_basics",
+      "output": "outputs/v00/ch05.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.454328190000524,
+          "runtime_sec": 0.603,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.5075777470001412,
+          "runtime_sec": 0.589,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v00/ch06_mlp",
+      "module": "labs.v00.ch06_mlp",
+      "output": "outputs/v00/ch06.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.574181384999974,
+          "runtime_sec": 0.51,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.583397440000226,
+          "runtime_sec": 0.464,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v01/ch01_ngram",
+      "module": "labs.v01.ch01_ngram",
+      "output": "outputs/v01/ch01.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 10.330016348000754,
+          "runtime_sec": 4.979041763000168,
+          "assertions_all_passed": true,
+          "n_assertions": 5,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 10.492241423999985,
+          "runtime_sec": 4.224904073000289,
+          "assertions_all_passed": true,
+          "n_assertions": 5,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v01/ch02_bpe",
+      "module": "labs.v01.ch02_bpe",
+      "output": "outputs/v01/ch02.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.4483198119996814,
+          "runtime_sec": 0.6051309790000232,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.4172961329995815,
+          "runtime_sec": 0.6071183409994774,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v01/ch03_attention",
+      "module": "labs.v01.ch03_attention",
+      "output": "outputs/v01/ch03.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 6.88371824800015,
+          "runtime_sec": 1.5819611890001397,
+          "assertions_all_passed": true,
+          "n_assertions": 7,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 4.313435025826706e-11,
+          "max_rel_diff": 0.26926666496867463
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 7.301682858999811,
+          "runtime_sec": 2.0046797719996903,
+          "assertions_all_passed": true,
+          "n_assertions": 7,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 4.313435025826706e-11,
+          "max_rel_diff": 0.26926666496867463
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v01/ch04_rope",
+      "module": "labs.v01.ch04_rope",
+      "output": "outputs/v01/ch04.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 9.819319523000559,
+          "runtime_sec": 4.31340863800051,
+          "assertions_all_passed": true,
+          "n_assertions": 8,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 1.022652273974245e-07,
+          "max_rel_diff": 7.667554613255822e-09
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 10.418795434000458,
+          "runtime_sec": 4.091667971999414,
+          "assertions_all_passed": true,
+          "n_assertions": 8,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 1.022652273974245e-07,
+          "max_rel_diff": 7.667554613255822e-09
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v01/ch05_block",
+      "module": "labs.v01.ch05_block",
+      "output": "outputs/v01/ch05.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.658982809999543,
+          "runtime_sec": 0.30905646400060505,
+          "assertions_all_passed": true,
+          "n_assertions": 7,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 2.1760643509338706e-08,
+          "max_rel_diff": 1.0537704452147158e-08
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.736360400999729,
+          "runtime_sec": 0.33825812699978997,
+          "assertions_all_passed": true,
+          "n_assertions": 7,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 2.1760643509338706e-08,
+          "max_rel_diff": 1.0537704452147158e-08
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v01/ch07_decoding",
+      "module": "labs.v01.ch07_decoding",
+      "output": "outputs/v01/ch07.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 6.851382285,
+          "runtime_sec": 1.4706113780002852,
+          "assertions_all_passed": true,
+          "n_assertions": 8,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 8.264858586000628,
+          "runtime_sec": 2.94855859099971,
+          "assertions_all_passed": true,
+          "n_assertions": 8,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v02/ch01_profile",
+      "module": "labs.v02.ch01_profile",
+      "output": "outputs/v02/ch01.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.2109514979993037,
+          "runtime_sec": 0.3525426649994188,
+          "assertions_all_passed": true,
+          "n_assertions": 5,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.218658265999693,
+          "runtime_sec": 0.3388819110004988,
+          "assertions_all_passed": true,
+          "n_assertions": 5,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v02/ch04_objectives",
+      "module": "labs.v02.ch04_objectives",
+      "output": "outputs/v02/ch04.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 10.7643136530005,
+          "runtime_sec": 4.413584384000387,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 9.299125516999993,
+          "runtime_sec": 3.5742151530002957,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v02/ch06_distributed",
+      "module": "labs.v02.ch06_distributed",
+      "output": "outputs/v02/ch06.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 11.165541266000218,
+          "runtime_sec": 4.280432849000135,
+          "assertions_all_passed": true,
+          "n_assertions": 7,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 12.843635893000283,
+          "runtime_sec": 5.072216663999825,
+          "assertions_all_passed": true,
+          "n_assertions": 7,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v02/ch07_scaling",
+      "module": "labs.v02.ch07_scaling",
+      "output": "outputs/v02/ch07.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 7.682357931000297,
+          "runtime_sec": 1.5044201539994901,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 7.551900725999985,
+          "runtime_sec": 1.442348318999393,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v03/ch01_moe",
+      "module": "labs.v03.ch01_moe",
+      "output": "outputs/v03/ch01.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 18.707417431000067,
+          "runtime_sec": 13.117898372000127,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 14.572152413000367,
+          "runtime_sec": 8.39470539100057,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v03/ch02_attention_variants",
+      "module": "labs.v03.ch02_attention_variants",
+      "output": "outputs/v03/ch02.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.955329691999395,
+          "runtime_sec": 0.7475006409995331,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.788036304999878,
+          "runtime_sec": 0.7202637580003284,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v03/ch03_flash_attention",
+      "module": "labs.v03.ch03_flash_attention",
+      "output": "outputs/v03/ch03.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 6.506882962999953,
+          "runtime_sec": 0.9143046570006845,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 7.224546249999548,
+          "runtime_sec": 0.9059580009998172,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v03/ch04_quantization",
+      "module": "labs.v03.ch04_quantization",
+      "output": "outputs/v03/ch04.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.479035174000273,
+          "runtime_sec": 0.3791661129998829,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.420632859999387,
+          "runtime_sec": 0.3751992589996007,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v03/ch05_distill_prune",
+      "module": "labs.v03.ch05_distill_prune",
+      "output": "outputs/v03/ch05.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 13.004028168999866,
+          "runtime_sec": 7.575300532000256,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 13.150031829,
+          "runtime_sec": 7.17217755099955,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v03/ch06_roofline",
+      "module": "labs.v03.ch06_roofline",
+      "output": "outputs/v03/ch06.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 6.7303650329995435,
+          "runtime_sec": 0.15116790499996569,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 6.681402130000606,
+          "runtime_sec": 0.15278600599958736,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v04/ch01_sft",
+      "module": "labs.v04.ch01_sft",
+      "output": "outputs/v04/ch01.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 13.726536670999849,
+          "runtime_sec": 8.063,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 13.787694761000239,
+          "runtime_sec": 7.406,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v04/ch02_reward_ppo",
+      "module": "labs.v04.ch02_reward_ppo",
+      "output": "outputs/v04/ch02.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 8.747867109000254,
+          "runtime_sec": 3.293,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 4.76837158203125e-07,
+          "max_rel_diff": 9.448173998652151e-07
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 9.667889819000266,
+          "runtime_sec": 4.12,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 4.76837158203125e-07,
+          "max_rel_diff": 9.448173998652151e-07
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v04/ch03_dpo",
+      "module": "labs.v04.ch03_dpo",
+      "output": "outputs/v04/ch03.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 10.667424623000443,
+          "runtime_sec": 4.436,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 1.9073486328125e-06,
+          "max_rel_diff": 9.415938736136208e-07
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 9.902917149000132,
+          "runtime_sec": 4.417,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 1.9073486328125e-06,
+          "max_rel_diff": 9.415938736136208e-07
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v04/ch04_bandit",
+      "module": "labs.v04.ch04_bandit",
+      "output": "outputs/v04/ch04_bandit.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.2320430989993838,
+          "runtime_sec": 0.3912686860003305,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.243635390000236,
+          "runtime_sec": 0.3933715530001791,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v04/ch05_test_time",
+      "module": "labs.v04.ch05_test_time",
+      "output": "outputs/v04/ch05.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.514887473999806,
+          "runtime_sec": 0.35,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.286827365000136,
+          "runtime_sec": 0.339,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v04/ch06_rl_engineering",
+      "module": "labs.v04.ch06_rl_engineering",
+      "output": "outputs/v04/ch06.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 9.889886384999954,
+          "runtime_sec": 3.701,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 1.1920928955078125e-07,
+          "max_rel_diff": 9.732691624532224e-07
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 8.581040203999692,
+          "runtime_sec": 3.093,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 1.1920928955078125e-07,
+          "max_rel_diff": 9.732691624532224e-07
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v04/ch07_peft_lora",
+      "module": "labs.v04.ch07_peft_lora",
+      "output": "outputs/v04/ch07.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 8.918527054000151,
+          "runtime_sec": 3.335,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 10.107247470999937,
+          "runtime_sec": 3.48,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v04/ch08_synth_merge",
+      "module": "labs.v04.ch08_synth_merge",
+      "output": "outputs/v04/ch08.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 10.359097477999967,
+          "runtime_sec": 3.902,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 8.523551478999252,
+          "runtime_sec": 3.12,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v05/ch01_inference",
+      "module": "labs.v05.ch01_inference",
+      "output": "outputs/v05/ch01.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 6.148436225999831,
+          "runtime_sec": 0.5184605220001686,
+          "assertions_all_passed": true,
+          "n_assertions": 8,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.883346724000148,
+          "runtime_sec": 0.4659427919996233,
+          "assertions_all_passed": true,
+          "n_assertions": 8,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v05/ch02_speculative",
+      "module": "labs.v05.ch02_speculative",
+      "output": "outputs/v05/ch02.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 6.1934184080000705,
+          "runtime_sec": 0.489,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.403835773000537,
+          "runtime_sec": 0.479,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v05/ch03_scheduler",
+      "module": "labs.v05.ch03_scheduler",
+      "output": "outputs/v05/ch03.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.253963719999774,
+          "runtime_sec": 0.195,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.388087382999402,
+          "runtime_sec": 0.202,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v05/ch04_distributed",
+      "module": "labs.v05.ch04_distributed",
+      "output": "outputs/v05/ch04.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 6.097742716000539,
+          "runtime_sec": 0.364,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 6.281943916999808,
+          "runtime_sec": 0.321,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v05/ch05_deploy_cost",
+      "module": "labs.v05.ch05_deploy_cost",
+      "output": "outputs/v05/ch05.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 6.101087899000049,
+          "runtime_sec": 0.236,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.23748598200018,
+          "runtime_sec": 0.25,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v05/ch06_edge",
+      "module": "labs.v05.ch06_edge",
+      "output": "outputs/v05/ch06.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.483919172000242,
+          "runtime_sec": 0.295,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.459372391000215,
+          "runtime_sec": 0.294,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v06/ch01_prompt_context",
+      "module": "labs.v06.ch01_prompt_context",
+      "output": "outputs/v06/ch01.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.0168956580000668,
+          "runtime_sec": 0.169,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.0054939919991739,
+          "runtime_sec": 0.172,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v06/ch02_retrieval",
+      "module": "labs.v06.ch02_retrieval",
+      "output": "outputs/v06/ch02.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.0610771880001266,
+          "runtime_sec": 0.233,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.0758933899996919,
+          "runtime_sec": 0.237,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v06/ch03_vector_index",
+      "module": "labs.v06.ch03_vector_index",
+      "output": "outputs/v06/ch03.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 4.560147174000122,
+          "runtime_sec": 3.715,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 4.571210715999769,
+          "runtime_sec": 3.662,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v06/ch04_rag",
+      "module": "labs.v06.ch04_rag",
+      "output": "outputs/v06/ch04.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.002069730000585,
+          "runtime_sec": 0.182,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.0282891209999434,
+          "runtime_sec": 0.187,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v06/ch05_agent",
+      "module": "labs.v06.ch05_agent",
+      "output": "outputs/v06/ch05.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.0302387470001122,
+          "runtime_sec": 0.18,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 0.9970315939999637,
+          "runtime_sec": 0.181,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v06/ch06_agent_rl",
+      "module": "labs.v06.ch06_agent_rl",
+      "output": "outputs/v06/ch06.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 10.321401045999664,
+          "runtime_sec": 4.181,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 9.00783199200032,
+          "runtime_sec": 3.441,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v06/ch07_guardrail",
+      "module": "labs.v06.ch07_guardrail",
+      "output": "outputs/v06/ch07.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.027638456999739,
+          "runtime_sec": 0.204,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.0135456469997735,
+          "runtime_sec": 0.205,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v07/ch01_vision",
+      "module": "labs.v07.ch01_vision",
+      "output": "outputs/v07/ch01.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 9.128246545000366,
+          "runtime_sec": 3.507,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 1.7881393432617188e-07,
+          "max_rel_diff": 8.503684173925664e-07
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 10.026202224000372,
+          "runtime_sec": 4.019,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 1.7881393432617188e-07,
+          "max_rel_diff": 8.503684173925664e-07
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v07/ch02_architecture",
+      "module": "labs.v07.ch02_architecture",
+      "output": "outputs/v07/ch02.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.224738007999804,
+          "runtime_sec": 0.25,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 5.159961432000273,
+          "runtime_sec": 0.268,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v07/ch03_diffusion",
+      "module": "labs.v07.ch03_diffusion",
+      "output": "outputs/v07/ch03.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 9.425293560000682,
+          "runtime_sec": 3.953,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 1.1920928955078125e-07,
+          "max_rel_diff": 3.590327370836776e-07
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 10.738343146000261,
+          "runtime_sec": 4.527,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 1.1920928955078125e-07,
+          "max_rel_diff": 3.590327370836776e-07
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v07/ch04_generation",
+      "module": "labs.v07.ch04_generation",
+      "output": "outputs/v07/ch04.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 10.693576619999476,
+          "runtime_sec": 5.213,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 10.67979206200016,
+          "runtime_sec": 5.1,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v07/ch05_audio",
+      "module": "labs.v07.ch05_audio",
+      "output": "outputs/v07/ch05.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.1796001829998204,
+          "runtime_sec": 0.243,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.0867516040007104,
+          "runtime_sec": 0.239,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v07/ch06_eval_safety",
+      "module": "labs.v07.ch06_eval_safety",
+      "output": "outputs/v07/ch06.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 0.971252791000552,
+          "runtime_sec": 0.152,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 0.9567834879999282,
+          "runtime_sec": 0.151,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v08/ch01_audit",
+      "module": "labs.v08.ch01_audit",
+      "output": "outputs/v08/ch01.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.031057531999977,
+          "runtime_sec": 0.19686819100024877,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.007883856999797,
+          "runtime_sec": 0.1966267389998393,
+          "assertions_all_passed": true,
+          "n_assertions": 6,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v08/ch02_stats",
+      "module": "labs.v08.ch02_stats",
+      "output": "outputs/v08/ch02.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 2.1443517189991326,
+          "runtime_sec": 0.434,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 2.1446766270000808,
+          "runtime_sec": 0.453,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v08/ch03_harness",
+      "module": "labs.v08.ch03_harness",
+      "output": "outputs/v08/ch03.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.0510083570006827,
+          "runtime_sec": 0.198,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.031803267000214,
+          "runtime_sec": 0.196,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v08/ch05_redteam",
+      "module": "labs.v08.ch05_redteam",
+      "output": "outputs/v08/ch05.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.9226050850002139,
+          "runtime_sec": 0.248,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.9497229090002293,
+          "runtime_sec": 0.249,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v08/ch07_uncertainty",
+      "module": "labs.v08.ch07_uncertainty",
+      "output": "outputs/v08/ch07.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.2002400470000794,
+          "runtime_sec": 0.344,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.1640098620000572,
+          "runtime_sec": 0.336,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v09/ch01_risk",
+      "module": "labs.v09.ch01_risk",
+      "output": "outputs/v09/ch01.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.1789124339993577,
+          "runtime_sec": 0.306,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.150822385000538,
+          "runtime_sec": 0.305,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v09/ch02_adversarial",
+      "module": "labs.v09.ch02_adversarial",
+      "output": "outputs/v09/ch02.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.282234461000371,
+          "runtime_sec": 0.421,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.2416355899995324,
+          "runtime_sec": 0.414,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v09/ch04_science",
+      "module": "labs.v09.ch04_science",
+      "output": "outputs/v09/ch04.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 3.3517095750003136,
+          "runtime_sec": 0.924,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 2.915010137000536,
+          "runtime_sec": 0.869,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    },
+    {
+      "chapter": "v09/ch05_frontier",
+      "module": "labs.v09.ch05_frontier",
+      "output": "outputs/v09/ch05.json",
+      "ok": true,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.1278105119999964,
+          "runtime_sec": 0.197,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "returncode": 0,
+          "wall_s": 1.0435434099999839,
+          "runtime_sec": 0.198,
+          "assertions_all_passed": true,
+          "n_assertions": 4,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0
+        }
+      ],
+      "restored_byte_identical": true
+    }
+  ]
+}

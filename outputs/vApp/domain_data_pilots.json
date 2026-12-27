@@ -1,0 +1,380 @@
+{
+  "lab": "domain_data_pilots",
+  "seed": 46,
+  "n_anchors": 3,
+  "chapters": [
+    "8.1",
+    "8.6",
+    "9.1"
+  ],
+  "probes": {
+    "kothandaraman2026paar": {
+      "kind": "public-domain-data-pilot",
+      "data": [
+        "uci_adult",
+        "uci_bank_marketing"
+      ],
+      "metrics": {
+        "datasets": {
+          "adult": {
+            "n_rows": 48842,
+            "n_train": 34189,
+            "n_test": 14653,
+            "pi_train": 0.23928749012840386,
+            "target_prevalence": 0.05,
+            "shifted_n": 11734,
+            "actual_shifted_prevalence": 0.05002556672916311,
+            "naive_mean_p": 0.15746244063497233,
+            "em_estimated_prevalence": 0.05756276081028035,
+            "naive_ece": 0.10743687390580924,
+            "adjusted_ece": 0.007537194080476824,
+            "naive_brier": 0.06368375707249146,
+            "adjusted_brier": 0.035637536629135214,
+            "naive_auc": 0.9080390610899197,
+            "adjusted_auc": 0.9080390610899197,
+            "stream_batches": 4,
+            "paar_triggers": 2,
+            "always_updates": 4,
+            "naive_avg_ece": 0.05932687168989759,
+            "paar_avg_ece": 0.007567888150426169,
+            "always_avg_ece": 0.007435071328035137,
+            "paar_shift_ece": 0.003918906826866388,
+            "always_shift_ece": 0.003918906826866388
+          },
+          "bank": {
+            "n_rows": 41188,
+            "n_train": 28831,
+            "n_test": 12357,
+            "pi_train": 0.11265651555617218,
+            "target_prevalence": 0.03,
+            "shifted_n": 11304,
+            "actual_shifted_prevalence": 0.029989384288747346,
+            "naive_mean_p": 0.08009801767304843,
+            "em_estimated_prevalence": 0.03958992497569739,
+            "naive_ece": 0.05010863338430106,
+            "adjusted_ece": 0.0112706859139358,
+            "naive_brier": 0.034839082288826075,
+            "adjusted_brier": 0.027137832368363268,
+            "naive_auc": 0.9290117254283203,
+            "adjusted_auc": 0.9290117254283203,
+            "stream_batches": 4,
+            "paar_triggers": 2,
+            "always_updates": 4,
+            "naive_avg_ece": 0.03776043120591656,
+            "paar_avg_ece": 0.01619566035320204,
+            "always_avg_ece": 0.015871846730826495,
+            "paar_shift_ece": 0.006979091678872028,
+            "always_shift_ece": 0.006979091678872028
+          }
+        },
+        "delta_trigger": 0.05,
+        "audit_n": 1500,
+        "adult_naive_ece": 0.10743687390580924,
+        "adult_adjusted_ece": 0.007537194080476824,
+        "bank_naive_ece": 0.05010863338430106,
+        "bank_adjusted_ece": 0.0112706859139358,
+        "adult_paar_triggers": 2,
+        "bank_paar_triggers": 2
+      },
+      "assertions": [
+        {
+          "name": "prior_shift_causes_naive_miscalibration_both_datasets",
+          "passed": true,
+          "detail": {
+            "adult": {
+              "naive_ece": 0.10743687390580924,
+              "mean_p_minus_prevalence": 0.10743687390580922
+            },
+            "bank": {
+              "naive_ece": 0.05010863338430106,
+              "mean_p_minus_prevalence": 0.050108633384301084
+            }
+          }
+        },
+        {
+          "name": "em_prior_adjustment_restores_calibration_and_preserves_auc",
+          "passed": true,
+          "detail": {
+            "adult": {
+              "naive_ece": 0.10743687390580924,
+              "adjusted_ece": 0.007537194080476824,
+              "auc_delta": 0.0
+            },
+            "bank": {
+              "naive_ece": 0.05010863338430106,
+              "adjusted_ece": 0.0112706859139358,
+              "auc_delta": 0.0
+            }
+          }
+        },
+        {
+          "name": "paar_lite_triggers_only_on_shift_and_stays_close_to_always_retrain",
+          "passed": true,
+          "detail": {
+            "adult": {
+              "paar_triggers": 2,
+              "always_updates": 4,
+              "naive_avg_ece": 0.05932687168989759,
+              "paar_avg_ece": 0.007567888150426169,
+              "always_avg_ece": 0.007435071328035137,
+              "paar_shift_ece": 0.003918906826866388,
+              "always_shift_ece": 0.003918906826866388
+            },
+            "bank": {
+              "paar_triggers": 2,
+              "always_updates": 4,
+              "naive_avg_ece": 0.03776043120591656,
+              "paar_avg_ece": 0.01619566035320204,
+              "always_avg_ece": 0.015871846730826495,
+              "paar_shift_ece": 0.006979091678872028,
+              "always_shift_ece": 0.006979091678872028
+            }
+          }
+        }
+      ],
+      "boundary": "公开真实表格数据：UCI Adult（48,842 行，CC BY 4.0，DOI 10.24432/C5XW20）与 UCI Bank Marketing（41,188 行，CC BY 4.0，DOI 10.24432/C5K306）的 70/30 分层切分、逻辑回归与 10 桶 ECE；偏移测试批由保留全部阴性、下采样阳性构造（Adult→0.05、Bank→0.03）；自适应流用 1,500 条审计样本估计prevalence 后按 |π̂−π_train|>0.05 触发加权重训。只验证 prior-shift 校准/重训触发机制，不是 PAAR 的 BAF/FDH 合成欺诈数据、延迟监督月度重放或 AP 指标，也不是生产欺诈检测结论；单 seed、未调参。",
+      "anchor_id": "kothandaraman2026paar",
+      "chapter": "9.1",
+      "short": "PAAR prevalence-aware retraining",
+      "runtime_sec": 10.7432
+    },
+    "sajith2026dfmu": {
+      "kind": "public-domain-data-pilot",
+      "data": [
+        "uci_sms_spam"
+      ],
+      "metrics": {
+        "n_rows": 5574,
+        "n_train": 4459,
+        "n_test": 1115,
+        "forget_size": 100,
+        "frugal_subset_sizes": [
+          1090,
+          1090,
+          1090,
+          1090,
+          1090
+        ],
+        "frugal_fraction_of_retain": 0.25005735260380824,
+        "alpha": 0.05,
+        "gradient_ascent_lr": 1.0,
+        "gradient_ascent_steps": 20,
+        "original": {
+          "test_acc": 0.9865470852017937,
+          "forget_conf": 0.9428855035251535,
+          "control_spam_conf": 0.8740070752052481,
+          "membership_gap": 0.06887842831990543
+        },
+        "exact_retrain": {
+          "test_acc": 0.9856502242152466,
+          "forget_conf": 0.853470352624213,
+          "control_spam_conf": 0.8565984315127511,
+          "membership_gap": -0.003128078888538055
+        },
+        "frugal_retrain_25pct_5draws": {
+          "test_acc_mean": 0.9648430493273544,
+          "test_acc_sd": 0.006448673726366824,
+          "test_acc_min": 0.9542600896860987,
+          "test_acc_max": 0.9713004484304932,
+          "forget_conf_mean": 0.6628135372173165,
+          "membership_gap_mean": 0.0013492832703598135,
+          "membership_gap_sd": 0.012774899646638282,
+          "membership_gap_max": 0.01871395745204285,
+          "runs": [
+            {
+              "test_acc": 0.9542600896860987,
+              "forget_conf": 0.6399754480737002,
+              "control_spam_conf": 0.6300579865542143,
+              "membership_gap": 0.009917461519485915
+            },
+            {
+              "test_acc": 0.967713004484305,
+              "forget_conf": 0.6668181497100241,
+              "control_spam_conf": 0.680095101966831,
+              "membership_gap": -0.013276952256806918
+            },
+            {
+              "test_acc": 0.9641255605381166,
+              "forget_conf": 0.660695964484207,
+              "control_spam_conf": 0.6650069675911549,
+              "membership_gap": -0.004311003106947875
+            },
+            {
+              "test_acc": 0.9713004484304932,
+              "forget_conf": 0.6835106157523492,
+              "control_spam_conf": 0.6647966583003063,
+              "membership_gap": 0.01871395745204285
+            },
+            {
+              "test_acc": 0.9668161434977578,
+              "forget_conf": 0.6630675080663028,
+              "control_spam_conf": 0.6673645553222777,
+              "membership_gap": -0.004297047255974906
+            }
+          ]
+        },
+        "gradient_ascent": {
+          "test_acc": 0.968609865470852,
+          "forget_conf": 0.7298463164494045,
+          "control_spam_conf": 0.6643590918720155,
+          "membership_gap": 0.06548722457738898
+        },
+        "exact_vs_original_gap_drop": 0.07200650720844348,
+        "frugal_acc_delta_vs_exact": -0.020807174887892188
+      },
+      "assertions": [
+        {
+          "name": "exact_retrain_removes_forget_membership_gap_at_same_utility",
+          "passed": true,
+          "detail": {
+            "orig_gap": 0.06887842831990543,
+            "exact_gap": -0.003128078888538055,
+            "orig_acc": 0.9865470852017937,
+            "exact_acc": 0.9856502242152466
+          }
+        },
+        {
+          "name": "quarter_data_frugal_retrain_keeps_utility_and_removes_gap_5draws",
+          "passed": true,
+          "detail": {
+            "frugal_acc_mean": 0.9648430493273544,
+            "frugal_acc_sd": 0.006448673726366824,
+            "frugal_acc_min": 0.9542600896860987,
+            "exact_acc": 0.9856502242152466,
+            "frugal_gap_mean": 0.0013492832703598135,
+            "frugal_gap_max": 0.01871395745204285,
+            "frugal_forget_conf_mean": 0.6628135372173165,
+            "orig_forget_conf": 0.9428855035251535,
+            "n_frugal": 1090
+          }
+        },
+        {
+          "name": "gradient_ascent_on_forget_set_alone_is_not_selective",
+          "passed": true,
+          "detail": {
+            "ga_gap": 0.06548722457738898,
+            "orig_gap": 0.06887842831990543,
+            "ga_ctrl_conf": 0.6643590918720155,
+            "orig_ctrl_conf": 0.8740070752052481,
+            "ga_acc": 0.968609865470852,
+            "orig_acc": 0.9865470852017937
+          }
+        }
+      ],
+      "boundary": "公开真实短信数据：UCI SMS Spam Collection（5,574 行，747 spam，CC BY 4.0，DOI 10.24432/C5CC84）；TF-IDF 5,000 维 + L2 逻辑回归，80/20 分层切分；遗忘集为 100 条随机训练 spam 消息，data-frugal 重训只用 25% 保留集（不含遗忘集），做 5 次随机子集估计均值与波动。只验证“数据节约型重训可接近精确重训、仅对遗忘集做梯度上升不具选择性”的机制切面；不是 DFMU 的模块重要性/参数编辑算法，也不评估真实部署隐私风险或认证式遗忘保证；单数据切分，但 data-frugal 子集有 5 次重复。",
+      "anchor_id": "sajith2026dfmu",
+      "chapter": "8.6",
+      "short": "DFMU data-frugal unlearning",
+      "runtime_sec": 0.3018
+    },
+    "schaeffer2026contamination": {
+      "kind": "public-domain-data-pilot",
+      "data": [
+        "wikitext2"
+      ],
+      "metrics": {
+        "n_train_lines": 3021,
+        "n_test_lines": 756,
+        "n_test_tokens": 86393,
+        "contamination_fractions": [
+          0.0,
+          0.1,
+          0.25,
+          0.5,
+          1.0
+        ],
+        "nll": {
+          "0.00": 7.2852927988078555,
+          "0.10": 7.187785,
+          "0.25": 7.027065,
+          "0.50": 6.826421,
+          "1.00": 6.461711
+        },
+        "full_contamination_nll_drop": 0.823582,
+        "ten_pct_contamination_nll_drop": 0.097508,
+        "ten_pct_share_of_full_drop": 0.1184,
+        "clean_overlap_max": 0.142857,
+        "contaminated_overlap_max": 1.0,
+        "detector_threshold": 0.5,
+        "injected_docs": 75,
+        "flagged_docs": 75,
+        "true_positive": 75,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "assertions": [
+        {
+          "name": "contamination_monotonically_lowers_generative_nll",
+          "passed": true,
+          "detail": {
+            "nll": {
+              "0.00": 7.2852927988078555,
+              "0.10": 7.187785,
+              "0.25": 7.027065,
+              "0.50": 6.826421,
+              "1.00": 6.461711
+            },
+            "full_drop": 0.8235817988078553
+          }
+        },
+        {
+          "name": "ten_percent_contamination_already_inflates_eval",
+          "passed": true,
+          "detail": {
+            "ten_pct_drop": 0.09750779880785565,
+            "full_drop": 0.8235817988078553
+          }
+        },
+        {
+          "name": "eight_gram_overlap_detector_flags_literal_contamination",
+          "passed": true,
+          "detail": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "fp": 0,
+            "fn": 0,
+            "clean_max_overlap": 0.14285714285714285
+          }
+        }
+      ],
+      "boundary": "公开真实语料：WikiText-2 raw 节选（parquet 前 8,000 行拼接，2,354,946 字符 / 5,223 非空行，CC BY-SA 3.0）；按非空且 ≥40 字符的行切分，前 80% 行训练、后 20% 行测试，词级插值 bigram（λ=0.7, α=0.1）的 NLL 作为生成式评测代理；污染是在训练中直接追加测试行前缀（10%/25%/50%/100%），8-gram 重合检测阈值 0.5。只验证“字面测试集污染会压低生成 NLL，且 8-gram 可检测字面复制”的机制，不是真实 LLM 生成评测、不是改写/语义污染检测，也不估计真实 benchmark 的污染率；单语料节选。",
+      "anchor_id": "schaeffer2026contamination",
+      "chapter": "8.1",
+      "short": "Contamination in generative evals",
+      "runtime_sec": 2.8292
+    }
+  },
+  "assertions_total": 9,
+  "assertions_passed": 9,
+  "part_runtime_sec": {
+    "kothandaraman2026paar": 10.7432,
+    "sajith2026dfmu": 0.3019,
+    "schaeffer2026contamination": 2.8293
+  },
+  "runtime_sec": 13.9048,
+  "datasets": {
+    "uci_adult": {
+      "path": "data/open/uci_adult/adult-all.csv",
+      "bytes": 5277365,
+      "sha256": "21e0ea2f925a00338929a8c86c27354c72ac1c79819bcca81c7d91c3d64218c2"
+    },
+    "uci_bank_marketing": {
+      "path": "data/open/uci_bank_marketing/bank-additional-full.csv",
+      "bytes": 5834924,
+      "sha256": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8"
+    },
+    "uci_sms_spam": {
+      "path": "data/open/uci_sms_spam/SMSSpamCollection",
+      "bytes": 477907,
+      "sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d"
+    },
+    "wikitext2": {
+      "path": "data/open/wikitext2/train_first8000_raw.txt",
+      "bytes": 2359463,
+      "sha256": "4d71c04cf575d8d837fe71fcb4d3e3d07934ac851f75dd94752e6fe114889f5b"
+    }
+  },
+  "boundary_note": "领域数据试点 首次用公开真实数据（UCI Adult、UCI Bank Marketing、UCI SMS Spam Collection、WikiText-2 节选）做 3 条 needs_domain_data 锚点的 CPU 最小机制试点；只验证机制切面，不是论文全量实验复现，不含 GPU/集群/通信实测；不能把 Adult/Bank 当欺诈数据、把 SMS 重训探针当 DFMU 模块编辑、把 WikiText bigram 当真实 LLM 生成评测。"
+}

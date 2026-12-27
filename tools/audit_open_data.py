@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""B47 公开数据最小审计：UCI Adult / Bank Marketing / SMS Spam 的缺失、重复、标签分布与字段级 diff。
+"""LongPIBench 提示注入试点 公开数据最小审计：UCI Adult / Bank Marketing / SMS Spam 的缺失、重复、标签分布与字段级 diff。
 
 运行：python tools/audit_open_data.py
-输出：outputs/vApp/b47_open_data_audit.json
+输出：outputs/vApp/open_data_audit.json
 
 说明：
 - 仅统计公开数据集本身的表格结构/缺失/重复/标签分布与文本长度，不做 PII/法务/毒性人工审核；
@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT))
 
 from llmbook.utils.jsonio import write_json
 
-OUT_PATH = ROOT / "outputs/vApp/b47_open_data_audit.json"
+OUT_PATH = ROOT / "outputs/vApp/open_data_audit.json"
 ADULT_DIR = ROOT / "data/open/uci_adult"
 BANK_PATH = ROOT / "data/open/uci_bank_marketing/bank-additional-full.csv"
 SMS_PATH = ROOT / "data/open/uci_sms_spam/SMSSpamCollection"
@@ -277,7 +277,7 @@ def main() -> dict[str, Any]:
     result = {
         "schema": "llmbook.open_data_audit.v1",
         "checked_at": "2026-12-25",
-        "lab": "b47_open_data_audit",
+        "lab": "open_data_audit",
         "audits": {"uci_adult": adult, "uci_bank_marketing": bank, "uci_sms_spam": sms},
         "adult_official_diff": diff,
         "assertions": assertions,
@@ -287,7 +287,7 @@ def main() -> dict[str, Any]:
         "notes": [
             "Bank 的未知值以字符串 unknown 表示，不是 NaN；本审计单列 unknown_marker_cells。",
             "SMS 按原始物理行解析以避免 CSV 引号/换行折叠，得到 5,574 行；重复按 label+text 完全相同计。",
-            "Adult 镜像有 52 行完全重复、6,465 个 ? 缺失格；是否保留重复行沿用 B46 原始文件，未改数据。",
+            "Adult 镜像有 52 行完全重复、6,465 个 ? 缺失格；是否保留重复行沿用 领域数据试点 原始文件，未改数据。",
             "所有统计为离线 CPU 机器核对，不是人工逐条内容审核；不声称 PII/法务/毒性已清洗。",
         ],
     }

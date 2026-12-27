@@ -62,7 +62,7 @@ def train(model, x, y, steps: int, lr: float, seed: int = SEED):
 
 def main() -> dict:
     t0 = time.perf_counter()
-    torch.set_num_threads(1)  # B40: 固定单线程，避免 LoRA 合并误差 ULP 抖动
+    torch.set_num_threads(1)  # 固定单线程：固定单线程，避免 LoRA 合并误差 ULP 抖动
     x_tr, y_base_tr, y_tgt_tr = make_data(256, SEED)
     x_va, y_base_va, y_tgt_va = make_data(64, SEED + 1)
     base = build_model()

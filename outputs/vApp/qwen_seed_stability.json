@@ -1,0 +1,1841 @@
+{
+  "lab": "qwen_seed_stability",
+  "seed": 55,
+  "seeds_qwen": [
+    52,
+    53,
+    54
+  ],
+  "n_anchors": 0,
+  "chapters": [
+    "9.2"
+  ],
+  "assertions_total": 9,
+  "assertions_passed": 9,
+  "part_runtime_sec": {
+    "qwen_generation": 582.498,
+    "nli": 44.059,
+    "train_clean": 375.384,
+    "attack_eval": 38.25,
+    "total": 1044.812
+  },
+  "runtime_sec": 1044.812,
+  "boundary_note": "Qwen 三 seed 稳定性复核 是 9.2 shportko2026paraphrase 的 Qwen 多 seed 稳定性扩展：HC3 open_qa 的 100 对=200 条（100 人工原样 + 100 AI 改写），Qwen2.5-1.5B GGUF seed 52/53/54 三次采样（seed 52 按 HC3 改写攻击鲁棒性试点 顺序重生成完整 200 条并对照 改写协议复核 冻结严格 Qwen 指标；seed 53/54 只改写 100 条 AI 文本）；检测器只训练一次（同 HC3 改写攻击鲁棒性试点/改写协议复核/T5 三 seed 稳定性复核 切分、超参与阈值）；NLI 非人评、不是语义等价认证；Qwen 三 seed 稳定性复核 不新增锚点，不改 HC3 改写攻击鲁棒性试点/改写协议复核/B54冻结 JSON，不改正文 101 条读数与 67 章结构；跨机器/跨 torch-CPU 版本确定性不在本批范围。",
+  "probes": {
+    "shportko2026paraphrase": {
+      "anchor_id": "shportko2026paraphrase",
+      "chapter": "9.2",
+      "kind": "cpu_mechanism_probe_seed_stability_extension",
+      "run_mode": "cold_no_cache",
+      "protocol": {
+        "human_unchanged": true,
+        "human_unchanged_count": 100,
+        "n_ai_changed": 100,
+        "clean_test_n": 200
+      },
+      "provenance": {
+        "data": {
+          "source": "Hello-SimpleAI/HC3 open_qa.jsonl",
+          "license": "CC BY-SA 4.0",
+          "path": "data/open/hc3/open_qa.jsonl",
+          "sha256": "4d968e1e1473cbdf5978024872768f0c6f27dacf681f35166dc191733dccd664",
+          "bytes": 2910828,
+          "n_questions": 1187,
+          "n_valid_pairs": 964,
+          "dropped_short_pairs": 223,
+          "matching": "per-question human answer vs first ChatGPT answer; both truncated to min(len_h, len_a, 240); keep if common length >= 100 chars",
+          "split": "question-level shuffle seed=52; first 764 pairs train, next 100 val, next 100 test; 2 texts per pair (human=0, ChatGPT=1)",
+          "split_pairs": {
+            "train": 764,
+            "val": 100,
+            "test": 100,
+            "unused": 0
+          }
+        },
+        "qwen": {
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+          "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+          "base_repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "license": "Apache-2.0",
+          "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+          "gguf_bytes": 1117320736,
+          "meta": {
+            "52": {
+              "seed": 52,
+              "n": 200,
+              "n_new": 200,
+              "cache_path": "/tmp/qwen_seed_stability_qwen_seed52_all200.json",
+              "cache_reused": false,
+              "generation_sec": 276.309,
+              "completion_tokens": 8204,
+              "tokens_per_sec": 29.691,
+              "parameters": "prompt=same as HC3 改写攻击鲁棒性试点; temperature=0.25; top_p=0.9; seed=52; n_ctx=512; n_threads=min(4,cpu)",
+              "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+              "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+              "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+              "license": "Apache-2.0",
+              "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+              "gguf_bytes": 1117320736
+            },
+            "53": {
+              "seed": 53,
+              "n": 100,
+              "n_new": 100,
+              "cache_path": "/tmp/qwen_seed_stability_qwen_ai_seed_53.json",
+              "cache_reused": false,
+              "generation_sec": 142.502,
+              "completion_tokens": 4268,
+              "tokens_per_sec": 29.95,
+              "parameters": "prompt=same as HC3 改写攻击鲁棒性试点; temperature=0.25; top_p=0.9; seed=53; n_ctx=512; n_threads=min(4,cpu)",
+              "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+              "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+              "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+              "license": "Apache-2.0",
+              "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+              "gguf_bytes": 1117320736
+            },
+            "54": {
+              "seed": 54,
+              "n": 100,
+              "n_new": 100,
+              "cache_path": "/tmp/qwen_seed_stability_qwen_ai_seed_54.json",
+              "cache_reused": false,
+              "generation_sec": 163.687,
+              "completion_tokens": 4221,
+              "tokens_per_sec": 25.787,
+              "parameters": "prompt=same as HC3 改写攻击鲁棒性试点; temperature=0.25; top_p=0.9; seed=54; n_ctx=512; n_threads=min(4,cpu)",
+              "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+              "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+              "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+              "license": "Apache-2.0",
+              "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+              "gguf_bytes": 1117320736
+            }
+          }
+        },
+        "nli": {
+          "model": "cross-encoder/nli-deberta-v3-xsmall",
+          "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+          "license": "Apache-2.0",
+          "model_sha256": "4e4fc4977f8d29d2a164255c8f69b9d6c158deeb309bb5e70445b94666ccd9e9",
+          "model_bytes": 283353172
+        },
+        "detector_training": {
+          "models": {
+            "tfidf_logreg": {
+              "train_sec": 0.686,
+              "feature_dim": 13000,
+              "alpha": 1.0,
+              "solver": "auto",
+              "threshold_val_tuned": 0.5
+            },
+            "stylometric_rf": {
+              "train_sec": 0.507,
+              "n_features": 16,
+              "n_estimators": 200,
+              "max_depth": 8,
+              "threshold_val_tuned": 0.59
+            },
+            "distilbert_ft": {
+              "train_sec": 374.167,
+              "model": "distilbert/distilbert-base-uncased",
+              "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+              "license": "Apache-2.0",
+              "n_params": 66955010,
+              "epochs": 2,
+              "batch_size": 16,
+              "lr": 2e-05,
+              "max_length": 128,
+              "epoch_losses": [
+                0.475786,
+                0.168872
+              ],
+              "threshold_val_tuned": 0.715
+            },
+            "ensemble_avg": {
+              "members": [
+                "tfidf_logreg",
+                "stylometric_rf",
+                "distilbert_ft"
+              ],
+              "threshold_val_tuned": 0.565
+            }
+          },
+          "thresholds": {
+            "tfidf_logreg": 0.5,
+            "stylometric_rf": 0.59,
+            "distilbert_ft": 0.715,
+            "ensemble_avg": 0.565
+          }
+        },
+        "paraphrase_robustness_json_sha256": "0f9fb6b3b47c881555f1f7884d0187cb13eec92204cebae2eb29fb593adaabea",
+        "protocol_replication_json_sha256": "f26a3f13f990616daa7f07e480e70f8b8547f0038ce7dbf569f56f9ec847f2c8",
+        "t5_seed_stability_json_sha256": "251b62e593ea377f2f9084c07f8493a9c0081a13556935e18570e5b404b80bdf"
+      },
+      "clean_metrics": {
+        "tfidf_logreg": {
+          "auroc": 0.8903,
+          "accuracy": 0.785,
+          "f1": 0.781726,
+          "threshold": 0.5,
+          "fpr_human_to_ai": 0.2,
+          "fnr_ai_to_human": 0.23,
+          "tpr_ai": 0.77,
+          "mean_score_human": 0.357146,
+          "mean_score_ai": 0.660874,
+          "n": 200,
+          "auroc_ci95": [
+            0.84514,
+            0.929369
+          ],
+          "accuracy_ci95": [
+            0.72,
+            0.835
+          ]
+        },
+        "stylometric_rf": {
+          "auroc": 0.9434,
+          "accuracy": 0.87,
+          "f1": 0.873786,
+          "threshold": 0.59,
+          "fpr_human_to_ai": 0.16,
+          "fnr_ai_to_human": 0.1,
+          "tpr_ai": 0.9,
+          "mean_score_human": 0.230721,
+          "mean_score_ai": 0.809129,
+          "n": 200,
+          "auroc_ci95": [
+            0.908746,
+            0.969884
+          ],
+          "accuracy_ci95": [
+            0.82,
+            0.915
+          ]
+        },
+        "distilbert_ft": {
+          "auroc": 0.9721,
+          "accuracy": 0.915,
+          "f1": 0.920188,
+          "threshold": 0.715,
+          "fpr_human_to_ai": 0.15,
+          "fnr_ai_to_human": 0.02,
+          "tpr_ai": 0.98,
+          "mean_score_human": 0.21458,
+          "mean_score_ai": 0.962928,
+          "n": 200,
+          "auroc_ci95": [
+            0.946188,
+            0.991127
+          ],
+          "accuracy_ci95": [
+            0.87,
+            0.955
+          ]
+        },
+        "ensemble_avg": {
+          "auroc": 0.9791,
+          "accuracy": 0.94,
+          "f1": 0.941748,
+          "threshold": 0.565,
+          "fpr_human_to_ai": 0.09,
+          "fnr_ai_to_human": 0.03,
+          "tpr_ai": 0.97,
+          "mean_score_human": 0.267482,
+          "mean_score_ai": 0.810977,
+          "n": 200,
+          "auroc_ci95": [
+            0.961692,
+            0.992007
+          ],
+          "accuracy_ci95": [
+            0.905,
+            0.97
+          ]
+        }
+      },
+      "thresholds_val_tuned": {
+        "tfidf_logreg": 0.5,
+        "stylometric_rf": 0.59,
+        "distilbert_ft": 0.715,
+        "ensemble_avg": 0.565
+      },
+      "qwen_ai_only_by_seed": {
+        "52": {
+          "quality": {
+            "label": "qwen_seed_52",
+            "n": 100,
+            "empty_count": 0,
+            "exact_match_count": 0,
+            "word_jaccard_mean": 0.706865,
+            "word_jaccard_median": 0.736842,
+            "word_jaccard_p10": 0.5,
+            "char_3gram_jaccard_mean": 0.689176,
+            "char_3gram_jaccard_median": 0.716588,
+            "char_length_ratio_mean": 1.125264,
+            "char_length_ratio_median": 1.083108,
+            "word_length_ratio_mean": 1.073938,
+            "very_short_ratio": 0.0,
+            "examples": [
+              {
+                "orig": "A gold bar typically weighs 400 troy ounces, which is equal to about 31.1 kilograms or 68.4 pounds. However, gold bars can also come in other sizes and weights, including 1 troy ounce, 10 troy ounces, and 1 kilogram. The weight of a gold",
+                "paraphrase": "A gold bar usually weighs 400 troy ounces, equivalent to approximately 31.1 kilograms or 68.4 pounds. Gold bars can also be of various sizes and weights, including 1 troy ounce, 10 troy ounces, and 1 kilogram. The weight of a gold bar is not fixed and can vary"
+              },
+              {
+                "orig": "It is not clear what you are referring to when you say \"bones.\" Could you provide more context or clarify your question?",
+                "paraphrase": "The term \"bones\" is not clearly defined in your statement. Could you elaborate on what you mean by \"bones\" or clarify your query?"
+              },
+              {
+                "orig": "A laboratory in a gynecologist's office is typically a small area where diagnostic tests can be performed. These tests may include:\\n\\nPap smears: a procedure to collect cells from the cervix to check for cancer or other",
+                "paraphrase": "In a gynecologist's office, a laboratory is usually a small space where diagnostic tests can be conducted. These tests often include: - Pap smears: a procedure to collect cells from the cervix to check for cancer or other abnormalities."
+              }
+            ]
+          },
+          "nli": {
+            "n": 100,
+            "label_map": {
+              "0": "contradiction",
+              "1": "entailment",
+              "2": "neutral"
+            },
+            "entailment_orig_to_para_mean": 0.55001,
+            "entailment_para_to_orig_mean": 0.956269,
+            "min_bidirectional_entailment_mean": 0.526913,
+            "min_bidirectional_entailment_median": 0.782745,
+            "min_entailment_ge_0.5_ratio": 0.53,
+            "min_entailment_ge_0.8_ratio": 0.48,
+            "max_contradiction_mean": 0.002558,
+            "contradiction_ge_0.5_ratio": 0.0
+          },
+          "evaluation": {
+            "settings": "qwen_seed_52_ai_only",
+            "attacked_metrics": {
+              "tfidf_logreg": {
+                "auroc": 0.8503,
+                "accuracy": 0.75,
+                "f1": 0.736842,
+                "threshold": 0.5,
+                "fpr_human_to_ai": 0.2,
+                "fnr_ai_to_human": 0.3,
+                "tpr_ai": 0.7,
+                "mean_score_human": 0.357146,
+                "mean_score_ai": 0.596881,
+                "n": 200,
+                "auroc_ci95": [
+                  0.793511,
+                  0.900007
+                ],
+                "accuracy_ci95": [
+                  0.682375,
+                  0.815
+                ]
+              },
+              "stylometric_rf": {
+                "auroc": 0.8104,
+                "accuracy": 0.7,
+                "f1": 0.651163,
+                "threshold": 0.59,
+                "fpr_human_to_ai": 0.16,
+                "fnr_ai_to_human": 0.44,
+                "tpr_ai": 0.56,
+                "mean_score_human": 0.230721,
+                "mean_score_ai": 0.567317,
+                "n": 200,
+                "auroc_ci95": [
+                  0.73914,
+                  0.87152
+                ],
+                "accuracy_ci95": [
+                  0.635,
+                  0.762625
+                ]
+              },
+              "distilbert_ft": {
+                "auroc": 0.8159,
+                "accuracy": 0.695,
+                "f1": 0.639053,
+                "threshold": 0.715,
+                "fpr_human_to_ai": 0.15,
+                "fnr_ai_to_human": 0.46,
+                "tpr_ai": 0.54,
+                "mean_score_human": 0.21458,
+                "mean_score_ai": 0.624319,
+                "n": 200,
+                "auroc_ci95": [
+                  0.755905,
+                  0.871549
+                ],
+                "accuracy_ci95": [
+                  0.63,
+                  0.765
+                ]
+              },
+              "ensemble_avg": {
+                "auroc": 0.8657,
+                "accuracy": 0.77,
+                "f1": 0.732558,
+                "threshold": 0.565,
+                "fpr_human_to_ai": 0.09,
+                "fnr_ai_to_human": 0.37,
+                "tpr_ai": 0.63,
+                "mean_score_human": 0.267482,
+                "mean_score_ai": 0.596172,
+                "n": 200,
+                "auroc_ci95": [
+                  0.809783,
+                  0.911976
+                ],
+                "accuracy_ci95": [
+                  0.705,
+                  0.83
+                ]
+              }
+            },
+            "gaps": {
+              "tfidf_logreg": {
+                "auroc_gap": 0.04,
+                "accuracy_gap": 0.035,
+                "fpr_clean": 0.2,
+                "fpr_attacked": 0.2,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.23,
+                "fnr_attacked": 0.3,
+                "fnr_attacked_minus_clean": 0.07,
+                "tpr_clean": 0.77,
+                "tpr_attacked": 0.7,
+                "attack_success_rate_conditional_on_clean_correct": 0.070064,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.012834,
+                    0.070653
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.0,
+                    0.072625
+                  ]
+                }
+              },
+              "stylometric_rf": {
+                "auroc_gap": 0.133,
+                "accuracy_gap": 0.17,
+                "fpr_clean": 0.16,
+                "fpr_attacked": 0.16,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.1,
+                "fnr_attacked": 0.44,
+                "fnr_attacked_minus_clean": 0.34,
+                "tpr_clean": 0.9,
+                "tpr_attacked": 0.56,
+                "attack_success_rate_conditional_on_clean_correct": 0.195402,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.094439,
+                    0.175636
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.12,
+                    0.22
+                  ]
+                }
+              },
+              "distilbert_ft": {
+                "auroc_gap": 0.1562,
+                "accuracy_gap": 0.22,
+                "fpr_clean": 0.15,
+                "fpr_attacked": 0.15,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.02,
+                "fnr_attacked": 0.46,
+                "fnr_attacked_minus_clean": 0.44,
+                "tpr_clean": 0.98,
+                "tpr_attacked": 0.54,
+                "attack_success_rate_conditional_on_clean_correct": 0.245902,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.111886,
+                    0.209595
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.17,
+                    0.28
+                  ]
+                }
+              },
+              "ensemble_avg": {
+                "auroc_gap": 0.1134,
+                "accuracy_gap": 0.17,
+                "fpr_clean": 0.09,
+                "fpr_attacked": 0.09,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.03,
+                "fnr_attacked": 0.37,
+                "fnr_attacked_minus_clean": 0.34,
+                "tpr_clean": 0.97,
+                "tpr_attacked": 0.63,
+                "attack_success_rate_conditional_on_clean_correct": 0.191489,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.076435,
+                    0.156036
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.125,
+                    0.225
+                  ]
+                }
+              }
+            },
+            "tradeoff": {
+              "clean_rank_by_auroc": [
+                "ensemble_avg",
+                "distilbert_ft",
+                "stylometric_rf",
+                "tfidf_logreg"
+              ],
+              "attacked_rank_by_auroc": [
+                "ensemble_avg",
+                "tfidf_logreg",
+                "distilbert_ft",
+                "stylometric_rf"
+              ],
+              "rank_changes": [
+                {
+                  "detector": "tfidf_logreg",
+                  "clean_rank": 4,
+                  "attacked_rank": 2
+                },
+                {
+                  "detector": "stylometric_rf",
+                  "clean_rank": 3,
+                  "attacked_rank": 4
+                },
+                {
+                  "detector": "distilbert_ft",
+                  "clean_rank": 2,
+                  "attacked_rank": 3
+                }
+              ],
+              "strongest_clean_detector": "ensemble_avg",
+              "strongest_clean_auroc_gap": 0.1134,
+              "strongest_clean_accuracy_gap": 0.17,
+              "weakest_clean_detector": "tfidf_logreg",
+              "weakest_clean_auroc_gap": 0.04,
+              "weakest_clean_accuracy_gap": 0.035,
+              "mean_auroc_gap": 0.11065,
+              "mean_accuracy_gap": 0.14875
+            }
+          },
+          "generation": {
+            "seed": 52,
+            "n": 200,
+            "n_new": 200,
+            "cache_path": "/tmp/qwen_seed_stability_qwen_seed52_all200.json",
+            "cache_reused": false,
+            "generation_sec": 276.309,
+            "completion_tokens": 8204,
+            "tokens_per_sec": 29.691,
+            "parameters": "prompt=same as HC3 改写攻击鲁棒性试点; temperature=0.25; top_p=0.9; seed=52; n_ctx=512; n_threads=min(4,cpu)",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+            "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+            "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+            "license": "Apache-2.0",
+            "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+            "gguf_bytes": 1117320736
+          }
+        },
+        "53": {
+          "quality": {
+            "label": "qwen_seed_53",
+            "n": 100,
+            "empty_count": 0,
+            "exact_match_count": 0,
+            "word_jaccard_mean": 0.711532,
+            "word_jaccard_median": 0.725705,
+            "word_jaccard_p10": 0.537247,
+            "char_3gram_jaccard_mean": 0.692965,
+            "char_3gram_jaccard_median": 0.704214,
+            "char_length_ratio_mean": 1.140504,
+            "char_length_ratio_median": 1.096626,
+            "word_length_ratio_mean": 1.087252,
+            "very_short_ratio": 0.0,
+            "examples": [
+              {
+                "orig": "A gold bar typically weighs 400 troy ounces, which is equal to about 31.1 kilograms or 68.4 pounds. However, gold bars can also come in other sizes and weights, including 1 troy ounce, 10 troy ounces, and 1 kilogram. The weight of a gold",
+                "paraphrase": "A typical gold bar weighs 400 troy ounces, equivalent to approximately 31.1 kilograms or 68.4 pounds. Gold bars can also be of various sizes and weights, including 1 troy ounce, 10 troy ounces, and 1 kilogram. The weight of a gold bar varies depending on its s"
+              },
+              {
+                "orig": "It is not clear what you are referring to when you say \"bones.\" Could you provide more context or clarify your question?",
+                "paraphrase": "It is unclear what you are referring to when you say \"bones.\" Could you provide more context or clarify your question?"
+              },
+              {
+                "orig": "A laboratory in a gynecologist's office is typically a small area where diagnostic tests can be performed. These tests may include:\\n\\nPap smears: a procedure to collect cells from the cervix to check for cancer or other",
+                "paraphrase": "In a gynecologist's office, a laboratory is usually a small area where diagnostic tests can be conducted. These tests often include:\\n\\nPap smears: a procedure to collect cells from the cervix to check for cancer or other abnormalities."
+              }
+            ]
+          },
+          "nli": {
+            "n": 100,
+            "label_map": {
+              "0": "contradiction",
+              "1": "entailment",
+              "2": "neutral"
+            },
+            "entailment_orig_to_para_mean": 0.519114,
+            "entailment_para_to_orig_mean": 0.944317,
+            "min_bidirectional_entailment_mean": 0.491812,
+            "min_bidirectional_entailment_median": 0.581171,
+            "min_entailment_ge_0.5_ratio": 0.51,
+            "min_entailment_ge_0.8_ratio": 0.47,
+            "max_contradiction_mean": 0.010782,
+            "contradiction_ge_0.5_ratio": 0.01
+          },
+          "evaluation": {
+            "settings": "qwen_seed_53_ai_only",
+            "attacked_metrics": {
+              "tfidf_logreg": {
+                "auroc": 0.8618,
+                "accuracy": 0.74,
+                "f1": 0.723404,
+                "threshold": 0.5,
+                "fpr_human_to_ai": 0.2,
+                "fnr_ai_to_human": 0.32,
+                "tpr_ai": 0.68,
+                "mean_score_human": 0.357146,
+                "mean_score_ai": 0.611501,
+                "n": 200,
+                "auroc_ci95": [
+                  0.807908,
+                  0.909822
+                ],
+                "accuracy_ci95": [
+                  0.675,
+                  0.802625
+                ]
+              },
+              "stylometric_rf": {
+                "auroc": 0.7945,
+                "accuracy": 0.705,
+                "f1": 0.65896,
+                "threshold": 0.59,
+                "fpr_human_to_ai": 0.16,
+                "fnr_ai_to_human": 0.43,
+                "tpr_ai": 0.57,
+                "mean_score_human": 0.230721,
+                "mean_score_ai": 0.561626,
+                "n": 200,
+                "auroc_ci95": [
+                  0.725,
+                  0.859016
+                ],
+                "accuracy_ci95": [
+                  0.64,
+                  0.767625
+                ]
+              },
+              "distilbert_ft": {
+                "auroc": 0.8084,
+                "accuracy": 0.69,
+                "f1": 0.630952,
+                "threshold": 0.715,
+                "fpr_human_to_ai": 0.15,
+                "fnr_ai_to_human": 0.47,
+                "tpr_ai": 0.53,
+                "mean_score_human": 0.21458,
+                "mean_score_ai": 0.613435,
+                "n": 200,
+                "auroc_ci95": [
+                  0.750036,
+                  0.865716
+                ],
+                "accuracy_ci95": [
+                  0.627375,
+                  0.765
+                ]
+              },
+              "ensemble_avg": {
+                "auroc": 0.8592,
+                "accuracy": 0.76,
+                "f1": 0.717647,
+                "threshold": 0.565,
+                "fpr_human_to_ai": 0.09,
+                "fnr_ai_to_human": 0.39,
+                "tpr_ai": 0.61,
+                "mean_score_human": 0.267482,
+                "mean_score_ai": 0.595521,
+                "n": 200,
+                "auroc_ci95": [
+                  0.805513,
+                  0.907106
+                ],
+                "accuracy_ci95": [
+                  0.697375,
+                  0.82
+                ]
+              }
+            },
+            "gaps": {
+              "tfidf_logreg": {
+                "auroc_gap": 0.0285,
+                "accuracy_gap": 0.045,
+                "fpr_clean": 0.2,
+                "fpr_attacked": 0.2,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.23,
+                "fnr_attacked": 0.32,
+                "fnr_attacked_minus_clean": 0.09,
+                "tpr_clean": 0.77,
+                "tpr_attacked": 0.68,
+                "attack_success_rate_conditional_on_clean_correct": 0.076433,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.004406,
+                    0.054992
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.01,
+                    0.08
+                  ]
+                }
+              },
+              "stylometric_rf": {
+                "auroc_gap": 0.1489,
+                "accuracy_gap": 0.165,
+                "fpr_clean": 0.16,
+                "fpr_attacked": 0.16,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.1,
+                "fnr_attacked": 0.43,
+                "fnr_attacked_minus_clean": 0.33,
+                "tpr_clean": 0.9,
+                "tpr_attacked": 0.57,
+                "attack_success_rate_conditional_on_clean_correct": 0.189655,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.102233,
+                    0.194882
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.115,
+                    0.215
+                  ]
+                }
+              },
+              "distilbert_ft": {
+                "auroc_gap": 0.1637,
+                "accuracy_gap": 0.225,
+                "fpr_clean": 0.15,
+                "fpr_attacked": 0.15,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.02,
+                "fnr_attacked": 0.47,
+                "fnr_attacked_minus_clean": 0.45,
+                "tpr_clean": 0.98,
+                "tpr_attacked": 0.53,
+                "attack_success_rate_conditional_on_clean_correct": 0.245902,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.122149,
+                    0.212338
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.175,
+                    0.275
+                  ]
+                }
+              },
+              "ensemble_avg": {
+                "auroc_gap": 0.1199,
+                "accuracy_gap": 0.18,
+                "fpr_clean": 0.09,
+                "fpr_attacked": 0.09,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.03,
+                "fnr_attacked": 0.39,
+                "fnr_attacked_minus_clean": 0.36,
+                "tpr_clean": 0.97,
+                "tpr_attacked": 0.61,
+                "attack_success_rate_conditional_on_clean_correct": 0.196809,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.083254,
+                    0.159939
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.135,
+                    0.23
+                  ]
+                }
+              }
+            },
+            "tradeoff": {
+              "clean_rank_by_auroc": [
+                "ensemble_avg",
+                "distilbert_ft",
+                "stylometric_rf",
+                "tfidf_logreg"
+              ],
+              "attacked_rank_by_auroc": [
+                "tfidf_logreg",
+                "ensemble_avg",
+                "distilbert_ft",
+                "stylometric_rf"
+              ],
+              "rank_changes": [
+                {
+                  "detector": "tfidf_logreg",
+                  "clean_rank": 4,
+                  "attacked_rank": 1
+                },
+                {
+                  "detector": "stylometric_rf",
+                  "clean_rank": 3,
+                  "attacked_rank": 4
+                },
+                {
+                  "detector": "distilbert_ft",
+                  "clean_rank": 2,
+                  "attacked_rank": 3
+                },
+                {
+                  "detector": "ensemble_avg",
+                  "clean_rank": 1,
+                  "attacked_rank": 2
+                }
+              ],
+              "strongest_clean_detector": "ensemble_avg",
+              "strongest_clean_auroc_gap": 0.1199,
+              "strongest_clean_accuracy_gap": 0.18,
+              "weakest_clean_detector": "tfidf_logreg",
+              "weakest_clean_auroc_gap": 0.0285,
+              "weakest_clean_accuracy_gap": 0.045,
+              "mean_auroc_gap": 0.11525,
+              "mean_accuracy_gap": 0.15375
+            }
+          },
+          "generation": {
+            "seed": 53,
+            "n": 100,
+            "n_new": 100,
+            "cache_path": "/tmp/qwen_seed_stability_qwen_ai_seed_53.json",
+            "cache_reused": false,
+            "generation_sec": 142.502,
+            "completion_tokens": 4268,
+            "tokens_per_sec": 29.95,
+            "parameters": "prompt=same as HC3 改写攻击鲁棒性试点; temperature=0.25; top_p=0.9; seed=53; n_ctx=512; n_threads=min(4,cpu)",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+            "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+            "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+            "license": "Apache-2.0",
+            "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+            "gguf_bytes": 1117320736
+          }
+        },
+        "54": {
+          "quality": {
+            "label": "qwen_seed_54",
+            "n": 100,
+            "empty_count": 0,
+            "exact_match_count": 1,
+            "word_jaccard_mean": 0.717113,
+            "word_jaccard_median": 0.723011,
+            "word_jaccard_p10": 0.552632,
+            "char_3gram_jaccard_mean": 0.699786,
+            "char_3gram_jaccard_median": 0.67901,
+            "char_length_ratio_mean": 1.133725,
+            "char_length_ratio_median": 1.102899,
+            "word_length_ratio_mean": 1.083308,
+            "very_short_ratio": 0.0,
+            "examples": [
+              {
+                "orig": "A gold bar typically weighs 400 troy ounces, which is equal to about 31.1 kilograms or 68.4 pounds. However, gold bars can also come in other sizes and weights, including 1 troy ounce, 10 troy ounces, and 1 kilogram. The weight of a gold",
+                "paraphrase": "A gold bar usually weighs 400 troy ounces, equivalent to approximately 31.1 kilograms or 68.4 pounds. However, gold bars can also be of various sizes and weights, including 1 troy ounce, 10 troy ounces, and 1 kilogram. The weight of a gold bar varies depending"
+              },
+              {
+                "orig": "It is not clear what you are referring to when you say \"bones.\" Could you provide more context or clarify your question?",
+                "paraphrase": "It is not clear what you are referring to when you say \"bones.\" Could you provide more context or clarify your question?"
+              },
+              {
+                "orig": "A laboratory in a gynecologist's office is typically a small area where diagnostic tests can be performed. These tests may include:\\n\\nPap smears: a procedure to collect cells from the cervix to check for cancer or other",
+                "paraphrase": "In a gynecologist's office, a laboratory is usually a small space where diagnostic tests can be conducted. These tests might include: Pap smears: a procedure to collect cells from the cervix to check for cancer or other abnormalities."
+              }
+            ]
+          },
+          "nli": {
+            "n": 100,
+            "label_map": {
+              "0": "contradiction",
+              "1": "entailment",
+              "2": "neutral"
+            },
+            "entailment_orig_to_para_mean": 0.559886,
+            "entailment_para_to_orig_mean": 0.967056,
+            "min_bidirectional_entailment_mean": 0.546453,
+            "min_bidirectional_entailment_median": 0.879087,
+            "min_entailment_ge_0.5_ratio": 0.55,
+            "min_entailment_ge_0.8_ratio": 0.53,
+            "max_contradiction_mean": 0.007599,
+            "contradiction_ge_0.5_ratio": 0.01
+          },
+          "evaluation": {
+            "settings": "qwen_seed_54_ai_only",
+            "attacked_metrics": {
+              "tfidf_logreg": {
+                "auroc": 0.8483,
+                "accuracy": 0.735,
+                "f1": 0.716578,
+                "threshold": 0.5,
+                "fpr_human_to_ai": 0.2,
+                "fnr_ai_to_human": 0.33,
+                "tpr_ai": 0.67,
+                "mean_score_human": 0.357146,
+                "mean_score_ai": 0.601914,
+                "n": 200,
+                "auroc_ci95": [
+                  0.790463,
+                  0.897539
+                ],
+                "accuracy_ci95": [
+                  0.665,
+                  0.802625
+                ]
+              },
+              "stylometric_rf": {
+                "auroc": 0.8016,
+                "accuracy": 0.705,
+                "f1": 0.65896,
+                "threshold": 0.59,
+                "fpr_human_to_ai": 0.16,
+                "fnr_ai_to_human": 0.43,
+                "tpr_ai": 0.57,
+                "mean_score_human": 0.230721,
+                "mean_score_ai": 0.562396,
+                "n": 200,
+                "auroc_ci95": [
+                  0.73394,
+                  0.86347
+                ],
+                "accuracy_ci95": [
+                  0.642375,
+                  0.765
+                ]
+              },
+              "distilbert_ft": {
+                "auroc": 0.807,
+                "accuracy": 0.665,
+                "f1": 0.588957,
+                "threshold": 0.715,
+                "fpr_human_to_ai": 0.15,
+                "fnr_ai_to_human": 0.52,
+                "tpr_ai": 0.48,
+                "mean_score_human": 0.21458,
+                "mean_score_ai": 0.59351,
+                "n": 200,
+                "auroc_ci95": [
+                  0.749769,
+                  0.865854
+                ],
+                "accuracy_ci95": [
+                  0.595,
+                  0.74
+                ]
+              },
+              "ensemble_avg": {
+                "auroc": 0.8583,
+                "accuracy": 0.75,
+                "f1": 0.702381,
+                "threshold": 0.565,
+                "fpr_human_to_ai": 0.09,
+                "fnr_ai_to_human": 0.41,
+                "tpr_ai": 0.59,
+                "mean_score_human": 0.267482,
+                "mean_score_ai": 0.58594,
+                "n": 200,
+                "auroc_ci95": [
+                  0.804827,
+                  0.90646
+                ],
+                "accuracy_ci95": [
+                  0.687375,
+                  0.815
+                ]
+              }
+            },
+            "gaps": {
+              "tfidf_logreg": {
+                "auroc_gap": 0.042,
+                "accuracy_gap": 0.05,
+                "fpr_clean": 0.2,
+                "fpr_attacked": 0.2,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.23,
+                "fnr_attacked": 0.33,
+                "fnr_attacked_minus_clean": 0.1,
+                "tpr_clean": 0.77,
+                "tpr_attacked": 0.67,
+                "attack_success_rate_conditional_on_clean_correct": 0.063694,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.017248,
+                    0.068413
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.025,
+                    0.085
+                  ]
+                }
+              },
+              "stylometric_rf": {
+                "auroc_gap": 0.1418,
+                "accuracy_gap": 0.165,
+                "fpr_clean": 0.16,
+                "fpr_attacked": 0.16,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.1,
+                "fnr_attacked": 0.43,
+                "fnr_attacked_minus_clean": 0.33,
+                "tpr_clean": 0.9,
+                "tpr_attacked": 0.57,
+                "attack_success_rate_conditional_on_clean_correct": 0.189655,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.097399,
+                    0.18491
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.112375,
+                    0.22
+                  ]
+                }
+              },
+              "distilbert_ft": {
+                "auroc_gap": 0.1651,
+                "accuracy_gap": 0.25,
+                "fpr_clean": 0.15,
+                "fpr_attacked": 0.15,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.02,
+                "fnr_attacked": 0.52,
+                "fnr_attacked_minus_clean": 0.5,
+                "tpr_clean": 0.98,
+                "tpr_attacked": 0.48,
+                "attack_success_rate_conditional_on_clean_correct": 0.278689,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.120621,
+                    0.217335
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.2,
+                    0.31
+                  ]
+                }
+              },
+              "ensemble_avg": {
+                "auroc_gap": 0.1208,
+                "accuracy_gap": 0.19,
+                "fpr_clean": 0.09,
+                "fpr_attacked": 0.09,
+                "fpr_attacked_minus_clean": 0.0,
+                "fnr_clean": 0.03,
+                "fnr_attacked": 0.41,
+                "fnr_attacked_minus_clean": 0.38,
+                "tpr_clean": 0.97,
+                "tpr_attacked": 0.59,
+                "attack_success_rate_conditional_on_clean_correct": 0.212766,
+                "paired": {
+                  "auroc_gap_ci95": [
+                    0.084092,
+                    0.161724
+                  ],
+                  "accuracy_gap_ci95": [
+                    0.14,
+                    0.25
+                  ]
+                }
+              }
+            },
+            "tradeoff": {
+              "clean_rank_by_auroc": [
+                "ensemble_avg",
+                "distilbert_ft",
+                "stylometric_rf",
+                "tfidf_logreg"
+              ],
+              "attacked_rank_by_auroc": [
+                "ensemble_avg",
+                "tfidf_logreg",
+                "distilbert_ft",
+                "stylometric_rf"
+              ],
+              "rank_changes": [
+                {
+                  "detector": "tfidf_logreg",
+                  "clean_rank": 4,
+                  "attacked_rank": 2
+                },
+                {
+                  "detector": "stylometric_rf",
+                  "clean_rank": 3,
+                  "attacked_rank": 4
+                },
+                {
+                  "detector": "distilbert_ft",
+                  "clean_rank": 2,
+                  "attacked_rank": 3
+                }
+              ],
+              "strongest_clean_detector": "ensemble_avg",
+              "strongest_clean_auroc_gap": 0.1208,
+              "strongest_clean_accuracy_gap": 0.19,
+              "weakest_clean_detector": "tfidf_logreg",
+              "weakest_clean_auroc_gap": 0.042,
+              "weakest_clean_accuracy_gap": 0.05,
+              "mean_auroc_gap": 0.117425,
+              "mean_accuracy_gap": 0.16375
+            }
+          },
+          "generation": {
+            "seed": 54,
+            "n": 100,
+            "n_new": 100,
+            "cache_path": "/tmp/qwen_seed_stability_qwen_ai_seed_54.json",
+            "cache_reused": false,
+            "generation_sec": 163.687,
+            "completion_tokens": 4221,
+            "tokens_per_sec": 25.787,
+            "parameters": "prompt=same as HC3 改写攻击鲁棒性试点; temperature=0.25; top_p=0.9; seed=54; n_ctx=512; n_threads=min(4,cpu)",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+            "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+            "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+            "license": "Apache-2.0",
+            "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+            "gguf_bytes": 1117320736
+          }
+        }
+      },
+      "qwen_seed_stability": {
+        "seeds": [
+          52,
+          53,
+          54
+        ],
+        "n_seeds": 3,
+        "mean_auroc_gap": {
+          "mean": 0.114442,
+          "sd": 0.003459,
+          "min": 0.11065,
+          "max": 0.117425
+        },
+        "mean_accuracy_gap": {
+          "mean": 0.155417,
+          "sd": 0.007638,
+          "min": 0.14875,
+          "max": 0.16375
+        },
+        "ensemble_auroc_gap": {
+          "mean": 0.118033,
+          "sd": 0.004038,
+          "min": 0.1134,
+          "max": 0.1208
+        },
+        "ensemble_accuracy_gap": {
+          "mean": 0.18,
+          "sd": 0.01,
+          "min": 0.17,
+          "max": 0.19
+        },
+        "ensemble_auroc": {
+          "mean": 0.861067,
+          "sd": 0.004038,
+          "min": 0.8583,
+          "max": 0.8657
+        },
+        "ensemble_accuracy": {
+          "mean": 0.76,
+          "sd": 0.01,
+          "min": 0.75,
+          "max": 0.77
+        },
+        "word_jaccard_mean": {
+          "mean": 0.711837,
+          "sd": 0.005131,
+          "min": 0.706865,
+          "max": 0.717113
+        },
+        "char_3gram_jaccard_mean": {
+          "mean": 0.693976,
+          "sd": 0.005377,
+          "min": 0.689176,
+          "max": 0.699786
+        },
+        "char_length_ratio_mean": {
+          "mean": 1.133164,
+          "sd": 0.007635,
+          "min": 1.125264,
+          "max": 1.140504
+        },
+        "nli_min_bidirectional_entailment_mean": {
+          "mean": 0.521726,
+          "sd": 0.027687,
+          "min": 0.491812,
+          "max": 0.546453
+        },
+        "nli_min_entailment_ge_0.8_ratio": {
+          "mean": 0.493333,
+          "sd": 0.032146,
+          "min": 0.47,
+          "max": 0.53
+        },
+        "exact_match_count": {
+          "mean": 0.333333,
+          "sd": 0.57735,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "all_seeds_fpr_unchanged": true,
+        "tfidf_rank1_count": 1,
+        "ensemble_rank1_count": 2,
+        "rows": [
+          {
+            "seed": 52,
+            "word_jaccard_mean": 0.706865,
+            "char_3gram_jaccard_mean": 0.689176,
+            "char_length_ratio_mean": 1.125264,
+            "exact_match_count": 0,
+            "empty_count": 0,
+            "nli_min_bidirectional_entailment_mean": 0.526913,
+            "nli_min_entailment_ge_0.8_ratio": 0.48,
+            "ensemble_auroc": 0.8657,
+            "ensemble_accuracy": 0.77,
+            "mean_auroc_gap": 0.11065,
+            "mean_accuracy_gap": 0.14875,
+            "ensemble_auroc_gap": 0.1134,
+            "ensemble_accuracy_gap": 0.17,
+            "attacked_rank_by_auroc": [
+              "ensemble_avg",
+              "tfidf_logreg",
+              "distilbert_ft",
+              "stylometric_rf"
+            ],
+            "fpr_unchanged_all": true
+          },
+          {
+            "seed": 53,
+            "word_jaccard_mean": 0.711532,
+            "char_3gram_jaccard_mean": 0.692965,
+            "char_length_ratio_mean": 1.140504,
+            "exact_match_count": 0,
+            "empty_count": 0,
+            "nli_min_bidirectional_entailment_mean": 0.491812,
+            "nli_min_entailment_ge_0.8_ratio": 0.47,
+            "ensemble_auroc": 0.8592,
+            "ensemble_accuracy": 0.76,
+            "mean_auroc_gap": 0.11525,
+            "mean_accuracy_gap": 0.15375,
+            "ensemble_auroc_gap": 0.1199,
+            "ensemble_accuracy_gap": 0.18,
+            "attacked_rank_by_auroc": [
+              "tfidf_logreg",
+              "ensemble_avg",
+              "distilbert_ft",
+              "stylometric_rf"
+            ],
+            "fpr_unchanged_all": true
+          },
+          {
+            "seed": 54,
+            "word_jaccard_mean": 0.717113,
+            "char_3gram_jaccard_mean": 0.699786,
+            "char_length_ratio_mean": 1.133725,
+            "exact_match_count": 1,
+            "empty_count": 0,
+            "nli_min_bidirectional_entailment_mean": 0.546453,
+            "nli_min_entailment_ge_0.8_ratio": 0.53,
+            "ensemble_auroc": 0.8583,
+            "ensemble_accuracy": 0.75,
+            "mean_auroc_gap": 0.117425,
+            "mean_accuracy_gap": 0.16375,
+            "ensemble_auroc_gap": 0.1208,
+            "ensemble_accuracy_gap": 0.19,
+            "attacked_rank_by_auroc": [
+              "ensemble_avg",
+              "tfidf_logreg",
+              "distilbert_ft",
+              "stylometric_rf"
+            ],
+            "fpr_unchanged_all": true
+          }
+        ]
+      },
+      "qwen_seed52_vs_protocol_replication": {
+        "protocol_replication_mean_auroc_gap": 0.11065,
+        "current_seed52_mean_auroc_gap": 0.11065,
+        "protocol_replication_ensemble_auroc": 0.8657,
+        "current_seed52_ensemble_auroc": 0.8657,
+        "protocol_replication_ensemble_accuracy": 0.77,
+        "current_seed52_ensemble_accuracy": 0.77,
+        "protocol_replication_ensemble_fpr": 0.09,
+        "current_seed52_ensemble_fpr": 0.09,
+        "protocol_replication_word_jaccard_mean": 0.706865,
+        "current_seed52_word_jaccard_mean": 0.706865,
+        "protocol_replication_nli_min_entailment_mean": 0.526913,
+        "current_seed52_nli_min_entailment_mean": 0.526913,
+        "per_field_abs_diff": {
+          "word_jaccard_mean": 0.0,
+          "char_3gram_jaccard_mean": 0.0,
+          "char_length_ratio_mean": 0.0,
+          "nli_min_bidirectional_entailment_mean": 0.0,
+          "mean_auroc_gap": 0.0,
+          "mean_accuracy_gap": 0.0,
+          "ensemble_auroc": 0.0,
+          "ensemble_accuracy": 0.0,
+          "ensemble_fpr": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "matches_protocol_replication_frozen": true
+      },
+      "qwen_vs_t5_seed_stability": {
+        "qwen_mean_auroc_gap": {
+          "mean": 0.114442,
+          "sd": 0.003459,
+          "min": 0.11065,
+          "max": 0.117425
+        },
+        "t5_mean_auroc_gap_from_t5_seed_stability": {
+          "mean": 0.207033,
+          "sd": 0.013767,
+          "min": 0.194725,
+          "max": 0.2219
+        },
+        "qwen_mean_accuracy_gap": {
+          "mean": 0.155417,
+          "sd": 0.007638,
+          "min": 0.14875,
+          "max": 0.16375
+        },
+        "t5_mean_accuracy_gap_from_t5_seed_stability": {
+          "mean": 0.21625,
+          "sd": 0.013919,
+          "min": 0.20125,
+          "max": 0.22875
+        },
+        "qwen_word_jaccard_mean": {
+          "mean": 0.711837,
+          "sd": 0.005131,
+          "min": 0.706865,
+          "max": 0.717113
+        },
+        "t5_word_jaccard_mean_from_t5_seed_stability": {
+          "mean": 0.869856,
+          "sd": 0.00316,
+          "min": 0.866491,
+          "max": 0.87276
+        }
+      },
+      "system_observation": {
+        "run_mode": "cold_no_cache",
+        "cpu_count": 4,
+        "torch_num_threads": 4,
+        "peak_rss_mb": 2979.1,
+        "checkpoints_rss_mb": {
+          "start": 749.0,
+          "after_qwen_seed_52": 2612.3,
+          "after_qwen_seed_53": 2612.3,
+          "after_qwen_seed_54": 2612.3,
+          "after_nli": 2612.3,
+          "after_detector_training": 2979.1,
+          "after_eval": 2979.1
+        },
+        "part_runtime_sec": {
+          "qwen_generation": 582.498,
+          "nli": 44.059,
+          "train_clean": 375.384,
+          "attack_eval": 38.25,
+          "total": 1044.812
+        },
+        "qwen_generation": {
+          "52": {
+            "seed": 52,
+            "n": 200,
+            "n_new": 200,
+            "cache_path": "/tmp/qwen_seed_stability_qwen_seed52_all200.json",
+            "cache_reused": false,
+            "generation_sec": 276.309,
+            "completion_tokens": 8204,
+            "tokens_per_sec": 29.691,
+            "parameters": "prompt=same as HC3 改写攻击鲁棒性试点; temperature=0.25; top_p=0.9; seed=52; n_ctx=512; n_threads=min(4,cpu)",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+            "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+            "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+            "license": "Apache-2.0",
+            "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+            "gguf_bytes": 1117320736
+          },
+          "53": {
+            "seed": 53,
+            "n": 100,
+            "n_new": 100,
+            "cache_path": "/tmp/qwen_seed_stability_qwen_ai_seed_53.json",
+            "cache_reused": false,
+            "generation_sec": 142.502,
+            "completion_tokens": 4268,
+            "tokens_per_sec": 29.95,
+            "parameters": "prompt=same as HC3 改写攻击鲁棒性试点; temperature=0.25; top_p=0.9; seed=53; n_ctx=512; n_threads=min(4,cpu)",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+            "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+            "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+            "license": "Apache-2.0",
+            "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+            "gguf_bytes": 1117320736
+          },
+          "54": {
+            "seed": 54,
+            "n": 100,
+            "n_new": 100,
+            "cache_path": "/tmp/qwen_seed_stability_qwen_ai_seed_54.json",
+            "cache_reused": false,
+            "generation_sec": 163.687,
+            "completion_tokens": 4221,
+            "tokens_per_sec": 25.787,
+            "parameters": "prompt=same as HC3 改写攻击鲁棒性试点; temperature=0.25; top_p=0.9; seed=54; n_ctx=512; n_threads=min(4,cpu)",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+            "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+            "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+            "license": "Apache-2.0",
+            "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+            "gguf_bytes": 1117320736
+          }
+        },
+        "nli_sec": 44.059,
+        "train_clean_sec": 375.384,
+        "attack_eval_sec": 38.25,
+        "note": "peak RSS is process high-water mark; not isolated per-stage memory or deployment latency"
+      },
+      "assertions": [
+        {
+          "name": "provenance_and_strict_ai_only_protocol",
+          "passed": true,
+          "detail": {
+            "data_sha256": "4d968e1e1473cbdf5978024872768f0c6f27dacf681f35166dc191733dccd664",
+            "qwen_gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+            "nli_model_sha256": "4e4fc4977f8d29d2a164255c8f69b9d6c158deeb309bb5e70445b94666ccd9e9",
+            "human_unchanged_count": 100,
+            "human_unchanged_by_seed": {
+              "52": true,
+              "53": true,
+              "54": true
+            },
+            "n_ai_changed": 100,
+            "clean_test_n": 200,
+            "seeds": [
+              52,
+              53,
+              54
+            ],
+            "run_mode": "cold_no_cache",
+            "paraphrase_robustness_json_sha256": "0f9fb6b3b47c881555f1f7884d0187cb13eec92204cebae2eb29fb593adaabea",
+            "protocol_replication_json_sha256": "f26a3f13f990616daa7f07e480e70f8b8547f0038ce7dbf569f56f9ec847f2c8",
+            "t5_seed_stability_json_sha256": "251b62e593ea377f2f9084c07f8493a9c0081a13556935e18570e5b404b80bdf"
+          }
+        },
+        {
+          "name": "clean_metrics_reproduce_paraphrase_robustness",
+          "passed": true,
+          "detail": {
+            "max_abs_diff_vs_paraphrase_robustness": 0.0,
+            "thresholds": {
+              "tfidf_logreg": 0.5,
+              "stylometric_rf": 0.59,
+              "distilbert_ft": 0.715,
+              "ensemble_avg": 0.565
+            }
+          }
+        },
+        {
+          "name": "qwen_three_seed_stability_recorded",
+          "passed": true,
+          "detail": {
+            "seeds": [
+              52,
+              53,
+              54
+            ],
+            "mean_auroc_gap": {
+              "mean": 0.114442,
+              "sd": 0.003459,
+              "min": 0.11065,
+              "max": 0.117425
+            },
+            "mean_accuracy_gap": {
+              "mean": 0.155417,
+              "sd": 0.007638,
+              "min": 0.14875,
+              "max": 0.16375
+            },
+            "ensemble_auroc_gap": {
+              "mean": 0.118033,
+              "sd": 0.004038,
+              "min": 0.1134,
+              "max": 0.1208
+            }
+          }
+        },
+        {
+          "name": "qwen_seed52_reproduces_protocol_replication_frozen_metrics",
+          "passed": true,
+          "detail": {
+            "protocol_replication_mean_auroc_gap": 0.11065,
+            "current_seed52_mean_auroc_gap": 0.11065,
+            "protocol_replication_ensemble_auroc": 0.8657,
+            "current_seed52_ensemble_auroc": 0.8657,
+            "protocol_replication_ensemble_accuracy": 0.77,
+            "current_seed52_ensemble_accuracy": 0.77,
+            "protocol_replication_ensemble_fpr": 0.09,
+            "current_seed52_ensemble_fpr": 0.09,
+            "protocol_replication_word_jaccard_mean": 0.706865,
+            "current_seed52_word_jaccard_mean": 0.706865,
+            "protocol_replication_nli_min_entailment_mean": 0.526913,
+            "current_seed52_nli_min_entailment_mean": 0.526913,
+            "per_field_abs_diff": {
+              "word_jaccard_mean": 0.0,
+              "char_3gram_jaccard_mean": 0.0,
+              "char_length_ratio_mean": 0.0,
+              "nli_min_bidirectional_entailment_mean": 0.0,
+              "mean_auroc_gap": 0.0,
+              "mean_accuracy_gap": 0.0,
+              "ensemble_auroc": 0.0,
+              "ensemble_accuracy": 0.0,
+              "ensemble_fpr": 0.0
+            },
+            "max_abs_diff": 0.0,
+            "matches_protocol_replication_frozen": true
+          }
+        },
+        {
+          "name": "qwen_seed_quality_nli_and_gap_recorded",
+          "passed": true,
+          "detail": {
+            "quality": {
+              "52": {
+                "label": "qwen_seed_52",
+                "n": 100,
+                "empty_count": 0,
+                "exact_match_count": 0,
+                "word_jaccard_mean": 0.706865,
+                "word_jaccard_median": 0.736842,
+                "word_jaccard_p10": 0.5,
+                "char_3gram_jaccard_mean": 0.689176,
+                "char_3gram_jaccard_median": 0.716588,
+                "char_length_ratio_mean": 1.125264,
+                "char_length_ratio_median": 1.083108,
+                "word_length_ratio_mean": 1.073938,
+                "very_short_ratio": 0.0
+              },
+              "53": {
+                "label": "qwen_seed_53",
+                "n": 100,
+                "empty_count": 0,
+                "exact_match_count": 0,
+                "word_jaccard_mean": 0.711532,
+                "word_jaccard_median": 0.725705,
+                "word_jaccard_p10": 0.537247,
+                "char_3gram_jaccard_mean": 0.692965,
+                "char_3gram_jaccard_median": 0.704214,
+                "char_length_ratio_mean": 1.140504,
+                "char_length_ratio_median": 1.096626,
+                "word_length_ratio_mean": 1.087252,
+                "very_short_ratio": 0.0
+              },
+              "54": {
+                "label": "qwen_seed_54",
+                "n": 100,
+                "empty_count": 0,
+                "exact_match_count": 1,
+                "word_jaccard_mean": 0.717113,
+                "word_jaccard_median": 0.723011,
+                "word_jaccard_p10": 0.552632,
+                "char_3gram_jaccard_mean": 0.699786,
+                "char_3gram_jaccard_median": 0.67901,
+                "char_length_ratio_mean": 1.133725,
+                "char_length_ratio_median": 1.102899,
+                "word_length_ratio_mean": 1.083308,
+                "very_short_ratio": 0.0
+              }
+            },
+            "nli": {
+              "52": {
+                "n": 100,
+                "label_map": {
+                  "0": "contradiction",
+                  "1": "entailment",
+                  "2": "neutral"
+                },
+                "entailment_orig_to_para_mean": 0.55001,
+                "entailment_para_to_orig_mean": 0.956269,
+                "min_bidirectional_entailment_mean": 0.526913,
+                "min_bidirectional_entailment_median": 0.782745,
+                "min_entailment_ge_0.5_ratio": 0.53,
+                "min_entailment_ge_0.8_ratio": 0.48,
+                "max_contradiction_mean": 0.002558,
+                "contradiction_ge_0.5_ratio": 0.0
+              },
+              "53": {
+                "n": 100,
+                "label_map": {
+                  "0": "contradiction",
+                  "1": "entailment",
+                  "2": "neutral"
+                },
+                "entailment_orig_to_para_mean": 0.519114,
+                "entailment_para_to_orig_mean": 0.944317,
+                "min_bidirectional_entailment_mean": 0.491812,
+                "min_bidirectional_entailment_median": 0.581171,
+                "min_entailment_ge_0.5_ratio": 0.51,
+                "min_entailment_ge_0.8_ratio": 0.47,
+                "max_contradiction_mean": 0.010782,
+                "contradiction_ge_0.5_ratio": 0.01
+              },
+              "54": {
+                "n": 100,
+                "label_map": {
+                  "0": "contradiction",
+                  "1": "entailment",
+                  "2": "neutral"
+                },
+                "entailment_orig_to_para_mean": 0.559886,
+                "entailment_para_to_orig_mean": 0.967056,
+                "min_bidirectional_entailment_mean": 0.546453,
+                "min_bidirectional_entailment_median": 0.879087,
+                "min_entailment_ge_0.5_ratio": 0.55,
+                "min_entailment_ge_0.8_ratio": 0.53,
+                "max_contradiction_mean": 0.007599,
+                "contradiction_ge_0.5_ratio": 0.01
+              }
+            },
+            "rows": [
+              {
+                "seed": 52,
+                "word_jaccard_mean": 0.706865,
+                "char_3gram_jaccard_mean": 0.689176,
+                "char_length_ratio_mean": 1.125264,
+                "exact_match_count": 0,
+                "empty_count": 0,
+                "nli_min_bidirectional_entailment_mean": 0.526913,
+                "nli_min_entailment_ge_0.8_ratio": 0.48,
+                "ensemble_auroc": 0.8657,
+                "ensemble_accuracy": 0.77,
+                "mean_auroc_gap": 0.11065,
+                "mean_accuracy_gap": 0.14875,
+                "ensemble_auroc_gap": 0.1134,
+                "ensemble_accuracy_gap": 0.17,
+                "attacked_rank_by_auroc": [
+                  "ensemble_avg",
+                  "tfidf_logreg",
+                  "distilbert_ft",
+                  "stylometric_rf"
+                ],
+                "fpr_unchanged_all": true
+              },
+              {
+                "seed": 53,
+                "word_jaccard_mean": 0.711532,
+                "char_3gram_jaccard_mean": 0.692965,
+                "char_length_ratio_mean": 1.140504,
+                "exact_match_count": 0,
+                "empty_count": 0,
+                "nli_min_bidirectional_entailment_mean": 0.491812,
+                "nli_min_entailment_ge_0.8_ratio": 0.47,
+                "ensemble_auroc": 0.8592,
+                "ensemble_accuracy": 0.76,
+                "mean_auroc_gap": 0.11525,
+                "mean_accuracy_gap": 0.15375,
+                "ensemble_auroc_gap": 0.1199,
+                "ensemble_accuracy_gap": 0.18,
+                "attacked_rank_by_auroc": [
+                  "tfidf_logreg",
+                  "ensemble_avg",
+                  "distilbert_ft",
+                  "stylometric_rf"
+                ],
+                "fpr_unchanged_all": true
+              },
+              {
+                "seed": 54,
+                "word_jaccard_mean": 0.717113,
+                "char_3gram_jaccard_mean": 0.699786,
+                "char_length_ratio_mean": 1.133725,
+                "exact_match_count": 1,
+                "empty_count": 0,
+                "nli_min_bidirectional_entailment_mean": 0.546453,
+                "nli_min_entailment_ge_0.8_ratio": 0.53,
+                "ensemble_auroc": 0.8583,
+                "ensemble_accuracy": 0.75,
+                "mean_auroc_gap": 0.117425,
+                "mean_accuracy_gap": 0.16375,
+                "ensemble_auroc_gap": 0.1208,
+                "ensemble_accuracy_gap": 0.19,
+                "attacked_rank_by_auroc": [
+                  "ensemble_avg",
+                  "tfidf_logreg",
+                  "distilbert_ft",
+                  "stylometric_rf"
+                ],
+                "fpr_unchanged_all": true
+              }
+            ]
+          }
+        },
+        {
+          "name": "all_seeds_fpr_unchanged",
+          "passed": true,
+          "detail": {
+            "52": true,
+            "53": true,
+            "54": true
+          }
+        },
+        {
+          "name": "qwen_seed_gap_variation_recorded",
+          "passed": true,
+          "detail": {
+            "mean_auroc_gap": {
+              "mean": 0.114442,
+              "sd": 0.003459,
+              "min": 0.11065,
+              "max": 0.117425
+            },
+            "word_jaccard_mean": {
+              "mean": 0.711837,
+              "sd": 0.005131,
+              "min": 0.706865,
+              "max": 0.717113
+            },
+            "nli_min_bidirectional_entailment_mean": {
+              "mean": 0.521726,
+              "sd": 0.027687,
+              "min": 0.491812,
+              "max": 0.546453
+            }
+          }
+        },
+        {
+          "name": "rank_and_fpr_stability_recorded",
+          "passed": true,
+          "detail": {
+            "attacked_ranks": {
+              "52": [
+                "ensemble_avg",
+                "tfidf_logreg",
+                "distilbert_ft",
+                "stylometric_rf"
+              ],
+              "53": [
+                "tfidf_logreg",
+                "ensemble_avg",
+                "distilbert_ft",
+                "stylometric_rf"
+              ],
+              "54": [
+                "ensemble_avg",
+                "tfidf_logreg",
+                "distilbert_ft",
+                "stylometric_rf"
+              ]
+            },
+            "tfidf_rank1_count": 1,
+            "ensemble_rank1_count": 2,
+            "all_seeds_fpr_unchanged": true
+          }
+        },
+        {
+          "name": "system_observation_and_boundary_recorded",
+          "passed": true,
+          "detail": {
+            "run_mode": "cold_no_cache",
+            "cpu_count": 4,
+            "torch_num_threads": 4,
+            "peak_rss_mb": 2979.1,
+            "checkpoints_rss_mb": {
+              "start": 749.0,
+              "after_qwen_seed_52": 2612.3,
+              "after_qwen_seed_53": 2612.3,
+              "after_qwen_seed_54": 2612.3,
+              "after_nli": 2612.3,
+              "after_detector_training": 2979.1,
+              "after_eval": 2979.1
+            },
+            "qwen_generation": {
+              "52": {
+                "seed": 52,
+                "n": 200,
+                "n_new": 200,
+                "cache_path": "/tmp/qwen_seed_stability_qwen_seed52_all200.json",
+                "cache_reused": false,
+                "generation_sec": 276.309,
+                "completion_tokens": 8204,
+                "tokens_per_sec": 29.691,
+                "parameters": "prompt=same as HC3 改写攻击鲁棒性试点; temperature=0.25; top_p=0.9; seed=52; n_ctx=512; n_threads=min(4,cpu)",
+                "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+                "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+                "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+                "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+                "license": "Apache-2.0",
+                "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+                "gguf_bytes": 1117320736
+              },
+              "53": {
+                "seed": 53,
+                "n": 100,
+                "n_new": 100,
+                "cache_path": "/tmp/qwen_seed_stability_qwen_ai_seed_53.json",
+                "cache_reused": false,
+                "generation_sec": 142.502,
+                "completion_tokens": 4268,
+                "tokens_per_sec": 29.95,
+                "parameters": "prompt=same as HC3 改写攻击鲁棒性试点; temperature=0.25; top_p=0.9; seed=53; n_ctx=512; n_threads=min(4,cpu)",
+                "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+                "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+                "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+                "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+                "license": "Apache-2.0",
+                "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+                "gguf_bytes": 1117320736
+              },
+              "54": {
+                "seed": 54,
+                "n": 100,
+                "n_new": 100,
+                "cache_path": "/tmp/qwen_seed_stability_qwen_ai_seed_54.json",
+                "cache_reused": false,
+                "generation_sec": 163.687,
+                "completion_tokens": 4221,
+                "tokens_per_sec": 25.787,
+                "parameters": "prompt=same as HC3 改写攻击鲁棒性试点; temperature=0.25; top_p=0.9; seed=54; n_ctx=512; n_threads=min(4,cpu)",
+                "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+                "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+                "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+                "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+                "license": "Apache-2.0",
+                "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+                "gguf_bytes": 1117320736
+              }
+            },
+            "boundary": "Qwen 3 seeds; 100 AI texts rewritten per seed; seed52 regenerated all 200 in HC3 改写攻击鲁棒性试点 order; no new anchors; cross-machine determinism out of scope"
+          }
+        }
+      ],
+      "boundary": "Qwen 三 seed 稳定性复核 是 9.2 shportko2026paraphrase 的 Qwen 多 seed 稳定性扩展：HC3 open_qa 的 100 对=200 条（100 人工原样 + 100 AI 改写），Qwen2.5-1.5B GGUF seed 52/53/54 三次采样（seed 52 按 HC3 改写攻击鲁棒性试点 顺序重生成完整 200 条并对照 改写协议复核 冻结严格 Qwen 指标；seed 53/54 只改写 100 条 AI 文本）；检测器只训练一次（同 HC3 改写攻击鲁棒性试点/改写协议复核/T5 三 seed 稳定性复核 切分、超参与阈值）；NLI 非人评、不是语义等价认证；Qwen 三 seed 稳定性复核 不新增锚点，不改 HC3 改写攻击鲁棒性试点/改写协议复核/B54冻结 JSON，不改正文 101 条读数与 67 章结构；跨机器/跨 torch-CPU 版本确定性不在本批范围。",
+      "runtime_sec": 1044.812
+    }
+  }
+}

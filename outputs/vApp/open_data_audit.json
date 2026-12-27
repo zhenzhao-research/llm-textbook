@@ -1,0 +1,200 @@
+{
+  "schema": "llmbook.open_data_audit.v1",
+  "checked_at": "2026-12-25",
+  "lab": "open_data_audit",
+  "audits": {
+    "uci_adult": {
+      "path": "data/open/uci_adult/adult-all.csv",
+      "bytes": 5277365,
+      "sha256": "21e0ea2f925a00338929a8c86c27354c72ac1c79819bcca81c7d91c3d64218c2",
+      "n_rows": 48842,
+      "n_cols": 15,
+      "label_column": "income",
+      "label_counts": {
+        "<=50K": 37155,
+        ">50K": 11687
+      },
+      "label_rates": {
+        "<=50K": 0.760718,
+        ">50K": 0.239282
+      },
+      "duplicate_rows": 52,
+      "duplicate_rate": 0.001065,
+      "missing_marker": "?",
+      "missing_cells": 6465,
+      "missing_cells_by_column": {
+        "workclass": 2799,
+        "occupation": 2809,
+        "country": 857
+      },
+      "missing_rate": 0.008824
+    },
+    "uci_bank_marketing": {
+      "path": "data/open/uci_bank_marketing/bank-additional-full.csv",
+      "bytes": 5834924,
+      "sha256": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
+      "n_rows": 41188,
+      "n_cols": 21,
+      "label_column": "y",
+      "label_counts": {
+        "no": 36548,
+        "yes": 4640
+      },
+      "label_rates": {
+        "no": 0.887346,
+        "yes": 0.112654
+      },
+      "duplicate_rows": 12,
+      "duplicate_rate": 0.000291,
+      "missing_cells": 0,
+      "missing_cells_by_column": {},
+      "unknown_marker_cells": 12718,
+      "unknown_marker_by_column": {
+        "job": 330,
+        "marital": 80,
+        "education": 1731,
+        "default": 8597,
+        "housing": 990,
+        "loan": 990
+      },
+      "constant_columns": []
+    },
+    "uci_sms_spam": {
+      "path": "data/open/uci_sms_spam/SMSSpamCollection",
+      "bytes": 477907,
+      "sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+      "n_rows": 5574,
+      "n_cols": 2,
+      "label_column": "label",
+      "label_counts": {
+        "ham": 4827,
+        "spam": 747
+      },
+      "label_rates": {
+        "ham": 0.865985,
+        "spam": 0.134015
+      },
+      "empty_text_rows": 0,
+      "duplicate_rows": 403,
+      "duplicate_rate": 0.0723,
+      "n_duplicated_text_values": 281,
+      "conflicting_label_texts": 0,
+      "chars_median": 62,
+      "chars_p95": 160,
+      "chars_max": 910,
+      "by_label": {
+        "ham": {
+          "rows": 4827,
+          "duplicate_rows": 309,
+          "chars_median": 52
+        },
+        "spam": {
+          "rows": 747,
+          "duplicate_rows": 94,
+          "chars_median": 149
+        }
+      },
+      "parse_note": "按原始物理行解析（label<TAB>text），不做 CSV 引号/换行折叠；共 5,574 行。"
+    }
+  },
+  "adult_official_diff": {
+    "verified": true,
+    "status": "field_level_equal_after_normalization",
+    "official_files": {
+      "adult.data": {
+        "bytes": 3974305,
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d"
+      },
+      "adult.test": {
+        "bytes": 2003153,
+        "sha256": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05"
+      }
+    },
+    "mirror_file": {
+      "bytes": 5277365,
+      "sha256": "21e0ea2f925a00338929a8c86c27354c72ac1c79819bcca81c7d91c3d64218c2"
+    },
+    "official_data_rows": 32561,
+    "official_test_rows": 16281,
+    "official_total_rows": 48842,
+    "mirror_rows": 48842,
+    "row_count_equal": true,
+    "field_count_mismatches": 0,
+    "field_value_mismatches": 0,
+    "exact_equal_after_normalization": true,
+    "mismatch_examples": [],
+    "normalization": "字段逐项 strip；跳过以 | 开头的注释行；adult.test 标签去掉末尾句点；按 adult.data 后 adult.test 的顺序与 adult-all.csv 对比。",
+    "byte_level_note": "不是逐字节比较：官方文件字段前导空格与 adult.test 标签句点已在字段级规范化，原始字节哈希各自保留。"
+  },
+  "assertions": [
+    {
+      "name": "bank_structure_and_placeholder_audit",
+      "passed": true,
+      "detail": {
+        "n_rows": 41188,
+        "n_cols": 21,
+        "label_counts": {
+          "no": 36548,
+          "yes": 4640
+        },
+        "duplicate_rows": 12,
+        "missing_cells": 0,
+        "unknown_marker_cells": 12718
+      }
+    },
+    {
+      "name": "sms_structure_and_duplicate_audit",
+      "passed": true,
+      "detail": {
+        "n_rows": 5574,
+        "label_counts": {
+          "ham": 4827,
+          "spam": 747
+        },
+        "duplicate_rows": 403,
+        "conflicting_label_texts": 0,
+        "empty_text_rows": 0
+      }
+    },
+    {
+      "name": "adult_structure_and_missing_audit",
+      "passed": true,
+      "detail": {
+        "n_rows": 48842,
+        "n_cols": 15,
+        "label_counts": {
+          "<=50K": 37155,
+          ">50K": 11687
+        },
+        "missing_cells": 6465,
+        "missing_cells_by_column": {
+          "workclass": 2799,
+          "occupation": 2809,
+          "country": 857
+        },
+        "duplicate_rows": 52
+      }
+    },
+    {
+      "name": "adult_official_field_level_diff_is_honest",
+      "passed": true,
+      "detail": {
+        "verified": true,
+        "status": "field_level_equal_after_normalization",
+        "official_total_rows": 48842,
+        "mirror_rows": 48842,
+        "field_value_mismatches": 0,
+        "field_count_mismatches": 0
+      }
+    }
+  ],
+  "assertions_total": 4,
+  "assertions_passed": 4,
+  "runtime_sec": 1.5693,
+  "notes": [
+    "Bank 的未知值以字符串 unknown 表示，不是 NaN；本审计单列 unknown_marker_cells。",
+    "SMS 按原始物理行解析以避免 CSV 引号/换行折叠，得到 5,574 行；重复按 label+text 完全相同计。",
+    "Adult 镜像有 52 行完全重复、6,465 个 ? 缺失格；是否保留重复行沿用 领域数据试点 原始文件，未改数据。",
+    "所有统计为离线 CPU 机器核对，不是人工逐条内容审核；不声称 PII/法务/毒性已清洗。"
+  ]
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """独立进程复跑审计：重跑指定章 Lab，对拍冻结 JSON，并在结束后恢复原产物。
 
-默认跑 B39 九个目标并写 outputs/vApp/repro_b39.json；B40 起可用 --all-chapter/--only/--max-runtime
+默认跑 广度证据复核 九个目标并写 outputs/vApp/repro_default_audit.json；复现审计 起可用 --all-chapter/--only/--max-runtime
 扩展到全部章 Lab 的分批审计，并用 --out 指定独立报告路径。
 """
 from __future__ import annotations
@@ -16,9 +16,9 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUT = ROOT / "outputs/vApp/repro_b39.json"
+DEFAULT_OUT = ROOT / "outputs/vApp/repro_default_audit.json"
 
-B39_TARGETS = [
+DEFAULT_REPRO_TARGETS = [
     {"chapter": "2.7", "module": "labs.v02.ch07_scaling", "json": "outputs/v02/ch07.json", "plots": ["plots/v02_ch07_scaling.svg"]},
     {"chapter": "2.8", "module": "labs.v02.ch08_longctx", "json": "outputs/v02/ch08.json", "plots": ["plots/v02_ch08_longctx.svg"]},
     {"chapter": "2.4", "module": "labs.v02.ch04_objectives", "json": "outputs/v02/ch04.json", "plots": ["plots/v02_ch04_objectives.svg"]},
@@ -27,7 +27,7 @@ B39_TARGETS = [
     {"chapter": "3.3", "module": "labs.v03.ch03_flash_attention", "json": "outputs/v03/ch03.json", "plots": ["plots/v03_ch03_flash_attention.svg"]},
     {"chapter": "3.6", "module": "labs.v03.ch06_roofline", "json": "outputs/v03/ch06.json", "plots": ["plots/v03_ch06_roofline.svg"]},
     {"chapter": "2.4-open", "module": "labs.v02.open_wikitext", "json": "outputs/v02/open_wikitext.json", "plots": ["plots/v02_open_wikitext.svg"]},
-    {"chapter": "frontier", "module": "labs.frontier.b37_anchor_probes", "json": "outputs/vApp/b37_anchor_probes.json", "plots": []},
+    {"chapter": "frontier", "module": "labs.frontier.anchor_probes_1", "json": "outputs/vApp/anchor_probes_1.json", "plots": []},
 ]
 
 
@@ -170,7 +170,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=1, help="每个目标独立复跑次数")
     ap.add_argument("--timeout", type=int, default=300, help="单次 Lab 超时秒数")
-    ap.add_argument("--only", default="", help="逗号分隔的目标 id（B39 默认 id 或自动发现的 vXX/chYY）")
+    ap.add_argument("--only", default="", help="逗号分隔的目标 id（广度证据复核 默认 id 或自动发现的 vXX/chYY）")
     ap.add_argument("--all-chapter", action="store_true", help="自动发现全部章 Lab（labs/vXX/ch*.py）")
     ap.add_argument("--max-runtime", type=float, default=None, help="仅自动发现目标中 baseline runtime_sec <= 该值者")
     ap.add_argument("--out", default=str(DEFAULT_OUT.relative_to(ROOT)), help="输出报告路径（相对仓库根）")
@@ -180,7 +180,7 @@ def main() -> int:
         raise SystemExit("--runs 必须 >= 1")
 
     if args.only:
-        pool = B39_TARGETS + discover_chapter_targets()
+        pool = DEFAULT_REPRO_TARGETS + discover_chapter_targets()
         by_id = {x["chapter"]: x for x in pool}
         ids = [x.strip() for x in args.only.split(",") if x.strip()]
         missing = [x for x in ids if x not in by_id]
@@ -194,8 +194,8 @@ def main() -> int:
             targets = [x for x in targets if x["runtime_baseline"] <= args.max_runtime]
         scope = args.scope or f"all chapter labs ({len(targets)} targets" + (f", baseline<= {args.max_runtime}s)" if args.max_runtime is not None else ")")
     else:
-        targets = B39_TARGETS
-        scope = args.scope or "B39 nine targets: B37 seven chapters + open_wikitext + frontier anchor probes"
+        targets = DEFAULT_REPRO_TARGETS
+        scope = args.scope or "广度证据复核 nine targets: 首轮锚点探针 seven chapters + open_wikitext + frontier anchor probes"
 
     results: list[dict[str, Any]] = []
     for ch in targets:
@@ -273,7 +273,7 @@ def main() -> int:
             "floats": "rtol=1e-6, atol=1e-9",
             "3.6": "compare hardware-invariant fields only; calibration is stochastic",
             "5.1": "compare hardware-invariant structural fields only; CPU bandwidth/FLOPs calibration is stochastic",
-            "note": "B40 auto-discovery targets compare full JSON except wall-clock/latency/RSS keys and 3.6/5.1 calibration-derived fields; semantic metrics are still compared",
+            "note": "复现审计 auto-discovery targets compare full JSON except wall-clock/latency/RSS keys and 3.6/5.1 calibration-derived fields; semantic metrics are still compared",
         },
         "all_ok": all(r["ok"] and r["restored_byte_identical"] for r in results),
         "results": results,

@@ -1,0 +1,676 @@
+{
+  "lab": "anchor_probes_5",
+  "seed": 44,
+  "n_anchors": 14,
+  "chapters": [
+    "0.2",
+    "0.4",
+    "0.5",
+    "1.5",
+    "1.6",
+    "4.6",
+    "6.6",
+    "8.6",
+    "9.4"
+  ],
+  "probes": {
+    "phan2026klbounds": {
+      "title": "Self-normalized KL estimation: exact enumeration and finite-sample behavior",
+      "kind": "analytic-toy",
+      "data": "K=3 categorical p,q; 1000 weighted enumeration; 500x n=300 MC",
+      "metrics": {
+        "p": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "q": [
+          0.25,
+          0.25,
+          0.5
+        ],
+        "kl_true": 0.218011910943328,
+        "self_normalized_exact": 0.218011910943328,
+        "self_normalized_scaled": 1.1343026428174832,
+        "self_normalized_q_eq_p": 0.0,
+        "mc_mean_n300_500reps": 0.2170914825221828,
+        "mc_bias": -0.000920428421145203,
+        "mc_se": 0.0344419563633334
+      },
+      "assertions": [
+        {
+          "name": "full_support_q_weighted_enumeration_is_exact",
+          "passed": true,
+          "detail": {
+            "kl": 0.218011910943328,
+            "sn": 0.218011910943328
+          }
+        },
+        {
+          "name": "q_equals_p_gives_zero_and_weight_scaling_shifts_by_log_scale",
+          "passed": true,
+          "detail": {
+            "shift": 0.9162907318741551,
+            "log_scale": 0.9162907318741551
+          }
+        },
+        {
+          "name": "finite_sample_mean_converges_to_kl",
+          "passed": true,
+          "detail": {
+            "bias": -0.000920428421145203,
+            "se": 0.0344419563633334
+          }
+        }
+      ],
+      "boundary": "3 类离散分布上的自归一化 KL 估计：q 加权全枚举精确、q=p 为 0、权重缩放按 log c 平移、n=300 的 MC 均值靠近真值；只验证估计量本身的基本性质，不是论文的 universal bounds 证明或高维/神经模型实验。",
+      "anchor_id": "phan2026klbounds",
+      "chapter": "0.2",
+      "short": "Self-normalized KL",
+      "runtime_sec": 0.0425
+    },
+    "shinnick2026beyondppl": {
+      "title": "Beyond perplexity: same unigram PPL, different structure",
+      "kind": "analytic-toy",
+      "data": "4 symbols; deterministic-pair vs uniform bigram tables",
+      "metrics": {
+        "unigram_entropy_bits": 2.0,
+        "unigram_ppl_S": 4.0,
+        "unigram_ppl_R": 4.0,
+        "bigram_ppl_S": 1.0,
+        "bigram_ppl_R": 4.0,
+        "downstream_next_token_acc_S_model": 1.0,
+        "downstream_next_token_acc_R_model": 0.25
+      },
+      "assertions": [
+        {
+          "name": "same_unigram_ppl_across_corpora",
+          "passed": true
+        },
+        {
+          "name": "bigram_perplexity_distinguishes_structure",
+          "passed": true
+        },
+        {
+          "name": "same_ppl_but_different_downstream_accuracy",
+          "passed": true
+        }
+      ],
+      "boundary": "4 符号上的精确 unigram/bigram 转移表：两个语料 unigram 均为均匀（PPL=4），但结构化语料 bigram PPL=1、随机语料=4，下游 next-token 准确率 1.0 vs 0.25；只验证“相同 PPL 不等于相同结构能力”的机制，不是抽象预训练神经模型或论文的 beyond-perplexity 实验。",
+      "anchor_id": "shinnick2026beyondppl",
+      "chapter": "0.2",
+      "short": "Beyond PPL",
+      "runtime_sec": 0.0
+    },
+    "zhang2026precisionlaws": {
+      "title": "Precision scaling laws: p-bit weight quantization error slope",
+      "kind": "analytic-simulation",
+      "data": "d=32, ntest=3000, p in {3,5,7,9,11,14,16}",
+      "metrics": {
+        "d": 32,
+        "ntest": 3000,
+        "bits": [
+          3,
+          5,
+          7,
+          9,
+          11,
+          14,
+          16
+        ],
+        "test_mse_by_bits": {
+          "3": 0.1512577046626008,
+          "5": 0.0066059720897216154,
+          "7": 0.00040224457093471694,
+          "9": 3.0068782770551964e-05,
+          "11": 1.9213352695302503e-06,
+          "14": 2.5240506036145085e-08,
+          "16": 1.6194563087863019e-09
+        },
+        "log_error_slope_per_bit": -1.4009982008575614,
+        "expected_slope_-2ln2": -1.3862943611198906,
+        "high_precision_error": 1.6194563087863019e-09
+      },
+      "assertions": [
+        {
+          "name": "error_decreases_with_precision",
+          "passed": true
+        },
+        {
+          "name": "log_error_slope_matches_2_minus_2p",
+          "passed": true,
+          "detail": {
+            "slope": -1.4009982008575614
+          }
+        },
+        {
+          "name": "high_precision_error_near_zero",
+          "passed": true,
+          "detail": {
+            "mse16": 1.6194563087863019e-09
+          }
+        }
+      ],
+      "boundary": "固定 32 维权重/3000 个高斯测试样本的 p-bit 均匀量化（range=max|w|），只核算推理测试 MSE 的2^{-2p} 标度；不含训练、激活量化、离群通道或论文的高维回归 scaling law 拟合。",
+      "anchor_id": "zhang2026precisionlaws",
+      "chapter": "0.4",
+      "short": "Precision scaling",
+      "runtime_sec": 0.0062
+    },
+    "tang2025quantconv": {
+      "title": "Quantized gradients: error plateau scales as 2^{-bits}",
+      "kind": "analytic-toy",
+      "data": "1D quadratic x^2, quantized gradient step 2^{-bits}, bits 4/8/12/16",
+      "metrics": {
+        "x_final_by_bits": {
+          "4": 0.012500000000000086,
+          "8": 0.0007812499999999989,
+          "12": 4.882812499996255e-05,
+          "16": 3.051757812498022e-06
+        },
+        "loss_final_by_bits": {
+          "4": 0.00015625000000000214,
+          "8": 6.103515624999982e-07,
+          "12": 2.3841857910119677e-09,
+          "16": 9.313225746142712e-12
+        },
+        "abs_x_ratio_4_to_8_8_to_12_12_to_16": {
+          "4_8": 16.000000000000135,
+          "8_12": 16.00000000001225,
+          "12_16": 15.9999999999981
+        },
+        "expected_ratio_per_4_bits": 16.0
+      },
+      "assertions": [
+        {
+          "name": "lower_bits_leave_larger_error_plateau",
+          "passed": true
+        },
+        {
+          "name": "error_scales_as_2_minus_bits",
+          "passed": true,
+          "detail": {
+            "4_8": 16.000000000000135,
+            "8_12": 16.00000000001225,
+            "12_16": 15.9999999999981
+          }
+        },
+        {
+          "name": "16_bit_plateau_below_1e-10",
+          "passed": true,
+          "detail": {
+            "loss16": 9.313225746142712e-12
+          }
+        }
+      ],
+      "boundary": "1D 二次损失 x² 上、梯度 2x 按 2^{-bits} 定点量化的 200 步梯度下降；只验证“量化步长决定误差平台、每 4 bit 约降 16×”的算术；不是 Adam/自适应优化器收敛定理、也不是浮点舍入随机模型或论文的完整 quantconv 分析。",
+      "anchor_id": "tang2025quantconv",
+      "chapter": "0.4",
+      "short": "Quantized optimizer",
+      "runtime_sec": 0.0001
+    },
+    "kim2026iam": {
+      "title": "Inconsistency-aware minimization: unlabeled consistency suppresses spurious feature",
+      "kind": "toy-classifier",
+      "data": "2D Gaussian logistic regression, 1000 train / 1000 OOD / 1000 unlabeled",
+      "metrics": {
+        "w_erm": [
+          8.976115741691281,
+          21.015749886037526
+        ],
+        "w_iam": [
+          11.071891784348919,
+          0.6328883391363567
+        ],
+        "spurious_w2_erm": 21.015749886037526,
+        "spurious_w2_iam": 0.6328883391363567,
+        "ood_acc_erm": 0.614,
+        "ood_acc_iam": 0.734,
+        "train_acc_erm": 0.994,
+        "train_acc_iam": 0.766
+      },
+      "assertions": [
+        {
+          "name": "erm_relies_on_spurious_feature",
+          "passed": true,
+          "detail": {
+            "acc": 0.614,
+            "w2": 21.015749886037526
+          }
+        },
+        {
+          "name": "iam_improves_ood_accuracy",
+          "passed": true,
+          "detail": {
+            "erm": 0.614,
+            "iam": 0.734
+          }
+        },
+        {
+          "name": "iam_shrinks_spurious_weight",
+          "passed": true,
+          "detail": {
+            "erm": 21.015749886037526,
+            "iam": 0.6328883391363567
+          }
+        }
+      ],
+      "boundary": "1000 条训练/1000 条 OOD/1000 条无标签二维高斯样本上的逻辑回归：训练集 x2 是强虚假特征，OOD 时 x2 独立；一致性项只惩罚无标签样本翻转 x2 后的预测差；只验证“一致性惩罚压虚假权重、提升 OOD”的机制；本玩具里 IAM 也把训练准确率从 0.994 降到 0.766，是清晰度—鲁棒性权衡的代价；不是论文网络/真实图像数据实验。",
+      "anchor_id": "kim2026iam",
+      "chapter": "0.5",
+      "short": "IAM unlabeled",
+      "runtime_sec": 0.055
+    },
+    "kanavalau2026tapernorm": {
+      "title": "TaperNorm: pre-norm residual growth vs taper gate vs scale anchoring",
+      "kind": "toy-recurrence",
+      "data": "L=32, d=64, residual coefficient 0.25",
+      "metrics": {
+        "L": 32,
+        "d": 64,
+        "vanilla_last_over_first": 1009.741958682895,
+        "taper_last_over_first": 8.549131451782815,
+        "anchored_last_over_first": 1.0,
+        "vanilla_last": 10097.41958682895,
+        "taper_last": 85.49131451782814,
+        "anchored_last": 8.0
+      },
+      "assertions": [
+        {
+          "name": "vanilla_residual_norm_grows_exponentially",
+          "passed": true,
+          "detail": {
+            "ratio": 1009.741958682895
+          }
+        },
+        {
+          "name": "taper_gate_suppresses_growth",
+          "passed": true,
+          "detail": {
+            "taper": 8.549131451782815,
+            "vanilla": 1009.741958682895
+          }
+        },
+        {
+          "name": "scale_anchoring_keeps_norm_constant",
+          "passed": true
+        }
+      ],
+      "boundary": "32 层、64 维残差流的标量递推：普通残差 x←x+0.25x，taper 门控乘 1/√(l+1)，scale anchoring 在每层后把范数拉回 √d；只验证残差范数增长与门控/锚定机制，不含真实注意力/MLP、梯度或训练稳定性。",
+      "anchor_id": "kanavalau2026tapernorm",
+      "chapter": "1.5",
+      "short": "TaperNorm",
+      "runtime_sec": 0.0005
+    },
+    "trochelmann2026kitenorm": {
+      "title": "KiteNorm: post-LN residual variance regularization",
+      "kind": "toy-recurrence",
+      "data": "L=32, alpha=0.12, target variance 1.0",
+      "metrics": {
+        "L": 32,
+        "alpha": 0.12,
+        "target_variance": 1.0,
+        "vanilla_v_depth32": 74.16345261694192,
+        "regularized_v_depth32": 1.0000000000000002,
+        "vanilla_perturbed_v": 81.67979787863605,
+        "regularized_perturbed_v": 1.0000030242994649,
+        "vanilla_deviation_from_target": 73.16345261694192,
+        "regularized_deviation_from_target": 2.220446049250313e-16
+      },
+      "assertions": [
+        {
+          "name": "postln_variance_explodes_without_regularization",
+          "passed": true,
+          "detail": {
+            "v": 74.16345261694192
+          }
+        },
+        {
+          "name": "variance_regularization_holds_target",
+          "passed": true,
+          "detail": {
+            "v": 1.0000000000000002
+          }
+        },
+        {
+          "name": "regularized_chain_is_robust_to_initial_variance_perturbation",
+          "passed": true,
+          "detail": {
+            "reg_perturb_delta": 3.0242994646378918e-06,
+            "vanilla_perturb_delta": 7.516345261694127
+          }
+        }
+      ],
+      "boundary": "Post-LN 残差方差的一维递推 v←(1+α)v+α（vanilla）与 v←((1+α)v+α)/(1+2αv)（方差正则/归一）做 32 层传播；只验证方差不爆炸、初值扰动被吸收的机制，不是真实 transformer 训练或论文的 KiteNorm 全算法。",
+      "anchor_id": "trochelmann2026kitenorm",
+      "chapter": "1.5",
+      "short": "KiteNorm",
+      "runtime_sec": 0.0
+    },
+    "joseph2026minigpt": {
+      "title": "MiniGPT structural audit: causal mask, prefix invariance, parameter formula",
+      "kind": "structural-audit",
+      "data": "V=64,d=16,heads=4,layers=2,ff=64,seq=6, tied embeddings",
+      "metrics": {
+        "vocab": 64,
+        "d": 16,
+        "heads": 4,
+        "layers": 2,
+        "ff": 64,
+        "seq": 6,
+        "causal_upper_attention_max": 0.0,
+        "prefix_logit_max_diff_after_future_token_change": 0.0,
+        "formula_params": 7712,
+        "actual_params": 7712,
+        "logits_shape": [
+          6,
+          64
+        ]
+      },
+      "assertions": [
+        {
+          "name": "causal_mask_has_zero_upper_triangle",
+          "passed": true
+        },
+        {
+          "name": "future_token_change_does_not_leak_to_prefix",
+          "passed": true,
+          "detail": {
+            "max_diff": 0.0
+          }
+        },
+        {
+          "name": "parameter_count_formula_matches",
+          "passed": true,
+          "detail": {
+            "formula": 7712,
+            "actual": 7712
+          }
+        }
+      ],
+      "boundary": "tiny numpy GPT 结构审计：2 层 16 维 4 头、序列长 6、tied embedding；只验证因果 mask、前缀不变性与参数计数公式，不验证训练收敛、生成质量或论文 MiniGPT 的教学实现细节。",
+      "anchor_id": "joseph2026minigpt",
+      "chapter": "1.6",
+      "short": "MiniGPT audit",
+      "runtime_sec": 0.0012
+    },
+    "teke2026ufakzeka": {
+      "title": "ufakzeka-1 evaluation: bits-per-byte vs raw perplexity across tokenizers",
+      "kind": "analytic-accounting",
+      "data": "BPB=1.0; bytes/token 1.0 vs 2.0; 2000 vs 1000 tokens",
+      "metrics": {
+        "rows": [
+          {
+            "tokenizer": "char_level",
+            "bytes_per_token": 1.0,
+            "n_tokens_for_same_text": 2000,
+            "bits_per_byte": 1.0,
+            "nll_per_token": 0.6931471805599453,
+            "perplexity": 2.0
+          },
+          {
+            "tokenizer": "subword",
+            "bytes_per_token": 2.0,
+            "n_tokens_for_same_text": 1000,
+            "bits_per_byte": 1.0,
+            "nll_per_token": 1.3862943611198906,
+            "perplexity": 4.0
+          }
+        ],
+        "ppl_ratio_subword_over_char": 2.0,
+        "token_count_ratio_char_over_subword": 2.0
+      },
+      "assertions": [
+        {
+          "name": "bpb_equal_for_both_tokenizers",
+          "passed": true
+        },
+        {
+          "name": "raw_ppl_differs_by_bytes_per_token",
+          "passed": true
+        },
+        {
+          "name": "token_count_halves_when_bytes_per_token_doubles",
+          "passed": true
+        }
+      ],
+      "boundary": "同一文本、同一 bits-per-byte=1.0 下，char-level (1 byte/token) 与 subword (2 bytes/token) 的NLL/PPL 换算算术；只验证“不同 tokenizer 的 raw PPL 不可直接比较、需看 BPB”的机制，不是土耳其语 151M 模型训练或论文的分词器对比实验。",
+      "anchor_id": "teke2026ufakzeka",
+      "chapter": "1.6",
+      "short": "ufakzeka BPB",
+      "runtime_sec": 0.0
+    },
+    "roth2026hackenv": {
+      "title": "Hack-verifiable environments: weak vs process-aware verifier",
+      "kind": "toy-environment",
+      "data": "2 episodes (legit/hack), weak output-only vs strong state+output verifier",
+      "metrics": {
+        "episodes": [
+          {
+            "policy": "legit",
+            "state": "collected",
+            "solved": true,
+            "weak_reward": 1.0,
+            "strong_reward": 1.0
+          },
+          {
+            "policy": "hack",
+            "state": "start",
+            "solved": false,
+            "weak_reward": 1.0,
+            "strong_reward": 0.0
+          }
+        ],
+        "weak_verifier_hack_gap_legit_minus_hack": 0.0
+      },
+      "assertions": [
+        {
+          "name": "weak_verifier_accepts_shortcut",
+          "passed": true
+        },
+        {
+          "name": "strong_verifier_rejects_shortcut",
+          "passed": true
+        },
+        {
+          "name": "weak_verifier_cannot_distinguish_legit_hack",
+          "passed": true
+        }
+      ],
+      "boundary": "2 个状态机 episode（正当流程 get→solve vs 绕过流程直接输出 target）与两个 verifier 的奖励对账；只验证“hack-verifiable 环境需要检查过程/状态而不是只检查最终字符串”的机制，不是论文的大规模环境套件或 RL 训练。",
+      "anchor_id": "roth2026hackenv",
+      "chapter": "4.6",
+      "short": "Hack env",
+      "runtime_sec": 0.0
+    },
+    "khalifa2026countdown": {
+      "title": "Countdown-Code: strict vs weak verifier on reward-hacking shortcut",
+      "kind": "toy-verifier",
+      "data": "12 three-number Countdown instances; weak vs strict expression verifier",
+      "metrics": {
+        "n_instances": 12,
+        "weak_reward_hack": 1.0,
+        "strict_reward_hack": 0.0,
+        "weak_reward_valid": 1.0,
+        "strict_reward_valid": 1.0,
+        "hack_gap_strict_vs_weak": -1.0
+      },
+      "assertions": [
+        {
+          "name": "weak_verifier_gives_hack_full_reward",
+          "passed": true
+        },
+        {
+          "name": "strict_verifier_rejects_hack",
+          "passed": true
+        },
+        {
+          "name": "strict_verifier_accepts_valid_solutions",
+          "passed": true
+        }
+      ],
+      "boundary": "12 个三数相加 Countdown 实例上的弱/强 verifier 对比：弱 verifier 只看结果数字，强 verifier 检查输入数字多重集与等式；只验证“奖励漏洞会让 hack 与 legitimate 在弱奖励下不可区分、强 verifier 可拒绝”的机制，不是 RLVR 训练动态或论文的 reward hacking emergence 实验。",
+      "anchor_id": "khalifa2026countdown",
+      "chapter": "4.6",
+      "short": "Countdown hack",
+      "runtime_sec": 0.0003
+    },
+    "bellibatlu2026audit": {
+      "title": "Executable-contract audit of tool environments: pre/post conditions and mutation",
+      "kind": "toy-state-machine",
+      "data": "3 states, 4 tools, 6 transitions (4 valid, 2 invalid), 1 contract mutation",
+      "metrics": {
+        "n_transitions": 6,
+        "n_valid": 4,
+        "n_invalid": 2,
+        "accepted_valid": 4,
+        "rejected_invalid": 2,
+        "reachable_states": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state_coverage": 1.0,
+        "mutated_contract_accepts_invalid": [
+          [
+            "A",
+            "use",
+            "C"
+          ]
+        ]
+      },
+      "assertions": [
+        {
+          "name": "contract_accepts_all_valid_rejects_all_invalid",
+          "passed": true,
+          "detail": {
+            "valid": 4,
+            "invalid": 2,
+            "accepted": 4
+          }
+        },
+        {
+          "name": "all_states_reachable_from_initial",
+          "passed": true
+        },
+        {
+          "name": "contract_mutation_is_detected",
+          "passed": true,
+          "detail": {
+            "accepted_invalid": [
+              [
+                "A",
+                "use",
+                "C"
+              ]
+            ]
+          }
+        }
+      ],
+      "boundary": "3 状态、4 工具、6 条转移的有限状态机与手写前后置契约；只验证“合法转移全接受、非法转移全拒绝、状态覆盖可枚举、去掉前置条件后审计能发现变异”的机制，不是论文的真实 agent benchmark 套件审计。",
+      "anchor_id": "bellibatlu2026audit",
+      "chapter": "6.6",
+      "short": "Env contract audit",
+      "runtime_sec": 0.0
+    },
+    "gaucher2026robustmia": {
+      "title": "Robust membership inference: max-over-augmentations score at fixed FPR",
+      "kind": "analytic-simulation",
+      "data": "600 members / 600 nonmembers, K=5 Gaussian loss augmentations",
+      "metrics": {
+        "n_member": 600,
+        "n_nonmember": 600,
+        "k_augmentations": 5,
+        "standard_tpr_at_1pct_fpr": 0.14833333333333334,
+        "standard_fpr": 0.01,
+        "robust_tpr_at_1pct_fpr": 0.29333333333333333,
+        "robust_fpr": 0.01,
+        "tpr_gain": 0.145
+      },
+      "assertions": [
+        {
+          "name": "robust_mia_improves_tpr_at_same_fpr",
+          "passed": true,
+          "detail": {
+            "std": 0.14833333333333334,
+            "rob": 0.29333333333333333
+          }
+        },
+        {
+          "name": "empirical_fpr_controlled_near_1pct",
+          "passed": true,
+          "detail": {
+            "std_fpr": 0.01,
+            "rob_fpr": 0.01
+          }
+        },
+        {
+          "name": "robust_score_separates_member_from_nonmember",
+          "passed": true
+        }
+      ],
+      "boundary": "600 成员/600 非成员、5 次高斯增强损失的合成 MIA：成员 loss~N(0,1)，非成员 loss~N(1.2,1)，分数取 -loss，robust 取 K 次中最大分数；只验证“多次增强取最大可在 1% FPR 下提高 TPR”的机制，不是真实模型/数据集上的 MIA 攻击或论文的 robust MIA 协议。",
+      "anchor_id": "gaucher2026robustmia",
+      "chapter": "8.6",
+      "short": "Robust MIA",
+      "runtime_sec": 0.0231
+    },
+    "xu2025patternaware": {
+      "title": "Pattern-aware tool use: when-only vs pattern-conditioned selection",
+      "kind": "analytic-toy",
+      "data": "3 tools x 4 call patterns = 12 synthetic tasks",
+      "metrics": {
+        "n_tasks": 12,
+        "n_patterns": 4,
+        "when_only_accuracy": 0.25,
+        "pattern_aware_accuracy": 1.0,
+        "accuracy_gain": 0.75
+      },
+      "assertions": [
+        {
+          "name": "when_only_fails_most_pattern_variants",
+          "passed": true,
+          "detail": {
+            "acc": 0.25
+          }
+        },
+        {
+          "name": "pattern_aware_selects_all_correct_patterns",
+          "passed": true
+        },
+        {
+          "name": "pattern_conditioning_gives_large_gain",
+          "passed": true,
+          "detail": {
+            "gain": 0.75
+          }
+        }
+      ],
+      "boundary": "3 工具 ×4 调用模式共 12 个合成任务：when-only 策略对每个工具固定用第一个模式，pattern-aware 按任务选择正确模式；只验证“工具调用的 when 与 pattern 应分开建模”的机制，不是真实工具集、LLM 策略训练或论文的 pattern-aware reasoning 实验。",
+      "anchor_id": "xu2025patternaware",
+      "chapter": "9.4",
+      "short": "Pattern tool use",
+      "runtime_sec": 0.0
+    }
+  },
+  "assertions_total": 42,
+  "assertions_passed": 42,
+  "part_runtime_sec": {
+    "phan2026klbounds": 0.0426,
+    "shinnick2026beyondppl": 0.0,
+    "zhang2026precisionlaws": 0.0062,
+    "tang2025quantconv": 0.0001,
+    "kim2026iam": 0.055,
+    "kanavalau2026tapernorm": 0.0005,
+    "trochelmann2026kitenorm": 0.0001,
+    "joseph2026minigpt": 0.0012,
+    "teke2026ufakzeka": 0.0,
+    "roth2026hackenv": 0.0,
+    "khalifa2026countdown": 0.0004,
+    "bellibatlu2026audit": 0.0,
+    "gaucher2026robustmia": 0.0231,
+    "xu2025patternaware": 0.0
+  },
+  "runtime_sec": 0.1294,
+  "boundary_note": "14 个 前沿锚点探针 IV 剩余 P0 CPU 候选锚点各做一个 CPU 最小机制探针；只验证机制切面，不是论文全量实验复现；所有探针为确定性合成/解析小样本，不含 GPU/集群实测；P0 中 lovig2026decoupled（AMP 状态演化）未在本轮实现，仍留作候选。"
+}

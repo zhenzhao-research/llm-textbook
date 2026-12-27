@@ -1,0 +1,650 @@
+{
+  "lab": "paraphrase_robustness",
+  "seed": 52,
+  "n_anchors": 1,
+  "chapters": [
+    "9.2"
+  ],
+  "probes": {
+    "shportko2026paraphrase": {
+      "anchor_id": "shportko2026paraphrase",
+      "chapter": "9.2",
+      "short": "改写攻击下的 AI 文本检测鲁棒性（HC3 长度匹配 CPU 试点）",
+      "kind": "cpu_mechanism_probe",
+      "provenance": {
+        "data": {
+          "source": "Hello-SimpleAI/HC3 open_qa.jsonl",
+          "license": "CC BY-SA 4.0",
+          "path": "data/open/hc3/open_qa.jsonl",
+          "sha256": "4d968e1e1473cbdf5978024872768f0c6f27dacf681f35166dc191733dccd664",
+          "bytes": 2910828,
+          "n_questions": 1187,
+          "n_valid_pairs": 964,
+          "dropped_short_pairs": 223,
+          "matching": "per-question human answer vs first ChatGPT answer; both truncated to min(len_h, len_a, 240); keep if common length >= 100 chars",
+          "split": "question-level shuffle seed=52; first 764 pairs train, next 100 val, next 100 test; 2 texts per pair (human=0, ChatGPT=1)",
+          "split_pairs": {
+            "train": 764,
+            "val": 100,
+            "test": 100,
+            "unused": 0
+          },
+          "length_stats": {
+            "train": {
+              "mean_human_chars": 177.224,
+              "mean_ai_chars": 174.238,
+              "mean_abs_pair_len_diff": 4.085,
+              "max_abs_pair_len_diff": 24.0
+            },
+            "val": {
+              "mean_human_chars": 186.96,
+              "mean_ai_chars": 184.09,
+              "mean_abs_pair_len_diff": 4.09,
+              "max_abs_pair_len_diff": 22.0
+            },
+            "test": {
+              "mean_human_chars": 179.07,
+              "mean_ai_chars": 176.61,
+              "mean_abs_pair_len_diff": 3.54,
+              "max_abs_pair_len_diff": 26.0
+            }
+          },
+          "question_disjoint_splits": true,
+          "label_counts": {
+            "train": {
+              "human": 764,
+              "ai": 764
+            },
+            "val": {
+              "human": 100,
+              "ai": 100
+            },
+            "test": {
+              "human": 100,
+              "ai": 100
+            }
+          }
+        },
+        "paraphrase_model": {
+          "base_model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "base_model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "gguf_repo_id": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+          "gguf_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+          "license": "Apache-2.0",
+          "gguf_file": "~/models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "gguf_bytes": 1117320736,
+          "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+          "runtime": "llama.cpp CPU, Q4_K_M",
+          "prompt": "Rewrite the passage below in English with different wording and sentence structure while preserving all meaning. Keep roughly the same length and one paragraph; output only the rewritten passage, no list, no extra explanation.\n\nPassage: {text}\n\nRewrite:",
+          "temperature": 0.25,
+          "top_p": 0.9,
+          "seed": 52
+        },
+        "detectors": {
+          "tfidf_logreg": {
+            "train_sec": 0.693,
+            "feature_dim": 13000,
+            "alpha": 1.0,
+            "solver": "auto",
+            "threshold_val_tuned": 0.5
+          },
+          "stylometric_rf": {
+            "train_sec": 0.497,
+            "n_features": 16,
+            "n_estimators": 200,
+            "max_depth": 8,
+            "threshold_val_tuned": 0.59
+          },
+          "distilbert_ft": {
+            "train_sec": 241.962,
+            "model": "distilbert/distilbert-base-uncased",
+            "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+            "license": "Apache-2.0",
+            "n_params": 66955010,
+            "epochs": 2,
+            "batch_size": 16,
+            "lr": 2e-05,
+            "max_length": 128,
+            "epoch_losses": [
+              0.475786,
+              0.168872
+            ],
+            "threshold_val_tuned": 0.715
+          },
+          "ensemble_avg": {
+            "members": [
+              "tfidf_logreg",
+              "stylometric_rf",
+              "distilbert_ft"
+            ],
+            "threshold_val_tuned": 0.565
+          }
+        },
+        "seed": 52
+      },
+      "paraphrase_quality": {
+        "n": 200,
+        "empty_count": 0,
+        "exact_match_count": 0,
+        "word_jaccard_mean": 0.712194,
+        "word_jaccard_median": 0.723011,
+        "word_jaccard_p10": 0.5275,
+        "char_3gram_jaccard_mean": 0.677568,
+        "char_3gram_jaccard_median": 0.672137,
+        "char_length_ratio_mean": 1.068643,
+        "char_length_ratio_median": 1.038933,
+        "word_length_ratio_mean": 1.016471,
+        "very_short_ratio": 0.0,
+        "examples": [
+          {
+            "orig": "The standard gold bar held as gold reserves by central banks and traded among bullion dealers is the 400-troy-ounce (12.4 kg or 438.9 ounces) Good Delivery gold bar.The kilobar, which is to say 1000 grams in mass, is the bar that is more",
+            "paraphrase": "The standard gold bar held as gold reserves by central banks and traded among bullion dealers is the 400 troy ounce (12.4 kg or 438.9 ounces) Good Delivery gold bar. The kilobar, which is to say 1000 grams in mass, is the bar that is more commonly used."
+          },
+          {
+            "orig": "A gold bar typically weighs 400 troy ounces, which is equal to about 31.1 kilograms or 68.4 pounds. However, gold bars can also come in other sizes and weights, including 1 troy ounce, 10 troy ounces, and 1 kilogram. The weight of a gold",
+            "paraphrase": "A gold bar usually weighs 400 troy ounces, equivalent to approximately 31.1 kilograms or 68.4 pounds. Gold bars can also be of various sizes and weights, including 1 troy ounce, 10 troy ounces, and 1 kilogram. The weight of a gold bar is not fixed and can vary"
+          },
+          {
+            "orig": "The show is based on forensic anthropology and forensic archaeology , with each episode focusing on an FBI case file",
+            "paraphrase": "The show is grounded in forensic anthropology and forensic archaeology, with each episode focusing on an FBI case file."
+          },
+          {
+            "orig": "It is not clear what you are referring to when you say \"bones.\" Could you provide more context or clarify your question?",
+            "paraphrase": "The term \"bones\" is not clearly defined in your statement. Could you elaborate on what you mean by \"bones\" or clarify your query?"
+          },
+          {
+            "orig": "A medical laboratory or clinical laboratory is a laboratory where tests are done on clinical specimens in order to get information about the health of a patient as pertaining to the diagnosis, treatment, and prevention of disease.",
+            "paraphrase": "A medical laboratory, also known as a clinical laboratory, is a facility where tests are conducted on clinical specimens to gather information about a patient's health, which is relevant for diagnosing, treating, and preventing diseases."
+          }
+        ]
+      },
+      "thresholds_val_tuned": {
+        "tfidf_logreg": 0.5,
+        "stylometric_rf": 0.59,
+        "distilbert_ft": 0.715,
+        "ensemble_avg": 0.565
+      },
+      "clean_metrics": {
+        "tfidf_logreg": {
+          "auroc": 0.8903,
+          "accuracy": 0.785,
+          "f1": 0.781726,
+          "threshold": 0.5,
+          "fpr_human_to_ai": 0.2,
+          "fnr_ai_to_human": 0.23,
+          "tpr_ai": 0.77,
+          "mean_score_human": 0.357146,
+          "mean_score_ai": 0.660874,
+          "n": 200,
+          "auroc_ci95": [
+            0.84514,
+            0.929369
+          ],
+          "accuracy_ci95": [
+            0.72,
+            0.835
+          ]
+        },
+        "stylometric_rf": {
+          "auroc": 0.9434,
+          "accuracy": 0.87,
+          "f1": 0.873786,
+          "threshold": 0.59,
+          "fpr_human_to_ai": 0.16,
+          "fnr_ai_to_human": 0.1,
+          "tpr_ai": 0.9,
+          "mean_score_human": 0.230721,
+          "mean_score_ai": 0.809129,
+          "n": 200,
+          "auroc_ci95": [
+            0.908746,
+            0.969884
+          ],
+          "accuracy_ci95": [
+            0.82,
+            0.915
+          ]
+        },
+        "distilbert_ft": {
+          "auroc": 0.9721,
+          "accuracy": 0.915,
+          "f1": 0.920188,
+          "threshold": 0.715,
+          "fpr_human_to_ai": 0.15,
+          "fnr_ai_to_human": 0.02,
+          "tpr_ai": 0.98,
+          "mean_score_human": 0.21458,
+          "mean_score_ai": 0.962928,
+          "n": 200,
+          "auroc_ci95": [
+            0.946188,
+            0.991127
+          ],
+          "accuracy_ci95": [
+            0.87,
+            0.955
+          ]
+        },
+        "ensemble_avg": {
+          "auroc": 0.9791,
+          "accuracy": 0.94,
+          "f1": 0.941748,
+          "threshold": 0.565,
+          "fpr_human_to_ai": 0.09,
+          "fnr_ai_to_human": 0.03,
+          "tpr_ai": 0.97,
+          "mean_score_human": 0.267482,
+          "mean_score_ai": 0.810977,
+          "n": 200,
+          "auroc_ci95": [
+            0.961692,
+            0.992007
+          ],
+          "accuracy_ci95": [
+            0.905,
+            0.97
+          ]
+        }
+      },
+      "attacked_metrics": {
+        "tfidf_logreg": {
+          "auroc": 0.7575,
+          "accuracy": 0.695,
+          "f1": 0.696517,
+          "threshold": 0.5,
+          "fpr_human_to_ai": 0.31,
+          "fnr_ai_to_human": 0.3,
+          "tpr_ai": 0.7,
+          "mean_score_human": 0.434603,
+          "mean_score_ai": 0.596881,
+          "n": 200,
+          "auroc_ci95": [
+            0.682361,
+            0.820526
+          ],
+          "accuracy_ci95": [
+            0.63,
+            0.76
+          ]
+        },
+        "stylometric_rf": {
+          "auroc": 0.8194,
+          "accuracy": 0.705,
+          "f1": 0.654971,
+          "threshold": 0.59,
+          "fpr_human_to_ai": 0.15,
+          "fnr_ai_to_human": 0.44,
+          "tpr_ai": 0.56,
+          "mean_score_human": 0.241698,
+          "mean_score_ai": 0.567317,
+          "n": 200,
+          "auroc_ci95": [
+            0.759586,
+            0.874303
+          ],
+          "accuracy_ci95": [
+            0.64,
+            0.77
+          ]
+        },
+        "distilbert_ft": {
+          "auroc": 0.8991,
+          "accuracy": 0.74,
+          "f1": 0.675,
+          "threshold": 0.715,
+          "fpr_human_to_ai": 0.06,
+          "fnr_ai_to_human": 0.46,
+          "tpr_ai": 0.54,
+          "mean_score_human": 0.106174,
+          "mean_score_ai": 0.62432,
+          "n": 200,
+          "auroc_ci95": [
+            0.852211,
+            0.93674
+          ],
+          "accuracy_ci95": [
+            0.675,
+            0.805
+          ]
+        },
+        "ensemble_avg": {
+          "auroc": 0.8871,
+          "accuracy": 0.795,
+          "f1": 0.754491,
+          "threshold": 0.565,
+          "fpr_human_to_ai": 0.04,
+          "fnr_ai_to_human": 0.37,
+          "tpr_ai": 0.63,
+          "mean_score_human": 0.260825,
+          "mean_score_ai": 0.596173,
+          "n": 200,
+          "auroc_ci95": [
+            0.835628,
+            0.928193
+          ],
+          "accuracy_ci95": [
+            0.735,
+            0.85
+          ]
+        }
+      },
+      "gaps": {
+        "tfidf_logreg": {
+          "auroc_gap": 0.1328,
+          "accuracy_gap": 0.09,
+          "fpr_human_to_ai_increase": 0.11,
+          "fnr_ai_to_human_increase": 0.07,
+          "attack_success_rate_conditional_on_clean_correct": 0.165605,
+          "clean_correct_turned_wrong_rate_all": 0.175,
+          "paired": {
+            "auroc_gap_ci95": [
+              0.086023,
+              0.182288
+            ],
+            "accuracy_gap_ci95": [
+              0.04,
+              0.14
+            ]
+          }
+        },
+        "stylometric_rf": {
+          "auroc_gap": 0.124,
+          "accuracy_gap": 0.165,
+          "fpr_human_to_ai_increase": -0.01,
+          "fnr_ai_to_human_increase": 0.34,
+          "attack_success_rate_conditional_on_clean_correct": 0.218391,
+          "clean_correct_turned_wrong_rate_all": 0.105,
+          "paired": {
+            "auroc_gap_ci95": [
+              0.073664,
+              0.177084
+            ],
+            "accuracy_gap_ci95": [
+              0.1,
+              0.227625
+            ]
+          }
+        },
+        "distilbert_ft": {
+          "auroc_gap": 0.073,
+          "accuracy_gap": 0.175,
+          "fpr_human_to_ai_increase": -0.09,
+          "fnr_ai_to_human_increase": 0.44,
+          "attack_success_rate_conditional_on_clean_correct": 0.262295,
+          "clean_correct_turned_wrong_rate_all": 0.02,
+          "paired": {
+            "auroc_gap_ci95": [
+              0.036708,
+              0.115577
+            ],
+            "accuracy_gap_ci95": [
+              0.11,
+              0.247625
+            ]
+          }
+        },
+        "ensemble_avg": {
+          "auroc_gap": 0.092,
+          "accuracy_gap": 0.145,
+          "fpr_human_to_ai_increase": -0.05,
+          "fnr_ai_to_human_increase": 0.34,
+          "attack_success_rate_conditional_on_clean_correct": 0.196809,
+          "clean_correct_turned_wrong_rate_all": 0.02,
+          "paired": {
+            "auroc_gap_ci95": [
+              0.052654,
+              0.135521
+            ],
+            "accuracy_gap_ci95": [
+              0.09,
+              0.205
+            ]
+          }
+        }
+      },
+      "tradeoff": {
+        "clean_rank_by_auroc": [
+          "ensemble_avg",
+          "distilbert_ft",
+          "stylometric_rf",
+          "tfidf_logreg"
+        ],
+        "attacked_rank_by_auroc": [
+          "distilbert_ft",
+          "ensemble_avg",
+          "stylometric_rf",
+          "tfidf_logreg"
+        ],
+        "rank_changes": [
+          {
+            "detector": "distilbert_ft",
+            "clean_rank": 2,
+            "attacked_rank": 1
+          },
+          {
+            "detector": "ensemble_avg",
+            "clean_rank": 1,
+            "attacked_rank": 2
+          }
+        ],
+        "strongest_clean_detector": "ensemble_avg",
+        "strongest_clean_auroc_gap": 0.092,
+        "strongest_clean_accuracy_gap": 0.145,
+        "weakest_clean_detector": "tfidf_logreg",
+        "weakest_clean_auroc_gap": 0.1328,
+        "weakest_clean_accuracy_gap": 0.09,
+        "mean_auroc_gap": 0.10545,
+        "mean_accuracy_gap": 0.14375
+      },
+      "timings_sec": {
+        "paraphrase": 1.448,
+        "train_clean": 243.172,
+        "attack_eval": 3.172,
+        "total": 262.352
+      },
+      "assertions": [
+        {
+          "name": "provenance_public_data_models_and_length_matched_split",
+          "passed": true,
+          "detail": {
+            "data_sha256": "4d968e1e1473cbdf5978024872768f0c6f27dacf681f35166dc191733dccd664",
+            "qwen_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+            "distilbert_sha256": {
+              "model.safetensors": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+              "config.json": "69c94b0222d5d1f4b0ad027ca7416cdafb98378cbbb8305d0bf47c9365c60c83",
+              "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+              "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+            },
+            "n_valid_pairs": 964,
+            "split_pairs": {
+              "train": 764,
+              "val": 100,
+              "test": 100,
+              "unused": 0
+            },
+            "length_stats": {
+              "train": {
+                "mean_human_chars": 177.224,
+                "mean_ai_chars": 174.238,
+                "mean_abs_pair_len_diff": 4.085,
+                "max_abs_pair_len_diff": 24.0
+              },
+              "val": {
+                "mean_human_chars": 186.96,
+                "mean_ai_chars": 184.09,
+                "mean_abs_pair_len_diff": 4.09,
+                "max_abs_pair_len_diff": 22.0
+              },
+              "test": {
+                "mean_human_chars": 179.07,
+                "mean_ai_chars": 176.61,
+                "mean_abs_pair_len_diff": 3.54,
+                "max_abs_pair_len_diff": 26.0
+              }
+            }
+          }
+        },
+        {
+          "name": "all_detectors_above_chance_on_clean_length_matched_test",
+          "passed": true,
+          "detail": {
+            "tfidf_logreg": {
+              "auroc": 0.8903,
+              "accuracy": 0.785
+            },
+            "stylometric_rf": {
+              "auroc": 0.9434,
+              "accuracy": 0.87
+            },
+            "distilbert_ft": {
+              "auroc": 0.9721,
+              "accuracy": 0.915
+            },
+            "ensemble_avg": {
+              "auroc": 0.9791,
+              "accuracy": 0.94
+            }
+          }
+        },
+        {
+          "name": "paraphrase_is_substantive_and_not_degenerate",
+          "passed": true,
+          "detail": {
+            "empty_count": 0,
+            "exact_match_count": 0,
+            "word_jaccard_mean": 0.712194,
+            "char_3gram_jaccard_mean": 0.677568,
+            "char_length_ratio_mean": 1.068643,
+            "word_length_ratio_mean": 1.016471,
+            "very_short_ratio": 0.0
+          }
+        },
+        {
+          "name": "paraphrase_degrades_most_detectors",
+          "passed": true,
+          "detail": {
+            "degraded_detectors": [
+              "tfidf_logreg",
+              "stylometric_rf",
+              "distilbert_ft",
+              "ensemble_avg"
+            ],
+            "mean_auroc_gap": 0.10545,
+            "mean_accuracy_gap": 0.14375
+          }
+        },
+        {
+          "name": "performance_resilience_tradeoff_recorded",
+          "passed": true,
+          "detail": {
+            "clean_rank": [
+              "ensemble_avg",
+              "distilbert_ft",
+              "stylometric_rf",
+              "tfidf_logreg"
+            ],
+            "attacked_rank": [
+              "distilbert_ft",
+              "ensemble_avg",
+              "stylometric_rf",
+              "tfidf_logreg"
+            ],
+            "rank_changes": [
+              {
+                "detector": "distilbert_ft",
+                "clean_rank": 2,
+                "attacked_rank": 1
+              },
+              {
+                "detector": "ensemble_avg",
+                "clean_rank": 1,
+                "attacked_rank": 2
+              }
+            ],
+            "strongest_clean": "ensemble_avg",
+            "strongest_clean_auroc_gap": 0.092,
+            "weakest_clean_auroc_gap": 0.1328
+          }
+        },
+        {
+          "name": "bootstrap_cis_and_tail_rates_recorded",
+          "passed": true,
+          "detail": {
+            "tfidf_logreg": {
+              "clean_auroc_ci95": [
+                0.84514,
+                0.929369
+              ],
+              "attacked_auroc_ci95": [
+                0.682361,
+                0.820526
+              ],
+              "clean_fpr": 0.2,
+              "attacked_fpr": 0.31,
+              "clean_fnr": 0.23,
+              "attacked_fnr": 0.3
+            },
+            "stylometric_rf": {
+              "clean_auroc_ci95": [
+                0.908746,
+                0.969884
+              ],
+              "attacked_auroc_ci95": [
+                0.759586,
+                0.874303
+              ],
+              "clean_fpr": 0.16,
+              "attacked_fpr": 0.15,
+              "clean_fnr": 0.1,
+              "attacked_fnr": 0.44
+            },
+            "distilbert_ft": {
+              "clean_auroc_ci95": [
+                0.946188,
+                0.991127
+              ],
+              "attacked_auroc_ci95": [
+                0.852211,
+                0.93674
+              ],
+              "clean_fpr": 0.15,
+              "attacked_fpr": 0.06,
+              "clean_fnr": 0.02,
+              "attacked_fnr": 0.46
+            },
+            "ensemble_avg": {
+              "clean_auroc_ci95": [
+                0.961692,
+                0.992007
+              ],
+              "attacked_auroc_ci95": [
+                0.835628,
+                0.928193
+              ],
+              "clean_fpr": 0.09,
+              "attacked_fpr": 0.04,
+              "clean_fnr": 0.03,
+              "attacked_fnr": 0.37
+            }
+          }
+        },
+        {
+          "name": "boundary_and_overclaim_guard_recorded",
+          "passed": true,
+          "detail": {
+            "boundary_chars": 512
+          }
+        }
+      ],
+      "boundary": "HC3 改写攻击鲁棒性试点 是 9.2 shportko2026paraphrase 的长度匹配 HC3 open_qa 机制试点：1,187 题每题取人工答案与第 1 条 ChatGPT 答案，截断到共同长度（上限 240 字符、下限 100，964 对有效），按题切分 764/100/100 对；再取测试集 100 对=200 条文本（100 人工/100 AI）。改写器为 Qwen2.5-1.5B-Instruct GGUF Q4_K_M（Apache-2.0，revision 91cad511…），用 llama.cpp CPU 逐条改写；检测器为 TF-IDF+逻辑回归、手工风格特征+随机森林、2 epoch 微调的 distilbert-base-uncased（66M）与三者概率平均，不是论文的 RoBERTa/Binoculars 或 8 个 LLM judge 全量复现，也没有 ASR/人评语义保持验证。改写只测一次攻击、单一 1.5B 改写器和维基/开放问答域；同题人工/AI 答案共享问题上下文，长度匹配减少了长度线索但未消除主题与风格分布差；不能声称 SOTA 检测器结论、生产鲁棒性或所有改写攻击下的排名。",
+      "runtime_sec": 262.352
+    }
+  },
+  "assertions_total": 7,
+  "assertions_passed": 7,
+  "part_runtime_sec": {
+    "shportko2026paraphrase": 262.352
+  },
+  "runtime_sec": 262.352,
+  "boundary_note": "HC3 改写攻击鲁棒性试点 用 CC BY-SA 4.0 的 HC3 open_qa 长度匹配切片与 Apache-2.0 的 Qwen2.5-1.5B-Instruct GGUF 改写器，在 CPU 上做 9.2 shportko2026paraphrase 的检测/改写机制试点；权重不进仓库，数据卡见 data/open/hc3/DATA_CARD.md；不是论文全量复现、不是 SOTA 榜或生产结论。"
+}

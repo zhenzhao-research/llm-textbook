@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """章节篇幅审计：统计中文字符数，检查全库 ≥8,000 与两条编辑红线。
 
-红线（B47 落地）：
-- 3.5 `docs/volumes/v03/ch05.md` ≤ 9,000 中文字符（防继续膨胀；B46 时 8,990，余量 10）；
-- 4.7 `docs/volumes/v04/ch07.md` ≥ 8,000 中文字符（防删改掉到目标线下；B46 时 8,016，余量 16）。
+红线（LongPIBench 提示注入试点 落地）：
+- 3.5 `docs/volumes/v03/ch05.md` ≤ 9,000 中文字符（防继续膨胀；领域数据试点 时 8,990，余量 10）；
+- 4.7 `docs/volumes/v04/ch07.md` ≥ 8,000 中文字符（防删改掉到目标线下；领域数据试点 时 8,016，余量 16）。
 """
 from __future__ import annotations
 import re

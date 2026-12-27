@@ -1,0 +1,705 @@
+{
+  "lab": "anchor_probes_4",
+  "seed": 43,
+  "n_anchors": 12,
+  "chapters": [
+    "0.6",
+    "1.1",
+    "1.3",
+    "1.7",
+    "3.4",
+    "4.2",
+    "4.5",
+    "4.7",
+    "4.8",
+    "8.3",
+    "9.1"
+  ],
+  "probes": {
+    "mahapatra2026gradient": {
+      "title": "Gradient checkpointing: memory vs recompute ledger",
+      "kind": "analytic-ledger",
+      "data": "64 layers, segment ceil(sqrt(64))=8, activation-count abstraction",
+      "metrics": {
+        "L": 64,
+        "d": 128,
+        "segment_size": 8,
+        "full_activation_tensors": 64,
+        "checkpoint_activation_tensors": 16,
+        "memory_reduction": 4.0,
+        "full_layer_evals": 128,
+        "checkpoint_layer_evals": 192,
+        "compute_ratio": 1.5
+      },
+      "assertions": [
+        {
+          "name": "full_backprop_stores_all_L_activations",
+          "passed": true
+        },
+        {
+          "name": "sqrt_checkpoint_peak_is_O_sqrt_L",
+          "passed": true,
+          "detail": {
+            "peak": 16,
+            "two_sqrt": 16,
+            "reduction": 4.0
+          }
+        },
+        {
+          "name": "recompute_overhead_is_1_5x",
+          "passed": true
+        }
+      ],
+      "boundary": "只按“激活张量个数”和“层前向/反向次数”做抽象核算（L=64，段长=ceil√L=8）；不计算真实字节数、算子启动、显存碎片或 GPU 峰值显存，也不是论文的完整 benchmark。",
+      "anchor_id": "mahapatra2026gradient",
+      "chapter": "0.6",
+      "short": "Gradient checkpointing",
+      "runtime_sec": 0.0
+    },
+    "das2026tree": {
+      "title": "Hierarchical n-gram tree: count conservation and order gain",
+      "kind": "analytic-toy",
+      "data": "3 contexts, 3 next symbols, exact counts",
+      "metrics": {
+        "context_counts": {
+          "a": 1000,
+          "b": 1000,
+          "c": 1000
+        },
+        "order1_probs": {
+          "a": 0.4,
+          "b": 0.43333333333333335,
+          "c": 0.16666666666666666
+        },
+        "kl_order1_to_truth": 0.42604571272359704,
+        "kl_order2_to_truth": 0.0
+      },
+      "assertions": [
+        {
+          "name": "hierarchy_child_counts_conserve",
+          "passed": true
+        },
+        {
+          "name": "order2_tree_matches_truth_exactly",
+          "passed": true,
+          "detail": {
+            "kl2": 0.0
+          }
+        },
+        {
+          "name": "deeper_tree_beats_order1",
+          "passed": true,
+          "detail": {
+            "kl1": 0.42604571272359704,
+            "kl2": 0.0
+          }
+        }
+      ],
+      "boundary": "3 个 context × 3 个 next 符号的精确计数树；只验证“子计数守恒、二阶树精确、二阶树 KL 小于一阶合并树”三条机制；不是真实语料 n-gram 树、神经 LM 或论文的受控逼近实验。",
+      "anchor_id": "das2026tree",
+      "chapter": "1.1",
+      "short": "Hierarchical n-gram",
+      "runtime_sec": 0.0002
+    },
+    "kubicek2026lsa": {
+      "title": "Latent sparse attention: block routing mass and entry count",
+      "kind": "toy-attention",
+      "data": "n=64, 4 orthogonal latent blocks of 16, 4 queries",
+      "metrics": {
+        "n": 64,
+        "block": 16,
+        "n_blocks": 4,
+        "dense_attention_entries": 256,
+        "sparse_attention_entries": 64,
+        "entry_reduction": 4.0,
+        "mean_captured_attention_mass": 0.9897089241163142,
+        "mean_output_cosine": 0.9999820215317878
+      },
+      "assertions": [
+        {
+          "name": "latent_block_router_captures_mass",
+          "passed": true,
+          "detail": {
+            "captured": 0.9897089241163142
+          }
+        },
+        {
+          "name": "sparse_output_close_to_dense",
+          "passed": true,
+          "detail": {
+            "cosine": 0.9999820215317878
+          }
+        },
+        {
+          "name": "attention_entries_reduced_from_n2",
+          "passed": true,
+          "detail": {
+            "sparse": 64,
+            "dense": 256
+          }
+        }
+      ],
+      "boundary": "64 个 key、4 个正交潜变量块（块大小 16）、4 个 query 的合成注意力；只验证“潜变量块路由捕获主要注意力质量、输出接近 dense、注意力条目从 n² 降到 query×block”三条机制；不含真实 4D 并行/GPU kernel，也不包含路由本身的全量打分成本。",
+      "anchor_id": "kubicek2026lsa",
+      "chapter": "1.3",
+      "short": "Latent sparse attention",
+      "runtime_sec": 0.0292
+    },
+    "zenn2026likely": {
+      "title": "Sequence probability vs correctness: length bias",
+      "kind": "analytic-toy",
+      "data": "4 long-correct / 4 short-wrong items, fixed NLL",
+      "metrics": {
+        "raw_total_nll": {
+          "correct_0": 1.7999999999999998,
+          "correct_1": 1.7999999999999998,
+          "correct_2": 1.7999999999999998,
+          "correct_3": 1.7999999999999998,
+          "wrong_0": 1.0,
+          "wrong_1": 1.0,
+          "wrong_2": 1.0,
+          "wrong_3": 1.0
+        },
+        "length_normalized_nll": {
+          "correct_0": 0.3,
+          "correct_1": 0.3,
+          "correct_2": 0.3,
+          "correct_3": 0.3,
+          "wrong_0": 0.5,
+          "wrong_1": 0.5,
+          "wrong_2": 0.5,
+          "wrong_3": 0.5
+        },
+        "raw_accuracy": 0.0,
+        "length_normalized_accuracy": 1.0,
+        "mean_total_nll_correct": 1.7999999999999998,
+        "mean_total_nll_wrong": 1.0
+      },
+      "assertions": [
+        {
+          "name": "raw_sequence_nll_favors_short_wrong",
+          "passed": true,
+          "detail": {
+            "raw_acc": 0.0
+          }
+        },
+        {
+          "name": "length_normalized_ranking_recovers_correct",
+          "passed": true,
+          "detail": {
+            "norm_acc": 1.0
+          }
+        },
+        {
+          "name": "raw_nll_gap_is_length_bias",
+          "passed": true
+        }
+      ],
+      "boundary": "8 个固定条目（4 长正确 / 4 短错误）的解析 NLL 玩具；只验证“未归一化序列概率会被长度偏差主导、按 token 长度归一化可恢复正确排序”这一机制；不涉及真实 LLM 对数概率或论文的评测数据集。",
+      "anchor_id": "zenn2026likely",
+      "chapter": "1.7",
+      "short": "Seq prob vs correctness",
+      "runtime_sec": 0.0184
+    },
+    "zhao2026calibrationforward": {
+      "title": "Calibration forward: order sensitivity in EMA quantization scale",
+      "kind": "toy-quant",
+      "data": "2 calibration batches, EMA 0.5, 3 weights, INT8 symmetric",
+      "metrics": {
+        "batch_a_max": 0.5,
+        "batch_b_max": 3.5,
+        "ema_scale_A_then_B": 1.875,
+        "ema_scale_B_then_A": 1.125,
+        "scale_abs_diff": 0.75,
+        "quantized_A_then_B": [
+          0.3986220472440945,
+          -0.797244094488189,
+          1.1958661417322833
+        ],
+        "quantized_B_then_A": [
+          0.3986220472440945,
+          -0.797244094488189,
+          1.125
+        ],
+        "quantized_max_abs_diff": 0.07086614173228334
+      },
+      "assertions": [
+        {
+          "name": "calibration_order_changes_scale",
+          "passed": true,
+          "detail": {
+            "diff": 0.75
+          }
+        },
+        {
+          "name": "canonical_order_is_reproducible",
+          "passed": true
+        },
+        {
+          "name": "scale_change_changes_quantized_weights",
+          "passed": true,
+          "detail": {
+            "max_abs_diff": 0.07086614173228334
+          }
+        }
+      ],
+      "boundary": "2 个校准 batch + 4 个激活 + 3 个权重的 EMA 尺度与 INT8 对称量化玩具；只验证“校准 batch 顺序改变 EMA 尺度、进而改变量化权重，固定 canonical 顺序可复现”三条机制；不是真实权重-only 量化/LLM 校准，也不主张论文的完整敏感性结论。",
+      "anchor_id": "zhao2026calibrationforward",
+      "chapter": "3.4",
+      "short": "Calibration order",
+      "runtime_sec": 0.0001
+    },
+    "viswanathan2026discretizing": {
+      "title": "Discretizing reward models: distortion and rank inversions",
+      "kind": "analytic-simulation",
+      "data": "2000 N(0,1) scores, uniform bins 2/4/8/16/64",
+      "metrics": {
+        "n": 2000,
+        "bins": {
+          "2": {
+            "n_bins": 2,
+            "mse": 6.869367484756206,
+            "tie_rate": 0.4851881505204163,
+            "n_distinct": 2
+          },
+          "4": {
+            "n_bins": 4,
+            "mse": 0.4283903017639725,
+            "tie_rate": 0.46036829463570855,
+            "n_distinct": 4
+          },
+          "8": {
+            "n_bins": 8,
+            "mse": 0.07650756444840151,
+            "tie_rate": 0.25060048038430743,
+            "n_distinct": 8
+          },
+          "16": {
+            "n_bins": 16,
+            "mse": 0.01622235359588852,
+            "tie_rate": 0.12590072057646118,
+            "n_distinct": 16
+          },
+          "64": {
+            "n_bins": 64,
+            "mse": 0.000946185337121896,
+            "tie_rate": 0.02942353883106485,
+            "n_distinct": 59
+          }
+        }
+      },
+      "assertions": [
+        {
+          "name": "quantization_mse_decreases_with_bins",
+          "passed": true
+        },
+        {
+          "name": "ranking_ties_decrease_with_bins",
+          "passed": true,
+          "detail": {
+            "tie_2": 0.4851881505204163,
+            "tie_8": 0.25060048038430743,
+            "tie_64": 0.02942353883106485
+          }
+        },
+        {
+          "name": "bins_bound_distinct_values",
+          "passed": true
+        }
+      ],
+      "boundary": "2000 个固定种子高斯奖励分的均匀分箱；只验证“MSE 与成对排序同箱/分辨率损失随箱数增加下降、离散取值数不超过箱数”三条机制；不是论文的奖励模型离散化训练或 LLM 排序评测。",
+      "anchor_id": "viswanathan2026discretizing",
+      "chapter": "4.2",
+      "short": "Discrete reward",
+      "runtime_sec": 0.0019
+    },
+    "jin2026drto": {
+      "title": "Distributionally robust token optimization: KL-ball Gibbs dual",
+      "kind": "analytic",
+      "data": "3-token categorical p, reward r, KL radii 0/0.05/0.2/0.5",
+      "metrics": {
+        "p": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "r": [
+          1.0,
+          0.0,
+          -0.5
+        ],
+        "nominal": 0.4,
+        "rhos": [
+          {
+            "rho": 0.0,
+            "robust_value": 0.4,
+            "dual_value": 0.4,
+            "kl": 0.0,
+            "q": [
+              0.5,
+              0.3,
+              0.2
+            ]
+          },
+          {
+            "rho": 0.05,
+            "robust_value": 0.20149063671030476,
+            "dual_value": 0.2014906348458916,
+            "kl": 0.049999999058989414,
+            "q": [
+              0.35127969508516926,
+              0.3491421881651018,
+              0.299578116749729
+            ]
+          },
+          {
+            "rho": 0.2,
+            "robust_value": 0.0066193061174904255,
+            "dual_value": 0.0066193078714529285,
+            "kl": 0.20000000184532057,
+            "q": [
+              0.21475236427856695,
+              0.3689815193992801,
+              0.41626611632215305
+            ]
+          },
+          {
+            "rho": 0.5,
+            "robust_value": -0.20294861275359027,
+            "dual_value": -0.20294860911746687,
+            "kl": 0.5000000068483641,
+            "q": [
+              0.08553666878234711,
+              0.33749276814577817,
+              0.5769705630718748
+            ]
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "name": "rho_zero_recovers_nominal",
+          "passed": true
+        },
+        {
+          "name": "robust_value_decreases_with_radius",
+          "passed": true,
+          "detail": {
+            "vals": [
+              0.4,
+              0.20149063671030476,
+              0.0066193061174904255,
+              -0.20294861275359027
+            ]
+          }
+        },
+        {
+          "name": "primal_dual_strong_duality",
+          "passed": true,
+          "detail": {
+            "last_kl": 0.5000000068483641
+          }
+        }
+      ],
+      "boundary": "3 个 token 的离散分布 + KL 球内最小期望奖励的闭式 Gibbs 对偶；只验证“rho=0 退化为名义值、最坏期望随半径下降、原始-对偶值相等且 KL 约束取等”三条算术；不是 token 级 RLHF 训练或论文的 DRTO 全算法。",
+      "anchor_id": "jin2026drto",
+      "chapter": "4.2",
+      "short": "Robust token opt",
+      "runtime_sec": 0.0039
+    },
+    "velasco2026ttcgame": {
+      "title": "Test-time compute games: mixed Nash in 2x2 zero-sum",
+      "kind": "analytic-game",
+      "data": "2x2 payoff [[3,0],[0,1]], exact mixed equilibrium",
+      "metrics": {
+        "payoff_matrix": [
+          [
+            3.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "pure_row_minmax": [
+          0.0,
+          0.0
+        ],
+        "pure_col_maxmin": [
+          3.0,
+          1.0
+        ],
+        "mixed_p_row1": 0.25,
+        "mixed_q_col1": 0.25,
+        "game_value": 0.75,
+        "col_payoffs_at_p": [
+          0.75,
+          0.75
+        ],
+        "row_payoffs_at_q": [
+          0.75,
+          0.75
+        ]
+      },
+      "assertions": [
+        {
+          "name": "no_pure_saddle_point",
+          "passed": true,
+          "detail": {
+            "row_minmax": 0.0,
+            "col_maxmin": 1.0
+          }
+        },
+        {
+          "name": "mixed_equilibrium_equalizes_payoffs",
+          "passed": true
+        },
+        {
+          "name": "mixed_value_between_pure_bounds",
+          "passed": true,
+          "detail": {
+            "value": 0.75
+          }
+        }
+      ],
+      "boundary": "2×2 零和矩阵博弈的精确混合策略解；只验证“无纯策略鞍点、混合策略使对手无差异、均衡值落在纯策略上下界之间且等于 0.75”三条博弈论算术；不是多模型 test-time compute 实验或论文的游戏实例。",
+      "anchor_id": "velasco2026ttcgame",
+      "chapter": "4.5",
+      "short": "TTC game",
+      "runtime_sec": 0.0
+    },
+    "zhang2026hybridlora": {
+      "title": "Hybrid-LoRA: low-rank/full-rank interpolation endpoints",
+      "kind": "linear-algebra",
+      "data": "16x16 W0, rank-2 LoRA, dense dW",
+      "metrics": {
+        "d_in": 16,
+        "d_out": 16,
+        "r": 2,
+        "rank_lora_update": 2,
+        "rank_full_update": 16,
+        "rank_hybrid_update": 16,
+        "endpoint_interpolation_max_err": 5.551115123125783e-17,
+        "hybrid_minus_full_max_abs": 0.3417415352894721
+      },
+      "assertions": [
+        {
+          "name": "beta_zero_is_low_rank_lora",
+          "passed": true,
+          "detail": {
+            "rank": 2
+          }
+        },
+        {
+          "name": "alpha_zero_is_full_finetune",
+          "passed": true
+        },
+        {
+          "name": "hybrid_interpolates_endpoints_linearly",
+          "passed": true,
+          "detail": {
+            "interp_err": 5.551115123125783e-17,
+            "rank_hybrid": 16
+          }
+        }
+      ],
+      "boundary": "16×16 权重矩阵、秩 2 的 LoRA 更新与满秩 full 更新的线性组合；只验证“β=0 退化为 LoRA、α=0 退化为 full FT、混合为线性插值”三条矩阵算术；不是后训练训练动力学或论文的 Hybrid-LoRA 实验。",
+      "anchor_id": "zhang2026hybridlora",
+      "chapter": "4.7",
+      "short": "Hybrid-LoRA",
+      "runtime_sec": 0.0008
+    },
+    "ba2026synthselect": {
+      "title": "Synthetic data selection: target coverage set cover",
+      "kind": "combinatorial",
+      "data": "8 targets, 10 candidate subsets, budget 3",
+      "metrics": {
+        "universe_size": 8,
+        "budget": 3,
+        "greedy_covered": 8,
+        "optimum_covered": 8,
+        "random_mean_covered": 5.585,
+        "greedy_eq_1_minus_1_over_e_bound": 5.056964470628461,
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "assertions": [
+        {
+          "name": "greedy_within_set_cover_bound",
+          "passed": true,
+          "detail": {
+            "g": 8,
+            "opt": 8,
+            "bound": 5.056964470628461
+          }
+        },
+        {
+          "name": "greedy_beats_random_mean",
+          "passed": true,
+          "detail": {
+            "g": 8,
+            "random": 5.585
+          }
+        },
+        {
+          "name": "coverage_monotone_with_budget",
+          "passed": true
+        }
+      ],
+      "boundary": "8 个目标特征、10 个合成候选、预算 3 的精确集合覆盖枚举；只验证“贪心满足 1−1/e 近似界、优于随机平均、覆盖随预算单调”三条机制；不是论文的训练感知数据选择或真实合成数据实验。",
+      "anchor_id": "ba2026synthselect",
+      "chapter": "4.8",
+      "short": "Synth coverage",
+      "runtime_sec": 0.0016
+    },
+    "sargent2026pprank": {
+      "title": "Prediction-powered ranking: PPI under adaptive human feedback",
+      "kind": "analytic-simulation",
+      "data": "N=2000 synthetic diff, pred noise sd=0.5, top-200 human sample",
+      "metrics": {
+        "N": 2000,
+        "n_human": 200,
+        "true_mean_diff": 0.19358022018140514,
+        "naive_human_mean": 1.7860516508552196,
+        "ppi_estimate": -0.1740434160032948,
+        "naive_bias": 1.5924714306738144,
+        "ppi_bias": 0.36762363618469995,
+        "naive_se": 0.03956727640623712,
+        "ppi_se": 0.03064660380884118,
+        "residual_mean": -0.3664456627651147
+      },
+      "assertions": [
+        {
+          "name": "adaptive_human_sample_is_biased",
+          "passed": true,
+          "detail": {
+            "naive_bias": 1.5924714306738144
+          }
+        },
+        {
+          "name": "ppi_corrects_adaptive_selection_bias",
+          "passed": true,
+          "detail": {
+            "ppi_bias": 0.36762363618469995,
+            "naive_bias": 1.5924714306738144
+          }
+        },
+        {
+          "name": "ppi_has_lower_bootstrap_se",
+          "passed": true,
+          "detail": {
+            "ppi_se": 0.03064660380884118,
+            "naive_se": 0.03956727640623712
+          }
+        }
+      ],
+      "boundary": "N=2000 高斯合成差异、模型预测带独立噪声、按预测取 top-200 人审的 PPI 估计；只验证“自适应人审会偏、PPI 残差修正降低偏差、bootstrap 标准误下降”三条机制；不是真实 LLM 排序或论文的在线反馈协议。",
+      "anchor_id": "sargent2026pprank",
+      "chapter": "8.3",
+      "short": "PPI ranking",
+      "runtime_sec": 0.0029
+    },
+    "cortes2026deferral": {
+      "title": "Optimized deferral under imbalance: prior-shifted thresholds",
+      "kind": "analytic-simulation",
+      "data": "2 groups x 12000 LLR scores, priors 0.8/0.2, defer cost 0.2",
+      "metrics": {
+        "n_per_group": 12000,
+        "defer_cost": 0.2,
+        "global_prior_agnostic_risk": 0.13671666666666665,
+        "group_specific_risk": 0.08971666666666667,
+        "risk_reduction": 0.046999999999999986,
+        "per_group": {
+          "g0_major": {
+            "prior": 0.8,
+            "threshold_lo": -2.7725887222397816,
+            "threshold_hi": 0.0,
+            "threshold_mid": -1.3862943611198908,
+            "risk": 0.08938333333333334,
+            "defer_rate": 0.2881666666666667
+          },
+          "g1_minor": {
+            "prior": 0.2,
+            "threshold_lo": 0.0,
+            "threshold_hi": 2.7725887222397816,
+            "threshold_mid": 1.3862943611198908,
+            "risk": 0.09005,
+            "defer_rate": 0.29108333333333336
+          }
+        }
+      },
+      "assertions": [
+        {
+          "name": "group_thresholds_differ_by_prior",
+          "passed": true,
+          "detail": {
+            "g0_major": {
+              "prior": 0.8,
+              "threshold_lo": -2.7725887222397816,
+              "threshold_hi": 0.0,
+              "threshold_mid": -1.3862943611198908,
+              "risk": 0.08938333333333334,
+              "defer_rate": 0.2881666666666667
+            },
+            "g1_minor": {
+              "prior": 0.2,
+              "threshold_lo": 0.0,
+              "threshold_hi": 2.7725887222397816,
+              "threshold_mid": 1.3862943611198908,
+              "risk": 0.09005,
+              "defer_rate": 0.29108333333333336
+            }
+          }
+        },
+        {
+          "name": "group_specific_reduces_risk",
+          "passed": true,
+          "detail": {
+            "group": 0.08971666666666667,
+            "global": 0.13671666666666665
+          }
+        },
+        {
+          "name": "minority_group_defer_region_shifts_positive",
+          "passed": true,
+          "detail": {
+            "g1_mid": 1.3862943611198908,
+            "g0_mid": -1.3862943611198908
+          }
+        }
+      ],
+      "boundary": "2 组 A/0.8 与 0.2 先验、LLR 分数 N(±1,1)、defer 成本 0.2 的 12,000×2 合成风险；只验证“组先验偏移最优 deferral 区间、分组规则降低风险、少数类 defer 区间向正侧移”三条机制；不是真实分类器、成本矩阵或论文的优化算法。",
+      "anchor_id": "cortes2026deferral",
+      "chapter": "9.1",
+      "short": "Deferral imbalance",
+      "runtime_sec": 0.0037
+    }
+  },
+  "assertions_total": 36,
+  "assertions_passed": 36,
+  "part_runtime_sec": {
+    "mahapatra2026gradient": 0.0001,
+    "das2026tree": 0.0002,
+    "kubicek2026lsa": 0.0292,
+    "zenn2026likely": 0.0185,
+    "zhao2026calibrationforward": 0.0001,
+    "viswanathan2026discretizing": 0.0019,
+    "jin2026drto": 0.0039,
+    "velasco2026ttcgame": 0.0,
+    "zhang2026hybridlora": 0.0008,
+    "ba2026synthselect": 0.0016,
+    "sargent2026pprank": 0.0029,
+    "cortes2026deferral": 0.0037
+  },
+  "runtime_sec": 0.0632,
+  "boundary_note": "12 个 前沿锚点探针 III 剩余 CPU 候选锚点各做一个 CPU 最小机制探针，只验证机制切面，不是论文全量实验复现；所有探针为确定性合成/解析小样本，不含 GPU/集群实测。"
+}

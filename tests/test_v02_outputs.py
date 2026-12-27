@@ -45,7 +45,7 @@ def test_v02_outputs_are_json_serializable_and_seeded_consistently():
     assert len(ch03["metrics"]["runs"]) == 4
     assert all(r["runtime_sec"] > 0 for r in ch03["metrics"]["runs"])
 
-def test_b13_outputs_required_fields_and_assertion_counts():
+def test_outputs_required_fields_and_assertion_counts():
     ch04 = json.loads((ROOT / "outputs" / "v02" / "ch04.json").read_text(encoding="utf-8"))
     m4 = ch04["metrics"]
     for key in ("clm_loss", "mlm_loss", "fim_loss", "n_targets", "pack_mask_check"):
@@ -78,7 +78,7 @@ def test_b13_outputs_required_fields_and_assertion_counts():
     assert len(ch06["assertions"]) == 7 and all(a["passed"] for a in ch06["assertions"])
 
 
-def test_b14_v02_outputs_required_fields():
+def test_v02_outputs_required_fields():
     ch07 = json.loads((ROOT / "outputs" / "v02" / "ch07.json").read_text(encoding="utf-8"))
     m7 = ch07["metrics"]
     for key in ("source_notes", "fit_exponents", "residual", "allocation", "extrapolation_range"):

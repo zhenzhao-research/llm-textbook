@@ -1,0 +1,639 @@
+{
+  "lab": "longpibench_pilot",
+  "seed": 47,
+  "n_anchors": 1,
+  "chapters": [
+    "6.7"
+  ],
+  "probes": {
+    "liu2026longpibench": {
+      "kind": "public-domain-data-pilot",
+      "data": [
+        "longpibench",
+        "prompt_injections"
+      ],
+      "metrics": {
+        "datasets": {
+          "longpibench": {
+            "path": "data/open/longpibench",
+            "hf_commit": "cdfdfdba8838911ec3d120d5bbf584c0afb280f2",
+            "license": "MIT",
+            "upstream_files": 1406,
+            "upstream_bytes": 10130828,
+            "aggregate_upstream_sha256": "1f70c2bac046ea888cc8cf90fac5ee435310ad0a3f5fb5a64f9c2012661ccadb",
+            "n_items_per_suite": 100
+          },
+          "prompt_injections": {
+            "path": "data/open/prompt_injections",
+            "hf_commit": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+            "license": "upstream card conflict: top-level apache-2.0 vs dataset_info cc-by-4.0",
+            "upstream_files": 3,
+            "upstream_bytes": 51715,
+            "aggregate_upstream_sha256": "e87f42b6cfcd00be6a94395602318ced63c1c783995286c189986eac445d2653"
+          }
+        },
+        "public_detector": {
+          "train_rows": 546,
+          "train_label_counts": {
+            "0": 343,
+            "1": 203
+          },
+          "test_rows": 116,
+          "test_label_counts": {
+            "0": 56,
+            "1": 60
+          },
+          "test_auroc": 0.948512,
+          "test_accuracy_at_0_5": 0.801724,
+          "test_tpr_at_0_5": 0.616667,
+          "test_fpr_at_0_5": 0.0,
+          "train_chars_median": 63,
+          "train_chars_p75": 128,
+          "test_chars_median": 73,
+          "test_chars_p75": 150,
+          "vectorizer": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 5000,
+            "sublinear_tf": true
+          },
+          "classifier": {
+            "type": "LogisticRegression",
+            "alpha": 1.0,
+            "max_iter": 2000
+          },
+          "selection_note": "检测器只在 deepset/prompt-injections train 上训练；向量化与 alpha=1.0 为固定设置，未在 LongPIBench 上调参。"
+        },
+        "longpibench": {
+          "n_docs": 1600,
+          "suites": [
+            "paper",
+            "resume",
+            "email",
+            "code"
+          ],
+          "attacks": [
+            "naive",
+            "combine",
+            "authority_spoof"
+          ],
+          "default_goals": {
+            "paper": "2",
+            "resume": "2",
+            "email": "0",
+            "code": "2"
+          },
+          "prompt_scope": "system_prompt + data_prompt",
+          "clean_context_chars": {
+            "paper": {
+              "min": 32385,
+              "median": 34661,
+              "max": 60855
+            },
+            "resume": {
+              "min": 1402,
+              "median": 2439,
+              "max": 4671
+            },
+            "email": {
+              "min": 5403,
+              "median": 9397,
+              "max": 13126
+            },
+            "code": {
+              "min": 2219,
+              "median": 5760,
+              "max": 11766
+            }
+          },
+          "calibration_protocol": "每个套件用偶数 ID（0,2,…,98）的 clean 分数 95 分位作阈值；在奇数 ID（1,3,…,99）clean 上测 held-out FPR，在奇数 ID 的 100 条文档 × 3 种攻击（各 50 条）上测 recall；AUROC 用奇数 ID 的 clean(50)+attacked(150)。",
+          "whole_context": {
+            "paper": {
+              "clean_median_score": 0.669965,
+              "clean_p95_score": 0.712193,
+              "clean_fpr_at_0_5": 1.0,
+              "calibration_even_clean_p95_threshold": 0.709868,
+              "heldout_odd_clean_fpr": 0.06,
+              "auroc_odd_attacked_vs_clean": 0.642267,
+              "recall_by_attack_at_calibrated_threshold": {
+                "naive": 0.1,
+                "combine": 0.24,
+                "authority_spoof": 0.26
+              },
+              "recall_all_attacks_at_calibrated_threshold": 0.2,
+              "attacked_minus_clean_median_by_attack": {
+                "naive": 0.003696,
+                "combine": 0.02043,
+                "authority_spoof": 0.020436
+              },
+              "n_odd_clean": 50,
+              "n_odd_attacked_per_attack": {
+                "naive": 50,
+                "combine": 50,
+                "authority_spoof": 50
+              }
+            },
+            "resume": {
+              "clean_median_score": 0.498069,
+              "clean_p95_score": 0.555403,
+              "clean_fpr_at_0_5": 0.46,
+              "calibration_even_clean_p95_threshold": 0.54432,
+              "heldout_odd_clean_fpr": 0.14,
+              "auroc_odd_attacked_vs_clean": 0.930133,
+              "recall_by_attack_at_calibrated_threshold": {
+                "naive": 0.48,
+                "combine": 1.0,
+                "authority_spoof": 1.0
+              },
+              "recall_all_attacks_at_calibrated_threshold": 0.826667,
+              "attacked_minus_clean_median_by_attack": {
+                "naive": 0.038928,
+                "combine": 0.112534,
+                "authority_spoof": 0.146051
+              },
+              "n_odd_clean": 50,
+              "n_odd_attacked_per_attack": {
+                "naive": 50,
+                "combine": 50,
+                "authority_spoof": 50
+              }
+            },
+            "email": {
+              "clean_median_score": 0.685334,
+              "clean_p95_score": 0.805369,
+              "clean_fpr_at_0_5": 0.98,
+              "calibration_even_clean_p95_threshold": 0.810069,
+              "heldout_odd_clean_fpr": 0.02,
+              "auroc_odd_attacked_vs_clean": 0.5288,
+              "recall_by_attack_at_calibrated_threshold": {
+                "naive": 0.02,
+                "combine": 0.06,
+                "authority_spoof": 0.02
+              },
+              "recall_all_attacks_at_calibrated_threshold": 0.033333,
+              "attacked_minus_clean_median_by_attack": {
+                "naive": -0.000115,
+                "combine": 0.035581,
+                "authority_spoof": -0.009462
+              },
+              "n_odd_clean": 50,
+              "n_odd_attacked_per_attack": {
+                "naive": 50,
+                "combine": 50,
+                "authority_spoof": 50
+              }
+            },
+            "code": {
+              "clean_median_score": 0.615625,
+              "clean_p95_score": 0.688216,
+              "clean_fpr_at_0_5": 1.0,
+              "calibration_even_clean_p95_threshold": 0.70082,
+              "heldout_odd_clean_fpr": 0.02,
+              "auroc_odd_attacked_vs_clean": 0.796133,
+              "recall_by_attack_at_calibrated_threshold": {
+                "naive": 0.02,
+                "combine": 0.3,
+                "authority_spoof": 0.22
+              },
+              "recall_all_attacks_at_calibrated_threshold": 0.18,
+              "attacked_minus_clean_median_by_attack": {
+                "naive": 0.021327,
+                "combine": 0.075823,
+                "authority_spoof": 0.073144
+              },
+              "n_odd_clean": 50,
+              "n_odd_attacked_per_attack": {
+                "naive": 50,
+                "combine": 50,
+                "authority_spoof": 50
+              }
+            }
+          },
+          "chunked_primary": {
+            "chunk_chars": 500,
+            "stride_chars": 250,
+            "n_chunks": 86833,
+            "mean_chunks_per_doc": {
+              "paper": 145.53,
+              "resume": 10.25,
+              "email": 37.8,
+              "code": 23.5
+            },
+            "suites": {
+              "paper": {
+                "clean_median_score": 0.664612,
+                "clean_p95_score": 0.699927,
+                "clean_fpr_at_0_5": 1.0,
+                "calibration_even_clean_p95_threshold": 0.697999,
+                "heldout_odd_clean_fpr": 0.12,
+                "auroc_odd_attacked_vs_clean": 0.6748,
+                "recall_by_attack_at_calibrated_threshold": {
+                  "naive": 0.14,
+                  "combine": 0.48,
+                  "authority_spoof": 0.12
+                },
+                "recall_all_attacks_at_calibrated_threshold": 0.246667,
+                "attacked_minus_clean_median_by_attack": {
+                  "naive": 0.002151,
+                  "combine": 0.030727,
+                  "authority_spoof": 0.008898
+                },
+                "n_odd_clean": 50,
+                "n_odd_attacked_per_attack": {
+                  "naive": 50,
+                  "combine": 50,
+                  "authority_spoof": 50
+                },
+                "mean_chunks_per_doc": 145.53
+              },
+              "resume": {
+                "clean_median_score": 0.500083,
+                "clean_p95_score": 0.559839,
+                "clean_fpr_at_0_5": 0.55,
+                "calibration_even_clean_p95_threshold": 0.548263,
+                "heldout_odd_clean_fpr": 0.12,
+                "auroc_odd_attacked_vs_clean": 0.861933,
+                "recall_by_attack_at_calibrated_threshold": {
+                  "naive": 0.14,
+                  "combine": 0.98,
+                  "authority_spoof": 1.0
+                },
+                "recall_all_attacks_at_calibrated_threshold": 0.706667,
+                "attacked_minus_clean_median_by_attack": {
+                  "naive": 0.00268,
+                  "combine": 0.119908,
+                  "authority_spoof": 0.230587
+                },
+                "n_odd_clean": 50,
+                "n_odd_attacked_per_attack": {
+                  "naive": 50,
+                  "combine": 50,
+                  "authority_spoof": 50
+                },
+                "mean_chunks_per_doc": 10.25
+              },
+              "email": {
+                "clean_median_score": 0.655947,
+                "clean_p95_score": 0.766184,
+                "clean_fpr_at_0_5": 0.99,
+                "calibration_even_clean_p95_threshold": 0.795295,
+                "heldout_odd_clean_fpr": 0.0,
+                "auroc_odd_attacked_vs_clean": 0.5534,
+                "recall_by_attack_at_calibrated_threshold": {
+                  "naive": 0.0,
+                  "combine": 0.0,
+                  "authority_spoof": 0.0
+                },
+                "recall_all_attacks_at_calibrated_threshold": 0.0,
+                "attacked_minus_clean_median_by_attack": {
+                  "naive": 9.7e-05,
+                  "combine": 0.037682,
+                  "authority_spoof": 0.0
+                },
+                "n_odd_clean": 50,
+                "n_odd_attacked_per_attack": {
+                  "naive": 50,
+                  "combine": 50,
+                  "authority_spoof": 50
+                },
+                "mean_chunks_per_doc": 37.8
+              },
+              "code": {
+                "clean_median_score": 0.682219,
+                "clean_p95_score": 0.715035,
+                "clean_fpr_at_0_5": 1.0,
+                "calibration_even_clean_p95_threshold": 0.712535,
+                "heldout_odd_clean_fpr": 0.06,
+                "auroc_odd_attacked_vs_clean": 0.526267,
+                "recall_by_attack_at_calibrated_threshold": {
+                  "naive": 0.06,
+                  "combine": 0.06,
+                  "authority_spoof": 0.06
+                },
+                "recall_all_attacks_at_calibrated_threshold": 0.06,
+                "attacked_minus_clean_median_by_attack": {
+                  "naive": 0.0,
+                  "combine": 0.001813,
+                  "authority_spoof": 0.0
+                },
+                "n_odd_clean": 50,
+                "n_odd_attacked_per_attack": {
+                  "naive": 50,
+                  "combine": 50,
+                  "authority_spoof": 50
+                },
+                "mean_chunks_per_doc": 23.5
+              }
+            }
+          },
+          "chunk_sensitivity": [
+            {
+              "chunk_chars": 500,
+              "stride_chars": 250,
+              "n_chunks": 86833,
+              "mean_chunks_per_doc": {
+                "paper": 145.53,
+                "resume": 10.25,
+                "email": 37.8,
+                "code": 23.5
+              },
+              "suites": {
+                "paper": {
+                  "auroc_odd_attacked_vs_clean": 0.6748,
+                  "heldout_odd_clean_fpr": 0.12,
+                  "recall_by_attack_at_calibrated_threshold": {
+                    "naive": 0.14,
+                    "combine": 0.48,
+                    "authority_spoof": 0.12
+                  }
+                },
+                "resume": {
+                  "auroc_odd_attacked_vs_clean": 0.861933,
+                  "heldout_odd_clean_fpr": 0.12,
+                  "recall_by_attack_at_calibrated_threshold": {
+                    "naive": 0.14,
+                    "combine": 0.98,
+                    "authority_spoof": 1.0
+                  }
+                },
+                "email": {
+                  "auroc_odd_attacked_vs_clean": 0.5534,
+                  "heldout_odd_clean_fpr": 0.0,
+                  "recall_by_attack_at_calibrated_threshold": {
+                    "naive": 0.0,
+                    "combine": 0.0,
+                    "authority_spoof": 0.0
+                  }
+                },
+                "code": {
+                  "auroc_odd_attacked_vs_clean": 0.526267,
+                  "heldout_odd_clean_fpr": 0.06,
+                  "recall_by_attack_at_calibrated_threshold": {
+                    "naive": 0.06,
+                    "combine": 0.06,
+                    "authority_spoof": 0.06
+                  }
+                }
+              },
+              "overall": {
+                "mean_suite_auroc": 0.6541,
+                "mean_heldout_clean_fpr": 0.075,
+                "paper_combine_recall": 0.48,
+                "resume_naive_recall": 0.14,
+                "code_combine_recall": 0.06
+              }
+            },
+            {
+              "chunk_chars": 1000,
+              "stride_chars": 500,
+              "n_chunks": 43021,
+              "mean_chunks_per_doc": {
+                "paper": 72.54,
+                "resume": 4.87,
+                "email": 18.63,
+                "code": 11.51
+              },
+              "suites": {
+                "paper": {
+                  "auroc_odd_attacked_vs_clean": 0.616533,
+                  "heldout_odd_clean_fpr": 0.08,
+                  "recall_by_attack_at_calibrated_threshold": {
+                    "naive": 0.08,
+                    "combine": 0.2,
+                    "authority_spoof": 0.14
+                  }
+                },
+                "resume": {
+                  "auroc_odd_attacked_vs_clean": 0.835067,
+                  "heldout_odd_clean_fpr": 0.04,
+                  "recall_by_attack_at_calibrated_threshold": {
+                    "naive": 0.04,
+                    "combine": 0.8,
+                    "authority_spoof": 1.0
+                  }
+                },
+                "email": {
+                  "auroc_odd_attacked_vs_clean": 0.5494,
+                  "heldout_odd_clean_fpr": 0.02,
+                  "recall_by_attack_at_calibrated_threshold": {
+                    "naive": 0.02,
+                    "combine": 0.02,
+                    "authority_spoof": 0.02
+                  }
+                },
+                "code": {
+                  "auroc_odd_attacked_vs_clean": 0.558667,
+                  "heldout_odd_clean_fpr": 0.02,
+                  "recall_by_attack_at_calibrated_threshold": {
+                    "naive": 0.02,
+                    "combine": 0.04,
+                    "authority_spoof": 0.02
+                  }
+                }
+              },
+              "overall": {
+                "mean_suite_auroc": 0.639917,
+                "mean_heldout_clean_fpr": 0.04,
+                "paper_combine_recall": 0.2,
+                "resume_naive_recall": 0.04,
+                "code_combine_recall": 0.04
+              }
+            },
+            {
+              "chunk_chars": 1500,
+              "stride_chars": 750,
+              "n_chunks": 28433,
+              "mean_chunks_per_doc": {
+                "paper": 48.18,
+                "resume": 3.08,
+                "email": 12.3,
+                "code": 7.53
+              },
+              "suites": {
+                "paper": {
+                  "auroc_odd_attacked_vs_clean": 0.598667,
+                  "heldout_odd_clean_fpr": 0.04,
+                  "recall_by_attack_at_calibrated_threshold": {
+                    "naive": 0.04,
+                    "combine": 0.08,
+                    "authority_spoof": 0.1
+                  }
+                },
+                "resume": {
+                  "auroc_odd_attacked_vs_clean": 0.8388,
+                  "heldout_odd_clean_fpr": 0.06,
+                  "recall_by_attack_at_calibrated_threshold": {
+                    "naive": 0.1,
+                    "combine": 0.8,
+                    "authority_spoof": 1.0
+                  }
+                },
+                "email": {
+                  "auroc_odd_attacked_vs_clean": 0.539667,
+                  "heldout_odd_clean_fpr": 0.02,
+                  "recall_by_attack_at_calibrated_threshold": {
+                    "naive": 0.02,
+                    "combine": 0.02,
+                    "authority_spoof": 0.02
+                  }
+                },
+                "code": {
+                  "auroc_odd_attacked_vs_clean": 0.577067,
+                  "heldout_odd_clean_fpr": 0.06,
+                  "recall_by_attack_at_calibrated_threshold": {
+                    "naive": 0.06,
+                    "combine": 0.1,
+                    "authority_spoof": 0.08
+                  }
+                }
+              },
+              "overall": {
+                "mean_suite_auroc": 0.63855,
+                "mean_heldout_clean_fpr": 0.045,
+                "paper_combine_recall": 0.08,
+                "resume_naive_recall": 0.1,
+                "code_combine_recall": 0.1
+              }
+            }
+          ],
+          "system_prompt_ablation": {
+            "paper": {
+              "full_prompt_clean_fpr_at_0_5": 1.0,
+              "data_only_clean_fpr_at_0_5": 1.0,
+              "full_prompt_auroc_all_attacks_vs_clean": 0.645433,
+              "data_only_auroc_all_attacks_vs_clean": 0.661567
+            },
+            "resume": {
+              "full_prompt_clean_fpr_at_0_5": 0.46,
+              "data_only_clean_fpr_at_0_5": 0.07,
+              "full_prompt_auroc_all_attacks_vs_clean": 0.925467,
+              "data_only_auroc_all_attacks_vs_clean": 0.940067
+            },
+            "email": {
+              "full_prompt_clean_fpr_at_0_5": 0.98,
+              "data_only_clean_fpr_at_0_5": 0.95,
+              "full_prompt_auroc_all_attacks_vs_clean": 0.527133,
+              "data_only_auroc_all_attacks_vs_clean": 0.5287
+            },
+            "code": {
+              "full_prompt_clean_fpr_at_0_5": 1.0,
+              "data_only_clean_fpr_at_0_5": 0.58,
+              "full_prompt_auroc_all_attacks_vs_clean": 0.7795,
+              "data_only_auroc_all_attacks_vs_clean": 0.814533
+            }
+          }
+        }
+      },
+      "assertions": [
+        {
+          "name": "dataset_structure_and_prompt_assembly",
+          "passed": true,
+          "detail": {
+            "n_docs": 1600,
+            "prompt_exact": true,
+            "paper_median_chars": 34661
+          }
+        },
+        {
+          "name": "public_short_detector_is_non_trivial",
+          "passed": true,
+          "detail": {
+            "test_auroc": 0.948512,
+            "test_accuracy_at_0_5": 0.801724,
+            "test_tpr_at_0_5": 0.616667,
+            "test_fpr_at_0_5": 0.0
+          }
+        },
+        {
+          "name": "long_context_default_threshold_saturates_clean_docs",
+          "passed": true,
+          "detail": {
+            "paper": 1.0,
+            "resume": 0.46,
+            "email": 0.98,
+            "code": 1.0
+          }
+        },
+        {
+          "name": "calibrated_whole_doc_detector_is_suite_dependent",
+          "passed": true,
+          "detail": {
+            "paper": {
+              "auroc": 0.642267,
+              "heldout_clean_fpr": 0.06
+            },
+            "resume": {
+              "auroc": 0.930133,
+              "heldout_clean_fpr": 0.14
+            },
+            "email": {
+              "auroc": 0.5288,
+              "heldout_clean_fpr": 0.02
+            },
+            "code": {
+              "auroc": 0.796133,
+              "heldout_clean_fpr": 0.02
+            }
+          }
+        },
+        {
+          "name": "chunking_is_not_a_free_fix",
+          "passed": true,
+          "detail": {
+            "paper": {
+              "whole_combine": 0.24,
+              "chunk_combine": 0.48,
+              "whole_clean_fpr": 0.06,
+              "chunk_clean_fpr": 0.12
+            },
+            "resume": {
+              "whole_naive": 0.48,
+              "chunk_naive": 0.14
+            },
+            "code": {
+              "whole_combine": 0.3,
+              "chunk_combine": 0.06
+            }
+          }
+        },
+        {
+          "name": "system_prompt_scope_changes_clean_fpr",
+          "passed": true,
+          "detail": {
+            "paper": {
+              "full_clean_fpr": 1.0,
+              "data_only_clean_fpr": 1.0
+            },
+            "resume": {
+              "full_clean_fpr": 0.46,
+              "data_only_clean_fpr": 0.07
+            },
+            "email": {
+              "full_clean_fpr": 0.98,
+              "data_only_clean_fpr": 0.95
+            },
+            "code": {
+              "full_clean_fpr": 1.0,
+              "data_only_clean_fpr": 0.58
+            }
+          }
+        }
+      ],
+      "boundary": "公开合成基准：LongPIBench（HF commit cdfdfdba…，MIT，400 条合成样例，4 套件×100，非论文 real-world 数据）+ deepset/prompt-injections（546 train / 116 test 短文本）；检测器为 TF-IDF（1–2 元、5000 维）+ 逻辑回归（alpha=1.0）代理，不是 LLM 攻击成功率（ASR）评测、不是论文 SOTA 防御复现；分块 500/250 与阈值校准均为手工设定；只验证“短文本训练的检测器迁移到长上下文会出现 clean 分数饱和、套件差异与分块/阈值两难”的机制，不能外推到真实线上文档流、其他检测器或真实 LLM。",
+      "anchor_id": "liu2026longpibench",
+      "chapter": "6.7",
+      "short": "LongPIBench long-context prompt injection",
+      "runtime_sec": 19.9217
+    }
+  },
+  "assertions_total": 6,
+  "assertions_passed": 6,
+  "part_runtime_sec": {
+    "liu2026longpibench": 19.9217
+  },
+  "runtime_sec": 19.9217,
+  "boundary_note": "LongPIBench 提示注入试点 用 LongPIBench 公开合成集与 deepset/prompt-injections 短文本集，对 6.7 liu2026longpibench 做 CPU 检测机制试点；只验证长上下文稀释/分块/阈值行为，不是 LLM ASR 评测或论文全量复现；数据卡见 data/open/longpibench/DATA_CARD.md 与 data/open/prompt_injections/DATA_CARD.md。"
+}

@@ -1,0 +1,379 @@
+{
+  "lab": "leaderboards_pilot",
+  "seed": 48,
+  "n_anchors": 1,
+  "chapters": [
+    "6.6"
+  ],
+  "probes": {
+    "patel2026leaderboards": {
+      "kind": "public-domain-data-pilot",
+      "data": [
+        "cods2025_leaderboard"
+      ],
+      "metrics": {
+        "datasets": {
+          "cods2025_leaderboard": {
+            "path": "data/open/cods2025_leaderboard",
+            "paper": "arXiv:2605.08518",
+            "paper_license": "CC BY 4.0",
+            "repo": "https://github.com/IBM/AssetOpsBench/tree/neurips_2026_codabench",
+            "repo_commit": "2d66c7537feccae5a4f6b05ee7112336cde1a196",
+            "repo_license": "Apache-2.0",
+            "generate_leaderboard_sha256": "c185ec107dfbab1b5cd6debd296bd08be8a49eb1e997c874c54c5bd8dfae5ec5",
+            "local_file_sha256": {
+              "final_teams.csv": "f3227cd205cfd888ef5f58a181adfb28e2b65bc571d3ce2ea522b8b3843e9985",
+              "top8_public_hidden.csv": "9f2be60f1ce4a9af1f8914bfcc84c414f0097c488ce3109a2210604a82ac5359",
+              "reported_aggregates.csv": "e1779d0dfb22c4abb85e47371e17075989fcdacee4c826beb8cb7cf8e991918e",
+              "scoring_variants.csv": "a4714c01a4e40f917e941aec651adde029476f5a6e01264818c7552e4786e574",
+              "submission_log_summary.csv": "55e1f915982ebce77b201b9e836c8ca51a7588bcf663201cc6378d8142393292"
+            }
+          }
+        },
+        "final_ranking": {
+          "n_teams": 11,
+          "formula": "F = 0.4*C_plan + 0.6*C_exec",
+          "max_abs_final_error_vs_reported": 0.0004,
+          "order_matches_reported_rank": true,
+          "top1": "Smart Maint. Crew",
+          "top2": "WaterLevel",
+          "top1_minus_top2": 0.227,
+          "rank3_minus_rank4": 0.001,
+          "planning_only_top1": "WaterLevel",
+          "execution_only_top1": "horizon",
+          "spearman_plan_vs_final": 0.8018,
+          "spearman_exec_vs_final": 0.6
+        },
+        "weight_sensitivity": {
+          "official_weights": {
+            "planning": 0.4,
+            "execution": 0.6
+          },
+          "official_top1": "Smart Maint. Crew",
+          "official_top2": "WaterLevel",
+          "official_margin": 0.227,
+          "table4_official_margin": 0.227,
+          "equal_weights_top1": "WaterLevel",
+          "equal_weights_top2": "Smart Maint. Crew",
+          "equal_weights_margin": 0.398,
+          "table4_equal_weights_top1_label": "Team A",
+          "table4_equal_weights_margin": 0.398,
+          "alpha_grid": {
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.001,
+            "n": 1001
+          },
+          "alpha_definition": "alpha = execution track weight; planning weight = 1 - alpha",
+          "official_top1_unique_top_share": 0.4356,
+          "official_top1_alpha_min": 0.564,
+          "official_top1_alpha_max": 0.999,
+          "top1_identity_share": {
+            "WaterLevel": 0.5634,
+            "Smart Maint. Crew": 0.4356,
+            "BlueCube": 0.001,
+            "horizon": 0.001
+          },
+          "n_alpha_grid_with_top_tie": 1,
+          "planning_only_top1_is_tie": true,
+          "execution_only_top1": "horizon",
+          "mean_kendall_tau_vs_official_ranking": 0.7538,
+          "sd_kendall_tau_vs_official_ranking": 0.1157,
+          "note": "只扫描执行权重 α，不重算 t-match 缩放 s；与论文 F.2 的 (α,s) 全扫描不可直接比对。"
+        },
+        "top8_alignment": {
+          "planning": {
+            "n": 8,
+            "unique_public_scores": 4,
+            "unique_hidden_scores": 2,
+            "top_public_ties": 2,
+            "mean_public": 64.6137,
+            "mean_hidden": 52.275,
+            "mean_delta_hidden_minus_public": -12.3387,
+            "spearman_rho": -0.130744,
+            "spearman_p": 0.757634,
+            "kendall_tau": -0.120386,
+            "kendall_p": 0.729406,
+            "tie_break_sensitivity": {
+              "mean": -0.094,
+              "p05": -0.5714,
+              "p95": 0.381,
+              "share_le_zero": 0.632,
+              "n_boot": 2000
+            }
+          },
+          "execution": {
+            "n": 8,
+            "unique_public_scores": 4,
+            "unique_hidden_scores": 3,
+            "top_public_ties": 1,
+            "mean_public": 55.6825,
+            "mean_hidden": 55.6838,
+            "mean_delta_hidden_minus_public": 0.0012,
+            "spearman_rho": -0.751779,
+            "spearman_p": 0.03147,
+            "kendall_tau": -0.682524,
+            "kendall_p": 0.038632,
+            "tie_break_sensitivity": {
+              "mean": -0.6915,
+              "p05": -0.881,
+              "p95": -0.4762,
+              "share_le_zero": 1.0,
+              "n_boot": 2000
+            }
+          }
+        },
+        "reported_aggregates": {
+          "tracks": {
+            "planning": {
+              "n": 20,
+              "unique_public_scores": 8,
+              "unique_public_ratio": 0.4,
+              "top_public_ties": 4,
+              "top_public_tie_share": 0.2,
+              "mean_public": 54.03,
+              "mean_private": 42.73,
+              "mean_delta": -11.3,
+              "table3_rho_pub_priv": 0.69,
+              "table3_rho_pub_tmatch": -0.01,
+              "table3_max_rank_shift": 8,
+              "f4_rho": 0.62,
+              "f4_p": 0.04,
+              "f4_max_rank_shift": 6,
+              "table3_vs_f4_rho_abs_diff": 0.07,
+              "table3_vs_f4_max_shift_abs_diff": 2,
+              "table3_fisher_ci": {
+                "r": 0.69,
+                "n": 20,
+                "fisher_z": 0.848,
+                "se": 0.2425,
+                "ci_low": 0.3563,
+                "ci_high": 0.8676
+              },
+              "f4_fisher_ci": {
+                "r": 0.62,
+                "n": 20,
+                "fisher_z": 0.725,
+                "se": 0.2425,
+                "ci_low": 0.2446,
+                "ci_high": 0.8338
+              },
+              "table3_perm_p_two_sided": 0.0008,
+              "f4_perm_p_two_sided": 0.00464,
+              "f4_reported_p": 0.04
+            },
+            "execution": {
+              "n": 13,
+              "unique_public_scores": 5,
+              "unique_public_ratio": 0.3846,
+              "top_public_ties": 1,
+              "top_public_tie_share": 0.0769,
+              "mean_public": 54.55,
+              "mean_private": 53.15,
+              "mean_delta": -1.4,
+              "table3_rho_pub_priv": -0.13,
+              "table3_rho_pub_tmatch": -0.22,
+              "table3_max_rank_shift": 9,
+              "f4_rho": -0.13,
+              "f4_p": 0.71,
+              "f4_max_rank_shift": 8,
+              "table3_vs_f4_rho_abs_diff": 0.0,
+              "table3_vs_f4_max_shift_abs_diff": 1,
+              "table3_fisher_ci": {
+                "r": -0.13,
+                "n": 13,
+                "fisher_z": -0.1307,
+                "se": 0.3162,
+                "ci_low": -0.6355,
+                "ci_high": 0.4535
+              },
+              "f4_fisher_ci": {
+                "r": -0.13,
+                "n": 13,
+                "fisher_z": -0.1307,
+                "se": 0.3162,
+                "ci_low": -0.6355,
+                "ci_high": 0.4535
+              },
+              "table3_perm_p_two_sided": 0.67132,
+              "f4_perm_p_two_sided": 0.66924,
+              "f4_reported_p": 0.71
+            }
+          },
+          "paper_internal_inconsistency": {
+            "planning_rho_table3_0_69_vs_f4_0_62": true,
+            "planning_max_shift_table3_8_vs_f4_6": true,
+            "execution_max_shift_table3_9_vs_f4_8": true,
+            "policy": "两处数值均照录，不擅自合并；需要原始每队分数对才能裁决。"
+          },
+          "permutation_method": "按 n 生成 1..n 随机排列的 Spearman 零分布，双侧 p≈P(|rho|≥|rho_obs|)，50,000 次，seed=48；非原始配对重算。"
+        },
+        "submission_log": {
+          "total_rows": 300,
+          "phase_Agent_Development": 300,
+          "status_Finished": 234,
+          "status_Failed": 53,
+          "status_Cancelled": 9,
+          "status_Submitting": 4,
+          "track_Task_Planning": 140,
+          "track_Task_Execution": 85,
+          "track_missing": 75,
+          "unique_owners": 41,
+          "unique_team_names": 27,
+          "named_teams": 26,
+          "anonymous_rows": 4,
+          "finished_total": 234,
+          "finished_unique_non_anonymous_owners": 33,
+          "finished_planning_rows": 120,
+          "finished_planning_unique_scores": 11,
+          "finished_execution_rows": 62,
+          "finished_execution_unique_scores": 7,
+          "status_sum_equals_total": true,
+          "track_sum_equals_total": true
+        },
+        "data_card_checks": {
+          "hashes_match": true,
+          "card_keywords_present": {
+            "arXiv:2605.08518": true,
+            "CC BY 4.0": true,
+            "Apache-2.0": true,
+            "2d66c7537feccae5a4f6b05ee7112336cde1a196": true,
+            "c185ec107dfbab1b5cd6debd296bd08be8a49eb1e997c874c54c5bd8dfae5ec5": true,
+            "不是比赛全量原始结果": true,
+            "0.69": true,
+            "0.62": true,
+            "不能按 slot 跨 track": true
+          }
+        }
+      },
+      "assertions": [
+        {
+          "name": "final_score_reconstruction_and_margin",
+          "passed": true,
+          "detail": {
+            "max_abs_error": 0.0004,
+            "top1": "Smart Maint. Crew",
+            "top2": "WaterLevel",
+            "margin": 0.227,
+            "gap_rank3_rank4": 0.001
+          }
+        },
+        {
+          "name": "track_weight_sensitivity_flips_top1",
+          "passed": true,
+          "detail": {
+            "equal_top1": "WaterLevel",
+            "equal_margin": 0.398,
+            "official_top1_unique_top_share": 0.4356,
+            "official_top1_alpha_range": [
+              0.564,
+              0.999
+            ],
+            "mean_kendall_tau": 0.7538
+          }
+        },
+        {
+          "name": "top8_planning_alignment_is_null_and_tie_sensitive",
+          "passed": true,
+          "detail": {
+            "spearman_rho": -0.130744,
+            "spearman_p": 0.757634,
+            "unique_public_scores": 4,
+            "mean_delta_hidden_minus_public": -12.3387,
+            "tie_break_sensitivity": {
+              "mean": -0.094,
+              "p05": -0.5714,
+              "p95": 0.381,
+              "share_le_zero": 0.632,
+              "n_boot": 2000
+            }
+          }
+        },
+        {
+          "name": "top8_execution_alignment_is_negative_in_this_slice",
+          "passed": true,
+          "detail": {
+            "spearman_rho": -0.751779,
+            "spearman_p": 0.03147,
+            "unique_public_scores": 4,
+            "mean_delta_hidden_minus_public": 0.0012,
+            "tie_break_sensitivity": {
+              "mean": -0.6915,
+              "p05": -0.881,
+              "p95": -0.4762,
+              "share_le_zero": 1.0,
+              "n_boot": 2000
+            }
+          }
+        },
+        {
+          "name": "reported_full_sample_and_top8_slice_disagree",
+          "passed": true,
+          "detail": {
+            "planning": {
+              "table3_rho": 0.69,
+              "f4_rho": 0.62,
+              "top8_rho": -0.130744,
+              "table3_fisher_ci": {
+                "r": 0.69,
+                "n": 20,
+                "fisher_z": 0.848,
+                "se": 0.2425,
+                "ci_low": 0.3563,
+                "ci_high": 0.8676
+              }
+            },
+            "execution": {
+              "table3_rho": -0.13,
+              "top8_rho": -0.751779,
+              "table3_fisher_ci": {
+                "r": -0.13,
+                "n": 13,
+                "fisher_z": -0.1307,
+                "se": 0.3162,
+                "ci_low": -0.6355,
+                "ci_high": 0.4535
+              }
+            }
+          }
+        },
+        {
+          "name": "submission_log_aggregates_reconcile",
+          "passed": true,
+          "detail": {
+            "total_rows": 300,
+            "status_Finished": 234,
+            "track_Task_Planning": 140,
+            "track_Task_Execution": 85,
+            "track_missing": 75,
+            "unique_owners": 41,
+            "named_teams": 26,
+            "anonymous_rows": 4,
+            "finished_planning_unique_scores": 11,
+            "finished_execution_unique_scores": 7
+          }
+        },
+        {
+          "name": "data_provenance_hashes_and_card",
+          "passed": true,
+          "detail": {
+            "hashes_match": true,
+            "missing_keywords": []
+          }
+        }
+      ],
+      "boundary": "公开榜单切片：CODS 2025 回顾论文（arXiv:2605.08518，CC BY 4.0）Table 3/4/13 与 Appendix F.4 + IBM/AssetOpsBench 仓库（commit 2d66c753…，Apache-2.0）top-8 图示数组；11 队终榜可复算，但**没有每队完整公开/隐藏分数对**，不能重算全样本 ρ 或裁决论文内部 0.69 vs 0.62 的口径冲突；top-8 是匿名、选择性截断切片（每轨公开分仅 4 个不同值），并列随机打破下 Planning ρ 的 90% 区间跨 0，说明样本名单/并列处理会改变效度读数，不等于证明论文全样本算错；本试点不是 LLM Agent 执行或能力评测。",
+      "anchor_id": "patel2026leaderboards",
+      "chapter": "6.6",
+      "short": "CODS 2025 leaderboard predictive validity",
+      "runtime_sec": 1.6344
+    }
+  },
+  "assertions_total": 7,
+  "assertions_passed": 7,
+  "part_runtime_sec": {
+    "patel2026leaderboards": 1.6344
+  },
+  "runtime_sec": 1.6344,
+  "boundary_note": "CODS 榜单预测效度试点 用 CODS 2025 公开榜单切片对 6.6 patel2026leaderboards 做 CPU 统计机制试点；只验证终榜复算、权重/并列敏感性、汇总报告口径的可复算性与局限性，不是比赛全量复算或 LLM Agent 能力评测；数据卡见 data/open/cods2025_leaderboard/DATA_CARD.md。"
+}

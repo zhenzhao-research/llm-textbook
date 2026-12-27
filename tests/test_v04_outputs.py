@@ -81,7 +81,7 @@ def test_v04_lab_contract(ch, lab):
     assert json.loads(json.dumps(data, ensure_ascii=False)) == data
 
 
-def test_b10_metrics():
+def test_ch01_ch03_metrics():
     m1 = json.loads((ROOT / "outputs/v04/ch01.json").read_text(encoding="utf-8"))["metrics"]
     assert m1["response_loss_end"] < m1["response_loss_start"]
     assert m1["response_only_valid"]["exact_match"] >= m1["full_mask_valid"]["exact_match"]
@@ -93,7 +93,7 @@ def test_b10_metrics():
     assert m3["headline_train_accuracy"] > 0.8
     assert m3["beta_runs"][-1]["mean_abs_log_ratio"] < m3["beta_runs"][0]["mean_abs_log_ratio"]
 
-def test_b11_metrics():
+def test_ch05_ch08_metrics():
     m5 = json.loads((ROOT / "outputs/v04/ch05.json").read_text(encoding="utf-8"))["metrics"]
     assert m5["by_n"]["8"]["best_of_n_orm"] > m5["by_n"]["1"]["best_of_n_orm"]
     assert m5["prm_ranking_accuracy"] > 0.95
@@ -109,7 +109,7 @@ def test_b11_metrics():
     assert m8["merge_sweep"][-1]["mean"] is not None
 
 
-def test_b11_components():
+def test_components():
     from llmbook.posttrain.rl_engineering import hacking_report, token_importance_ratio
     from llmbook.posttrain.synth_merge import merge_task_vectors, task_vector
     from llmbook.posttrain.test_time import best_of_n, majority_vote, orm_score

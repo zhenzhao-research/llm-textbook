@@ -4,23 +4,23 @@
 
 | 实验名称 | 章节 | 脚本入口 | 冻结输出 |
 |---|---|---|---|
-| 前沿锚点解析探针 I | 2.4、2.5、2.7、2.8、3.2、3.3、3.6 | `labs/frontier/b37_anchor_probes.py` | `outputs/vApp/b37_anchor_probes.json` |
-| 前沿锚点解析探针 II | 1.2、1.4、2.2、3.4、5.2、6.3、8.2、9.2 | `labs/frontier/b41_anchor_probes.py` | `outputs/vApp/b41_anchor_probes.json` |
-| 前沿锚点解析探针 III | 0.3、1.1、2.3、3.1、4.3、4.4、5.2、5.4、6.5、7.3、8.1、9.3 | `labs/frontier/b42_anchor_probes.py` | `outputs/vApp/b42_anchor_probes.json` |
-| 前沿锚点解析探针 IV | 0.6、1.1、1.3、1.7、3.4、4.2、4.5、4.7、4.8、8.3、9.1 | `labs/frontier/b43_anchor_probes.py` | `outputs/vApp/b43_anchor_probes.json` |
-| 前沿锚点解析探针 V | 0.2、0.4、0.5、1.5、1.6、4.6、6.6、8.6、9.4 | `labs/frontier/b44_anchor_probes.py` | `outputs/vApp/b44_anchor_probes.json` |
-| 前沿锚点解析探针 VI | 0.3、0.5、0.6、1.2、1.4、2.2、4.3、4.4、4.5、4.7、4.8、5.3、6.5、7.3、8.2 | `labs/frontier/b45_anchor_probes.py` | `outputs/vApp/b45_anchor_probes.json` |
-| 领域数据试点（分布漂移、校准与遗忘） | 8.1、8.6、9.1 | `labs/frontier/b46_domain_data_pilots.py` | `outputs/vApp/b46_domain_data_pilots.json` |
-| 公开数据审计（UCI Adult 官方文件字段级核对等） | 数据卡 | `tools/audit_open_data.py` | `outputs/vApp/b47_open_data_audit.json` |
-| LongPIBench 长上下文提示注入试点 | 6.7 | `labs/frontier/b47_longpibench_pilot.py` | `outputs/vApp/b47_longpibench_pilot.json` |
-| CODS 2025 榜单预测效度试点 | 6.6 | `labs/frontier/b48_leaderboards_pilot.py` | `outputs/vApp/b48_leaderboards_pilot.json` |
-| SmolLM2-135M 压缩交互试点 | 3.5 | `labs/frontier/b49_compression_pilot.py` | `outputs/vApp/b49_compression_pilot.json` |
-| 压缩稳定性、LoRA 多 seed 与 CPU 系统观测 | 3.5 | `labs/frontier/b50_compression_stability.py` | `outputs/vApp/b50_compression_stability.json` |
-| tiny-SAE steering 机制试点 | 8.4 | `labs/frontier/b51_sae_steering_pilot.py` | `outputs/vApp/b51_sae_steering_pilot.json` |
-| HC3 改写攻击鲁棒性试点（原始双向改写协议） | 9.2 | `labs/frontier/b52_paraphrase_robustness.py` | `outputs/vApp/b52_paraphrase_robustness.json` |
-| 改写协议复核（严格 AI-only）与 T5 / NLI 扩展 | 9.2 | `labs/frontier/b53_paraphrase_protocol_replication.py` | `outputs/vApp/b53_paraphrase_protocol_replication.json` |
-| T5 三 seed 稳定性与冷启动复核 | 9.2 | `labs/frontier/b54_t5_seed_stability.py` | `outputs/vApp/b54_t5_seed_stability.json` |
-| Qwen 三 seed 稳定性复核 | 9.2 | `labs/frontier/b55_qwen_seed_stability.py` | `outputs/vApp/b55_qwen_seed_stability.json` |
+| 前沿锚点解析探针 I | 2.4、2.5、2.7、2.8、3.2、3.3、3.6 | `labs/frontier/anchor_probes_1.py` | `outputs/vApp/anchor_probes_1.json` |
+| 前沿锚点解析探针 II | 1.2、1.4、2.2、3.4、5.2、6.3、8.2、9.2 | `labs/frontier/anchor_probes_2.py` | `outputs/vApp/anchor_probes_2.json` |
+| 前沿锚点解析探针 III | 0.3、1.1、2.3、3.1、4.3、4.4、5.2、5.4、6.5、7.3、8.1、9.3 | `labs/frontier/anchor_probes_3.py` | `outputs/vApp/anchor_probes_3.json` |
+| 前沿锚点解析探针 IV | 0.6、1.1、1.3、1.7、3.4、4.2、4.5、4.7、4.8、8.3、9.1 | `labs/frontier/anchor_probes_4.py` | `outputs/vApp/anchor_probes_4.json` |
+| 前沿锚点解析探针 V | 0.2、0.4、0.5、1.5、1.6、4.6、6.6、8.6、9.4 | `labs/frontier/anchor_probes_5.py` | `outputs/vApp/anchor_probes_5.json` |
+| 前沿锚点解析探针 VI | 0.3、0.5、0.6、1.2、1.4、2.2、4.3、4.4、4.5、4.7、4.8、5.3、6.5、7.3、8.2 | `labs/frontier/anchor_probes_6.py` | `outputs/vApp/anchor_probes_6.json` |
+| 领域数据试点（分布漂移、校准与遗忘） | 8.1、8.6、9.1 | `labs/frontier/domain_data_pilots.py` | `outputs/vApp/domain_data_pilots.json` |
+| 公开数据审计（UCI Adult 官方文件字段级核对等） | 数据卡 | `tools/audit_open_data.py` | `outputs/vApp/open_data_audit.json` |
+| LongPIBench 长上下文提示注入试点 | 6.7 | `labs/frontier/longpibench_pilot.py` | `outputs/vApp/longpibench_pilot.json` |
+| CODS 2025 榜单预测效度试点 | 6.6 | `labs/frontier/leaderboards_pilot.py` | `outputs/vApp/leaderboards_pilot.json` |
+| SmolLM2-135M 压缩交互试点 | 3.5 | `labs/frontier/compression_pilot.py` | `outputs/vApp/compression_pilot.json` |
+| 压缩稳定性、LoRA 多 seed 与 CPU 系统观测 | 3.5 | `labs/frontier/compression_stability.py` | `outputs/vApp/compression_stability.json` |
+| tiny-SAE steering 机制试点 | 8.4 | `labs/frontier/sae_steering_pilot.py` | `outputs/vApp/sae_steering_pilot.json` |
+| HC3 改写攻击鲁棒性试点（原始双向改写协议） | 9.2 | `labs/frontier/paraphrase_robustness.py` | `outputs/vApp/paraphrase_robustness.json` |
+| 改写协议复核（严格 AI-only）与 T5 / NLI 扩展 | 9.2 | `labs/frontier/paraphrase_protocol_replication.py` | `outputs/vApp/paraphrase_protocol_replication.json` |
+| T5 三 seed 稳定性与冷启动复核 | 9.2 | `labs/frontier/t5_seed_stability.py` | `outputs/vApp/t5_seed_stability.json` |
+| Qwen 三 seed 稳定性复核 | 9.2 | `labs/frontier/qwen_seed_stability.py` | `outputs/vApp/qwen_seed_stability.json` |
 
 ## 通用复现约定
 

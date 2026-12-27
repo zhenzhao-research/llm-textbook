@@ -13,7 +13,7 @@
 - 全文禁止 [待查]/TBD/待补/TODO。
 
 用法：
-  python tools/lint_frontier.py --scope b0
+  python tools/lint_frontier.py --scope baseline
   python tools/lint_frontier.py --chapter 1.3
   python tools/lint_frontier.py --scope all
 """
@@ -50,7 +50,7 @@ VOL_SECTIONS = [
     "## 2 个可能被推翻的判断", "## 观察项（未核验）", "## 豁免说明",
     "## 本卷学生延伸阅读",
 ]
-B0_EXPECTED = {
+BASELINE_EXPECTED = {
     "0.1": {"policy": "exempt", "chapter_class": "A", "freshness": "EXEMPT"},
     "1.3": {"policy": "required", "chapter_class": "A", "freshness": "STABLE"},
     "4.4": {"policy": "required", "chapter_class": "B", "freshness": "FAST"},
@@ -158,8 +158,8 @@ def run_lint(root: Path, scope: str, chapter: str | None, as_of_override: date |
 
     if chapter:
         target = [chapter]
-    elif scope == "b0":
-        target = [norm_chapter(c) for c in coverage.get("b0_scope", [])]
+    elif scope == "baseline":
+        target = [norm_chapter(c) for c in coverage.get("baseline_scope", [])]
     else:
         target = sorted(ALL_67, key=lambda s: tuple(int(x) for x in s.split(".")))
 
@@ -172,10 +172,10 @@ def run_lint(root: Path, scope: str, chapter: str | None, as_of_override: date |
     bib_text = bib_path.read_text(encoding="utf-8") if bib_path.exists() else ""
     bib = parse_bibtex(strip_comments(bib_text))
 
-    add("coverage_has_b0_scope",
-        set(coverage.get("b0_scope", [])) == set(B0_EXPECTED)
-        and len(cov_ch) >= len(coverage.get("b0_scope", [])),
-        f"coverage entries={len(cov_ch)}, b0_scope={coverage.get('b0_scope')}")
+    add("coverage_has_baseline_scope",
+        set(coverage.get("baseline_scope", [])) == set(BASELINE_EXPECTED)
+        and len(cov_ch) >= len(coverage.get("baseline_scope", [])),
+        f"coverage entries={len(cov_ch)}, baseline_scope={coverage.get('baseline_scope')}")
     if not chapter and scope == "all":
         missing_cov = [c for c in target if c not in cov_ch]
         add("coverage_covers_all_67", not missing_cov,
@@ -191,11 +191,11 @@ def run_lint(root: Path, scope: str, chapter: str | None, as_of_override: date |
         add("coverage_entry_exists", bool(c), "coverage entry present", ch)
         add("policy_required_or_exempt", policy in {"required", "exempt"}, f"policy={policy}", ch)
 
-        if ch in B0_EXPECTED:
-            exp = B0_EXPECTED[ch]
+        if ch in BASELINE_EXPECTED:
+            exp = BASELINE_EXPECTED[ch]
             ok = all(c.get(k) == exp[k] for k in exp)
             got = {k: c.get(k) for k in exp}
-            add("b0_policy_class_freshness_match", ok,
+            add("baseline_policy_class_freshness_match", ok,
                 f"expected={exp}, got={got}", ch)
 
         doc_path = doc_path_for(ch, coverage, root)
@@ -405,7 +405,7 @@ def run_lint(root: Path, scope: str, chapter: str | None, as_of_override: date |
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=ROOT)
-    ap.add_argument("--scope", choices=["b0", "all"], default="b0")
+    ap.add_argument("--scope", choices=["baseline", "all"], default="baseline")
     ap.add_argument("--chapter", default=None, help="只检查单章，如 1.3 或 0.1")
     ap.add_argument("--as-of", default=None, help="覆盖检查日期，如 2026-12-25")
     ap.add_argument("--json", action="store_true")

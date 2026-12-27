@@ -44,7 +44,7 @@
 - `policy_version: "v2.3"`、`default_policy: "required"`；67 章全部登记（66 章 `required` + 0.1 `exempt`）。
 - 每章字段：`policy`（`required` / `exempt`）、`doc`、`chapter_class`（`A`–`D`）、`freshness`（`FAST` / `STABLE` / `EXEMPT`）、`last_verified_at`、`verified_by`。
 - FAST 章 `last_verified_at` 距检查日 ≤90 天；STABLE ≤180 天；EXEMPT 跳过天数检查但检查 `revisit_on`（须晚于 `as_of` 且 ≤366 天）。
-- `b0_scope` 固定列出 `0.1, 1.3, 4.4, 5.1, 8.1` 五个基线章，供 `lint_frontier.py --scope b0` 快速检查；`--scope all` 检查全部 67 章。
+- `baseline_scope` 固定列出 `0.1, 1.3, 4.4, 5.1, 8.1` 五个基线章，供 `lint_frontier.py --scope baseline` 快速检查；`--scope all` 检查全部 67 章。
 - 章号必须加引号，避免 YAML 把 `1.3` 解析成浮点。
 
 ## 3. `frontier/anchors.yaml`

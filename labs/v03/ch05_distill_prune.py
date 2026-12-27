@@ -156,7 +156,7 @@ def _draw(path: Path, curves: dict[str, list[dict[str, float]]], prune_bars: dic
 
 def main() -> dict[str, Any]:
     t0 = time.perf_counter()
-    torch.set_num_threads(1)  # B40: 固定单线程，保证剪枝通道与损失可复跑
+    torch.set_num_threads(1)  # 固定单线程：固定单线程，保证剪枝通道与损失可复跑
     teacher_cfg = GPTConfig(
         vocab_size=V, d_model=64, n_layer=2, n_head=4, d_ff=128, max_seq_len=SEQ_LEN,
     )
