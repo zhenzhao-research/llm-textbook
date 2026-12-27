@@ -105,19 +105,19 @@ llm-textbook/
 | 7.4 | `docs/volumes/v07/ch04.md` | `llmbook/multimodal/generation.py`、`labs/v07/ch04_generation.py` | `python -m labs.v07.ch04_generation` | `outputs/v07/ch04.json`；`plots/v07_ch04_generation.svg` |
 | 7.5 | `docs/volumes/v07/ch05.md` | `llmbook/multimodal/audio.py`、`labs/v07/ch05_audio.py` | `python -m labs.v07.ch05_audio` | `outputs/v07/ch05.json`；`plots/v07_ch05_audio.svg` |
 | 7.6 | `docs/volumes/v07/ch06.md` | `llmbook/multimodal/eval_protocol.py`、`labs/v07/ch06_eval_safety.py` | `python -m labs.v07.ch06_eval_safety` | `outputs/v07/ch06.json`；`plots/v07_ch06_hallucination.svg` |
-| 8.1 | `docs/samples/v08_ch01_eval_validity_frontier_gate.md` | `llmbook/eval/audit.py`、`labs/v08/ch01_audit.py`、`outputs/v08/ch01.json` | `python -m labs.v08.ch01_audit` | `outputs/v08/ch01.json`；`plots/v08_ch01_overlap_audit.svg` |
-| 8.2 | `docs/volumes/v08/ch02.md` | `llmbook/eval/stats.py`、`labs/v08/ch02_stats.py`、`outputs/v08/ch02.json` | `python -m labs.v08.ch02_stats` | `outputs/v08/ch02.json`；`plots/v08_ch02_stats.svg` |
-| 8.3 | `docs/volumes/v08/ch03.md` | `llmbook/eval/harness.py`、`labs/v08/ch03_harness.py`、`outputs/v08/ch03.json` | `python -m labs.v08.ch03_harness` | `outputs/v08/ch03.json`；`plots/v08_ch03_harness.svg` |
-| 8.4 | `docs/volumes/v08/ch04.md` | `llmbook/interp/{logit_lens,patching,heads,sae}.py`、`labs/v08/ch04_interp.py`、`outputs/v08/ch04.json` | `python -m labs.v08.ch04_interp` | `outputs/v08/ch04.json`；`plots/v08_ch04_interp.svg` |
-| 8.5 | `docs/volumes/v08/ch05.md` | `llmbook/safety/redteam.py`、`labs/v08/ch05_redteam.py`、`outputs/v08/ch05.json` | `python -m labs.v08.ch05_redteam` | `outputs/v08/ch05.json`；`plots/v08_ch05_redteam.svg` |
-| 8.6 | `docs/volumes/v08/ch06.md` | `llmbook/privacy/memory.py`、`labs/v08/ch06_privacy.py`、`outputs/v08/ch06.json` | `python -m labs.v08.ch06_privacy` | `outputs/v08/ch06.json`；`plots/v08_ch06_privacy.svg` |
-| 8.7 | `docs/volumes/v08/ch07.md` | `llmbook/eval/uncertainty.py`、`labs/v08/ch07_uncertainty.py`、`outputs/v08/ch07.json` | `python -m labs.v08.ch07_uncertainty` | `outputs/v08/ch07.json`；`plots/v08_ch07_uncertainty.svg` |
-| 9.1 | `docs/volumes/v09/ch01.md` | `llmbook/domain/risk.py`、`labs/v09/ch01_risk.py`、`outputs/v09/ch01.json` | `python -m labs.v09.ch01_risk` | `outputs/v09/ch01.json`；`plots/v09_ch01_risk.svg` |
-| 9.2 | `docs/volumes/v09/ch02.md` | `llmbook/domain/adversarial.py`、`labs/v09/ch02_adversarial.py`、`outputs/v09/ch02.json` | `python -m labs.v09.ch02_adversarial` | `outputs/v09/ch02.json`；`plots/v09_ch02_adversarial.svg` |
-| 9.3 | `docs/volumes/v09/ch03.md` | `llmbook/domain/codesandbox.py`、`labs/v09/ch03_codesandbox.py`、`outputs/v09/ch03.json` | `python -m labs.v09.ch03_codesandbox` | `outputs/v09/ch03.json`；`plots/v09_ch03_codesandbox.svg` |
-| 9.4 | `docs/volumes/v09/ch04.md` | `llmbook/domain/science.py`、`labs/v09/ch04_science.py`、`outputs/v09/ch04.json` | `python -m labs.v09.ch04_science` | `outputs/v09/ch04.json`；`plots/v09_ch04_science.svg` |
-| 9.5 | `docs/volumes/v09/ch05.md` | `llmbook/domain/frontier.py`、`labs/v09/ch05_frontier.py`、`outputs/v09/ch05.json` | `python -m labs.v09.ch05_frontier` | `outputs/v09/ch05.json`；`plots/v09_ch05_frontier.svg` |
-| 9.6 | `docs/volumes/v09/ch06.md` | `llmbook/domain/repro.py`、`labs/v09/ch06_repro.py`、`outputs/v09/ch06.json` | `python -m labs.v09.ch06_repro` | `outputs/v09/ch06.json`；`plots/v09_ch06_repro.svg` |
+| 8.1 | `docs/samples/v08_ch01_eval_validity_frontier_gate.md` | `llmbook/eval/audit.py`、`labs/v08/ch01_audit.py` | `python -m labs.v08.ch01_audit` | `outputs/v08/ch01.json`；`plots/v08_ch01_overlap_audit.svg` |
+| 8.2 | `docs/volumes/v08/ch02.md` | `llmbook/eval/stats.py`、`labs/v08/ch02_stats.py` | `python -m labs.v08.ch02_stats` | `outputs/v08/ch02.json`；`plots/v08_ch02_stats.svg` |
+| 8.3 | `docs/volumes/v08/ch03.md` | `llmbook/eval/harness.py`、`labs/v08/ch03_harness.py` | `python -m labs.v08.ch03_harness` | `outputs/v08/ch03.json`；`plots/v08_ch03_harness.svg` |
+| 8.4 | `docs/volumes/v08/ch04.md` | `llmbook/interp/{logit_lens,patching,heads,sae}.py`、`labs/v08/ch04_interp.py` | `python -m labs.v08.ch04_interp` | `outputs/v08/ch04.json`；`plots/v08_ch04_interp.svg` |
+| 8.5 | `docs/volumes/v08/ch05.md` | `llmbook/safety/redteam.py`、`labs/v08/ch05_redteam.py` | `python -m labs.v08.ch05_redteam` | `outputs/v08/ch05.json`；`plots/v08_ch05_redteam.svg` |
+| 8.6 | `docs/volumes/v08/ch06.md` | `llmbook/privacy/memory.py`、`labs/v08/ch06_privacy.py` | `python -m labs.v08.ch06_privacy` | `outputs/v08/ch06.json`；`plots/v08_ch06_privacy.svg` |
+| 8.7 | `docs/volumes/v08/ch07.md` | `llmbook/eval/uncertainty.py`、`labs/v08/ch07_uncertainty.py` | `python -m labs.v08.ch07_uncertainty` | `outputs/v08/ch07.json`；`plots/v08_ch07_uncertainty.svg` |
+| 9.1 | `docs/volumes/v09/ch01.md` | `llmbook/domain/risk.py`、`labs/v09/ch01_risk.py` | `python -m labs.v09.ch01_risk` | `outputs/v09/ch01.json`；`plots/v09_ch01_risk.svg` |
+| 9.2 | `docs/volumes/v09/ch02.md` | `llmbook/domain/adversarial.py`、`labs/v09/ch02_adversarial.py` | `python -m labs.v09.ch02_adversarial` | `outputs/v09/ch02.json`；`plots/v09_ch02_adversarial.svg` |
+| 9.3 | `docs/volumes/v09/ch03.md` | `llmbook/domain/codesandbox.py`、`labs/v09/ch03_codesandbox.py` | `python -m labs.v09.ch03_codesandbox` | `outputs/v09/ch03.json`；`plots/v09_ch03_codesandbox.svg` |
+| 9.4 | `docs/volumes/v09/ch04.md` | `llmbook/domain/science.py`、`labs/v09/ch04_science.py` | `python -m labs.v09.ch04_science` | `outputs/v09/ch04.json`；`plots/v09_ch04_science.svg` |
+| 9.5 | `docs/volumes/v09/ch05.md` | `llmbook/domain/frontier.py`、`labs/v09/ch05_frontier.py` | `python -m labs.v09.ch05_frontier` | `outputs/v09/ch05.json`；`plots/v09_ch05_frontier.svg` |
+| 9.6 | `docs/volumes/v09/ch06.md` | `llmbook/domain/repro.py`、`labs/v09/ch06_repro.py` | `python -m labs.v09.ch06_repro` | `outputs/v09/ch06.json`；`plots/v09_ch06_repro.svg` |
 
 ## 文档入口
 

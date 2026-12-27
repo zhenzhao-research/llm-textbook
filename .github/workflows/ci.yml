@@ -56,3 +56,6 @@ jobs:
 
       - name: Audit chapter depth red lines
         run: python tools/audit_depth.py
+
+      - name: Audit open data assertions
+        run: python tools/audit_open_data.py --no-write

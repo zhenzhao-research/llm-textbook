@@ -1,6 +1,6 @@
 # 5.1 推理数学与瓶颈：KV cache、prefill/decode 与 Roofline
 
-> v2.3 修订正文｜C 类 required｜STABLE｜建议学时 9h｜对应 `llmbook/inference/kvcache.py`、`llmbook/perf/roofline.py`、`labs/v05/ch01_inference.py`
+> v2.3 正文样章｜C 类 required｜STABLE｜建议学时 9h｜对应 `llmbook/inference/kvcache.py`、`llmbook/perf/roofline.py`、`labs/v05/ch01_inference.py`
 
 ## 定位与先修
 

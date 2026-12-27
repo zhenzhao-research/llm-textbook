@@ -1,6 +1,6 @@
 # 4.4 可验证奖励强化学习（RLVR）
 
-> v2.3 修订正文｜B 类 required｜FAST｜建议学时 10h｜对应 `llmbook/posttrain/grpo.py`、`labs/v04/ch04_bandit.py`、`labs/v04/ch04_rlvr.py`
+> v2.3 正文样章｜B 类 required｜FAST｜建议学时 10h｜对应 `llmbook/posttrain/grpo.py`、`labs/v04/ch04_bandit.py`、`labs/v04/ch04_rlvr.py`
 
 ## 定位与先修
 

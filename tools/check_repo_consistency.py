@@ -9,8 +9,9 @@
 1. 重新运行阅读层生成器，逐字节比较受跟踪的生成物，检查后恢复原文件；
 2. pyproject.toml 与 llmbook.__version__ 一致；
 3. docs/README/全本中的行内代码仓库路径与相对 Markdown 链接存在；
-4. README、EDITION、RELEASE、publication/README 中的大小/SHA-256 与本地文件一致；
-5. data/open/longpibench/checksums.sha256 与 dist/SHA256SUMS.txt（若存在）校验通过。
+4. README、EDITION、RELEASE、publication/README 中的大小/SHA-256 与本地文件一致，且这些读者文档不残留旧哈希；
+5. 第三方独立复算清单中仓库内冻结文件（data/、outputs/）的 SHA-256 与实际文件一致；
+6. data/open/longpibench/checksums.sha256 与 dist/SHA256SUMS.txt（若存在）校验通过。
 """
 from __future__ import annotations
 
@@ -231,6 +232,66 @@ def check_hashes(errors: list[str]) -> None:
             _check_file_claim(f"RELEASE:{name}", path, int(m.group(1).replace(",", "")), m.group(2), errors)
             checked_assets += 1
     print(f"[hash] release assets present and checked={checked_assets}/2")
+
+    # 3b) 读者文档中的所有 64 位哈希必须属于当前构建资产，防止旧哈希残留在说明正文
+    ed_text = (ROOT / "docs/EDITION_E1_20261227.md").read_text(encoding="utf-8")
+    m_pdf = re.search(r"\| 电子教学版 PDF \|.*?SHA-256 `([0-9a-f]{64})`", ed_text)
+    m_zip = re.search(
+        r"`llm-textbook_v2\.3-E1_teaching-edition_20261227\.zip` \| [\d,]+ 字节 \| `([0-9a-f]{64})`",
+        release,
+    )
+    if not m_pdf:
+        errors.append("docs/EDITION_E1_20261227.md: cannot parse PDF hash row")
+    if not m_zip:
+        errors.append("docs/RELEASE_v2.3-E1.md: cannot parse zip hash row")
+    allowed: set[str] = set()
+    for p in (book, tex, ROOT / "publication/book_e1.pdf"):
+        if p.is_file():
+            allowed.add(sha256(p))
+    if m_pdf:
+        allowed.add(m_pdf.group(1))
+    if m_zip:
+        allowed.add(m_zip.group(1))
+    pdf_path = ROOT / "publication/book_e1.pdf"
+    if m_pdf and pdf_path.is_file() and sha256(pdf_path) != m_pdf.group(1):
+        errors.append(
+            f"EDITION: publication PDF sha256 {sha256(pdf_path)} != declared {m_pdf.group(1)}"
+        )
+    m_release_pdf = re.search(
+        r"`llm-textbook_v2\.3-E1_teaching-edition_A4\.pdf` \| [\d,]+ 字节 \| `([0-9a-f]{64})`",
+        release,
+    )
+    if m_pdf and m_release_pdf and m_pdf.group(1) != m_release_pdf.group(1):
+        errors.append(
+            f"EDITION/RELEASE PDF hash mismatch: {m_pdf.group(1)} != {m_release_pdf.group(1)}"
+        )
+    reader_docs = ("README.md", "book/README.md", "docs/EDITION_E1_20261227.md", "docs/RELEASE_v2.3-E1.md", "publication/README.md")
+    for doc in reader_docs:
+        text = (ROOT / doc).read_text(encoding="utf-8")
+        stale = sorted({h for h in re.findall(r"\b[0-9a-f]{64}\b", text) if h not in allowed})
+        for h in stale:
+            errors.append(f"{doc}: stale or unknown SHA-256 {h}")
+    print(f"[hash] reader docs hash whitelist checked={len(reader_docs)}, allowed={len(allowed)}")
+
+    # 3c) 第三方独立复算清单：仓库内 data/、outputs/ 冻结文件的哈希必须与实际一致
+    checklist = ROOT / "docs/validation/第三方独立复算_任务清单与验收标准.md"
+    list_rows = 0
+    local_checked = 0
+    for line in checklist.read_text(encoding="utf-8").splitlines():
+        m = re.search(r"\|\s*`((?:data|outputs)/[^`]+)`\s*\|.*?`([0-9a-f]{64})`\s*\|", line)
+        if not m:
+            continue
+        list_rows += 1
+        target = ROOT / m.group(1)
+        if not target.is_file():
+            errors.append(f"independent recompute checklist: missing file {m.group(1)}")
+        elif sha256(target) != m.group(2):
+            errors.append(
+                f"independent recompute checklist: sha256 {sha256(target)} != declared {m.group(2)} for {m.group(1)}"
+            )
+        else:
+            local_checked += 1
+    print(f"[hash] independent recompute checklist local files checked={local_checked}/{list_rows}")
 
     # 4) SHA256SUMS 校验
     for sums, base in (

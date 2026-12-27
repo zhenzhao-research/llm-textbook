@@ -207,7 +207,7 @@ write_json(path: str | os.PathLike[str], data: dict) -> str
 
 ## 11. 测试
 
-`pytest -q` 覆盖：公共 API 的形状、数值与梯度测试，Lab 输出与契约校验，前沿 lint 正反例，公开数据审计与端到端脚本；当前基线 415 项全部通过（以实际运行结果为准）。
+`pytest -q` 覆盖：公共 API 的形状、数值与梯度测试，Lab 输出与契约校验，前沿 lint 正反例，公开数据审计与端到端脚本；当前基线 417 项全部通过（以实际运行结果为准）。
 
 ## 12. 公开版接口说明
 
@@ -424,10 +424,10 @@ mix_datasets(domains: dict[str, list[str]], weights: dict[str, float],
 
 ### 14.7 卷 2 数据模块实现口径
 
-- `build_profile` 规划写 `list[str]`，实际同时接受 `list[str] | list[dict]`。
-- `flag_contamination` 规划写 `flag_contamination(train, bench, threshold)`；实际为 `flag_contamination(train, bench, threshold=0.5, n=8)`。
-- 2.3 规划写 `train_few_steps(tokens, model, steps) -> dict`；实际 Lab 直接复用 `Trainer.train_epoch(max_steps=80)` 与 `eval_tokens`。
-- 2.2 必读规划稿写“Shin 等（2020）· 去重使训练数据更优”；按原文核验为 Lee 等（2022），正文与论文地图已更正。
+- `build_profile` 早期设计稿写 `list[str]`，实际同时接受 `list[str] | list[dict]`。
+- `flag_contamination` 早期设计稿写 `flag_contamination(train, bench, threshold)`；实际为 `flag_contamination(train, bench, threshold=0.5, n=8)`。
+- 2.3 早期设计稿写 `train_few_steps(tokens, model, steps) -> dict`；实际 Lab 直接复用 `Trainer.train_epoch(max_steps=80)` 与 `eval_tokens`。
+- 2.2 早期草稿曾把文献误记为“Shin 等（2020）· 去重使训练数据更优”；按原文核验为 Lee 等（2022），正文与论文地图已更正。
 
 
 ## 15. 卷 2 稳定、目标与分布式模块（2.4–2.6）

@@ -38,7 +38,11 @@ python tools/lint_chapters.py
 python tools/lint_frontier.py --scope all
 python tools/audit_readings.py
 python tools/audit_depth.py
+python tools/audit_open_data.py --no-write
+python tools/check_repo_consistency.py
 ```
+
+`check_repo_consistency.py` 可加 `--skip-generated` 跳过重跑生成器；`audit_open_data.py --no-write` 只校验不覆盖已跟踪 JSON。
 
 重建入口：
 

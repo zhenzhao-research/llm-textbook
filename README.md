@@ -38,7 +38,7 @@ python -m labs.v00.ch01_lowrank
 
 > 注意：章节 Lab 会重写已跟踪的 `outputs/` JSON 与 `plots/` SVG，个别 Lab 还会生成较大的 checkpoint；因此重跑后 `git status` 出现改动属于正常的复现差异。提交前不要把无意重跑产生的改动当作正文修订；需要恢复干净工作区时，可先核对差异，再用 `git checkout -- outputs plots`。
 
-运行测试（基线 415 项；按 `requirements-lock.txt` 安装后无需额外装包）：
+运行测试（基线 417 项；按 `requirements-lock.txt` 安装后无需额外装包）：
 
 ```bash
 python -m pytest -q
@@ -46,8 +46,8 @@ python -m pytest -q
 
 阅读入口：
 
-1. 想先读全书：`book/大模型教科书_v2.3_全本阅读版.md`（26,090 行、3,931,747 字节，SHA-256 `88c26460d502af25c3326743c1dbfcb020edd8c649d8def6b1e4cf7aab2d2793`）
-2. 想看电子教学版 PDF：见 GitHub Releases 的 `v2.3-E1` 资产（不放进 git 历史；A4、1,505 页、20,320,289 字节，SHA-256 `d6293cb5e79dfd6325048af59f832acce393ecbf7b9e36398b20a19f23f858cb`）
+1. 想先读全书：`book/大模型教科书_v2.3_全本阅读版.md`（26,090 行、3,931,801 字节，SHA-256 `d2dc80e654df225e7ede57c176b883acd0f699df568140e5eff24bb94a00901c`）
+2. 想看电子教学版 PDF：见 GitHub Releases 的 `v2.3-E1` 资产（不放进 git 历史；A4、1,505 页、20,320,395 字节，SHA-256 `65d45a9bf412a354d742a700acd4241c42de79ff9b83b148c84384c2244322d7`）
 3. 想按章读 + 跑代码：`docs/PACKAGE_MAP.md` 有 67 章的正文 → 模块 → Lab → 输出 → 图 对照表
 4. 想备课/教学：`docs/teacher_guide.md`、`docs/chapter_contracts.md`、`docs/appendices/`
 5. 想了解版本与边界：`docs/EDITION_E1_20261227.md`、`docs/RELEASE_v2.3-E1.md`、`docs/README_DETAILED.md`
@@ -66,7 +66,7 @@ python -m pytest -q
 ├── llmbook/                      16 个子包的可复用 CPU 参考实现
 ├── labs/                         68 个章节 Lab + 前沿/公开数据试点
 ├── projects/                     10 个卷末项目（v01–v09 + 卷 0）
-├── tests/                        63 个测试文件（基线 415 项）
+├── tests/                        63 个测试文件（基线 417 项）
 ├── tools/                        lint / 审计 / 事实核验 / 文档构建工具
 ├── data/open/                    公开数据与数据卡（许可各自独立，见 data/open/README.md）
 ├── outputs/                      122 个 JSON 证据（含 1.6 MiniGPT checkpoint）
@@ -88,7 +88,7 @@ python -m pytest -q
 | 公开版本 | `v2.3-E1`（2026-12-27，电子教学版） |
 | 正文 | 67 章、68 个 CPU Lab、10 个卷末项目、619 道原习题、8 册 256 道补充练习册、76 张 SVG、134 条前沿锚点 |
 | 本版说明 | 公开版本号 v2.3-E1；67 章正文、68 个 CPU Lab、10 个卷末项目、附录 A–J、教师用书与 8 册补充练习册同版发布 |
-| 测试 | 415 项通过（`python -m pytest -q`） |
+| 测试 | 417 项通过（`python -m pytest -q`） |
 | 审稿与法务 | `review/` 22 轮模拟审稿；`legal/` 4 轮模拟法务（8 角色 32 席）；均为模拟流程，非真实同行评审或律师意见，详见 `review/README.md` 与 `legal/README.md` |
 | 模拟读者 | 1000 名合成读者；理解 0.8953 / 五点 4.1159 / 推荐 8.5470（**模拟，非实测**） |
 | 真实外部验证 | **0/1000 读者、0 家机构** |
@@ -115,7 +115,7 @@ python -m pytest -q
 
 - 勘误：使用 `.github/ISSUE_TEMPLATE/errata.md`，写清**文件路径 + 行号/节号 + 复现命令或依据**。
 - 贡献流程与本地检查：见 `CONTRIBUTING.md`。
-- 行为准则：对事不对人；引用他人材料注明来源与许可；不要提交模型权重或未获许可的数据。
+- 行为准则：对事不对人；引用他人材料注明来源与许可；不要提交第三方或未获许可的模型权重（可重建的教学 checkpoint 除外）或未获许可的数据。
 - 安全问题（如仓库中发现敏感信息）：见 `SECURITY.md`，不要在公开 Issue 里贴敏感内容。
 
 ## 详细材料

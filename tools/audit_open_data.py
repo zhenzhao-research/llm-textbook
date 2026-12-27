@@ -3,6 +3,7 @@
 
 运行：python tools/audit_open_data.py
 输出：outputs/vApp/open_data_audit.json
+只校验不写文件（CI 用）：python tools/audit_open_data.py --no-write
 
 说明：
 - 仅统计公开数据集本身的表格结构/缺失/重复/标签分布与文本长度，不做 PII/法务/毒性人工审核；
@@ -14,6 +15,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -233,7 +235,7 @@ def adult_official_diff() -> dict[str, Any]:
     }
 
 
-def main() -> dict[str, Any]:
+def main(write_output: bool = True) -> dict[str, Any]:
     t0 = time.perf_counter()
     adult = audit_adult()
     bank = audit_bank()
@@ -291,15 +293,20 @@ def main() -> dict[str, Any]:
             "所有统计为离线 CPU 机器核对，不是人工逐条内容审核；不声称 PII/法务/毒性已清洗。",
         ],
     }
-    write_json(OUT_PATH, result)
+    if write_output:
+        write_json(OUT_PATH, result)
     return result
 
 
 if __name__ == "__main__":
-    r = main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-write", action="store_true", help="只运行校验，不覆盖 outputs/vApp/open_data_audit.json")
+    args = ap.parse_args()
+    r = main(write_output=not args.no_write)
     print(f"audit assertions={r['assertions_passed']}/{r['assertions_total']} runtime={r['runtime_sec']}s")
     for a in r["assertions"]:
         print(f"  [{'PASS' if a['passed'] else 'FAIL'}] {a['name']}: {a.get('detail')}")
     print("adult_official_diff:", {k: r["adult_official_diff"].get(k) for k in
                                    ("verified", "status", "official_total_rows", "mirror_rows",
                                     "field_value_mismatches", "field_count_mismatches")})
+    raise SystemExit(0 if r["assertions_passed"] == r["assertions_total"] else 1)

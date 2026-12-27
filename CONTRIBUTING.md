@@ -24,7 +24,10 @@ python tools/lint_frontier.py --scope all
 python tools/build_appendices.py
 python tools/build_chapter_contracts.py
 python tools/embed_figures.py
+python tools/check_repo_consistency.py
 ```
+
+`python tools/check_repo_consistency.py` 会重跑阅读层生成器并检查路径、版本与哈希；只做快速检查时可加 `--skip-generated`（不重跑生成器）。
 
 ## 贡献许可
 
@@ -37,7 +40,7 @@ python tools/embed_figures.py
 
 ## 行为准则
 
-讨论对事不对人；引用他人材料请注明来源与许可；不要提交模型权重或未获许可的数据。
+讨论对事不对人；引用他人材料请注明来源与许可；不要提交第三方或未获许可的模型权重（可重建的教学 checkpoint 除外）或未获许可的数据。
 
 
 ## 联系作者

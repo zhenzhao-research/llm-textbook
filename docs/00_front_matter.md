@@ -54,7 +54,7 @@
 
 ## 配套材料
 
-- 章节正文：`docs/volumes/v00–v09/` 与 `docs/samples/`（5 个前沿门禁样章）
+- 章节正文：`docs/volumes/v00–v09/` 与 `docs/samples/`（5 份样章：3 份正文样章 1.3/4.4/5.1 + 2 份前沿门禁小样 0.1/8.1）
 - 章节契约：`docs/chapter_contracts.md`（360 条学习目标映射）
 - 教师用书：`docs/teacher_guide.md`（45/90 分钟切分、PPT 骨架、课堂提问、作业、组卷、模拟试讲记录）
 - 补充练习册：`docs/补充练习册1_薄弱章自测.md` 至 `docs/补充练习册8_薄弱章错题回炉.md`（256 题，带详解）
