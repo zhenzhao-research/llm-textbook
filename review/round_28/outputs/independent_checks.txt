@@ -1,0 +1,71 @@
+=== round_28 post-release independent checks ===
+Date: 2026-12-28 (Asia/Shanghai)
+
+1) Source unchanged since target_commit 94f6929:
+$ git diff --stat 94f6929..032f3e2 -- . ":(exclude)review"
+(empty = no tracked source/book/dist changes)
+
+2) local artifact hashes:
+a9c5d1f8a2f9f22105c4a3f983767d3caeeb00d09327fb2427892b6fd6e32d7b  book/大模型教科书_v2.3_全本阅读版.md
+0d96a60982dff737a5b7adb3c9846b8c81c6dd30409ae8fcfbbbbd30dd2a9473  dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf
+a7eb38e5fa1f471e8c9114098146f431123ccd70b5dab529dfc33437618b9a4a  dist/大模型教科书_v2.3-E1_电子教学版_20261227.zip
+275bbc2c20a3fc76b2cf9e52ec010392836525855816351f659b9dfd5c3f9305  dist/大模型教科书_v2.3-E1_电子教学版_SHA256SUMS.txt
+
+3) official Release download hashes:
+a7eb38e5fa1f471e8c9114098146f431123ccd70b5dab529dfc33437618b9a4a  llm-textbook_v2.3-E1_teaching-edition_20261227.zip
+0d96a60982dff737a5b7adb3c9846b8c81c6dd30409ae8fcfbbbbd30dd2a9473  llm-textbook_v2.3-E1_teaching-edition_A4.pdf
+275bbc2c20a3fc76b2cf9e52ec010392836525855816351f659b9dfd5c3f9305  SHA256SUMS.txt
+
+4) tag v2.3-E1:
+local tag object:
+object 94f69293f6817ad89ba255759d82fc27a43ac117
+type commit
+tag v2.3-E1
+tagger Zhen Zhao <374005351+zhenzhao-research@users.noreply.github.com> 1798410224 +0800
+
+大模型教科书 v2.3-E1 电子教学版
+
+local peeled commit:
+94f69293f6817ad89ba255759d82fc27a43ac117
+
+remote ref:
+1958afce812663c1a66bc97c88c6f5093d9f63ae	refs/tags/v2.3-E1
+94f69293f6817ad89ba255759d82fc27a43ac117	refs/tags/v2.3-E1^{}
+
+5) repository consistency (fresh run):
+[hash] independent recompute checklist local files checked=5/5
+[hash] data/open/longpibench/checksums.sha256 verified=1400
+[hash] dist/大模型教科书_v2.3-E1_电子教学版_SHA256SUMS.txt verified=2
+[zip] release zip members checked
+
+OK: repository consistency checks passed
+sync_disclosure:
+OK: README.md
+OK: book/README.md
+OK: docs/EDITION_E1_20261227.md
+
+6) verify_release.py (local + downloaded):
+ok= True errors= 0 warnings= 0 checks= 12
+  PASS identity
+  PASS review
+  PASS source_build
+  PASS checksums_file
+  PASS archive_members
+  PASS artifacts_local
+  PASS artifacts_downloaded
+  PASS required_roles
+  PASS reader_layer
+  PASS disclosures
+  PASS disclosure_check
+  PASS rehearsal
+
+7) Release body old process terms:
+22 轮 count= 0
+100 个模拟专家席位 count= 0
+1000 名合成读者 count= 0
+模拟审稿 present= True
+非正式出版 present= True
+无 ISBN present= True
+0 名真实外部读者 present= True
+0 家第三方机构 present= True
+94f6929 present= True

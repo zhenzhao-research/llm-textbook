@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "notice_path": "publication/disclosure_block.md",
+  "notice_profile": "public_electronic_teaching_edition",
+  "targets": [
+    "README.md",
+    "book/README.md",
+    "docs/EDITION_E1_20261227.md",
+    "book/大模型教科书_v2.3_全本阅读版.md",
+    "dist/大模型教科书_v2.3-E1_电子教学版_A4.pdf",
+    "publication/delivery_readme.md",
+    {
+      "path": "docs/RELEASE_v2.3-E1.md",
+      "mode": "pointer"
+    },
+    {
+      "path": "CITATION.cff",
+      "mode": "pointer"
+    }
+  ],
+  "exclude": [
+    "review/**",
+    "legal/**",
+    "internal/**",
+    "outputs/**"
+  ],
+  "forbidden_patterns": [
+    {
+      "id": "simulated_process_claims",
+      "label": "模拟过程口号/分数/席位/轮次",
+      "regex": "1000\\s*名合成读者|100\\s*个模拟专家席位|50\\s*席五视角|22\\s*轮模拟审稿|4\\s*轮模拟法务|8\\s*个角色\\s*32\\s*个席位|is_simulated\\s*=\\s*true",
+      "severity": "error"
+    },
+    {
+      "id": "repeated_slogan",
+      "label": "旧模拟审稿口号",
+      "regex": "模拟审稿[，,]\\s*非正式审稿结论",
+      "severity": "error"
+    },
+    {
+      "id": "internal_round",
+      "label": "内部轮次号",
+      "regex": "\\bround_\\d+\\b",
+      "severity": "error"
+    },
+    {
+      "id": "process_language",
+      "label": "过程性工作语言",
+      "regex": "本轮修改|候选冻结|反馈分诊|审稿包路径|过程日志|内部复盘",
+      "severity": "error"
+    }
+  ],
+  "pointer_terms": [
+    "生成与审阅说明",
+    "AI_GENERATION_DISCLOSURE",
+    "见书内版本页",
+    "见 README"
+  ],
+  "allowlist": []
+}

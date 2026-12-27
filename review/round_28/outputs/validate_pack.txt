@@ -1,0 +1,11 @@
+== /home/user/Doubao/chats/38461897580526082/llm-textbook/review/round_28 ==
+issues: 6 | severities: {'blocking': 2, 'major': 2, 'minor': 2}
+objectives: 360 (covered 360, partial 0, gap 0)
+  coverage: 100%
+  exercise coverage: 100%
+assessment blueprint items: 360 | objectives covered: 360/360
+coverage matrix units: 10
+code examples: 68 (ok 68, stale 0, failed 0, missing 0)
+  runnable rate: 100%
+evidence rows: 12
+errors: 0 | warnings: 0

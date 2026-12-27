@@ -1,0 +1,8 @@
+feedback_id,round,role_id,role_label,simulated,severity,status,location,issue,evidence_id,disposition,fixed_in,recorded_at
+RF-27-01,1,T5,读者体验编辑（模拟）,true,minor,verified,book/大模型教科书_v2.3_全本阅读版.md,首通命令可复现；前言 A–D 学时已与逐章建议学时求和一致，未发现新的阻断阅读问题,EV-9-039,复核通过；无须改写候选正文,round_27 候选,2026-12-28
+RF-27-02,1,T9,代码与可运行性审校（模拟）,true,minor,verified,docs/PACKAGE_MAP.md + 5 章 Lab 规格,5 个 Lab 运行命令与 3 个样章核心模块已补齐；pytest 417 passed，check_repo_consistency 通过,EV-9-046,复核通过；candidate 不再修改,round_27 候选,2026-12-28
+RF-27-03,1,T10,测试与复现审校（模拟）,true,minor,verified,outputs/v00/ch01.json + tools/check_repo_consistency.py,首通命令 exit 0、all_passed=True；一致性检查 0 drift/0 missing，未发现阻断,EV-9-046,复核通过；保留现有候选,round_27 候选,2026-12-28
+RF-27-04,1,T13,领域同行审校（模拟）,true,minor,verified,docs/00_front_matter.md,学习路径学时声明已按章首建议学时收口并补脚注，数值与核心章节口径一致,EV-9-038,复核通过；无需修改,round_27 候选,2026-12-28
+RF-27-05,1,T14,口述与视觉表达审校（模拟）,true,minor,verified,review/round_27/outputs/disclosure_check.md,8 个读者载体单一声明 CLEAN，PDF 已按新声明与正文重建,EV-9-042,复核通过；不改变候选资产,round_27 候选,2026-12-28
+RF-27-06,1,T15,中文语言与术语编辑（模拟）,true,minor,verified,CITATION.cff + docs/README_DETAILED.md,公开维护文档已去除旧过程数据与旧口号，CITATION 以指针指向权威声明,EV-9-037,复核通过；无须修改,round_27 候选,2026-12-28
+RF-27-07,1,T16,出版与合规审阅（模拟）,true,minor,verified,dist/ + GitHub Release v2.3-E1,本地候选资产和哈希自洽；公开 Release 仍是旧资产与旧正文，因无上传授权不在此彩排阶段修改,EV-9-044,本地彩排完成；公开 Release 阻断登记为 TB-9-015,不适用（待用户授权上传）,2026-12-28

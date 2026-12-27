@@ -1,0 +1,3 @@
+OK: README.md
+OK: book/README.md
+OK: docs/EDITION_E1_20261227.md

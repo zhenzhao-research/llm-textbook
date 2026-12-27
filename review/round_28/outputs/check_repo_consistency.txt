@@ -1,0 +1,13 @@
+[generated] 6 generators, drift=0
+[version] llmbook=2.3.1 pyproject=2.3.1
+[paths] 153 markdown files, 3200 references, missing=0
+[hash] book claims checked=2
+[hash] LaTeX claims checked
+[hash] release assets present and checked=2/2
+[hash] reader docs hash whitelist checked=5, allowed=4
+[hash] independent recompute checklist local files checked=5/5
+[hash] data/open/longpibench/checksums.sha256 verified=1400
+[hash] dist/大模型教科书_v2.3-E1_电子教学版_SHA256SUMS.txt verified=2
+[zip] release zip members checked
+
+OK: repository consistency checks passed

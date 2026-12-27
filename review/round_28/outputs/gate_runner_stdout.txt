@@ -1,0 +1,12 @@
+== gate_runner: round_28 | Stage 9 ==
+decision: PASS（模拟） | blocking_open 0 | major_open 0
+  [PASS] manifest_complete: OK
+  [PASS] scout_card_valid: OK
+  [PASS] evidence_complete: OK
+  [PASS] code_runnable: ok 68 | failed 0 | missing 0 | stale 0
+  [PASS] simulation_boundary_declared: declared real external count: readers=0, institutions=0 (declared only; not proof of real trial)
+  [PASS] release_rehearsal_complete: rehearsal complete: rounds=1, candidate=a7eb38e5fa1f…, simulated rows=7, roles=T10,T13,T14,T15,T16,T5,T9, code_roles_required=True, open blocking=0, major=0
+  [PASS] release_evidence_present: release manifest and 4 stage-9 evidence kinds present: release_manifest.json (reader scan + disclosure report recorded)
+  [PASS] release_prerequisites_complete: stage4.coverage=PASS (coverage 100% (threshold 95%)); stage4.blueprint_coverage=PASS (blueprint covers 360/360 objectives); stage8.cold_read_filled=PASS (non-empty lines: 25 (need >=8))
+wrote: /home/user/Doubao/chats/38461897580526082/llm-textbook/review/round_28/outputs/gate_decision_stage9.md
+appended: /home/user/Doubao/chats/38461897580526082/llm-textbook/review/round_28/decision_log.csv

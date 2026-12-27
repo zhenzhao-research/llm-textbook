@@ -1,0 +1,11 @@
+unit_id,unit_type,chapter_or_section,required_roles,assigned_roles,status,evidence_id,waiver_reason
+U-01,chapters,全书 67 章（0.1–9.6）,T1;T2;T3;T4,T1;T2;T3;T4,reviewed,EV-9-046,
+U-02,appendices,附录 A–J,T1;T6;T11,T1;T6;T11,reviewed,EV-9-046,
+U-03,exercises,619 道原习题 + 256 道补充练习册,T8;T3,T8;T3,reviewed,EV-9-046,
+U-04,labs,68 个章 Lab + 10 个卷末项目,T9;T10,T9;T10,reviewed,EV-9-039;EV-9-046,
+U-05,figures,76 张 SVG 图表,T12,T12,reviewed,EV-9-046,
+U-06,release,dist PDF/zip 与 GitHub Release v2.3-E1,T13;T15,T13;T15,reviewed,EV-9-044;EV-9-048,
+U-07,reader_docs,CITATION.cff 与公开维护文档,T15;T7;T13,T15;T7;T13,reviewed,EV-9-037;EV-9-042,
+U-08,external_practice,scout_card.md 外部来源卡,T17,T17,reviewed,EV-9-047,
+U-09,simulation_boundary,真实外部读者/机构边界声明,T15;T16,T15;T16,reviewed,EV-9-043,real_external_count=0/0；全部审阅角色为模拟
+U-10,rehearsal_and_cold_read,round_27 冷读与发布前模拟彩排,T5;T14;T16,T5;T14;T16,reviewed,EV-9-045,rounds=1 新候选彩排；不冒充真人试读

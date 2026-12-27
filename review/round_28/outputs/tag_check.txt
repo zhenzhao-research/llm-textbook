@@ -1,0 +1,14 @@
+local tag object:
+object 94f69293f6817ad89ba255759d82fc27a43ac117
+type commit
+tag v2.3-E1
+tagger Zhen Zhao <374005351+zhenzhao-research@users.noreply.github.com> 1798410224 +0800
+
+大模型教科书 v2.3-E1 电子教学版
+
+local peeled commit:
+94f69293f6817ad89ba255759d82fc27a43ac117
+
+remote ref:
+1958afce812663c1a66bc97c88c6f5093d9f63ae	refs/tags/v2.3-E1
+94f69293f6817ad89ba255759d82fc27a43ac117	refs/tags/v2.3-E1^{}
