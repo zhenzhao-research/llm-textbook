@@ -1,0 +1,4 @@
+# GitHub 语言统计：排除第三方基准论文语料与生成的 LaTeX 正文，
+# 让仓库首页按真实项目代码显示 Python（不影响文件被追踪与下载）。
+data/open/longpibench/papers/** linguist-vendored=true
+publication/book_e1.tex linguist-generated=true
