@@ -252,7 +252,7 @@
 
 ## 2.7 Scaling Laws：损失如何随参数、数据与算力缩放
 
-- 源文件：`docs/volumes/v02/ch07.md`；习题 10 道；Lab 入口：`无`；输出：`outputs/v02/ch07.json`。
+- 源文件：`docs/volumes/v02/ch07.md`；习题 10 道；Lab 入口：`python -m labs.v02.ch07_scaling`；输出：`outputs/v02/ch07.json`。
 
 | 目标 # | 学习目标 | 对应习题 | 映射方式 | 对应章末验收 |
 |---|---|---|---|---|
@@ -264,7 +264,7 @@
 
 ## 2.8 长上下文与上下文学习：位置、长度外推与评测陷阱
 
-- 源文件：`docs/volumes/v02/ch08.md`；习题 10 道；Lab 入口：`无`；输出：`outputs/v02/ch08.json`。
+- 源文件：`docs/volumes/v02/ch08.md`；习题 10 道；Lab 入口：`python -m labs.v02.ch08_longctx`；输出：`outputs/v02/ch08.json`。
 
 | 目标 # | 学习目标 | 对应习题 | 映射方式 | 对应章末验收 |
 |---|---|---|---|---|
@@ -289,7 +289,7 @@
 
 ## 3.2 注意力变体：MQA、GQA、MLA 与稀疏/线性路线
 
-- 源文件：`docs/volumes/v03/ch02.md`；习题 10 道；Lab 入口：`无`；输出：`outputs/v03/ch02.json`。
+- 源文件：`docs/volumes/v03/ch02.md`；习题 10 道；Lab 入口：`python -m labs.v03.ch02_attention_variants`；输出：`outputs/v03/ch02.json`。
 
 | 目标 # | 学习目标 | 对应习题 | 映射方式 | 对应章末验收 |
 |---|---|---|---|---|
@@ -301,7 +301,7 @@
 
 ## 3.3 FlashAttention 与 IO 感知计算：分块、online softmax 与重计算
 
-- 源文件：`docs/volumes/v03/ch03.md`；习题 10 道；Lab 入口：`无`；输出：`outputs/v03/ch03.json`。
+- 源文件：`docs/volumes/v03/ch03.md`；习题 10 道；Lab 入口：`python -m labs.v03.ch03_flash_attention`；输出：`outputs/v03/ch03.json`。
 
 | 目标 # | 学习目标 | 对应习题 | 映射方式 | 对应章末验收 |
 |---|---|---|---|---|
@@ -313,7 +313,7 @@
 
 ## 3.4 量化：仿射映射、组级 INT8/INT4、校准与 GPTQ
 
-- 源文件：`docs/volumes/v03/ch04.md`；习题 6 道；Lab 入口：`无`；输出：`outputs/v03/ch04.json`。
+- 源文件：`docs/volumes/v03/ch04.md`；习题 6 道；Lab 入口：`python -m labs.v03.ch04_quantization`；输出：`outputs/v03/ch04.json`。
 
 | 目标 # | 学习目标 | 对应习题 | 映射方式 | 对应章末验收 |
 |---|---|---|---|---|

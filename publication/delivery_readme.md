@@ -12,8 +12,8 @@
 
 | 路径 | 说明 |
 |---|---|
-| `01_电子教学版/大模型教科书_v2.3-E1_电子教学版_A4.pdf` | 主交付物：A4 电子教学版 PDF，1,505 页，20,318,280 字节 |
-| `02_全本阅读版/大模型教科书_v2.3_全本阅读版.md` | 全本 Markdown，26,088 行，3,931,204 字节 |
+| `01_电子教学版/大模型教科书_v2.3-E1_电子教学版_A4.pdf` | 主交付物：A4 电子教学版 PDF，1,505 页，20,319,093 字节 |
+| `02_全本阅读版/大模型教科书_v2.3_全本阅读版.md` | 全本 Markdown，26,100 行，3,932,086 字节 |
 | `03_说明与许可/电子教学版说明_20261227.md` | 版本说明、生成与审阅说明、许可与引用方式 |
 | `03_说明与许可/LICENSE`、`NOTICE`、`LICENSES/`、`AI_GENERATION_DISCLOSURE.md` | 分许可说明：正文等 CC BY-NC-SA 4.0，代码 MIT；含 AI 辅助生成披露 |
 | `03_说明与许可/LICENSES/README_许可说明.md`、`data/README_数据说明.md`、`data/open/README_开放数据说明.md` | 重命名后的包内说明文件，避免同名 `README.md` 解压覆盖 |
@@ -28,11 +28,11 @@
 
 | 项目 | 值 |
 |---|---|
-| PDF SHA-256 | `4b5aff3537fdcf17cc11ea675fc67ee870a14e698996653bcf7d9a1458c44776` |
-| PDF 页数 / 字节 | 1,505 页 / 20,318,280 字节 |
-| 全本 Markdown SHA-256 | `7581923e23df2bbba3c926edd2867faf1773f2e6575ebf2b2a44d55d0947721d` |
-| 全本 Markdown 行数 / 字节 | 26,088 行 / 3,931,204 字节 |
-| `book_e1.tex` SHA-256 / 字节 | `54ebf88425a85d4f2ffb7e32f292dde4d80df0ac99756d5ebbca8713cf433f70` / 5,001,362 字节 |
+| PDF SHA-256 | `0d96a60982dff737a5b7adb3c9846b8c81c6dd30409ae8fcfbbbbd30dd2a9473` |
+| PDF 页数 / 字节 | 1,505 页 / 20,319,093 字节 |
+| 全本 Markdown SHA-256 | `a9c5d1f8a2f9f22105c4a3f983767d3caeeb00d09327fb2427892b6fd6e32d7b` |
+| 全本 Markdown 行数 / 字节 | 26,100 行 / 3,932,086 字节 |
+| `book_e1.tex` SHA-256 / 字节 | `5e850cc250478df0de41a5a51c503e0df6b06e7b5cb7e239c876715e86197dc2` / 5,003,397 字节 |
 | XeLaTeX 编译 | 0 error、0 Missing character、0 LaTeX Warning；73 处 overfull（已知版式瑕疵；PDF 未启用 Tagged PDF 结构标签） |
 
 ## 三、复现排版（可选）

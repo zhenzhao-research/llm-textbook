@@ -450,18 +450,22 @@ CPU 环境运行的章节 Lab（4.4 有双 Lab）、10 个卷末综合项目和 
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-A. 快速建立全景 & 约 70h &
+A. 快速建立全景 & 153h &
 0.2--0.4、1.2--1.7、2.5、3.3、4.1--4.4、5.1--5.2、6.4、8.2 & 需要理解
 LLM 主干的工程师 \\
-B. 系统主业课（推荐） & 约 180h & 卷 0--5 全部 + 4 个卷末项目 &
+B. 系统主业课（推荐） & 322h + 4 个项目 & 卷 0--5 全部 + 4 个卷末项目 &
 本科高年级/硕士课程 \\
-C. 推理与系统方向 & 约 120h & 卷
+C. 推理与系统方向 & 222.5h & 卷
 1、2.6、3.1--3.6、5.1--5.6、6.1--6.7、9.6 & 推理平台/系统工程师 \\
-D. 后训练与评测方向 & 约 120h & 卷
+D. 后训练与评测方向 & 269.5h & 卷
 1、4.1--4.8、6.1--6.7、8.1--8.7、9.1--9.5 & 对齐、评测、风控从业者 \\
 E. 全书与研究 & 534h + 项目 & 全部章节 + 10 个综合项目 + 附录 I/J &
 研究者与课程助教 \\
 \end{longtable}
+
+表中 A--D
+学时按所列核心章节的章首建议学时直接相加（含实验与习题，不含卷末项目）；B
+另含 4 个卷末项目、E 另含 10 个综合项目，项目时间另计。
 
 \section{首个成功承诺}\label{ux9996ux4e2aux6210ux529fux627fux8bfa}
 
@@ -17405,6 +17409,8 @@ GPU/集群实验，也不计入硬件实测指标。
 
 \section{Lab 规格}\label{lab-ux89c4ux683c-19}
 
+\textbf{运行}：\texttt{python\ -m\ labs.\allowbreak{}v02.\allowbreak{}ch07\_\allowbreak{}scaling}
+
 \textbf{目录与模块}：\texttt{llmbook/\allowbreak{}perf/\allowbreak{}scaling.\allowbreak{}py} 提供
 \texttt{load\_\allowbreak{}points(\allowbreak{}csv\_\allowbreak{}path)\allowbreak{}\ -\textgreater{}\ list{[\allowbreak{}}tuple{[\allowbreak{}}float,\allowbreak{}float,\allowbreak{}float{]\allowbreak{}}{]\allowbreak{}}}、\texttt{fit\_\allowbreak{}powerlaw(\allowbreak{}points,\allowbreak{}\ l\_inf)\ -\textgreater{}\ dict}、\texttt{compute\_\allowbreak{}allocation\allowbreak{}(\allowbreak{}budget,\allowbreak{}\ fit)\ -\textgreater{}\ dict}，并附带
 \texttt{bootstrap\_\allowbreak{}fit} 与 \texttt{bootstrap\_\allowbreak{}band}
@@ -18203,6 +18209,8 @@ decoy，decoy 与 query 相似度 0→0.999 时目标注意力质量 0.583→0.3
 326M-token EMB-S 或真实 Transformer 干预结果。
 
 \section{Lab 规格}\label{lab-ux89c4ux683c-20}
+
+\textbf{运行}：\texttt{python\ -m\ labs.\allowbreak{}v02.\allowbreak{}ch08\_\allowbreak{}longctx}
 
 \textbf{目录与模块}：\texttt{llmbook/\allowbreak{}nn/\allowbreak{}longctx.\allowbreak{}py} 提供
 \texttt{rope\_\allowbreak{}apply(\allowbreak{}x,\allowbreak{}\ pos,\ factor)}、\texttt{interpolat\allowbreak{}e\_\allowbreak{}pos(\allowbreak{}pos,\allowbreak{}\ L\_train,\ L\_target)}、\texttt{needle\_\allowbreak{}eval(\allowbreak{}text,\allowbreak{}\ needle,\ positions,\allowbreak{}\ query=\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{},\allowbreak{}\ predict=\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{},\allowbreak{}\ target=\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})\allowbreak{}}；其中
@@ -19920,6 +19928,8 @@ MiB）算缓存账：1,\allowbreak{}024/\allowbreak{}2,\allowbreak{}048/\allowbr
 
 \section{Lab 规格}\label{lab-ux89c4ux683c-22}
 
+\textbf{运行}：\texttt{python\ -m\ labs.\allowbreak{}v03.\allowbreak{}ch02\_\allowbreak{}attention\_\allowbreak{}variants}
+
 \textbf{输出文件}：\texttt{outputs/\allowbreak{}v03/\allowbreak{}ch02.\allowbreak{}json}。\textbf{图表}：\texttt{plots/\allowbreak{}v03\_\allowbreak{}ch02\_\allowbreak{}attention\_\allowbreak{}variants.\allowbreak{}svg}。
 
 \textbf{目录与模块}：\texttt{llmbook/\allowbreak{}nn/\allowbreak{}mla.\allowbreak{}py} 提供
@@ -20879,6 +20889,8 @@ SFFS 的 0.72pp 或 92.6\% 读数。
 
 \section{Lab 规格}\label{lab-ux89c4ux683c-23}
 
+\textbf{运行}：\texttt{python\ -m\ labs.\allowbreak{}v03.\allowbreak{}ch03\_\allowbreak{}flash\_\allowbreak{}attention}
+
 \textbf{输出文件}：\texttt{outputs/\allowbreak{}v03/\allowbreak{}ch03.\allowbreak{}json}。\textbf{图表}：\texttt{plots/\allowbreak{}v03\_\allowbreak{}ch03\_\allowbreak{}flash\_\allowbreak{}attention.\allowbreak{}svg}。
 
 \textbf{目录与模块}：\texttt{llmbook/\allowbreak{}nn/\allowbreak{}attention.\allowbreak{}py} 的
@@ -21681,6 +21693,8 @@ TurboQuant 下 AIME 从 1 题升到 38/60，而``RoPE
 min/max 量化套到所有张量上。}
 
 \section{Lab 规格}\label{lab-ux89c4ux683c-24}
+
+\textbf{运行}：\texttt{python\ -m\ labs.\allowbreak{}v03.\allowbreak{}ch04\_\allowbreak{}quantizati\allowbreak{}on}
 
 \textbf{目录与模块}：\texttt{llmbook/\allowbreak{}nn/\allowbreak{}quant.\allowbreak{}py} 提供
 \texttt{quantize\_\allowbreak{}tensor(\allowbreak{}x,\allowbreak{}bits=\allowbreak{}4,\allowbreak{}group\_\allowbreak{}size=\allowbreak{}64,\allowbreak{}sym=\allowbreak{}True)\allowbreak{}-\textgreater{}(\allowbreak{}q,\allowbreak{}scale,\allowbreak{}zero)\allowbreak{}}、\texttt{dequantize\allowbreak{}\_\allowbreak{}tensor(\allowbreak{}q,\allowbreak{}scale,\allowbreak{}zero)\allowbreak{}}
@@ -70559,7 +70573,7 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \textbf{课时}：45 分钟（导入 5 / 核心 15 / Lab 15 / 总结 10）；90
   分钟（导入 5 / 核心 25 / Lab 30 / 讨论 15 / 总结 15）。
 \item
-  \textbf{Lab}：无独立 Lab；先跑通再讲数值。
+  \textbf{Lab}：\texttt{python\ -m\ labs.\allowbreak{}v02.\allowbreak{}ch07\_\allowbreak{}scaling}；先跑通再讲数值。
 \item
   \textbf{授课要点}：
 
@@ -70595,7 +70609,8 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \item
     核心公式/推导 2（板书一步推导 + 一个数值例）；
   \item
-    Lab：无独立 Lab 的入口、输出 JSON 与 1--2 条断言；
+    Lab：\texttt{python\ -m\ labs.\allowbreak{}v02.\allowbreak{}ch07\_\allowbreak{}scaling} 的入口、输出 JSON
+    与 1--2 条断言；
   \item
     常见误区 vs 正确口径；
   \item
@@ -70649,7 +70664,7 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \textbf{课时}：45 分钟（导入 5 / 核心 15 / Lab 15 / 总结 10）；90
   分钟（导入 5 / 核心 25 / Lab 30 / 讨论 15 / 总结 15）。
 \item
-  \textbf{Lab}：无独立 Lab；先跑通再讲数值。
+  \textbf{Lab}：\texttt{python\ -m\ labs.\allowbreak{}v02.\allowbreak{}ch08\_\allowbreak{}longctx}；先跑通再讲数值。
 \item
   \textbf{授课要点}：
 
@@ -70682,7 +70697,8 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \item
     核心公式/推导 2（板书一步推导 + 一个数值例）；
   \item
-    Lab：无独立 Lab 的入口、输出 JSON 与 1--2 条断言；
+    Lab：\texttt{python\ -m\ labs.\allowbreak{}v02.\allowbreak{}ch08\_\allowbreak{}longctx} 的入口、输出 JSON
+    与 1--2 条断言；
   \item
     常见误区 vs 正确口径；
   \item
@@ -70824,7 +70840,7 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \textbf{课时}：45 分钟（导入 5 / 核心 15 / Lab 15 / 总结 10）；90
   分钟（导入 5 / 核心 25 / Lab 30 / 讨论 15 / 总结 15）。
 \item
-  \textbf{Lab}：无独立 Lab；先跑通再讲数值。
+  \textbf{Lab}：\texttt{python\ -m\ labs.\allowbreak{}v03.\allowbreak{}ch02\_\allowbreak{}attention\_\allowbreak{}variants}；先跑通再讲数值。
 \item
   \textbf{授课要点}：
 
@@ -70858,7 +70874,8 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \item
     核心公式/推导 2（板书一步推导 + 一个数值例）；
   \item
-    Lab：无独立 Lab 的入口、输出 JSON 与 1--2 条断言；
+    Lab：\texttt{python\ -m\ labs.\allowbreak{}v03.\allowbreak{}ch02\_\allowbreak{}attention\_\allowbreak{}variants}
+    的入口、输出 JSON 与 1--2 条断言；
   \item
     常见误区 vs 正确口径；
   \item
@@ -70910,7 +70927,7 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \textbf{课时}：45 分钟（导入 5 / 核心 15 / Lab 15 / 总结 10）；90
   分钟（导入 5 / 核心 25 / Lab 30 / 讨论 15 / 总结 15）。
 \item
-  \textbf{Lab}：无独立 Lab；先跑通再讲数值。
+  \textbf{Lab}：\texttt{python\ -m\ labs.\allowbreak{}v03.\allowbreak{}ch03\_\allowbreak{}flash\_\allowbreak{}attention}；先跑通再讲数值。
 \item
   \textbf{授课要点}：
 
@@ -70945,7 +70962,8 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
   \item
     核心公式/推导 2（板书一步推导 + 一个数值例）；
   \item
-    Lab：无独立 Lab 的入口、输出 JSON 与 1--2 条断言；
+    Lab：\texttt{python\ -m\ labs.\allowbreak{}v03.\allowbreak{}ch03\_\allowbreak{}flash\_\allowbreak{}attention}
+    的入口、输出 JSON 与 1--2 条断言；
   \item
     常见误区 vs 正确口径；
   \item
@@ -70998,7 +71016,7 @@ GPTQ}\label{ux91cfux5316ux4effux5c04ux6620ux5c04ux7ec4ux7ea7-int8int4ux6821ux51c
   \textbf{课时}：45 分钟（导入 5 / 核心 15 / Lab 15 / 总结 10）；90
   分钟（导入 5 / 核心 25 / Lab 30 / 讨论 15 / 总结 15）。
 \item
-  \textbf{Lab}：无独立 Lab；先跑通再讲数值。
+  \textbf{Lab}：\texttt{python\ -m\ labs.\allowbreak{}v03.\allowbreak{}ch04\_\allowbreak{}quantizati\allowbreak{}on}；先跑通再讲数值。
 \item
   \textbf{授课要点}：
 
@@ -71033,7 +71051,8 @@ GPTQ}\label{ux91cfux5316ux4effux5c04ux6620ux5c04ux7ec4ux7ea7-int8int4ux6821ux51c
   \item
     核心公式/推导 2（板书一步推导 + 一个数值例）；
   \item
-    Lab：无独立 Lab 的入口、输出 JSON 与 1--2 条断言；
+    Lab：\texttt{python\ -m\ labs.\allowbreak{}v03.\allowbreak{}ch04\_\allowbreak{}quantizati\allowbreak{}on} 的入口、输出
+    JSON 与 1--2 条断言；
   \item
     常见误区 vs 正确口径；
   \item
@@ -75798,7 +75817,7 @@ Laws：损失如何随参数、数据与算力缩放}\label{scaling-lawsux635fux
 \tightlist
 \item
   源文件：\texttt{docs/\allowbreak{}volumes/\allowbreak{}v02/\allowbreak{}ch07.\allowbreak{}md}；习题 10 道；Lab
-  入口：\texttt{无}；输出：\texttt{outputs/\allowbreak{}v02/\allowbreak{}ch07.\allowbreak{}json}。
+  入口：\texttt{python\ -m\ labs.\allowbreak{}v02.\allowbreak{}ch07\_\allowbreak{}scaling}；输出：\texttt{outputs/\allowbreak{}v02/\allowbreak{}ch07.\allowbreak{}json}。
 \end{itemize}
 
 \begin{longtable}[]{@{}
@@ -75859,7 +75878,7 @@ tokens/参数''当成所有预算的普适配方。 & 第 10 题 ★★★ & 自
 \tightlist
 \item
   源文件：\texttt{docs/\allowbreak{}volumes/\allowbreak{}v02/\allowbreak{}ch08.\allowbreak{}md}；习题 10 道；Lab
-  入口：\texttt{无}；输出：\texttt{outputs/\allowbreak{}v02/\allowbreak{}ch08.\allowbreak{}json}。
+  入口：\texttt{python\ -m\ labs.\allowbreak{}v02.\allowbreak{}ch08\_\allowbreak{}longctx}；输出：\texttt{outputs/\allowbreak{}v02/\allowbreak{}ch08.\allowbreak{}json}。
 \end{itemize}
 
 \begin{longtable}[]{@{}
@@ -75999,7 +76018,7 @@ MoE
 \tightlist
 \item
   源文件：\texttt{docs/\allowbreak{}volumes/\allowbreak{}v03/\allowbreak{}ch02.\allowbreak{}md}；习题 10 道；Lab
-  入口：\texttt{无}；输出：\texttt{outputs/\allowbreak{}v03/\allowbreak{}ch02.\allowbreak{}json}。
+  入口：\texttt{python\ -m\ labs.\allowbreak{}v03.\allowbreak{}ch02\_\allowbreak{}attention\_\allowbreak{}variants}；输出：\texttt{outputs/\allowbreak{}v03/\allowbreak{}ch02.\allowbreak{}json}。
 \end{itemize}
 
 \begin{longtable}[]{@{}
@@ -76060,7 +76079,7 @@ GQA-Mamba2 这类混合架构的取舍。 & 第 6 题 ★★★ & 自动初配 &
 \tightlist
 \item
   源文件：\texttt{docs/\allowbreak{}volumes/\allowbreak{}v03/\allowbreak{}ch03.\allowbreak{}md}；习题 10 道；Lab
-  入口：\texttt{无}；输出：\texttt{outputs/\allowbreak{}v03/\allowbreak{}ch03.\allowbreak{}json}。
+  入口：\texttt{python\ -m\ labs.\allowbreak{}v03.\allowbreak{}ch03\_\allowbreak{}flash\_\allowbreak{}attention}；输出：\texttt{outputs/\allowbreak{}v03/\allowbreak{}ch03.\allowbreak{}json}。
 \end{itemize}
 
 \begin{longtable}[]{@{}
@@ -76118,7 +76137,7 @@ GPTQ}\label{ux91cfux5316ux4effux5c04ux6620ux5c04ux7ec4ux7ea7-int8int4ux6821ux51c
 \tightlist
 \item
   源文件：\texttt{docs/\allowbreak{}volumes/\allowbreak{}v03/\allowbreak{}ch04.\allowbreak{}md}；习题 6 道；Lab
-  入口：\texttt{无}；输出：\texttt{outputs/\allowbreak{}v03/\allowbreak{}ch04.\allowbreak{}json}。
+  入口：\texttt{python\ -m\ labs.\allowbreak{}v03.\allowbreak{}ch04\_\allowbreak{}quantizati\allowbreak{}on}；输出：\texttt{outputs/\allowbreak{}v03/\allowbreak{}ch04.\allowbreak{}json}。
 \end{itemize}
 
 \begin{longtable}[]{@{}

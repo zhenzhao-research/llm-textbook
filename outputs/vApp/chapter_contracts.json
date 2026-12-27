@@ -1337,7 +1337,7 @@
         }
       ],
       "exercise_count": 10,
-      "lab_entry": null,
+      "lab_entry": "labs.v02.ch07_scaling",
       "output": "outputs/v02/ch07.json"
     },
     {
@@ -1397,7 +1397,7 @@
         }
       ],
       "exercise_count": 10,
-      "lab_entry": null,
+      "lab_entry": "labs.v02.ch08_longctx",
       "output": "outputs/v02/ch08.json"
     },
     {
@@ -1527,7 +1527,7 @@
         }
       ],
       "exercise_count": 10,
-      "lab_entry": null,
+      "lab_entry": "labs.v03.ch02_attention_variants",
       "output": "outputs/v03/ch02.json"
     },
     {
@@ -1587,7 +1587,7 @@
         }
       ],
       "exercise_count": 10,
-      "lab_entry": null,
+      "lab_entry": "labs.v03.ch03_flash_attention",
       "output": "outputs/v03/ch03.json"
     },
     {
@@ -1647,7 +1647,7 @@
         }
       ],
       "exercise_count": 6,
-      "lab_entry": null,
+      "lab_entry": "labs.v03.ch04_quantization",
       "output": "outputs/v03/ch04.json"
     },
     {

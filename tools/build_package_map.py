@@ -97,8 +97,12 @@ def main() -> None:
                 figs.append(s)
         mods = code_map.get(cid, "")
         if not mods:
-            m = re.search(r"对应代码\s+([^｜\n]+)", text)
-            mods = m.group(1).strip() if m else "—"
+            m = re.search(r"对应(?:代码)?\s+([^\n]+)", text)
+            if m:
+                refs = re.findall(r"`([^`]+)`", m.group(1))
+                mods = "、".join(refs) if refs else m.group(1).split("｜", 1)[0].strip()
+            else:
+                mods = "—"
         md.append(
             f"| {cid} | `{path.relative_to(ROOT).as_posix()}` | {mods.replace('|', '／')} | "
             f"{('、'.join('`python -m ' + c + '`' for c in cmds) or '—')} | "

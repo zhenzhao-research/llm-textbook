@@ -47,8 +47,8 @@ python -m pytest -q
 
 阅读入口：
 
-1. 想先读全书：`book/大模型教科书_v2.3_全本阅读版.md`（26,088 行、3,931,204 字节，SHA-256 `7581923e23df2bbba3c926edd2867faf1773f2e6575ebf2b2a44d55d0947721d`）
-2. 想看电子教学版 PDF：见 GitHub Releases 的 `v2.3-E1` 资产（不放进 git 历史；A4、1,505 页、20,318,280 字节，SHA-256 `4b5aff3537fdcf17cc11ea675fc67ee870a14e698996653bcf7d9a1458c44776`）
+1. 想先读全书：`book/大模型教科书_v2.3_全本阅读版.md`（26,100 行、3,932,086 字节，SHA-256 `a9c5d1f8a2f9f22105c4a3f983767d3caeeb00d09327fb2427892b6fd6e32d7b`）
+2. 想看电子教学版 PDF：见 GitHub Releases 的 `v2.3-E1` 资产（不放进 git 历史；A4、1,505 页、20,319,093 字节，SHA-256 `0d96a60982dff737a5b7adb3c9846b8c81c6dd30409ae8fcfbbbbd30dd2a9473`）
 3. 想按章读 + 跑代码：`docs/PACKAGE_MAP.md` 有 67 章的正文 → 模块 → Lab → 输出 → 图 对照表
 4. 想备课/教学：`docs/teacher_guide.md`、`docs/chapter_contracts.md`、`docs/appendices/`
 5. 想了解版本与边界：`docs/EDITION_E1_20261227.md`、`docs/RELEASE_v2.3-E1.md`、`docs/README_DETAILED.md`

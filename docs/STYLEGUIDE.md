@@ -56,5 +56,5 @@
 
 - 前言/阅读指南：`docs/00_front_matter.md`；章节契约：`docs/chapter_contracts.md`（`python tools/build_chapter_contracts.py`）；教师用书：`docs/teacher_guide.md`（`python tools/build_teacher_guide.py`）；包地图：`docs/PACKAGE_MAP.md`（`python tools/build_package_map.py`）；附录 D：`python tools/build_appendices.py`。
 - 勘误：追加到 `docs/V2.3.1_ERRATA.md`（历史文件名保留；当前版本以该文件顶部说明为准），并同步 `CHANGELOG.md`；不静默改历史报告旧读数。
-- 审稿包：每轮新建 `review/round_NN/`，不得复用上一轮“已修复”结论；模拟角色必须标 `is_simulated=true`，不得冒充真人读者、教师试讲或第三方机构。
+- 审稿包：每轮新建 `review/round_NN/`，不得复用上一轮“已修复”结论；模拟角色必须明确标注为“模拟”，不得冒充真人读者、教师试讲或第三方机构。
 - 许可：正文/插图/附录/审稿文档 CC BY-NC-SA 4.0；代码 MIT；第三方数据/模型各自许可（见 `LICENSE`、`NOTICE`、`data/open/README.md`）。
