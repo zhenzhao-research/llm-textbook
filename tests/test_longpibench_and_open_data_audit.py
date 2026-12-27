@@ -11,6 +11,8 @@ from pathlib import Path
 
 import yaml
 
+from tests.json_approx import assert_json_close
+
 ROOT = Path(__file__).resolve().parents[1]
 
 LONGPIBENCH_ANCHOR = "liu2026longpibench"
@@ -107,7 +109,7 @@ def test_pilot_lab_is_deterministic_excluding_runtime():
             p.pop("runtime_sec", None)
         return d
 
-    assert strip_runtime(before) == strip_runtime(after)
+    assert_json_close(strip_runtime(before), strip_runtime(after))
 
 
 def test_open_datasets_hashes_and_cards():

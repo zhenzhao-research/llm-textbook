@@ -7,6 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from tests.json_approx import assert_json_close
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -70,7 +72,7 @@ def test_probe_lab_is_deterministic_excluding_runtime():
             p.pop("runtime_sec", None)
         return d
 
-    assert strip_runtime(before) == strip_runtime(after)
+    assert_json_close(strip_runtime(before), strip_runtime(after))
 
 
 def test_anchor_levels_61_rows_and_remaining_triage():

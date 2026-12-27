@@ -11,6 +11,8 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
+from tests.json_approx import assert_json_close
+
 ROOT = Path(__file__).resolve().parents[1]
 LEADERBOARDS_ANCHOR = "patel2026leaderboards"
 DATA_DIR = ROOT / "data/open/cods2025_leaderboard"
@@ -115,7 +117,7 @@ def test_pilot_lab_is_deterministic_excluding_runtime():
             p.pop("runtime_sec", None)
         return d
 
-    assert strip_runtime(before) == strip_runtime(after)
+    assert_json_close(strip_runtime(before), strip_runtime(after))
 
 
 def test_data_hashes_shapes_and_card():

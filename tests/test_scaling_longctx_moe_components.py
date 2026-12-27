@@ -55,7 +55,9 @@ def test_fit_powerlaw_recovers_exact_synthetic_surface():
     points = []
     for i in range(14):
         n = 10 ** (8 + 0.25 * i)
-        d = 10 ** (9 + 0.27 * i)
+        # 让 N 与 D 不共线：若 D 只随 N 单调共变，两个幂律项在有限尺度上不可辨识，
+        # 不同 BLAS 内核可能收敛到同样拟合优度但指数不同的解。
+        d = 10 ** (9 + 0.27 * (i % 5) + 0.11 * (i // 5))
         points.append((n, d, predict_loss(n, d, true)))
     fit = fit_powerlaw(points, 1.5)
     assert fit["converged"] is True
