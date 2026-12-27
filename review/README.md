@@ -17,7 +17,15 @@
   - `round_22/issue_log.csv` — 问题清单
   - `round_22/review_manifest.json` — 清单（含 `simulated: true`）
   - `round_22/cold_read_report.md` — 冷读记录（模拟）
+  - `round_22/release_rehearsal_report.md` — 发布前模拟彩排报告（9B-1：R1→R2；50 席五视角 + 3 技术签核）
+  - `round_22/rehearsal_feedback_log.csv` — 53 条模拟反馈记录（`simulated=true`，标签含“（模拟）”）
 - 法务部分另见 `legal/round_04/`（模拟外部法务复核，非真实律师、非法律意见）。
+
+## 发布前模拟彩排（v1.2 9B-1，2026-12-27）
+
+- 不是新增内容审稿轮次，不改变“22 轮模拟审稿”的计数；本轮把“发布后试读 → 反馈分诊 → 修源重建 → 再发布”前置为发布前模拟彩排。
+- 结果：R1 找到 2 个 major（全本 Markdown 147 处 SVG 断链；许可引用两份 CSV 缺失）与 4 个 minor（其中 2 个已修、2 个为已知限制），R2 修源重打包后复验 PASS（模拟），未关 blocking/major=0。
+- 约束：50 席五视角 + 3 技术签核均为模拟，真实外部读者 0、真实外部机构 0；文件位于 `round_22/release_rehearsal_report.md`、`round_22/rehearsal_feedback_log.csv`、`round_22/release_policy.json`、`round_22/release_manifest.json`。
 
 ## 历史轮次
 

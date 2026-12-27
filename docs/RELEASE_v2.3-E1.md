@@ -8,14 +8,14 @@
 | 资产 | 大小 | SHA-256 |
 |---|---:|---|
 | `llm-textbook_v2.3-E1_teaching-edition_A4.pdf` | 20,320,395 字节 | `65d45a9bf412a354d742a700acd4241c42de79ff9b83b148c84384c2244322d7` |
-| `llm-textbook_v2.3-E1_teaching-edition_20261227.zip` | 35,939,694 字节 | `de90f2fe3ef67e12d4e95cc12bada4612a9d4ffb7b65536f8b1e52abcd4e252f` |
+| `llm-textbook_v2.3-E1_teaching-edition_20261227.zip` | 36,928,500 字节 | `a8a4ebff807f3bbd6bd5edce2a8a128dddefcddbd7f34803e94197fadb32c25a` |
 | `SHA256SUMS.txt` | — | 校验 PDF 与 zip 两个资产 |
 
 > GitHub Release 资产名使用 ASCII 文件名以兼容下载链接与跨平台工具；zip 包内的 PDF、Markdown 与文档仍使用原中文文件名，SHA-256 与内容不变。
 
 PDF 为 A4、1,505 页；元数据标题为“大模型教科书（v2.3-E1）电子教学版（模拟审稿，非正式审稿结论）”。
 
-完整 zip 包含：电子教学版 PDF、全本阅读版 Markdown、版本说明与许可、构建脚本与源（含 LaTeX 源与 76 张 PNG 图）、交付清单与包内 `SHA256SUMS.txt`。包内 `SHA256SUMS.txt` 覆盖 95 个文件（不含交付清单与 SHA 文件自身）。
+完整 zip 包含：电子教学版 PDF、全本阅读版 Markdown（附 `plots/` 下 76 张 SVG 图，图片链接可直接打开）、版本说明与许可、许可引用的两份教学整理 CSV、构建脚本与源（含 LaTeX 源与 76 张 PNG 图）、交付清单与包内 `SHA256SUMS.txt`。包内 `SHA256SUMS.txt` 覆盖 173 个文件（不含交付清单与 SHA 文件自身）。
 
 ## 本版内容
 
@@ -29,7 +29,7 @@ PDF 为 A4、1,505 页；元数据标题为“大模型教科书（v2.3-E1）电
 ## 审阅与法务（均为模拟）
 
 - 过程材料（`reports/`、`review/`、`legal/`、`docs/validation/simulated/`）是审阅归档，不是教材正文。
-- **模拟审稿**：22 轮模拟审稿，每轮 100 个模拟专家席位；均为模拟流程，非真实同行评审。
+- **模拟审稿**：22 轮模拟审稿；当前 v2.3-E1 对应的最近一轮为 100 个模拟专家席位；均为模拟流程，非真实同行评审。
 - **模拟法务**：4 轮模拟法务审阅，8 个角色 32 个席位；**不是真实律师、不构成法律意见**；正式出版或商用前仍需真实律师意见。
 - **模拟读者**：1000 名合成读者（`is_simulated=true`）；理解 0.8953 / 五点 4.1159 / 推荐 8.5470（模拟，非实测）。
 

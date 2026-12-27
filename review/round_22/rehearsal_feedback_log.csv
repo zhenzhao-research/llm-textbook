@@ -1,0 +1,54 @@
+feedback_id,round,role_id,role_label,simulated,location,issue,severity,status,evidence_id,disposition,fixed_in,recorded_at
+RF-01,1,P01,普通AI研究员 P01（模拟）,true,0.1 线性代数与低秩结构、Lab 0.1,通过：低秩分解前置、公式记号与例题衔接清楚，未发现符号冲突。,polish,verified,REH-RF-01,通过；无需修改,,2026-12-27
+RF-02,1,P02,普通AI研究员 P02（模拟）,true,1.3 注意力变体与 1.4 位置编码,通过：MHA/GQA/MQA/MLA 对照表与图号引用一致，抽查段落无断图。,polish,verified,REH-RF-02,通过；无需修改,,2026-12-27
+RF-03,1,P03,普通AI研究员 P03（模拟）,true,2.7 Scaling Laws 与 2.8 长上下文,通过：Chinchilla 拟合公式、参数量表与数据卡命名一致，公式可读。,polish,verified,REH-RF-03,通过；无需修改,,2026-12-27
+RF-04,1,P04,普通AI研究员 P04（模拟）,true,3.5 压缩与 3.6 训练稳定性,通过：FP8/量化/稳定性实验的边界条件写明，未把 CPU 模拟结果写成 GPU 实测。,polish,verified,REH-RF-04,通过；无需修改,,2026-12-27
+RF-05,1,P05,普通AI研究员 P05（模拟）,true,README_交付清单、EDITION、RELEASE 版本声明,通过：版本号 v2.3-E1、日期 2026-12-27、PDF 页数与资产大小口径一致。,polish,verified,REH-RF-05,通过；无需修改,,2026-12-27
+RF-06,1,P06,普通AI研究员 P06（模拟）,true,第 5 卷 评估与基准章节,通过：基准污染、置信区间与“不可外推”声明齐全，未见绝对化结论。,polish,verified,REH-RF-06,通过；无需修改,,2026-12-27
+RF-07,1,P07,普通AI研究员 P07（模拟）,true,第 6 卷 安全与对齐章节,通过：风险分级、红队边界与“模拟审稿非真实认证”声明一致。,polish,verified,REH-RF-07,通过；无需修改,,2026-12-27
+RF-08,1,P08,普通AI研究员 P08（模拟）,true,附录 A 符号表、附录 B 论文地图,通过：符号与正文主要记号一致，论文地图条目格式统一。,polish,verified,REH-RF-08,通过；无需修改,,2026-12-27
+RF-09,1,P09,普通AI研究员 P09（模拟）,true,papers/bibliography.bib 与正文引用,通过：抽查引用键与论文地图、正文作者年份对应，未见孤立条目。,polish,verified,REH-RF-09,通过；无需修改,,2026-12-27
+RF-10,1,P10,普通AI研究员 P10（模拟）,true,附录 D 习题答案与版权页,通过：答案给出推导要点而非仅结论；CC BY-NC-SA 与 MIT 分界清楚。,polish,verified,REH-RF-10,通过；无需修改,,2026-12-27
+RF-11,1,R01,顶尖AI研究员 R01（模拟）,true,01_电子教学版 PDF / EDITION / RELEASE,"通过：PDF 20,320,395 字节、1,505 页、SHA-256 65d45a9b… 与两处声明一致。",polish,verified,REH-RF-11,通过；无需修改,,2026-12-27
+RF-12,1,R02,顶尖AI研究员 R02（模拟）,true,04_构建脚本与源/work_publish/book_e1.tex,"通过：LaTeX 5,003,455 字节、SHA-256 6ad5f373… 与 EDITION 声明一致。",polish,verified,REH-RF-12,通过；无需修改,,2026-12-27
+RF-13,1,R03,顶尖AI研究员 R03（模拟）,true,02_全本阅读版 Markdown,"通过：26,090 行、3,931,801 字节、SHA-256 d2dc80e6… 与仓库源及 EDITION 一致。",polish,verified,REH-RF-13,通过；无需修改,,2026-12-27
+RF-14,1,R04,顶尖AI研究员 R04（模拟）,true,docs/validation/第三方独立复算_任务清单与验收标准.md（仓库）,通过：抽查 Qwen 输出声明哈希与仓库 JSON 一致；复算清单本地 5/5 通过。,polish,verified,REH-RF-14,通过；无需修改,,2026-12-27
+RF-15,1,R05,顶尖AI研究员 R05（模拟）,true,03_说明与许可/LICENSE、NOTICE、LICENSES/README.md,通过（R2 复验）：许可直接引用的文档、数据卡与两份 CSV 均在包内，缺失引用 0。,polish,verified,REH-RF-15,通过；无需修改,,2026-12-27
+RF-16,1,R06,顶尖AI研究员 R06（模拟）,true,plots/（包内 76 张 SVG）,通过（R2 复验）：76 张 SVG 与仓库源逐字节一致，全本 Markdown 147 处图片链接 147/147 可解析。,polish,verified,REH-RF-16,通过；无需修改,,2026-12-27
+RF-17,1,R07,顶尖AI研究员 R07（模拟）,true,SHA256SUMS.txt（包内 173 行）,通过：173 个被覆盖文件全部校验 OK；仅 README_交付清单与 SHA 文件自身未列入，符合声明。,polish,verified,REH-RF-17,通过；无需修改,,2026-12-27
+RF-18,1,R08,顶尖AI研究员 R08（模拟）,true,04_构建脚本与源/work_publish/build_publication.py,"通过：在解压副本中执行 --sample 返回 0，生成 54,673 字符 LaTeX 小样，可复现排版入口可用。",polish,verified,REH-RF-18,通过；无需修改,,2026-12-27
+RF-19,1,R09,顶尖AI研究员 R09（模拟）,true,01_电子教学版 PDF 字体与文本,通过：pdffonts 显示所用字体均嵌入，pdftotext 可抽取全文；未发现截断或乱码样张。,polish,verified,REH-RF-19,通过；无需修改,,2026-12-27
+RF-20,1,R10,顶尖AI研究员 R10（模拟）,true,02_全本阅读版各章“检索记录”,R1 观察：48 个 ### 检索记录 + 13 条 bullet 含过程检查点、候选/排除、frontier/search_log.md 等台账路径，偏研究日志；作为教材正文略显过程化。,minor,wontfix,REH-RF-20,作为前沿锚点溯源机制保留；正式版再评估是否改为附录或网页链接,,2026-12-27
+RF-21,1,U01,大学教授 U01（模拟）,true,前言、各卷导读与先修要求,通过：先修知识分层与授课建议明确，适合本科高年级/研究生入门。,polish,verified,REH-RF-21,通过；无需修改,,2026-12-27
+RF-22,1,U02,大学教授 U02（模拟）,true,附录 E 教学进度与工程排期,通过：16 周进度与实验安排可落地，未声称已验证全部课堂学时。,polish,verified,REH-RF-22,通过；无需修改,,2026-12-27
+RF-23,1,U03,大学教授 U03（模拟）,true,附录 C 诊断测试与章末练习,通过：诊断题覆盖先修缺口，练习难度标记与正文例题呼应。,polish,verified,REH-RF-23,通过；无需修改,,2026-12-27
+RF-24,1,U04,大学教授 U04（模拟）,true,补充练习册 1–8 与教师用书,通过：补充题与主书章号映射清楚，答案与题号抽查一致。,polish,verified,REH-RF-24,通过；无需修改,,2026-12-27
+RF-25,1,U05,大学教授 U05（模拟）,true,teacher_guide / 教师用书（仓库）与包内 EDITION,通过：教学提示标注“模拟审稿/非正式出版”，没有把模拟审稿写成出版社审稿。,polish,verified,REH-RF-25,通过；无需修改,,2026-12-27
+RF-26,1,U06,大学教授 U06（模拟）,true,附录 A 符号表与术语表,通过：中英文术语首次出现给英文，符号表与章节记号一致。,polish,verified,REH-RF-26,通过；无需修改,,2026-12-27
+RF-27,1,U07,大学教授 U07（模拟）,true,03_说明与许可/电子教学版说明_20261227.md §2,R1：可核验数据仅给仓库路径 book/、publication/，单解压 zip 的读者无法直接定位包内文件。,minor,fixed,REH-RF-27,在源文档与包内说明补充包内对应路径；check_repo_consistency 增加 EDITION 成员与源一致性校验,R2 (zip a8a4ebff…),2026-12-27
+RF-28,1,U08,大学教授 U08（模拟）,true,附录 B 论文地图与参考文献,通过：每章前沿条目与参考文献编号格式一致，延伸阅读标注清晰。,polish,verified,REH-RF-28,通过；无需修改,,2026-12-27
+RF-29,1,U09,大学教授 U09（模拟）,true,01_电子教学版 PDF 无障碍与版式,R1：PDF 有 73 处 overfull，Tagged: no，屏幕阅读器结构支持有限，正式出版前需处理。,minor,wontfix,REH-RF-29,已在 EDITION 与 RELEASE 明确披露为已知限制；正式出版前清理 overfull 并评估无障碍专版,,2026-12-27
+RF-30,1,U10,大学教授 U10（模拟）,true,附录 F–J 评分、模板与课程设计,通过：评分量规与项目模板可直接用于课程作业，未见与正文冲突。,polish,verified,REH-RF-30,通过；无需修改,,2026-12-27
+RF-31,1,S01,在校大学生 S01（模拟）,true,0.1 与第 1 章开篇,通过：从线性代数到注意力的过渡可跟读，公式旁有解释，不是只堆定义。,polish,verified,REH-RF-31,通过；无需修改,,2026-12-27
+RF-32,1,S02,在校大学生 S02（模拟）,true,第 1 章 Lab 与代码入口,通过：Lab 目标、运行步骤与预期输出齐全；需要完整代码时按说明回仓库获取。,polish,verified,REH-RF-32,通过；无需修改,,2026-12-27
+RF-33,1,S03,在校大学生 S03（模拟）,true,README_交付清单 / 包内目录,通过（R2 复验）：交付清单新增仓库路径说明，能区分包内文件与 GitHub 仓库路径；新增 plots/ 行。,polish,verified,REH-RF-33,通过；无需修改,,2026-12-27
+RF-34,1,S04,在校大学生 S04（模拟）,true,章末练习与附录 D 答案,通过：先给自测再给答案要点，答案位置不会在题干处剧透。,polish,verified,REH-RF-34,通过；无需修改,,2026-12-27
+RF-35,1,S05,在校大学生 S05（模拟）,true,02_全本阅读版图片,通过（R2 复验）：解压后 147 处 ../plots/*.svg 全部可打开，图文对照正常。,polish,verified,REH-RF-35,通过；无需修改,,2026-12-27
+RF-36,1,S06,在校大学生 S06（模拟）,true,01_电子教学版 PDF 文本层,通过：PDF 可搜索、可复制中文与公式文本；页数与目录一致。,polish,verified,REH-RF-36,通过；无需修改,,2026-12-27
+RF-37,1,S07,在校大学生 S07（模拟）,true,README_仓库首页 / CONTRIBUTING 引用,通过：包内首页快照与仓库贡献入口说明一致；交付清单已提示仓库路径不在包内。,polish,verified,REH-RF-37,通过；无需修改,,2026-12-27
+RF-38,1,S08,在校大学生 S08（模拟）,true,勘误与反馈入口（EDITION §6）,通过：反馈渠道、勘误登记和模拟记录位置写明，未承诺不存在的即时回复。,polish,verified,REH-RF-38,通过；无需修改,,2026-12-27
+RF-39,1,S09,在校大学生 S09（模拟）,true,引用格式页（EDITION §5）,通过：引用示例含版本号、日期和“模拟审稿”限定语，可直接抄用。,polish,verified,REH-RF-39,通过；无需修改,,2026-12-27
+RF-40,1,S10,在校大学生 S10（模拟）,true,许可与使用页（EDITION §4）,通过：非商业课堂教学与个人自学许可清楚，商业使用限制醒目。,polish,verified,REH-RF-40,通过；无需修改,,2026-12-27
+RF-41,1,I01,互联网大厂相关从业者 I01（模拟）,true,第 7 卷 推理系统与部署章节,通过：吞吐/延迟/显存边界和 CPU 模拟口径写明，工程实践建议不过度承诺线上效果。,polish,verified,REH-RF-41,通过；无需修改,,2026-12-27
+RF-42,1,I02,互联网大厂相关从业者 I02（模拟）,true,第 8 卷 评估与上线监控章节,通过：离线指标、A/B 与护栏指标分开，未把模拟读者数据当线上实测。,polish,verified,REH-RF-42,通过；无需修改,,2026-12-27
+RF-43,1,I03,互联网大厂相关从业者 I03（模拟）,true,数据工程与训练并行 Lab,通过：数据卡、并行拓扑与故障边界可落地，代码路径和 README 一致。,polish,verified,REH-RF-43,通过；无需修改,,2026-12-27
+RF-44,1,I04,互联网大厂相关从业者 I04（模拟）,true,03_说明与许可/LICENSE、NOTICE、LICENSES/README.md,R1：许可正文引用 data/scaling_points_chinchilla.csv 与 data/scaling_published_coefficients.csv，但 R1 zip 的 03_说明与许可/data/ 未包含这两个文件。,major,fixed,REH-RF-44,将两份 CSV 纳入包内 03_说明与许可/data/；更新交付清单与 RELEASE；check_repo_consistency 校验成员与源一致；R2 许可引用缺失=0,R2 (zip a8a4ebff…),2026-12-27
+RF-45,1,I05,互联网大厂相关从业者 I05（模拟）,true,NOTICE、SECURITY 与 AI_GENERATION_DISCLOSURE,通过：第三方数据/模型边界、漏洞报告措辞与 AI 辅助披露一致，无“保证通过审稿”类表述。,polish,verified,REH-RF-45,通过；无需修改,,2026-12-27
+RF-46,1,I06,互联网大厂相关从业者 I06（模拟）,true,外层 SHA256SUMS.txt 与包内 SHA256SUMS.txt,通过：外层 PDF/zip 两行校验 OK；包内 173 行校验 OK，未出现哈希声明与文件不一致。,polish,verified,REH-RF-46,通过；无需修改,,2026-12-27
+RF-47,1,I07,互联网大厂相关从业者 I07（模拟）,true,docs/RELEASE_v2.3-E1.md“审阅与法务”,R1：写作“22 轮模拟审稿，每轮 100 个模拟专家席位”；历史 round_16 面板为 1000 席、部分早期回合无 100 席 roster，口径不准确。,minor,fixed,REH-RF-47,改为“22 轮模拟审稿；当前版本对应的最近一轮为 100 个模拟专家席位”；复跑 reader_leak_scan CLEAN,R2（RELEASE 文档）,2026-12-27
+RF-48,1,I08,互联网大厂相关从业者 I08（模拟）,true,README_交付清单与包内目录树,通过（R2 复验）：交付清单表覆盖 01–04、plots/、说明与校验文件；新增“仓库路径 vs 包内路径”注记。,polish,verified,REH-RF-48,通过；无需修改,,2026-12-27
+RF-49,1,I09,互联网大厂相关从业者 I09（模拟）,true,release zip / 02_全本阅读版/大模型教科书_v2.3_全本阅读版.md,R1：全本阅读版 147 处 ../plots/*.svg 相对链接在 R1 zip 内没有对应 plots/ 目录，解压后图片全部断链。,major,fixed,REH-RF-49,在包根新增 plots/ 76 张 SVG；更新交付清单与 RELEASE；check_repo_consistency 新增图片链接校验；R2 复验 147/147 可解析,R2 (zip a8a4ebff…),2026-12-27
+RF-50,1,I10,互联网大厂相关从业者 I10（模拟）,true,Release 资产名与 SHA256SUMS.txt,通过：ASCII 资产名与 SHA256SUMS 两行一致，中文包内文件路径不受外层重命名影响。,polish,verified,REH-RF-50,通过；无需修改,,2026-12-27
+RF-51,1,T13,出版技术审校 T13（模拟）,true,release zip R2 / 全包,通过（R2）：候选冻结包 175 个文件、173 条包内校验全 OK；PDF 与仓库源一致；包根 plots/ 76 张 SVG 与两份 CSV 均纳入。,polish,verified,REH-RF-51,通过；无需修改,,2026-12-27
+RF-52,1,T15,许可与合规复核 T15（模拟）,true,LICENSE / NOTICE / LICENSES/README.md / data/,通过（R2）：许可正文相对引用缺失 0；包内 data/ 含两份 CSV 与说明文档；AI 披露与模拟审稿声明保留。,polish,verified,REH-RF-52,通过；无需修改,,2026-12-27
+RF-53,1,T16,发布门元审校 T16（模拟）,true,review/round_22 与 release_policy.json,通过（R2）：50 席五视角 + 3 技术席位均为模拟；无真实外部读者/机构声明；R1 发现的 2 major、3 minor 已分诊，未关 blocking/major=0。,polish,verified,REH-RF-53,通过（R2）：50 席五视角 + 3 技术席位均为模拟；无真实外部读者/机构声明；R1 发现的 2 major、4 minor 已分诊（2 minor 已修，2 minor 作为已知限制），未关 blocking/major=0。,,2026-12-27

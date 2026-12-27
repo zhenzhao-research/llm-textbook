@@ -1,21 +1,21 @@
 {
-  "manifest_version": "1.0",
+  "manifest_version": "1.2",
   "round_id": "round_22",
-  "title": "大模型教科书 GitHub 发布版（v2.3-B72-E1）",
-  "version": "2.3-B72-E1",
+  "title": "大模型教科书 v2.3-E1 电子教学版（发布前模拟彩排 9B-1）",
+  "version": "2.3-E1",
   "stage": 9,
   "profile": "full",
-  "profile_why": "用户要求再次重复审稿与模拟法务流程；沿用 full 档 T1–T16 全开与 100 个模拟席位，对当前 commit eb9191d 做独立复评，不复用上一轮结论。",
+  "profile_why": "沿用 round_22 full 档 T1–T16 全开，补 v1.2 阶段 9 的发布前模拟彩排（9B-1）：50 席五视角 + 3 技术签核、反馈分诊、修源重建与四类 stage-9 证据；不代表新增真人审稿。",
   "textbook_type": "self-study",
   "target": "code+book",
   "subject_packs": [
     "cs_code.md"
   ],
   "book_path": "book/大模型教科书_v2.3_全本阅读版.md",
-  "book_hash": "bdeb1641dbe3689b0188e1bc4e8c64ec8e3fe89c4df06306f513cfd093fa97cb",
+  "book_hash": "d2dc80e654df225e7ede57c176b883acd0f699df568140e5eff24bb94a00901c",
   "repo_path": ".",
-  "repo_commit": "eb9191d",
-  "scope": "GitHub 发布版（commit eb9191d；全仓发布文档、许可与 E1 包内许可引用、数据来源标注、CI 门禁、轮次索引与 round_21/legal round_03 修复复核）",
+  "repo_commit": "fa3392e+dirty",
+  "scope": "公开电子教学版 v2.3-E1 发布前模拟彩排：冻结候选包、50 席五视角模拟试读、2 major + 4 minor 反馈分诊、修复 plots/ 断链与许可 CSV 缺失、重打 zip 并复验四类 stage-9 证据。",
   "simulated": true,
   "reviewer_roles": [
     "T1",
@@ -343,5 +343,33 @@
   ],
   "declaration": "本轮为模拟审稿（simulated review），不等同于真人三审三校，不产出正式审稿结论。",
   "created_at": "2026-12-27",
-  "created_by": "review_manifest.py"
+  "created_by": "review_manifest.py",
+  "round_scope": "full_book",
+  "delivery_type": "public_release",
+  "base_commit": "eb9191d",
+  "target_commit": "fa3392e",
+  "change_scope": [
+    "release zip: add plots/ 76 SVG (fix 147 broken ../plots/*.svg links) and two data CSVs referenced by LICENSE/NOTICE",
+    "docs/EDITION_E1_20261227.md: add package-relative paths; docs/RELEASE_v2.3-E1.md: update zip hash/size, package count, review wording",
+    "README_交付清单.md (in package): document plots/, CSVs, and repo-path-vs-package-path note",
+    "tools/check_repo_consistency.py: verify packaged markdown image links, plots/data/EDITION members, and license-related files",
+    "review/round_22: add pre-release rehearsal report, 53-row simulated feedback log, policy, release manifest, four stage-9 evidence kinds"
+  ],
+  "stop_condition": "未关 blocking / major = 0；rehearsal.status=complete；四类 stage-9 证据齐全；50 席五视角全部模拟并留存反馈；不得真实 push/Release 后才补做",
+  "real_external_count": {
+    "readers": 0,
+    "institutions": 0
+  },
+  "release_manifest": "release_manifest.json",
+  "coverage_matrix": "coverage_matrix.csv",
+  "rehearsal": {
+    "status": "complete",
+    "simulated": true,
+    "rounds": 2,
+    "candidate_sha256": "a8a4ebff807f3bbd6bd5edce2a8a128dddefcddbd7f34803e94197fadb32c25a",
+    "open_blocking": 0,
+    "open_major": 0,
+    "feedback_log": "rehearsal_feedback_log.csv",
+    "report_path": "release_rehearsal_report.md"
+  }
 }

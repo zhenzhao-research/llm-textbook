@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checks": [
+    {
+      "name": "identity",
+      "ok": true,
+      "detail": "大模型教科书 v2.3-E1 / public_electronic_teaching_edition"
+    },
+    {
+      "name": "review",
+      "ok": true,
+      "detail": "round=round_22 decision=PASS simulated=True"
+    },
+    {
+      "name": "source_build",
+      "ok": true,
+      "detail": "commit=fa3392e lock=direct_dependencies"
+    },
+    {
+      "name": "checksums_file",
+      "ok": true,
+      "detail": "2 checksum line(s) matched artifacts"
+    },
+    {
+      "name": "archive_members",
+      "ok": true,
+      "detail": "1 archive(s), 175 member(s) checked; duplicate-basename and inner SHA256SUMS consistency enforced"
+    },
+    {
+      "name": "artifacts_local",
+      "ok": true,
+      "detail": "4 artifact(s) checked against local files"
+    },
+    {
+      "name": "required_roles",
+      "ok": true,
+      "detail": "required=['pdf', 'zip', 'markdown', 'checksums'] seen=['checksums', 'markdown', 'pdf', 'zip']"
+    },
+    {
+      "name": "reader_layer",
+      "ok": true,
+      "detail": "clean=True violations=0 report=review/round_22/reader_scan_report.md"
+    },
+    {
+      "name": "disclosures",
+      "ok": true,
+      "detail": "simulated=True readers=0 institutions=0"
+    },
+    {
+      "name": "rehearsal",
+      "ok": true,
+      "detail": "status=complete rounds=2 candidate=a8a4ebff807f… simulated=True"
+    }
+  ],
+  "summary": {
+    "title": "大模型教科书",
+    "edition": "v2.3-E1",
+    "decision": "PASS",
+    "artifacts": 4,
+    "checks": 10
+  }
+}

@@ -1,0 +1,7 @@
+unit_id,unit_type,chapter_or_section,required_roles,assigned_roles,status,evidence_id,waiver_reason
+REL-01,package_core,release zip core files (175 files / 173 checksums),T13/T15/T16,"I09,I04,R01,R02,R03,R07,R09,RF-51",covered,REH-RF-51,
+REL-02,figures,plots/ 76 SVG and 147 markdown image links,T13/T9/T12,"R06,S05,I09",covered,REH-RF-46,
+REL-03,license,LICENSE / NOTICE / LICENSES / data docs and two CSVs,T15/T7,"R05,I04,RF-52",covered,REH-RF-52,
+REL-04,pdf,PDF 1505 pages / embedded fonts / known limitations,T13/T12/T14,"R01,R09,U09",covered,REH-RF-01,
+REL-05,build,package build script smoke (build_publication.py --sample),T9/T10,"R08,I03",covered,REH-RF-08,
+REL-06,release_notes,RELEASE / EDITION wording and known limitations,T6/T15/T16,"I07,U07,U09,R10,RF-53",covered,REH-RF-53,
