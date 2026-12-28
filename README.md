@@ -1,11 +1,15 @@
 # 大模型教科书（Large Model Textbook）
 
 **v2.3-E1 电子教学版（非正式出版）**  
-从数学基础、语言模型与训练，到推理系统、RAG/Agent、多模态与评测安全的一本开源教材：**67 章正文 + 10 个卷末项目 + 68 个 CPU Lab + 附录 A–J + 教师用书 + 8 册 256 道补充练习册**。
+一本章节 Lab 可离线运行、可复现的开源中文大模型教材：**67 章正文 + 68 个 CPU Lab + 10 个卷末项目 + 附录 A–J + 教师用书 + 8 册 256 道补充练习册**。适合系统自学、课程教学与实验复现。
 
+[![Version](https://img.shields.io/badge/version-v2.3--E1-blue.svg)](#版本与证据边界)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![License: CC BY-NC-SA 4.0 + MIT](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0%20%2B%20MIT-lightgrey.svg)](LICENSE)
 [![CPU only](https://img.shields.io/badge/CPU-only-green.svg)](#快速开始)
+[![Tests](https://img.shields.io/badge/tests-417%20passed-brightgreen.svg)](#快速开始)
+
+**快速入口**：[下载 PDF（v2.3-E1）](https://github.com/zhenzhao-research/llm-textbook/releases/download/v2.3-E1/llm-textbook_v2.3-E1_teaching-edition_A4.pdf) · [10 分钟跑通第一个 Lab](#快速开始) · [阅读全书 Markdown](book/大模型教科书_v2.3_全本阅读版.md) · [章节 → 代码 → Lab 地图](docs/PACKAGE_MAP.md)
 
 <!-- disclosure:start -->
 # 生成与审阅说明
@@ -117,6 +121,7 @@ python -m pytest -q
 - 贡献流程与本地检查：见 `CONTRIBUTING.md`。
 - 行为准则：对事不对人；引用他人材料注明来源与许可；不要提交第三方或未获许可的模型权重（可重建的教学 checkpoint 除外）或未获许可的数据。
 - 安全问题（如仓库中发现敏感信息）：见 `SECURITY.md`，不要在公开 Issue 里贴敏感内容。
+- 如果这本教材对你有用，欢迎 Star 本仓库或提交勘误 Issue；这有助于更多读者发现它。
 
 ## 详细材料
 
